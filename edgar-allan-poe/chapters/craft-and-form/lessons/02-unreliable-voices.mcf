@@ -1,0 +1,71 @@
+---
+id: unreliable-voices
+title: "Unreliable Voices"
+description: "A researched lesson in Edgar Allan Poe: Sound, Shadow, and Story."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: unreliable-voices-notes
+title: Learn
+:::
+
+# Unreliable Voices
+
+![Contrast between a narrator’s claims and textual evidence](../../../assets/images/unreliable-voices.jpg)
+
+Many Poe narrators speak with confidence while revealing fear, obsession, or contradiction. Readers must distinguish a narrator’s claim from the story’s evidence.
+
+An unreliable narrator is not simply a narrator who lies. The term describes a gap between what a speaker claims and what the text gives readers reason to believe. Poe’s narrators may insist on their sanity, precision, or moral innocence while their word choices, omissions, repetitions, and actions create another pattern. The tension produces psychological pressure because readers must interpret the evidence without an external judge explaining everything.
+
+A careful reading asks three questions. What does the narrator directly observe? What does the narrator infer? What does the narrator avoid or reinterpret? Those questions separate event from explanation. In “The Tell-Tale Heart,” for example, the narrator’s confidence does not erase the evidence of obsession. In “The Black Cat,” confession does not guarantee a stable account of responsibility.
+
+Poe’s technique remains influential because it turns narration into a problem. The reader is not only asking what happened; the reader is evaluating the instrument that reports what happened. That is a useful skill beyond literature: sources, witnesses, interfaces, and persuasive arguments all have points of view.
+
+> **Further reading.** [Research source](https://poemuseum.org/poes-complete-works/)
+>
+> **Figure.** Original course illustration created to summarize the lesson concept.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: unreliable-voices-practice
+title: Practice
+:::
+
+```mcf-question
+id: unreliable-voices-check
+type: short_answer
+prompt: "Should readers always accept an unreliable narrator’s claim?"
+answer: "No"
+hint: "Return a short exact answer."
+explanation: "No"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: unreliable-voices-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: unreliable-voices-assessment-check
+type: true_false
+prompt: "A close reader asks what the narrator notices, avoids, and repeats."
+answer: true
+hint: "Review the lesson summary."
+explanation: "A close reader asks what the narrator notices, avoids, and repeats."
+points: 1
+required: true
+```
+
+:::mcf-end

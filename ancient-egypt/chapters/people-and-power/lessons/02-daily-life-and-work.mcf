@@ -1,0 +1,71 @@
+---
+id: daily-life
+title: "Daily Life and Work"
+description: "A researched lesson in Ancient Egypt: River, Kingdom, Memory."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: daily-life-notes
+title: Learn
+:::
+
+# Daily Life and Work
+
+![Lesson image for Daily Life and Work](../../../assets/images/daily-life.jpg)
+
+Most people worked in agriculture and crafts. Homes, food, family ties, and local religious life reveal a society far broader than its monuments.
+
+Most ancient Egyptians were not pharaohs, priests, or pyramid builders. They farmed, fished, baked, brewed, made cloth, shaped wood and stone, traded, raised children, and participated in neighborhood and temple life. Tomb models are valuable because they show work in miniature: a bakery or brewery can make production visible, but it is still an elite person’s decision to place that model in a tomb. Archaeologists therefore read such objects as evidence with a point of view, not as a transparent photograph of ordinary life.
+
+Food and labor were connected to environment and status. Grain supported bread and beer; fish was widely available; meat and imported goods could mark wealth. Women’s lives were shaped by a patriarchal society, yet Egyptian legal and economic evidence shows women could own property, make contracts, inherit, and work in a range of occupations. “Daily life” should therefore not be reduced to a single household stereotype.
+
+Source note: the World History Encyclopedia overview is a starting point, while museum objects let learners ask what kind of evidence survives and who commissioned it.
+
+> **Further reading.** [Research source](https://www.worldhistory.org/article/933/daily-life-in-ancient-egypt/)
+>
+> **Figure.** Local historical image included with the course; source details are listed in `ATTRIBUTION.md`.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: daily-life-practice
+title: Practice
+:::
+
+```mcf-question
+id: daily-life-check
+type: short_answer
+prompt: "Which activity employed many Egyptians?"
+answer: "Farming"
+hint: "Return a short exact answer."
+explanation: "Farming"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: daily-life-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: daily-life-assessment-check
+type: true_false
+prompt: "Monuments survive spectacularly, but ordinary labor sustained them and fed the kingdom."
+answer: true
+hint: "Review the lesson summary."
+explanation: "Monuments survive spectacularly, but ordinary labor sustained them and fed the kingdom."
+points: 1
+required: true
+```
+
+:::mcf-end

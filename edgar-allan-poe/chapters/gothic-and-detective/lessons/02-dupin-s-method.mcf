@@ -1,0 +1,71 @@
+---
+id: dupins-method
+title: "Dupin’s Method"
+description: "A researched lesson in Edgar Allan Poe: Sound, Shadow, and Story."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: dupins-method-notes
+title: Learn
+:::
+
+# Dupin’s Method
+
+![Clues connected across documents with a magnifying glass](../../../assets/images/dupins-method.jpg)
+
+Poe’s C. Auguste Dupin stories helped establish detective fiction by centering observation, inference, and the reconstruction of events.
+
+Poe’s C. Auguste Dupin stories helped establish detective fiction by making reasoning part of the plot. Dupin does not merely arrive with a solution; he explains how observation, comparison, reconstruction, and inference can turn scattered clues into a coherent account. “The Murders in the Rue Morgue” is especially important because it places a puzzling crime before a reader and dramatizes the process of solving it.
+
+The detective story creates a contract: the reader expects that evidence will matter, that the solution will be connected to the case, and that confusion will eventually be reorganized. Poe can still surprise readers, but the pleasure comes from watching information change its meaning. Dupin’s method is not identical to modern forensic science, and the genre’s firsts should be stated carefully rather than treated as a single invention. Literary forms develop through predecessors, experiments, and later reinterpretation.
+
+When you read a mystery, keep a two-column record: observable clue and proposed explanation. That small habit protects against accepting a clever theory before the evidence supports it.
+
+> **Further reading.** [Research source](https://poemuseum.org/tag/short-story/)
+>
+> **Figure.** Original course illustration created to summarize the lesson concept.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: dupins-method-practice
+title: Practice
+:::
+
+```mcf-question
+id: dupins-method-check
+type: short_answer
+prompt: "What does a detective reconstruct from clues?"
+answer: "Events"
+hint: "Return a short exact answer."
+explanation: "Events"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: dupins-method-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: dupins-method-assessment-check
+type: true_false
+prompt: "Poe’s detective stories made reasoning itself part of the drama."
+answer: true
+hint: "Review the lesson summary."
+explanation: "Poe’s detective stories made reasoning itself part of the drama."
+points: 1
+required: true
+```
+
+:::mcf-end

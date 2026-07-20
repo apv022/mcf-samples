@@ -1,0 +1,71 @@
+---
+id: ada-lovelace
+title: "Ada Lovelace and General Purpose Ideas"
+description: "A researched lesson in A Brief History of Computer Science."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: ada-lovelace-notes
+title: Learn
+:::
+
+# Ada Lovelace and General Purpose Ideas
+
+![Ada Lovelace silhouette with gears and a punched card](../../../assets/images/ada-lovelace.jpg)
+
+Ada Lovelace wrote about how a machine might manipulate symbols according to rules. Her notes helped frame computation as more than numerical calculation.
+
+Ada Lovelace’s importance is not captured by the slogan “first programmer” alone. In her 1843 notes on Charles Babbage’s proposed Analytical Engine, she described how a machine could follow a sequence of operations and suggested that such a system might work with symbols beyond numbers. Her example concerned Bernoulli numbers, but her larger insight was about generality: a programmable machine could manipulate representations according to rules.
+
+The Analytical Engine was never completed, so Lovelace’s notes are part of the history of ideas and design rather than a report about a functioning personal computer. Babbage’s engineering, Lovelace’s mathematical writing, and the social conditions that allowed or restricted their work all belong in the same story. Calling her “the first programmer” can be useful shorthand, but it can also hide collaboration and invite an unhelpful race for isolated firsts.
+
+Read the image as a constructed portrait and the notes as a primary historical artifact. Ask what each source can show, what it cannot show, and how later computing culture has chosen to remember Lovelace.
+
+> **Further reading.** [Research source](https://computerhistory.org/minecraft/non-player-characters/)
+>
+> **Figure.** Original course illustration created to summarize the lesson concept.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ada-lovelace-practice
+title: Practice
+:::
+
+```mcf-question
+id: ada-lovelace-check
+type: short_answer
+prompt: "What can a general-purpose machine manipulate?"
+answer: "Symbols"
+hint: "Return a short exact answer."
+explanation: "Symbols"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: ada-lovelace-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: ada-lovelace-assessment-check
+type: true_false
+prompt: "The idea that instructions can operate on representations is fundamental to programming."
+answer: true
+hint: "Review the lesson summary."
+explanation: "Programming depends on instructions operating on representations of numbers, text, symbols, and other data."
+points: 1
+required: true
+```
+
+:::mcf-end

@@ -1,0 +1,75 @@
+---
+id: sound-in-poetry
+title: "Sound in Poetry"
+description: "A researched lesson in Edgar Allan Poe: Sound, Shadow, and Story."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: sound-in-poetry-notes
+title: Learn
+:::
+
+# Sound in Poetry
+
+![Raven silhouette beside a repeating sound wave](../../../assets/images/sound-in-poetry.jpg)
+
+Poe cared intensely about sound: repetition, internal rhyme, and measured rhythm create mood before a reader has analyzed every image.
+
+Poe’s poetry often makes sound carry meaning. Refrains, internal rhyme, alliteration, and rhythm can create a feeling of return or entrapment. In “The Raven,” the repeated “Nevermore” is not only a word with a meaning; its position at the end of stanzas turns it into a formal mechanism. Each return seems to close the speaker’s possibilities, even when the speaker’s questions change. Sound makes the poem’s emotional logic physical.
+
+In “The Philosophy of Composition,” Poe describes writing “The Raven” as a deliberate sequence of decisions. Scholars do not have to accept every claim in that essay as a literal behind-the-scenes transcript. It is itself a crafted argument about artistic method. Still, it gives us a productive vocabulary: brevity, unity of effect, refrain, and the relationship between sound and theme.
+
+Try reading a stanza aloud, then mark repeated consonants and vowel sounds. The goal is not to declare that sound has one secret meaning. It is to observe how patterns guide attention and make an emotional atmosphere before interpretation has finished.
+
+@[video](https://www.youtube.com/watch?v=ZOosHvFdjOM "Teaching Poe’s “The Raven” in Context")
+
+**Video companion.** This seminar places The Raven in its nineteenth-century culture of sentiment and close reading. Compare its explanation of sound, repetition, and audience with your own annotations.
+
+> **Further reading.** [Research source](https://www.poetryfoundation.org/articles/69390/the-philosophy-of-composition)
+>
+> **Figure.** Original course illustration created to summarize the lesson concept.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: sound-in-poetry-practice
+title: Practice
+:::
+
+```mcf-question
+id: sound-in-poetry-check
+type: short_answer
+prompt: "What can repetition create in a poem?"
+answer: "Mood"
+hint: "Return a short exact answer."
+explanation: "Mood"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: sound-in-poetry-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: sound-in-poetry-assessment-check
+type: true_false
+prompt: "In poems such as The Raven, recurring sound helps make thought feel inescapable."
+answer: true
+hint: "Review the lesson summary."
+explanation: "In poems such as The Raven, recurring sound helps make thought feel inescapable."
+points: 1
+required: true
+```
+
+:::mcf-end

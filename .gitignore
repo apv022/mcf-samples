@@ -1,0 +1,24 @@
+# Compiler and browser output
+courses/
+compiled/
+browser-artifacts/
+.build/
+*.zip
+
+# Dependencies, environments, and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+
+# OS/editor debris
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

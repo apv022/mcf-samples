@@ -1,0 +1,71 @@
+---
+id: gothic-pressure
+title: "Gothic Pressure"
+description: "A researched lesson in Edgar Allan Poe: Sound, Shadow, and Story."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: gothic-pressure-notes
+title: Learn
+:::
+
+# Gothic Pressure
+
+![Dark house, bare trees, and moon illustrating Gothic atmosphere](../../../assets/images/gothic-pressure.jpg)
+
+Gothic fiction often uses confinement, secrecy, decay, and psychological pressure. In Poe, the frightening setting often mirrors a mind under strain.
+
+Gothic fiction creates fear through atmosphere, but atmosphere is not decoration alone. Confinement, darkness, decay, secrecy, family history, and uncertain perception turn setting into a pressure on characters. Poe frequently makes architecture feel psychological: rooms, vaults, houses, and corridors seem to narrow the range of possible action. The external world becomes an echo of obsession or dread.
+
+The Gothic also tests the boundary between explanation and mystery. A story may offer a rational account, a supernatural suggestion, or both at once. Readers are pushed to decide how much certainty they require. Poe’s own phrase that terror is “of the soul” points toward this inward dimension, but we should also notice the social and historical conditions around the genre: industrial change, urban anonymity, scientific debate, and anxieties about inheritance and identity.
+
+Use the image as a mood object, then resist stopping at mood. Describe concrete visual choices—stone, shadow, enclosure, texture—and connect them to the story’s narrative pressure. Good analysis moves from atmosphere to mechanism.
+
+> **Further reading.** [Research source](https://poemuseum.org/wp-content/uploads/Educator-Resource-Packet.pdf)
+>
+> **Figure.** Original course illustration created to summarize the lesson concept.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: gothic-pressure-practice
+title: Practice
+:::
+
+```mcf-question
+id: gothic-pressure-check
+type: short_answer
+prompt: "Which is a common Gothic element?"
+answer: "Secrecy"
+hint: "Return a short exact answer."
+explanation: "Secrecy"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: gothic-pressure-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: gothic-pressure-assessment-check
+type: true_false
+prompt: "Gothic writing turns uncertainty into atmosphere."
+answer: true
+hint: "Review the lesson summary."
+explanation: "Gothic writing uses uncertainty, secrecy, and setting to create atmosphere and pressure."
+points: 1
+required: true
+```
+
+:::mcf-end

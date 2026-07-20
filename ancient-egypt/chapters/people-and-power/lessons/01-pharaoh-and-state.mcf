@@ -1,0 +1,71 @@
+---
+id: pharaoh-state
+title: "Pharaoh and State"
+description: "A researched lesson in Ancient Egypt: River, Kingdom, Memory."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: pharaoh-state-notes
+title: Learn
+:::
+
+# Pharaoh and State
+
+![Lesson image for Pharaoh and State](../../../assets/images/pharaoh-state.jpg)
+
+The pharaoh was understood as a ruler with religious responsibilities. Officials, local communities, and temples made administration work in practice.
+
+The pharaoh is often presented as an all-powerful king, but governing Egypt required layers of people and institutions. Officials measured fields, collected grain, supervised labor, managed correspondence, and maintained temples. A vizier could coordinate much of the state’s administration. Scribes transformed spoken orders and material goods into records that could travel across distance and be checked later. Temples were not merely religious spaces: they held land, employed workers, stored goods, and participated in the economy.
+
+Royal imagery expressed an ideal of order, sometimes called *ma’at*: balance, justice, truth, and the proper maintenance of the world. That ideal did not mean everyone experienced society as equal. Authority and wealth were unevenly distributed, and the surviving monuments disproportionately represent royal and elite viewpoints. A historian must hold both facts together: the state had real administrative capacity, and its official images were persuasive performances. Asking how a tax list, temple relief, or royal inscription was produced can reveal as much about power as the words themselves.
+
+Look at the monumental photograph alongside the text. Scale is part of the argument: colossal statues communicate permanence and authority before a viewer reads a single inscription.
+
+> **Further reading.** [Research source](https://www.worldhistory.org/Egyptian_Government/)
+>
+> **Figure.** Local historical image included with the course; source details are listed in `ATTRIBUTION.md`.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: pharaoh-state-practice
+title: Practice
+:::
+
+```mcf-question
+id: pharaoh-state-check
+type: short_answer
+prompt: "Which group assisted the pharaoh in governing?"
+answer: "Officials"
+hint: "Return a short exact answer."
+explanation: "Officials"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: pharaoh-state-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: pharaoh-state-assessment-check
+type: true_false
+prompt: "Ancient Egypt was not run by one person alone. A network of administrators gathered resources and organized labor."
+answer: true
+hint: "Review the lesson summary."
+explanation: "Ancient Egypt was not run by one person alone. A network of administrators gathered resources and organized labor."
+points: 1
+required: true
+```
+
+:::mcf-end

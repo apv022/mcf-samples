@@ -1,0 +1,71 @@
+---
+id: afterlife
+title: "Preparing for the Afterlife"
+description: "A researched lesson in Ancient Egypt: River, Kingdom, Memory."
+authors:
+  - "Theoria Learning Studio"
+license: CC-BY-4.0
+---
+
+:::mcf-activity
+type: notes
+id: afterlife-notes
+title: Learn
+:::
+
+# Preparing for the Afterlife
+
+![Lesson image for Preparing for the Afterlife](../../../assets/images/afterlife.jpg)
+
+Tombs, texts, amulets, and rituals expressed hopes for an ordered life beyond death. Practices differed by wealth, period, and community.
+
+Egyptian funerary practice was not simply a fear of death. It expressed a desire for continuity: the dead person’s name, body, relationships, food, and social identity could remain part of an ordered existence. Mummification, tomb equipment, offerings, amulets, and written spells formed a changing set of practices rather than one timeless ritual. The Book of the Dead was not one fixed book either; it was a collection of spells selected and arranged for particular people and periods.
+
+The famous judgment scene associated with Hunefer shows the deceased approaching a divine tribunal. Images organize a moral and cosmic argument: the heart is weighed against a symbol of truth and balance, while gods, scribes, and protective figures give the scene structure. We should not treat the image as a literal map of one universally shared afterlife. Its details reflect a tradition, a commission, and a specific historical moment.
+
+When studying funerary objects, ask both what the object says about belief and what it says about resources. A lavish tomb can reveal devotion, but also access to specialists, materials, labor, and political status.
+
+> **Further reading.** [Research source](https://www.metmuseum.org/art/collection/search/557590)
+>
+> **Figure.** Local historical image included with the course; source details are listed in `ATTRIBUTION.md`.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: afterlife-practice
+title: Practice
+:::
+
+```mcf-question
+id: afterlife-check
+type: short_answer
+prompt: "What was one purpose of a tomb?"
+answer: "Preparing for the afterlife"
+hint: "Return a short exact answer."
+explanation: "Preparing for the afterlife"
+points: 1
+required: true
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: afterlife-assessment
+title: Check your understanding
+passing_score: 1
+:::
+
+```mcf-question
+id: afterlife-assessment-check
+type: true_false
+prompt: "Funerary objects were connected to beliefs about memory, protection, and continued existence."
+answer: true
+hint: "Review the lesson summary."
+explanation: "Funerary objects were tied to beliefs about memory, protection, and continued existence."
+points: 1
+required: true
+```
+
+:::mcf-end
