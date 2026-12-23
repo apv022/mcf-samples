@@ -80,3 +80,10 @@ Create a ZIP whose root contains the course’s `manifest.yaml`, `chapters/`, an
 - [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md)
 
 Generated compiler output, caches, virtual environments, and test artifacts are ignored.
+
+## License
+
+The scripts, documentation and `minimal` course in this repository are licensed under the [GNU Affero General Public License v3.0](LICENSE)
+(AGPL-3.0). Every other course keeps the content license in its `manifest.yaml`
+(CC-BY-4.0, or CC0-1.0 for `showcase`), and third-party images keep the terms of their sources,
+listed in each course's attribution file.
