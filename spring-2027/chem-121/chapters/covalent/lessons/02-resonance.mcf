@@ -1,0 +1,349 @@
+---
+id: formal-charge-resonance
+title: "\"Formal charge, resonance and exceptions to the octet\""
+estimated_duration: PT60M
+learning_outcomes:
+  - id: formal
+    statement: "Calculate formal charges and use them to choose among structures."
+  - id: resonance
+    statement: "Draw resonance structures and derive average bond orders."
+  - id: exceptions
+    statement: "Recognise electron-deficient, odd-electron and expanded-octet species."
+completion:
+  all:
+    - activity: formal-charge-resonance-notes
+      requirement: viewed
+    - activity: formal-charge-resonance-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: formal-charge-resonance-notes
+title: "When one drawing is not enough"
+:::
+
+# When one drawing is not enough
+
+Ozone, $\text{O}_3$, has 18 valence electrons. The procedure gives O=O–O: one double and one single bond. A double bond should be shorter. But measurement finds two *identical* bonds of 128 pm, between a typical single bond (148) and a double bond (121). The molecule is not wrong. Our way of drawing is too narrow.
+
+## Formal charge
+
+Pretend that every bond is shared exactly equally, and count what each atom has compared with the free atom:
+
+$$
+\text{FC} = (\text{valence electrons})-(\text{lone-pair electrons})-(\text{number of bonds})
+$$
+
+Each bond counts one electron for each partner. The formal charges must add up to the charge of the species. That is a good check.
+
+**Which structure is best?** Prefer the one with
+
+1. formal charges closest to zero,
+2. negative formal charges on the more electronegative atoms,
+3. no like charges on neighbouring atoms.
+
+Formal charge and oxidation number are two opposite pretences: equal sharing against complete transfer. The true charge distribution lies between them.
+
+## Resonance
+
+If several valid Lewis structures differ *only in the positions of electrons*, not of atoms, the real species is a **resonance hybrid** of them. It does not switch from one to the other. A mule is not a horse on Mondays and a donkey on Tuesdays.
+
+![Three structures of the nitrate ion with the N=O double bond in three different positions, joined by double-headed arrows](asset:nitrate-resonance)
+
+For equivalent structures,
+
+$$
+\text{average bond order} = \frac{\text{total bonds between the atom pairs}}{\text{number of equivalent positions}}
+$$
+
+Nitrate: 4 bonds over 3 positions, 4/3. Ozone: 3/2. Benzene: each C–C bond 3/2. Spreading electrons over more atoms lowers the energy. A species with resonance is more stable than any of its single structures would be.
+
+Structures that are not equivalent contribute unequally. Those that are better by the formal-charge rules count more.
+
+## Exceptions to the octet
+
+**Too few electrons.** B and Be are content with 6 and 4: $\text{BF}_3$ has six electrons around B. Such molecules readily accept a lone pair: $\text{BF}_3+\text{NH}_3\rightarrow\text{F}_3\text{B–NH}_3$, a **coordinate** bond in which both electrons come from N.
+
+**Odd number of electrons.** NO (11) and $\text{NO}_2$ (17) cannot pair all electrons. They are **radicals**, often reactive.
+
+**More than eight.** Atoms from period 3 on can have more than four electron pairs around them: $\text{PCl}_5$ (10 electrons), $\text{SF}_6$ (12), $\text{XeF}_4$ (12). Large atoms have room for five or six neighbours. Period 2 atoms **never** exceed eight.
+
+For $\text{SO}_4^{2-}$ books show two drawings: all single bonds with S at +2, or two S=O bonds with S at 0. Your course may prefer the one with smaller formal charges. Both give the same shape and the same average equality of the four bonds.
+
+## Worked example 1: choosing a structure
+
+*Three structures can be drawn for the thiocyanate ion, $\text{SCN}^-$ (16 electrons): (A) [S=C=N], (B) [S–C≡N], (C) [S≡C–N], all with complete octets and charge −1. Which are important?*
+
+| | S | C | N |
+|---|---|---|---|
+| A | $6-4-2 = 0$ | 0 | $5-4-2 = -1$ |
+| B | $6-6-1 = -1$ | 0 | $5-2-3 = 0$ |
+| C | $6-2-3 = +1$ | 0 | $5-6-1 = -2$ |
+
+All sums are −1 ✓. C is poor (large, opposite charges). A puts the minus charge on N ($\chi$ = 3.04), B on S (2.58), so A is somewhat better. The ion is a hybrid mainly of A and B. This explains why it can bind to metals through N *or* S.
+
+## Worked example 2: an expanded octet
+
+*Draw $\text{XeF}_4$ and calculate the formal charges.*
+
+Electrons: $8+4(7) = 36$. Four bonds use 8. Six electrons on each F use 24. Four remain: two lone pairs on Xe. Around Xe: 4 bonds + 2 lone pairs = 12 electrons, allowed for period 5.
+
+FC(Xe) $= 8-4-4 = 0$. FC(F) $= 7-6-1 = 0$. The sum is 0 ✓.
+
+**Trap.** After completing outer octets there were electrons left over. They must go on the central atom, even beyond the octet. Never leave them out.
+
+## Common mistakes
+
+- Counting both electrons of a bond in the formal charge.
+- Moving atoms between "resonance structures". Those are isomers.
+- Five bonds at nitrogen or carbon.
+- Writing an equilibrium arrow ⇌ for resonance. The sign is ↔.
+
+## Recap
+
+FC = valence − dots − lines. Choose small charges, negative on the electronegative atom. Resonance averages. Period 2: at most eight. Period 3 and beyond: more is possible.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: formal-charge-resonance-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  What is the formal charge of nitrogen in the ammonium ion, $\text{NH}_4^+$? (Enter a number, without a plus sign.)
+answer: 1
+tolerance:
+  absolute: 0
+hint: |-
+  Four bonds and no lone pair.
+explanation: |-
+  $5-0-4 = +1$.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  What is the average S–O bond order in $\text{SO}_2$, if both resonance structures have one double and one single bond?
+answer: 1.5
+tolerance:
+  absolute: 0.001
+hint: |-
+  Three bonds over two positions.
+explanation: |-
+  $(2+1)/2 = 1.5$.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  Which is the best Lewis structure for $\text{N}_2\text{O}$, with atoms in the order N–N–O?
+options:
+  - id: a
+    text: |-
+      N=N=O with formal charges −1, +1, 0
+    feedback: |-
+      Acceptable, but the negative charge is on nitrogen, which is less electronegative.
+  - id: b
+    text: |-
+      N≡N–O with formal charges 0, +1, −1
+    feedback: |-
+      The negative charge sits on oxygen.
+  - id: c
+    text: |-
+      N=N–O with only six electrons on the central atom
+    feedback: |-
+      The octet is incomplete.
+  - id: d
+    text: |-
+      N–N≡O with formal charges −2, +1, +1
+    feedback: |-
+      Large charges, and like charges on neighbours.
+answer: b
+hint: |-
+  Compare on which atom the −1 lies.
+explanation: |-
+  All structures need a + on the central N. The first puts the minus on the most electronegative atom.
+```
+
+```mcf-question
+id: a4
+type: multiple_select
+prompt: |-
+  Which species *cannot* satisfy the octet rule at the central atom?
+options:
+  - id: a
+    text: |-
+      $\text{SF}_4$
+    feedback: |-
+      Ten around S.
+  - id: b
+    text: |-
+      $\text{BCl}_3$
+    feedback: |-
+      Six electrons around B.
+  - id: c
+    text: |-
+      $\text{NO}_2$
+    feedback: |-
+      17 electrons, an odd number.
+  - id: d
+    text: |-
+      $\text{CO}_3^{2-}$
+    feedback: |-
+      Eight around C with one double bond.
+  - id: e
+    text: |-
+      $\text{NH}_4^+$
+    feedback: |-
+      Exactly eight around N.
+answer: [a, b, c]
+scoring: partial
+hint: |-
+  Count electrons and look for odd totals, B, and centres from period 3 on.
+explanation: |-
+  $\text{BCl}_3$ has too few, $\text{SF}_4$ too many, and an odd total can never be paired completely.
+```
+
+```mcf-question
+id: a5
+type: numeric
+prompt: |-
+  $\text{SO}_2$ can be drawn as O=S=O with one lone pair on sulfur. What is the formal charge of sulfur?
+answer: 0
+tolerance:
+  absolute: 0
+hint: |-
+  One lone pair and four bonds.
+explanation: |-
+  $6-2-4 = 0$.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  The three C–O bonds in $\text{CO}_3^{2-}$ all have the length 129 pm. A typical C–O single bond has 143 pm and a C=O double bond 120 pm. What does this show?
+options:
+  - id: a
+    text: |-
+      All bonds are double bonds
+    feedback: |-
+      Carbon would have 6 bonds.
+  - id: b
+    text: |-
+      One third of the ions have the double bond at each oxygen
+    feedback: |-
+      All ions are identical.
+  - id: c
+    text: |-
+      The ion switches between three forms too quickly to be seen
+    feedback: |-
+      Resonance is no motion.
+  - id: d
+    text: |-
+      Each bond is the average of three structures, with bond order 4/3
+    feedback: |-
+      One hybrid, not a mixture.
+answer: d
+hint: |-
+  Where does 129 lie between 143 and 120?
+explanation: |-
+  Four bonds over three positions. The real electron distribution is one symmetrical state that a single Lewis drawing cannot show.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: formal-charge-resonance-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  What is the formal charge on a singly bonded oxygen with three lone pairs? Include the sign.
+answer: -1
+tolerance:
+  absolute: 0
+hint: |-
+  Valence 6, minus six dots, minus one line.
+explanation: |-
+  $6-6-1 = -1$.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  How many lone pairs are on the central atom of $\text{ClF}_3$?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  28 electrons.
+explanation: |-
+  $28-24 = 4$ electrons left after three bonds with complete fluorines: 2 lone pairs. Chlorine has 10 electrons around it.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  Which pair are resonance structures of the same species?
+options:
+  - id: a
+    text: |-
+      $\text{O}_2$ and $\text{O}_3$
+    feedback: |-
+      Different numbers of atoms.
+  - id: b
+    text: |-
+      O=C–O⁻ and ⁻O–C=O in the formate ion, $\text{HCO}_2^-$
+    feedback: |-
+      Only electrons have moved.
+  - id: c
+    text: |-
+      H–C≡N and H–N≡C
+    feedback: |-
+      The hydrogen has moved, so these are different molecules.
+  - id: d
+    text: |-
+      $\text{CH}_3$–O–$\text{CH}_3$ and $\text{CH}_3$–$\text{CH}_2$–OH
+    feedback: |-
+      Different skeletons: isomers.
+answer: b
+hint: |-
+  Did any nucleus move?
+explanation: |-
+  Resonance structures share the same positions of all nuclei and the same number of electrons.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  What is the average C–O bond order in the carbonate ion, $\text{CO}_3^{2-}$, to three significant figures?
+answer: 1.33
+tolerance:
+  relative: 0.01
+hint: |-
+  Four bonds, three positions.
+explanation: |-
+  $4/3 = 1.33$.
+```
+
+:::mcf-end

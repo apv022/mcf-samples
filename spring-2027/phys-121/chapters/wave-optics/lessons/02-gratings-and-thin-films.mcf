@@ -1,0 +1,290 @@
+---
+id: gratings-and-thin-films
+title: 'Diffraction gratings and thin films'
+description: 'Sharp maxima from many slits, spectroscopy with gratings, reflection phase shifts and thin-film interference.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: grating
+    statement: 'Use the grating equation to find angles, orders and wavelengths.'
+  - id: thin-film
+    statement: 'Decide whether a thin film reflects strongly or weakly, including reflection phase shifts.'
+completion:
+  all:
+    - activity: gratings-and-thin-films-notes
+      requirement: viewed
+    - activity: gratings-and-thin-films-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: gratings-and-thin-films-notes
+title: 'Many beams, and very thin layers'
+:::
+
+# Diffraction gratings and thin films
+
+A soap bubble has no dye in it, yet it shows pink, green and gold. A DVD throws a rainbow across the ceiling. Both separate colours by interference: the DVD with thousands of beams side by side, the bubble with just two beams, one from each side of a very thin layer.
+
+## Gratings
+
+A **grating** has many slits with equal spacing $d$. A grating with $N$ lines per metre has $d=1/N$. Neighbouring beams differ in path by $d\sin\theta$, exactly as for two slits, so the maxima are at the same angles:
+
+$$
+d\sin\theta_m=m\lambda,\qquad m=0,\pm1,\pm2,\dots
+$$
+
+What changes is the *sharpness*. With two slits, moving slightly off a maximum hardly matters. With 1000 slits, a small change that puts neighbouring beams out of step by 1/1000 of a cycle puts slit 1 exactly opposite to slit 501, slit 2 opposite to slit 502, and so on: everything cancels. So more slits mean narrower and brighter lines at the same angles. That makes a grating a precise tool for measuring wavelengths, and gratings are how we know what stars are made of.
+
+## Example 1: a spectrum from a grating
+
+*A grating has 500 lines per mm. Find the first-order angles for 450 nm and 650 nm, and the largest order visible at 650 nm.*
+
+**Plan.** Find $d$, then $\sin\theta=m\lambda/d$.
+
+**Solve.** $d=(1\ \mathrm{mm})/500=2.00\times10^{-6}$ m. For 450 nm: $\sin\theta=0.2250$, $\theta=13.0^\circ$. For 650 nm: $\sin\theta=0.3250$, $\theta=19.0^\circ$. The largest order needs $m\lambda/d\le1$: $m\le2000/650=3.08$, so $m=3$.
+
+**Check.** Red is bent *more* than blue by a grating. A prism does the opposite, because there the cause is the index, not the path difference.
+
+## Phase change on reflection
+
+Before thin films we need one fact. When light reflects from a boundary toward a **larger** index, the reflected wave is flipped: it shifts by half a wavelength. Reflecting from a boundary toward a **smaller** index, there is no flip. A rope shows the same behaviour. A pulse arriving at a knot tied to a heavier rope comes back upside down; at a lighter rope it comes back upright. The transmitted wave is never flipped.
+
+## Thin films
+
+![Ray 1 reflects at the top surface of a film of thickness t. Ray 2 enters the film, reflects from the bottom surface and leaves parallel to ray 1.](asset:thin-film)
+
+Light hits a film of thickness $t$ and index $n_f$ nearly straight on. Ray 1 reflects at the top. Ray 2 crosses the film twice, travelling an extra $2t$. Inside the film the wavelength is $\lambda/n_f$, so ray 2 falls behind by $2t/(\lambda/n_f)=2n_ft/\lambda$ waves. Then count the flips.
+
+| Number of flips (rays 1 and 2 together) | Bright reflection | Dark reflection |
+|---|---|---|
+| 0 or 2 | $2n_ft=m\lambda$ | $2n_ft=(m+\frac12)\lambda$ |
+| 1 | $2n_ft=(m+\frac12)\lambda$ | $2n_ft=m\lambda$ |
+
+with $m=0,1,2,\dots$ and $\lambda$ the wavelength **in vacuum**. Don't memorize the table. Memorize the reasoning: *extra path in film wavelengths, plus half a wave for each flip that doesn't have a partner.*
+
+## Example 2: a coating that removes reflections
+
+*A camera lens ($n=1.60$) is coated with magnesium fluoride ($n=1.38$). What is the thinnest coating that gives minimum reflection at 550 nm?*
+
+**Plan.** Count flips first. Air to coating: $1.00\to1.38$, up, flip. Coating to glass: $1.38\to1.60$, up, flip. Two flips cancel out, so the dark condition is a half-integer path.
+
+**Solve.** $2n_ft=\tfrac12\lambda$, so
+
+$$
+t=\frac{\lambda}{4n_f}=\frac{550}{4(1.38)}=99.6\ \mathrm{nm}.
+$$
+
+**Check.** The round trip is half a film wavelength ($550/1.38=399$ nm; $2t=199$ nm). Red and blue are slightly out of condition, so a little of each still reflects. That's why coated lenses look purple.
+
+## Example 3: a draining soap film
+
+*A vertical soap film ($n=1.33$) drains until its top becomes black in reflected light, just before it bursts. Why black? Where the film is 320 nm thick, which visible wavelengths reflect strongly?*
+
+**Solve.** At the front, air to water is a flip. At the back, water to air is not. One flip. When $t\to0$ there is no path difference, only the flip, so the two reflections cancel at *every* wavelength: black. At 320 nm, bright reflection needs $2n_ft=(m+\tfrac12)\lambda$ with $2n_ft=851$ nm:
+
+$$
+\lambda=\frac{851}{m+\frac12}=1700,\ 567,\ 340\ \mathrm{nm}.
+$$
+
+Only 567 nm is visible, so this part of the film looks yellow-green.
+
+## Common mistakes
+
+- **Forgetting the flips**, or assuming there is always exactly one. Compare the two indices at *each* surface.
+- **Using $t$ instead of $2t$.** The light goes down and back.
+- **Using $\lambda$ inside the film twice.** Either write $2t=m\lambda_f$ or $2n_ft=m\lambda$, not a mixture.
+- **Leaving $d$ as lines per mm.** Invert first: 600 lines/mm means $d=1.67\ \mathrm{\mu m}$.
+
+## Recap
+
+Grating: $d\sin\theta=m\lambda$, $d=1/N$, highest order $m\le d/\lambda$. Film: extra path $2n_ft$; one flip swaps the bright and dark conditions; a flip happens going to a larger index.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: gratings-and-thin-films-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A grating has 300 lines per mm. What is the slit spacing $d$ in m?'
+answer: 3.33e-6
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Spacing is one over the number of lines per metre.'
+explanation: '$d=\dfrac{1.00\times10^{-3}\ \mathrm m}{300}=3.33\times10^{-6}$ m.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Light of 589 nm falls on a grating with 638 lines/mm. At what angle in degrees is the first-order maximum?'
+answer: 22.1
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$\sin\theta=m\lambda N$ with $N$ in lines per metre.'
+explanation: '$\sin\theta=\lambda N=(589\times10^{-9})(6.38\times10^5)=0.3758$, so $\theta=22.1^\circ$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A spectral line appears at $52.0^\circ$ in second order with a 600 lines/mm grating. What is its wavelength, in nm?'
+answer: 657
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: '$\lambda=d\sin\theta/m$.'
+explanation: '$d=1/(6.00\times10^5)=1.667\times10^{-6}$ m. $\lambda=\dfrac{(1.667\times10^{-6})\sin52.0^\circ}{2}=6.57\times10^{-7}$ m $=657$ nm, the red line of hydrogen.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A grating is replaced by another with the same spacing $d$ but twice as many slits. The maxima on a distant screen become'
+options:
+  - id: a
+    text: 'wider and brighter, at the same angles.'
+    feedback: 'More slits make cancellation more complete just off a maximum, so the lines narrow.'
+  - id: b
+    text: 'twice as far apart.'
+    feedback: 'The angles depend only on $d$ and $\lambda$, and neither has changed.'
+  - id: c
+    text: 'narrower and brighter, at the same angles.'
+    feedback: 'Correct.'
+  - id: d
+    text: 'half as far apart.'
+    feedback: 'The angles depend only on $d$ and $\lambda$, and neither has changed.'
+answer: c
+hint: 'What sets the angle, and what sets the width?'
+explanation: 'Angles follow from $d\sin\theta=m\lambda$, which doesn''t involve the number of slits. More slits means a smaller angular step already gives total cancellation, so the lines are narrower, and more light makes them brighter.'
+```
+```mcf-question
+id: p5
+type: matching
+prompt: 'Match each film to the number of reflections that are flipped, for light coming from the air above.'
+premises:
+  - id: p1
+    text: 'Oil ($n=1.45$) floating on water ($n=1.33$)'
+  - id: p2
+    text: 'Oil ($n=1.25$) floating on water ($n=1.33$)'
+  - id: p3
+    text: 'A thin layer of air ($n=1.00$) between two glass plates, light coming through the upper plate'
+responses:
+  - id: r1
+    text: 'Two: at both surfaces'
+  - id: r2
+    text: 'One: at the bottom surface only'
+  - id: r3
+    text: 'One: at the top surface only'
+answer:
+  p1: r3
+  p2: r1
+  p3: r2
+scoring: partial
+hint: 'A flip happens when the light reflects from a larger index.'
+explanation: 'Oil on water: air to 1.45 is up (flip), 1.45 to 1.33 is down (no flip). The lighter oil: $1.00\to1.25$ up and $1.25\to1.33$ up, two flips. Air gap: glass to air is down (no flip), and air to glass is up (flip).'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'What is the thinnest soap film ($n=1.33$) in air that strongly reflects light of 525 nm? Answer in nm.'
+answer: 98.7
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'How many flips? Then use the bright condition with $m=0$.'
+explanation: 'One flip (front surface only), so bright means $2n_ft=\tfrac12\lambda$. $t=525/(4\times1.33)=98.7$ nm.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Oil ($n=1.46$) lies on glass ($n=1.62$). What is the smallest nonzero thickness, in nm, for which reflected 628 nm light is brightest?'
+answer: 215
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'Two flips.'
+explanation: 'Air to oil and oil to glass are both flips, so they cancel. Bright: $2n_ft=\lambda$, $t=628/(2\times1.46)=215$ nm.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: gratings-and-thin-films-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'How many orders on one side of the centre (not counting $m=0$) can a 350 lines/mm grating produce with 532 nm light?'
+answer: 5
+tolerance:
+  relative: 0.02
+hint: '$m\le d/\lambda$.'
+explanation: '$d=2857$ nm and $d/\lambda=2857/532=5.37$, so the highest order is 5.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A coating of $n=1.70$ is put on glass of $n=1.50$ with thickness $\lambda/(4n_f)$. At wavelength $\lambda$, reflection is'
+options:
+  - id: a
+    text: 'increased.'
+    feedback: 'Correct: there is only one flip, so a half-wave round trip puts the two reflections in step.'
+  - id: b
+    text: 'unchanged.'
+    feedback: 'Two reflections now interfere, so it does change.'
+  - id: c
+    text: 'reduced to a minimum.'
+    feedback: 'That is right only when the coating''s index is between those of air and glass.'
+  - id: d
+    text: 'zero for all colours.'
+    feedback: 'A quarter-wave layer is matched to one wavelength only.'
+answer: a
+hint: 'Count flips: $1.00\to1.70\to1.50$.'
+explanation: 'Top: flip. Bottom ($1.70\to1.50$): no flip. The round trip adds half a wave, and the single flip another half: together a whole wave, so the reflections add.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'An antireflection coating ($n=1.36$) on glass ($n=1.55$) must cancel reflected light of 500 nm. Find the minimum thickness in nm.'
+answer: 91.9
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'Two flips; the round trip must be half a film wavelength.'
+explanation: '$2n_ft=\tfrac12\lambda$, so $t=500/(4\times1.36)=91.9$ nm.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'For a 500 lines/mm grating, what is the angular separation, in degrees, between the first-order maxima of 430 nm and 650 nm?'
+answer: 6.55
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'Find both angles, then subtract.'
+explanation: '$\sin\theta_1=0.215$ gives $12.42^\circ$ and $\sin\theta_2=0.325$ gives $18.97^\circ$. The separation is $6.55^\circ$.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Two flat glass plates touch at one edge and are held apart by a wire at the other. In reflected light of 580 nm, a dark band lies along the touching edge, and the wire sits exactly on the 80th dark band counted **after** that one. What is the wire''s diameter in µm?'
+answer: 23.2
+unit: 'µm'
+tolerance:
+  relative: 0.015
+hint: 'Air wedge: one flip. Dark at $2t=m\lambda$.'
+explanation: 'One flip, so dark bands are at $2t=m\lambda$, with $m=0$ at the touching edge. $t=80(580\ \mathrm{nm})/2=2.32\times10^4$ nm $=23.2$ µm.'
+```
+
+:::mcf-end

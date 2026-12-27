@@ -1,0 +1,347 @@
+---
+id: reflection-and-refraction
+title: 'Reflection, refraction and total internal reflection'
+description: 'The ray model, the law of reflection, Snell''s law, apparent depth, critical angle, fibres and dispersion.'
+estimated_duration: PT70M
+learning_outcomes:
+  - id: ray-laws
+    statement: 'Apply the law of reflection and Snell''s law with angles measured from the normal.'
+  - id: tir
+    statement: 'Decide when light is totally internally reflected and find the critical angle.'
+completion:
+  all:
+    - activity: reflection-and-refraction-notes
+      requirement: viewed
+    - activity: reflection-and-refraction-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: reflection-and-refraction-notes
+title: 'Light at a boundary'
+:::
+
+# Light at a boundary
+
+Put a straw in a glass of water and it looks broken at the surface. The straw is fine. What changed is the direction of the light that left it. This lesson gives the two rules that say where light goes when it meets a surface. Every mirror, lens and optical fibre is built from them.
+
+## The ray model
+
+We draw light as straight lines called **rays** that show the direction energy travels. This works when the openings and objects are much larger than the wavelength of light (about 0.0005 mm). When they aren't, light spreads and interferes, and we need the wave model of the next chapter.
+
+You see a point when rays leaving it in many directions enter your eye. Your brain traces those rays back along straight lines and places the object where they meet. It has no way to know that a ray was bent on the way. All of image formation follows from this one habit.
+
+## Reflection
+
+![A ray hits a horizontal mirror. The incident and reflected rays make equal angles with a dashed normal line.](asset:reflection-law)
+
+At a smooth surface the reflected ray lies in the plane of the incident ray and the **normal** (the line perpendicular to the surface), and
+
+$$
+\theta_r=\theta_i ,
+$$
+
+with both angles measured **from the normal**, not from the surface.
+
+A flat mirror sends rays from an object into your eye as if they came from a point the same distance behind the mirror. No light is actually there, so this is a **virtual image**. Light passes through a **real image**, which you can catch on a screen.
+
+![Two rays from an object reflect from a vertical mirror into an eye. Dashed extensions meet at a virtual image behind the mirror, as far behind as the object is in front.](asset:plane-mirror-image)
+
+## Refraction
+
+Light travels at speed $v$ in a transparent material, slower than its vacuum speed $c$. The **index of refraction** is
+
+$$
+n=\frac{c}{v}\ge 1 .
+$$
+
+Typical values: air 1.0003 (we use 1.00), water 1.33, crown glass 1.52, diamond 2.42. When a ray crosses from index $n_1$ to index $n_2$, **Snell's law** holds:
+
+$$
+n_1\sin\theta_1=n_2\sin\theta_2 .
+$$
+
+![A ray in air meets a glass surface. Inside the glass it makes a smaller angle with the normal than it did in air.](asset:refraction-snell)
+
+**Why it is true.** Think of a wide beam as a row of wavefronts hitting the surface at an angle. The edge that enters first slows first, so the front pivots, like a cart whose right wheels hit sand. In time $t$ one end of a front travels $v_1t$ in medium 1 while the other travels $v_2t$ in medium 2. Both ends sweep the same length $D$ of surface, so $\sin\theta_1=v_1t/D$ and $\sin\theta_2=v_2t/D$. Dividing gives $\sin\theta_1/\sin\theta_2=v_1/v_2=n_2/n_1$.
+
+Read the law in words: *the larger index has the smaller angle.* Going into a slower medium, light bends toward the normal. Going out, it bends away. The frequency stays the same (as many crests leave the surface each second as arrive), so the wavelength inside a material shrinks: $\lambda_n=\lambda_0/n$.
+
+## Example 1: through a window
+
+*A ray hits a flat pane of glass ($n=1.52$) at $40.0^\circ$ from the normal. The pane is 6.00 mm thick. Find the angle inside, the angle on leaving, and the sideways shift of the ray.*
+
+**Plan.** Snell's law twice, then a triangle inside the glass.
+
+**Solve.** Inside: $\sin\theta_2=\sin40.0^\circ/1.52=0.4229$, so $\theta_2=25.0^\circ$. On leaving, the ray meets the second face at $25.0^\circ$ and Snell's law runs backwards: it leaves at $40.0^\circ$, parallel to its original direction. Inside, the path length is $t/\cos\theta_2=6.00/0.9062=6.62$ mm. The ray turned through $40.0^\circ-25.0^\circ=15.0^\circ$, so its sideways shift is
+
+$$
+d=\frac{t}{\cos\theta_2}\sin(\theta_1-\theta_2)=6.62\sin15.0^\circ=1.71\ \mathrm{mm}.
+$$
+
+**Check.** At $\theta_1=0$ the shift is zero, as it should be. And if $n=1$ there is no glass and again no shift.
+
+## Apparent depth
+
+![Two rays from a coin at the bottom of water bend away from the normal at the surface. Dashed extensions meet above the coin at a shallower apparent position.](asset:apparent-depth)
+
+Look straight down at a coin at depth $s$. For rays close to the normal the angles are small, so $\sin\theta\approx\tan\theta$. A ray that reaches the surface a distance $x$ from the point above the coin has $\tan\theta_1=x/s$ in the water, and seems to come from depth $s'$ with $\tan\theta_2=x/s'$ in air. Snell's law $n_1x/s=n_2x/s'$ gives
+
+$$
+s'=\frac{n_2}{n_1}\,s .
+$$
+
+A pool 2.00 m deep looks $2.00/1.33=1.50$ m deep. This is worth remembering before you step in.
+
+## Total internal reflection
+
+![Three rays inside glass heading for air. At a small angle the ray escapes, at the critical angle it grazes the surface, and at a larger angle it is totally reflected.](asset:total-internal-reflection)
+
+Going from larger to smaller index, the refracted ray bends away from the normal. At the **critical angle** it leaves at $90^\circ$:
+
+$$
+\sin\theta_c=\frac{n_2}{n_1}\qquad(n_1>n_2).
+$$
+
+Beyond $\theta_c$, Snell's law would need $\sin\theta_2>1$. There is no such angle, so no light gets out: it is all reflected. Two conditions are required, and forgetting the first is a classic error:
+
+1. the light is *in the medium with the larger index*, heading for the smaller;
+2. its angle from the normal is larger than $\theta_c$.
+
+## Example 2: which rays does a fibre keep?
+
+![A ray enters the end of a fibre at angle theta a from the axis and zigzags along the core by total internal reflection.](asset:optical-fibre)
+
+*A fibre has core index $n_1=1.48$ and cladding index $n_2=1.44$. What is the largest entry angle $\theta_a$ from the axis, in air, for which light is trapped?*
+
+**Plan.** Work backwards: the trapped ray must hit the side wall at $\theta_c$ or more. Geometry connects that angle with the angle at the entry face, and Snell's law takes us out to the air.
+
+**Solve.** At the wall, $\sin\theta_c=1.44/1.48=0.9730$, so $\theta_c=76.7^\circ$. The normal of the wall is perpendicular to the axis, so just inside the end face the ray makes at most $90^\circ-76.7^\circ=13.3^\circ$ with the axis. At the face:
+
+$$
+\sin\theta_a=1.48\sin13.3^\circ=0.342,\qquad\theta_a=20.0^\circ .
+$$
+
+**In symbols:** $\sin\theta_a=n_1\cos\theta_c=\sqrt{n_1^2-n_2^2}$. **Check:** if $n_2\to n_1$ there is no boundary and $\theta_a\to0$: nothing is trapped.
+
+## Dispersion
+
+The index depends slightly on wavelength. In most glass it is larger for violet than for red (for one crown glass, 1.532 and 1.514). Violet therefore bends more, and a prism spreads white light into a spectrum. Rainbows work the same way in raindrops. The effect is small, about 1%, but it is why simple lenses show coloured edges.
+
+## Common mistakes
+
+- **Measuring from the surface.** If a problem says "at $25^\circ$ to the surface", the angle for Snell's law is $65^\circ$.
+- **Total internal reflection from air into glass.** It can't happen. If your calculator gives an error for $\sin^{-1}$, first check which side the light is on.
+- **Swapping the depth formula.** From above water, things look shallower, not deeper. Test your answer against that.
+
+## Recap
+
+- $\theta_r=\theta_i$; $n_1\sin\theta_1=n_2\sin\theta_2$; angles from the normal.
+- $n=c/v$, frequency unchanged, $\lambda_n=\lambda_0/n$.
+- $s'=(n_2/n_1)s$ for near-normal viewing.
+- $\sin\theta_c=n_2/n_1$, only going to the smaller index.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: reflection-and-refraction-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Light travels in water with index 1.33. What is its speed there, in m/s?'
+answer: 2.26e+8
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$n=c/v$.'
+explanation: '$v=c/n=(3.00\times10^{8})/1.33=2.26\times10^{8}$ m/s. It is less than $c$, as it must be.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A ray in air hits a flat water surface ($n=1.33$) at $45.0^\circ$ from the normal. Find the angle of refraction in degrees.'
+answer: 32.1
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'The larger index has the smaller angle.'
+explanation: '$\sin\theta_2=\sin45.0^\circ/1.33=0.7071/1.33=0.5317$, so $\theta_2=32.1^\circ$. It is less than $45^\circ$ because water has the larger index.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A laser beam in air strikes a glass block at $30^\circ$ **to the surface**. The glass has $n=1.50$. What is the angle of refraction from the normal?'
+options:
+  - id: a
+    text: '$35.3^\circ$'
+    feedback: 'Correct: the angle of incidence is $60^\circ$.'
+  - id: b
+    text: '$19.5^\circ$'
+    feedback: 'You put $30^\circ$ into Snell''s law, but that angle is measured from the surface.'
+  - id: c
+    text: '$54.7^\circ$'
+    feedback: 'That is the angle from the surface inside the glass, not from the normal.'
+  - id: d
+    text: '$48.6^\circ$'
+    feedback: 'You used $30^\circ$ and also swapped the two indices.'
+answer: a
+hint: 'Draw the normal and find the angle from it first.'
+explanation: 'The angle of incidence is $90^\circ-30^\circ=60^\circ$. Then $\sin\theta_2=\sin60^\circ/1.50=0.5774$ and $\theta_2=35.3^\circ$.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the critical angle, in degrees, for diamond ($n=2.42$) surrounded by air.'
+answer: 24.4
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'The refracted ray would leave at $90^\circ$.'
+explanation: '$\sin\theta_c=1.00/2.42=0.4132$, so $\theta_c=24.4^\circ$. It is small, so most light that enters a cut diamond is reflected several times before it finds a way out. That is the sparkle.'
+```
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'For which of these can light undergo total internal reflection at the boundary?'
+options:
+  - id: a
+    text: 'From diamond ($2.42$) toward glass ($1.52$)'
+  - id: b
+    text: 'From glass ($1.52$) toward water ($1.33$)'
+  - id: c
+    text: 'From water toward glass ($1.52$)'
+  - id: d
+    text: 'From air toward glass ($1.52$)'
+  - id: e
+    text: 'From water ($1.33$) toward air ($1.00$)'
+answer: [a, b, e]
+scoring: partial
+hint: 'Compare the indices on the two sides. Which one must be larger?'
+explanation: 'The light must start in the medium with the larger index: water to air, glass to water, and diamond to glass qualify. From a smaller to a larger index the ray bends toward the normal, so there is always a refracted ray.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Someone looks straight down into a pond ($n=1.33$) and judges a fish to be 1.35 m below the surface. How deep is the fish really, in m?'
+answer: 1.80
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: '1.35 m is the apparent depth. Is the real depth larger or smaller?'
+explanation: '$s''=s/1.33$, so $s=1.33(1.35)=1.80$ m. The fish is deeper than it looks.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Light has wavelength 650 nm in vacuum. What is its wavelength, in nm, in water with $n=1.33$?'
+answer: 489
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'The frequency does not change, but the speed does.'
+explanation: '$\lambda_n=\lambda_0/n=650/1.33=489$ nm. The light still looks the same colour to a diver, because the eye''s response depends on frequency (and the light ends up in the same fluid of the eye in either case).'
+```
+```mcf-question
+id: p8
+type: numeric
+prompt: 'A small lamp sits at the bottom of a pool 3.30 m deep ($n=1.33$). Seen from above, light escapes only through a bright circle on the surface. Find the **radius** of the circle in m.'
+answer: 3.76
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Rays that hit the surface beyond the critical angle are totally reflected. What is the horizontal distance to that point?'
+explanation: '$\sin\theta_c=1/1.33=0.7519$ gives $\theta_c=48.8^\circ$. The edge of the circle is where a ray from the lamp arrives at $\theta_c$: $r=h\tan\theta_c=3.30\tan48.8^\circ=3.30(1.140)=3.76$ m.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: reflection-and-refraction-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A ray goes from air into a clear liquid. The angle of incidence is $52.0^\circ$ and the angle of refraction is $34.8^\circ$. What is the liquid''s index of refraction?'
+answer: 1.38
+tolerance:
+  relative: 0.02
+hint: 'Solve Snell''s law for $n_2$ with $n_1=1.00$.'
+explanation: '$n_2=\sin52.0^\circ/\sin34.8^\circ=0.7880/0.5707=1.38$.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Light passes from air through a parallel-sided glass plate and back into air. Compared with the incoming ray, the outgoing ray is'
+options:
+  - id: a
+    text: 'along exactly the same line.'
+    feedback: 'The direction is the same, but the ray travelled at a different angle inside, so it comes out displaced.'
+  - id: b
+    text: 'bent by twice the angle change at the first face.'
+    feedback: 'The two faces bend the ray in opposite senses.'
+  - id: c
+    text: 'bent away from the normal by the critical angle.'
+    feedback: 'The critical angle has no role here, because the ray inside always has an angle below it.'
+  - id: d
+    text: 'parallel to it but shifted sideways.'
+    feedback: 'Correct: the second refraction undoes the bend of the first.'
+answer: d
+hint: 'Apply Snell''s law at both faces with the same inside angle.'
+explanation: '$\sin\theta_1=n\sin\theta_2$ at entry and $n\sin\theta_2=\sin\theta_3$ at exit, so $\theta_3=\theta_1$. The ray is displaced because its path inside was tilted differently.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Light travels in glass ($n=1.52$) that is covered with water ($n=1.33$). What is the critical angle in degrees?'
+answer: 61.0
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$\sin\theta_c=n_2/n_1$ with $n_1$ on the light''s side.'
+explanation: '$\sin\theta_c=1.33/1.52=0.8750$, so $\theta_c=61.0^\circ$. That is larger than the $41.1^\circ$ for glass to air: water makes it easier for light to escape.'
+```
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A ray inside a glass prism ($n=1.50$) hits a face at $45^\circ$ from the normal. Outside is air. What happens?'
+options:
+  - id: a
+    text: 'It leaves along the surface.'
+    feedback: 'That happens exactly at the critical angle, $41.8^\circ$, not at $45^\circ$.'
+  - id: b
+    text: 'It leaves at $45^\circ$ from the normal.'
+    feedback: 'Snell''s law requires a change of angle unless the indices are equal.'
+  - id: c
+    text: 'It leaves at $28^\circ$ from the normal.'
+    feedback: 'That would be the angle for light going the other way, from air into glass.'
+  - id: d
+    text: 'It is totally internally reflected.'
+    feedback: 'Correct: $45^\circ$ is more than the critical angle of $41.8^\circ$.'
+answer: d
+hint: 'Try Snell''s law and see whether $\sin\theta_2$ is possible.'
+explanation: '$1.50\sin45^\circ=1.06>1$, so no refracted ray exists. Equivalently $\theta_c=\sin^{-1}(1/1.50)=41.8^\circ<45^\circ$. This is how binocular prisms reflect light without a metal coating.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A beam containing red ($n=1.514$) and violet ($n=1.532$) light enters a flat glass surface from air at $70.0^\circ$ from the normal. Find the angle between the two refracted rays, in degrees (two significant figures).'
+answer: 0.535
+unit: 'deg'
+tolerance:
+  relative: 0.04
+hint: 'Find each refracted angle to at least two decimal places before subtracting.'
+explanation: 'Red: $\sin\theta=0.93969/1.514=0.62067$, $\theta=38.37^\circ$. Violet: $0.93969/1.532=0.61337$, $\theta=37.83^\circ$. The difference is $0.535^\circ$ (0.53 or 0.54 to two figures), with violet closer to the normal.'
+```
+
+:::mcf-end

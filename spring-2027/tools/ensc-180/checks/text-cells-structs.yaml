@@ -1,0 +1,18 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+questions:
+  cell-class: prompt
+  char-code: prompt
+  brace-paren: 'd={10,20,30}; assert(d{2}+10==30); e=0; try, d(2)+10; catch, e=e+1; end; try, sum(d(1:2)); catch, e=e+1; end; assert(e==2); assert(iscell(d(3)))'
+  struct-collect: prompt
+  split-sum: prompt
+  build-name: prompt
+  count-char: prompt
+  plus-char: 'assert(''5''+1==54)'
+  struct-update: 'robot.pos=[2 3]; robot.pos(1)=robot.pos(1)+1; assert(isequal(robot.pos,[3 3]))'

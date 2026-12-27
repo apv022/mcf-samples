@@ -1,0 +1,198 @@
+---
+id: electric-field-review
+title: 'Chapter review: electric charge and field'
+description: 'Mixed exam-style problems on Coulomb''s law, fields, integration and motion.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: practice
+id: electric-field-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Two small spheres, each with $+0.300\ \mathrm{\mu C}$, are 0.150 m apart. Find the force between them in N.'
+answer: 0.0360
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Coulomb''s law.'
+explanation: '$F=(8.99\times10^9)(3.00\times10^{-7})^2/(0.150)^2=(8.091\times10^{-4})/0.0225=0.0360$ N, repulsive.'
+```
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'Sphere A ($+Q$) and sphere B (neutral) are identical conductors. The force between A and a third charge C is $F$. A is touched to B, then B is removed far away. The force between A and C, at the same distance, is now'
+options:
+  - id: a
+    text: '$F/4$.'
+    feedback: 'Only one of the two charges in Coulomb''s law was halved.'
+  - id: b
+    text: '$F/2$.'
+    feedback: 'Correct: A keeps half its charge.'
+  - id: c
+    text: '0.'
+    feedback: 'A still has charge $Q/2$.'
+  - id: d
+    text: '$F$.'
+    feedback: 'A shared its charge with B.'
+answer: b
+hint: 'How much charge does A have after touching B?'
+explanation: 'Identical conductors share charge equally, so A has $Q/2$, and $F\propto q_Aq_C$ halves.'
+```
+```mcf-question
+id: r3
+type: numeric
+prompt: 'At three corners of a square of side 0.200 m sit $+0.500\ \mathrm{\mu C}$, $-0.500\ \mathrm{\mu C}$ and $+0.500\ \mathrm{\mu C}$, with the negative charge at the corner between the two positive ones. What is the size of the net force on the **negative** charge, in N?'
+answer: 0.0795
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Two equal attractions at right angles.'
+explanation: 'Each pull is $(8.99\times10^9)(2.50\times10^{-13})/0.0400=0.0562$ N. They are perpendicular: $F=\sqrt2(0.0562)=0.0795$ N along the diagonal, into the square.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'Point P is at $(0,\,0.0300\ \mathrm m)$. $+15.0$ nC is at the origin. Find $E$ at P in N/C.'
+answer: 150000
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'A single point charge.'
+explanation: '$E=(8.99\times10^9)(1.50\times10^{-8})/(9.00\times10^{-4})=1.50\times10^5$ N/C, along $+y$.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: '$+5.00$ nC at $x=0$ and $+9.60$ nC at $x=0.408$ m. At what $x$ between them is $E=0$, in m?'
+answer: 0.171
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: '$\sqrt{5.00}/x=\sqrt{9.60}/(0.408-x)$.'
+explanation: '$x=0.408\cdot\dfrac{2.236}{2.236+3.098}=0.171$ m, nearer the smaller charge.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'Two equal charges of $+2.00$ nC sit at $(\pm0.0600\ \mathrm m,0)$. Find the field at $(0,\,0.0800\ \mathrm m)$ in N/C.'
+answer: 2880
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '6-8-10 triangle.'
+explanation: 'Each field is $17.98/0.0100=1798$ N/C. The $y$ parts add: $2(1798)(0.800)=2.88\times10^3$ N/C along $+y$.'
+```
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: 'For the same two positions, one charge is changed to $-2.00$ nC (the right one). The field at $(0,\,0.0800\ \mathrm m)$ is now'
+options:
+  - id: a
+    text: '2158 N/C along $-x$'
+    feedback: 'The field points away from the positive charge (left) and toward the negative one (right).'
+  - id: b
+    text: '2877 N/C along $+y$'
+    feedback: 'That''s for two equal positive charges.'
+  - id: c
+    text: 'zero'
+    feedback: 'The two charges are opposite, but their fields at this point don''t cancel.'
+  - id: d
+    text: '2158 N/C along $+x$'
+    feedback: 'Correct: the vertical parts cancel and the horizontal parts add.'
+answer: d
+hint: 'Which components cancel this time?'
+explanation: 'Each field is 1798 N/C. Vertical parts are opposite and cancel. Horizontal: $2(1798)(0.600)=2158$ N/C from the positive toward the negative side, $+x$.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'A uniform rod of length 0.300 m has charge $+9.00$ nC. Find the field on its axis 0.150 m beyond its end, in N/C.'
+answer: 1200
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$E=kQ/[a(a+L)]$ with $a=0.150$ m.'
+explanation: '$E=80.91/[(0.150)(0.450)]=80.91/0.0675=1.20\times10^3$ N/C.'
+```
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: 'A thin rod with uniform positive charge is bent into a **quarter** circle of radius $R$ between angles $0$ and $90^\circ$. The size of the field at the centre is'
+options:
+  - id: a
+    text: '$\sqrt2\,k\lambda/R$'
+    feedback: 'Correct: each component is $k\lambda/R$.'
+  - id: b
+    text: '$\pi k\lambda/(2R)$'
+    feedback: 'That adds the sizes without regard to direction.'
+  - id: c
+    text: '$2k\lambda/R$'
+    feedback: 'That''s a semicircle.'
+  - id: d
+    text: '$k\lambda/R$'
+    feedback: 'That''s just one component.'
+answer: a
+hint: 'Integrate $\cos\theta$ and $\sin\theta$ separately from $0$ to $\pi/2$.'
+explanation: '$E_x=\frac{k\lambda}R\int_0^{\pi/2}\cos\theta\,d\theta=\frac{k\lambda}R$, and the same for $E_y$. Together $\sqrt2k\lambda/R$, pointing away from the arc''s midpoint.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'A plastic bead with $+4.00\ \mathrm{\mu C}$ floats at rest above a large horizontal sheet with $\sigma=+8.85\times10^{-8}\ \mathrm{C/m^2}$. What is its mass, in g?'
+answer: 2.04
+unit: 'g'
+tolerance:
+  relative: 0.02
+hint: '$E=\sigma/2\varepsilon_0$; balance with gravity.'
+explanation: '$E=(8.85\times10^{-8})/(2\times8.85\times10^{-12})=5.00\times10^3$ N/C. $m=qE/g=(4.00\times10^{-6})(5.00\times10^3)/9.81=2.04\times10^{-3}$ kg $=2.04$ g.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'An electron enters midway between two horizontal plates 1.00 cm apart, moving parallel to them, where $E=5.80\times10^3$ N/C. How long before it hits a plate, in s (assume long plates)?'
+answer: 3.13e-9
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: 'It has 0.500 cm to fall. Horizontal speed doesn''t matter.'
+explanation: '$a=eE/m=1.019\times10^{15}\ \mathrm{m/s^2}$. $t=\sqrt{2(0.00500)/(1.019\times10^{15})}=3.13\times10^{-9}$ s.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A model dipole has charges $\pm3.0$ nC a distance 1.5 cm apart in a field of 1200 N/C. How much energy is released, in J, when it swings from $90^\circ$ to $0^\circ$ (two significant figures)?'
+answer: 5.4e-8
+unit: 'J'
+tolerance:
+  relative: 0.03
+hint: '$U=-pE\cos\theta$.'
+explanation: '$p=(3.0\times10^{-9})(0.015)=4.5\times10^{-11}$ C·m. $\Delta U=-pE-0=-5.4\times10^{-8}$ J, so $5.4\times10^{-8}$ J is released.'
+```
+```mcf-question
+id: r13
+type: multiple_select
+prompt: 'Which statements about electric field lines are correct?'
+options:
+  - id: a
+    text: 'Their direction gives the direction of force on a positive charge.'
+  - id: b
+    text: 'Two lines can cross where two fields overlap.'
+  - id: c
+    text: 'They show the path a proton will follow.'
+  - id: d
+    text: 'They are closer together where the field is stronger.'
+  - id: e
+    text: 'They can begin on positive charge and end at infinity.'
+answer: [a, d, e]
+scoring: partial
+hint: 'Think of the definition of the field at a single point.'
+explanation: 'The field has one direction at each point, so lines can''t cross. They show force, not path. Density shows strength, and a net positive charge has lines that go to infinity.'
+```
+
+:::mcf-end

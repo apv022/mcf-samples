@@ -1,0 +1,9 @@
+id: magnetism
+title: 'Magnetic forces and fields'
+description: 'Forces on moving charges and currents, torque on loops, the Hall effect, and the fields currents produce.'
+lessons:
+  - lessons/01-magnetic-force-on-charges.mcf
+  - lessons/02-currents-torque-hall.mcf
+  - lessons/03-biot-savart.mcf
+  - lessons/04-amperes-law.mcf
+  - lessons/05-magnetism-review.mcf

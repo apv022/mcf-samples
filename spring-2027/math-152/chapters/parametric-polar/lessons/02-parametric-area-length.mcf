@@ -1,0 +1,202 @@
+---
+id: parametric-area-length
+title: "Areas and lengths of parametric curves"
+description: "Change of variables gives area, and Pythagoras over time gives distance travelled."
+estimated_duration: PT50M
+learning_outcomes:
+  - id: parametric-measure
+    statement: "Compute areas, arc lengths and distances travelled for parametric curves."
+completion:
+  all:
+    - activity: paramlen-notes
+      requirement: viewed
+    - activity: paramlen-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: paramlen-notes
+title: "Measuring a path"
+:::
+
+## Length
+
+In a short time $dt$ the point moves $x'(t)\,dt$ across and $y'(t)\,dt$ up. By Pythagoras it moves the distance
+$$ds=\sqrt{x'(t)^2+y'(t)^2}\,dt=(\text{speed})\,dt,\qquad L=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt .$$
+With $x=t$ this is the old formula. Strictly, the integral measures **distance travelled**. It equals the length of the curve only if the curve is traced once.
+
+## Area
+
+Start from $\int y\,dx$ and substitute $dx=x'(t)\,dt$:
+$$A=\int_{t_1}^{t_2}y(t)\,x'(t)\,dt .$$
+Take $t_1$ at the **left** end and $t_2$ at the right end, even if $t_1>t_2$. For a closed loop traced once, $\left\lvert\int y\,x'\,dt\right\rvert$ is the enclosed area. The sign shows the direction: positive for clockwise.
+
+## Worked example 1: the cycloid
+
+**Problem.** A wheel of radius $r$ rolls along the ground. A pebble stuck in the tire traces $x=r(t-\sin t)$, $y=r(1-\cos t)$, where $t$ is the angle turned. For one arch ($0\le t\le2\pi$), find how far the pebble travels and the area under the arch.
+
+**Solve (length).** $x'=r(1-\cos t)$ and $y'=r\sin t$, so
+$$x'^2+y'^2=r^2(1-2\cos t+\cos^2t+\sin^2t)=2r^2(1-\cos t)=4r^2\sin^2\tfrac t2 .$$
+On $[0,2\pi]$, $\sin\frac t2\ge0$, so the speed is $2r\sin\frac t2$ and
+$$L=\int_0^{2\pi}2r\sin\frac t2\,dt=-4r\cos\frac t2\Big|_0^{2\pi}=8r .$$
+
+**Solve (area).**
+$$A=\int_0^{2\pi}r^2(1-\cos t)^2\,dt=r^2\int_0^{2\pi}\left(1-2\cos t+\frac{1+\cos2t}2\right)dt=3\pi r^2 .$$
+
+**Check.** The arch is $2\pi r\approx6.28r$ wide, so the path of length $8r$ is longer than the straight line ✓. The area $9.42r^2$ is less than that of the box $2\pi r\cdot2r=12.6r^2$ ✓.
+
+## Worked example 2: a spiral
+
+**Problem.** Find the length of $x=e^t\cos t$, $y=e^t\sin t$, $0\le t\le\pi$.
+
+**Solve.** $x'=e^t(\cos t-\sin t)$ and $y'=e^t(\sin t+\cos t)$. When you square and add, the cross terms cancel: $x'^2+y'^2=2e^{2t}$. So $L=\int_0^\pi\sqrt2\,e^t\,dt=\sqrt2(e^\pi-1)\approx31.3$.
+
+**Check.** The spiral starts at $(1,0)$ and ends at $(-e^\pi,0)=(-23.1,0)$, a straight distance of 24.1 ✓.
+
+## Worked example 3: the area of a loop
+
+**Problem.** Find the area of the loop of $x=t^2-2$, $y=t^3-4t$ from the last lesson.
+
+**Solve.** The loop is traced for $-2\le t\le2$:
+$$\int_{-2}^2(t^3-4t)(2t)\,dt=4\int_0^2(t^4-4t^2)\,dt=4\left(\frac{32}5-\frac{32}3\right)=-\frac{256}{15}.$$
+The area is $\frac{256}{15}\approx17.1$. The minus sign means counterclockwise.
+
+**Check.** The loop is 4 wide and about 6.2 tall (box area 24.6), and an oval fills roughly 70 to 80 % of its box ✓.
+
+## Surfaces
+
+Rotating the curve about the $x$-axis gives $S=\int2\pi y\,ds=\int_a^b2\pi y(t)\sqrt{x'^2+y'^2}\,dt$, with the same $ds$.
+
+## Common mistakes
+
+- **Tracing twice.** $x=\cos2t$, $y=\sin2t$ for $0\le t\le2\pi$ goes around the unit circle twice, so $\int ds=4\pi$, not $2\pi$.
+- **$\sqrt{\sin^2\frac t2}=\sin\frac t2$** without checking the sign on the interval.
+- **Forgetting $x'(t)$ in the area integral.**
+- **Adding $x'+y'$** instead of using Pythagoras.
+
+## Recap
+
+- $L=\int\sqrt{x'^2+y'^2}\,dt$. $A=\int y\,x'\,dt$, from left to right.
+- Check whether the curve is traced once.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: paramlen-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the length of $x=3t^2$, $y=2t^3$ for $0\le t\le\sqrt3$.'
+answer: 14
+tolerance: {absolute: 0.03}
+hint: '$x''^2+y''^2=36t^2(1+t^2)$.'
+explanation: '$L=\int_0^{\sqrt3}6t\sqrt{1+t^2}\,dt=2(1+t^2)^{3/2}\Big|_0^{\sqrt3}=2(8-1)=14$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Use $x=5\cos t$, $y=3\sin t$ to find the area enclosed by the ellipse, to 2 decimal places.'
+answer: 47.12
+tolerance: {absolute: 0.1}
+hint: 'The integral of $y\,x''$ over a full turn is negative here. Take the absolute value.'
+explanation: '$\int_0^{2\pi}3\sin t(-5\sin t)\,dt=-15\pi$, so the area is $15\pi\approx47.12$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A bead moves with $x=\cos^2t$, $y=\sin^2t$ for $0\le t\le\pi$. How far does it travel? Give 3 decimal places.'
+answer: 2.828
+tolerance: {absolute: 0.005}
+hint: 'It slides along the segment $x+y=1$. How many times?'
+explanation: '$x''=-\sin2t$ and $y''=\sin2t$, so the speed is $\sqrt2\lvert\sin2t\rvert$. $\int_0^\pi\sqrt2\lvert\sin2t\rvert dt=2\sqrt2\approx2.828$. It goes from $(1,0)$ to $(0,1)$ and back, twice the segment''s length $\sqrt2$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the length of $x=\cos t+t\sin t$, $y=\sin t-t\cos t$ for $0\le t\le\pi$, to 3 decimal places.'
+answer: 4.935
+tolerance: {absolute: 0.01}
+hint: 'Several terms cancel: $x''=t\cos t$.'
+explanation: '$x''=t\cos t$ and $y''=t\sin t$, so the speed is $t$ and $L=\frac{\pi^2}2\approx4.935$. This is the path of the end of a string being unwound from a circle.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Find the total length of the star-shaped curve $x=\cos^3t$, $y=\sin^3t$, $0\le t\le2\pi$.'
+answer: 6
+tolerance: {absolute: 0.02}
+hint: 'The speed is $3\lvert\sin t\cos t\rvert$. Use symmetry.'
+explanation: '$4\int_0^{\pi/2}3\sin t\cos t\,dt=12\cdot\frac12=6$. Without the absolute value, the integral over a full turn would be 0.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the area enclosed by $x=\cos^3t$, $y=\sin^3t$, to 3 decimal places.'
+answer: 1.178
+tolerance: {absolute: 0.003}
+hint: 'Four times the first-quadrant area. You need $\int_0^{\pi/2}\sin^4t\cos^2t\,dt=\frac\pi{32}$.'
+explanation: '$4\int_0^{\pi/2}\sin^3t\cdot3\cos^2t\sin t\,dt=12\cdot\frac\pi{32}=\frac{3\pi}8\approx1.178$. The unit circle around it has area $3.14$ ✓.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: paramlen-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the length of $x=t^3$, $y=\frac32t^2$ for $0\le t\le1$, to 3 decimal places.'
+answer: 1.828
+tolerance: {absolute: 0.004}
+explanation: '$\sqrt{9t^4+9t^2}=3t\sqrt{t^2+1}$, so $L=(1+t^2)^{3/2}\Big|_0^1=2\sqrt2-1\approx1.828$. The chord is $\sqrt{1+2.25}=1.803$ ✓.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'The curve $x=3-t^2$, $y=3t-t^3$ makes a loop for $-\sqrt3\le t\le\sqrt3$. Find its area to 2 decimal places.'
+answer: 8.31
+tolerance: {absolute: 0.02}
+explanation: '$\int_{-\sqrt3}^{\sqrt3}(3t-t^3)(-2t)\,dt=-4\int_0^{\sqrt3}(3t^2-t^4)\,dt=-4\left(3\sqrt3-\frac{9\sqrt3}5\right)=-\frac{24\sqrt3}5$. The area is $8.31$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A car drives at a steady 20 m/s. A pebble stuck in a tire moves along a cycloid. What is the pebble''s greatest speed relative to the road, in m/s?'
+answer: 40
+unit: m/s
+tolerance: {absolute: 0.2}
+explanation: 'If the wheel turns at $\omega$ rad/s, the car''s speed is $r\omega=20$. The pebble''s speed is $2r\omega\left\lvert\sin\frac{\omega t}2\right\rvert$, with maximum $2r\omega=40$ m/s at the top of the wheel. At the bottom it is momentarily at rest.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'Which integral gives the length of one full trip around $x=4\cos t$, $y=\sin t$?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^{2\pi}\sqrt{16\sin^2t+\cos^2t}\,dt$', feedback: 'Correct.'}
+  - {id: b, text: '$\displaystyle\int_0^{2\pi}\sqrt{4\sin^2t+\cos^2t}\,dt$', feedback: 'Square the whole derivative: $(-4\sin t)^2=16\sin^2t$.'}
+  - {id: c, text: '$\displaystyle\int_0^{2\pi}(\cos t-4\sin t)\,dt$', feedback: 'Components combine by Pythagoras. This integral is 0.'}
+  - {id: d, text: '$\displaystyle\int_0^{\pi}\sqrt{16\sin^2t+\cos^2t}\,dt$', feedback: 'That is half of the trip.'}
+answer: a
+explanation: '$x''=-4\sin t$ and $y''=\cos t$. The integral has no elementary value. Numerically it is about $17.16$.'
+```
+
+:::mcf-end

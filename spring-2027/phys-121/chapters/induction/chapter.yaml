@@ -1,0 +1,9 @@
+id: induction
+title: 'Induction and time-varying circuits'
+description: 'Faraday''s and Lenz''s laws, motional emf, inductors, oscillations and alternating current.'
+lessons:
+  - lessons/01-faraday-and-lenz.mcf
+  - lessons/02-motional-emf-and-generators.mcf
+  - lessons/03-inductance-and-rl.mcf
+  - lessons/04-oscillations-and-ac.mcf
+  - lessons/05-induction-review.mcf

@@ -1,0 +1,391 @@
+---
+id: necessary-sufficient
+title: 'Conditionals, necessary and sufficient conditions'
+description: 'What "if", "only if", "unless" and "if and only if" say, and how they relate to necessary and sufficient conditions.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: translate-conditionals
+    statement: 'Rewrite sentences with "only if", "unless", "whenever" and "requires" as plain if-then conditionals.'
+  - id: classify-conditions
+    statement: 'Classify one condition as necessary, sufficient, both or neither for another.'
+completion:
+  all:
+    - activity: necessary-sufficient-notes
+      requirement: viewed
+    - activity: necessary-sufficient-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: necessary-sufficient-notes
+title: 'What "if" commits you to'
+:::
+
+# A rule and four cards
+
+A club has a rule: **if a person is drinking beer, then that person is over 18.** You are checking four people. You know one thing about each: the first is drinking beer, the second is drinking juice, the third is 30, the fourth is 16. Whom do you need to find out more about?
+
+Only the first (how old?) and the fourth (what is in the glass?). The juice drinker can be any age, and the 30-year-old can drink anything. The rule is broken by exactly one combination: drinking beer *and* not over 18.
+
+That is the key to conditionals. **"If P then Q" is false in just one case: P is true and Q is false.** To test one, look for that case.
+
+In "if P then Q", P is the **antecedent** and Q the **consequent**.
+
+## Necessary and sufficient
+
+- P is **sufficient** for Q when P is enough: whenever P holds, Q holds. *If P then Q.*
+- P is **necessary** for Q when Q can't hold without it: whenever Q holds, P holds. *If Q then P.*
+
+Being a square is sufficient for having four sides. Having four sides is necessary for being a square, but isn't sufficient, since plenty of four-sided figures are not squares.
+
+![A small circle labelled is a square lies inside a larger circle labelled has four sides. The inner condition is sufficient for the outer, and the outer is necessary for the inner](asset:circles-conditional)
+
+One conditional gives both facts. In "if P then Q", **P is sufficient for Q, and Q is necessary for P.** Picture the inner circle as sufficient for being in the outer one.
+
+| Relation of P to Q | Example (P; Q) |
+|---|---|
+| sufficient, not necessary | being a cat; being an animal |
+| necessary, not sufficient | having a ticket; winning the raffle |
+| both | being an even whole number; being a whole number divisible by 2 |
+| neither | being tall; being good at chess |
+
+"P is both necessary and sufficient for Q" is written **"P if and only if Q"**, or *P iff Q*. Good definitions usually have this form.
+
+A **necessary condition isn't a cause**, and neither is a sufficient one. Smoke may be sufficient for concluding that there is a fire, but it doesn't bring the fire about. These words describe what goes with what, and in which direction.
+
+## Translating ordinary sentences
+
+| Ordinary sentence | Conditional |
+|---|---|
+| Q if P. | If P, then Q. |
+| P **only if** Q. | If P, then Q. |
+| Whenever P, Q. All P are Q. | If P, then Q. |
+| P **requires** Q. Q is needed for P. | If P, then Q. |
+| Q **unless** P. | If not P, then Q. |
+| P if and only if Q. | If P then Q, **and** if Q then P. |
+
+Two of these cause most of the trouble.
+
+**"Only if."** "You can enter **only if** you have a ticket" does *not* say that a ticket gets you in. It says that without one you can't enter: *if you can enter, you have a ticket*. What comes after "only if" is the **necessary** condition, the consequent. (The club may still turn away ticket-holders in muddy boots.)
+
+**"Unless."** "The alarm will ring unless you enter the code" says: *if you don't enter the code, the alarm will ring*. Replace "unless" with "if not". Taken strictly, it leaves open what happens when you *do* enter the code. Often the speaker also means that the alarm then won't ring, but that is a further claim.
+
+## Contrapositive, converse, inverse
+
+Start from *if P then Q*: "If it's a whale, it's a mammal."
+
+| Name | Form | Example | Says the same? |
+|---|---|---|---|
+| Contrapositive | if not Q then not P | If it's not a mammal, it's not a whale. | **yes, always** |
+| Converse | if Q then P | If it's a mammal, it's a whale. | no |
+| Inverse | if not P then not Q | If it's not a whale, it's not a mammal. | no |
+
+The contrapositive says the same because it is broken by the same case: P true with Q false. The converse and the inverse are each other's contrapositives, so they stand or fall together, but neither follows from the original.
+
+## Worked example 1
+
+> You will pass the course only if you submit the final project.
+
+*Is submitting the project sufficient for passing?*
+
+**Plan.** Turn "only if" into "if-then", then look at the direction.
+
+**Solve.** P only if Q is *if P then Q*: if you pass, you submitted the project. So submitting is **necessary** for passing. The sentence doesn't say that submitting is enough.
+
+**Check.** Could someone submit an awful project and fail without making the sentence false? Yes. So it isn't sufficient.
+
+## Worked example 2
+
+> The pump starts if the water is high and the switch is on. It also starts if someone presses the test button.
+
+*Classify "the switch is on" in relation to "the pump starts".*
+
+**Plan.** Test each direction by looking for an exception.
+
+**Solve.** *Sufficient?* Suppose that the switch is on and the water is low, and nobody presses the button. Nothing says that the pump starts. Not sufficient. *Necessary?* Suppose the switch is off and somebody presses the test button. The pump starts. Not necessary. So it is **neither** by itself. It is, however, a *necessary part of a sufficient set*: with high water it is enough, and it can't be dropped from that set.
+
+**Check.** That combination is common in the real world. A lit match is neither necessary nor sufficient for a house fire, but with gas in the air it completes a sufficient set. Keep this in mind for the chapter on causes.
+
+## Common mistakes
+
+- Reading "only if" as "if". Ask: does the sentence promise the result, or just name a requirement?
+- Reading "if" as "if and only if". "If you're late, you'll lose marks" doesn't promise that punctual people keep all theirs.
+- Swapping the two sides and thinking nothing has changed.
+
+## Recap
+
+"If P then Q" fails only when P is true and Q is false. P is sufficient for Q; Q is necessary for P. "Only if" introduces the necessary condition. "Unless" means "if not". The contrapositive is safe. The converse isn't.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: necessary-sufficient-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'For each pair, how does the **first** condition stand to the **second**?'
+premises:
+  - id: p1
+    text: 'being a mother; being a parent'
+  - id: p2
+    text: 'being at least 16; being at least 21'
+  - id: p3
+    text: 'being a triangle; being a flat, closed figure with exactly three straight sides'
+  - id: p4
+    text: 'being Canadian; being a hockey player'
+responses:
+  - id: r1
+    text: 'Necessary but not sufficient'
+  - id: r2
+    text: 'Neither'
+  - id: r3
+    text: 'Sufficient but not necessary'
+  - id: r4
+    text: 'Both necessary and sufficient'
+answer:
+  p1: r3
+  p2: r1
+  p3: r4
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'Ask twice: does the first guarantee the second? Can the second occur without the first?'
+explanation: |-
+  Every mother is a parent, but fathers are parents too: sufficient only. Everyone who is at least 21 is at least 16, but not the reverse: necessary only. The third is the definition of a triangle, so it holds both ways. For the last, some Canadians don't play hockey, and some hockey players aren't Canadian.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"You can log in only if your account is active." Which conditional says the same?'
+options:
+  - id: a
+    text: 'If your account is active, you can log in.'
+    feedback: 'This makes an active account *enough*. You might also need the right password.'
+  - id: b
+    text: 'If you can''t log in, your account isn''t active.'
+    feedback: 'The contrapositive of the wrong conditional.'
+  - id: c
+    text: 'You can log in if and only if your account is active.'
+    feedback: 'This adds a promise that wasn''t made.'
+  - id: d
+    text: 'If you can log in, your account is active.'
+    feedback: 'Right.'
+answer: d
+hint: 'What follows "only if" is the requirement.'
+explanation: |-
+  The sentence names an active account as a requirement: no active account, no login. In if-then form: if you can log in, then your account is active. Its contrapositive is "if your account isn't active, you can't log in".
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"The meeting will go ahead unless the heating fails." Which conditional is the strict reading?'
+options:
+  - id: a
+    text: 'If the heating fails, the meeting will not go ahead.'
+    feedback: 'The speaker may well mean this too, but the strict words don''t say it.'
+  - id: b
+    text: 'If the meeting goes ahead, the heating will not have failed.'
+    feedback: 'This has the same content as the previous option.'
+  - id: c
+    text: 'The heating will fail only if the meeting goes ahead.'
+    feedback: 'This makes the meeting a requirement for the heating''s failing.'
+  - id: d
+    text: 'If the heating does not fail, the meeting will go ahead.'
+    feedback: 'Right.'
+answer: d
+hint: 'Replace "unless" with "if not".'
+explanation: |-
+  "The meeting will go ahead, if the heating does not fail." What happens if it *does* fail isn't strictly stated. If you standardize an argument that needs the stronger reading, write it as a separate claim so that it can be examined.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'Which is the contrapositive of "If the sample is pure, it melts at 80 °C"?'
+options:
+  - id: a
+    text: 'If the sample does not melt at 80 °C, it is not pure.'
+    feedback: 'Right: negate both and swap.'
+  - id: b
+    text: 'If the sample melts at 80 °C, it is pure.'
+    feedback: 'The converse. An impure sample, or another substance, might melt there too.'
+  - id: c
+    text: 'If the sample is not pure, it does not melt at 80 °C.'
+    feedback: 'The inverse.'
+  - id: d
+    text: 'The sample is pure and does not melt at 80 °C.'
+    feedback: 'This describes the one case that makes the original false.'
+answer: a
+hint: 'Swap the two parts *and* negate them.'
+explanation: |-
+  The original is broken only by a pure sample that doesn't melt at 80 °C. "If it doesn't melt at 80 °C, it isn't pure" is broken by just the same sample. That is why a chemist can use a wrong melting point to rule out purity, while a right one doesn't prove it.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: |-
+  A notice reads: "Anyone who breaks a beaker must fill in a form." Which of these people have **broken the rule**, given only what is said? Choose all that apply.
+options:
+  - id: a
+    text: 'Someone who filled in a form without breaking a beaker'
+  - id: b
+    text: 'Someone who neither broke a beaker nor filled in a form'
+  - id: c
+    text: 'Someone who broke a beaker and filled in a form'
+  - id: d
+    text: 'Someone who broke a beaker and filled in no form'
+answer: [d]
+scoring: partial
+hint: '"If P then Q" is broken in only one case.'
+explanation: |-
+  The rule is "if you break a beaker, you fill in a form". Only a broken beaker *without* a form breaks it. Filling in a form for some other reason is allowed: the rule never says that forms are only for broken beakers.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  A scholarship page says: "To be considered, applicants must have a B average." Noor has an A average and concludes, "So I'll be considered." What is the mistake?
+options:
+  - id: a
+    text: 'No mistake: the page promises that B students will be considered'
+    feedback: '"Must have" states a requirement, not a promise.'
+  - id: b
+    text: 'Treating a sufficient condition as necessary'
+    feedback: 'The page states a requirement, which is a necessary condition.'
+  - id: c
+    text: 'Treating a necessary condition as sufficient'
+    feedback: 'Right.'
+  - id: d
+    text: 'Confusing an A average with a B average'
+    feedback: 'Reading "a B average" as "at least a B" is fine here.'
+answer: c
+hint: 'What else might the page require?'
+explanation: |-
+  "Must have" gives a necessary condition: if considered, then at least a B average. There may be a deadline, a form or a residence rule. Noor has turned "if considered then B" into "if B then considered", its converse.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: necessary-sufficient-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Oxygen in the room is, for a candle''s burning there in the ordinary way,...'
+options:
+  - id: a
+    text: 'both necessary and sufficient.'
+    feedback: 'It isn''t enough: the candle must also be lit.'
+  - id: b
+    text: 'neither.'
+    feedback: 'Without oxygen an ordinary candle goes out.'
+  - id: c
+    text: 'necessary but not sufficient.'
+    feedback: 'Right.'
+  - id: d
+    text: 'sufficient but not necessary.'
+    feedback: 'Rooms full of oxygen contain unlit candles.'
+answer: c
+hint: 'Can there be oxygen and no flame? Flame and no oxygen?'
+explanation: 'No oxygen, no ordinary flame: necessary. Plenty of oxygen and an unlit candle: not sufficient.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"Only members may vote. Dana voted, and the rule was followed. So Dana is a member." Is the argument valid?'
+options:
+  - id: a
+    text: 'No: Dana might have voted by mistake.'
+    feedback: 'We were told that the rule was followed.'
+  - id: b
+    text: 'Yes: "only members may vote" means that whoever votes within the rules is a member.'
+    feedback: 'Right.'
+  - id: c
+    text: 'It depends on whether all members voted.'
+    feedback: 'The rule says nothing about that, and the argument doesn''t need it.'
+  - id: d
+    text: 'No: "only members may vote" means that members may vote, and Dana might be something else.'
+    feedback: 'That reads "only" as "all". It is non-members who are shut out.'
+answer: b
+hint: 'Turn "only members may vote" into "if..., then...".'
+explanation: |-
+  "Only A are B" says *if B then A*: if someone voted within the rules, that person is a member. Dana did. So Dana is a member. There is no case with true premises and a false conclusion.
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'Which sentences say the same as "If the light is red, the door is locked"? Choose all that apply.'
+options:
+  - id: a
+    text: 'If the light is not red, the door is not locked.'
+  - id: b
+    text: 'The door is locked whenever the light is red.'
+  - id: c
+    text: 'If the door is not locked, the light is not red.'
+  - id: d
+    text: 'The door is locked only if the light is red.'
+  - id: e
+    text: 'The light is red only if the door is locked.'
+answer: [b, c, e]
+scoring: partial
+hint: 'Find the one case that breaks the original, then see which sentences are broken by exactly that case.'
+explanation: |-
+  The original is broken only by *red light, unlocked door*. The first three are broken by exactly that case. The fourth and fifth are both broken by *light not red, door locked*, which the original allows, so they say something else (they are the converse and the inverse).
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: |-
+  Four cards lie on a table. Each has a letter on one side and a number on the other. You see **A**, **K**, **4** and **7**. The rule to test: "If a card has a vowel on one side, it has an even number on the other." What is the smallest number of cards you must turn over to be certain whether the rule holds for these four?
+answer: 2
+tolerance:
+  absolute: 0
+hint: 'Which visible faces could be hiding "vowel and odd"?'
+explanation: |-
+  The rule is broken only by a card with a vowel and an odd number. **A** might have an odd number behind it: turn it. **7** might have a vowel behind it: turn it. **K** is no vowel, so the rule says nothing about it. **4** is even, and either letter behind it is fine. So **2** cards, A and 7. Many people choose A and 4. That is looking for cards that *fit* the rule instead of cards that could break it.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"If a number ends in 0, it is divisible by 5." Which statement is true?'
+options:
+  - id: a
+    text: 'Ending in 0 is sufficient for divisibility by 5, and divisibility by 5 is necessary for ending in 0.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Ending in 0 is necessary for divisibility by 5, and divisibility by 5 is sufficient for ending in 0.'
+    feedback: 'Reversed: 15 is divisible by 5 and ends in 5.'
+  - id: c
+    text: 'Neither condition is necessary or sufficient for the other.'
+    feedback: 'The statement is true, so ending in 0 is enough.'
+  - id: d
+    text: 'Ending in 0 is both necessary and sufficient for divisibility by 5.'
+    feedback: '15 again.'
+answer: a
+hint: 'Which one is the inner circle?'
+explanation: |-
+  Numbers ending in 0 sit inside the numbers divisible by 5. Being inside is enough for being in the bigger set: sufficient. You can't be in the inner set without being in the bigger one: necessary. 15 shows that the converse fails.
+```
+
+:::mcf-end

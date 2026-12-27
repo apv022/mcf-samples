@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Light through two polarizers</title>
+<desc id="d">Unpolarized light loses half its intensity at the first polarizer. The second passes the fraction cos squared of the angle between the axes.</desc>
+<rect width="480" height="230" fill="#ffffff"/>
+<ellipse cx="150.0" cy="105.0" rx="26.0" ry="72.0" fill="#eef2ff" stroke="#1a1a2e" stroke-width="2.2"/>
+<line x1="150.0" y1="165.0" x2="150.0" y2="45.0" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<text x="150.0" y="206.0" font-size="16" fill="#c0392b" text-anchor="middle">axis 1</text>
+<ellipse cx="310.0" cy="105.0" rx="26.0" ry="72.0" fill="#eef2ff" stroke="#1a1a2e" stroke-width="2.2"/>
+<line x1="297.6" y1="154.1" x2="322.4" y2="55.9" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<text x="310.0" y="206.0" font-size="16" fill="#c0392b" text-anchor="middle">axis 2</text>
+<line x1="16.0" y1="105.0" x2="111.4" y2="105.0" stroke="#a85500" stroke-width="3" stroke-linecap="round"/>
+<polygon points="118.0,105.0 108.2,110.0 108.2,100.0" fill="#a85500"/>
+<line x1="180.0" y1="105.0" x2="271.4" y2="105.0" stroke="#a85500" stroke-width="3" stroke-linecap="round"/>
+<polygon points="278.0,105.0 268.2,110.0 268.2,100.0" fill="#a85500"/>
+<line x1="340.0" y1="105.0" x2="443.4" y2="105.0" stroke="#a85500" stroke-width="3" stroke-linecap="round"/>
+<polygon points="450.0,105.0 440.2,110.0 440.2,100.0" fill="#a85500"/>
+<text x="64.0" y="92.0" font-size="18" fill="#1a1a2e" text-anchor="middle">I<tspan dy="5.0" font-size="13.7">0</tspan></text>
+<text x="230.0" y="92.0" font-size="18" fill="#1a1a2e" text-anchor="middle">I<tspan dy="5.0" font-size="13.7">0</tspan><tspan dy="-5.0">/2</tspan></text>
+<text x="398.0" y="90.0" font-size="17" fill="#1a1a2e" text-anchor="middle">(I<tspan dy="4.8" font-size="12.9">0</tspan><tspan dy="-4.8">/2)cos</tspan><tspan dy="-6.5" font-size="12.9">2</tspan><tspan dy="6.5">θ</tspan></text>
+<line x1="42.0" y1="140.0" x2="86.0" y2="140.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="53.0" y1="120.9" x2="75.0" y2="159.1" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="75.0" y1="120.9" x2="53.0" y2="159.1" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

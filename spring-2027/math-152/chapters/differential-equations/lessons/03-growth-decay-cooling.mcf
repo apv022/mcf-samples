@@ -1,0 +1,216 @@
+---
+id: growth-decay
+title: "Exponential growth, decay, and Newton's law of cooling"
+description: "One equation behind populations, radioactivity, and coffee."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: growth-model
+    statement: "Fit and use exponential models from data, including half-life, doubling time and cooling problems."
+completion:
+  all:
+    - activity: growth-notes
+      requirement: viewed
+    - activity: growth-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: growth-notes
+title: "Rate proportional to amount"
+:::
+
+## The equation
+
+"The rate of change is proportional to the amount present" means $\frac{dy}{dt}=ky$. Separate: $\ln\lvert y\rvert=kt+C$, so
+$$y(t)=y_0\,e^{kt},\qquad y_0=y(0).$$
+$k>0$ is growth, $k<0$ is decay. The unit of $k$ is 1/time, and $k=\frac{y'}y$ is the **relative** growth rate: the fraction added per unit of time.
+
+**What makes it recognizable:** in equal times, the amount is multiplied by equal *factors*.
+
+- **Doubling time:** $e^{kT}=2$, so $T=\frac{\ln2}k$.
+- **Half-life:** $T=\frac{\ln2}{\lvert k\rvert}$, and $y=y_0\left(\frac12\right)^{t/T}$.
+
+## Worked example 1: two data points
+
+**Problem.** A culture has 500 cells at $t=2$ h and 3000 at $t=5$ h, growing exponentially. Find the number at $t=0$ and the doubling time.
+
+**Solve.** Divide the two conditions to remove $y_0$: $\frac{3000}{500}=e^{k(5-2)}$, so $k=\frac{\ln6}3=0.5973\ \text{h}^{-1}$. Then $y_0=500e^{-2k}=151$ cells, and $T=\frac{\ln2}{0.5973}=1.16$ h.
+
+**Check.** From 2 h to 5 h is $\frac3{1.16}=2.59$ doublings, and $2^{2.59}=6.0$ ✓.
+
+## Worked example 2: decay to a percentage
+
+**Problem.** Iodine-131 has a half-life of 8.02 days. How long until 80 % of a sample has decayed?
+
+**Solve.** 80 % *decayed* means 20 % *left*: $0.20=\left(\frac12\right)^{t/8.02}$, so $t=8.02\,\frac{\ln5}{\ln2}=18.6$ days.
+
+**Check.** After two half-lives 25 % is left, after three 12.5 %. So the answer must lie between 16 and 24 days ✓.
+
+## Newton's law of cooling
+
+An object at temperature $T$ in surroundings at constant temperature $T_s$ changes at a rate proportional to the *difference*:
+$$\frac{dT}{dt}=-k(T-T_s).$$
+Let $D=T-T_s$. Since $T_s$ is constant, $D'=T'=-kD$. **The difference decays exponentially:**
+$$T(t)=T_s+(T_0-T_s)\,e^{-kt}.$$
+The same formula covers warming, where $T_0-T_s$ is negative.
+
+## Worked example 3: coffee
+
+**Problem.** Coffee at 90 °C stands in a room at 20 °C. After 6 minutes it is at 70 °C. When does it reach 40 °C?
+
+**Setup.** Work with the difference from the room: it starts at 70 and is 50 after 6 minutes. We want the time when it is 20.
+
+**Solve.** $50=70e^{-6k}$ gives $k=\frac{\ln1.4}6=0.0561\ \text{min}^{-1}$. Then $20=70e^{-kt}$ gives $t=\frac{\ln3.5}{0.0561}=22.3$ min.
+
+**Check.** It took 6 minutes to lose 20 degrees at the start. To lose another 30 degrees took 16.3 more minutes, slower and slower ✓. The long-run temperature is 20 °C, never below ✓.
+
+## Other places with the same mathematics
+
+- **Falling with drag proportional to speed:** $v'=g-cv=-c\left(v-\frac gc\right)$. The difference from the terminal speed $\frac gc$ decays exponentially.
+- **Light in water:** intensity satisfies $\frac{dI}{dx}=-\mu I$, with depth $x$ in place of time.
+- **Continuous compounding:** $\frac{dA}{dt}=rA$.
+
+The pattern is always "$y'=-k(y-\text{limit})$". When you see it, write down the exponential solution straight away.
+
+## Common mistakes
+
+- **Applying $e^{kt}$ to $T$ instead of to $T-T_s$.** $T=90e^{-kt}$ would send the coffee to 0 °C.
+- **Confusing decayed with remaining.**
+- **Using linear reasoning:** "50 % in 8 days, so 100 % in 16 days."
+- **Rounding $k$ too early.** Keep it as a logarithm until the end.
+
+## Recap
+
+- $y'=ky\Rightarrow y=y_0e^{kt}$. $T_{1/2}=\frac{\ln2}{\lvert k\rvert}$.
+- $T'=-k(T-T_s)\Rightarrow T=T_s+(T_0-T_s)e^{-kt}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: growth-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A population doubles every 3.5 hours. Find $k$ in $y=y_0e^{kt}$, in h⁻¹, to 3 decimal places.'
+answer: 0.198
+tolerance: {absolute: 0.001}
+hint: '$e^{3.5k}=2$.'
+explanation: '$k=\frac{\ln2}{3.5}\approx0.198$ per hour.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A sample loses 15 % of its activity in 10 years. Find its half-life in years, to 1 decimal place.'
+answer: 42.7
+unit: yr
+tolerance: {absolute: 0.15}
+hint: '85 % remains after 10 years.'
+explanation: '$0.85=\left(\frac12\right)^{10/T}$ gives $T=\frac{10\ln2}{-\ln0.85}\approx42.7$ years.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Juice at 4 °C is put in a room at 22 °C. After 15 minutes it is at 10 °C. What is its temperature after 40 minutes, in °C? Give 1 decimal place.'
+answer: 15.9
+unit: °C
+tolerance: {absolute: 0.1}
+hint: 'The difference from the room starts at 18 and is 12 after 15 minutes.'
+explanation: '$12=18e^{-15k}$, so the difference is multiplied by $\frac23$ every 15 minutes. After 40 minutes it is $18\left(\frac23\right)^{40/15}=6.11$, so $T=22-6.11=15.9$ °C.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A body is found at 31 °C in a room kept at 18 °C. One hour later it is at 29 °C. Assume it was at 37 °C at the time of death and follows Newton''s law. How many hours before discovery did death occur? Give 2 decimal places.'
+answer: 2.27
+unit: h
+tolerance: {absolute: 0.02}
+hint: 'Differences from the room: 19 at death, 13 at discovery, 11 one hour later.'
+explanation: '$k=\ln\frac{13}{11}=0.16705$ per hour. From 19 to 13: $t=\frac{\ln(19/13)}{0.16705}\approx2.27$ h.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Lake water absorbs 30 % of the light in every metre. At what depth, in metres, does 1 % of the surface light remain? Give 1 decimal place.'
+answer: 12.9
+unit: m
+tolerance: {absolute: 0.06}
+hint: '$I=I_0(0.7)^x$.'
+explanation: '$0.7^x=0.01$ gives $x=\frac{\ln100}{-\ln0.7}\approx12.9$ m.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A quantity goes 80, 56, 39.2, ... at $t=0,1,2$. Which statement is correct?'
+options:
+  - {id: a, text: 'It decreases by 24 each time, so it reaches 0 at about $t=3.3$.', feedback: 'The second drop is 16.8, not 24.'}
+  - {id: b, text: 'It decays exponentially with $k=\ln0.7\approx-0.357$.', feedback: 'Correct.'}
+  - {id: c, text: 'It decays exponentially with $k=-0.7$.', feedback: 'The *factor* per unit time is 0.7. $k$ is its logarithm.'}
+  - {id: d, text: 'It decays exponentially with $k=-0.3$.', feedback: 'A loss of 30 % per step is not the same as a continuous rate of 30 %. $e^{-0.3}=0.741$.'}
+answer: b
+hint: 'Look at the ratios.'
+explanation: '$\frac{56}{80}=\frac{39.2}{56}=0.7$, so $y=80(0.7)^t=80e^{t\ln0.7}$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: growth-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'After 12 days only 30 % of a substance remains. Find its half-life in days, to 2 decimal places.'
+answer: 6.91
+unit: d
+tolerance: {absolute: 0.02}
+explanation: '$k=\frac{\ln(10/3)}{12}=0.10033$ per day, and $T=\frac{\ln2}k\approx6.91$ days. Check: 12 days is 1.74 half-lives and $0.5^{1.74}=0.30$ ✓.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A culture grows exponentially. It has 1000 cells at $t=1$ h and 4000 at $t=3$ h. How many were there at $t=0$?'
+answer: 500
+tolerance: {absolute: 2}
+explanation: 'It is multiplied by 4 in 2 hours, so it doubles every hour. One hour before $t=1$ there were 500.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'An object falls from rest with $v''=9.8-0.25v$ (m/s, s). Find $v(4)$ in m/s, to 1 decimal place.'
+answer: 24.8
+unit: m/s
+tolerance: {absolute: 0.1}
+explanation: 'The limit is $\frac{9.8}{0.25}=39.2$. The difference from it decays: $v=39.2(1-e^{-0.25t})$. $v(4)=39.2(1-e^{-1})\approx24.8$ m/s.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'Two identical cups of tea at 80 °C cool in a room at 20 °C. After 5 minutes one is at 65 °C. When will it be at 50 °C, compared with these 5 minutes?'
+options:
+  - {id: a, text: 'After exactly 10 minutes, because it loses 15 degrees every 5 minutes', feedback: 'The rate of loss falls as the tea gets closer to room temperature.'}
+  - {id: b, text: 'Before 10 minutes', feedback: 'That would mean it cools faster later on.'}
+  - {id: c, text: 'Never', feedback: '50 is above the room temperature, so it is reached.'}
+  - {id: d, text: 'After about 12 minutes', feedback: 'Correct.'}
+answer: d
+explanation: 'The difference goes 60, 45 (factor 0.75 in 5 min) and must reach 30: $t=5\,\frac{\ln2}{\ln(4/3)}\approx12.0$ min.'
+```
+
+:::mcf-end

@@ -1,0 +1,10 @@
+id: circuits
+title: 'Current and DC circuits'
+description: 'Current, resistance, power, Kirchhoff''s rules, real meters and sources, RC circuits, and an RC data-analysis lab.'
+lessons:
+  - lessons/01-current-and-resistance.mcf
+  - lessons/02-resistor-circuits.mcf
+  - lessons/03-kirchhoff-and-meters.mcf
+  - lessons/04-rc-circuits.mcf
+  - lessons/05-lab-rc-discharge.mcf
+  - lessons/06-circuits-review.mcf

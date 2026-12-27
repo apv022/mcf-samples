@@ -1,0 +1,9 @@
+id: formal-logic
+title: 'Formal logic'
+description: 'Truth tables for propositional arguments and Venn diagrams for categorical ones: two mechanical tests for validity.'
+lessons:
+  - lessons/01-truth-tables.mcf
+  - lessons/02-table-validity.mcf
+  - lessons/03-categorical.mcf
+  - lessons/04-syllogisms.mcf
+  - lessons/05-logic-review.mcf

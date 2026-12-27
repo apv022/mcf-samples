@@ -1,0 +1,290 @@
+---
+id: charge-and-coulombs-law
+title: 'Electric charge and Coulomb''s law'
+description: 'Charge, conductors and insulators, charging by induction, and the force between point charges with superposition.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: coulomb-force
+    statement: 'Find the force on a point charge due to several others by adding vectors.'
+  - id: charge-behaviour
+    statement: 'Explain charging, polarization and grounding by the movement of electrons.'
+completion:
+  all:
+    - activity: charge-and-coulombs-law-notes
+      requirement: viewed
+    - activity: charge-and-coulombs-law-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: charge-and-coulombs-law-notes
+title: 'The force between charges'
+:::
+
+# Electric charge and Coulomb's law
+
+Pull tape off a roll and it curls toward your hand. A balloon rubbed on a sweater sticks to a wall. The force doing this is the same force that holds atoms together, and it is enormous: if you could take one electron from every atom in two 1 g pinches of salt and hold the pinches a metre apart, they would repel with a force close to the weight of ten trillion tonnes, a whole mountain range. We don't notice because matter is almost perfectly balanced between positive and negative.
+
+## What charge is
+
+- There are two kinds, **positive** (protons) and **negative** (electrons). Like charges repel and unlike charges attract.
+- Charge is **quantized**: every free charge is a whole multiple of $e=1.60\times10^{-19}$ C.
+- Charge is **conserved**: rubbing moves electrons from one object to another, but never creates net charge.
+
+The unit is the coulomb (C). It is large. Rubbed objects carry nanocoulombs to microcoulombs.
+
+In a **conductor** (metals, salt water) some electrons move freely through the material. In an **insulator** (glass, plastic, dry air) each electron stays near its own atom. Nearly everything in electrostatics involving metals follows from "electrons in the metal go where they are pushed until nothing pushes them any more".
+
+![Three steps. A negative rod pushes electrons to the far side of a metal sphere; a ground wire lets them leave; when wire and rod are removed the sphere is positive.](asset:charging-by-induction)
+
+**Charging by induction** leaves a conductor charged *opposite* to the rod that was never allowed to touch it. The order matters: disconnect the ground first, then remove the rod.
+
+A neutral insulator is attracted to a charged object too. Its molecules stretch or turn slightly so that the opposite charge is nearer (**polarization**). The nearer charge is pulled a little harder than the farther one is pushed, so there is a net attraction. That is the balloon on the wall.
+
+## Coulomb's law
+
+Two point charges $q_1$ and $q_2$ a distance $r$ apart exert forces on each other along the line joining them, of size
+
+$$
+F=k\frac{\lvert q_1q_2\rvert}{r^2},\qquad k=\frac1{4\pi\varepsilon_0}=8.99\times10^9\ \mathrm{N\,m^2/C^2}.
+$$
+
+Use the law for the size and a sketch for the direction. Putting signed charges into the formula and then guessing what the minus sign means is a common source of wrong answers. The two forces are a Newton's third law pair: equal in size even if one charge is 1000 times larger.
+
+**Superposition.** With more than two charges, the force on one of them is the *vector* sum of the forces from each of the others, each calculated as if the rest weren't there.
+
+## Example 1: a corner
+
+![A positive charge q3 at the corner of a right triangle. Positive q1 to the left pushes it right, negative q2 above pulls it up, and the net force points up and to the right.](asset:coulomb-superposition)
+
+*$q_1=+2.00\ \mathrm{\mu C}$ is 0.300 m to the left of $q_3=+3.00\ \mathrm{\mu C}$, and $q_2=-1.00\ \mathrm{\mu C}$ is 0.200 m above $q_3$. Find the net force on $q_3$.*
+
+**Plan.** Directions from the sketch, sizes from Coulomb's law, then components.
+
+**Solve.** $q_1$ repels $q_3$ toward $+x$:
+
+$$
+F_1=\frac{(8.99\times10^9)(2.00\times10^{-6})(3.00\times10^{-6})}{(0.300)^2}=0.599\ \mathrm N.
+$$
+
+$q_2$ attracts $q_3$ toward $+y$: $F_2=(8.99\times10^9)(1.00\times10^{-6})(3.00\times10^{-6})/(0.200)^2=0.674$ N.
+
+Net: $F=\sqrt{0.599^2+0.674^2}=0.902$ N at $\tan^{-1}(0.674/0.599)=48.4^\circ$ above $+x$.
+
+**Check.** $q_2$ is half of $q_1$ but closer: $\frac12(0.300/0.200)^2=1.125$, and $0.674/0.599=1.125$. Good.
+
+## Example 2: where is the force zero?
+
+*$+4q$ is at $x=0$ and $+q$ at $x=0.60$ m. Where on the axis can a third charge sit with no net force on it?*
+
+**Plan.** First find the *region*, then do the algebra. Outside the pair, both forces on a positive test charge point the same way, so they can't cancel. Between them they oppose.
+
+**Solve.** At distance $x$ from $+4q$: $\dfrac{4}{x^2}=\dfrac1{(0.60-x)^2}$. Both sides are positive between the charges, so take the positive square root: $2(0.60-x)=x$, $x=0.40$ m.
+
+**Check.** The point is nearer the smaller charge, as it must be. Its own charge didn't matter: it cancels. If you had taken the other root, $x=1.2$ m, you'd have the place where the two forces are equal in size but in the *same* direction. Doing the region first protects you from it.
+
+## Common mistakes
+
+- **Adding sizes instead of vectors.** Perpendicular forces of 3 N and 4 N make 5 N.
+- **Forgetting to square $r$**, or leaving it in cm.
+- **Thinking the bigger charge feels the bigger force.** Third law.
+- **Thinking a neutral object feels no force.** Polarization attracts it.
+
+## Recap
+
+$F=k\lvert q_1q_2\rvert/r^2$ along the joining line; like repel, unlike attract; add forces as vectors; charge comes in multiples of $e$ and is conserved.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: charge-and-coulombs-law-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Two charges, $+4.00\ \mathrm{\mu C}$ and $-2.00\ \mathrm{\mu C}$, are 0.600 m apart. What is the magnitude of the force on each, in N?'
+answer: 0.200
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Use magnitudes, with $r$ squared.'
+explanation: '$F=(8.99\times10^9)(4.00\times10^{-6})(2.00\times10^{-6})/(0.600)^2=0.07192/0.360=0.200$ N. It is attractive, and the same size on both.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A plastic comb has a charge of $-5.00$ nC. How many extra electrons does it carry?'
+answer: 3.13e+10
+tolerance:
+  relative: 0.02
+hint: 'Divide by $e$.'
+explanation: '$N=(5.00\times10^{-9})/(1.60\times10^{-19})=3.13\times10^{10}$. That is a large number, but the comb holds something like $10^{24}$ electrons in all.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'The distance between two point charges is tripled and one of the charges is doubled. The force becomes'
+options:
+  - id: a
+    text: '18 times what it was.'
+    feedback: 'Increasing the distance weakens the force.'
+  - id: b
+    text: '2/3 of what it was.'
+    feedback: 'The distance enters squared.'
+  - id: c
+    text: '2/9 of what it was.'
+    feedback: 'Correct: doubling one charge gives 2, and tripling $r$ gives 1/9.'
+  - id: d
+    text: '4/9 of what it was.'
+    feedback: 'The charge enters once, not squared.'
+answer: c
+hint: '$F\propto q_1q_2/r^2$.'
+explanation: 'The new force is $F''=k(2q_1)q_2/(3r)^2=\frac29F$.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'Two identical metal spheres carry $+6.0$ nC and $-2.0$ nC. They touch and are separated again. What charge is on each?'
+options:
+  - id: a
+    text: '$+4.0$ nC'
+    feedback: 'This is the total, and it''s shared by two spheres.'
+  - id: b
+    text: '$+6.0$ nC and $-2.0$ nC, unchanged'
+    feedback: 'Electrons move freely between touching conductors.'
+  - id: c
+    text: 'Zero'
+    feedback: 'They''d cancel only if the charges were equal and opposite.'
+  - id: d
+    text: '$+2.0$ nC'
+    feedback: 'Correct: the total of $+4.0$ nC is shared equally.'
+answer: d
+hint: 'Charge is conserved, and the spheres are identical.'
+explanation: 'Total: $+6.0-2.0=+4.0$ nC. By symmetry each sphere gets half, $+2.0$ nC.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'On the $x$ axis are $q_1=+3.00\ \mathrm{\mu C}$ at $x=0$, $q_2=-5.00\ \mathrm{\mu C}$ at $x=0.500$ m, and $q_3=+2.00\ \mathrm{\mu C}$ at $x=0.200$ m. What is the magnitude of the net force on $q_3$, in N?'
+answer: 2.35
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Find the direction of each force on $q_3$ first. Do they point the same way?'
+explanation: '$q_1$ repels $q_3$ toward $+x$: $F_1=(8.99\times10^9)(6.00\times10^{-12})/(0.200)^2=1.349$ N. $q_2$ attracts it, also toward $+x$: $F_2=(8.99\times10^9)(10.0\times10^{-12})/(0.300)^2=0.999$ N. Total: $2.35$ N toward $+x$.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: '$+9q$ is at $x=0$ and $-4q$ is at $x=0.400$ m. At what $x$, in m, is the net force on a third charge zero?'
+answer: 1.20
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Between opposite charges both forces push the same way. Look outside, on the side of the weaker charge.'
+explanation: 'For $x>0.400$: $\dfrac9{x^2}=\dfrac4{(x-0.400)^2}$, so $3(x-0.400)=2x$ and $x=1.20$ m. On the left side the stronger charge is also the nearer one, so cancellation is impossible there.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Two identical 0.500 g beads hang from the same point on threads of length 0.300 m. After each gets the same charge $q$, the threads each make $5.00^\circ$ with the vertical. Find $q$ in nC.'
+answer: 11.4
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: 'For one bead: $\tan\theta=F/(mg)$. The separation is $2L\sin\theta$.'
+explanation: '$F=mg\tan\theta=(5.00\times10^{-4})(9.81)(0.08749)=4.29\times10^{-4}$ N. $r=2(0.300)\sin5.00^\circ=0.05229$ m. $q=r\sqrt{F/k}=0.05229\sqrt{4.29\times10^{-4}/8.99\times10^9}=1.14\times10^{-8}$ C $=11.4$ nC.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: charge-and-coulombs-law-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Charges $+1.00\ \mathrm{\mu C}$, $+1.00\ \mathrm{\mu C}$ and $+1.00\ \mathrm{\mu C}$ sit at the corners of an equilateral triangle of side 0.500 m. What is the magnitude of the net force on one of them, in N?'
+answer: 0.0623
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'The two forces are equal and $60^\circ$ apart.'
+explanation: 'Each force is $(8.99\times10^9)(1.00\times10^{-12})/0.250=0.03596$ N. The components along the symmetry line add: $2(0.03596)\cos30^\circ=0.0623$ N.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A positively charged rod is brought near, without touching, a neutral metal sphere on an insulating stand. The far side is grounded for a moment, the ground is removed, and then the rod is taken away. The sphere is'
+options:
+  - id: a
+    text: 'negatively charged.'
+    feedback: 'Correct: electrons came up from the ground, attracted by the rod.'
+  - id: b
+    text: 'neutral.'
+    feedback: 'It would be, if the ground had stayed until after the rod was gone.'
+  - id: c
+    text: 'positively charged.'
+    feedback: 'Induction gives the charge opposite to the rod''s.'
+  - id: d
+    text: 'polarized but neutral.'
+    feedback: 'That''s the state before grounding.'
+answer: a
+hint: 'Which way do electrons move through the ground wire?'
+explanation: 'The positive rod attracts electrons from the ground onto the sphere. Removing the ground traps them, so the sphere keeps a net negative charge.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A charge $Q$ is 10 times as large as a charge $q$. Comparing the force on $Q$ due to $q$ with the force on $q$ due to $Q$:'
+options:
+  - id: a
+    text: 'the force on $Q$ is 10 times larger.'
+    feedback: 'Both charges appear in the same product $qQ$ for both forces.'
+  - id: b
+    text: 'they are equal and in the same direction.'
+    feedback: 'Then the pair would accelerate by itself.'
+  - id: c
+    text: 'they are equal in size and opposite in direction.'
+    feedback: 'Correct: Newton''s third law.'
+  - id: d
+    text: 'the force on $q$ is 10 times larger.'
+    feedback: 'Both charges appear in the same product $qQ$ for both forces.'
+answer: c
+hint: 'Write Coulomb''s law for each.'
+explanation: 'Each force has size $kqQ/r^2$. The lighter object may *accelerate* more, but that comes from its mass.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Charges $+2.00\ \mathrm{nC}$ at $x=0$ and $+1.00$ nC at $x=0.500$ m are fixed. At what $x$, in m, is there no force on a charge placed between them?'
+answer: 0.293
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: '$2/x^2=1/(0.500-x)^2$, and both sides are positive.'
+explanation: '$\sqrt2(0.500-x)=x$, so $x=\dfrac{0.500\sqrt2}{1+\sqrt2}=0.293$ m. It is closer to the smaller charge.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'In a hydrogen atom the electron is $5.29\times10^{-11}$ m from the proton. How large is the electric force between them, in N?'
+answer: 8.2e-8
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Both charges have size $e$.'
+explanation: '$F=(8.99\times10^9)(1.60\times10^{-19})^2/(5.29\times10^{-11})^2=8.22\times10^{-8}$ N. The electron''s acceleration is this divided by $9.11\times10^{-31}$ kg, about $9\times10^{22}\ \mathrm{m/s^2}$.'
+```
+
+:::mcf-end

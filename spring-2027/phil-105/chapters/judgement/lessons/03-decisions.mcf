@@ -1,0 +1,321 @@
+---
+id: decisions-uncertainty
+title: 'Deciding under uncertainty'
+description: 'Options, states, probabilities and values: dominance, expected value, utility, the value of information, and sunk costs.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: compute-ev
+    statement: 'Set up a decision table or tree and compare options by expected value.'
+  - id: limits-ev
+    statement: 'Explain when expected money isn''t the right thing to maximize, and recognize sunk-cost reasoning.'
+completion:
+  all:
+    - activity: decisions-uncertainty-notes
+      requirement: viewed
+    - activity: decisions-uncertainty-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: decisions-uncertainty-notes
+title: 'Choosing without knowing'
+:::
+
+# Two roads to an exam
+
+Your exam starts in 45 minutes. The highway takes 20 minutes if it's clear and 60 if it's jammed. Side roads take 30 minutes, or 40 if there's trouble. Which way do you go?
+
+Belief alone can't answer that. You also have to know **what you care about**. If it's average time, the two are about even. If it's *not missing the exam*, there's no contest: side roads always get you there in time, and the highway fails three times in ten.
+
+![A decision tree. Highway: 0.7 clear, 20 minutes; 0.3 jam, 60 minutes. Side roads: 0.9 clear, 30 minutes; 0.1 jam, 40 minutes](asset:decision-tree)
+
+## The parts of a decision
+
+- **Options**: what you can do (including nothing, or finding out more).
+- **States**: the ways that the world might be, which you don't control.
+- **Outcomes**: what you get for each option in each state.
+- **Probabilities** of the states.
+- **Values** (utilities): how good or bad each outcome is *for you*, or for the people you're deciding for.
+
+Most bad decisions go wrong at the first step. There were more than two options.
+
+## Dominance
+
+Option A **dominates** B if A is at least as good in every state and better in at least one. Then choose A. No probabilities are needed.
+
+One caution: this only works if your choice doesn't change the probabilities of the states. *"Either I'll pass or I'll fail. If I'll pass, studying is wasted effort. If I'll fail, studying is wasted effort. So don't study."* The states depend on the choice.
+
+## Expected value
+
+The **expected value** (EV) of an option is the average outcome, weighted by probability:
+
+$$
+EV = p_1v_1+p_2v_2+\dots
+$$
+
+Highway: $0.7\times20+0.3\times60 = 32$ minutes. Side roads: $0.9\times30+0.1\times40 = 31$ minutes.
+
+EV is what you'd get *on average* if you faced the same choice many times. It needn't be a possible outcome: no single trip takes 32 minutes.
+
+### When expected money isn't enough
+
+Would you rather have \$1 000 000 for sure, or a 50% chance of \$2 100 000? The gamble has the higher EV in money, \$1 050 000. Most people take the sure million, and they aren't being irrational. The first million changes your life more than the second. Money has **diminishing marginal utility**. What is to be maximized is expected *value to you*, or **expected utility**.
+
+That is also why insurance can be sensible although it has a negative EV in money (it must, or insurers would go broke): it trades a small sure loss for protection against a ruinous one. It is seldom sensible for losses you could easily bear.
+
+When probabilities are unknown, or when a possible outcome is catastrophic and can't be undone, a more cautious rule such as **maximin** (choose the option whose *worst* case is best) can be reasonable. As a rule for all of life it is far too timid.
+
+## The value of finding out
+
+Sometimes the best option is "look first". Information is worth paying for only if it **could change what you do**, and its worth is limited by how much better you would then do. If you'd take the side roads whatever the traffic report said, don't wait for the report.
+
+## Sunk costs
+
+> "The film is awful, but I paid \$18, so I'm staying."
+
+The \$18 is gone whether you stay or go. A **sunk cost** is one that no option can bring back, so it doesn't differ between the options and can't be a reason to prefer one. Ask: *if I had been given all this for nothing, what would I do now?*
+
+Not every mention of the past is this fallacy. Past spending may be *evidence* (we've learned that it works), and finishing something may protect a reputation or keep a promise. Those are facts about the future.
+
+## Worked example 1
+
+> A student club can hold its fundraiser outdoors (profit \$2000 if it's dry, loss of \$500 if it rains) or indoors (profit \$900 either way). The chance of rain is 40%. Compare. How likely would rain have to be for indoors to be the better choice?
+
+**Plan.** Compute both EVs. Then set them equal to find the break-even point.
+
+**Solve.** Outdoors: $0.6\times2000+0.4\times(-500) = 1200-200 = 1000$ dollars. Indoors: 900. Outdoors is ahead by \$100 on average.
+
+Break-even for a chance of rain $r$: $2000(1-r)-500r = 900$, so $2000-2500r = 900$ and $r = 0.44$. Above 44%, indoors wins.
+
+**Check.** At $r=0.44$: $0.56\times2000-0.44\times500 = 1120-220 = 900$. Good. The forecast of 40% is very close to the break-even point, so the decision is *sensitive*. A better forecast is worth having, and if a loss of \$500 would sink the club, that is a good reason to go indoors all the same.
+
+## Worked example 2
+
+> A store offers a three-year extended warranty on a \$600 laptop for \$90. Suppose that 8% of these laptops need a repair costing \$400 on average during that time, and otherwise nothing goes wrong.
+
+**Plan.** Compare the cost of the warranty with the expected cost of repairs.
+
+**Solve.** Expected repair cost: $0.08\times400 = 32$ dollars, against \$90. In money terms, don't buy.
+
+**Check.** What would change this? If a surprise bill of \$400 would be a disaster for you, the peace of mind may be worth \$58. If you're clumsy, *your* probability isn't 8%. And the store makes money because, on average, buyers don't.
+
+## Common mistakes
+
+- Comparing two options when there are five.
+- Treating EV as a prediction for a single case.
+- Ignoring small chances of ruin, or being ruled by tiny chances of small harms.
+- Counting costs that are sunk.
+
+## Recap
+
+List options, states, outcomes, probabilities, values. Drop dominated options. Compare expected values, and ask whether money is the right scale. Test how sensitive the answer is. Pay for information only if it could change your choice. Forget sunk costs.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: decisions-uncertainty-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  A raffle ticket costs \$5. One of the 400 tickets wins \$1000, and two others win \$100 each. What is the expected **net** value of a ticket, in dollars? Include the sign.
+answer: -2
+unit: 'dollars'
+tolerance:
+  absolute: 0.005
+hint: 'The expected winnings, minus the price.'
+explanation: |-
+  Winnings: $\tfrac{1}{400}\times1000+\tfrac{2}{400}\times100 = 2.50+0.50 = 3.00$. Net: $3-5 = -2$ dollars. If it's for a good cause, think of it as a \$2 gift with some fun thrown in.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  A shop can stock umbrellas (profit \$800 in a wet month, \$100 in a dry one) or sunglasses (profit \$200 in a wet month, \$600 in a dry one). At what probability of a wet month are the two equally good? Give two decimal places.
+answer: 0.45
+tolerance:
+  absolute: 0.006
+hint: 'Set $800p+100(1-p) = 200p+600(1-p)$.'
+explanation: 'Left: $100+700p$. Right: $600-400p$. So $1100p = 500$ and $p = 5/11\approx 0.45$. If a wet month is likelier than that, stock umbrellas.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"We''ve spent \$2 million on this software. If we stop now, the money will have been wasted. So we should finish it." What does a good decision need?'
+options:
+  - id: a
+    text: 'A comparison of what finishing will cost from now on with what it will bring from now on'
+    feedback: 'Right.'
+  - id: b
+    text: 'The \$2 million added to the future cost of finishing'
+    feedback: 'It''s gone whichever option we take.'
+  - id: c
+    text: 'The \$2 million counted as a benefit of finishing'
+    feedback: 'It isn''t recovered by finishing.'
+  - id: d
+    text: 'A rule never to stop a project that has been started'
+    feedback: 'That is the fallacy as a policy.'
+answer: a
+hint: 'Which costs differ between stopping and finishing?'
+explanation: |-
+  The past \$2 million is the same on both branches, so it cancels. If \$300 000 more would give something worth \$1 million, finish. If it would give something worth \$100 000, stop. The money already spent doesn't come into it, though what was *learned* from spending it may.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  A traveller can buy insurance for \$60 against a medical bill that has a 0.1% chance of happening and would cost \$50 000, more than the traveller owns. In expected money it's a loss of \$10. Is buying it irrational?
+options:
+  - id: a
+    text: 'No, because the expected money value is really positive.'
+    feedback: '$0.001\times50\,000 = 50$, which is less than 60.'
+  - id: b
+    text: 'Yes: anything with a negative expected money value is irrational.'
+    feedback: 'Then all insurance would be, and nearly all buyers can see that it isn''t.'
+  - id: c
+    text: 'Yes: 0.1% is as good as zero.'
+    feedback: 'Small chances of very large losses matter.'
+  - id: d
+    text: 'No: avoiding a ruinous loss can be worth more than \$10 to the traveller.'
+    feedback: 'Right: expected utility, not expected money.'
+answer: d
+hint: 'How bad is a \$50 000 debt, compared with 50 000 separate losses of \$1?'
+explanation: |-
+  Expected cost of the bill: \$50. Price: \$60. In money, a \$10 loss on average. But a loss bigger than all you own hurts far more than in proportion. Paying a small premium to remove it is reasonable. The same argument fails for insuring a \$30 toaster.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'In which cases would paying for more information be **pointless**? Choose all that apply.'
+options:
+  - id: a
+    text: 'The stakes are high and the test is cheap and reliable.'
+  - id: b
+    text: 'You''d choose the same option whatever the information said.'
+  - id: c
+    text: 'The information costs more than the largest improvement that it could bring.'
+  - id: d
+    text: 'The decision is close to the break-even point.'
+answer: [b, c]
+scoring: partial
+hint: 'What is information for, in a decision?'
+explanation: |-
+  Its value comes from the chance that it changes your choice for the better. The first two cases remove this. The last two are where information is most useful.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: decisions-uncertainty-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  A company can launch now (60% chance of a \$500 000 profit, 40% chance of a \$200 000 loss) or sell the design for \$210 000. How much higher is the expected value of launching, in thousands of dollars?
+answer: 10
+unit: 'thousand dollars'
+tolerance:
+  absolute: 0.01
+hint: 'Work out the EV of launching, and subtract 210.'
+explanation: |-
+  $0.6\times500+0.4\times(-200) = 300-80 = 220$ thousand. $220-210 = 10$. That's a small edge for taking a 40% chance of losing \$200 000, so a cautious firm might reasonably sell.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  Option A gives \$50 if it rains and \$80 if it doesn't. Option B gives \$50 if it rains and \$70 if it doesn't. The choice doesn't affect the weather. What is the right verdict?
+options:
+  - id: a
+    text: 'A dominates B, so choose A without needing the chance of rain.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It depends on the chance of rain.'
+    feedback: 'A is never worse, whatever the chance.'
+  - id: c
+    text: 'B, since the gap between its outcomes is smaller.'
+    feedback: 'A smaller spread isn''t worth having if the higher outcome is simply cut off.'
+  - id: d
+    text: 'They''re equal, since both give \$50 in rain.'
+    feedback: 'They differ if it''s dry.'
+answer: a
+hint: 'Compare them one state at a time.'
+explanation: 'In rain they tie, and without rain A gives \$10 more. A is at least as good in every state and better in one: dominance.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: if an option has the highest expected value, it''s certain to turn out best.'
+answer: false
+hint: 'What does "expected" mean?'
+explanation: |-
+  False. EV is a weighted average. The best bet can lose. The claim is only that, by your own probabilities and values, it was the most promising choice.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: '"If I''m going to have an accident, a seat belt might not save me. If I''m not, I don''t need one. So I may as well not wear one." What is wrong with it?'
+options:
+  - id: a
+    text: 'It leaves out how bad the outcomes are: the belt makes an accident much less harmful, at almost no cost.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The two states aren''t all the possibilities.'
+    feedback: '"Accident or no accident" covers everything.'
+  - id: c
+    text: 'It is wrong to think about accidents.'
+    feedback: 'It isn''t.'
+  - id: d
+    text: 'It is a correct use of dominance.'
+    feedback: 'Going without isn''t at least as good in both states.'
+answer: a
+hint: 'Fill in the table: belt or no belt, accident or none.'
+explanation: |-
+  With no accident, the belt costs a tiny bit of comfort. With an accident, it greatly lowers the chance of death or serious injury. "Might not save me" hides that large difference. "No belt" is a little better in one state and far worse in the other, so it doesn't dominate. The EV comparison is lopsided in favour of the belt.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  Two patients with the same illness face the same treatment: a 90% chance of cure and a 10% chance of losing some hearing. One, a pianist, declines. The other, an accountant, accepts. What should we say?
+options:
+  - id: a
+    text: 'The pianist is letting emotion interfere.'
+    feedback: 'Caring more about hearing isn''t an error.'
+  - id: b
+    text: 'Both should accept, since 90% is more than 10%.'
+    feedback: 'That treats the two outcomes as equally important.'
+  - id: c
+    text: 'Both may be deciding rationally, as the same probabilities can go with different values.'
+    feedback: 'Right.'
+  - id: d
+    text: 'One of them must have the facts wrong.'
+    feedback: 'They may agree on every fact.'
+answer: c
+hint: 'What besides probability goes into a decision?'
+explanation: |-
+  Expected utility combines how likely an outcome is with how much it matters *to that person*. Someone whose work and joy depend on hearing may reasonably give its loss a great deal of weight.
+```
+
+:::mcf-end

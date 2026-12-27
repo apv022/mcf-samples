@@ -1,0 +1,254 @@
+---
+id: diagonalization
+title: "Diagonalization"
+estimated_duration: PT65M
+learning_outcomes:
+  - {id: diag, statement: "Diagonalize a matrix or show that it cannot be done."}
+  - {id: powers, statement: "Use a diagonalization to compute powers and to build a matrix with given eigenvectors."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "A basis of eigenvectors"
+:::
+
+# How do you compute $A^{100}$?
+
+Multiplying a matrix by itself a hundred times is hopeless by hand. For a diagonal matrix it's one line: raise each diagonal entry to the 100th power. Diagonalization turns the first problem into the second, whenever there are enough eigenvectors.
+
+## The theorem
+
+An $n\times n$ matrix $A$ is **diagonalizable** if $A=PDP^{-1}$ for some invertible $P$ and diagonal $D$.
+
+**Theorem.** $A$ is diagonalizable exactly when it has $n$ linearly independent eigenvectors. Then the columns of $P$ are those eigenvectors, and the diagonal entries of $D$ are their eigenvalues **in the same order**.
+
+**Proof.** Let $P=[\mathbf v_1\cdots\mathbf v_n]$ and $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$. Then
+
+$$
+AP=[A\mathbf v_1\ \cdots\ A\mathbf v_n],\qquad PD=[\lambda_1\mathbf v_1\ \cdots\ \lambda_n\mathbf v_n].
+$$
+
+So $AP=PD$ says exactly that each $\mathbf v_i$ satisfies $A\mathbf v_i=\lambda_i\mathbf v_i$. If the $\mathbf v_i$ are independent, $P$ is invertible and $A=PDP^{-1}$. Conversely, $A=PDP^{-1}$ gives $AP=PD$, so the columns of the invertible $P$ are $n$ independent eigenvectors. ∎
+
+In the language of the last chapter, $D$ is the matrix of the same transformation in a basis of eigenvectors.
+
+## When does it work?
+
+For an eigenvalue $\lambda$ define
+
+- the **algebraic multiplicity**: how many times $\lambda$ is a root of the characteristic polynomial;
+- the **geometric multiplicity**: $\dim\operatorname{Nul}(A-\lambda I)$.
+
+Always $1\le\text{geometric}\le\text{algebraic}$. (The upper bound is quoted without proof.) $A$ is diagonalizable over the reals exactly when all its eigenvalues are real and the two multiplicities agree for each one.
+
+**Shortcut:** $n$ *different* real eigenvalues guarantee diagonalizability, because eigenvectors for different eigenvalues are independent. The converse is false: $I$ is diagonal with only one eigenvalue.
+
+Being diagonalizable and being invertible have **nothing** to do with each other. $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ is diagonal but singular. $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ is invertible but, as you'll see, not diagonalizable.
+
+## Example 1: diagonalize and take powers
+
+**Problem.** Diagonalize $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$ and find a formula for $A^k$.
+
+**Solve.** From the last lesson: $\lambda=5$ with $(1,1)$, and $\lambda=2$ with $(1,-2)$. So
+
+$$
+P=\begin{bmatrix}1&1\\1&-2\end{bmatrix},\quad D=\begin{bmatrix}5&0\\0&2\end{bmatrix},\quad P^{-1}=\frac13\begin{bmatrix}2&1\\1&-1\end{bmatrix}.
+$$
+
+Since $A^2=PDP^{-1}PDP^{-1}=PD^2P^{-1}$ and so on, $A^k=PD^kP^{-1}$:
+
+$$
+A^k=\frac13\begin{bmatrix}5^k&2^k\\5^k&-2\cdot2^k\end{bmatrix}\begin{bmatrix}2&1\\1&-1\end{bmatrix}
+=\frac13\begin{bmatrix}2\cdot5^k+2^k&5^k-2^k\\2\cdot5^k-2\cdot2^k&5^k+2\cdot2^k\end{bmatrix}.
+$$
+
+**Check** $k=0$: $\frac13\begin{bmatrix}3&0\\0&3\end{bmatrix}=I$ ✓. $k=1$: $\frac13\begin{bmatrix}12&3\\6&9\end{bmatrix}=A$ ✓. Checking $k=0$ and $k=1$ is a complete test.
+
+## Example 2: a repeated eigenvalue that works
+
+$A=\begin{bmatrix}4&-1&6\\2&1&6\\2&-1&8\end{bmatrix}$ has $\lambda=2$ (twice) with basis $\{(1,2,0),(0,6,1)\}$ and $\lambda=9$ with $(1,1,1)$. That is three independent eigenvectors, so it's diagonalizable:
+
+$$
+P=\begin{bmatrix}1&0&1\\2&6&1\\0&1&1\end{bmatrix},\qquad D=\begin{bmatrix}2&0&0\\0&2&0\\0&0&9\end{bmatrix}.
+$$
+
+To check without computing $P^{-1}$, verify $AP=PD$ column by column and that $\det P\neq0$: $1(6-1)-0+1(2-0)=7$ ✓.
+
+## Example 3: a repeated eigenvalue that fails
+
+**Problem.** Is $A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$ diagonalizable?
+
+**Solve.** $\lambda^2-4\lambda+4=(\lambda-2)^2$. $A-2I=\begin{bmatrix}1&1\\-1&-1\end{bmatrix}$ has rank 1, so the eigenspace is one-dimensional. Geometric multiplicity 1 is less than algebraic multiplicity 2: **not diagonalizable**.
+
+A slick way to see it: if $A=PDP^{-1}$, then $D=2I$ and $A=P(2I)P^{-1}=2I$, which is false. So the only diagonalizable $2\times2$ matrix with a double eigenvalue $\lambda$ is $\lambda I$ itself.
+
+## Example 4: design a matrix
+
+**Problem.** Find the matrix with eigenvalue 3 along $(1,2)$ and eigenvalue $-1$ along $(1,1)$.
+
+**Solve.** $P=\begin{bmatrix}1&1\\2&1\end{bmatrix}$, $P^{-1}=\begin{bmatrix}-1&1\\2&-1\end{bmatrix}$:
+
+$$
+A=\begin{bmatrix}1&1\\2&1\end{bmatrix}\begin{bmatrix}3&0\\0&-1\end{bmatrix}\begin{bmatrix}-1&1\\2&-1\end{bmatrix}=\begin{bmatrix}3&-1\\6&-1\end{bmatrix}\begin{bmatrix}-1&1\\2&-1\end{bmatrix}=\begin{bmatrix}-5&4\\-8&7\end{bmatrix}.
+$$
+
+**Check**: $A(1,2)=(3,6)$ ✓, trace $2=3-1$ ✓, determinant $-35+32=-3$ ✓.
+
+## A recipe
+
+1. Find the eigenvalues from the characteristic equation.
+2. For each, find a basis of the eigenspace. **Do the repeated ones first**: if one falls short, stop. The matrix isn't diagonalizable.
+3. Put the basis vectors in $P$ and the eigenvalues in $D$ in matching order.
+4. Check $AP=PD$.
+
+$P$ and $D$ aren't unique. You may reorder the pairs or scale the eigenvectors.
+
+## Common mistakes
+
+- Orders of $P$ and $D$ that don't match.
+- Writing $A=P^{-1}DP$. With eigenvectors as columns it is $PDP^{-1}$.
+- "Repeated eigenvalue, so not diagonalizable." You have to find the dimension of the eigenspace.
+- "Not invertible, so not diagonalizable."
+
+## Recap
+
+- $A=PDP^{-1}$ ⇔ $n$ independent eigenvectors.
+- $A^k=PD^kP^{-1}$.
+- For each eigenvalue: number of eigenvectors in the basis must equal the multiplicity as a root.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: '$A$ has eigenvector $(2,1)$ for $\lambda=3$ and $(1,1)$ for $\lambda=2$. Which pair satisfies $A=PDP^{-1}$?'
+options:
+  - {id: a, text: '$P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$', feedback: 'The orders don''t match: the first column of $P$ belongs to 3.'}
+  - {id: b, text: '$P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, $D=\begin{bmatrix}3&1\\0&2\end{bmatrix}$', feedback: '$D$ must be diagonal.'}
+  - {id: c, text: '$P=\begin{bmatrix}3&0\\0&2\end{bmatrix}$, $D=\begin{bmatrix}2&1\\1&1\end{bmatrix}$', feedback: 'The roles of $P$ and $D$ are swapped.'}
+  - {id: d, text: '$P=\begin{bmatrix}1&2\\1&1\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$', feedback: 'Right: both orders were switched together.'}
+answer: d
+hint: "Check $A\\mathbf p_i=d_i\\mathbf p_i$ for each column."
+explanation: 'In (d) column 1 is $(1,1)$ with eigenvalue 2 and column 2 is $(2,1)$ with eigenvalue 3. The matrix is $A=\begin{bmatrix}4&-2\\1&1\end{bmatrix}$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}2&2\\1&3\end{bmatrix}$. Use a diagonalization to find the $(1,1)$ entry of $A^4$.'
+answer: 86
+tolerance: 0.001
+hint: "The eigenvalues are 4 and 1."
+explanation: 'Eigenvectors: $(1,1)$ for 4 and $(2,-1)$ for 1. $P=\begin{bmatrix}1&2\\1&-1\end{bmatrix}$, $P^{-1}=\frac13\begin{bmatrix}1&2\\1&-1\end{bmatrix}$. The entry is $\frac13(4^4\cdot1+2\cdot1\cdot1)=\frac{258}{3}=86$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: 'Which matrices are diagonalizable over the real numbers?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&5\\0&2\end{bmatrix}$'}
+  - {id: b, text: '$\begin{bmatrix}4&1\\0&4\end{bmatrix}$', feedback: 'Double eigenvalue 4, but only one independent eigenvector.'}
+  - {id: c, text: '$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$', feedback: 'Its eigenvalues are $\pm i$, so there are no real eigenvectors.'}
+  - {id: d, text: '$\begin{bmatrix}3&0&0\\-1&2&0\\1&1&2\end{bmatrix}$', feedback: 'For $\lambda=2$, $A-2I$ has rank 2, so that eigenspace has dimension 1, not 2.'}
+  - {id: e, text: '$\begin{bmatrix}5&0&0\\0&0&0\\0&0&5\end{bmatrix}$'}
+answer: [a, e]
+scoring: partial
+hint: "For each repeated eigenvalue, count free variables."
+explanation: '(a) has two different eigenvalues. (e) is already diagonal. (b) and (d) each have a repeated eigenvalue with too small an eigenspace, and (c) has no real eigenvalues.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A $6\times6$ matrix has characteristic polynomial $(\lambda-1)^3(\lambda-4)^2(\lambda+2)$ and is diagonalizable. What is the rank of $A-I$?'
+answer: 3
+tolerance: 0.001
+hint: "What must the dimension of the eigenspace for 1 be?"
+explanation: 'Diagonalizable forces the eigenspace for $\lambda=1$ to have dimension 3. So $\operatorname{rank}(A-I)=6-3=3$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A matrix $A$ has eigenvalue 2 along $(1,1)$ and eigenvalue 4 along $(1,-1)$. Find the $(1,2)$ entry of $A$.'
+answer: -1
+tolerance: 0.001
+hint: "Multiply out $PDP^{-1}$, or find $A\\mathbf e_2$ from $\\mathbf e_2=\\frac12[(1,1)-(1,-1)]$."
+explanation: '$A\mathbf e_2=\frac12[2(1,1)-4(1,-1)]=\frac12(-2,6)=(-1,3)$. The first entry is $-1$, and $A=\begin{bmatrix}3&-1\\-1&3\end{bmatrix}$.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'If $A$ is diagonalizable and its only eigenvalues are $1$ and $-1$, then $A^2=I$.'
+answer: true
+hint: "Compute $D^2$."
+explanation: 'True. $A^2=PD^2P^{-1}$ and $D^2=I$, so $A^2=PIP^{-1}=I$. Diagonalizability is needed: $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only the eigenvalue 1, but its square isn''t $I$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}5&-3\\6&-4\end{bmatrix}$. Find the $(1,2)$ entry of $A^{10}$.'
+answer: -1023
+tolerance: 0.5
+hint: "The eigenvalues are 2 and $-1$, and the tenth power removes the sign."
+explanation: 'Eigenvectors: $(1,1)$ for 2 and $(1,2)$ for $-1$. $P=\begin{bmatrix}1&1\\1&2\end{bmatrix}$, $P^{-1}=\begin{bmatrix}2&-1\\-1&1\end{bmatrix}$. Entry $(1,2)$: $2^{10}\cdot1\cdot(-1)+(-1)^{10}\cdot1\cdot1=-1024+1=-1023$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'For which $k$ is $\begin{bmatrix}2&k\\0&2\end{bmatrix}$ diagonalizable?'
+answer: 0
+tolerance: 0.001
+hint: "What does a diagonalizable matrix with one eigenvalue look like?"
+explanation: 'The only eigenvalue is 2. $A-2I=\begin{bmatrix}0&k\\0&0\end{bmatrix}$ has a 2-dimensional null space only if $k=0$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A $4\times4$ matrix has eigenvalues $1,2,3$ only, and $\operatorname{rank}(A-2I)=2$. What can you conclude?'
+options:
+  - {id: a, text: '$A$ is not diagonalizable, because it has only 3 different eigenvalues.', feedback: 'Repeated eigenvalues may still have enough eigenvectors.'}
+  - {id: b, text: '$A$ is diagonalizable.', feedback: 'Right: $2+1+1=4$ independent eigenvectors.'}
+  - {id: c, text: '$A$ is singular.', feedback: '0 isn''t an eigenvalue, so $A$ is invertible.'}
+  - {id: d, text: 'There isn''t enough information.', feedback: 'Count the eigenvectors you are sure of.'}
+answer: b
+hint: "Add the dimensions of the eigenspaces."
+explanation: 'The eigenspace for 2 has dimension $4-2=2$. Those for 1 and 3 have dimension at least 1 each. That already makes 4 independent eigenvectors, so $A$ is diagonalizable.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $A$ is diagonalizable and invertible, then $A^{-1}$ is diagonalizable.'
+answer: true
+hint: "Invert $PDP^{-1}$."
+explanation: 'True. $A^{-1}=(PDP^{-1})^{-1}=PD^{-1}P^{-1}$, and $D^{-1}$ is diagonal. Its entries $1/\lambda_i$ exist because no eigenvalue is 0.'
+```
+
+:::mcf-end

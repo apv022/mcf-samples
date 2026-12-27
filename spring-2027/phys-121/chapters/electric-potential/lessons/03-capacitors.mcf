@@ -1,0 +1,295 @@
+---
+id: capacitors
+title: 'Capacitors and their combinations'
+description: 'Capacitance, the parallel-plate formula from Gauss''s law, other shapes, and series and parallel networks.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: capacitance
+    statement: 'Define capacitance and derive it for simple geometries.'
+  - id: cap-networks
+    statement: 'Reduce a capacitor network and find the charge and voltage on each capacitor.'
+completion:
+  all:
+    - activity: capacitors-notes
+      requirement: viewed
+    - activity: capacitors-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: capacitors-notes
+title: 'Storing charge'
+:::
+
+# Capacitors and their combinations
+
+A camera flash needs more power for a thousandth of a second than its battery can ever deliver. So the battery slowly fills a **capacitor**, and the capacitor empties itself all at once. The same component smooths power supplies, tunes radios, stores the bits in your computer's memory, and senses your finger on a touch screen.
+
+## Definition
+
+A capacitor is any two conductors with charges $+Q$ and $-Q$. The voltage between them, $\Delta V$, is proportional to $Q$: doubling all the charge doubles the field everywhere. The constant ratio is the **capacitance**:
+
+$$
+C=\frac{Q}{\Delta V},\qquad 1\ \mathrm F=1\ \mathrm{C/V}.
+$$
+
+$C$ depends only on geometry and on the material between, *not* on $Q$ or $\Delta V$. One farad is large; circuits mostly use pF to mF. "The charge on a capacitor" means the size of the charge on one plate. The net charge is zero.
+
+## Parallel plates
+
+Plates of area $A$ a small distance $d$ apart have $E=\sigma/\varepsilon_0=Q/(\varepsilon_0A)$ between them, and $\Delta V=Ed$. So
+
+$$
+C=\frac{Q}{\Delta V}=\frac{\varepsilon_0A}{d}.
+$$
+
+A larger area holds more charge at the same field. A smaller gap needs less voltage for the same field.
+
+The same three steps work for any shape: **assume $Q$, find $E$ by Gauss, integrate to get $\Delta V$, divide.** For a coaxial cable with radii $a<b$ and length $L$, $E=2k\lambda/r$ gives $\Delta V=2k\lambda\ln(b/a)$ and
+
+$$
+C=\frac{L}{2k\ln(b/a)}=\frac{2\pi\varepsilon_0L}{\ln(b/a)}.
+$$
+
+## Example 1: how big is a farad?
+
+*Two metal plates 1.00 mm apart must have $C=1.00$ F. What area do they need? What would a $2.00\ \mathrm{cm}\times2.00$ cm pair have?*
+
+**Solve.** $A=Cd/\varepsilon_0=(1.00)(1.00\times10^{-3})/(8.85\times10^{-12})=1.13\times10^8\ \mathrm{m^2}$, a square more than 10 km on a side. The small pair: $C=(8.85\times10^{-12})(4.00\times10^{-4})/(1.00\times10^{-3})=3.54$ pF.
+
+**Check.** Real farad-size capacitors exist: they use carbon with an enormous internal area and gaps a few atoms wide.
+
+## Combinations
+
+**Parallel**: both ends connected together, so the *same voltage*. Charges add: $Q=C_1V+C_2V$, so
+
+$$
+C_\text{eq}=C_1+C_2+\cdots
+$$
+
+**Series**: end to end, so the *same charge*. The two inner plates, joined by a wire, form an isolated conductor that was neutral, so if one has $-Q$, the other has $+Q$. Voltages add: $V=Q/C_1+Q/C_2$, so
+
+$$
+\frac1{C_\text{eq}}=\frac1{C_1}+\frac1{C_2}+\cdots
+$$
+
+The series result is always smaller than the smallest member. (Resistors do it the other way round. If you mix them up, ask which quantity is shared.)
+
+## Example 2: a mixed network
+
+![A 12.0 V battery feeds C1 = 6.0 microfarad in series with a parallel pair, C2 = 2.0 and C3 = 4.0 microfarad.](asset:capacitor-network)
+
+*Find the charge and voltage on each capacitor.*
+
+**Plan.** Reduce from the inside out, then work back.
+
+**Solve.** $C_2\parallel C_3$: $6.0\ \mathrm{\mu F}$. In series with $C_1=6.0\ \mathrm{\mu F}$: $C_\text{eq}=3.0\ \mathrm{\mu F}$. Total charge $Q=(3.0)(12.0)=36\ \mathrm{\mu C}$.
+
+Back out: $C_1$ carries all of it, so $V_1=36/6.0=6.0$ V. The parallel pair has the rest, $12.0-6.0=6.0$ V, so $Q_2=(2.0)(6.0)=12\ \mathrm{\mu C}$ and $Q_3=(4.0)(6.0)=24\ \mathrm{\mu C}$.
+
+**Check.** $Q_2+Q_3=36\ \mathrm{\mu C}=Q_1$. The voltages add to 12.0 V.
+
+## Example 3: connecting two charged capacitors
+
+*A $4.00\ \mathrm{\mu F}$ capacitor is charged to 50.0 V and disconnected. It's then connected, plus to plus, to an uncharged $6.00\ \mathrm{\mu F}$ capacitor. What is the final voltage?*
+
+**Solve.** The battery is gone, so *charge* is what's conserved: $Q=(4.00)(50.0)=200\ \mathrm{\mu C}$. The two now share one voltage: $V=Q/(C_1+C_2)=200/10.0=20.0$ V.
+
+If the second one had been charged to 50.0 V and connected plus to *minus*, the net charge would be $300-200=100\ \mathrm{\mu C}$ and the voltage 10.0 V. We'll see in the next lesson where the missing energy went.
+
+## Common mistakes
+
+- **Forgetting the final flip** in the series formula.
+- **Assuming equal charges on parallel capacitors**, or equal voltages in series.
+- **"$C=Q/V$, so more charge means more capacitance."** $V$ rises with $Q$.
+- **Assuming voltage stays fixed after the battery is removed.** Connected: $V$ is fixed. Disconnected: $Q$ is fixed.
+
+## Recap
+
+$C=Q/\Delta V$; plates $\varepsilon_0A/d$; parallel: same $V$, add $C$; series: same $Q$, add $1/C$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: capacitors-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A $5.50\ \mathrm{\mu F}$ capacitor is connected to a 12.0 V battery. What charge does it store, in C?'
+answer: 6.60e-5
+unit: 'C'
+tolerance:
+  relative: 0.02
+hint: '$Q=CV$.'
+explanation: '$Q=(5.50\times10^{-6})(12.0)=6.60\times10^{-5}$ C.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Two plates of area $0.0100\ \mathrm{m^2}$ are 0.500 mm apart in air. Find the capacitance in pF.'
+answer: 177
+unit: 'pF'
+tolerance:
+  relative: 0.02
+hint: '$C=\varepsilon_0A/d$.'
+explanation: '$C=(8.85\times10^{-12})(0.0100)/(5.00\times10^{-4})=1.77\times10^{-10}$ F $=177$ pF.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the equivalent capacitance, in µF, of $4.00\ \mathrm{\mu F}$ and $6.00\ \mathrm{\mu F}$ in series?'
+answer: 2.40
+unit: 'µF'
+tolerance:
+  relative: 0.02
+hint: 'Add reciprocals, then flip.'
+explanation: '$1/C=1/4.00+1/6.00=0.4167$, so $C=2.40\ \mathrm{\mu F}$, less than either one.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Those two capacitors in series are connected to 12.0 V. What is the voltage across the $4.00\ \mathrm{\mu F}$ one, in V?'
+answer: 7.20
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Both have the same charge.'
+explanation: '$Q=(2.40)(12.0)=28.8\ \mathrm{\mu C}$. $V_4=28.8/4.00=7.20$ V. The smaller capacitor takes the larger voltage.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A charged parallel-plate capacitor is **disconnected** from its battery and the plates are pulled apart. Which quantity increases?'
+options:
+  - id: a
+    text: 'The field between the plates'
+    feedback: '$E=\sigma/\varepsilon_0$, and $\sigma$ hasn''t changed.'
+  - id: b
+    text: 'The voltage between the plates'
+    feedback: 'Correct: $Q$ is fixed, $C$ falls, so $V=Q/C$ rises.'
+  - id: c
+    text: 'The charge on the plates'
+    feedback: 'There''s nowhere for charge to come from.'
+  - id: d
+    text: 'The capacitance'
+    feedback: '$C=\varepsilon_0A/d$ falls as $d$ grows.'
+answer: b
+hint: 'What is conserved when nothing is connected?'
+explanation: '$Q$ is fixed, so $\sigma$ and $E$ are fixed. $\Delta V=Ed$ increases with $d$. The energy comes from the work you do pulling the plates.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Capacitors of $3.0\ \mathrm{\mu F}$ and $6.0\ \mathrm{\mu F}$ in series are connected in parallel with a $3.0\ \mathrm{\mu F}$ capacitor. Find the total capacitance in µF.'
+answer: 5.0
+unit: 'µF'
+tolerance:
+  relative: 0.02
+hint: 'Do the series pair first.'
+explanation: 'Series pair: $(3.0)(6.0)/9.0=2.0\ \mathrm{\mu F}$. In parallel with 3.0: $5.0\ \mathrm{\mu F}$.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A $15.0\ \mathrm{\mu F}$ capacitor charged to 60.0 V is disconnected from its source and connected to an uncharged $9.00\ \mathrm{\mu F}$ capacitor. Find the final voltage in V.'
+answer: 37.5
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Charge is conserved.'
+explanation: '$Q=900\ \mathrm{\mu C}$, shared by $24.0\ \mathrm{\mu F}$: $V=900/24.0=37.5$ V.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: capacitors-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Moving $3.00\times10^{-8}$ C from one metal plate to the other creates a voltage of 120 V. What is the capacitance, in F?'
+answer: 2.50e-10
+unit: 'F'
+tolerance:
+  relative: 0.02
+hint: 'The definition.'
+explanation: '$C=Q/\Delta V=(3.00\times10^{-8})/120=2.50\times10^{-10}$ F.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'You have three identical capacitors $C$. Which arrangement gives $\tfrac23C$?'
+options:
+  - id: a
+    text: 'One in series with a parallel pair'
+    feedback: 'Correct: $C\cdot2C/(3C)$.'
+  - id: b
+    text: 'All three in series'
+    feedback: 'This gives $C/3$.'
+  - id: c
+    text: 'All three in parallel'
+    feedback: 'This gives $3C$.'
+  - id: d
+    text: 'One in parallel with a series pair'
+    feedback: 'This gives $C+C/2=\tfrac32C$.'
+answer: a
+hint: 'Work out each one.'
+explanation: 'Parallel pair: $2C$. In series with $C$: $\dfrac{(C)(2C)}{3C}=\dfrac23C$.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A 9.00 V battery is connected to $C_1=4.00\ \mathrm{\mu F}$ in series with $C_2=8.00\ \mathrm{\mu F}$. What is the charge on $C_1$, in µC?'
+answer: 24.0
+unit: 'µC'
+tolerance:
+  relative: 0.02
+hint: 'The series pair has one common charge.'
+explanation: '$C_\text{eq}=32.0/12.0=2.667\ \mathrm{\mu F}$, so $Q=(2.667)(9.00)=24.0\ \mathrm{\mu C}$ on each.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A coaxial cable has an inner conductor of radius 0.500 mm, an outer one of inner radius 1.50 mm, and air between. What is the capacitance of a 2.00 m length, in pF?'
+answer: 101
+unit: 'pF'
+tolerance:
+  relative: 0.02
+hint: '$C=2\pi\varepsilon_0L/\ln(b/a)$.'
+explanation: '$C=2\pi(8.85\times10^{-12})(2.00)/\ln3.00=(1.112\times10^{-10})/1.0986=1.01\times10^{-10}$ F $=101$ pF.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'A capacitor stays **connected** to a battery while its plates are moved closer together. Then'
+options:
+  - id: a
+    text: 'the charge stays the same and the voltage decreases.'
+    feedback: 'That''s for a disconnected capacitor.'
+  - id: b
+    text: 'neither changes.'
+    feedback: '$C$ increases, so at fixed $V$ the charge must increase.'
+  - id: c
+    text: 'both increase.'
+    feedback: 'The battery fixes the voltage.'
+  - id: d
+    text: 'the charge increases and the voltage stays the same.'
+    feedback: 'Correct.'
+answer: d
+hint: 'What does the battery hold constant?'
+explanation: '$C=\varepsilon_0A/d$ grows and $V$ is fixed, so $Q=CV$ grows. The extra charge comes from the battery.'
+```
+
+:::mcf-end

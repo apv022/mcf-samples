@@ -1,0 +1,295 @@
+---
+id: spectra
+title: The frequency content of a signal
+description: 'Correlating with sinusoids, the DFT, reading fft output, resolution and leakage.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+completion:
+  all:
+  - activity: spectra-notes
+    requirement: viewed
+  - activity: spectra-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: spectra-notes
+title: Which frequencies are in it?
+:::
+
+# The frequency content of a signal
+
+A bearing in a machine is damaged, and the vibration signal looks like noise. But a fault repeats at every turn, so it has a *frequency*. The question changes from "how does the signal look over time" to "how much of each frequency does it contain". The answer is called the **spectrum**.
+
+## The idea: compare with each sinusoid
+
+Multiply the signal by a test sinusoid and add up. If the signal contains this frequency, the products are mostly positive and the sum is large. If not, positive and negative products cancel. Do it with a cosine and with a sine, so that the phase doesn't matter. Complex numbers do both at once, since $e^{-j\theta}=\cos\theta-j\sin\theta$. This gives the **discrete Fourier transform (DFT)** of $N$ samples:
+$$X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-j2\pi kn/N},\qquad k=0,1,\dots,N-1 .$$
+The test frequency number $k$ completes exactly $k$ periods in the record. In hertz:
+$$f_k=k\,\frac{F_s}N .$$
+`fft(x)` computes it quickly.
+
+## Reading the output of `fft`
+
+Three facts turn the raw output into a usable graph.
+
+1. **Index.** MATLAB counts from 1, so `X(k+1)` belongs to $f_k$. `X(1)` is $f=0$, the sum of all samples.
+2. **Symmetry.** For a real signal the second half mirrors the first. Use only $k=0$ to $N/2$, that is 0 to $F_s/2$.
+3. **Scaling.** A sinusoid of amplitude $A$ at $f_k$ gives $|X[k]|=\frac{AN}2$. So the amplitude is $\frac{2|X[k]|}N$ (for $k=0$, and for $k=N/2$, only $\frac{|X|}N$).
+
+```matlab
+Fs = 1000;  N = 500;
+t = (0:N-1)/Fs;
+x = 3 + 2*sin(2*pi*50*t) + 0.5*cos(2*pi*120*t);
+X = fft(x);
+f = (0:N/2)*Fs/N;
+A = abs(X(1:N/2+1))/N;
+A(2:end-1) = 2*A(2:end-1);
+k = find(A > 0.1);
+fprintf('%5.0f Hz: amplitude %.3f\n', [f(k); A(k)])
+```
+```text
+    0 Hz: amplitude 3.000
+   50 Hz: amplitude 2.000
+  120 Hz: amplitude 0.500
+```
+
+The program recovered the recipe of the signal from its samples.
+
+![Top: a noisy time signal in which no pattern is visible. Bottom: its amplitude spectrum with two clear peaks at 50 and 120 Hz standing above a low noise floor.](asset:fig-spectrum)
+
+## Resolution
+
+The spacing of the frequencies is
+$$\Delta f=\frac{F_s}N=\frac1{T_{record}} .$$
+Only a **longer recording** gives a finer resolution. Sampling faster extends the range upward, but doesn't separate close frequencies. To distinguish 50 Hz from 51 Hz you need at least about 1 s.
+
+## Leakage
+
+If a sinusoid doesn't complete a whole number of periods in the record, its frequency lies *between* two test frequencies. Its energy then spreads over many of them, and the highest peak is too low by up to 36%. Remedies: choose a record with whole periods if you can; otherwise multiply by a window that fades out at both ends, such as the Hann window $w[n]=\frac12\left(1-\cos\frac{2\pi n}N\right)$, and divide by its mean value of $\frac12$.
+
+## Worked example 1: a DFT by hand
+
+*State.* Compute the DFT of $x=[1,0,-1,0]$ and explain it.
+
+*Plan.* $N=4$, so $e^{-j2\pi kn/4}=(-j)^{kn}$. Only $n=0$ and $n=2$ contribute: $X[k]=1-(-j)^{2k}=1-(-1)^k$.
+
+*Solve.* $X=[0,\ 2,\ 0,\ 2]$.
+
+```matlab
+disp(abs(fft([1 0 -1 0])))
+```
+```text
+0 2 0 2
+```
+
+*Check.* $x$ is one period of a cosine with amplitude 1, sampled four times. We expect $\frac{AN}2=2$ at $k=1$ and the mirror image at $k=3$. The mean is 0, so $X[0]=0$.
+
+## Worked example 2: find the running speed
+
+*State.* A motor's vibration is sampled at 800 Hz for 2 s. The signal contains the running speed and strong noise. Find the speed in revolutions per minute.
+
+*Plan.* Remove the mean, transform, find the largest peak below $F_s/2$, multiply by 60. $\Delta f=0.5$ Hz, so the speed is known to within about ±15 rpm.
+
+*Solve.* (We build a test signal with a known answer, 1485 rpm = 24.75 Hz.)
+
+```matlab
+rng(5);
+Fs = 800;  N = 1600;  t = (0:N-1)/Fs;
+x = 0.4*sin(2*pi*24.75*t) + 0.8*randn(1,N) + 2;
+X = abs(fft(x - mean(x)));
+[~, k] = max(X(1:N/2+1));
+fprintf('peak at %.2f Hz, %.0f rpm\n', (k-1)*Fs/N, (k-1)*Fs/N*60)
+```
+```text
+peak at 24.50 Hz, 1470 rpm
+```
+
+*Check.* The true value, 24.75 Hz, lies exactly between the test frequencies 24.5 and 25.0, so the program reports one of the two (1470 or 1500 rpm). That is within the predicted ±15 rpm. A 10 s record would give ±3 rpm. Note that the noise was twice as large as the signal, and in the time plot nothing could be seen. The peak grows in proportion to $N$, but the noise only to $\sqrt N$.
+
+## Filtering seen in frequency
+
+A filter multiplies the amplitude of every frequency by a factor, its **gain** at that frequency. A moving average of length $M$ passes low frequencies (gain near 1) and removes completely those that have a whole number of periods in the window: $f=\frac{F_s}M,\frac{2F_s}M,\dots$ So if 60 Hz hum disturbs you at $F_s=1200$ Hz, average over $M=20$ samples: exactly one period.
+
+## Common mistakes and how to spot them
+
+- **`k*Fs/N` with the MATLAB index.** Peaks are off by one step. It is `(k-1)*Fs/N`.
+- **Plotting all $N$ values.** The mirror images look like extra high frequencies.
+- **Forgetting the mean.** A huge peak at 0 Hz hides everything else.
+- **Expecting better resolution from faster sampling.** $\Delta f=1/T$.
+- **Wrong amplitude.** Test the scaling with a sine wave of known amplitude.
+
+## Recap
+
+$f_k=k\frac{F_s}N$, `X(k+1)`; use 0 to $F_s/2$; amplitude $\frac{2|X|}N$; resolution $\frac1{T_{record}}$. Remove the mean. Whole periods avoid leakage; otherwise use a window.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: spectra-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: sp-freq
+type: numeric
+prompt: '`x` has 2048 samples at 8192 Hz. `[~, k] = max(X(1:1025))` gives `k = 111`. What is the frequency of the peak?'
+answer: 440
+unit: Hz
+tolerance:
+  absolute: 0.5
+hint: Subtract 1 from the index.
+explanation: '$\Delta f=\frac{8192}{2048}=4$ Hz, so $f=110\cdot4=440$ Hz.'
+```
+
+```mcf-question
+id: sp-resolution
+type: numeric
+prompt: 'Two motors run at 29.2 Hz and 29.6 Hz. What is the shortest record, in seconds, whose resolution $\Delta f$ is at most half of their difference?'
+answer: 5
+unit: s
+tolerance:
+  absolute: 0.01
+hint: Half of the difference is 0.2 Hz.
+explanation: '$T=\frac1{\Delta f}=\frac1{0.2}=5$ s. The sampling rate doesn''t enter.'
+```
+
+```mcf-question
+id: sp-amplitude
+type: numeric
+prompt: 'A pure tone with a whole number of periods in $N=400$ samples gives a peak $|X[k]|=260$. What is its amplitude?'
+answer: 1.3
+tolerance:
+  absolute: 0.001
+hint: '$|X|=\frac{AN}2$.'
+explanation: '$A=\frac{2\cdot260}{400}=1.3$.'
+```
+
+```mcf-question
+id: sp-dft-hand
+type: numeric
+prompt: 'For $x=[2,1,0,1]$, what is $X[2]$ of the DFT?'
+answer: 0
+tolerance:
+  absolute: 0.0001
+hint: 'For $k=2$ and $N=4$ the factors alternate: 1, −1, 1, −1.'
+explanation: '$2-1+0-1=0$. For comparison, $X[0]=4$ is the sum.'
+```
+
+```mcf-question
+id: sp-mirror
+type: multiple_choice
+prompt: The spectrum of a real signal sampled at 1000 Hz is plotted from 0 to 1000 Hz and shows peaks at 80 Hz and 920 Hz. What does the second one mean?
+options:
+- id: a
+  text: It is noise
+  feedback: Noise has no exact symmetry of this kind.
+- id: b
+  text: It is the mirror image of the first; the signal contains only 80 Hz
+  feedback: 'Correct: $1000-80=920$.'
+- id: c
+  text: The signal also contains 920 Hz
+  feedback: 'Frequencies above 500 Hz can''t be represented.'
+- id: d
+  text: The sampling rate is too low for 80 Hz
+  feedback: '80 Hz is far below the Nyquist frequency.'
+answer: b
+hint: 'What is $F_s/2$?'
+explanation: 'For real signals $|X[N-k]|=|X[k]|$. Show only 0 to $F_s/2$.'
+```
+
+```mcf-question
+id: sp-notch
+type: numeric
+prompt: 'A 50 Hz disturbance must be removed from a signal sampled at 2000 Hz. What is the smallest length $M$ of a moving average with zero gain at 50 Hz?'
+answer: 40
+tolerance:
+  absolute: 0
+hint: One period of the disturbance must fit into the window.
+explanation: '$M=\frac{F_s}{50}=40$ samples.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: spectra-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: sp-index
+type: numeric
+prompt: '$F_s=500$ Hz and $N=1000$. Which MATLAB index `k` of `X = fft(x)` holds the 60 Hz component?'
+answer: 121
+tolerance:
+  absolute: 0
+hint: '$\Delta f=0.5$ Hz, and index 1 is 0 Hz.'
+explanation: '$\frac{60}{0.5}=120$, plus 1 is 121.'
+```
+
+```mcf-question
+id: sp-dc
+type: numeric
+prompt: '`sum(x)` is 750 for a signal of 250 samples. What is the amplitude at 0 Hz (the mean)?'
+answer: 3
+tolerance:
+  absolute: 0.0001
+hint: 'At $k=0$ there is no factor 2.'
+explanation: '$\frac{|X[0]|}N=\frac{750}{250}=3$.'
+```
+
+```mcf-question
+id: sp-longer
+type: multiple_choice
+prompt: You want to separate two tones that are 0.1 Hz apart. What helps?
+options:
+- id: a
+  text: Using more bits
+  feedback: This lowers quantization noise only.
+- id: b
+  text: Doubling the sampling rate for the same time
+  feedback: '$\Delta f=1/T$ stays the same.'
+- id: c
+  text: Recording for a longer time
+  feedback: 'Correct: at least about 10 s.'
+- id: d
+  text: Averaging neighbouring samples
+  feedback: This removes high frequencies.
+answer: c
+hint: 'Write $\Delta f$ in terms of the recording time.'
+explanation: '$\Delta f=\frac{F_s}N=\frac1T$. Doubling $F_s$ doubles $N$ too, and nothing changes.'
+```
+
+```mcf-question
+id: sp-leak
+type: multiple_choice
+prompt: A 10.5 Hz sine wave of amplitude 1 is sampled for exactly 1 s. How does the spectrum look?
+options:
+- id: a
+  text: A single peak of height 1 at 10.5 Hz
+  feedback: 'With $\Delta f=1$ Hz there is no such test frequency.'
+- id: b
+  text: 'Two equal highest values at 10 and 11 Hz, both below 1, with smaller values on both sides'
+  feedback: 'Correct: leakage.'
+- id: c
+  text: A single peak at 10 Hz of height 1
+  feedback: The energy is spread.
+- id: d
+  text: No peak at all
+  feedback: The energy is still there.
+answer: b
+hint: Which test frequencies exist for a record of 1 s?
+explanation: '10.5 Hz lies halfway between two of them. Each gets about 64% of the amplitude, and the rest leaks into the others.'
+```
+
+:::mcf-end

@@ -1,0 +1,9 @@
+id: probability
+title: 'Probability and updating beliefs'
+description: 'Probability rules, conditional probability and base rates, Bayesian updating, and inference to the best explanation.'
+lessons:
+  - lessons/01-rules.mcf
+  - lessons/02-base-rates.mcf
+  - lessons/03-bayes.mcf
+  - lessons/04-ibe.mcf
+  - lessons/05-probability-review.mcf

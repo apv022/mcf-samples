@@ -1,0 +1,271 @@
+---
+id: probability-review
+title: 'Chapter review: probability and updating'
+description: 'Fifteen mixed problems on the probability rules, base rates, Bayes'' rule and testing hypotheses.'
+estimated_duration: PT75M
+---
+
+:::mcf-activity
+type: practice
+id: probability-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'In a survey 55% of students work part-time, 40% live with family, and 25% do both. What percentage do at least one?'
+answer: 70
+unit: '%'
+tolerance:
+  absolute: 0.01
+hint: 'Take the overlap away once.'
+explanation: '$55+40-25 = 70\%$.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Using the same survey (55% work part-time, 40% live with family, 25% do both): **of those who live with family**, what percentage work part-time?'
+answer: 62.5
+unit: '%'
+tolerance:
+  absolute: 0.05
+hint: '"Of those who live with family" is the group you divide by.'
+explanation: '$P(\text{work}\mid\text{family}) = 25/40 = 62.5\%$. That''s more than the 55% overall, so the two aren''t independent.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  Each of four independent alarms has an 85% chance of detecting a fire. What is the probability that **at least one** of them detects it? Give four decimal places.
+answer: 0.9995
+tolerance:
+  absolute: 0.0001
+hint: 'What is the chance that all four miss it?'
+explanation: |-
+  All miss: $0.15^4 = 0.00050625$. So at least one detects it: $1-0.00050625\approx 0.9995$. This relies on independence. If they share one battery, it doesn't hold.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: |-
+  "There's a 1 in 6 chance of a six, so in six throws I'm certain to get one." What is the actual probability of at least one six in six throws of a fair die?
+options:
+  - id: a
+    text: '100%'
+    feedback: 'You can throw a die six times without a six.'
+  - id: b
+    text: 'About 17%'
+    feedback: 'That''s one throw.'
+  - id: c
+    text: 'About 33%'
+    feedback: 'That''s the chance of *no* six.'
+  - id: d
+    text: 'About 67%'
+    feedback: 'Right: $1-(5/6)^6$.'
+answer: d
+hint: 'Find the probability of no six in six throws.'
+explanation: |-
+  $(5/6)^6\approx 0.335$, so at least one six has probability $1-0.335\approx 0.665$. Adding $6\times\tfrac16$ counts throws with several sixes more than once.
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: |-
+  3% of transactions at a bank are fraudulent. A monitor flags 90% of these, and 2% of the honest ones. What percentage of flagged transactions are fraudulent? Give one decimal place.
+answer: 58.2
+unit: '%'
+tolerance:
+  absolute: 0.2
+hint: 'Use 10 000 transactions.'
+explanation: 'Fraudulent: 300, flagged 270. Honest: 9700, flagged 194. So $270/464\approx 58.2\%$.'
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: |-
+  The prior probability of H is 0.2. The evidence is 9 times as likely if H is true as if it's false. What is the posterior probability of H? Give two decimal places.
+answer: 0.69
+tolerance:
+  absolute: 0.005
+hint: 'Odds first.'
+explanation: 'Prior odds: $0.2/0.8 = 1/4$. Posterior odds: $9/4 = 2.25$. Probability: $2.25/3.25 = 9/13\approx 0.69$.'
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: 'Which of these is a case of the inverse fallacy?'
+options:
+  - id: a
+    text: '"This coin has come up tails eight times, so heads is due."'
+    feedback: 'Gambler''s fallacy.'
+  - id: b
+    text: |-
+      "Most people with this gene never get the illness, but most people who get the illness have the gene, so if you have the gene you'll probably get the illness."
+    feedback: 'Right: it draws P(illness | gene) from P(gene | illness), against its own first words.'
+  - id: c
+    text: '"She is quiet and loves books, so she''s more likely to be a librarian and a poet than to be a librarian."'
+    feedback: 'Conjunction fallacy.'
+  - id: d
+    text: '"The test is right 90% of the time and the illness is rare, so most positives may be wrong."'
+    feedback: 'That''s a sound use of base rates.'
+answer: b
+hint: 'Which one turns a condition around?'
+explanation: 'P(gene | illness) can be high although P(illness | gene) is low, if the gene is common and the illness rare.'
+```
+
+```mcf-question
+id: r8
+type: multiple_select
+prompt: 'E is evidence **for** H in which of these cases? Choose all that apply.'
+options:
+  - id: a
+    text: '$P(E\mid H)=0.9$ and $P(E\mid\text{not-}H)=0.95$'
+  - id: b
+    text: '$P(E\mid H)=0.5$ and $P(E\mid\text{not-}H)=0.5$'
+  - id: c
+    text: '$P(E\mid H)=0.9$ and $P(E\mid\text{not-}H)=0.6$'
+  - id: d
+    text: '$P(E\mid H)=0.02$ and $P(E\mid\text{not-}H)=0.001$'
+answer: [c, d]
+scoring: partial
+hint: 'Is the likelihood ratio above 1?'
+explanation: |-
+  The ratios are 20, 1.5, about 0.95, and 1. The first is the strongest evidence, even though E was improbable on both. What counts is the *ratio*. In the third, E counts slightly against H although H made it very likely.
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: |-
+  A forecaster says, "The company will lose its chief engineer, delay its launch, and be bought by a rival by spring." Another says, "The company will be bought by a rival by spring." Without more information, whose forecast is more probable?
+options:
+  - id: a
+    text: 'The second, since it is part of the first.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The first, since it explains how it would happen.'
+    feedback: 'More convincing as a story, and less probable.'
+  - id: c
+    text: 'They''re equally probable.'
+    feedback: 'Only if the other two parts were certain, given the purchase.'
+  - id: d
+    text: 'It depends on which forecaster is more confident.'
+    feedback: 'Not for the comparison of the two claims.'
+answer: a
+hint: 'Conjunction rule.'
+explanation: '$P(A\text{ and }B\text{ and }C)\le P(C)$. The story in the first forecast supplies a mechanism, and that makes it *feel* likelier.'
+```
+
+```mcf-question
+id: r10
+type: numeric
+prompt: |-
+  A rapid test catches 95% of infections and wrongly flags 2% of uninfected people. In a region where 0.5% are infected, a randomly chosen person tests positive. What is the probability that this person is infected? Give two decimal places.
+answer: 0.19
+tolerance:
+  absolute: 0.005
+hint: 'Use 100 000 people.'
+explanation: |-
+  Infected: 500, positive 475. Not infected: 99 500, positive 1990. So $475/2465\approx 0.193$. Even a very good test gives mostly false positives when the infection is this rare.
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: |-
+  The person in the last problem (now with a 19.3% chance of being infected) takes the same test again and is positive again. Take the second result to be independent of the first, given the person's true state. What is the probability of infection now? Give two decimal places.
+answer: 0.92
+tolerance:
+  absolute: 0.006
+hint: '$LR = 0.95/0.02$. Turn 0.193 into odds.'
+explanation: |-
+  The odds after one test are $475/1990\approx 0.2387$. $LR = 0.95/0.02 = 47.5$. New odds: $0.2387\times47.5\approx 11.34$. Probability: $11.34/12.34\approx 0.92$. In practice whatever caused the first false alarm might cause a second, so the independence is optimistic.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: 'A theory predicts that a comet will return in 2031. It does. A rival theory predicted the same. What has been gained?'
+options:
+  - id: a
+    text: 'Refutation of the rival'
+    feedback: 'It was right as well.'
+  - id: b
+    text: 'Proof of the first theory'
+    feedback: 'A successful prediction isn''t proof.'
+  - id: c
+    text: 'Nothing whatever'
+    feedback: 'Theories that said it wouldn''t return have lost ground.'
+  - id: d
+    text: 'Support for both against theories that didn''t predict it, but none for either of these two over the other.'
+    feedback: 'Right.'
+answer: d
+hint: 'What is the likelihood ratio *between the two*?'
+explanation: |-
+  The two make E equally likely, so the ratio between them is 1. Compared with "it won't return", both gain a lot. To choose between them, find something on which they disagree.
+```
+
+```mcf-question
+id: r13
+type: true_false
+prompt: |-
+  True or false: if learning E would raise your confidence in H, then learning that E is false should lower it (assuming that E was neither certain nor impossible).
+answer: true
+hint: 'Your present confidence is an average of two possible future ones.'
+explanation: 'True. $P(H) = P(H\mid E)P(E)+P(H\mid\text{not-}E)P(\text{not-}E)$, a weighted average. If one part is above the average, the other has to be below it.'
+```
+
+```mcf-question
+id: r14
+type: multiple_choice
+prompt: '"The dog didn''t bark when the thief came in. So the thief was somebody the dog knew." How is this best understood?'
+options:
+  - id: a
+    text: 'As irrelevant'
+    feedback: 'It has a likelihood ratio well away from 1.'
+  - id: b
+    text: 'As evidence from absence: a stranger would very probably have made it bark.'
+    feedback: 'Right.'
+  - id: c
+    text: 'As an appeal to ignorance'
+    feedback: 'Silence *is* informative here, as barking was to be expected.'
+  - id: d
+    text: 'As a valid argument'
+    feedback: 'The dog may have been asleep or drugged.'
+answer: b
+hint: 'Compare P(no bark | stranger) with P(no bark | someone known).'
+explanation: |-
+  The dog nearly always barks at strangers and seldom at friends, so silence is far more likely with a friend. To be careful, add the rivals (asleep, drugged, deaf) and see whether they fit the other facts. (The case is borrowed from a well-known Sherlock Holmes story.)
+```
+
+```mcf-question
+id: r15
+type: ordering
+prompt: 'Put the steps in order for finding what a positive test result means, using natural frequencies.'
+items:
+  - id: a
+    text: 'Split them, by the base rate, into those with and those without the condition.'
+  - id: b
+    text: 'Divide the positives who have the condition by that total.'
+  - id: c
+    text: 'In each group, count how many would test positive.'
+  - id: d
+    text: 'Add the two counts of positives.'
+  - id: e
+    text: 'Imagine a large round number of people from the right reference class.'
+answer: [e, a, c, d, b]
+scoring: partial
+hint: 'The last step is a division. By what?'
+explanation: |-
+  The base rate sorts people before any testing. The test's error rates apply *within* each group. The answer is a share of the *positives*, so both kinds of positive go in the denominator.
+```
+
+:::mcf-end

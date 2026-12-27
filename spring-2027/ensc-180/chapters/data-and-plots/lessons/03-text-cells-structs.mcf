@@ -1,0 +1,400 @@
+---
+id: text-cells-structs
+title: 'Text, cell arrays and structures'
+description: 'Character arrays, comparing and splitting text, cells for mixed data, and structs for records.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+completion:
+  all:
+  - activity: text-cells-structs-notes
+    requirement: viewed
+  - activity: text-cells-structs-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: text-cells-structs-notes
+title: Data that is not one table of numbers
+:::
+
+# Text, cell arrays and structures
+
+A test bench reports `"M3;torque=0.42Nm;OK"`. The number you need is buried in text. And once you have it, you want to keep the motor's name, its torque and its status together. A numeric matrix can do neither. This lesson adds three containers: text, cells and structs.
+
+## Text is an array of characters
+
+```matlab
+s = 'motor';
+fprintf('%d %s %s\n', numel(s), s(1:3), s(end:-1:1))
+t = [s, '_', num2str(7)]
+```
+```text
+5 mot rotom
+t = motor_7
+```
+
+Text in **single quotes** is a character array: a row of characters. Everything you know about indexing and joining applies. Each character has a numeric code: `double('A')` is 65 and `double('a')` is 97, so `'a' + 1` is the *number* 98, and `char('a'+1)` is `b`.
+
+Text in **double quotes** is a different type in MATLAB, a **string**: `"motor"` is *one* element, `strlength("motor")` is 5 and `"a" + "b"` joins. Octave has no such type; there, double quotes make a character array in which `\n` becomes a newline. This course uses single quotes, which behave the same in both.
+
+| Task | Function |
+|---|---|
+| Compare | `strcmp(a,b)`, ignoring case `strcmpi(a,b)` |
+| Text to number | `str2double('0.42')` gives 0.42; not a number gives `NaN` |
+| Number to text | `num2str(x)`, `sprintf('%.2f',x)` |
+| Find | `strfind('abcabc','bc')` gives `[2 5]` |
+| Replace | `strrep('3,5',',','.')` gives `3.5` |
+| Split and join | `strsplit('a;b;c',';')`, `strjoin(c,', ')` |
+| Trim, case | `strtrim`, `upper`, `lower` |
+
+`str2double` is safer than `str2num`, which *executes* its input as code.
+
+## Cell arrays: a container for anything
+
+A **cell array** holds one item of any kind and size in each position. Create it with braces `{ }`.
+
+```matlab
+c = {'M3', 0.42, [1 2 3]};
+a = c{2};            % the content of cell 2: a number
+b = c(2);            % a 1-by-1 cell array
+fprintf('%s %s\n', class(a), class(b))
+```
+```text
+double cell
+```
+
+This is the key distinction. **Braces `c{2}` open the box; parentheses `c(2)` give you a smaller box.** You can compute with `c{2}` but not with `c(2)`: `c(2) + 1` is an error.
+
+`strsplit` returns a cell array, since the pieces have different lengths. To apply a function to each cell use a loop or `cellfun`:
+
+```matlab
+parts = strsplit('12.5;7.25;3', ';');
+x = cellfun(@str2double, parts);
+fprintf('%d parts, sum %.2f\n', numel(parts), sum(x))
+```
+```text
+3 parts, sum 22.75
+```
+
+## Structures: named fields
+
+A **struct** groups values under names, reached with a dot.
+
+```matlab
+m.name = 'M3';
+m.torque = 0.42;       % N*m
+m.ok = true;
+m.torque = m.torque*1.05;
+fprintf('%s: %.3f N*m\n', m.name, m.torque)
+```
+```text
+M3: 0.441 N*m
+```
+
+A **struct array** has several records with the same fields. `m(2).name = 'M4'` creates the second. `[m.torque]` collects one field from all records into a numeric row, and that is how you get back to array thinking:
+
+```matlab
+mot = struct('name', {'M1','M2','M3'}, 'torque', {0.40, 0.55, 0.47});
+T = [mot.torque];
+[~, k] = max(T);
+fprintf('%d motors, strongest %s, mean %.3f\n', numel(mot), mot(k).name, mean(T))
+```
+```text
+3 motors, strongest M2, mean 0.473
+```
+
+If the field name is itself in a variable, use parentheses: `m.(fieldName)`.
+
+MATLAB also has the **table** type, which combines columns of different types with column names (`T.torque`, `T(T.torque > 0.5,:)`). It is the usual result of `readtable`. Octave 8 has no `table`, so here we use matrices and structs.
+
+## Which container?
+
+| Data | Use |
+|---|---|
+| Numbers of one kind in a grid | numeric matrix |
+| A few related values of different kinds | struct |
+| Many records with the same fields | struct array (or table in MATLAB) |
+| A list of texts, or pieces of unequal length | cell array |
+
+## Worked example 1: parse an instrument message
+
+*State.* Extract the name, the torque as a number, and the status from `'M3;torque=0.42Nm;OK'`.
+
+*Plan.* Split at `;`. Split the middle part at `=`. Remove the unit and convert.
+
+*Solve.*
+
+```matlab
+msg = 'M3;torque=0.42Nm;OK';
+p = strsplit(msg, ';');
+kv = strsplit(p{2}, '=');
+r.name = p{1};
+r.torque = str2double(strrep(kv{2}, 'Nm', ''));
+r.ok = strcmp(p{3}, 'OK');
+fprintf('%s %.2f %d\n', r.name, r.torque, r.ok)
+```
+```text
+M3 0.42 1
+```
+
+*Check.* Feed it a bad message, `'M3;torque=errNm;OK'`: `str2double('err')` returns `NaN`, which `isnan` can catch. A robust parser tests for that and for the wrong number of parts.
+
+## Worked example 2: count letters
+
+*State.* How often does each vowel occur in a text, ignoring case?
+
+*Plan.* Comparing a character array with one character gives a mask, and `sum` counts.
+
+*Solve.*
+
+```matlab
+txt = lower('Engineering Analysis');
+for v = 'aeiou'
+    fprintf('%s:%d ', v, sum(txt == v));
+end
+fprintf('\n')
+```
+```text
+a:2 e:3 i:3 o:0 u:0
+```
+
+*Check.* By hand: e-n-g-i-n-e-e-r-i-n-g has 3 e's and 2 i's; a-n-a-l-y-s-i-s has 2 a's and 1 i. It agrees. The loop works because a `for` loop runs over the columns of the character row.
+
+## Common mistakes and how to spot them
+
+- **`c(2)` for `c{2}`.** The error speaks of an undefined operation "for input arguments of type 'cell'".
+- **`==` on texts.** Different lengths give an error; equal lengths give an array. Use `strcmp`.
+- **`['a';'bcd']`.** Rows of a character matrix must have the same length. Use a cell array.
+- **`'5' + 1` is 54.** The character code of 5 is 53. Convert with `str2double` first.
+
+## Recap
+
+Text is an array of characters; compare with `strcmp`, convert with `str2double` and `sprintf`. `{}` opens a cell, `()` gives a smaller cell array. Structs use named fields, and `[s.field]` collects a field into a row.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: text-cells-structs-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: cell-class
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  c = {5, 'five'; [5 5], {5}};
+  disp(class(c{2,2}))
+  ```
+answer: cell
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'What is stored in row 2, column 2?'
+explanation: '`{5}` is itself a cell array. `c{2,2}` opens the outer box and finds another box inside.'
+````
+
+````mcf-question
+id: char-code
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  disp('7' - '0' + 3)
+  ```
+answer: 10
+tolerance:
+  absolute: 0
+hint: 'Characters in arithmetic become their codes, and the digits have consecutive codes.'
+explanation: '`''7'' - ''0''` is $55-48=7$. Adding 3 gives 10. Subtracting `''0''` is a quick way to turn a digit character into its value.'
+````
+
+```mcf-question
+id: brace-paren
+type: multiple_choice
+prompt: '`d = {10, 20, 30}`. Which expression gives the number 30?'
+options:
+- id: a
+  text: '`d(2) + 10`'
+  feedback: '`d(2)` is a cell; adding to it is an error.'
+- id: b
+  text: '`sum(d(1:2))`'
+  feedback: '`sum` doesn''t work on a cell array.'
+- id: c
+  text: '`d{2} + 10`'
+  feedback: 'Correct: `d{2}` is the number 20.'
+- id: d
+  text: '`d(3)`'
+  feedback: 'This is a 1×1 cell that contains 30, not the number itself.'
+answer: c
+hint: Which kind of bracket opens the box?
+explanation: 'Braces return the content. `d{3}` would also give 30 directly, and `sum([d{1:2}])` gives 30 as well, because `[d{1:2}]` collects the contents into a numeric row.'
+```
+
+````mcf-question
+id: struct-collect
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  s(1).v = 4; s(2).v = 9; s(3).v = 2;
+  w = [s.v];
+  disp(sum(w(w > 3)))
+  ```
+answer: 13
+tolerance:
+  absolute: 0
+hint: '`[s.v]` is a numeric row.'
+explanation: '`w = [4 9 2]`; the elements above 3 are 4 and 9, with sum 13.'
+````
+
+````mcf-question
+id: split-sum
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  p = strsplit('8,x,3,5', ',');
+  v = cellfun(@str2double, p);
+  disp(sum(v(~isnan(v))))
+  ```
+answer: 16
+tolerance:
+  absolute: 0
+hint: 'What does `str2double(''x'')` return?'
+explanation: 'The values are 8, NaN, 3, 5. Without the NaN the sum is 16.'
+````
+
+```mcf-question
+id: container-match
+type: matching
+prompt: Match each kind of data to the best container.
+premises:
+- id: p1
+  text: '200×200 grey levels'
+- id: p2
+  text: 'Name, mass and serial number of one part'
+- id: p3
+  text: A list of file names of different length
+responses:
+- id: r1
+  text: Numeric matrix
+- id: r2
+  text: Character matrix
+- id: r3
+  text: Cell array
+- id: r4
+  text: Struct
+answer:
+  p1: r1
+  p2: r4
+  p3: r3
+scoring: partial
+hint: Think about type (same or mixed) and size (same or different).
+explanation: A grid of numbers belongs in a matrix; mixed named properties in a struct; texts of unequal length in a cell array. A character matrix needs rows of equal length.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: text-cells-structs-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: build-name
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  k = 12; base = 'scan';
+  disp([upper(base(1)), base(2:end), '-', sprintf('%03d', k)])
+  ```
+answer: Scan-012
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Join four pieces.
+explanation: '`S`, `can`, `-` and `012` join to `Scan-012`.'
+````
+
+````mcf-question
+id: count-char
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  bits = '1101001110';
+  disp(sum(bits == '1')*10 + numel(strfind(bits,'01')))
+  ```
+answer: 62
+tolerance:
+  absolute: 0
+hint: 'Count the ones, then the places where a 0 is followed by a 1.'
+explanation: 'There are 6 ones. The pattern `01` starts at positions 3 and 6: the text is 1 1 0 1 0 0 1 1 1 0, so 0-1 occurs at 3-4 and 6-7. That is 2. $60+2=62$.'
+````
+
+```mcf-question
+id: plus-char
+type: multiple_choice
+prompt: 'A user types `5` and the program stores `x = ''5''`. What does `x + 1` give?'
+options:
+- id: a
+  text: An error
+  feedback: MATLAB converts the character to its code without complaint.
+- id: b
+  text: '`51`'
+  feedback: '`+` does not join character arrays.'
+- id: c
+  text: '`54`'
+  feedback: 'Correct: the code of the character 5 is 53.'
+- id: d
+  text: '`6`'
+  feedback: 'Only after `str2double(x)`.'
+answer: c
+hint: Characters are numbers underneath.
+explanation: '`''5''` has code 53, so the sum is 54. The silent conversion makes this a logic fault. Convert at the input.'
+```
+
+```mcf-question
+id: struct-update
+type: multiple_choice
+prompt: '`robot` is a struct with a field `pos = [2 3]`. Which statement moves it 1 unit in x?'
+options:
+- id: a
+  text: '`pos.robot(1) = 3;`'
+  feedback: 'This creates a new struct called `pos`.'
+- id: b
+  text: '`robot.pos{1} = robot.pos{1} + 1;`'
+  feedback: '`pos` is numeric, not a cell.'
+- id: c
+  text: '`robot.pos(1) = robot.pos(1) + 1;`'
+  feedback: 'Correct: field first, then index.'
+- id: d
+  text: '`robot(1).pos = robot(1).pos + 1;`'
+  feedback: This adds 1 to both coordinates.
+answer: c
+hint: 'Read left to right: the variable, its field, then an element of that field.'
+explanation: '`robot.pos` is `[2 3]`; its first element becomes 3, giving `[3 3]`.'
+```
+
+:::mcf-end

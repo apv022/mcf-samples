@@ -1,0 +1,193 @@
+mcf: "1.1"
+kind: course
+id: spring-2027-phil-105
+title: "PHIL 105: Critical Thinking"
+language: en-CA
+version: "1.0.0"
+description: "A complete self-study course in critical thinking that follows the published Spring 2027 calendar description of PHIL 105 at Simon Fraser University: building, analysing and evaluating arguments, logic and probability, updating beliefs, making decisions, experiments, statistics, fallacies and biases. Independent study material, not produced or endorsed by SFU."
+authors: ["Theoria course team"]
+license: CC-BY-4.0
+subjects: [philosophy, logic, critical-thinking]
+keywords: [arguments, validity, soundness, truth tables, Venn diagrams, fallacies, cognitive bias, probability, Bayes, experiments, statistics, decision making]
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT60H
+prerequisites:
+  - statement: "Secondary-school arithmetic: fractions, percentages and simple averages. No previous philosophy or logic is needed."
+learning_outcomes:
+  - id: analyse-arguments
+    statement: "Find the conclusion, premises, unstated assumptions and structure of an argument in ordinary prose."
+  - id: evaluate-deductive
+    statement: "Decide whether a deductive argument is valid and sound, using counterexamples, truth tables and Venn diagrams."
+  - id: evaluate-inductive
+    statement: "Judge the strength of generalizations, analogies, causal claims and explanations, and say what evidence would change that judgement."
+  - id: detect-fallacies
+    statement: "Identify fallacies and biases, and tell them apart from legitimate reasoning that looks similar."
+  - id: use-probability
+    statement: "Compute with probabilities, use base rates, and update a belief on new evidence by Bayes' rule."
+  - id: interpret-studies
+    statement: "Interpret reported statistics and design or criticize a simple experiment."
+  - id: decide-well
+    statement: "Make and defend a decision under uncertainty, separating facts, probabilities and values."
+  - id: write-analysis
+    statement: "Write a clear, charitable, well-supported analysis of an argument."
+assets:
+  - id: map-linked
+    source: assets/images/map-linked.svg
+    media_type: image/svg+xml
+    title: 'Linked premises'
+    description: 'Two premise boxes joined by one bar with a single arrow down to the conclusion.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: map-convergent
+    source: assets/images/map-convergent.svg
+    media_type: image/svg+xml
+    title: 'Independent premises'
+    description: 'Two premise boxes, each with its own separate arrow to the conclusion.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: map-serial
+    source: assets/images/map-serial.svg
+    media_type: image/svg+xml
+    title: 'Chain of reasoning'
+    description: 'A premise supports a sub-conclusion, which in turn supports the main conclusion.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: map-full
+    source: assets/images/map-full.svg
+    media_type: image/svg+xml
+    title: 'A map with every feature'
+    description: 'Linked premises 1 and 2 support 3; 3 and 4 independently support conclusion 5; an objection points at 5 with a dashed arrow.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: map-library
+    source: assets/images/map-library.svg
+    media_type: image/svg+xml
+    title: 'Map of the library argument'
+    description: 'Premises 1 and 2 linked to 3; 3 linked with an unstated premise U to 4; 4 supports conclusion 5.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: grid-soundness
+    source: assets/images/grid-soundness.svg
+    media_type: image/svg+xml
+    title: 'Validity and truth together give soundness'
+    description: 'A two by two grid. Only the valid argument with all true premises is sound.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: circles-conditional
+    source: assets/images/circles-conditional.svg
+    media_type: image/svg+xml
+    title: 'Sufficient inside necessary'
+    description: 'A small circle, squares, lies wholly inside a larger circle, four-sided figures.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: venn-aeio
+    source: assets/images/venn-aeio.svg
+    media_type: image/svg+xml
+    title: 'The four categorical forms'
+    description: 'A shades S outside P; E shades the overlap; I puts an X in the overlap; O puts an X in S outside P.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: venn-regions
+    source: assets/images/venn-regions.svg
+    media_type: image/svg+xml
+    title: 'Eight regions of three circles'
+    description: 'Three overlapping circles S, P and M with regions numbered 1 to 8, region 8 outside all circles.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: venn-barbara
+    source: assets/images/venn-barbara.svg
+    media_type: image/svg+xml
+    title: 'A valid form on the diagram'
+    description: 'Capacitors outside lab parts and lab parts outside tested are shaded, so all unshaded capacitors lie inside tested.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: venn-undistributed
+    source: assets/images/venn-undistributed.svg
+    media_type: image/svg+xml
+    title: 'An invalid form on the diagram'
+    description: 'Only parts outside commuters are shaded; the region of cyclists who are commuters but not tired stays open.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: venn-some
+    source: assets/images/venn-some.svg
+    media_type: image/svg+xml
+    title: 'A valid particular syllogism'
+    description: 'Drones outside noisy are shaded and an X sits where robots, noisy and drones all overlap.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: venn-straddle
+    source: assets/images/venn-straddle.svg
+    media_type: image/svg+xml
+    title: 'An X on a line'
+    description: 'An X sits on the edge between two regions because the premises do not say which side it belongs to.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: skew-mean-median
+    source: assets/images/skew-mean-median.svg
+    media_type: image/svg+xml
+    title: 'A long tail pulls the mean'
+    description: 'A histogram with a long right tail; the dashed mean line lies to the right of the solid median line.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: truncated-axis
+    source: assets/images/truncated-axis.svg
+    media_type: image/svg+xml
+    title: 'Same data, two axes'
+    description: 'Scores of 50 and 53 look nearly equal on an axis from 0 and very different on an axis from 48.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: regression-mean
+    source: assets/images/regression-mean.svg
+    media_type: image/svg+xml
+    title: 'Regression to the mean'
+    description: 'Scatter of two quiz scores. Points picked for a very high first score mostly lie below the line of equal scores.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: cause-patterns
+    source: assets/images/cause-patterns.svg
+    media_type: image/svg+xml
+    title: 'Four ways to get a real correlation'
+    description: 'Four small diagrams: A causes B; B causes A; a third factor C causes both; A and B both affect whether a case is selected.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: experiment-flow
+    source: assets/images/experiment-flow.svg
+    media_type: image/svg+xml
+    title: 'A randomized, blinded experiment'
+    description: 'Volunteers are randomly assigned to treatment or control, outcomes are measured by a blinded rater, then the groups are compared.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: tree-frequency
+    source: assets/images/tree-frequency.svg
+    media_type: image/svg+xml
+    title: 'Natural frequency tree'
+    description: '1000 parts split into 20 cracked and 980 fine; 18 cracked and 49 fine parts set off the alarm.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: bayes-square
+    source: assets/images/bayes-square.svg
+    media_type: image/svg+xml
+    title: 'Bayes as areas'
+    description: 'A unit square split 20 percent spam and 80 percent not spam, with flagged areas 0.16 and 0.08.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: decision-tree
+    source: assets/images/decision-tree.svg
+    media_type: image/svg+xml
+    title: 'A decision tree'
+    description: 'A choice between highway and side roads, each followed by a chance of clear road or jam and a travel time.'
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+chapters:
+  - source: chapters/start
+  - source: chapters/arguments
+  - source: chapters/standards
+  - source: chapters/formal-logic
+  - source: chapters/language-sources
+  - source: chapters/fallacies
+  - source: chapters/generalizing
+  - source: chapters/causes
+  - source: chapters/probability
+  - source: chapters/judgement

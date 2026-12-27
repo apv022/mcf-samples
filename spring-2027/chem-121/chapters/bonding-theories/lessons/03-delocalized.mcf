@@ -1,0 +1,377 @@
+---
+id: delocalized-metals
+title: "\"Heteronuclear molecules, delocalized electrons and metals\""
+estimated_duration: PT55M
+learning_outcomes:
+  - id: hetero
+    statement: "Interpret an MO diagram with atoms of different electronegativity."
+  - id: bands
+    statement: "Explain conductivity of metals, semiconductors and insulators with bands."
+completion:
+  all:
+    - activity: delocalized-metals-notes
+      requirement: viewed
+    - activity: delocalized-metals-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: delocalized-metals-notes
+title: "From two atoms to a whole crystal"
+:::
+
+# From two atoms to a whole crystal
+
+A copper wire conducts, a diamond does not, and silicon does something in between that made your computer possible. All three are networks of atoms joined by shared electrons. The molecular orbital idea from the last lesson, extended to $10^{23}$ atoms, explains the difference.
+
+## Unequal partners
+
+If two different atoms combine, their orbitals have different energies. The more electronegative atom has the *lower* ones. The result:
+
+- the **bonding** MO is closer in energy to the orbital of the more electronegative atom, and its electrons spend more time there;
+- the **antibonding** MO is larger on the less electronegative atom.
+
+This is polarity in MO language. If the energies are very different, the pair belongs almost completely to one atom: an ionic bond is the extreme case.
+
+**CO and NO.** With 10 valence electrons CO has the same filling as N₂: bond order 3. Its highest occupied MO is concentrated on *carbon*. That is why CO binds to iron in blood through carbon, although oxygen is the more electronegative atom. NO has 11 electrons, one in $\pi^*$: bond order 2.5, one unpaired electron. The Lewis model could only say "odd number".
+
+## Delocalized π electrons
+
+Resonance was our repair for drawings that place electrons between two atoms. In MO language nothing needs repair: p orbitals on *several* neighbouring atoms combine to MOs that extend over all of them.
+
+- **Ozone:** three parallel p orbitals give three π MOs (bonding, nonbonding, antibonding) with four electrons. The bonding pair is spread over both O–O bonds.
+- **Benzene:** six p orbitals give six π MOs, and the six electrons fill the three bonding ones. All six C–C bonds are equal (139 pm), and the molecule is about 150 kJ/mol more stable than one with three fixed double bonds would be.
+
+A practical description that most chemists use: σ bonds from hybrid orbitals as the skeleton, π electrons as delocalized MOs.
+
+**Condition:** neighbouring p orbitals must be parallel. A chain with alternating double and single bonds (**conjugation**) meets it. The longer it is, the closer the π levels lie. The molecule then absorbs light of longer wavelength and finally visible light. This is why β-carotene, with 11 conjugated double bonds, is orange.
+
+## Metals: MOs without end
+
+Take $N$ sodium atoms, each with one 3s orbital. $N$ orbitals give $N$ MOs. With $N = 10^{23}$ they lie so close together that they form a continuous **band**. The $N$ electrons fill only its lower half. Empty levels follow immediately above the full ones, so the smallest electric field can move electrons. A metal conducts.
+
+![Three band diagrams. Metal: a band that is partly filled. Semiconductor: a filled band and an empty one with a small gap. Insulator: a large gap](asset:bands)
+
+In solids such as diamond a full **valence band** is separated from an empty **conduction band** by a **band gap** $E_g$:
+
+| | $E_g$ / eV | behaviour |
+|---|---|---|
+| Cu, Na | 0 | metal |
+| Ge | 0.67 | semiconductor |
+| Si | 1.12 | semiconductor |
+| GaAs | 1.42 | semiconductor |
+| C (diamond) | 5.5 | insulator |
+
+**Temperature** separates the types. Heat makes a *metal* a poorer conductor, since vibrating ions scatter electrons. It makes a *semiconductor* a better one, since more electrons jump the gap.
+
+**Doping** adds a few foreign atoms. Phosphorus in silicon brings one extra electron per atom (**n-type**), boron leaves one missing, a *hole* (**p-type**).
+
+The **metallic bond** also explains other properties: electrons that belong to nobody in particular hold the ions together in any arrangement, so layers can slide without the crystal breaking. Metals can be hammered and drawn into wires, salts cannot.
+
+## Worked example 1: which light does a solar cell use?
+
+*What is the longest wavelength that silicon can absorb? Does it absorb visible light?*
+
+A photon must supply at least $E_g$: $\lambda = 1239.8/1.12 = 1107$ nm, in the near infrared. All visible photons (1.8 to 3.1 eV) have more than enough. Silicon is therefore opaque and useful for solar cells. Diamond with 5.5 eV: 225 nm. Visible light passes: transparent.
+
+## Worked example 2: NO and its ions
+
+*Compare the bonds in $\text{NO}^+$, NO and $\text{NO}^-$.*
+
+10, 11, 12 valence electrons. All after the tenth go into $\pi^*$. Bond orders 3, 2.5, 2. The N–O distance grows: 106, 115, about 127 pm. $\text{NO}^+$ is diamagnetic, NO has one unpaired electron, $\text{NO}^-$ two, like O₂, with which it is isoelectronic.
+
+## Common mistakes
+
+- "Metals conduct because their electrons are loose." Say why: empty levels directly above the filled ones.
+- "Heating always improves conductivity."
+- Placing the more electronegative atom's orbitals higher.
+- Counting a doped semiconductor as charged. It is neutral, since each added atom brings its own protons.
+
+## Recap
+
+Bonding MOs lean toward the electronegative atom. Parallel p orbitals merge into delocalized MOs. In a solid the levels become bands: no gap, small gap, large gap. $\lambda_\text{max} = hc/E_g$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: delocalized-metals-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  Gallium arsenide has a band gap of 1.42 eV. What is the longest wavelength it absorbs, in nm?
+answer: 873
+unit: "nm"
+tolerance:
+  relative: 0.01
+hint: |-
+  $1239.8/E_g$.
+explanation: |-
+  $1239.8/1.42 = 873$ nm, near infrared.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  What is the bond order of NO in the MO model (filled like N₂ plus one electron)?
+answer: 2.5
+tolerance:
+  absolute: 0
+hint: |-
+  11 valence electrons.
+explanation: |-
+  $\tfrac12(8-3) = 2.5$.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  A material conducts better the more it is heated. What is it most likely to be?
+options:
+  - id: a
+    text: |-
+      a metal with a very full band
+    feedback: |-
+      That is still a metal.
+  - id: b
+    text: |-
+      a semiconductor
+    feedback: |-
+      More electrons cross the gap.
+  - id: c
+    text: |-
+      a metal
+    feedback: |-
+      Its conductivity falls when heated.
+  - id: d
+    text: |-
+      an ideal insulator
+    feedback: |-
+      It hardly conducts at any ordinary temperature.
+answer: b
+hint: |-
+  Which effect does heat have on the number of mobile electrons?
+explanation: |-
+  In a semiconductor the number of charge carriers grows steeply with temperature. In a metal it is constant and the scattering increases.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  In the MO diagram of HF, to which atomic orbital is the bonding σ orbital closest in energy and character?
+options:
+  - id: a
+    text: |-
+      exactly midway
+    feedback: |-
+      Only for equal partners.
+  - id: b
+    text: |-
+      fluorine 2p
+    feedback: |-
+      F is more electronegative, so its orbital is lower.
+  - id: c
+    text: |-
+      hydrogen 1s
+    feedback: |-
+      This lies higher and dominates the antibonding MO.
+  - id: d
+    text: |-
+      hydrogen 2s
+    feedback: |-
+      This is not a valence orbital of H.
+answer: b
+hint: |-
+  Which atom holds the electrons more strongly?
+explanation: |-
+  The bonding pair is mainly on fluorine: H$^{\delta+}$–F$^{\delta-}$.
+```
+
+```mcf-question
+id: a5
+type: multiple_select
+prompt: |-
+  Which species have delocalized π electrons?
+options:
+  - id: a
+    text: |-
+      ethane
+    feedback: |-
+      It has no π electrons.
+  - id: b
+    text: |-
+      $\text{CO}_3^{2-}$
+    feedback: |-
+      p orbitals on C and three O.
+  - id: c
+    text: |-
+      ethene
+    feedback: |-
+      Its π bond lies between two atoms only.
+  - id: d
+    text: |-
+      benzene
+    feedback: |-
+      A ring of six.
+  - id: e
+    text: |-
+      $\text{O}_3$
+    feedback: |-
+      Three parallel p orbitals.
+answer: [b, d, e]
+scoring: partial
+hint: |-
+  Where do you need more than one resonance structure?
+explanation: |-
+  Delocalization extends over at least three atoms. The species that need resonance structures are the ones with delocalized π electrons.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  Silicon is doped with a little gallium (group 13). What is the result?
+options:
+  - id: a
+    text: |-
+      p-type, with holes as charge carriers
+    feedback: |-
+      Ga has one valence electron fewer than Si.
+  - id: b
+    text: |-
+      a positively charged crystal
+    feedback: |-
+      The crystal stays neutral.
+  - id: c
+    text: |-
+      n-type, with additional electrons
+    feedback: |-
+      That needs a group 15 element.
+  - id: d
+    text: |-
+      an insulator
+    feedback: |-
+      Doping increases conductivity.
+answer: a
+hint: |-
+  Compare the numbers of valence electrons.
+explanation: |-
+  Each gallium atom leaves one bond with only one electron: a hole that can move.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: delocalized-metals-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  A light-emitting diode emits photons with the energy of its band gap. It shines green at 539 nm. How large is the gap in eV?
+answer: 2.30
+unit: "eV"
+tolerance:
+  relative: 0.01
+hint: |-
+  $E = 1239.8/\lambda$.
+explanation: |-
+  $1239.8/539 = 2.30$ eV.
+```
+
+```mcf-question
+id: b2
+type: multiple_choice
+prompt: |-
+  Why is diamond transparent and silicon not, although both have the same crystal structure?
+options:
+  - id: a
+    text: |-
+      Diamond is harder
+    feedback: |-
+      Hardness does not decide on absorption.
+  - id: b
+    text: |-
+      Silicon has free electrons like a metal
+    feedback: |-
+      Its band is full at low temperature.
+  - id: c
+    text: |-
+      Diamond contains no electrons
+    feedback: |-
+      It is full of them.
+  - id: d
+    text: |-
+      The photon energies of visible light are smaller than diamond's gap but larger than silicon's
+    feedback: |-
+      1.8 to 3.1 eV against 5.5 and 1.12 eV.
+answer: d
+hint: |-
+  Compare photon energy and gap.
+explanation: |-
+  If no level can be reached with 1.8 to 3.1 eV, the light passes through.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  What is the bond order of CO in the MO model?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  It has the same number of valence electrons as N₂.
+explanation: |-
+  10 valence electrons: $\tfrac12(8-2) = 3$.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Why can copper be drawn into a wire while sodium chloride shatters?
+options:
+  - id: a
+    text: |-
+      Copper contains no ions
+    feedback: |-
+      Its ions are in a sea of electrons.
+  - id: b
+    text: |-
+      Delocalized electrons hold shifted layers of copper ions together, while shifted layers in NaCl bring like charges face to face
+    feedback: |-
+      Correct.
+  - id: c
+    text: |-
+      NaCl consists of small molecules
+    feedback: |-
+      It has none.
+  - id: d
+    text: |-
+      Copper has weaker bonds than NaCl
+    feedback: |-
+      Copper melts at 1085 °C, higher than NaCl.
+answer: b
+hint: |-
+  What happens in each crystal when one layer moves by one place?
+explanation: |-
+  The metallic bond does not depend on direction or on alternating charges.
+```
+
+:::mcf-end

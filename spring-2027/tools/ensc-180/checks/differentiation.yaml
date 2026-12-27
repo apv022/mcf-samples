@@ -1,0 +1,13 @@
+samples:
+- []
+- []
+- []
+questions:
+  nd-central: = (4.41-3.61)/0.2
+  nd-forward-error: 'x=3;h=.01; disp(((x+h)^2-x^2)/h-2*x)'
+  nd-order: = 6.4e-5/16
+  nd-second: '= (17.2-2*15.1+12.0)/0.16'
+  nd-too-small: assert(1+1e-17==1)
+  nd-noise: '= sqrt(2)*2/0.05'
+  nd-code: prompt
+  nd-gradient: 'g=gradient([1 4 9 16 25],1); disp(g(1))'

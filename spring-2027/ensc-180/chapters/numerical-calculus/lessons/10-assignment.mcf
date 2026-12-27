@@ -1,0 +1,140 @@
+---
+id: assignment-convergence
+title: 'Programming assignment 2: a convergence study'
+description: 'Program three methods, measure their order, and explain the plot.'
+estimated_duration: PT150M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+rubrics:
+- id: convergence-rubric
+  title: Convergence study
+  criteria:
+  - id: implementation
+    description: The three methods are programmed correctly.
+    levels:
+    - id: full
+      description: 'Trapezoid, Simpson and Euler pass all listed tests and reject invalid input.'
+      points: 4
+    - id: most
+      description: 'Two methods are right, or all are right without input checks.'
+      points: 3
+    - id: some
+      description: One method is right.
+      points: 1
+    - id: none
+      description: None works.
+      points: 0
+  - id: measurement
+    description: Order is measured from data.
+    levels:
+    - id: full
+      description: 'Errors for at least six step sizes, a log-log plot, slopes computed from the numbers, and the affected range stated when rounding interferes.'
+      points: 3
+    - id: some
+      description: 'A plot without computed slopes, or too few step sizes.'
+      points: 2
+    - id: none
+      description: No measurement.
+      points: 0
+  - id: explanation
+    description: The report explains the results.
+    levels:
+    - id: full
+      description: 'Explains why the slopes are 2, 4 and 1, why Simpson''s curve flattens, and what each method costs for six digits.'
+      points: 3
+    - id: some
+      description: Describes the plot but gives few reasons.
+      points: 1
+    - id: none
+      description: No explanation.
+      points: 0
+completion:
+  all:
+  - activity: assignment-convergence-notes
+    requirement: viewed
+  - activity: assignment-convergence-assignment
+    requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: assignment-convergence-notes
+title: What a convergence study is
+:::
+
+# Measuring the order of a method
+
+"Second order" is a claim about how the error changes: $e(h)\approx Ch^p$. A **convergence study** tests it. Solve a problem with a known answer for a series of step sizes, plot the error against $h$ on log-log axes, and read the slope. It is the strongest routine test of a numerical program, because a mistake in one weight or one index usually lowers the order, even when a single result still looks right.
+
+From two neighbouring results the observed order is
+$$p=\frac{\ln(e_1/e_2)}{\ln(h_1/h_2)} .$$
+
+Three regions show up on the plot. For large $h$ the asymptotic law doesn't hold yet. In the middle the points lie on a line. For very small $h$ rounding takes over, and the error stops falling. Compute the slope from the middle region and say which points you used.
+
+Example, the central difference for $e^x$ at $x=1$:
+
+```matlab
+h = 10.^(-1:-1:-3);
+e = abs((exp(1+h) - exp(1-h))./(2*h) - exp(1));
+p = log(e(1:end-1)./e(2:end))./log(h(1:end-1)./h(2:end));
+fprintf('%.3f ', p), fprintf('\n')
+```
+```text
+2.000 2.000
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: assignment-convergence-assignment
+title: 'Assignment: verify three methods by their order'
+submission:
+  modes:
+  - text
+  - file
+  maximum_files: 6
+rubric: convergence-rubric
+evaluation: manual
+estimated_duration: PT120M
+:::
+
+**Part A. Write the functions.**
+
+1. `T = my_trap(f,a,b,n)`: trapezoidal rule with `n` strips, vectorized, without calling `trapz`.
+2. `S = my_simpson(f,a,b,n)`: Simpson's rule; an error if `n` is odd.
+3. `[t,y] = my_euler(f,tspan,y0,n)`: Euler's method with `n` steps for one equation.
+
+**Part B. Tests.** All must pass:
+
+| Call | Expected |
+|---|---|
+| `my_trap(@(x) 2*x+1, 0, 3, 1)` | 12 exactly (the rule is exact for a line) |
+| `my_simpson(@(x) x.^3, 0, 2, 2)` | 4 |
+| `my_simpson(@(x) x, 0, 1, 3)` | an error |
+| last `y` of `my_euler(@(t,y) y, [0 1], 1, 10)` | $1.1^{10}=2.59374$ |
+
+**Part C. The study.** Use $\int_0^{\pi}\sin x\,dx=2$ for the two rules and $y'=-y$, $y(0)=1$ on $[0,1]$ for Euler. Use $n=4,8,16,\dots,1024$. Plot all three errors against $h$ on one log-log plot with a legend. Compute the observed orders.
+
+**Part D. Report** (about one page): the plot, a table of the observed orders, and answers to these questions. Why are the slopes 2, 4 and 1? Where does Simpson's curve stop falling, and why there? How many function evaluations does each method need for six correct digits?
+
+**Expected results, for checking after your own attempt.** With $n=16$ the errors are about $6.43\times10^{-3}$ (trapezoid) and $1.66\times10^{-5}$ (Simpson), and Euler's error at $t=1$ is $1.18\times10^{-2}$. The observed orders from $n=16$ to 32 are 2.00, 4.01 and 1.02. Simpson's error reaches the level of $10^{-12}$ to $10^{-11}$ at $n=512$ to 1024.
+
+Starter code for Part C:
+
+```matlab
+n = 2.^(2:10);
+eT = zeros(size(n)); eS = eT; eE = eT;
+for k = 1:numel(n)
+    eT(k) = abs(my_trap(@sin, 0, pi, n(k)) - 2);
+    % ... Simpson and Euler
+end
+loglog(1./n, eT, 'o-')      % add the others, labels and a legend
+```
+
+:::mcf-end

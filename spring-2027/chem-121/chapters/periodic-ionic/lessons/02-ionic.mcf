@@ -1,0 +1,348 @@
+---
+id: ionic-bonding
+title: "Ionic bonding and lattice energy"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: coulomb
+    statement: "Rank lattice energies with charges and radii."
+  - id: bornhaber
+    statement: "Use a Born-Haber cycle to find a missing energy."
+completion:
+  all:
+    - activity: ionic-bonding-notes
+      requirement: viewed
+    - activity: ionic-bonding-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: ionic-bonding-notes
+title: "Why does salt form at all?"
+:::
+
+# Why does salt form at all?
+
+To take an electron from sodium costs 496 kJ/mol. Chlorine returns only 349 when it receives it. So the transfer *loses* 147 kJ/mol. "Sodium wants to give away its electron" is wrong: it has to be forced. Yet sodium burns brilliantly in chlorine. The profit comes from somewhere else.
+
+## The crystal pays
+
+Oppositely charged ions attract each other with the energy
+
+$$
+E = k\,\frac{Q_1Q_2}{r}
+$$
+
+where $r$ is the distance between the centres. In a crystal each $\text{Na}^+$ is surrounded by six $\text{Cl}^-$ and each $\text{Cl}^-$ by six $\text{Na}^+$, and the attractions exceed the repulsions between like ions. The **lattice energy** is the energy needed to separate one mole of solid into gaseous ions:
+
+$$
+\text{NaCl}(s)\rightarrow\text{Na}^+(g)+\text{Cl}^-(g)\qquad \Delta H_\text{lattice} = +787\ \text{kJ/mol}
+$$
+
+(Some books define it for the *formation* of the solid, with a negative sign. The size is the same.)
+
+From Coulomb's law:
+
+- **Charge first.** $Q_1Q_2$ is 1 for NaCl and 4 for MgO, so MgO has a lattice energy near 3800.
+- **Then size.** At equal charges, smaller ions sit closer and hold more strongly: LiF > NaCl > KBr > CsI.
+
+## The Born-Haber cycle
+
+Lattice energies are not measured directly but found with Hess's law, along a path from the elements to the crystal through gaseous ions:
+
+![Energy diagram. From sodium metal and half a mole of chlorine: up 107.5 to vaporise sodium, up 121.3 to split chlorine, up 495.8 to ionize sodium, down 348.6 as chlorine gains an electron, down 787.2 to the solid. The direct step is minus 411.2](asset:born-haber)
+
+$$
+\Delta_fH^\circ = \Delta H_\text{sub}+\tfrac12D(\text{Cl}_2)+I_1+\Delta E_\text{ea}-\Delta H_\text{lattice}
+$$
+
+$$
+-411.2 = 107.5+121.3+495.8-348.6-\Delta H_\text{lattice}\ \Rightarrow\ \Delta H_\text{lattice} = 787.2\ \text{kJ/mol}
+$$
+
+The diagram shows what drives the reaction: only the last step brings the total below zero.
+
+## Why not NaCl₂?
+
+The second ionization of sodium takes a core electron and costs 4562 kJ/mol. Even the larger lattice energy of a 2+ ion (about 2500) cannot pay for that. For magnesium, both electrons are valence electrons ($738+1451$), and the lattice of $\text{MgCl}_2$ repays them. So the "octet rule" for ions is an energy balance: cations lose valence electrons because core electrons are too expensive.
+
+## Properties explained
+
+- **High melting points:** strong attraction in all directions. MgO melts near 2850 °C, NaCl at 801 °C.
+- **Hard but brittle:** a small shift of a layer puts like charges side by side, and the crystal splits.
+- **Conduct when molten or dissolved, not as solids:** the ions must be able to move.
+- **No molecules:** NaCl is a *formula unit*, a ratio, not a pair.
+
+## Worked example 1: ranking
+
+*Arrange by increasing lattice energy: CaO, KBr, NaF, MgO.*
+
+**Charges.** KBr and NaF: 1 × 1. CaO and MgO: 2 × 2, so these are much higher.
+
+**Radii.** $\text{Na}^+<\text{K}^+$ and $\text{F}^-<\text{Br}^-$: NaF > KBr. $\text{Mg}^{2+}<\text{Ca}^{2+}$: MgO > CaO.
+
+**Order:** KBr < NaF < CaO < MgO.
+
+## Worked example 2: a cycle with a 2+ ion
+
+*Find the lattice energy of $\text{MgCl}_2$ from: $\Delta_fH^\circ = -641.3$; sublimation of Mg 147.1; $I_1 = 737.7$; $I_2 = 1450.7$; bond energy of $\text{Cl}_2$ 242.6; $\Delta E_\text{ea}(\text{Cl}) = -348.6$ (all in kJ/mol).*
+
+One mole of $\text{MgCl}_2$ needs a *whole* mole of $\text{Cl}_2$ and *two* electron affinities:
+
+$$
+-641.3 = 147.1+737.7+1450.7+242.6+2(-348.6)-\Delta H_\text{lattice}
+$$
+
+The sum of the steps is $1880.9$, so $\Delta H_\text{lattice} = 1880.9+641.3 = 2522$ kJ/mol.
+
+**Check.** The charge product is 2 (against 1 for NaCl) and the cation is smaller: a value about three times 787 is reasonable.
+
+## Common mistakes
+
+- Half a bond energy for $\text{MgCl}_2$, or a whole one for NaCl.
+- One electron affinity where two electrons are gained.
+- Forgetting $I_2$ for a 2+ ion.
+- Ranking by size before charge.
+
+## Recap
+
+Ionic solids form because of the lattice, not because atoms "want" octets. $\Delta H_\text{lattice}\propto Q_1Q_2/r$. Born-Haber = Hess with atoms and ions as intermediate stages.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ionic-bonding-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: multiple_choice
+prompt: |-
+  Which compound has the largest lattice energy?
+options:
+  - id: a
+    text: |-
+      $\text{Al}_2\text{O}_3$
+    feedback: |-
+      Charges 3+ and 2−, both ions small.
+  - id: b
+    text: |-
+      CaO
+    feedback: |-
+      Charges 2+ and 2−.
+  - id: c
+    text: |-
+      NaF
+    feedback: |-
+      Charges 1+ and 1−.
+  - id: d
+    text: |-
+      BaS
+    feedback: |-
+      Charges 2+ and 2− but large ions.
+answer: a
+hint: |-
+  Charges first.
+explanation: |-
+  The charge product per pair is 6 for $\text{Al}_2\text{O}_3$, 4 for CaO and BaS, 1 for NaF.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  Calculate the lattice energy of KCl in kJ/mol (as energy needed to separate the ions) from: $\Delta_fH^\circ = -436.5$, sublimation of K 89.0, $I_1(\text{K}) = 418.8$, $\tfrac12D(\text{Cl}_2) = 121.3$, $\Delta E_\text{ea} = -348.6$.
+answer: 717
+unit: "kJ/mol"
+tolerance:
+  relative: 0.005
+hint: |-
+  Add the steps to the gaseous ions and subtract $\Delta_fH^\circ$.
+explanation: |-
+  $89.0+418.8+121.3-348.6 = 280.5$. $280.5-(-436.5) = 717.0$ kJ/mol, less than NaCl because $\text{K}^+$ is larger.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  Why does solid potassium bromide not conduct electricity, although molten potassium bromide does?
+options:
+  - id: a
+    text: |-
+      The solid contains KBr molecules
+    feedback: |-
+      There are no molecules in it.
+  - id: b
+    text: |-
+      The solid contains no ions
+    feedback: |-
+      It consists entirely of ions.
+  - id: c
+    text: |-
+      In the solid the ions are fixed in place
+    feedback: |-
+      Charge moves only if ions move.
+  - id: d
+    text: |-
+      Melting produces free electrons
+    feedback: |-
+      Molten salts conduct through ions.
+answer: c
+hint: |-
+  What carries the current?
+explanation: |-
+  Conduction needs mobile charge carriers. In the melt or in solution, ions are free to move.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  In the Born-Haber cycle of NaCl, which single step releases energy apart from the formation of the lattice?
+options:
+  - id: a
+    text: |-
+      Sodium is ionized
+    feedback: |-
+      Always endothermic.
+  - id: b
+    text: |-
+      Chlorine molecules split
+    feedback: |-
+      Breaking a bond always costs energy.
+  - id: c
+    text: |-
+      Chlorine atoms gain electrons
+    feedback: |-
+      −348.6 kJ/mol.
+  - id: d
+    text: |-
+      Sodium vaporises
+    feedback: |-
+      Endothermic.
+answer: c
+hint: |-
+  Breaking, vaporising, ionizing: which signs?
+explanation: |-
+  Three of the steps to gaseous ions cost energy. Only the electron affinity is negative.
+```
+
+```mcf-question
+id: a5
+type: numeric
+prompt: |-
+  $I_1(\text{Cs}) = 375.7$ kJ/mol and $\Delta E_\text{ea}(\text{F}) = -328.2$ kJ/mol. The energy change when gaseous Cs and F *atoms* become separate gaseous ions is $+47.5$ kJ/mol. For Na ($I_1 = 495.8$) and I ($\Delta E_\text{ea} = -295.2$), what is it in kJ/mol?
+answer: 201
+unit: "kJ/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Add the two terms with their signs.
+explanation: |-
+  $495.8-295.2 = +200.6$ kJ/mol, or about 201. Even the most favourable pair, Cs and F, does not reach a negative value. The lattice is always needed.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: ionic-bonding-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: ordering
+prompt: |-
+  Order these compounds from the lowest to the highest melting point, using lattice energy.
+items:
+  - id: s1
+    text: |-
+      LiF
+  - id: s2
+    text: |-
+      MgO
+  - id: s3
+    text: |-
+      CsI
+  - id: s4
+    text: |-
+      NaCl
+answer: [s3, s4, s1, s2]
+scoring: partial
+hint: |-
+  Charge, then size.
+explanation: |-
+  CsI (large ions), NaCl, LiF (small ions, 1+/1−), MgO (2+/2−). The real melting points are 621, 801, 848 and about 2850 °C.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  Find the lattice energy of CsF in kJ/mol from: $\Delta_fH^\circ = -553.5$, sublimation of Cs 76.5, $I_1 = 375.7$, $\tfrac12D(\text{F}_2) = 79.4$, $\Delta E_\text{ea} = -328.2$.
+answer: 756.9
+unit: "kJ/mol"
+tolerance:
+  relative: 0.003
+hint: |-
+  The same pattern as NaCl.
+explanation: |-
+  Steps: $76.5+375.7+79.4-328.2 = 203.4$. Lattice: $203.4+553.5 = 756.9$ kJ/mol.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  What is the main reason that $\text{Na}^{2+}$ does not occur in compounds?
+options:
+  - id: a
+    text: |-
+      The second electron would have to come from the core, and no lattice energy can repay that
+    feedback: |-
+      4562 kJ/mol.
+  - id: b
+    text: |-
+      Sodium has only one electron
+    feedback: |-
+      It has eleven.
+  - id: c
+    text: |-
+      A 2+ ion would repel all anions
+    feedback: |-
+      It would attract them more strongly.
+  - id: d
+    text: |-
+      Sodium's nucleus is too small
+    feedback: |-
+      The number of valence electrons is what matters.
+answer: a
+hint: |-
+  Compare $I_1$ and $I_2$ of sodium.
+explanation: |-
+  The gain in lattice energy (from about 790 to about 2500) is much smaller than the cost of the second ionization.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  Two crystals have the same structure and nearly the same distance between ions. One contains 1+ and 1− ions, the other 2+ and 2− ions. By what factor is the lattice energy of the second larger, according to Coulomb's law?
+answer: 4
+tolerance:
+  absolute: 0.01
+hint: |-
+  $E\propto Q_1Q_2/r$.
+explanation: |-
+  $(2\times2)/(1\times1) = 4$. LiF (1030 or so) and MgO (3800 or so) come close to this ratio.
+```
+
+:::mcf-end

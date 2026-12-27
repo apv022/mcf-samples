@@ -1,0 +1,199 @@
+---
+id: electric-potential-review
+title: 'Chapter review: potential and capacitance'
+description: 'Mixed exam-style problems on energy, potential, equipotentials, capacitors and dielectrics.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: practice
+id: electric-potential-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'An electron is accelerated from rest through 125 V. What is its final speed in m/s?'
+answer: 6.63e+6
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$\frac12mv^2=e\Delta V$.'
+explanation: '$v=\sqrt{2(1.60\times10^{-19})(125)/(9.11\times10^{-31})}=\sqrt{4.391\times10^{13}}=6.63\times10^6$ m/s.'
+```
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Four charges of $+15.0$ nC are at the corners of a square with diagonal 0.400 m. What is the potential at the centre, in V?'
+answer: 2700
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Each is half a diagonal away.'
+explanation: '$V=4(8.99\times10^9)(1.50\times10^{-8})/0.200=2.70\times10^3$ V. The field at the centre is zero.'
+```
+```mcf-question
+id: r3
+type: numeric
+prompt: 'How much work, in J, must be done to bring a fifth charge of $+15.0$ nC from far away to the centre of the square in the previous question?'
+answer: 4.05e-5
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$W=q\Delta V$.'
+explanation: '$W=(1.50\times10^{-8})(2697)=4.05\times10^{-5}$ J.'
+```
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: 'At a certain point the electric potential is zero. You can conclude that'
+options:
+  - id: a
+    text: 'the field there is zero.'
+    feedback: 'The midpoint of a dipole has $V=0$ and a strong field.'
+  - id: b
+    text: 'no net work is needed to bring a charge there from far away.'
+    feedback: 'Correct: with $V=0$ at infinity, $W=q(0-0)=0$.'
+  - id: c
+    text: 'a charge placed there feels no force.'
+    feedback: 'The force depends on the field, the slope of $V$, not on its value.'
+  - id: d
+    text: 'there are no charges nearby.'
+    feedback: 'Positive and negative contributions can cancel.'
+answer: b
+hint: 'What does $V$ measure?'
+explanation: '$V$ is work per charge from infinity. The slope at the point, which sets the field and the force, can be anything.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'The potential in a region is $V=3.0x^2-6.0xy$ (V, metres). Find the size of $E_x$ at $(1.0,\,2.5)$ m, in V/m.'
+answer: 9.0
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$E_x=-\partial V/\partial x$ with $y$ fixed.'
+explanation: '$\partial V/\partial x=6.0x-6.0y=6.0-15=-9.0$, so $E_x=+9.0$ V/m.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'An alpha particle (charge $+2e$, kinetic energy 1.0 MeV) heads straight for a gold nucleus (charge $+79e$), which stays fixed. How close does it get, in m (two significant figures)?'
+answer: 2.3e-13
+unit: 'm'
+tolerance:
+  relative: 0.03
+hint: 'All kinetic energy becomes $k(2e)(79e)/r$.'
+explanation: '$r=\dfrac{(8.99\times10^9)(158)(1.60\times10^{-19})^2}{(1.0\times10^6)(1.60\times10^{-19})}=\dfrac{(8.99\times10^9)(158)(1.60\times10^{-19})}{1.0\times10^6}=2.3\times10^{-13}$ m.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'A $2.0\ \mathrm{\mu F}$ capacitor is in series with a parallel group of $1.0\ \mathrm{\mu F}$ and $5.0\ \mathrm{\mu F}$. What is the total capacitance in µF?'
+answer: 1.5
+unit: 'µF'
+tolerance:
+  relative: 0.02
+hint: 'Parallel group first.'
+explanation: '$1.0+5.0=6.0\ \mathrm{\mu F}$. Then $(2.0)(6.0)/8.0=1.5\ \mathrm{\mu F}$.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'That network is connected to 20.0 V. What is the voltage across the $1.0\ \mathrm{\mu F}$ capacitor, in V?'
+answer: 5.0
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Find the total charge, then the voltage of the parallel group.'
+explanation: '$Q=(1.5)(20.0)=30\ \mathrm{\mu C}$. The group has $30/6.0=5.0$ V, and so does each of its members.'
+```
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: 'Capacitor X has twice the plate area and half the plate separation of capacitor Y, with the same dielectric. $C_X/C_Y$ is'
+options:
+  - id: a
+    text: '4'
+    feedback: 'Correct.'
+  - id: b
+    text: '2'
+    feedback: 'You counted only one change.'
+  - id: c
+    text: '1/4'
+    feedback: 'Inverted: a larger area and a smaller gap both increase $C$.'
+  - id: d
+    text: '1'
+    feedback: 'The two changes work together, not against each other.'
+answer: a
+hint: '$C=\kappa\varepsilon_0A/d$.'
+explanation: '$C_X/C_Y=\dfrac{2A/(d/2)}{A/d}=4$.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'Two $16.0\ \mathrm{\mu F}$ capacitors in parallel are connected to a 60.0 V source, which stays connected while the gap of **one** is filled with a dielectric of $\kappa=2.50$. What is the total stored energy afterwards, in J?'
+answer: 0.101
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: 'The voltage stays 60.0 V.'
+explanation: 'The filled one becomes $40.0\ \mathrm{\mu F}$. Total $56.0\ \mathrm{\mu F}$: $U=\frac12(5.60\times10^{-5})(60.0)^2=0.101$ J.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A metal sphere of radius 3.00 cm at 5000 V (far from anything) is connected by a long wire to a neutral metal sphere of radius 6.00 cm. What is the final common potential, in V?'
+answer: 1670
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Charge is conserved, and $Q=RV/k$.'
+explanation: '$Q=R_1V_0/k$ is shared: $V=kQ/(R_1+R_2)=5000(3.00)/(9.00)=1.67\times10^3$ V. Each sphere acts like a capacitor with $C=R/k$.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A dust sensor needs a 22.1 pF air capacitor with plates of $50.0\ \mathrm{cm^2}$. What plate separation, in mm?'
+answer: 2.00
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: '$d=\varepsilon_0A/C$.'
+explanation: '$d=(8.85\times10^{-12})(5.00\times10^{-3})/(2.21\times10^{-11})=2.00\times10^{-3}$ m $=2.00$ mm.'
+```
+```mcf-question
+id: r13
+type: multiple_select
+prompt: 'A solid metal object has a net charge and is in equilibrium. Which are true?'
+options:
+  - id: a
+    text: 'The surface charge density must be the same everywhere.'
+  - id: b
+    text: 'The field just outside is perpendicular to the surface.'
+  - id: c
+    text: 'All of it is at one potential.'
+  - id: d
+    text: 'The potential inside is zero.'
+  - id: e
+    text: 'The field inside the metal is zero.'
+answer: [b, c, e]
+scoring: partial
+hint: 'Separate statements about $V$ from statements about $E$.'
+explanation: '$E=0$ inside makes $V$ constant, but the constant is generally not zero. The density depends on curvature and on surroundings.'
+```
+```mcf-question
+id: r14
+type: numeric
+prompt: 'A proton moving at $2.00\times10^5$ m/s at point A slows to $1.30\times10^5$ m/s at point B. What is $V_B-V_A$, in V?'
+answer: 121
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$q(V_B-V_A)=K_A-K_B$.'
+explanation: '$K_A-K_B=\frac12(1.67\times10^{-27})(4.00-1.69)\times10^{10}=1.929\times10^{-17}$ J. Divide by $e$: 121 V. B is at the higher potential, since a positive charge slows down going uphill.'
+```
+
+:::mcf-end

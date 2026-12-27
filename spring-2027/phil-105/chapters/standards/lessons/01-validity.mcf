@@ -1,0 +1,389 @@
+---
+id: validity-soundness
+title: 'Validity and soundness'
+description: 'Deductive support: what it means for premises to guarantee a conclusion, how to test for it by looking for a counterexample, and what soundness adds.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: define-validity
+    statement: 'Define validity and soundness and apply both definitions correctly.'
+  - id: build-counterexample
+    statement: 'Show that an argument is invalid by describing a possible case or giving a parallel argument.'
+completion:
+  all:
+    - activity: validity-soundness-notes
+      requirement: viewed
+    - activity: validity-soundness-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: validity-soundness-notes
+title: 'Guarantees'
+:::
+
+# Could the premises be true and the conclusion false?
+
+> All the batteries in this drawer are dead. This battery is from this drawer. So this battery is dead.
+
+Try to describe a situation in which both premises are true and the conclusion is false. If every battery in the drawer is dead and this one came from the drawer, it can't be alive. There is no such situation. Compare:
+
+> All the batteries in this drawer are dead. This battery is dead. So this battery is from this drawer.
+
+Now it is easy. Every battery in the drawer is dead, and *this* dead one came out of a flashlight. True premises, false conclusion, no contradiction.
+
+## Validity
+
+An argument is **valid** when it is **impossible for all its premises to be true and its conclusion false**.
+
+Equivalently: *if* the premises were all true, the conclusion would *have to* be true. An argument that isn't valid is **invalid**.
+
+Read the definition closely, because it doesn't say what people expect.
+
+- It doesn't say that the premises **are** true.
+- It doesn't say that the conclusion **is** true.
+- It is about the **connection**: a certain combination, true premises with a false conclusion, can't happen.
+
+In everyday speech "a valid point" means a good one, and "valid" is applied to single claims. In logic only *arguments* are valid or invalid. Claims are true or false.
+
+### Valid arguments with false parts
+
+> All fish can fly. Every salmon is a fish. So every salmon can fly.
+
+The first premise is false. The conclusion is false. The argument is **valid**: if all fish could fly, and salmon are fish, salmon would fly. Validity comes in all combinations except one.
+
+| Premises | Conclusion | Can the argument be valid? |
+|---|---|---|
+| all true | true | yes |
+| all true | false | **no, never** |
+| at least one false | true | yes |
+| at least one false | false | yes |
+
+The second row is what makes validity worth having. A valid argument never leads from truth to falsehood. It follows that if a valid argument has a **false conclusion**, then **at least one premise is false**. That is how we test theories: draw out a consequence, find that it is false, and conclude that something we assumed was wrong.
+
+### Invalid arguments with true parts
+
+> Some birds can swim. Penguins are birds. So penguins can swim.
+
+All three claims are true. The argument is still invalid, because the premises leave it open that the swimming birds are ducks and that penguins sink. True premises and a true conclusion do not make an argument valid.
+
+## Testing by counterexample
+
+To show that an argument is **invalid**, describe a possible situation in which the premises are all true and the conclusion is false. The situation needn't be real, or even likely. It must only be free of contradiction. This is a **counterexample** to the argument.
+
+A second way uses the argument's **form**. Strip out the content and keep the shape, then fill in the shape with premises everyone knows to be true and a conclusion everyone knows to be false.
+
+> All A are B. This is B. So this is A.
+>
+> All dogs are animals. This cat is an animal. So this cat is a dog.
+
+This is a **parallel argument**. If the same shape can lead from truth to falsehood, the shape gives no guarantee.
+
+Failing to find a counterexample does not prove validity. You may not have looked hard enough. Truth tables and Venn diagrams, in the next chapter, settle the matter for the arguments they cover.
+
+## Soundness
+
+An argument is **sound** when it is **valid and all its premises are true**.
+
+![A two by two grid. Valid with all premises true is sound, and the conclusion must be true. The other three cells are unsound, and the conclusion may be true or false](asset:grid-soundness)
+
+A sound argument must have a true conclusion, by the definition of validity. An **unsound** argument fails in at least one of two ways: it is invalid, or it has a false premise. It may still have a true conclusion.
+
+So there are exactly two ways to criticize a deductive argument: *a premise is false*, or *the conclusion doesn't follow*. "I don't like the conclusion" isn't a third.
+
+## Worked example 1
+
+> Whoever has a master key can open the store room. Tomas can open the store room. So Tomas has a master key.
+
+**Plan.** Look for a possible case with true premises and a false conclusion.
+
+**Solve.** Suppose that all master-key holders can open it and that Tomas can too, because he has a separate store-room key. Premises true, conclusion false, no contradiction. **Invalid.** It is therefore unsound as well, whatever the facts about Tomas.
+
+**Check.** Parallel argument: "Whoever is a surgeon has a body. Tomas has a body. So Tomas is a surgeon." Same shape, plainly hopeless.
+
+## Worked example 2
+
+> No reptile is warm-blooded. Every whale is a reptile. So no whale is warm-blooded.
+
+**Plan.** Test validity first, ignoring the facts. Then check the premises.
+
+**Solve.** Suppose the premises were true. Then every whale would be among the reptiles, and no reptile would be warm-blooded, so no whale could be. There is no escape: **valid**. Now the facts. Whales are mammals, so the second premise is false. **Unsound.** The conclusion happens to be false as well, as whales are warm-blooded.
+
+**Check.** A valid argument with a false conclusion must have a false premise somewhere, and we found it.
+
+## Common mistakes
+
+- **"The conclusion is true, so the argument is valid."** Look at the penguins.
+- **"The premises are false, so it is invalid."** Look at the salmon.
+- **Counterexamples that break a premise.** Against the batteries argument, "but maybe one battery in the drawer works" doesn't count. A counterexample has to keep *all* the premises true.
+- **"It's valid because I can't think of a counterexample."** You can say you haven't found one.
+
+## Recap
+
+Valid: true premises with a false conclusion is impossible. Sound: valid, plus all premises true. To show invalidity, give one possible case, or a parallel argument, with true premises and a false conclusion.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: validity-soundness-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  "All of the paintings in this room are forgeries. This portrait is in this room. So this portrait is a forgery." You later learn that one landscape in the room is genuine. Which description of the argument is right?
+options:
+  - id: a
+    text: 'Invalid and unsound'
+    feedback: 'The new fact makes a premise false. It doesn''t change what follows from what.'
+  - id: b
+    text: 'Valid and sound'
+    feedback: 'Soundness needs true premises.'
+  - id: c
+    text: 'Valid but unsound'
+    feedback: 'Right: the reasoning holds, but the first premise is false.'
+  - id: d
+    text: 'Invalid but sound'
+    feedback: 'Impossible: soundness includes validity.'
+answer: c
+hint: 'Settle validity first, as if you knew nothing about the room.'
+explanation: |-
+  If all the paintings were forgeries and the portrait was one of them, it would have to be a forgery. Valid. The genuine landscape makes "all are forgeries" false, so the argument is unsound. The portrait may still be a forgery.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  Which situation is a **counterexample** to this argument? "Every student who passed the final passed the course. Mei passed the course. So Mei passed the final."
+options:
+  - id: a
+    text: 'Everyone who passed the final passed the course, and Mei failed the final but passed the course on coursework.'
+    feedback: 'Right: premises true, conclusion false.'
+  - id: b
+    text: 'Mei passed the final and passed the course.'
+    feedback: 'The conclusion is true here.'
+  - id: c
+    text: 'Some student passed the final but failed the course.'
+    feedback: 'That makes the first premise false.'
+  - id: d
+    text: 'Mei failed both.'
+    feedback: 'That makes the second premise false.'
+answer: a
+hint: 'Check each option against both premises first.'
+explanation: |-
+  A counterexample keeps **all** premises true and makes the conclusion **false**. Only the first option does this. It is consistent, because the first premise doesn't say that passing the final is the only way to pass the course.
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: 'Which combinations are **possible** for a **valid** argument? Choose all that apply.'
+options:
+  - id: a
+    text: 'A false premise, conclusion false'
+  - id: b
+    text: 'All premises true, conclusion false'
+  - id: c
+    text: 'All premises true, conclusion true'
+  - id: d
+    text: 'A false premise, conclusion true'
+answer: [a, c, d]
+scoring: partial
+hint: 'Which single combination does the definition rule out?'
+explanation: |-
+  Validity excludes only true premises with a false conclusion. The other three all occur. For a false premise with a true conclusion: "All fish are mammals. All dolphins are fish. So all dolphins are mammals."
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: '"If the tank is empty, the gauge reads zero. The tank is empty. So the gauge reads zero." You look, and the gauge reads 40. What follows?'
+options:
+  - id: a
+    text: 'The argument is invalid.'
+    feedback: 'Validity depends on the connection, and this connection holds.'
+  - id: b
+    text: 'At least one of the premises is false.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The tank is not empty, and nothing else could be wrong.'
+    feedback: 'The gauge might be broken, which would make the first premise false.'
+  - id: d
+    text: 'The conclusion is still true, because the argument is valid.'
+    feedback: 'Validity doesn''t make its conclusion true.'
+answer: b
+hint: 'A valid argument can''t take you from all-true premises to a false conclusion.'
+explanation: |-
+  The argument is valid and its conclusion is false, so the premises can't both be true. Either the tank isn't empty or the rule linking an empty tank to a reading of zero fails. Validity doesn't say *which* one is false.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  Which is a good parallel argument for showing that this is invalid? "Some engineers are musicians. Some musicians are left-handed. So some engineers are left-handed."
+options:
+  - id: a
+    text: '"Some cats are pets. Some pets are dogs. So some cats are dogs."'
+    feedback: 'Right: same shape, true premises, false conclusion.'
+  - id: b
+    text: '"Some cats are pets. Some pets are fish. So some cats are pets."'
+    feedback: 'The conclusion only repeats the first premise, so the shape is different, and it is valid.'
+  - id: c
+    text: '"Some engineers are musicians. So some musicians are engineers."'
+    feedback: 'Valid, and not the same shape.'
+  - id: d
+    text: '"All cats are animals. All animals breathe. So all cats breathe."'
+    feedback: 'A different shape, and a valid one.'
+answer: a
+hint: 'The shape is: Some A are B. Some B are C. So some A are C.'
+explanation: |-
+  Keep the shape and choose A = cats, B = pets, C = dogs. "Some cats are pets" is true, "some pets are dogs" is true, "some cats are dogs" is false. So the shape gives no guarantee, even if the original conclusion happens to be true.
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'True or false: every sound argument has a true conclusion.'
+answer: true
+hint: 'Put the two parts of the definition of soundness together.'
+explanation: |-
+  True. A sound argument has all true premises and is valid, and validity rules out true premises with a false conclusion. So the conclusion must be true.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: validity-soundness-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"Paris is in France. Two is an even number. So snow is white." Every claim is true. Is the argument valid?'
+options:
+  - id: a
+    text: 'Yes, because the conclusion can''t be false.'
+    feedback: 'Snow could have been another colour. It isn''t a necessary truth.'
+  - id: b
+    text: 'Yes, because the premises and the conclusion are all true.'
+    feedback: 'Truth of the parts isn''t the connection between them.'
+  - id: c
+    text: 'No: the premises could be true while snow was some other colour.'
+    feedback: 'Right.'
+  - id: d
+    text: 'It can''t be judged, because the claims are unrelated.'
+    feedback: 'It can: the definition applies to any argument.'
+answer: c
+hint: 'Can you imagine a world with Paris in France and grey snow?'
+explanation: |-
+  Nothing about Paris or two settles the colour of snow. We can consistently describe a world where the premises are true and snow is grey, so the argument is invalid in spite of its three true claims.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Someone says: "My argument is valid, so you have to accept my conclusion." What is the best reply?'
+options:
+  - id: a
+    text: '"Only if your premises are true as well. Let''s look at those."'
+    feedback: 'Right.'
+  - id: b
+    text: '"Validity is a matter of opinion."'
+    feedback: 'It has a precise definition.'
+  - id: c
+    text: '"Valid arguments can have true premises and a false conclusion."'
+    feedback: 'They can''t. That is exactly what validity rules out.'
+  - id: d
+    text: '"If I don''t like the conclusion, it isn''t valid."'
+    feedback: 'Dislike has nothing to do with it.'
+answer: a
+hint: 'What does soundness add?'
+explanation: |-
+  Validity guarantees the conclusion *given* the premises. If a premise is false, nothing is guaranteed. The rational options are to accept the conclusion, or to reject a premise, or to show that the argument isn't valid after all.
+```
+
+```mcf-question
+id: c3
+type: matching
+prompt: 'Classify each argument. (Facts: every triangle has three sides; spiders have eight legs; insects have six legs.)'
+premises:
+  - id: p1
+    text: '"Every triangle has three sides. This figure has five sides. So this figure is not a triangle." (The figure does have five sides.)'
+  - id: p2
+    text: '"Every spider is an insect. Every insect has six legs. So every spider has six legs."'
+  - id: p3
+    text: '"Every insect has six legs. This animal has six legs. So this animal is an insect."'
+responses:
+  - id: r1
+    text: 'Valid and sound'
+  - id: r2
+    text: 'Valid but unsound'
+  - id: r3
+    text: 'Invalid'
+answer:
+  p1: r1
+  p2: r2
+  p3: r3
+scoring: partial
+reuse_responses: false
+hint: 'Check validity first, then truth.'
+explanation: |-
+  First: if all triangles have three sides and this has five, it can't be a triangle, and both premises are true, so it is sound. Second: the conclusion would follow, but spiders aren't insects. Third: a robot toy or an injured spider could have six legs, so the premises don't guarantee the conclusion, though they may give it some support.
+```
+
+```mcf-question
+id: c4
+type: multiple_select
+prompt: 'You know that an argument is **unsound**. Which of these might be the case? Choose all that apply.'
+options:
+  - id: a
+    text: 'It is valid and has a false premise.'
+  - id: b
+    text: 'It is valid and all its premises are true.'
+  - id: c
+    text: 'Its conclusion is true.'
+  - id: d
+    text: 'It is invalid and all its premises are true.'
+answer: [a, c, d]
+scoring: partial
+hint: 'Unsound means "not both valid and true-premised".'
+explanation: |-
+  Unsoundness means that at least one of the two requirements fails, so either of the first two is possible. The conclusion could still be true by luck. The last option is the definition of sound.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  "No bikes are allowed on the pier. Ari's scooter isn't a bike. So Ari's scooter is allowed on the pier." Which reply shows that the argument is invalid?
+options:
+  - id: a
+    text: 'Ari''s scooter is really a kind of bike.'
+    feedback: 'This attacks the second premise.'
+  - id: b
+    text: 'Bikes are in fact allowed on weekends.'
+    feedback: 'This attacks the first premise, not the connection.'
+  - id: c
+    text: 'There might also be a rule against scooters.'
+    feedback: 'Right: this keeps both premises true and makes the conclusion false.'
+  - id: d
+    text: 'Ari doesn''t want to go on the pier.'
+    feedback: 'What Ari wants doesn''t bear on what is allowed.'
+answer: c
+hint: 'The counterexample must leave both premises standing.'
+explanation: |-
+  Suppose no bikes are allowed, the scooter is not a bike, *and* no scooters are allowed either. The premises are true and the conclusion is false, so it is invalid. The two replies that attack premises would show unsoundness, not invalidity.
+```
+
+:::mcf-end

@@ -1,0 +1,304 @@
+---
+id: motional-emf-and-generators
+title: 'Motional emf, generators and transformers'
+description: 'Emf in moving conductors, magnetic braking and energy balance, the AC generator, and the transformer.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: motional-emf
+    statement: 'Analyse a conductor moving through a field, including forces and power.'
+  - id: generator
+    statement: 'Derive the emf of a rotating coil and use transformer relations.'
+completion:
+  all:
+    - activity: motional-emf-and-generators-notes
+      requirement: viewed
+    - activity: motional-emf-and-generators-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: motional-emf-and-generators-notes
+title: 'Turning motion into electricity'
+:::
+
+# Motional emf, generators and transformers
+
+When a train brakes with its motors, it feeds electricity back into the line. The same machine works both ways. To see how, start with the simplest generator there is: a rod sliding on two rails.
+
+## A moving rod
+
+Move a rod of length $\ell$ with speed $v$ at right angles to itself and to a field $\vec B$. The charges in it move along, so they feel a force $qvB$ along the rod. They pile up at the ends until the electric field balances this. The voltage between the ends is
+
+$$
+\varepsilon=B\ell v .
+$$
+
+**The same answer from Faraday.** Let the rod slide on rails joined by a resistor.
+
+![A rod moves right on two rails joined by a resistor, in a field into the page. The induced current flows up the rod, counter-clockwise. The magnetic force on the rod points left.](asset:sliding-rod)
+
+The enclosed area is $\ell x$, so $\Phi=B\ell x$ and $\lvert d\Phi/dt\rvert=B\ell\,dx/dt=B\ell v$. The flux into the page grows, so the induced current is counter-clockwise, which agrees with the force on the charges.
+
+## Force and energy
+
+The current $I=B\ell v/R$ flows in a rod in a magnetic field, which pushes on the rod with
+
+$$
+F=I\ell B=\frac{B^2\ell^2v}{R},
+$$
+
+*against* the motion (Lenz again). To keep the speed constant you must pull with this force. Your power is
+
+$$
+Fv=\frac{B^2\ell^2v^2}{R}=\frac{\varepsilon^2}{R}=I^2R ,
+$$
+
+exactly the heat in the resistor. Mechanical energy becomes electrical energy with nothing left over.
+
+## Example 1: pulling the rod
+
+*$\ell=0.250$ m, $B=0.600$ T, $R=0.300\ \Omega$, $v=4.00$ m/s. Find emf, current, force and power.*
+
+**Solve.** $\varepsilon=(0.600)(0.250)(4.00)=0.600$ V. $I=2.00$ A. $F=(2.00)(0.250)(0.600)=0.300$ N. $P=Fv=1.20$ W, and $I^2R=(4.00)(0.300)=1.20$ W. They match.
+
+**What if you let go?** The rod slows down: $m\,dv/dt=-\dfrac{B^2\ell^2}{R}v$. That's the discharge equation again, with solution $v=v_0e^{-t/\tau}$ and $\tau=mR/B^2\ell^2$. **Magnetic braking** gets weaker as the speed falls. It works smoothly and never wears, but can't hold a train still.
+
+## Example 2: a falling loop
+
+*A square loop of side 0.200 m, mass 30.0 g and resistance $0.0500\ \Omega$ falls out of a region with a horizontal field of 0.800 T perpendicular to its plane. Its upper side is still in the field. What constant speed does it approach?*
+
+**Plan.** At terminal speed the magnetic force on the upper side equals the weight.
+
+**Solve.** $\dfrac{B^2\ell^2v}{R}=mg$, so
+
+$$
+v=\frac{mgR}{B^2\ell^2}=\frac{(0.0300)(9.81)(0.0500)}{(0.640)(0.0400)}=0.575\ \mathrm{m/s}.
+$$
+
+**Check.** Lower resistance gives a slower fall. A superconducting loop wouldn't fall out at all.
+
+## The AC generator
+
+Turn a coil of $N$ turns and area $A$ at angular speed $\omega$ in a uniform field. The angle is $\theta=\omega t$, so $\Phi=BA\cos\omega t$ and
+
+$$
+\varepsilon=-N\frac{d\Phi}{dt}=NBA\omega\sin\omega t .
+$$
+
+![A coil rotating in a horizontal field. Its flux varies as a cosine, and its emf as a sine, which peaks when the flux passes through zero.](asset:generator)
+
+The peak emf is $NBA\omega$. It occurs when the flux is *zero*, because that's when the flux is changing fastest. This **alternating** voltage is what comes out of the wall: 60 Hz in North America, so $\omega=377$ rad/s.
+
+## Example 3: a bicycle generator
+
+*A coil of 150 turns and area $6.00\ \mathrm{cm^2}$ turns in a 0.350 T field. How many revolutions per second give a peak of 8.50 V?*
+
+**Solve.** $\omega=\dfrac{8.50}{(150)(0.350)(6.00\times10^{-4})}=270$ rad/s, or $f=\omega/2\pi=42.9$ rev/s.
+
+## Transformers
+
+![An iron core with a primary coil of N1 turns connected to an AC source and a secondary coil of N2 turns connected to a load.](asset:transformer)
+
+Two coils on one iron core have the same flux $\Phi(t)$ through each turn. So $V_1=N_1\,d\Phi/dt$ and $V_2=N_2\,d\Phi/dt$, giving
+
+$$
+\frac{V_2}{V_1}=\frac{N_2}{N_1},\qquad\text{ideal: }V_1I_1=V_2I_2 .
+$$
+
+Voltage up means current down. That's why power is transmitted at high voltage: for the same power, 100 times the voltage means 1/100 of the current and 1/10 000 of the $I^2R$ loss in the lines. A transformer needs *changing* flux, so it does nothing for DC.
+
+## Common mistakes
+
+- **Counting $\ell$ along the motion.** It's the length *perpendicular* to $\vec v$ and $\vec B$.
+- **Thinking a loop moving entirely inside a uniform field has a current.** Two sides have equal emfs that cancel.
+- **Peak emf at peak flux.** No: at zero flux.
+- **Using revolutions per second for $\omega$.** $\omega=2\pi f$.
+
+## Recap
+
+$\varepsilon=B\ell v$; $F=B^2\ell^2v/R$; $P=I^2R$. Generator: $\varepsilon=NBA\omega\sin\omega t$. Transformer: $V_2/V_1=N_2/N_1$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: motional-emf-and-generators-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A 0.300 m rod moves at 5.00 m/s perpendicular to a 0.120 T field and to its own length. What voltage appears between its ends, in V?'
+answer: 0.180
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$\varepsilon=B\ell v$.'
+explanation: '$\varepsilon=(0.120)(0.300)(5.00)=0.180$ V.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'An airliner with a 60 m wingspan flies at 250 m/s where the vertical part of the Earth''s field is $5.0\times10^{-5}$ T. What voltage arises between the wing tips, in V (two significant figures)?'
+answer: 0.75
+unit: 'V'
+tolerance:
+  relative: 0.03
+hint: 'Only the vertical part counts for horizontal flight.'
+explanation: '$\varepsilon=(5.0\times10^{-5})(60)(250)=0.75$ V. You can''t use it to power anything in the plane: the wires to a lamp would have the same emf.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A rod on rails ($\ell=0.200$ m, $B=0.500$ T, $R=0.250\ \Omega$) moves at 2.00 m/s. What force keeps its speed constant, in N?'
+answer: 0.0800
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: '$F=B^2\ell^2v/R$.'
+explanation: '$F=\dfrac{(0.500)^2(0.200)^2(2.00)}{0.250}=0.0800$ N.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'The speed of the rod in the previous question is doubled. The power needed becomes'
+options:
+  - id: a
+    text: '8 times as large.'
+    feedback: '$P\propto v^2$, not $v^3$.'
+  - id: b
+    text: 'the same.'
+    feedback: 'Both emf and current grow.'
+  - id: c
+    text: '4 times as large.'
+    feedback: 'Correct: $P=B^2\ell^2v^2/R$.'
+  - id: d
+    text: '2 times as large.'
+    feedback: 'That''s the force. Power is force times speed.'
+answer: c
+hint: '$P=Fv$.'
+explanation: '$F\propto v$ and $P=Fv\propto v^2$, so $P$ becomes 4 times as large.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A generator coil of 100 turns and area $0.0300\ \mathrm{m^2}$ turns at 60.0 revolutions per second in a 0.150 T field. What is the peak emf, in V?'
+answer: 170
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: '$\omega=2\pi f$.'
+explanation: '$\omega=377$ rad/s. $\varepsilon_0=(100)(0.150)(0.0300)(377)=170$ V.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A transformer turns 120 V into 6.00 V. Its primary has 1600 turns. How many turns does its secondary have?'
+answer: 80
+tolerance:
+  relative: 0.02
+hint: 'The ratio of turns equals the ratio of voltages.'
+explanation: '$N_2=1600(6.00/120)=80$ turns.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A 0.110 kg rod with $R=0.200\ \Omega$ slides without friction on rails with $\ell=0.400$ m in a 0.500 T field. It''s given a push and released. How long does it take to fall to **half** its speed, in s?'
+answer: 0.381
+unit: 's'
+tolerance:
+  relative: 0.015
+hint: '$\tau=mR/(B^2\ell^2)$, then $t=\tau\ln2$.'
+explanation: '$\tau=\dfrac{(0.110)(0.200)}{(0.250)(0.160)}=0.550$ s. $t=0.550\ln2=0.381$ s.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: motional-emf-and-generators-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A rod 0.500 m long moves at 3.00 m/s on rails in a 0.400 T field. The circuit resistance is $2.40\ \Omega$. What is the current, in A?'
+answer: 0.250
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$I=B\ell v/R$.'
+explanation: '$\varepsilon=0.600$ V and $I=0.600/2.40=0.250$ A.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A square loop moves at constant speed from a field-free region into a uniform field, through it, and out again. A current flows'
+options:
+  - id: a
+    text: 'in the same direction on entering and leaving.'
+    feedback: 'The directions are opposite, because one is an increase and the other a decrease.'
+  - id: b
+    text: 'only while it is entering or leaving.'
+    feedback: 'Correct: that''s when the flux changes.'
+  - id: c
+    text: 'only while it''s completely inside.'
+    feedback: 'That''s the time without a current.'
+  - id: d
+    text: 'the whole time it''s in the field.'
+    feedback: 'Fully inside, the flux is constant.'
+answer: b
+hint: 'When does the flux through the loop change?'
+explanation: '$\Phi=B\times$(area inside the field). That area changes only while an edge is crossing the boundary.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'The emf of a generator coil is at its maximum when'
+options:
+  - id: a
+    text: 'the flux is half its maximum.'
+    feedback: 'At this point the emf is 87% of its peak.'
+  - id: b
+    text: 'the coil''s plane is perpendicular to the field, so the flux is largest.'
+    feedback: 'There $d\Phi/dt=0$.'
+  - id: c
+    text: 'the coil is at rest.'
+    feedback: 'Then nothing changes.'
+  - id: d
+    text: 'the coil''s plane is parallel to the field, so the flux is zero.'
+    feedback: 'Correct: the flux changes fastest there.'
+answer: d
+hint: 'Where is the slope of $\cos\omega t$ steepest?'
+explanation: '$\Phi\propto\cos\omega t$ and $\varepsilon\propto\sin\omega t$. The sine peaks where the cosine is zero.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'An ideal transformer with 400 primary and 50 secondary turns is connected to a 240 V AC line. The secondary feeds a $10.0\ \Omega$ load. What is the current in the **load**, in A?'
+answer: 3.00
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Find the secondary voltage first.'
+explanation: '$V_2=240(50/400)=30.0$ V. $I_2=30.0/10.0=3.00$ A. The primary draws only $3.00/8=0.375$ A.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Power of 50.0 kW is sent through a line of resistance $0.400\ \Omega$ at 10.0 kV. How much power is lost in the line, in W?'
+answer: 10.0
+unit: 'W'
+tolerance:
+  relative: 0.015
+hint: '$I=P/V$, then $I^2R$ for the line.'
+explanation: '$I=5.00$ A. $P_\text{loss}=(5.00)^2(0.400)=10.0$ W. At 240 V it would be $(208)^2(0.400)=17$ kW, a third of the power.'
+```
+
+:::mcf-end

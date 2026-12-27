@@ -1,0 +1,197 @@
+---
+id: calculus-review
+title: 'Chapter review: numerical calculus'
+description: 'Mixed problems on differentiation, integration, roots and differential equations.'
+estimated_duration: PT70M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+---
+
+:::mcf-activity
+type: practice
+id: calculus-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: cr-gradient-check
+type: numeric
+prompt: '$f(0.9)=2.4596$, $f(1.0)=2.7183$, $f(1.1)=3.0042$. What is the central-difference estimate of $f''(1)$? Give 4 significant figures.'
+answer: 2.723
+tolerance:
+  absolute: 0.001
+hint: Divide by 0.2.
+explanation: '$\frac{3.0042-2.4596}{0.2}=2.723$. The function is $e^x$; the error 0.0045 agrees with $\frac{h^2}6e$.'
+```
+
+```mcf-question
+id: cr-energy
+type: numeric
+prompt: 'A machine''s power is 1.2, 1.8, 2.4, 2.0 and 0.8 kW at 0, 15, 30, 45 and 60 min. Estimate the energy with Simpson''s rule, in kWh. Give 3 significant figures.'
+answer: 1.83
+unit: kWh
+tolerance:
+  relative: 0.004
+hint: '$h=0.25$ hours, four strips.'
+explanation: '$\frac{0.25}{3}(1.2+4\cdot1.8+2\cdot2.4+4\cdot2.0+0.8)=\frac{0.25}3\cdot22.0=1.83$ kWh.'
+```
+
+```mcf-question
+id: cr-newton
+type: numeric
+prompt: 'Newton''s method for $f(x)=x\,e^x-2$ starts at $x_0=1$. What is $x_1$? Give 4 significant figures.'
+answer: 0.8679
+tolerance:
+  absolute: 0.0005
+hint: '$f''(x)=(1+x)e^x$.'
+explanation: '$f(1)=e-2=0.71828$, $f''(1)=2e=5.43656$. $x_1=1-0.13212=0.8679$. The root is 0.8526.'
+```
+
+```mcf-question
+id: cr-method-choice
+type: multiple_choice
+prompt: 'You need the temperature of a circuit board over time from $C\dot T=P-hA(T-T_a)$ with $P(t)$ given as a function. Which tool fits?'
+options:
+- id: a
+  text: '`integral`'
+  feedback: 'Works only when the integrand is a known function of $t$; here it contains $T$.'
+- id: b
+  text: '`ode45` with the state $T$'
+  feedback: 'Correct: the rate depends on the unknown itself.'
+- id: c
+  text: '`trapz`'
+  feedback: For measured samples of an integrand.
+- id: d
+  text: '`fzero`'
+  feedback: 'Finds one value where a function is zero, for example the steady state for constant $P$.'
+answer: b
+hint: Does the right-hand side contain the unknown?
+explanation: '$\dot T=f(t,T)$ is an initial value problem. The steady state $T=T_a+P/(hA)$ is a useful check.'
+```
+
+```mcf-question
+id: cr-trap-error
+type: numeric
+prompt: '$T_4=0.6970$ and $T_8=0.6941$ are trapezoidal estimates. Estimate the error of $T_8$ (its size).'
+answer: 0.00097
+tolerance:
+  relative: 0.03
+hint: '$\frac13|T_{2n}-T_n|$.'
+explanation: '$\frac13\cdot0.0029=0.00097$. The integral is $\ln2=0.6931$, and the true error of $T_8$ is 0.0010.'
+```
+
+```mcf-question
+id: cr-bisect
+type: numeric
+prompt: 'How many bisection steps reduce a bracket of width 0.5 to at most $10^{-8}$?'
+answer: 26
+tolerance:
+  absolute: 0
+hint: '$\log_2(0.5/10^{-8})$.'
+explanation: '$\log_2(5\times10^7)=25.58$, so 26.'
+```
+
+```mcf-question
+id: cr-euler
+type: numeric
+prompt: 'Use Euler''s method with $h=0.1$ for $y''=y^2$, $y(0)=1$. What is $y(0.2)$? Give 4 significant figures.'
+answer: 1.221
+tolerance:
+  absolute: 0.0005
+hint: 'Two steps: $y+0.1y^2$.'
+explanation: '$1+0.1=1.1$; $1.1+0.121=1.221$. Exact: $\frac{1}{1-0.2}=1.25$.'
+```
+
+```mcf-question
+id: cr-ode-order
+type: ordering
+prompt: 'Order the steps for solving $m\ddot x+c\dot x+kx=F(t)$ in MATLAB.'
+items:
+- id: a
+  text: 'Define the state $y=[x;\ \dot x]$ and its derivatives'
+- id: b
+  text: 'Check against a known case, such as $F=0,\ c=0$ with period $2\pi\sqrt{m/k}$'
+- id: c
+  text: 'Solve the equation for the highest derivative, $\ddot x$'
+- id: d
+  text: 'Call `ode45`'
+- id: e
+  text: 'Set the time span, initial state and tolerances'
+- id: f
+  text: Write the function handle that returns the column of derivatives
+answer: [c, a, f, e, d, b]
+scoring: partial
+hint: 'Mathematics first, then code, then the check.'
+explanation: The state can be chosen only after you see that the equation is second order. The undamped case tests signs and coefficients.
+```
+
+````mcf-question
+id: cr-cumulative
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  t = [0 2 4];
+  a = [1 3 5];
+  v = 10 + cumtrapz(t, a);
+  disp(trapz(t, v))
+  ```
+answer: 60
+tolerance:
+  absolute: 0.0001
+hint: The initial speed 10 is added to every value of the integral.
+explanation: '`cumtrapz` gives 0, 4, 12, so $v=10,14,22$. The distance is $\frac{10+14}{2}\cdot2+\frac{14+22}2\cdot2=24+36=60$.'
+````
+
+```mcf-question
+id: cr-v-shape
+type: multiple_choice
+prompt: 'The error of a forward difference is plotted against $h$ on log-log axes. At $h=10^{-12}$ the error is larger than at $h=10^{-8}$. Why?'
+options:
+- id: a
+  text: The function is not differentiable
+  feedback: Then the error would not shrink on the right side either.
+- id: b
+  text: 'The Taylor series diverges for small $h$'
+  feedback: 'It gets better for small $h$.'
+- id: c
+  text: 'The central formula should have been used, whose error always falls'
+  feedback: 'It also rises, below about $10^{-5}$.'
+- id: d
+  text: 'Rounding error in $f(x+h)-f(x)$ is divided by a very small $h$'
+  feedback: Correct.
+answer: d
+hint: Which subtraction happens in the numerator?
+explanation: 'Cancellation leaves an absolute error of about $10^{-16}$, and dividing by $10^{-12}$ makes it $10^{-4}$.'
+```
+
+```mcf-question
+id: cr-fzero-app
+type: numeric
+prompt: 'The deflection angle $\theta$ (radians) of a compass needle satisfies $\tan\theta=0.8\cos\theta$. Solve for $\theta$ between 0 and 1.5. Give 3 significant figures.'
+answer: 0.588
+unit: rad
+tolerance:
+  relative: 0.004
+hint: 'With $s=\sin\theta$: $s=0.8(1-s^2)$, or use `fzero`.'
+explanation: '$0.8s^2+s-0.8=0$ gives $s=\frac{-1+\sqrt{1+2.56}}{1.6}=0.5543$ and $\theta=0.588$ rad. `fzero(@(q) tan(q)-0.8*cos(q),[0 1.5])` gives the same.'
+```
+
+```mcf-question
+id: cr-stable-step
+type: numeric
+prompt: 'A sensor obeys $\dot y=-250(y-u)$. You simulate it with Euler''s method and want no oscillation, that is $0\le1-\lambda h$. What is the largest step in milliseconds?'
+answer: 4
+unit: ms
+tolerance:
+  absolute: 0.01
+hint: '$\lambda h\le1$.'
+explanation: '$h\le\frac1{250}$ s $=4$ ms. Up to 8 ms the solution would still stay bounded, but it would alternate.'
+```
+
+:::mcf-end

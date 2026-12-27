@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 310" width="490" height="310" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Bayes as areas</title>
+<rect width="490" height="310" fill="#ffffff"/>
+<rect x="40" y="20" width="300" height="240" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="40" y="68" width="60" height="192" fill="#c9d6ec" stroke="#1a1a1a" stroke-width="2"/>
+<rect x="100" y="236" width="240" height="24" fill="#f6dcd8" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="100" y1="20" x2="100" y2="260" stroke="#1a1a1a" stroke-width="2.2" />
+<text x="70" y="282" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >20%</text>
+<text x="70" y="302" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >spam</text>
+<text x="220" y="282" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >80%</text>
+<text x="220" y="302" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >not spam</text>
+<text x="70" y="150" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >0.16</text>
+<text x="220" y="254" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >0.08</text>
+<text x="352" y="140" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a" >80% of spam</text>
+<text x="352" y="246" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a" >10% of not</text>
+<text x="352" y="265" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a" >spam</text>
+<text x="200" y="100" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >no flag</text>
+<text x="352" y="80" font-size="15" text-anchor="start" font-weight="normal" fill="#1a1a1a" >Shaded: mail with</text>
+<text x="352" y="98" font-size="15" text-anchor="start" font-weight="normal" fill="#1a1a1a" >the word “prize”</text>
+</svg>

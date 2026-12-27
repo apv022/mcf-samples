@@ -1,0 +1,8 @@
+id: wave-optics
+title: 'Wave optics'
+description: 'Light as a wave: interference, gratings, thin films, diffraction and the limit of resolution.'
+lessons:
+  - lessons/01-interference.mcf
+  - lessons/02-gratings-and-thin-films.mcf
+  - lessons/03-diffraction-and-resolution.mcf
+  - lessons/04-wave-optics-review.mcf

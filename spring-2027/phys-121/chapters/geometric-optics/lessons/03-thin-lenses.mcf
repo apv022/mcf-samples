@@ -1,0 +1,298 @@
+---
+id: thin-lenses
+title: 'Thin lenses'
+description: 'Converging and diverging lenses, the thin lens and lensmaker''s equations, lens power and virtual objects.'
+estimated_duration: PT70M
+learning_outcomes:
+  - id: lens-image
+    statement: 'Locate the image formed by a thin lens by ray diagram and by equation, with signs.'
+  - id: lensmaker
+    statement: 'Relate focal length to the shape and index of a lens.'
+completion:
+  all:
+    - activity: thin-lenses-notes
+      requirement: viewed
+    - activity: thin-lenses-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: thin-lenses-notes
+title: 'Thin lenses'
+:::
+
+# Thin lenses
+
+A mirror can form an image with one surface. A lens does it with two refractions, one at each face, and lets the light carry on through. That makes it the working part of cameras, projectors, glasses and your own eye.
+
+## What a lens does to parallel light
+
+A **converging** lens (thicker in the middle, in air) bends rays parallel to its axis through a focal point on the far side, a distance $f$ away. A **diverging** lens (thinner in the middle) spreads them so they seem to come from the focal point on the near side; its $f$ is negative. A lens is **thin** if its thickness is small compared with $f$, so we can pretend all the bending happens at one plane.
+
+The three principal rays from the tip of an object are:
+
+1. parallel to the axis, then through the far $F$ (or as if from the near $F$ for a diverging lens);
+2. straight through the centre, undeflected, because the two faces are parallel there and the shift is tiny;
+3. through the near $F$ (or heading for the far $F$ if diverging), then parallel to the axis.
+
+![Converging lens with the object beyond the focal point. Three rays from the tip cross on the far side at a real, inverted image. Object distance and image distance are marked.](asset:converging-lens-real)
+
+## The thin lens equation
+
+The central ray gives similar triangles, $\lvert h_i\rvert/h_o=d_i/d_o$. The parallel ray, bent through $F$, gives $\lvert h_i\rvert/h_o=(d_i-f)/f$. These are the same two relations as for the mirror, so the result is the same:
+
+$$
+\frac1{d_o}+\frac1{d_i}=\frac1f,\qquad m=-\frac{d_i}{d_o}.
+$$
+
+What changes is where "positive" is. For a lens, light goes *through*, so a real image is on the **far** side:
+
+| Quantity | Positive | Negative |
+|---|---|---|
+| $f$ | converging | diverging |
+| $d_i$ | real image, on the side the light goes to | virtual image, on the side the light came from |
+| $d_o$ | real object | virtual object (light converging toward a point past the lens) |
+
+![Converging lens with the object inside the focal length. Outgoing rays diverge and dashed extensions meet at an upright, larger, virtual image on the object's side.](asset:magnifier-rays)
+
+![Diverging lens. The parallel ray bends away as if from the near focal point, and the virtual image is upright, smaller and between the lens and the near focal point.](asset:diverging-lens-rays)
+
+## Example 1: a camera refocuses
+
+*A camera lens has $f=50.0$ mm. How far must the lens move, relative to the sensor, to change focus from a distant mountain to a flower 0.800 m away? How big is the image of a flower 40 mm across?*
+
+**Plan.** The image must land on the sensor, so the lens-sensor distance equals $d_i$ in each case.
+
+**Solve.** Mountain: $d_o\to\infty$ gives $d_i=f=50.0$ mm. Flower:
+
+$$
+d_i=\left(\frac1{50.0}-\frac1{800}\right)^{-1}=53.3\ \mathrm{mm}.
+$$
+
+The lens moves 3.3 mm away from the sensor. The magnification is $m=-53.3/800=-0.0667$, so the image is 2.7 mm across and inverted.
+
+**Check.** A nearer object needs a larger $d_i$, consistent with the equation. The flower is much farther than $f$, so $d_i$ should be only slightly more than $f$. It is.
+
+## Lens power
+
+Opticians use the **power** $P=1/f$ with $f$ in metres. The unit is the dioptre, D $=\mathrm{m^{-1}}$. Thin lenses in contact add powers: $1/f=1/f_1+1/f_2$. To see why, note that the image from lens 1 at $d_{i1}$ becomes a virtual object for lens 2 with $d_{o2}=-d_{i1}$. Adding the two lens equations cancels that term.
+
+## Where $f$ comes from: the lensmaker's equation
+
+Applying Snell's law at small angles to each spherical face gives, for a lens of index $n$ in a medium of index $n_m$,
+
+$$
+\frac1f=\left(\frac{n}{n_m}-1\right)\left(\frac1{R_1}-\frac1{R_2}\right).
+$$
+
+$R_1$ is the radius of the face the light meets first. A radius is **positive if its centre of curvature is on the far side** (where the light is going). A biconvex lens has $R_1>0$ and $R_2<0$, so both terms add. A flat face has $R=\infty$.
+
+You don't need the full derivation, but you should see that it makes sense. Flat faces give $1/f=0$: a window does not focus. If $n=n_m$, the lens vanishes. And if $n<n_m$, an air bubble in water shaped like a converging lens *diverges* light.
+
+## Example 2: a lens in air and in water
+
+*A biconvex lens of glass ($n=1.52$) has faces of radius 12.0 cm and 18.0 cm. Find its focal length in air and in water ($n_m=1.33$).*
+
+**Plan.** $R_1=+12.0$ cm, $R_2=-18.0$ cm. The shape factor is the same in both cases.
+
+**Solve.** Shape factor: $\dfrac1{12.0}+\dfrac1{18.0}=0.1389\ \mathrm{cm^{-1}}$.
+
+- In air: $1/f=0.52(0.1389)=0.07222\ \mathrm{cm^{-1}}$, $f=13.8$ cm.
+- In water: $1/f=(1.52/1.33-1)(0.1389)=0.1429(0.1389)=0.01984\ \mathrm{cm^{-1}}$, $f=50.4$ cm.
+
+**Check.** Light bends less at a glass-water surface than at glass-air, so the focal length must be longer in water. That's why you can't see clearly under water without a mask: most of your eye's focusing happens at the air-cornea surface.
+
+## Common mistakes
+
+- **Expecting $d_i$ from the wrong side.** Real images are on the *far* side of a lens but the *near* side of a mirror. "Real" means light actually gets there.
+- **Making $f$ negative because the image is virtual.** The sign of $f$ belongs to the lens. A magnifier has $f>0$ and $d_i<0$.
+- **Covering half the lens.** This doesn't cut the image in half. Every part of the lens sends light to every image point, so the whole image stays, but dimmer.
+
+## Recap
+
+$\dfrac1{d_o}+\dfrac1{d_i}=\dfrac1f$; $m=-\dfrac{d_i}{d_o}$; $P=1/f$ in dioptres; $\dfrac1f=\left(\dfrac n{n_m}-1\right)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: thin-lenses-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'An object is 40.0 cm from a converging lens of focal length 15.0 cm. Find the image distance in cm.'
+answer: 24.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Solve the thin lens equation for $1/d_i$.'
+explanation: '$1/d_i=1/15.0-1/40.0=0.06667-0.02500=0.04167\ \mathrm{cm^{-1}}$, so $d_i=+24.0$ cm: real, on the far side.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A diverging lens has $f=-20.0$ cm. An object is 30.0 cm from it. Find $d_i$ in cm with its sign.'
+answer: -12.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Both terms on the right side are negative.'
+explanation: '$1/d_i=-1/20.0-1/30.0=-0.08333\ \mathrm{cm^{-1}}$, so $d_i=-12.0$ cm. The image is virtual, on the same side as the object, with $m=+0.400$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the power, in dioptres, of a diverging lens with focal length $-25.0$ cm?'
+answer: -4.00
+unit: 'D'
+tolerance:
+  relative: 0.02
+hint: 'Convert the focal length to metres first.'
+explanation: '$P=1/f=1/(-0.250\ \mathrm m)=-4.00$ D.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A lens forms a sharp image of a lamp on a screen. You cover the top half of the lens with black card. What happens to the image?'
+options:
+  - id: a
+    text: 'Its bottom half disappears.'
+    feedback: 'Inversion doesn''t matter here. Rays from every object point still pass through the open half.'
+  - id: b
+    text: 'It stays complete but becomes dimmer.'
+    feedback: 'Correct: every image point still gets light through the uncovered half.'
+  - id: c
+    text: 'Its top half disappears.'
+    feedback: 'Each point of the lamp sends light to the whole lens, so no part of the image depends on just one half of it.'
+  - id: d
+    text: 'It moves closer to the lens.'
+    feedback: 'The focal length and the object distance haven''t changed, so $d_i$ hasn''t either.'
+answer: b
+hint: 'Trace two rays from one point of the lamp, one through each half of the lens.'
+explanation: 'All rays from one object point meet at one image point, whichever part of the lens they pass through. Half the lens gives half the light and a complete image.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A plano-convex lens (one flat face, one of radius 9.40 cm) is made of plastic with $n=1.50$. Find its focal length in air, in cm.'
+answer: 18.8
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$1/R=0$ for the flat face.'
+explanation: '$1/f=(1.50-1)(1/9.40-0)=0.05319\ \mathrm{cm^{-1}}$, so $f=18.8$ cm. Turning the lens around does not change $f$.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'You want an upright image 4.00 times the size of a stamp using a converging lens of focal length 16.0 cm. How far from the lens should the stamp be, in cm?'
+answer: 12.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Upright means $d_i=-4.00d_o$.'
+explanation: '$\dfrac1{d_o}-\dfrac1{4.00d_o}=\dfrac{0.750}{d_o}=\dfrac1{16.0}$, so $d_o=12.0$ cm. It is inside the focal length, as an upright enlarged image requires.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A screen must show a slide enlarged 5.00 times. The slide and the screen are 4.32 m apart. What focal length, in cm, does the projector lens need?'
+answer: 60.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$d_o+d_i=432$ cm and $d_i=5.00d_o$.'
+explanation: '$6.00d_o=432$ cm, so $d_o=72.0$ cm and $d_i=360$ cm. $1/f=1/72.0+1/360=0.016667\ \mathrm{cm^{-1}}$, so $f=60.0$ cm. The image is inverted, so the slide goes in upside down.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: thin-lenses-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'A converging lens has $f=10$ cm. An object is 6 cm from it. The image is'
+options:
+  - id: a
+    text: 'real, inverted, enlarged, 15 cm from the lens on the far side.'
+    feedback: 'The sign of $d_i$ is negative, so the outgoing rays never meet.'
+  - id: b
+    text: 'virtual, upright, reduced, 3.75 cm from the lens.'
+    feedback: 'That is what a diverging lens with $f=-10$ cm would give.'
+  - id: c
+    text: 'real, upright, 4 cm from the lens.'
+    feedback: 'Distances don''t subtract like that; use $1/d_i=1/f-1/d_o$.'
+  - id: d
+    text: 'virtual, upright, enlarged, 15 cm from the lens on the object''s side.'
+    feedback: 'Correct.'
+answer: d
+hint: 'Is the object inside or outside the focal length?'
+explanation: '$1/d_i=1/10-1/6=-0.0667\ \mathrm{cm^{-1}}$, so $d_i=-15$ cm and $m=+2.5$: virtual, upright and enlarged.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Two thin lenses with focal lengths $+20.0$ cm and $-66.7$ cm are placed in contact. What is the focal length of the pair, in cm?'
+answer: 28.6
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Powers add.'
+explanation: '$1/f=1/20.0-1/66.7=0.05000-0.01499=0.03501\ \mathrm{cm^{-1}}$, so $f=+28.6$ cm.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'An object 1.50 m from a converging lens has a real image on a screen 37.5 cm from the lens. What is the magnification, with its sign?'
+answer: -0.250
+tolerance:
+  relative: 0.02
+hint: 'Use the same units for both distances.'
+explanation: '$m=-d_i/d_o=-37.5/150=-0.250$. A real image from one lens is always inverted.'
+```
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A hollow, air-filled "lens" with thin plastic walls bulges outward on both sides. It is held under water. It will'
+options:
+  - id: a
+    text: 'spread parallel light.'
+    feedback: 'Correct: $n/n_m-1=1/1.33-1<0$.'
+  - id: b
+    text: 'have no effect on parallel light.'
+    feedback: 'The indices differ, so light bends at both faces.'
+  - id: c
+    text: 'focus parallel light.'
+    feedback: 'A bulging shape converges light only if the inside has the larger index.'
+  - id: d
+    text: 'focus light only if it is thin.'
+    feedback: 'The sign of $f$ doesn''t depend on being thin.'
+answer: a
+hint: 'What is the sign of $n/n_m-1$?'
+explanation: 'The shape factor is positive, but $n/n_m-1=1.00/1.33-1=-0.25$, so $f<0$: a diverging lens.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A symmetric biconvex lens of glass with $n=1.60$ must have a focal length of 20.8 cm in air. What is the radius of each face, in cm?'
+answer: 25.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$R_1=R$ and $R_2=-R$, so the shape factor is $2/R$.'
+explanation: '$1/f=(0.60)(2/R)$, so $R=1.20f=1.20(20.8)=25.0$ cm.'
+```
+
+:::mcf-end

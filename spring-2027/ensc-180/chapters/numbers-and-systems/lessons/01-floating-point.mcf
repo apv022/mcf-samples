@@ -1,0 +1,376 @@
+---
+id: floating-point
+title: Floating-point numbers and rounding error
+description: 'How numbers are stored, eps, cancellation, accumulation, overflow, and integer types.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+completion:
+  all:
+  - activity: floating-point-notes
+    requirement: viewed
+  - activity: floating-point-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: floating-point-notes
+title: Why 0.1 + 0.2 is not 0.3
+:::
+
+# Floating-point numbers and rounding error
+
+In 1991 a missile-defence system failed to track a target. Its clock counted tenths of a second, and one tenth has no exact binary representation. The tiny error, multiplied by about 100 hours of counting, had become a third of a second. The program had no "bug" in the usual sense. The numbers themselves were the problem. An engineer who computes must know how large such errors are and when they grow.
+
+## How a number is stored
+
+MATLAB's default type is **double**: 64 bits holding a sign, an 11-bit exponent and a 52-bit fraction. The value is
+$$x=\pm(1.b_1b_2\ldots b_{52})_2\times2^{e}.$$
+With the leading 1 there are 53 significant bits, which is about $53\log_{10}2\approx16$ decimal digits. Numbers such as 0.5, 0.75 or 3 fit exactly. But $0.1=0.0001100110011\ldots_2$ never ends in binary, just as $\frac13$ never ends in decimal, so the nearest available number is stored instead.
+
+```matlab
+fprintf('%.20f\n', 0.1)
+disp(0.1 + 0.2 == 0.3)
+fprintf('%.3e\n', (0.1 + 0.2) - 0.3)
+```
+```text
+0.10000000000000000555
+0
+5.551e-17
+```
+
+## The gap between neighbours: `eps`
+
+Stored numbers have gaps. `eps` is the distance from 1 to the next larger double, $2^{-52}\approx2.22\times10^{-16}$. The gap grows with the number: `eps(x)` is the gap at `x`, roughly $2.2\times10^{-16}\,|x|$ (within a factor of 2).
+
+![Number line from 0.5 to 8 with ticks showing representable numbers of a toy format with 3 fraction bits. The ticks are evenly spaced between powers of two and the spacing doubles at 1, 2 and 4.](asset:fig-float-spacing)
+
+Rounding to the nearest stored number therefore makes a **relative error** of at most about $1.1\times10^{-16}$, whatever the size. For $x=10^{16}$ the gap is 2, so adding 1 may do nothing:
+
+```matlab
+disp((1e16 + 1) - 1e16)
+fprintf('%.3g %.3g\n', eps(1), eps(1000))
+```
+```text
+0
+2.22e-16 1.14e-13
+```
+
+All whole numbers up to $2^{53}\approx9.0\times10^{15}$ are exact, so counters and indices are safe.
+
+## Two measures of error
+
+If $x$ is the true value and $\hat x$ the computed one:
+$$\text{absolute error}=|\hat x-x|,\qquad \text{relative error}=\frac{|\hat x-x|}{|x|}.$$
+A relative error of $10^{-k}$ means about $k$ correct digits. An absolute error of 1 mm is excellent for a bridge and useless for a transistor.
+
+## Where error grows: cancellation
+
+Rounding at $10^{-16}$ is harmless until you **subtract nearly equal numbers**. The leading digits cancel, and the rounding noise in the last digits moves to the front.
+
+Say $a=1.234567$ and $b=1.234512$ are each good to seven digits. Their difference, $0.000055$, is good to only two. Nothing went wrong *in* the subtraction. It revealed the errors that were already there.
+
+The cure is algebra: rewrite the formula so that the subtraction disappears. A standard trick multiplies by the conjugate:
+$$\sqrt{x+1}-\sqrt x=\frac{1}{\sqrt{x+1}+\sqrt x}.$$
+
+```matlab
+x = 1e14;
+bad  = sqrt(x+1) - sqrt(x);
+good = 1/(sqrt(x+1) + sqrt(x));
+fprintf('%.10e\n%.10e\n', bad, good)
+```
+```text
+5.0291419029e-08
+5.0000000000e-08
+```
+
+The two formulas are equal in mathematics. On the computer the first is wrong by 0.6%, although every operation was accurate to 16 digits.
+
+## Other limits
+
+- **Overflow:** beyond about $1.8\times10^{308}$ the result is `Inf`. `factorial(171)` is `Inf`.
+- **Underflow:** below about $5\times10^{-324}$ the result is 0.
+- **Undefined:** `0/0`, `Inf-Inf` give `NaN`.
+- **Integer types:** `uint8` holds 0 to 255 and is used for images; `int16` holds −32768 to 32767. MATLAB integers **round** and **saturate**: they stick at the limit instead of wrapping around as in C.
+
+```matlab
+a = uint8(200) + uint8(100)
+b = uint8(3) - uint8(5)
+c = int32(7)/int32(2)
+```
+```text
+a = 255
+b = 0
+c = 4
+```
+
+Convert images with `double(img)` before you do arithmetic on them.
+
+## Worked example 1: the clock
+
+*State.* A counter adds 0.1 s ten times per second for 100 hours. The stored tenth is too small by about $9.5\times10^{-8}$ s, because the old system kept only 24 bits. What is the clock error at the end? What would it be in double precision?
+
+*Plan.* Number of additions × error per tick. In double precision the stored 0.1 is off by $5.55\times10^{-18}$; rounding during the additions dominates, so measure that by experiment.
+
+*Solve.* There are $100\cdot3600\cdot10=3.6\times10^6$ ticks, so the error is $3.6\times10^6\cdot9.5\times10^{-8}=0.34$ s. In MATLAB:
+
+```matlab
+t = 0;
+for k = 1:3600000
+    t = t + 0.1;
+end
+fprintf('error after 100 h: %.1e s\n', abs(t - 360000))
+fprintf('with t = k*0.1:   %.1e s\n', abs(3600000*0.1 - 360000))
+```
+```text
+error after 100 h: 1.2e-05 s
+with t = k*0.1:   0.0e+00 s
+```
+
+*Check.* Even in double precision the repeated addition leaves only about ten correct digits, but that is harmless here. The better design counts whole ticks (exact integers) and multiplies once.
+
+## Worked example 2: a quadratic with a trap
+
+*State.* Solve $x^2-10^8x+1=0$. The roots are close to $10^8$ and $10^{-8}$.
+
+*Plan.* The usual formula for the small root is $\frac{b-\sqrt{b^2-4}}{2}$ with $b=10^8$: nearly equal numbers are subtracted. Compute the large root safely and use $x_1x_2=c/a=1$ for the small one.
+
+*Solve.*
+
+```matlab
+b = 1e8;
+small_naive = (b - sqrt(b^2 - 4))/2;
+big = (b + sqrt(b^2 - 4))/2;
+small = 1/big;
+fprintf('naive %.6e, better %.6e\n', small_naive, small)
+```
+```text
+naive 7.450581e-09, better 1.000000e-08
+```
+
+*Check.* Multiply back: `big*small_naive` is 0.745, and it should be 1. The naive root is wrong by 25%.
+
+## Common mistakes and how to spot them
+
+- **`if x == 0.3`** and **`while t ~= 1`.** Use a tolerance or whole-number counters.
+- **Blaming the display.** `format short` shows 5 digits. Use `format long` or `fprintf('%.16g')` to see what is stored.
+- **Too tight a tolerance.** `abs(a-b) < 1e-20` for numbers near 1 is the same as `==`.
+- **Arithmetic on `uint8`.** `255 + 10` is 255. Convert first.
+
+## Recap
+
+Doubles have about 16 digits and relative rounding error near $10^{-16}$. The gap at $x$ is about $2.2\times10^{-16}|x|$. Subtraction of near-equal numbers destroys digits: rewrite the formula. Integers saturate. Compare with a relative tolerance.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: floating-point-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: fp-relerr
+type: numeric
+prompt: 'A computed value is 3.1428 and the exact one is 3.1416. What is the relative error, in percent? Give 2 significant figures.'
+answer: 0.038
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: Divide by the exact value.
+explanation: '$\frac{|3.1428-3.1416|}{3.1416}=\frac{0.0012}{3.1416}=3.8\times10^{-4}=0.038\%$.'
+```
+
+```mcf-question
+id: fp-exact
+type: multiple_select
+prompt: Which decimal numbers are stored exactly as doubles? Select all that apply.
+options:
+- id: a
+  text: '0.625'
+  feedback: '$5/8$: the denominator is a power of 2.'
+- id: b
+  text: '0.7'
+  feedback: '$7/10$: the factor 5 in the denominator spoils it.'
+- id: c
+  text: −3
+  feedback: 'Whole numbers up to $2^{53}$ are exact.'
+- id: d
+  text: '0.2'
+  feedback: '$1/5$ never ends in binary.'
+- id: e
+  text: '1024.25'
+  feedback: '$4097/4$.'
+answer: [a, c, e]
+scoring: partial
+hint: Write each as a fraction. Is the denominator a power of 2?
+explanation: 'A fraction in lowest terms ends in binary exactly when its denominator is a power of 2. So 0.625, 1024.25 and −3 are exact, while 0.2 and 0.7 are rounded.'
+```
+
+````mcf-question
+id: fp-uint8
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  a = uint8(250);
+  b = a + 20;
+  disp(b - 100)
+  ```
+answer: 155
+tolerance:
+  absolute: 0
+hint: Saturation happens at the addition.
+explanation: '`250 + 20` saturates at 255, and then $255-100=155$. With doubles the result would be 170. The lost 15 can''t be recovered.'
+````
+
+```mcf-question
+id: fp-rewrite
+type: multiple_choice
+prompt: 'Which formula computes $1-\cos x$ accurately for very small $x$, such as $10^{-9}$?'
+options:
+- id: a
+  text: '`(1 - cos(x))*(1 + cos(x))/(1 + cos(x))`'
+  feedback: The bad subtraction is still computed first.
+- id: b
+  text: '`1 - sqrt(1 - sin(x)^2)`'
+  feedback: Again a number near 1 is subtracted from 1.
+- id: c
+  text: '`1 - cos(x)`'
+  feedback: '$\cos(10^{-9})$ rounds to exactly 1, so the result is 0.'
+- id: d
+  text: '`2*sin(x/2)^2`'
+  feedback: 'Correct: no subtraction of nearly equal numbers.'
+answer: d
+hint: Use the half-angle identity.
+explanation: '$1-\cos x=2\sin^2\frac x2$. For $x=10^{-9}$ the true value is $5\times10^{-19}$. The other versions return 0.'
+```
+
+```mcf-question
+id: fp-ticks
+type: numeric
+prompt: 'A sensor''s clock step is stored with an error of $4\times10^{-9}$ s per tick at 1000 ticks per second. How large is the accumulated error after 24 hours? Give 3 significant figures.'
+answer: 0.346
+unit: s
+tolerance:
+  relative: 0.005
+hint: Errors with the same sign add up.
+explanation: '$24\cdot3600\cdot1000=8.64\times10^7$ ticks, times $4\times10^{-9}$ s gives $0.3456$ s.'
+```
+
+```mcf-question
+id: fp-bigsmall
+type: multiple_choice
+prompt: '`s = 1e16; for k = 1:1000, s = s + 1; end`. What is `s - 1e16` at the end?'
+options:
+- id: a
+  text: '`0`'
+  feedback: 'Correct: the gap between doubles at $10^{16}$ is 2, and each sum rounds back.'
+- id: b
+  text: '`Inf`'
+  feedback: 'Overflow happens near $10^{308}$.'
+- id: c
+  text: '`1`'
+  feedback: 'Not even one addition changes `s`.'
+- id: d
+  text: '`1000`'
+  feedback: That would need exact arithmetic.
+answer: a
+hint: 'What is `eps(1e16)`?'
+explanation: '$10^{16}+1$ lies halfway between two stored numbers, and the tie rounds to $10^{16}$ (the even one). So every addition is lost. Adding the small numbers to each other first, `1e16 + sum(ones(1,1000))`, gives 1000.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: floating-point-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: fp-digits
+type: numeric
+prompt: 'A result has a relative error of about $3\times10^{-7}$. Roughly how many correct significant digits does it have? Give the whole number.'
+answer: 6
+tolerance:
+  absolute: 1
+hint: '$10^{-k}$ corresponds to $k$ digits.'
+explanation: '$-\log_{10}(3\times10^{-7})=6.5$, so about 6 digits (7 is also accepted).'
+```
+
+```mcf-question
+id: fp-cancel
+type: numeric
+prompt: 'Two lengths, 104.382 mm and 104.379 mm, are each accurate to ±0.0005 mm. Their difference is 0.003 mm. What is the largest possible error of the difference, as a percentage of the difference? Give 2 significant figures.'
+answer: 33
+unit: '%'
+tolerance:
+  relative: 0.03
+hint: In the worst case the two errors add.
+explanation: 'The worst error is 0.001 mm, and $\frac{0.001}{0.003}=33\%$. The inputs were accurate to 5 parts per million.'
+```
+
+```mcf-question
+id: fp-loop-end
+type: multiple_choice
+prompt: 'What happens with `t = 0; while t ~= 1, t = t + 0.1; end`?'
+options:
+- id: a
+  text: It ends after 11 passes
+  feedback: 'After 11 passes `t` is about 1.1.'
+- id: b
+  text: 'The loop never ends, because `t` passes 1 without being exactly 1'
+  feedback: Correct.
+- id: c
+  text: MATLAB reports an error
+  feedback: Nothing here is illegal.
+- id: d
+  text: It ends after 10 passes
+  feedback: 'In exact arithmetic, yes.'
+answer: b
+hint: What is the sum of ten stored tenths?
+explanation: 'Ten additions give 0.99999999999999989, which is not 1, and the next value is about 1.1. Use `while t < 1 - 0.05`, or `for k = 1:10`.'
+```
+
+```mcf-question
+id: fp-specials
+type: matching
+prompt: Match each expression to its result.
+premises:
+- id: p1
+  text: '`1/0`'
+- id: p2
+  text: '`0/0`'
+- id: p3
+  text: '`uint8(5) - uint8(9)`'
+- id: p4
+  text: '`1e-200*1e-200`'
+- id: p5
+  text: '`10^400`'
+responses:
+- id: r1
+  text: '`Inf`'
+- id: r2
+  text: '`0`'
+- id: r3
+  text: '`NaN`'
+answer:
+  p1: r1
+  p2: r3
+  p3: r2
+  p4: r2
+  p5: r1
+scoring: partial
+reuse_responses: true
+hint: 'Which are limits of doubles and which of `uint8`?'
+explanation: 'Division by zero gives `Inf`, and 0/0 is undefined. `uint8` can''t be negative and saturates at 0. The product $10^{-400}$ underflows to 0, and $10^{400}$ overflows.'
+```
+
+:::mcf-end

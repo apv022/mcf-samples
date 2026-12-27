@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 206" width="480" height="206" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Independent premises</title>
+<rect width="480" height="206" fill="#ffffff"/>
+<rect x="15" y="12" width="220" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="125" y="36" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(1) The bus is cheaper</text>
+<text x="125" y="57" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >than parking.</text>
+<rect x="245" y="12" width="220" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="355" y="36" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(2) You can read on</text>
+<text x="355" y="57" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >the bus.</text>
+<rect x="80" y="150" width="320" height="41" rx="8" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="174" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(3) You should take the bus.</text>
+<line x1="125" y1="74" x2="186.754" y2="139.282" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="195.0,148.0 191.1,135.2 182.4,143.4" fill="#1a1a1a"/>
+<line x1="355" y1="74" x2="293.246" y2="139.282" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="285.0,148.0 297.6,143.4 288.9,135.2" fill="#1a1a1a"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Concave mirror, object beyond C</title>
+<desc id="d">Three principal rays from the object tip meet in front of the mirror and form a real, inverted, smaller image.</desc>
+<rect width="480" height="300" fill="#ffffff"/>
+<line x1="30.0" y1="150.0" x2="440.0" y2="150.0" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+<polyline points="404.9,30.0 406.4,36.0 407.8,42.0 409.1,48.0 410.4,54.0 411.6,60.0 412.7,66.0 413.7,72.0 414.6,78.0 415.5,84.0 416.3,90.0 417.0,96.0 417.6,102.0 418.2,108.0 418.7,114.0 419.1,120.0 419.4,126.0 419.7,132.0 419.9,138.0 420.0,144.0 420.0,150.0 420.0,156.0 419.9,162.0 419.7,168.0 419.4,174.0 419.1,180.0 418.7,186.0 418.2,192.0 417.6,198.0 417.0,204.0 416.3,210.0 415.5,216.0 414.6,222.0 413.7,228.0 412.7,234.0 411.6,240.0 410.4,246.0 409.1,252.0 407.8,258.0 406.4,264.0 404.9,270.0" fill="none" stroke="#1a1a2e" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="407.8" y1="42.0" x2="416.8" y2="36.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="412.7" y1="66.0" x2="421.7" y2="60.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="416.3" y1="90.0" x2="425.3" y2="84.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="418.7" y1="114.0" x2="427.7" y2="108.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="419.9" y1="138.0" x2="428.9" y2="132.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="419.9" y1="162.0" x2="428.9" y2="156.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="418.7" y1="186.0" x2="427.7" y2="180.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="416.3" y1="210.0" x2="425.3" y2="204.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="412.7" y1="234.0" x2="421.7" y2="228.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="407.8" y1="258.0" x2="416.8" y2="252.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="90.0,80.0 417.0,80.0 255.0,185.0 195.0,223.2" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="269.9,80.0 260.9,84.5 260.9,75.5" fill="#c0392b"/>
+<polygon points="327.9,137.8 332.9,129.1 337.8,136.7" fill="#c0392b"/>
+<polygon points="222.0,206.0 227.1,197.4 232.0,205.1" fill="#c0392b"/>
+<polyline points="90.0,80.0 417.0,185.0 60.0,185.0" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="269.9,137.8 260.0,139.4 262.8,130.7" fill="#1f5fbf"/>
+<polygon points="220.6,185.0 229.6,180.5 229.6,189.5" fill="#1f5fbf"/>
+<polyline points="90.0,80.0 418.0,150.0 195.0,197.7" fill="none" stroke="#1e7d4f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="270.4,118.5 260.7,121.1 262.6,112.2" fill="#1e7d4f"/>
+<polygon points="295.3,176.2 303.1,169.9 305.0,178.8" fill="#1e7d4f"/>
+<line x1="90.0" y1="150.0" x2="90.0" y2="86.6" stroke="#1a1a2e" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="90.0,80.0 95.0,89.8 85.0,89.8" fill="#1a1a2e"/>
+<text x="90.0" y="71.0" font-size="16" fill="#1a1a2e" text-anchor="middle">object</text>
+<line x1="255.0" y1="150.0" x2="255.0" y2="178.4" stroke="#a85500" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="255.0,185.0 250.0,175.2 260.0,175.2" fill="#a85500"/>
+<text x="255.0" y="206.0" font-size="16" fill="#a85500" text-anchor="middle"></text>
+<text x="279.0" y="211.0" font-size="16" fill="#a85500" text-anchor="start">image</text>
+<circle cx="310.0" cy="150.0" r="4.0" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<text x="312.0" y="172.0" font-size="17" fill="#1a1a2e" text-anchor="middle">F</text>
+<circle cx="200.0" cy="150.0" r="4.0" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<text x="200.0" y="140.0" font-size="17" fill="#1a1a2e" text-anchor="middle">C</text>
+</svg>

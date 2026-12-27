@@ -1,0 +1,246 @@
+---
+id: work
+title: "Work: springs, cables and tanks"
+description: "Turn force-times-distance into an integral, with the modelling written out step by step."
+estimated_duration: PT70M
+learning_outcomes:
+  - id: work-setup
+    statement: "Set up and evaluate work integrals for springs, hanging cables, leaking loads and pumping problems."
+completion:
+  all:
+    - activity: work-notes
+      requirement: viewed
+    - activity: work-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: work-notes
+title: "When force or distance keeps changing"
+:::
+
+*Work is standard in second-term calculus and in first-year physics, but we didn't find it in the recent SFU MATH 152 lists. Even if your section skips it, it is the best training for setting up integrals from words.*
+
+## Two different ways to slice
+
+With a constant force $F$ along the motion, work is $W=Fd$. The unit is N·m = J. Lifting a mass $m$ needs a force $mg$ with $g=9.8\ \text{m/s}^2$.
+
+When something varies, cut the job into pieces on which it is nearly constant. There are two ways to cut, and choosing the right one is the main decision.
+
+| | Slice the **motion** | Slice the **object** |
+|---|---|---|
+| Use it when | One thing moves and the force on it changes along the way | Different parts travel different distances |
+| Typical case | spring, leaking bucket, shortening cable | pumping water out of a tank |
+| One piece | (force at position $x$)·$dx$ | (weight of a layer)·(distance that layer moves) |
+
+## Slicing the motion
+
+If the force at position $x$ is $F(x)$, a tiny step $dx$ takes work $F(x)\,dx$, so
+$$W=\int_a^bF(x)\,dx .$$
+
+**Springs.** Hooke's law: to hold a spring stretched $x$ metres *beyond its natural length* you need $F=kx$. The constant $k$ (N/m) comes from one measurement.
+
+### Worked example 1: a spring
+
+**Problem.** A force of 40 N holds a spring 10 cm beyond its natural length. How much work stretches it from 5 cm to 15 cm beyond natural length?
+
+**Setup.** In metres, $40=k(0.10)$, so $k=400$ N/m and $F(x)=400x$.
+
+**Solve.** $\displaystyle W=\int_{0.05}^{0.15}400x\,dx=200\left(0.15^2-0.05^2\right)=200(0.02)=4\ \text{J}$.
+
+**Check.** The force grows from 20 N to 60 N, with average 40 N, over 0.10 m: $40(0.10)=4$ J ✓. If you forget to convert centimetres you get 40 000, which no hand could supply.
+
+### Worked example 2: lifting a load on a heavy cable
+
+**Problem.** A 50 kg load hangs at the bottom of a 30 m cable with mass 2 kg/m. How much work does a winch do to bring the load to the top?
+
+**Setup.** Let $y$ be the height the load has risen, in metres, from 0 to 30. The cable still hanging is $30-y$ metres long, so the winch supports a mass of $50+2(30-y)$ kg.
+
+**Solve.**
+$$W=\int_0^{30}9.8\,(110-2y)\,dy=9.8\,(3300-900)=23\,520\ \text{J}.$$
+
+**Check.** The load alone needs $50(9.8)(30)=14\,700$ J. The cable has mass 60 kg and its average piece rises 15 m: $60(9.8)(15)=8820$ J. The sum is $23\,520$ J ✓.
+
+## Slicing the object: pumping problems
+
+Water near the top of a tank is lifted a short way and water near the bottom a long way. So slice the *water* into horizontal layers. For each layer:
+
+$$dW=\underbrace{\rho g}_{9800\ \text{N/m}^3}\ \underbrace{A(y)\,dy}_{\text{volume of layer}}\ \underbrace{(\text{lift distance})}_{\text{depends on }y}$$
+
+A reliable routine:
+
+1. Choose $y$ and say where $y=0$ is.
+2. Find the cross-section area $A(y)$, usually with similar triangles or a circle.
+3. Write the lift distance: (height of the outlet) − $y$ if $y$ points up from the bottom.
+4. The limits are the bottom and the top **of the water**, not of the tank.
+
+### Worked example 3: a conical tank
+
+**Problem.** A conical tank stands point down, 6 m tall with top radius 2 m. It holds water 4.5 m deep. How much work pumps all the water to a point 1 m above the top of the tank?
+
+![Cross-section of a conical tank, point down, 6 metres tall with top radius 2 metres. Water fills it to 4.5 metres. A thin layer at height y has radius y over 3 and must rise 7 minus y metres to the outlet.](asset:cone-tank)
+
+**Setup.** Let $y$ be the height above the point, in metres. By similar triangles the layer at $y$ has radius $r=\frac{y}{3}$, so its volume is $\pi\frac{y^2}9\,dy$. The outlet is at height 7, so the layer rises $7-y$. The water fills $0\le y\le4.5$.
+
+**Solve.**
+$$W=\int_0^{4.5}9800\cdot\frac{\pi y^2}9\,(7-y)\,dy=\frac{9800\pi}9\left(\frac{7y^3}3-\frac{y^4}4\right)\Big|_0^{4.5}=\frac{9800\pi}9(110.109)\approx3.77\times10^5\ \text{J}.$$
+
+**Check.** Units: (N/m³)(m²)(m)(m) = N·m ✓. Size: the water has volume $\frac13\pi(1.5)^2(4.5)=10.60$ m³ and weight $1.039\times10^5$ N. The layers rise between 2.5 m and 7 m. Our answer corresponds to an average rise of $3.77/1.039=3.63$ m. That is closer to 2.5 than to 7, as it should be, because most of the water in a cone is near the top ✓.
+
+## Common mistakes
+
+- **Not converting centimetres to metres** for springs.
+- **Measuring the stretch from the wrong place.** In $F=kx$, $x$ is the extension from natural length. If natural length is 20 cm, then "from 25 cm to 30 cm" means $x$ from 0.05 to 0.10.
+- **Multiplying mass by distance.** Kilograms need a factor $g$. Water given in N/m³ already has it.
+- **Using the tank's height as the upper limit** when it is partly full.
+- **Using the same distance for every layer.** If the distance has no $y$ in it, look again.
+
+## Recap
+
+- Force changes along the path: $W=\int F(x)\,dx$.
+- Parts travel different distances: $W=\int\rho g\,A(y)\,(\text{lift})\,dy$, over the water.
+- Check with (total weight) × (a believable average lift).
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: work-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Stretching a spring from its natural length by 0.5 m takes 25 J. How much work, in joules, stretches it from 0.5 m to 0.8 m beyond natural length?'
+answer: 39
+unit: J
+tolerance: {absolute: 0.2}
+hint: 'Find $k$ from $\frac12k(0.5)^2=25$.'
+explanation: '$k=200$ N/m. $W=\int_{0.5}^{0.8}200x\,dx=100(0.64-0.25)=39$ J.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A 40 m chain with mass 1.5 kg/m hangs from the top of a tall building. How much work pulls the first 10 m of it onto the roof? Give your answer in joules to the nearest 10 J.'
+answer: 5145
+unit: J
+tolerance: {absolute: 10}
+hint: 'After $y$ metres have been pulled up, $40-y$ metres still hang.'
+explanation: '$W=\int_0^{10}1.5(9.8)(40-y)\,dy=14.7(400-50)=5145$ J. The force falls from 588 N to 441 N, and its average 514.5 N times 10 m agrees ✓.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A 2 kg bucket starts with 20 kg of water and is lifted 25 m at a steady speed. Water leaks at a steady rate, and 5 kg is lost by the top. Ignore the rope. Find the work in joules, to the nearest 10 J.'
+answer: 4778
+unit: J
+tolerance: {absolute: 10}
+hint: 'At a steady speed, the mass lost is proportional to the height: $0.2$ kg per metre.'
+explanation: 'The mass at height $y$ is $22-0.2y$ kg. $W=9.8\int_0^{25}(22-0.2y)\,dy=9.8(550-62.5)=4777.5$ J.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A cylindrical tank stands upright with radius 1.5 m and height 4 m, and is full of water. Find the work needed to pump all the water over the top edge, in kJ, to the nearest whole number.'
+answer: 554
+unit: kJ
+tolerance: {absolute: 2}
+hint: 'Every layer has the same volume $\pi(1.5)^2dy$, but the lift is $4-y$.'
+explanation: '$W=9800\pi(2.25)\int_0^4(4-y)\,dy=9800\pi(2.25)(8)=554\,177$ J, which is 554 kJ. Equivalent check: total weight times the average lift of 2 m.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A spherical tank of radius 3 m is buried so that its top is 2 m below ground. Let $y$ be the height above the **centre** of the sphere, positive upward. What distance must the layer at $y$ be lifted to reach ground level?'
+options:
+  - {id: a, text: '$3-y$', feedback: 'That only reaches the top of the tank.'}
+  - {id: b, text: '$5+y$', feedback: 'With $y$ positive upward, higher layers must travel *less*.'}
+  - {id: c, text: '$5-y$', feedback: 'Correct.'}
+  - {id: d, text: '$8-y$', feedback: 'That would be right if $y$ were measured from the bottom of the tank.'}
+answer: c
+hint: 'At what height above the centre is the ground?'
+explanation: 'Ground level is $3+2=5$ m above the centre. The layer at $y$ travels $5-y$. Check the ends: the top layer ($y=3$) moves 2 m and the bottom layer ($y=-3$) moves 8 m ✓.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A trough is 5 m long. Its ends are isosceles triangles, point down, 2 m wide at the top and 1.5 m high. It is full of water. Find the work to pump the water over the top edge, in kJ, to 1 decimal place.'
+answer: 36.8
+unit: kJ
+tolerance: {absolute: 0.2}
+hint: 'At height $y$ above the point the width is $\frac{2}{1.5}y$, and the layer is a rectangle 5 m long.'
+explanation: '$dV=5\cdot\frac43y\,dy$ and the lift is $1.5-y$. $W=9800\cdot\frac{20}3\int_0^{1.5}(1.5y-y^2)\,dy=9800\cdot\frac{20}3\cdot0.5625=36\,750$ J $=36.75$ kJ, which rounds to 36.8.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A magnet is pulled away from a plate against the force $F(x)=\frac{12}{(1+x)^2}$ N, with $x$ in metres. How much work, in joules, moves it from $x=0$ to $x=3$?'
+answer: 9
+unit: J
+tolerance: {absolute: 0.05}
+hint: 'Substitute $u=1+x$.'
+explanation: '$W=\int_0^3\frac{12}{(1+x)^2}dx=12\left(1-\frac14\right)=9$ J.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: work-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A spring has natural length 20 cm. A force of 15 N holds it at 25 cm. How much work, in joules, stretches it from 25 cm to 30 cm? Give 3 decimal places.'
+answer: 1.125
+unit: J
+tolerance: {absolute: 0.01}
+explanation: 'Extension 0.05 m at 15 N gives $k=300$ N/m. The extension goes from 0.05 to 0.10 m: $W=150(0.10^2-0.05^2)=150(0.0075)=1.125$ J.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A water tank is a hemisphere of radius 2 m, flat side up, and full. Find the work needed to pump all the water to the level of the rim, in kJ, to the nearest whole number.'
+answer: 123
+unit: kJ
+tolerance: {absolute: 1}
+explanation: 'Let $y$ be the depth below the rim. The layer has radius$^2=4-y^2$ and rises $y$. $W=9800\pi\int_0^2y(4-y^2)\,dy=9800\pi(8-4)=123\,150$ J, which is 123 kJ.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A 60 m cable with mass 3 kg/m carries a 100 kg load at its end. How much work raises the load by 20 m? Give the answer in kJ, to 1 decimal place.'
+answer: 49
+unit: kJ
+tolerance: {absolute: 0.2}
+explanation: 'After rising $y$ metres the hanging mass is $100+3(60-y)=280-3y$. $W=9.8\int_0^{20}(280-3y)\,dy=9.8(5600-600)=49\,000$ J $=49.0$ kJ.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A cone-shaped tank (point down, height 5 m, top radius 2 m) is filled to a depth of 3 m. The water is pumped out over the rim. With $y$ measured up from the point, which integral gives the work?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^59800\pi\left(\tfrac{2y}5\right)^2(5-y)\,dy$', feedback: 'There is no water above $y=3$.'}
+  - {id: b, text: '$\displaystyle\int_0^39800\pi\left(\tfrac{2y}5\right)^2(5-y)\,dy$', feedback: 'Correct.'}
+  - {id: c, text: '$\displaystyle\int_0^39800\pi\left(\tfrac{2y}5\right)^2(3-y)\,dy$', feedback: 'The water leaves at the rim, 5 m above the point, not at the water surface.'}
+  - {id: d, text: '$\displaystyle\int_0^39800\pi\left(\tfrac{2y}3\right)^2(5-y)\,dy$', feedback: 'The similar triangles use the shape of the tank: radius 2 at height 5.'}
+answer: b
+explanation: 'Radius $\frac{2y}5$ from the tank''s shape, lift $5-y$ to the rim, and limits 0 to 3 because that is where the water is.'
+```
+
+:::mcf-end

@@ -1,0 +1,244 @@
+---
+id: coordinates
+title: "Coordinates and change of basis"
+estimated_duration: PT55M
+learning_outcomes:
+  - {id: coords, statement: "Find the coordinate vector of x relative to a basis, and recover x from it."}
+  - {id: change, statement: "Build and use the matrix that converts coordinates from one basis to another."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "The same vector, different numbers"
+:::
+
+# Directions in a slanted city
+
+In a town whose streets run at an odd angle, "two blocks along Main, one along Oak" is more useful than "3 km east and 3 km north". The place is the same but the numbers differ, because the directions do. Choosing a good set of directions is half of applied linear algebra. This lesson is about translating.
+
+## Coordinate vectors
+
+Let $\mathcal B=\{\mathbf b_1,\dots,\mathbf b_n\}$ be a basis (in a fixed order). Each $\mathbf x$ can be written in exactly one way as $\mathbf x=c_1\mathbf b_1+\dots+c_n\mathbf b_n$. The weights form the **coordinate vector** of $\mathbf x$ relative to $\mathcal B$:
+
+$$
+[\mathbf x]_{\mathcal B}=\begin{bmatrix}c_1\\\vdots\\c_n\end{bmatrix}.
+$$
+
+![The point (3,3) on a slanted grid built from b1 = (2,1) and b2 = (-1,1), reached by two steps of b1 and one step of b2](asset:coordinate-grid)
+
+In the picture $\mathbf b_1=(2,1)$, $\mathbf b_2=(-1,1)$ and $\mathbf x=(3,3)=2\mathbf b_1+1\mathbf b_2$. So $[\mathbf x]_{\mathcal B}=(2,1)$.
+
+## To and from standard coordinates
+
+Let $P_{\mathcal B}=[\mathbf b_1\ \cdots\ \mathbf b_n]$. The defining equation reads
+
+$$
+\mathbf x=P_{\mathcal B}[\mathbf x]_{\mathcal B},\qquad\text{so}\qquad[\mathbf x]_{\mathcal B}=P_{\mathcal B}^{-1}\mathbf x .
+$$
+
+**Which way does it go?** $P_{\mathcal B}$ takes $\mathcal B$-coordinates to standard ones: it is built from the $\mathbf b$'s written in standard coordinates. Its inverse goes from standard to $\mathcal B$. Mixing these up is the usual error, so test with $\mathbf b_1$, whose $\mathcal B$-coordinates must be $(1,0,\dots,0)$.
+
+## Example 1
+
+**Problem.** With $\mathcal B=\{(1,1,0),(1,0,1),(0,1,1)\}$ find $[\mathbf x]_{\mathcal B}$ for $\mathbf x=(3,5,4)$. Which vector has $\mathcal B$-coordinates $(1,-1,2)$?
+
+**Solve.** Reduce $[P_{\mathcal B}\mid\mathbf x]$:
+
+$$
+\left[\begin{array}{rrr|r}1&1&0&3\\1&0&1&5\\0&1&1&4\end{array}\right]\to
+\left[\begin{array}{rrr|r}1&1&0&3\\0&-1&1&2\\0&1&1&4\end{array}\right]\to
+\left[\begin{array}{rrr|r}1&1&0&3\\0&-1&1&2\\0&0&2&6\end{array}\right].
+$$
+
+So $c_3=3$, $c_2=3-2=1$, $c_1=3-1=2$, and $[\mathbf x]_{\mathcal B}=(2,1,3)$. **Check**: $2(1,1,0)+(1,0,1)+3(0,1,1)=(3,5,4)$ ✓.
+
+For the second part just multiply: $1(1,1,0)-1(1,0,1)+2(0,1,1)=(0,3,1)$.
+
+## From one basis to another
+
+Given bases $\mathcal B$ and $\mathcal C$ of $\mathbb R^n$, there is one matrix with
+
+$$
+[\mathbf x]_{\mathcal C}=\underset{\mathcal C\leftarrow\mathcal B}{P}\,[\mathbf x]_{\mathcal B}\quad\text{for all }\mathbf x,\qquad
+\underset{\mathcal C\leftarrow\mathcal B}{P}=\Big[[\mathbf b_1]_{\mathcal C}\ \cdots\ [\mathbf b_n]_{\mathcal C}\Big].
+$$
+
+**Why.** Go through standard coordinates: $P_{\mathcal C}[\mathbf x]_{\mathcal C}=\mathbf x=P_{\mathcal B}[\mathbf x]_{\mathcal B}$, so $\underset{\mathcal C\leftarrow\mathcal B}{P}=P_{\mathcal C}^{-1}P_{\mathcal B}$. Read right to left: out of $\mathcal B$, into $\mathcal C$. You can compute it in one reduction:
+
+$$
+[\,P_{\mathcal C}\mid P_{\mathcal B}\,]\longrightarrow[\,I\mid \underset{\mathcal C\leftarrow\mathcal B}{P}\,].
+$$
+
+The matrix for the other direction is the inverse.
+
+## Example 2
+
+**Problem.** Let $\mathcal B=\{(1,2),(3,5)\}$ and $\mathcal C=\{(1,0),(1,1)\}$. Find $\underset{\mathcal C\leftarrow\mathcal B}{P}$. If $[\mathbf x]_{\mathcal B}=(4,-1)$, find $[\mathbf x]_{\mathcal C}$.
+
+**Solve.** Subtract row 2 from row 1:
+
+$$
+\left[\begin{array}{rr|rr}1&1&1&3\\0&1&2&5\end{array}\right]\to\left[\begin{array}{rr|rr}1&0&-1&-2\\0&1&2&5\end{array}\right],\qquad
+\underset{\mathcal C\leftarrow\mathcal B}{P}=\begin{bmatrix}-1&-2\\2&5\end{bmatrix}.
+$$
+
+$[\mathbf x]_{\mathcal C}=(-4+2,\;8-5)=(-2,3)$.
+
+**Check** through standard coordinates: from $\mathcal B$, $\mathbf x=4(1,2)-(3,5)=(1,3)$. From $\mathcal C$, $-2(1,0)+3(1,1)=(1,3)$ ✓.
+
+## Coordinates inside a subspace
+
+A basis with $k$ vectors gives coordinates to a $k$-dimensional subspace, even inside a bigger $\mathbb R^n$. The plane $H$ with basis $\{(1,0,1),(0,1,2)\}$ sits in $\mathbb R^3$, but $\mathbf x=(4,-1,2)$, which is in $H$, has only two coordinates: $[\mathbf x]_{\mathcal B}=(4,-1)$. As far as adding and scaling go, $H$ behaves exactly like $\mathbb R^2$. This correspondence is called an **isomorphism**.
+
+## Why bother?
+
+Some problems are messy in standard coordinates and trivial in others. An ellipse tilted at 30° has a complicated equation in $x,y$ and a simple one along its own axes. A process that mixes two quantities may, in the right basis, just scale each coordinate. Finding that basis is the eigenvalue problem.
+
+```python
+import numpy as np
+B = np.array([[1, 3], [2, 5]], float); C = np.array([[1, 1], [0, 1]], float)
+P = np.linalg.solve(C, B)        # C^{-1} B  ->  [[-1. -2.] [ 2.  5.]]
+```
+
+## Common mistakes
+
+- Reversing the direction. The subscript arrow points **to** the new coordinates.
+- Ignoring the order of the basis. Swapping $\mathbf b_1$ and $\mathbf b_2$ swaps the coordinates.
+- Thinking $\mathbf x$ changed. The vector is the same; only its description changes.
+
+## Recap
+
+- $\mathbf x=P_{\mathcal B}[\mathbf x]_{\mathcal B}$, with the basis vectors as columns.
+- $\underset{\mathcal C\leftarrow\mathcal B}{P}=P_{\mathcal C}^{-1}P_{\mathcal B}$; its columns are $[\mathbf b_j]_{\mathcal C}$.
+- Reverse direction: take the inverse.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'With $\mathcal B=\{(2,1),(-1,1)\}$, find the **second** coordinate of $[\mathbf x]_{\mathcal B}$ for $\mathbf x=(1,5)$.'
+answer: 3
+tolerance: 0.001
+hint: "Solve $c_1(2,1)+c_2(-1,1)=(1,5)$."
+explanation: '$2c_1-c_2=1$ and $c_1+c_2=5$. Adding: $3c_1=6$, so $c_1=2$ and $c_2=3$. Check: $(4-3,\,2+3)=(1,5)$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A basis is $\mathcal B=\{(1,0,2),(0,1,1),(1,1,0)\}$ and $[\mathbf x]_{\mathcal B}=(3,-2,1)$. Find the third component of $\mathbf x$.'
+answer: 4
+tolerance: 0.001
+hint: "This direction needs only a combination."
+explanation: '$3(1,0,2)-2(0,1,1)+(1,1,0)=(4,-1,4)$. The third component is $4$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Let $\mathcal B=\{(1,1),(1,2)\}$ and $\mathcal C=\{(2,1),(1,1)\}$. Which matrix is $\underset{\mathcal C\leftarrow\mathcal B}{P}$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}3&1\\-1&0\end{bmatrix}$', feedback: 'This is $\underset{\mathcal B\leftarrow\mathcal C}{P}$, the other direction.'}
+  - {id: b, text: '$\begin{bmatrix}0&-1\\1&3\end{bmatrix}$', feedback: 'Right.'}
+  - {id: c, text: '$\begin{bmatrix}3&2\\4&3\end{bmatrix}$', feedback: 'This is $P_{\mathcal B}P_{\mathcal C}$. You need an inverse.'}
+  - {id: d, text: '$\begin{bmatrix}1&1\\1&2\end{bmatrix}$', feedback: 'This converts to standard coordinates, not to $\mathcal C$.'}
+answer: b
+hint: "Its first column is $[\\mathbf b_1]_{\\mathcal C}$."
+explanation: '$\mathbf b_1=(1,1)$ is the second $\mathcal C$ vector, so $[\mathbf b_1]_{\mathcal C}=(0,1)$. $\mathbf b_2=(1,2)=-1(2,1)+3(1,1)$, so $[\mathbf b_2]_{\mathcal C}=(-1,3)$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'If $\underset{\mathcal C\leftarrow\mathcal B}{P}=\begin{bmatrix}2&1\\5&3\end{bmatrix}$ and $[\mathbf x]_{\mathcal C}=(1,1)$, find the first entry of $[\mathbf x]_{\mathcal B}$.'
+answer: 2
+tolerance: 0.001
+hint: "You have to go against the arrow."
+explanation: '$[\mathbf x]_{\mathcal B}=P^{-1}(1,1)=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}(1,1)=(2,-3)$. The first entry is $2$. Multiplying by $P$ itself would give $(3,8)$, which is wrong.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The plane $H$ has basis $\mathcal B=\{(1,2,0),(1,0,1)\}$. The vector $\mathbf x=(1,6,-2)$ is in $H$. What is the first entry of $[\mathbf x]_{\mathcal B}$?'
+answer: 3
+tolerance: 0.001
+hint: "The second components involve only the first weight."
+explanation: '$2c_1=6$ gives $c_1=3$, and the third component gives $c_2=-2$. Check the first: $3-2=1$. So $[\mathbf x]_{\mathcal B}=(3,-2)$: two numbers for a vector in $\mathbb R^3$.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'If $[\mathbf x]_{\mathcal B}=[\mathbf y]_{\mathcal B}$ for some basis $\mathcal B$, then $\mathbf x=\mathbf y$.'
+answer: true
+hint: "Rebuild the vectors."
+explanation: 'True. $\mathbf x=P_{\mathcal B}[\mathbf x]_{\mathcal B}=P_{\mathcal B}[\mathbf y]_{\mathcal B}=\mathbf y$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'With $\mathcal B=\{(1,3),(2,5)\}$, find the sum of the entries of $[(4,9)]_{\mathcal B}$.'
+answer: 1
+tolerance: 0.001
+hint: "Solve a 2 by 2 system."
+explanation: '$c_1+2c_2=4$, $3c_1+5c_2=9$. Three times the first minus the second: $c_2=3$, so $c_1=-2$. The sum is $1$. Check: $-2(1,3)+3(2,5)=(4,9)$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Vectors satisfy $\mathbf b_1=2\mathbf c_1+3\mathbf c_2$ and $\mathbf b_2=\mathbf c_1-\mathbf c_2$. What is $\underset{\mathcal C\leftarrow\mathcal B}{P}$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}2&3\\1&-1\end{bmatrix}$', feedback: 'The coordinates of $\mathbf b_1$ go in the first **column**, not the first row.'}
+  - {id: b, text: '$\frac15\begin{bmatrix}1&1\\3&-2\end{bmatrix}$', feedback: 'This is the inverse, for the other direction.'}
+  - {id: c, text: '$\begin{bmatrix}1&2\\-1&3\end{bmatrix}$', feedback: 'The columns are in the wrong order.'}
+  - {id: d, text: '$\begin{bmatrix}2&1\\3&-1\end{bmatrix}$', feedback: 'Right.'}
+answer: d
+hint: "You already have $[\\mathbf b_1]_{\\mathcal C}$ and $[\\mathbf b_2]_{\\mathcal C}$."
+explanation: '$[\mathbf b_1]_{\mathcal C}=(2,3)$ and $[\mathbf b_2]_{\mathcal C}=(1,-1)$ are the columns.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Using the same relations, $\mathbf b_1=2\mathbf c_1+3\mathbf c_2$ and $\mathbf b_2=\mathbf c_1-\mathbf c_2$, let $\mathbf x=4\mathbf b_1-2\mathbf b_2$. Find the second entry of $[\mathbf x]_{\mathcal C}$.'
+answer: 14
+tolerance: 0.001
+hint: "Multiply $P$ by $(4,-2)$, or substitute."
+explanation: '$4(2\mathbf c_1+3\mathbf c_2)-2(\mathbf c_1-\mathbf c_2)=6\mathbf c_1+14\mathbf c_2$. The second entry is $14$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'For bases $\mathcal B,\mathcal C$ of $\mathbb R^n$, the matrix $\underset{\mathcal C\leftarrow\mathcal B}{P}$ is always invertible.'
+answer: true
+hint: "Write it as a product."
+explanation: 'True. It equals $P_{\mathcal C}^{-1}P_{\mathcal B}$, a product of invertible matrices. Its inverse converts from $\mathcal C$ back to $\mathcal B$.'
+```
+
+:::mcf-end

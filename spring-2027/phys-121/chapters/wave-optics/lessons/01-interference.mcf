@@ -1,0 +1,307 @@
+---
+id: interference
+title: 'Waves, superposition and two-slit interference'
+description: 'Wave basics, phase and path difference, conditions for constructive and destructive interference, and Young''s double slit.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: path-difference
+    statement: 'Use path difference to decide where two coherent waves add or cancel.'
+  - id: double-slit
+    statement: 'Predict and use the fringe spacing of a double slit.'
+completion:
+  all:
+    - activity: interference-notes
+      requirement: viewed
+    - activity: interference-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: interference-notes
+title: 'When light adds up to darkness'
+:::
+
+# When light adds up to darkness
+
+Shine a laser at two fine slits side by side. You might expect two bright lines on the wall. Instead there are many, evenly spaced, with darkness between them. At a dark spot, light arrives from *both* slits, and covering one slit makes the spot *brighter*. Rays can't explain that. Waves can.
+
+## Waves in one minute
+
+A sinusoidal wave moving along $+x$ is
+
+$$
+y(x,t)=A\sin\!\left(kx-\omega t\right),\qquad k=\frac{2\pi}{\lambda},\quad \omega=2\pi f,\quad v=f\lambda=\frac{\omega}{k}.
+$$
+
+The **wavelength** $\lambda$ is the repeat distance, the **frequency** $f$ the number of cycles per second. The quantity in brackets is the **phase**. For light the thing that oscillates is an electric field, as the last chapter shows, and visible wavelengths run from about 400 nm (violet) to 700 nm (red). We see **intensity**, which is proportional to the *square* of the amplitude: twice the amplitude means four times the intensity.
+
+## Superposition
+
+When waves overlap, their displacements add. Take two waves with the same frequency and amplitude that started in step but travelled different distances $r_1$ and $r_2$. All that matters is the **path difference** $\Delta r=\lvert r_2-r_1\rvert$ compared with $\lambda$:
+
+$$
+\Delta r=m\lambda\ \text{(constructive)},\qquad \Delta r=\left(m+\tfrac12\right)\lambda\ \text{(destructive)},\qquad m=0,1,2,\dots
+$$
+
+![Left: two waves in step add to a wave of twice the amplitude. Right: two waves half a wavelength apart add to zero.](asset:superposition)
+
+A path difference converts to a phase difference by $\Delta\phi=2\pi\,\Delta r/\lambda$. For equal amplitudes the intensity in between is $I=4I_1\cos^2(\Delta\phi/2)$, where $I_1$ is the intensity of one wave alone. Average this over a full cycle and you get $2I_1$: interference doesn't create or destroy energy, it moves it from dark places to bright ones.
+
+Two lamps don't produce visible fringes, because their phases jump randomly billions of times a second relative to one another. Steady interference needs **coherent** waves, with a fixed phase relation. The standard trick is to split one wave into two.
+
+## The double slit
+
+![Two slits a distance d apart. Lines from each slit meet at a point P at height y on a screen a distance L away. The extra length of the lower path is d sin theta.](asset:double-slit-geometry)
+
+Slits a distance $d$ apart are lit by the same light. Because the screen is far away ($L\gg d$), the two rays to a point are nearly parallel. Drop a perpendicular from one slit onto the other ray: the small right triangle has hypotenuse $d$ and gives
+
+$$
+\Delta r=d\sin\theta .
+$$
+
+Bright fringes are therefore at $d\sin\theta_m=m\lambda$. The position on the screen is $y=L\tan\theta$, and since the angles are usually tiny, $\tan\theta\approx\sin\theta$:
+
+$$
+y_m=\frac{m\lambda L}{d},\qquad \Delta y=\frac{\lambda L}{d}.
+$$
+
+The fringes are evenly spaced. Dark fringes lie halfway between, at $(m+\tfrac12)\lambda L/d$.
+
+![Graph of intensity against position with equal peaks labelled m = -2 to 2, spaced by lambda L over d.](asset:double-slit-intensity)
+
+Look at the formula: *smaller* slit separation gives *wider* fringes. This inverse relation between the size of the thing and the size of the pattern runs through the whole chapter.
+
+## Example 1: measuring a wavelength with a ruler
+
+*A laser lights two slits 0.250 mm apart. On a wall 3.60 m away, the distance from the 4th bright fringe on one side to the 4th on the other side is 73.1 mm. Find the wavelength.*
+
+**Plan.** From $m=-4$ to $m=+4$ is 8 fringe spacings.
+
+**Solve.** $\Delta y=73.1/8=9.14$ mm, and
+
+$$
+\lambda=\frac{d\,\Delta y}{L}=\frac{(2.50\times10^{-4})(9.14\times10^{-3})}{3.60}=6.35\times10^{-7}\ \mathrm m=635\ \mathrm{nm}.
+$$
+
+**Check.** 635 nm is red, right for a cheap laser pointer. The angle is $9.14/3600\approx0.15^\circ$ per fringe, so the small-angle step is safe. Notice that a ruler has measured something half a micrometre long. That is the power of interference.
+
+## Example 2: a sheet of glass over one slit
+
+*A thin sheet of mica ($n=1.58$) of thickness $6.64\ \mathrm{\mu m}$ covers the upper slit. The light has $\lambda=550$ nm. By how many fringes does the pattern shift, and which way?*
+
+**Plan.** Inside the sheet the wavelength is shorter, so more waves fit into the same thickness. Count the extra waves.
+
+**Solve.** The sheet holds $nt/\lambda$ waves; the same thickness of air holds $t/\lambda$. The upper beam is delayed by
+
+$$
+N=\frac{(n-1)t}{\lambda}=\frac{0.58(6.64\times10^{-6})}{550\times10^{-9}}=7.00\ \text{waves}.
+$$
+
+The central fringe is where the two beams have equal numbers of waves. The upper beam now has 7 extra, so the lower path must be 7 wavelengths longer to match, which happens *above* the old centre. The pattern moves 7 fringes toward the covered slit.
+
+**Check.** With $n=1$ or $t=0$ the shift is zero. The quantity $nt$ is called the **optical path length**, and we use it again for thin films.
+
+## Common mistakes
+
+- **Counting fringes instead of gaps.** From the 1st to the 5th bright fringe there are 4 spacings.
+- **Mixing up bright and dark for $m$.** The central maximum is $m=0$ for bright. The first dark fringe is at $\tfrac12\lambda L/d$, not at $\lambda L/d$.
+- **Using $y=L\sin\theta$ at large angles.** When $\theta$ is above about $10^\circ$, find $\theta$ from $d\sin\theta=m\lambda$ first and then use $y=L\tan\theta$.
+- **Adding intensities.** For coherent light add amplitudes, then square.
+
+## Recap
+
+$v=f\lambda$; constructive $\Delta r=m\lambda$, destructive $\Delta r=(m+\tfrac12)\lambda$; $\Delta\phi=2\pi\Delta r/\lambda$; double slit $d\sin\theta=m\lambda$, $\Delta y=\lambda L/d$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: interference-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Yellow light has a wavelength of 589 nm in vacuum. What is its frequency in Hz?'
+answer: 5.09e+14
+unit: 'Hz'
+tolerance:
+  relative: 0.02
+hint: '$c=f\lambda$.'
+explanation: '$f=c/\lambda=(3.00\times10^8)/(589\times10^{-9})=5.09\times10^{14}$ Hz.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Light of wavelength 633 nm lights two slits 0.150 mm apart. The screen is 2.00 m away. Find the spacing of neighbouring bright fringes in mm.'
+answer: 8.44
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: '$\Delta y=\lambda L/d$, all in metres.'
+explanation: '$\Delta y=\dfrac{(633\times10^{-9})(2.00)}{1.50\times10^{-4}}=8.44\times10^{-3}$ m $=8.44$ mm.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'In a double-slit experiment, which change makes the fringes **closer together**?'
+options:
+  - id: a
+    text: 'Doing the whole experiment under water'
+    feedback: 'Correct: the wavelength shrinks to $\lambda/n$.'
+  - id: b
+    text: 'Moving the screen farther away'
+    feedback: 'Larger $L$ spreads the pattern out.'
+  - id: c
+    text: 'Moving the slits closer together'
+    feedback: 'Smaller $d$ gives wider fringes.'
+  - id: d
+    text: 'Changing from blue to red light'
+    feedback: 'Red has the longer wavelength, so the fringes get wider.'
+answer: a
+hint: 'Look at each quantity in $\Delta y=\lambda L/d$.'
+explanation: 'Under water the wavelength becomes $\lambda/1.33$, so $\Delta y$ falls by the same factor. The other three changes all increase $\Delta y$.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'Two coherent speakers in step play a tone with $\lambda=0.80$ m. You stand 5.2 m from one and 3.2 m from the other. You hear'
+options:
+  - id: a
+    text: 'a maximum.'
+    feedback: 'That needs a whole number of wavelengths, and $2.0/0.80=2.5$.'
+  - id: b
+    text: 'a maximum only if the speakers are out of step.'
+    feedback: 'That is true, but the speakers are stated to be in step.'
+  - id: c
+    text: 'a minimum.'
+    feedback: 'Correct: $\Delta r=2.0$ m $=2.5\lambda$.'
+  - id: d
+    text: 'the average loudness of the two speakers.'
+    feedback: 'That would be true for incoherent sources.'
+answer: c
+hint: 'Divide the path difference by the wavelength.'
+explanation: '$\Delta r=5.2-3.2=2.0$ m and $\Delta r/\lambda=2.5$, a half-integer, so the waves arrive opposite in phase and nearly cancel.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Two slits 0.400 mm apart are lit with 550 nm light. The screen is 0.800 m away. How far from the centre is the **third dark** fringe, in mm?'
+answer: 2.75
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: 'Dark fringes are at $(m+\tfrac12)$; the third one has $m=2$.'
+explanation: '$y=2.5\,\lambda L/d=2.5\dfrac{(550\times10^{-9})(0.800)}{4.00\times10^{-4}}=2.5(1.10\ \mathrm{mm})=2.75$ mm.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'At a point on the screen the two beams of a double slit differ in path by 0.200 of a wavelength. What is the intensity there divided by the intensity from one slit alone?'
+answer: 2.62
+tolerance:
+  relative: 0.02
+hint: '$\Delta\phi=2\pi(0.200)$ and $I=4I_1\cos^2(\Delta\phi/2)$.'
+explanation: '$\Delta\phi=0.400\pi$ rad $=72.0^\circ$. $I/I_1=4\cos^2(36.0^\circ)=4(0.6545)=2.62$.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Microwaves with $\lambda=2.00$ cm pass through two narrow gaps 7.00 cm apart. At what angle from the centre line, in degrees, is the **second** maximum on one side?'
+answer: 34.8
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'The angle isn''t small, so don''t approximate the sine.'
+explanation: '$\sin\theta=m\lambda/d=2(2.00)/7.00=0.5714$, so $\theta=34.8^\circ$. The third has $\sin\theta=0.857$, and a fourth can''t exist because the sine would exceed 1.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: interference-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Two slits are 0.300 mm apart and the screen is 2.50 m away. Eleven bright fringes span 40.5 mm from the first to the last. What is the wavelength in nm?'
+answer: 486
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'How many gaps are there between eleven fringes?'
+explanation: 'Eleven fringes have 10 gaps, so $\Delta y=4.05$ mm. $\lambda=d\,\Delta y/L=(3.00\times10^{-4})(4.05\times10^{-3})/2.50=4.86\times10^{-7}$ m $=486$ nm.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'One of the two slits is covered. What happens at the position of the first dark fringe?'
+options:
+  - id: a
+    text: 'It stays dark.'
+    feedback: 'It was dark only because two waves cancelled there.'
+  - id: b
+    text: 'The dark fringe moves to the centre.'
+    feedback: 'With one slit there''s no two-slit pattern at all.'
+  - id: c
+    text: 'It gets darker.'
+    feedback: 'It was already at zero intensity.'
+  - id: d
+    text: 'It gets brighter.'
+    feedback: 'Correct: light from the open slit no longer has a partner to cancel it.'
+answer: d
+hint: 'Why was that place dark?'
+explanation: 'At a dark fringe the two amplitudes cancel. Removing one leaves the other, with intensity $I_1$.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Two coherent beams of equal intensity $I_1$ overlap. What are the largest and the average intensity in the pattern?'
+options:
+  - id: a
+    text: '$4I_1$ and $2I_1$'
+    feedback: 'Correct: double amplitude gives four times the intensity, and energy conservation fixes the average.'
+  - id: b
+    text: '$2I_1$ and $2I_1$'
+    feedback: 'That is for incoherent light, which gives no pattern.'
+  - id: c
+    text: '$4I_1$ and $4I_1$'
+    feedback: 'That would create energy from nothing.'
+  - id: d
+    text: '$2I_1$ and $I_1$'
+    feedback: 'You added intensities. For coherent beams add amplitudes first.'
+answer: a
+hint: 'Intensity goes as amplitude squared.'
+explanation: 'At a maximum the amplitude is $2A$, so $I=4I_1$. At a minimum it is 0. The average of $4I_1\cos^2(\Delta\phi/2)$ is $2I_1$, the sum of the separate intensities.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A clear film with $n=1.40$ placed over one slit shifts the pattern by exactly 5 fringes for light of wavelength 624 nm. How thick is the film, in m?'
+answer: 7.80e-6
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'The film adds $(n-1)t/\lambda$ extra waves.'
+explanation: '$(n-1)t=5\lambda$, so $t=5(624\times10^{-9})/0.40=7.80\times10^{-6}$ m.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Slits 1.60 µm apart are lit by 500 nm light. Counting both sides and the centre, how many bright fringes can exist in total?'
+answer: 7
+tolerance:
+  relative: 0.02
+hint: '$\sin\theta$ can''t be more than 1.'
+explanation: '$m_{\max}$ is the largest integer below $d/\lambda=1600/500=3.2$, so $m=0,\pm1,\pm2,\pm3$: 7 fringes.'
+```
+
+:::mcf-end

@@ -1,0 +1,285 @@
+---
+id: frames-rotations
+title: 'Frames, rotations and transforms'
+description: 'Rotation matrices, translating and rotating points, homogeneous transforms and the order of operations.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+completion:
+  all:
+  - activity: frames-rotations-notes
+    requirement: viewed
+  - activity: frames-rotations-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: frames-rotations-notes
+title: 'Where is it, seen from here?'
+:::
+
+# Frames, rotations and transforms
+
+A camera on a robot sees a cup 0.5 m ahead and 0.2 m to the left. Where is the cup in the *room*? That depends on where the robot stands and which way it faces. Robotics is full of such translations between points of view. Each point of view is a **frame**: an origin and a set of axes. Matrices do the translating.
+
+## The rotation matrix
+
+Turn a point $(x,y)$ about the origin by the angle $\theta$, counter-clockwise:
+$$\begin{bmatrix}x'\\y'\end{bmatrix}=\underbrace{\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}}_{R(\theta)}\begin{bmatrix}x\\y\end{bmatrix}.$$
+**How to remember it:** the first column is where the point $(1,0)$ goes, namely $(\cos\theta,\sin\theta)$. The second column is where $(0,1)$ goes, $(-\sin\theta,\cos\theta)$. The minus sign belongs in the *top right*.
+
+The columns have length 1 and are perpendicular. It follows that
+$$R^{-1}=R^T=R(-\theta),\qquad \det R=1,\qquad R(\alpha)R(\beta)=R(\alpha+\beta).$$
+These are excellent tests for code.
+
+![A room frame with axes X and Y and a robot frame whose origin is at (2, 1), turned by 30 degrees. A point P is shown with its coordinates in both frames.](asset:fig-frames)
+
+## From the robot frame to the room frame
+
+The robot stands at $\mathbf d$ and faces the direction $\theta$. A point with the coordinates $\mathbf p_r$ in the robot's frame has the room coordinates
+$$\mathbf p_w=R(\theta)\,\mathbf p_r+\mathbf d,$$
+"rotate, then shift". The way back: $\mathbf p_r=R(\theta)^T(\mathbf p_w-\mathbf d)$, "shift back, then rotate back".
+
+```matlab
+R = @(a) [cosd(a) -sind(a); sind(a) cosd(a)];
+d = [2; 1];  th = 30;
+pr = [0.5; 0.2];              % cup in the robot frame
+pw = R(th)*pr + d;
+fprintf('room: (%.3f, %.3f)\n', pw)
+back = R(th)'*(pw - d);
+fprintf('back: (%.3f, %.3f)\n', back)
+```
+```text
+room: (2.333, 1.423)
+back: (0.500, 0.200)
+```
+
+Many points at once: put them as **columns** of a 2×N matrix. `R*P + d` then transforms them all, because implicit expansion adds `d` to each column.
+
+## Homogeneous transforms: one matrix for both
+
+Add a third coordinate that is always 1, and rotation plus shift becomes a single matrix product:
+$$\begin{bmatrix}\mathbf p_w\\1\end{bmatrix}=\underbrace{\begin{bmatrix}R(\theta)&\mathbf d\\0\ \ 0&1\end{bmatrix}}_{T}\begin{bmatrix}\mathbf p_r\\1\end{bmatrix}.$$
+The advantage appears with a chain of frames. A camera is mounted on an arm, the arm on a robot, the robot stands in a room:
+$$T_{room\leftarrow cam}=T_{room\leftarrow robot}\;T_{robot\leftarrow arm}\;T_{arm\leftarrow cam}.$$
+Read the arrows: neighbouring names must match, like units that cancel. In three dimensions the same idea works with 4×4 matrices.
+
+## Order matters
+
+"Rotate by 90°, then shift by (3,0)" is not the same as "shift by (3,0), then rotate by 90°". For the point $(1,0)$ the first gives $(0,1)+(3,0)=(3,1)$; the second gives $R(4,0)=(0,4)$. With column vectors, the matrix **nearest to the point acts first**: in $T_2T_1\mathbf p$, first $T_1$, then $T_2$.
+
+## Worked example 1: a triangle about its own corner
+
+*State.* A triangle has the corners (1,1), (3,1) and (1,2). Rotate it by 90° about the corner (1,1).
+
+*Plan.* A rotation matrix turns about the *origin*. So shift the corner to the origin, rotate, and shift back: $\mathbf p'=R(\mathbf p-\mathbf c)+\mathbf c$.
+
+*Solve.*
+
+```matlab
+P = [1 3 1; 1 1 2];
+c = [1; 1];
+Q = R(90)*(P - c) + c;
+disp(Q)
+```
+```text
+1 1 0
+1 3 1
+```
+
+*Check.* The corner (1,1) stayed in place. The side of length 2 that pointed to the right now points up: from (1,1) to (1,3). All lengths are unchanged. Compare `R(90)*P`, which gives a triangle in the second quadrant: right shape, wrong place.
+
+## Worked example 2: a chain of frames
+
+*State.* A robot stands at (4, 2) m in the room and faces 90°. Its camera is mounted 0.3 m ahead of the centre and turned 45° to the left (relative to the robot). The camera sees a target 2 m straight ahead along its own $x$ axis. Where is the target in the room?
+
+*Plan.* Two homogeneous transforms, multiplied from the outside in.
+
+*Solve.*
+
+```matlab
+T = @(a, x, y) [cosd(a) -sind(a) x; sind(a) cosd(a) y; 0 0 1];
+Tr = T(90, 4, 2);            % robot in room
+Tc = T(45, 0.3, 0);          % camera in robot
+p = Tr*Tc*[2; 0; 1];
+fprintf('target (%.3f, %.3f), camera faces %.0f deg\n', p(1), p(2), 90+45)
+```
+```text
+target (2.586, 3.714), camera faces 135 deg
+```
+
+*Check.* Geometrically: the camera is at $(4,\,2.3)$ and looks toward 135°, so the target is at $(4-2\cos45°,\ 2.3+2\sin45°)=(2.586,\ 3.714)$. It agrees.
+
+## Common mistakes and how to spot them
+
+- **The minus sign in the wrong corner.** The rotation goes clockwise. Test with $R(90°)\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}$.
+- **Points as rows.** `P*R` turns them the other way. Keep points as columns.
+- **Rotating about the wrong centre.** Subtract the centre first.
+- **Forgetting the 1** in homogeneous coordinates. The shift is then ignored; for a *direction* (not a point), use 0 there on purpose.
+- **Degrees and radians.** `cosd` and `cos` don't mix.
+
+## Recap
+
+$R(\theta)=\begin{bmatrix}c&-s\\s&c\end{bmatrix}$, inverse = transpose. Local to room: $R\mathbf p+\mathbf d$. Back: $R^T(\mathbf p-\mathbf d)$. Homogeneous 3×3 matrices chain frames by multiplication. The matrix next to the point acts first.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: frames-rotations-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: fr-rotate
+type: numeric
+prompt: 'The point (4, 3) is rotated by 90° counter-clockwise about the origin. What is its new $x$ coordinate?'
+answer: -3
+tolerance:
+  absolute: 0.0001
+hint: '$(x,y)\to(-y,x)$.'
+explanation: '$R(90°)\begin{bmatrix}4\\3\end{bmatrix}=\begin{bmatrix}-3\\4\end{bmatrix}$.'
+```
+
+```mcf-question
+id: fr-room
+type: numeric
+prompt: 'A robot at (1, 5) faces 60°. It sees an object at (2, 0) in its own frame, that is 2 m straight ahead. What is the object''s $y$ coordinate in the room? Give 3 significant figures.'
+answer: 6.73
+unit: m
+tolerance:
+  relative: 0.003
+hint: '$5+2\sin60^\circ$.'
+explanation: '$\mathbf p=(1+2\cos60°,\ 5+2\sin60°)=(2.00,\ 6.73)$.'
+```
+
+```mcf-question
+id: fr-inverse
+type: numeric
+prompt: 'A robot at (3, 1) faces 90°. A charger is at (1, 1) in the room. What is the charger''s $y$ coordinate in the robot''s frame (positive = to its left)?'
+answer: 2
+unit: m
+tolerance:
+  absolute: 0.0001
+hint: 'Subtract the position, then multiply by $R^T$.'
+explanation: '$\mathbf p-\mathbf d=(-2,0)$. $R(90°)^T=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$ gives $(0,2)$: 2 m to the left. Facing up with the charger on the left side of the room: correct.'
+```
+
+```mcf-question
+id: fr-order
+type: multiple_choice
+prompt: '$T_1$ is "rotate by 90°", $T_2$ is "shift by (5, 0)". Both are homogeneous matrices. Which product means "rotate first, then shift"?'
+options:
+- id: a
+  text: '$T_1^{-1}T_2$'
+  feedback: This shifts and then rotates by −90°.
+- id: b
+  text: '$T_1T_2$'
+  feedback: This shifts first.
+- id: c
+  text: '$T_2T_1$'
+  feedback: 'Correct: $T_1$ stands next to the point.'
+- id: d
+  text: '$T_1+T_2$'
+  feedback: Transforms are combined by multiplication.
+answer: c
+hint: 'In $T_2T_1\mathbf p$, which matrix touches $\mathbf p$ first?'
+explanation: 'Test with $\mathbf p=(1,0)$: rotate gives (0,1), and the shift gives (5,1). $T_2T_1[1;0;1]=[5;1;1]$.'
+```
+
+```mcf-question
+id: fr-valid
+type: multiple_select
+prompt: 'Which tests must a correct 2-D rotation matrix `R` pass? Select all that apply.'
+options:
+- id: a
+  text: '`norm(R''*R - eye(2))` is near 0'
+  feedback: The columns are perpendicular unit vectors.
+- id: b
+  text: '`norm(R*[3;4])` is near 5'
+  feedback: Lengths are preserved.
+- id: c
+  text: 'All elements of `R` are positive'
+  feedback: '$-\sin\theta$ is negative for small positive angles.'
+- id: d
+  text: '`R` equals its transpose'
+  feedback: Only for rotations by 0° or 180°.
+- id: e
+  text: '`det(R)` is near 1'
+  feedback: −1 would be a mirror image.
+answer: [a, b, e]
+scoring: partial
+hint: A rotation preserves lengths and angles.
+explanation: 'The first test covers the shape, and the determinant excludes reflections. The third is a consequence of the first.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: frames-rotations-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: fr-compose
+type: numeric
+prompt: '$R(25^\circ)$ is applied four times to the point (1, 0). What is the $x$ coordinate of the result? Give 3 significant figures.'
+answer: -0.174
+tolerance:
+  relative: 0.005
+hint: Angles add.
+explanation: '$\cos100^\circ=-0.174$.'
+```
+
+```mcf-question
+id: fr-about-point
+type: numeric
+prompt: 'The point (6, 2) is rotated by 180° about (4, 1). What is the new $x$ coordinate?'
+answer: 2
+tolerance:
+  absolute: 0.0001
+hint: '$\mathbf p''=R(\mathbf p-\mathbf c)+\mathbf c$.'
+explanation: '$\mathbf p-\mathbf c=(2,1)$, turned by 180° $(-2,-1)$, plus $(4,1)$ is $(2,0)$.'
+```
+
+```mcf-question
+id: fr-code-bug
+type: multiple_choice
+prompt: 'A student''s code rotates points by `P2 = P*[cosd(a) -sind(a); sind(a) cosd(a)]`, with one point per **row** of `P`. What happens?'
+options:
+- id: a
+  text: The points are mirrored
+  feedback: The determinant is still +1.
+- id: b
+  text: 'The points turn by $-a$, that is clockwise'
+  feedback: 'Correct: transposing gives $\mathbf p''^T=\mathbf p^TR=(R^T\mathbf p)^T$.'
+- id: c
+  text: 'The points turn by $+a$'
+  feedback: This needs the transposed matrix on the right.
+- id: d
+  text: 'An error, because the sizes don''t match'
+  feedback: N×2 times 2×2 is legal.
+answer: b
+hint: Transpose the product.
+explanation: 'For row points use `P*R''`. Test with (1,0) and 90°: the student''s code gives (0,−1).'
+```
+
+```mcf-question
+id: fr-chain
+type: numeric
+prompt: 'A robot at (2, 0) faces 90°. A sensor sits 1 m ahead of it and is not turned. It reports an object at (3, 1) in the sensor frame. What is the object''s $x$ coordinate in the room?'
+answer: 1
+unit: m
+tolerance:
+  absolute: 0.0001
+hint: 'In the robot''s frame the object is at (4, 1).'
+explanation: '$R(90°)(4,1)=(-1,4)$, plus $(2,0)$ is $(1,4)$.'
+```
+
+:::mcf-end

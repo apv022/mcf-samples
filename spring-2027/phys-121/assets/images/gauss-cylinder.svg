@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Gaussian cylinder around a charged line</title>
+<desc id="d">A cylinder of radius r and length ℓ around a long charged line. Field lines cross only the curved side.</desc>
+<rect width="480" height="230" fill="#ffffff"/>
+<line x1="14.0" y1="115.0" x2="466.0" y2="115.0" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+<text x="30.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="58.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="86.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="114.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="142.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="170.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="198.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="226.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="254.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="282.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="310.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="338.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="366.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="394.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="422.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="450.0" y="108.0" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<ellipse cx="130.0" cy="115.0" rx="20.0" ry="62.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<ellipse cx="350.0" cy="115.0" rx="20.0" ry="62.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="130.0" y1="53.0" x2="350.0" y2="53.0" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+<line x1="130.0" y1="177.0" x2="350.0" y2="177.0" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+<line x1="165.0" y1="53.0" x2="165.0" y2="24.6" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="165.0,18.0 170.0,27.8 160.0,27.8" fill="#1e7d4f"/>
+<line x1="165.0" y1="177.0" x2="165.0" y2="205.4" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="165.0,212.0 160.0,202.2 170.0,202.2" fill="#1e7d4f"/>
+<line x1="240.0" y1="53.0" x2="240.0" y2="24.6" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="240.0,18.0 245.0,27.8 235.0,27.8" fill="#1e7d4f"/>
+<line x1="240.0" y1="177.0" x2="240.0" y2="205.4" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="240.0,212.0 235.0,202.2 245.0,202.2" fill="#1e7d4f"/>
+<line x1="315.0" y1="53.0" x2="315.0" y2="24.6" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="315.0,18.0 320.0,27.8 310.0,27.8" fill="#1e7d4f"/>
+<line x1="315.0" y1="177.0" x2="315.0" y2="205.4" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="315.0,212.0 310.0,202.2 320.0,202.2" fill="#1e7d4f"/>
+<line x1="350.0" y1="115.0" x2="350.0" y2="55.0" stroke="#1a1a2e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="344.0" y="88.0" font-size="17" fill="#1a1a2e" text-anchor="end">r</text>
+<text x="332.0" y="34.0" font-size="18" fill="#1e7d4f" text-anchor="middle">E</text>
+<line x1="130.0" y1="196.0" x2="350.0" y2="196.0" stroke="#1a1a2e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="130.0" y1="190.0" x2="130.0" y2="202.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="350.0" y1="190.0" x2="350.0" y2="202.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<text x="200.0" y="214.0" font-size="18" fill="#1a1a2e" text-anchor="middle">ℓ</text>
+</svg>

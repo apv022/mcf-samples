@@ -1,0 +1,353 @@
+---
+id: atoms-composition
+title: "\"Atoms, atomic weights and formulas from data\""
+estimated_duration: PT65M
+learning_outcomes:
+  - id: isotopes
+    statement: "Calculate an average atomic weight from isotope data and the reverse."
+  - id: formula
+    statement: "Find empirical and molecular formulas from percent composition or combustion data."
+completion:
+  all:
+    - activity: atoms-composition-notes
+      requirement: viewed
+    - activity: atoms-composition-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: atoms-composition-notes
+title: "From weighing to formulas"
+:::
+
+# From weighing to formulas
+
+A white powder arrives in an analysis lab. A machine burns 5 mg of it and reports two masses. An hour later the chemist writes down a formula. How can weighing reveal how many atoms are joined together, when nobody has seen an atom of it?
+
+## Atoms and isotopes
+
+An atom has a nucleus of protons and neutrons, about $10^{-15}$ to $10^{-14}$ m across, inside a cloud of electrons of about $10^{-10}$ m. The **atomic number** $Z$ (protons) defines the element. **Isotopes** have the same $Z$ and different neutron numbers, written $^{A}_{Z}\text{X}$ with mass number $A$.
+
+Masses of atoms are given in **unified atomic mass units**: 1 u is one twelfth of the mass of a $^{12}\text{C}$ atom, $1.6605\times10^{-27}$ kg. The mass of $^{12}\text{C}$ is exactly 12 u by definition. The masses of other isotopes are close to whole numbers but not equal to them.
+
+An element's **atomic weight** is the average over its natural isotopes, weighted by abundance:
+
+$$
+\bar m = \sum_i f_i m_i,\qquad \sum_i f_i = 1
+$$
+
+Its value in u is the same number as the molar mass in g/mol. This is the bridge between atoms and balances.
+
+## Worked example 1: abundances from an atomic weight
+
+*Copper has two stable isotopes, $^{63}\text{Cu}$ (62.930 u) and $^{65}\text{Cu}$ (64.928 u). Its atomic weight is 63.546. Find the abundances.*
+
+**Plan.** Two unknown fractions, two equations: the weighted average, and the fractions add to 1.
+
+**Solve.** Let $f$ be the fraction of $^{63}\text{Cu}$:
+
+$$
+62.930f + 64.928(1-f) = 63.546\ \Rightarrow\ f = \frac{64.928-63.546}{64.928-62.930} = \frac{1.382}{1.998} = 0.692
+$$
+
+So 69.2% $^{63}\text{Cu}$ and 30.8% $^{65}\text{Cu}$.
+
+**Check.** 63.546 is closer to 62.930, so the lighter isotope must be the more common one. No single copper atom has a mass of 63.546 u.
+
+## Percent composition
+
+The mass percent of an element in a compound is
+
+$$
+w(\text{E}) = \frac{(\text{atoms of E per formula})\times M(\text{E})}{M(\text{compound})}\times100\%
+$$
+
+Going backwards, percent by mass gives *mole ratios*, and mole ratios give the **empirical formula**: the simplest whole-number ratio of atoms. The **molecular formula** is a whole-number multiple of it, and you need the molar mass from another experiment to find which one.
+
+## The method
+
+1. Take 100 g of compound, so percentages become grams.
+2. Divide each mass by the molar mass of that element.
+3. Divide all by the smallest result.
+4. If the numbers are not whole, multiply by a small integer: x.5 needs 2, x.33 or x.67 needs 3, x.25 or x.75 needs 4.
+5. If the molar mass is known, multiply the subscripts by $k = M/M_\text{emp}$.
+
+Do not round 1.5 to 2 or 1.33 to 1. Good data fall within about 0.05 of a simple fraction.
+
+## Combustion analysis
+
+![Oxygen flows over the hot sample, then through a water trap and a carbon dioxide trap. The mass gains give hydrogen and carbon](asset:combustion-train)
+
+Burning a compound of C, H and O in excess oxygen turns all C into CO₂ and all H into H₂O. Then
+
+$$
+n(\text{C}) = \frac{m(\text{CO}_2)}{44.009}\qquad n(\text{H}) = 2\times\frac{m(\text{H}_2\text{O})}{18.015}
+$$
+
+Oxygen cannot be found this way, because the oxygen gas also ends up in the products. It is found by **difference**: $m(\text{O}) = m(\text{sample}) - m(\text{C}) - m(\text{H})$.
+
+## Worked example 2: a full analysis
+
+*Burning 0.3111 g of a compound of C, H and O gives 0.6215 g of CO₂ and 0.2544 g of H₂O. A separate experiment gives a molar mass of about 88 g/mol. Find the molecular formula.*
+
+**Carbon.** $n = 0.6215/44.009 = 0.014122$ mol, $m = 0.16962$ g.
+
+**Hydrogen.** $n = 2(0.2544/18.015) = 0.028243$ mol, $m = 0.02847$ g.
+
+**Oxygen.** $m = 0.3111 - 0.16962 - 0.02847 = 0.11301$ g, $n = 0.007064$ mol.
+
+**Ratios.** Divide by 0.007064: C 2.00, H 4.00, O 1. The empirical formula is $\text{C}_2\text{H}_4\text{O}$, with $M_\text{emp} = 44.05$ g/mol.
+
+**Molecular formula.** $k = 88/44.05 \approx 2$, so $\text{C}_4\text{H}_8\text{O}_2$ ($M = 88.11$ g/mol).
+
+**Check.** Percent C from the formula is $4(12.011)/88.11 = 54.5\%$. The data give $0.16962/0.3111 = 54.5\%$.
+
+**What if the sample was damp?** Suppose the same material carried 0.0139 g of water. The sample would weigh 0.3250 g and the water trap would gain 0.2683 g. The same steps then give C : H : O = 1.80 : 3.80 : 1. When ratios refuse to become small integers, **doubt the sample or the data before you invent a strange formula**. Dry the sample and repeat.
+
+## Common mistakes
+
+- Using $n(\text{H}) = n(\text{H}_2\text{O})$. Each water carries two H.
+- Dividing masses by each other instead of moles.
+- Calculating oxygen from the oxygen in CO₂ and H₂O.
+- Rounding too early: keep four figures until the ratios.
+
+## Recap
+
+$\bar m=\sum f_im_i$. Percent → grams → moles → ratio → integers → multiply by $M/M_\text{emp}$. Combustion: C from CO₂, H from twice the water, O by difference.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: atoms-composition-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: avg
+type: numeric
+prompt: |-
+  Silicon consists of $^{28}\text{Si}$ (27.977 u, 92.22%), $^{29}\text{Si}$ (28.976 u, 4.69%) and $^{30}\text{Si}$ (29.974 u, 3.09%). Calculate its atomic weight to two decimal places.
+answer: 28.09
+tolerance:
+  absolute: 0.006
+hint: |-
+  Multiply each mass by its fraction, then add.
+explanation: |-
+  $25.800 + 1.359 + 0.926 = 28.085 \approx 28.09$. It lies just above 28 because the lightest isotope dominates.
+```
+
+```mcf-question
+id: ga
+type: numeric
+prompt: |-
+  Gallium (atomic weight 69.723) has two isotopes, $^{69}\text{Ga}$ (68.926 u) and $^{71}\text{Ga}$ (70.925 u). What percentage is $^{69}\text{Ga}$?
+answer: 60.1
+unit: "%"
+tolerance:
+  relative: 0.005
+hint: |-
+  Write the weighted average with fractions $f$ and $1-f$.
+explanation: |-
+  $f = (70.925-69.723)/(70.925-68.926) = 1.202/1.999 = 0.601$, or 60.1%.
+```
+
+```mcf-question
+id: pctn
+type: numeric
+prompt: |-
+  What is the mass percent of nitrogen in ammonium nitrate, $\text{NH}_4\text{NO}_3$?
+answer: 35.00
+unit: "%"
+tolerance:
+  relative: 0.002
+hint: |-
+  Both nitrogen atoms count.
+explanation: |-
+  $M = 2(14.007)+4(1.008)+3(15.999) = 80.043$ g/mol. $28.014/80.043 = 35.00\%$.
+```
+
+```mcf-question
+id: emp1
+type: multiple_choice
+prompt: |-
+  A compound is 43.64% P and 56.36% O by mass. What is its empirical formula?
+options:
+  - id: a
+    text: |-
+      $\text{P}_4\text{O}_{10}$
+    feedback: |-
+      This is the molecular formula. The empirical formula is the simplest ratio.
+  - id: b
+    text: |-
+      $\text{P}_2\text{O}_5$
+    feedback: |-
+      1.409 mol P to 3.523 mol O is 1 : 2.5.
+  - id: c
+    text: |-
+      $\text{PO}_3$
+    feedback: |-
+      2.5 was rounded up.
+  - id: d
+    text: |-
+      $\text{PO}_2$
+    feedback: |-
+      2.5 was rounded down.
+answer: b
+hint: |-
+  Moles: 43.64/30.974 and 56.36/15.999.
+explanation: |-
+  P: 1.409 mol. O: 3.523 mol. The ratio is 2.50, so double both to get $\text{P}_2\text{O}_5$.
+```
+
+```mcf-question
+id: molform
+type: numeric
+prompt: |-
+  A sugar has empirical formula $\text{CH}_2\text{O}$ and molar mass 180.16 g/mol. How many carbon atoms does one molecule contain?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Divide by the empirical formula mass.
+explanation: |-
+  $180.16/30.026 = 6.000$, so the molecule is $\text{C}_6\text{H}_{12}\text{O}_6$ with 6 carbon atoms.
+```
+
+```mcf-question
+id: comb
+type: numeric
+prompt: |-
+  Burning 0.2140 g of a hydrocarbon gives 0.6715 g of CO₂. What is the mass percent of carbon?
+answer: 85.6
+unit: "%"
+tolerance:
+  relative: 0.005
+hint: |-
+  Moles of CO₂ equal moles of C.
+explanation: |-
+  $n = 0.6715/44.009 = 0.015258$ mol C, or 0.18327 g. $0.18327/0.2140 = 85.6\%$. The rest, 14.4% H, gives the ratio $\text{CH}_2$.
+```
+
+```mcf-question
+id: hydrate
+type: numeric
+prompt: |-
+  Heating 2.465 g of hydrated magnesium sulfate, $\text{MgSO}_4\cdot x\text{H}_2\text{O}$, leaves 1.204 g of $\text{MgSO}_4$ ($M = 120.36$ g/mol). Find $x$ (a whole number).
+answer: 7
+tolerance:
+  absolute: 0
+hint: |-
+  The mass lost is water. Compare moles.
+explanation: |-
+  Water: $1.261/18.015 = 0.0700$ mol. Salt: $1.204/120.36 = 0.01000$ mol. The ratio is 7.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: atoms-composition-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c-iso
+type: multiple_choice
+prompt: |-
+  Boron's atomic weight is 10.81. Its isotopes are $^{10}\text{B}$ and $^{11}\text{B}$. Without a calculator, about what fraction is $^{11}\text{B}$?
+options:
+  - id: a
+    text: |-
+      80%
+    feedback: |-
+      10.81 is about four fifths of the way from 10 to 11.
+  - id: b
+    text: |-
+      19%
+    feedback: |-
+      That is the fraction of the lighter isotope.
+  - id: c
+    text: |-
+      100%
+    feedback: |-
+      Then the average would be about 11.0.
+  - id: d
+    text: |-
+      50%
+    feedback: |-
+      Then the average would be about 10.5.
+answer: a
+hint: |-
+  Where does 10.81 sit between the two isotope masses?
+explanation: |-
+  With masses close to 10.013 and 11.009, $f = (10.81-10.013)/(0.996) = 0.80$.
+```
+
+```mcf-question
+id: c-emp
+type: numeric
+prompt: |-
+  A compound is 40.92% C, 4.58% H and 54.50% O by mass. In its empirical formula $\text{C}_x\text{H}_y\text{O}_z$ what is $x$?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  The smallest number of moles gives a ratio near 1.33.
+explanation: |-
+  C 3.407, H 4.544, O 3.406 mol. Ratios 1.000 : 1.334 : 1. Multiply by 3: $\text{C}_3\text{H}_4\text{O}_3$, so $x = 3$.
+```
+
+```mcf-question
+id: c-comb
+type: numeric
+prompt: |-
+  A hydrocarbon has $M = 114.2$ g/mol. Burning 0.5710 g of it gives 1.760 g of CO₂ and 0.8106 g of H₂O. How many carbon atoms does a molecule contain?
+answer: 8
+tolerance:
+  absolute: 0
+hint: |-
+  Moles of CO₂ divided by moles of hydrocarbon.
+explanation: |-
+  $n(\text{compound}) = 0.5710/114.2 = 0.005000$ mol. $n(\text{CO}_2) = 1.760/44.009 = 0.03999$ mol. Ratio 8. For hydrogen: $2(0.04500)/0.005 = 18$. The compound is $\text{C}_8\text{H}_{18}$.
+```
+
+```mcf-question
+id: c-error
+type: multiple_choice
+prompt: |-
+  A compound of C, H and O is analysed, but some CO₂ escapes from its trap. The calculated oxygen content is
+options:
+  - id: a
+    text: |-
+      unaffected
+    feedback: |-
+      Oxygen is found by difference, so any error in C or H reaches it.
+  - id: b
+    text: |-
+      too high
+    feedback: |-
+      Less carbon is found, and the missing mass is assigned to oxygen.
+  - id: c
+    text: |-
+      too low
+    feedback: |-
+      Oxygen by difference grows when carbon is underestimated.
+  - id: d
+    text: |-
+      too high only if hydrogen is also lost
+    feedback: |-
+      Losing CO₂ alone is enough.
+answer: b
+hint: |-
+  How is the mass of oxygen found?
+explanation: |-
+  $m(\text{O}) = m(\text{sample}) - m(\text{C}) - m(\text{H})$. If $m(\text{C})$ is too small, $m(\text{O})$ is too large.
+```
+
+:::mcf-end

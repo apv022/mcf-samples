@@ -1,0 +1,13 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  in-linear: '= interp1([200 225],[120.2 124.0],210)'
+  in-error: '= 0.05^2/8*exp(1)'
+  in-parabola: '= polyval(polyfit([0 1 3],[3 2 6],2),2)'
+  in-nan: 'assert(isnan(interp1([10 20 30],[5 7 8],35)))'
+  in-inverse: '= interp1([2 3.1 4.6 5.8],0:3,4)'
+  in-spacing: = 0.2/sqrt(0.008/0.0005)
+  in-table2: prompt

@@ -1,0 +1,329 @@
+---
+id: light-photons
+title: "Light as waves and photons"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: wave
+    statement: "Convert between wavelength, frequency and photon energy."
+  - id: photoelectric
+    statement: "Explain and calculate the photoelectric effect."
+completion:
+  all:
+    - activity: light-photons-notes
+      requirement: viewed
+    - activity: light-photons-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: light-photons-notes
+title: "What light tells us about electrons"
+:::
+
+# What light tells us about electrons
+
+Nearly everything we know about electrons in atoms comes from light: which light an atom gives off, which it absorbs, and which can tear an electron away. So the story of the atom begins with light, and with an experiment that did not fit.
+
+## Light as a wave
+
+Electromagnetic radiation is a travelling oscillation of electric and magnetic fields. It has a **wavelength** $\lambda$ (distance between crests) and a **frequency** $\nu$ (crests passing per second, in Hz = s⁻¹). In a vacuum all of it moves at
+
+$$
+c = \lambda\nu = 2.998\times10^8\ \text{m/s}
+$$
+
+![The electromagnetic spectrum from gamma rays to radio waves. Frequency and photon energy increase to the left, wavelength to the right. The visible part runs from about 400 nm violet to 700 nm red](asset:em-spectrum)
+
+Wave behaviour shows in **interference** and **diffraction**: waves that meet crest to crest strengthen each other, crest to trough cancel. Only waves do this.
+
+## The photoelectric effect
+
+Shine light on a clean metal in a vacuum and electrons may come out. If light were only a wave, brighter light of any colour should finally supply enough energy. Experiments show something else:
+
+- Below a **threshold frequency** $\nu_0$ no electrons come out, however bright the light.
+- Above it they come out at once, even in dim light.
+- Their maximum kinetic energy rises linearly with frequency and does not depend on brightness.
+- Brighter light gives *more* electrons, not faster ones.
+
+Einstein's explanation (1905): light delivers its energy in packets, **photons**, each with
+
+$$
+E_\text{photon} = h\nu = \frac{hc}{\lambda}\qquad h = 6.626\times10^{-34}\ \text{J s}
+$$
+
+One photon gives all its energy to one electron. The electron must pay the metal's **work function** $\Phi$ to escape, and keeps the rest:
+
+$$
+E_{k,\text{max}} = h\nu-\Phi\qquad \Phi = h\nu_0
+$$
+
+![Maximum kinetic energy against frequency: a straight line of slope h that crosses zero at the threshold frequency and has intercept minus phi](asset:photoelectric)
+
+The slope is $h$ for *every* metal. Only the intercept changes. A thousand photons that are each too weak do not add up, because an electron meets them one at a time.
+
+## Handy units
+
+A single photon has a tiny energy. Two units help:
+
+- **electronvolt:** 1 eV = $1.602\times10^{-19}$ J. A product worth remembering is $hc = 1239.8$ eV nm, so $E/\text{eV} = 1239.8/(\lambda/\text{nm})$.
+- **per mole of photons:** multiply by $N_A$. 1 eV per particle is 96.49 kJ/mol. This lets you compare light with bond energies.
+
+## Worked example 1: can red light break a bond?
+
+*How much energy, in kJ/mol, does light of 650 nm carry? What about ultraviolet light of 250 nm? A C–C bond needs about 345 kJ/mol.*
+
+$$
+E = \frac{hcN_A}{\lambda} = \frac{(6.626\times10^{-34})(2.998\times10^8)(6.022\times10^{23})}{650\times10^{-9}} = 1.84\times10^5\ \text{J/mol} = 184\ \text{kJ/mol}
+$$
+
+For 250 nm: $184\times650/250 = 478$ kJ/mol.
+
+**Conclusion.** Red photons cannot break the bond, whatever the brightness. Ultraviolet ones can. This is why sunburn comes from UV and not from a red lamp.
+
+## Worked example 2: photoelectrons from sodium
+
+*Light of 420 nm falls on sodium, $\Phi = 2.28$ eV. Do electrons come out? If so, with what maximum kinetic energy and speed?*
+
+**Photon.** $E = 1239.8/420 = 2.952$ eV, more than 2.28, so yes.
+
+**Kinetic energy.** $E_k = 2.952-2.28 = 0.67$ eV $= 1.08\times10^{-19}$ J.
+
+**Speed.** $v = \sqrt{2E_k/m_e} = \sqrt{\dfrac{2(1.08\times10^{-19})}{9.109\times10^{-31}}} = 4.9\times10^5$ m/s.
+
+**Check.** The threshold wavelength is $1239.8/2.28 = 544$ nm (green). 420 nm is shorter, so electrons are expected, and the speed is well below $c$.
+
+## Common mistakes
+
+- Wavelength in nm put into $E = hc/\lambda$ with $c$ in m/s.
+- Thinking that shorter wavelength means less energy. They are inverse.
+- Raising the intensity to reach the threshold.
+- Subtracting $\Phi$ in J from a photon energy in eV.
+
+## Recap
+
+$c = \lambda\nu$, $E = h\nu = hc/\lambda$, $E/\text{eV} = 1239.8/\lambda(\text{nm})$, $E_k = h\nu-\Phi$. Intensity counts photons. Frequency sets the energy of each.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: light-photons-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  Sodium street lamps emit at 589 nm. Find the frequency in units of $10^{14}$ Hz.
+answer: 5.09
+unit: "10¹⁴ Hz"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\nu = c/\lambda$ with $\lambda$ in metres.
+explanation: |-
+  $\nu = 2.998\times10^8/(589\times10^{-9}) = 5.09\times10^{14}$ Hz.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  Find the energy, in eV, of a photon with wavelength 405 nm.
+answer: 3.06
+unit: "eV"
+tolerance:
+  relative: 0.01
+hint: |-
+  $1239.8/\lambda$ with $\lambda$ in nm.
+explanation: |-
+  $E = 1239.8/405 = 3.06$ eV.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  A certain bond needs 492 kJ/mol. What is the longest wavelength, in nm, whose photons can break it?
+answer: 243
+unit: "nm"
+tolerance:
+  relative: 0.01
+hint: |-
+  Energy per photon is $492\times10^3/N_A$.
+explanation: |-
+  $\lambda = hcN_A/E = 0.11963/(492\times10^3) = 2.43\times10^{-7}$ m $= 243$ nm (ultraviolet). Useful constant: $hcN_A = 0.1196$ J m/mol.
+```
+
+```mcf-question
+id: a4
+type: numeric
+prompt: |-
+  Light of 300 nm falls on a metal with work function 2.29 eV. What is the maximum kinetic energy of the electrons in eV?
+answer: 1.84
+unit: "eV"
+tolerance:
+  relative: 0.02
+hint: |-
+  Photon energy minus work function.
+explanation: |-
+  $1239.8/300 = 4.133$ eV. $4.133-2.29 = 1.84$ eV.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Light just above the threshold frequency falls on a metal. What does doubling the *intensity* at the same frequency do?
+options:
+  - id: a
+    text: |-
+      No change
+    feedback: |-
+      The number of photons has doubled.
+  - id: b
+    text: |-
+      The same number of electrons with twice the kinetic energy
+    feedback: |-
+      That is the wave picture, which experiment rejects.
+  - id: c
+    text: |-
+      Twice as many electrons with twice the kinetic energy
+    feedback: |-
+      Kinetic energy depends on frequency only.
+  - id: d
+    text: |-
+      Twice as many electrons per second, with the same maximum kinetic energy
+    feedback: |-
+      Twice as many photons, each unchanged.
+answer: d
+hint: |-
+  What does intensity count?
+explanation: |-
+  Each electron is released by one photon. More photons release more electrons, but each still receives $h\nu$.
+```
+
+```mcf-question
+id: a6
+type: ordering
+prompt: |-
+  Order these kinds of light from the lowest to the highest energy per photon.
+items:
+  - id: s1
+    text: |-
+      Blue light
+  - id: s2
+    text: |-
+      Infrared
+  - id: s3
+    text: |-
+      Red light
+  - id: s4
+    text: |-
+      X-ray
+  - id: s5
+    text: |-
+      Ultraviolet
+  - id: s6
+    text: |-
+      Microwave
+answer: [s6, s2, s3, s1, s5, s4]
+scoring: partial
+hint: |-
+  Energy increases as wavelength decreases.
+explanation: |-
+  $E = hc/\lambda$: microwaves (cm) < infrared (µm) < red (~650 nm) < blue (~450 nm) < ultraviolet (<400 nm) < X-rays (~0.1 nm).
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: light-photons-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  Electrons are emitted from a metal only by light with wavelength shorter than 539 nm. What is the work function in eV?
+answer: 2.30
+unit: "eV"
+tolerance:
+  relative: 0.01
+hint: |-
+  At the threshold the kinetic energy is zero.
+explanation: |-
+  $\Phi = hc/\lambda_0 = 1239.8/539 = 2.30$ eV.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  A laser pointer emits 2.00 mW of light at 637 nm. It sends out $x\times10^{15}$ photons per second. Find $x$.
+answer: 6.41
+tolerance:
+  relative: 0.015
+hint: |-
+  Power divided by the energy of one photon.
+explanation: |-
+  $E = hc/\lambda = 3.118\times10^{-19}$ J. $2.00\times10^{-3}/3.118\times10^{-19} = 6.41\times10^{15}$ s⁻¹.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  In a plot of maximum kinetic energy against frequency for two different metals, the two lines
+options:
+  - id: a
+    text: |-
+      are parallel and have different intercepts
+    feedback: |-
+      Slope $h$, intercept $-\Phi$.
+  - id: b
+    text: |-
+      have different slopes and the same intercept
+    feedback: |-
+      The slope is a constant of nature.
+  - id: c
+    text: |-
+      are identical
+    feedback: |-
+      Different metals hold their electrons with different strength.
+  - id: d
+    text: |-
+      cross at the origin
+    feedback: |-
+      Neither passes through the origin, since $\Phi>0$.
+answer: a
+hint: |-
+  Compare $E_k = h\nu-\Phi$ with $y = mx+b$.
+explanation: |-
+  Only $\Phi$ depends on the metal.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  A photoelectron has kinetic energy 1.08 eV. Find its speed in units of $10^5$ m/s. ($m_e = 9.109\times10^{-31}$ kg)
+answer: 6.16
+unit: "10⁵ m/s"
+tolerance:
+  relative: 0.02
+hint: |-
+  Convert eV to joules, then $v = \sqrt{2E_k/m}$.
+explanation: |-
+  $E_k = 1.730\times10^{-19}$ J. $v = \sqrt{2(1.730\times10^{-19})/9.109\times10^{-31}} = 6.16\times10^5$ m/s.
+```
+
+:::mcf-end

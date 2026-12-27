@@ -1,0 +1,240 @@
+---
+id: basics-review
+title: 'Chapter review: MATLAB basics'
+description: 'Mixed questions on expressions, precedence, scripts and output.'
+estimated_duration: PT45M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+---
+
+:::mcf-activity
+type: practice
+id: basics-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+````mcf-question
+id: r-precedence
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  a = 2; b = 3;
+  disp(-a^b + b*a^2/4 - 1)
+  ```
+answer: -6
+tolerance:
+  absolute: 0
+hint: 'Powers first, then `*` and `/` left to right.'
+explanation: '`-a^b` is $-8$. `b*a^2/4` is $3\cdot4/4=3$. So $-8+3-1=-6$.'
+````
+
+```mcf-question
+id: r-darcy
+type: numeric
+prompt: 'The pressure drop in a pipe is $\Delta p=f\dfrac{L}{D}\dfrac{\rho v^2}{2}$. Compute it for $f=0.021$, $L=35$ m, $D=80$ mm, $\rho=998$ kg/m³, $v=1.6$ m/s. Give 3 significant figures in kPa.'
+answer: 11.7
+unit: kPa
+tolerance:
+  relative: 0.005
+hint: 'Convert $D$ to metres and the result from pascals.'
+explanation: '$\frac{L}{D}=437.5$, $\frac{\rho v^2}{2}=1277.4$ Pa, and $0.021\cdot437.5\cdot1277.4=11\,736$ Pa $=11.7$ kPa. In MATLAB: `f*L/D*rho*v^2/2/1000`.'
+```
+
+```mcf-question
+id: r-translate
+type: multiple_choice
+prompt: 'Which statement computes $\omega=\sqrt{\dfrac{k}{m}-\left(\dfrac{c}{2m}\right)^2}$?'
+options:
+- id: a
+  text: '`w = sqrt(k/m - (c/(2*m))^2)`'
+  feedback: Correct.
+- id: b
+  text: '`w = sqrt(k/m) - (c/(2*m))^2`'
+  feedback: The square root closes too early.
+- id: c
+  text: '`w = sqrt(k/m - (c/2*m)^2)`'
+  feedback: '`c/2*m` is $\frac{c}{2}m$.'
+- id: d
+  text: '`w = sqrt(k/m - c/(2*m)^2)`'
+  feedback: The square applies only to the denominator.
+answer: a
+hint: Check where each parenthesis closes.
+explanation: 'Test with $k=8,m=2,c=4$: $\sqrt{4-1}=1.732$. Only the first statement gives this. The others give $\sqrt{4-16}$ (complex), $2-1=1$, and $\sqrt{4-0.25}=1.936$.'
+```
+
+```mcf-question
+id: r-clock
+type: numeric
+prompt: 'It is 22:00. Using `mod(22 + 77, 24)`, what hour is it 77 hours later?'
+answer: 3
+tolerance:
+  absolute: 0
+hint: '$99=4\cdot24+?$'
+explanation: '$99-96=3$, so it is 03:00. `mod` is the natural tool for anything that wraps around.'
+```
+
+```mcf-question
+id: r-atan2
+type: numeric
+prompt: 'What does `atan2(-1,-1)*180/pi` return, in degrees?'
+answer: -135
+tolerance:
+  absolute: 0.001
+hint: 'The point $(-1,-1)$ is in the third quadrant. `atan2` returns angles from −180° to 180°.'
+explanation: 'The third-quadrant direction at 45° below the negative x-axis is $-135^\circ$. The naive `atan(y/x) = atan(1)` gives 45°, the opposite direction.'
+```
+
+````mcf-question
+id: r-fprintf
+type: short_answer
+prompt: |-
+  Write exactly what this prints (one line).
+
+  ```matlab
+  n = 3; e = 0.04567;
+  fprintf('n=%d err=%.1e', n, e)
+  ```
+answer: n=3 err=4.6e-02
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: One digit after the point in scientific form; round 4.567.
+explanation: '$0.04567=4.567\times10^{-2}$, rounded to one decimal is `4.6e-02`. MATLAB writes the exponent with at least two digits.'
+````
+
+````mcf-question
+id: r-lines
+type: numeric
+prompt: |-
+  How many times does the character `*` appear in the output?
+
+  ```matlab
+  fprintf('*%d %d\n', 1:7)
+  ```
+answer: 4
+tolerance:
+  absolute: 0
+hint: 'Seven values, two per pass; the format restarts for the leftover.'
+explanation: 'Passes use (1,2), (3,4), (5,6) and then 7. In the fourth pass `*` and 7 are printed before the values run out. That makes 4 stars.'
+````
+
+````mcf-question
+id: r-bug
+type: multiple_choice
+prompt: |-
+  This script should print the volume of a sphere of diameter 10 cm in litres (0.52 L). It prints `4.19 L`. Which line is wrong?
+
+  ```matlab
+  d = 0.10;              % m        line 1
+  r = d;                 % m        line 2
+  V = 4/3*pi*r^3;        % m^3      line 3
+  fprintf('%.2f L\n', V*1000)   % line 4
+  ```
+options:
+- id: a
+  text: 'Line 3: it should be `4/(3*pi)*r^3`'
+  feedback: '`4/3*pi*r^3` is $\frac43\pi r^3$, which is right.'
+- id: b
+  text: 'Line 4: 1 m³ is 100 L'
+  feedback: '1 m³ = 1000 L, so line 4 is right.'
+- id: c
+  text: 'Line 1: 10 cm is 0.01 m'
+  feedback: '10 cm = 0.10 m.'
+- id: d
+  text: 'Line 2: the radius should be `d/2`'
+  feedback: 'Correct: the result is $2^3=8$ times too large.'
+answer: d
+hint: 'Compare the two results: what is their ratio?'
+explanation: '$4.19/0.52\approx8=2^3$. A factor of 8 in a volume points at a factor of 2 in a length. The ratio of wrong to right answer is often the fastest clue.'
+````
+
+```mcf-question
+id: r-rounding
+type: matching
+prompt: Match each call to its value.
+premises:
+- id: p1
+  text: '`floor(-1.5)`'
+- id: p2
+  text: '`ceil(-1.5)`'
+- id: p3
+  text: '`mod(-1,5)`'
+- id: p4
+  text: '`round(2.5)`'
+- id: p5
+  text: '`rem(7,-4)`'
+responses:
+- id: r1
+  text: '$2$'
+- id: r2
+  text: '$3$'
+- id: r3
+  text: '$-1$'
+- id: r4
+  text: '$-2$'
+- id: r5
+  text: '$4$'
+answer:
+  p1: r4
+  p2: r3
+  p3: r5
+  p4: r2
+  p5: r2
+scoring: partial
+reuse_responses: true
+hint: 'MATLAB''s `round` sends halves away from zero.'
+explanation: '`floor` goes down to $-2$, `ceil` up to $-1$. `mod(-1,5)=4` because $-1=5(-1)+4$. `round(2.5)=3` (away from zero). `rem(7,-4)=3` because it keeps the sign of 7.'
+```
+
+````mcf-question
+id: r-swap
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  x = 4; y = 9;
+  x = x + y;
+  y = x - y;
+  x = x - y;
+  disp(10*x + y)
+  ```
+answer: 94
+tolerance:
+  absolute: 0
+hint: Trace each line; the three lines do something familiar.
+explanation: '`x` becomes 13, `y` becomes $13-9=4$, `x` becomes $13-4=9$. The values were swapped without a third variable. $10\cdot9+4=94$.'
+````
+
+```mcf-question
+id: r-true
+type: multiple_select
+prompt: Which statements are true? Select all that apply.
+options:
+- id: a
+  text: '`sin(90)` is 1'
+  feedback: '90 is taken as radians; `sind(90)` is 1.'
+- id: b
+  text: '`X = 3; x = 4;` creates two different variables'
+  feedback: Names are case-sensitive.
+- id: c
+  text: '`fprintf(''%d'', 5)` moves to a new line after printing'
+  feedback: 'Only `\n` does that.'
+- id: d
+  text: '`log(exp(2))` is 2'
+  feedback: '`log` is the natural logarithm.'
+- id: e
+  text: A semicolon at the end of a line does not change the value computed
+  feedback: It only hides the display.
+answer: [b, d, e]
+scoring: partial
+hint: Test each one in your head with a simple number.
+explanation: 'The first three hold. `sin(90)` is 0.894 (radians), and `fprintf` prints exactly what the format says.'
+```
+
+:::mcf-end

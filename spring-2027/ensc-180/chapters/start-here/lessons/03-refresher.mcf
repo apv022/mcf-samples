@@ -1,0 +1,228 @@
+---
+id: refresher
+'title': Prerequisite refresher
+description: 'The programming, algebra, calculus and matrix facts used later, each with a small example.'
+estimated_duration: PT60M
+completion:
+  all:
+  - activity: refresher-notes
+    requirement: viewed
+  - activity: refresher-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+'type': 'notes'
+id: refresher-notes
+'title': 'The facts you will use'
+:::
+
+# Prerequisite refresher
+
+Read only the sections that the diagnostic pointed you to. Each one is short and has an example of the kind that comes up later.
+
+## Variables and assignment
+
+A variable is a name for a stored value. `a = b` is an *instruction*, not an equation: compute the right side, then store it under the name on the left. That is why `n = n + 1` makes sense in a program. Lines run in order, and an old value is gone once overwritten. To swap two values you need a third name: `t = a`, `a = b`, `b = t`.
+
+## Tracing a loop
+
+To trace a loop, keep a table and fill in one row per pass. For "start with `p = 1`; for `i` = 1 to 4, set `p = p*i`":
+
+| i | p before | p after |
+|---|---|---|
+| 1 | 1 | 1 |
+| 2 | 1 | 2 |
+| 3 | 2 | 6 |
+| 4 | 6 | 24 |
+
+You will meet this table again in every debugging lesson. It is slow, and it works.
+
+## Functions
+
+A function takes inputs and gives back outputs. Evaluate from the inside out: with $f(x)=x^2$ and $g(x)=x+3$, $f(g(2)) = f(5) = 25$ but $g(f(2)) = g(4) = 7$.
+
+## Logic
+
+`and` is true only when both parts are true; `or` is true when at least one is; `not` flips. Two rules are worth knowing by heart (De Morgan's laws): not (p and q) is the same as (not p) or (not q), and not (p or q) is the same as (not p) and (not q). So "not (x > 0 and x < 5)" means "x ≤ 0 or x ≥ 5".
+
+## Units
+
+Write the conversion as a fraction equal to 1 and cancel: $72\,\frac{\text{km}}{\text{h}}\cdot\frac{1000\text{ m}}{1\text{ km}}\cdot\frac{1\text{ h}}{3600\text{ s}} = 20$ m/s. Before trusting any formula, check that both sides have the same units. In $x = v_0t+\frac12at^2$ every term is in metres.
+
+## Angles and sinusoids
+
+A full turn is $2\pi$ rad, so rad = deg × $\pi/180$. The signal $A\sin(2\pi f t+\varphi)$ has amplitude $A$, frequency $f$ in hertz, period $T=1/f$, and angular frequency $\omega = 2\pi f$ in rad/s. For $3\sin(100\pi t)$: $f=50$ Hz and $T=0.02$ s.
+
+## Exponentials and logarithms
+
+$e^{\ln x}=x$, $\ln(ab)=\ln a+\ln b$, $\ln(a^n)=n\ln a$. A decay $y=y_0e^{-t/\tau}$ falls to $37\%$ of its starting value in one time constant $\tau$. Taking logs turns the decay into a straight line: $\ln y=\ln y_0-t/\tau$, a fact used in the curve-fitting lesson. Engineers also use decibels: a power ratio $r$ is $10\log_{10}r$ dB, so a factor of 100 is 20 dB and a factor of 2 is about 3 dB.
+
+## Derivatives
+
+$f'(x)$ is the slope of the graph at $x$, the limit of $\frac{f(x+h)-f(x)}{h}$ as $h\to0$. The rules used here: $(x^n)'=nx^{n-1}$, $(\sin x)'=\cos x$, $(e^{kx})'=ke^{kx}$, and the chain rule. Later we compute that quotient with a small but nonzero $h$ and ask how wrong it is.
+
+## Integrals
+
+$\int_a^b f(x)\,dx$ is the signed area under the graph. If $F'=f$ then the integral equals $F(b)-F(a)$. For $\int_0^2 3x^2dx$, $F=x^3$ and the value is 8. When no simple $F$ exists, the computer adds up thin strips instead. That is all numerical integration is.
+
+## Sums and averages
+
+$\sum_{i=1}^{n}x_i$ adds $n$ values. The mean is $\bar x=\frac1n\sum x_i$. The root mean square is $\sqrt{\frac1n\sum x_i^2}$, and it is never smaller than $|\bar x|$.
+
+## Linear equations and matrices
+
+A matrix is a rectangular table of numbers; $m\times n$ means $m$ rows and $n$ columns. The product $AB$ needs the columns of $A$ to match the rows of $B$. Entry $(i,j)$ of $AB$ is row $i$ of $A$ times column $j$ of $B$, added up:
+
+$$\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}5\\6\end{bmatrix}=\begin{bmatrix}1\cdot5+2\cdot6\\3\cdot5+4\cdot6\end{bmatrix}=\begin{bmatrix}17\\39\end{bmatrix}.$$
+
+Order matters: in general $AB\ne BA$. The transpose $A^T$ turns rows into columns. The identity $I$ has ones on its diagonal and zeros elsewhere, and $AI=IA=A$. A pair of equations such as $2x+y=7$, $x-y=2$ is one matrix equation $A\mathbf{x}=\mathbf{b}$:
+
+$$\begin{bmatrix}2&1\\1&-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}7\\2\end{bmatrix}.$$
+
+Your linear algebra course explains when such a system has exactly one solution (when $\det A\neq0$). Here we mostly set systems up, let the computer solve them, and check the answer by multiplying back.
+
+:::mcf-end
+
+:::mcf-activity
+'type': practice
+id: refresher-practice
+'title': Refresher practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: 'trace-while'
+'type': 'numeric'
+prompt: 'Trace: start with `n = 40` and `count = 0`. While `n > 3`, replace `n` by `n/2` and add 1 to `count`. What is the final `count`?'
+answer: 4
+'tolerance':
+  absolute: 0
+hint: 'List the values of `n`: 40, 20, ...'
+explanation: '`n` goes 40 → 20 → 10 → 5 → 2.5, and 2.5 is not greater than 3, so the loop stops after **4** passes.'
+```
+
+```mcf-question
+id: demorgan
+'type': multiple_choice
+prompt: 'Which condition is equivalent to "not (T > 20 and T < 80)"?'
+'options':
+- id: a
+  'text': '`T <= 20 or T >= 80`'
+  'feedback': 'Correct: negate each part and swap *and* for *or*.'
+- id: b
+  'text': '`T <= 20 and T >= 80`'
+  'feedback': 'No number satisfies both. The connective must change to *or*.'
+- id: c
+  'text': '`T < 20 or T > 80`'
+  'feedback': 'Close, but at T = 20 the original is true and this is false.'
+- id: d
+  'text': '`T > 80 and T < 20`'
+  'feedback': 'This is never true.'
+answer: a
+hint: 'De Morgan: not (p and q) = (not p) or (not q). The negation of > is ≤.'
+explanation: 'Negating each comparison gives `T <= 20` and `T >= 80`, joined by *or*. Test the boundary T = 20: the original is not (false and true) = true, and the answer also gives true.'
+```
+
+```mcf-question
+id: decibel
+'type': 'numeric'
+prompt: 'An amplifier multiplies signal *power* by 50. What is its gain in decibels? Give 3 significant figures.'
+answer: 17.0
+unit: dB
+'tolerance':
+  absolute: 0.05
+hint: '$10\log_{10}(50)$.'
+explanation: '$10\log_{10}50 = 10\cdot1.699 = 17.0$ dB. Quick check: 50 = 100/2, so 20 dB − 3 dB = 17 dB.'
+```
+
+```mcf-question
+id: matvec
+'type': 'numeric'
+prompt: 'Let $A=\begin{bmatrix}2&-1\\0&3\end{bmatrix}$ and $\mathbf{x}=\begin{bmatrix}4\\5\end{bmatrix}$. What is the first entry of $A\mathbf{x}$?'
+answer: 3
+'tolerance':
+  absolute: 0
+hint: 'First row times the column.'
+explanation: '$2\cdot4+(-1)\cdot5=3$. The second entry is $3\cdot5=15$.'
+```
+
+```mcf-question
+id: 'time-constant'
+'type': 'numeric'
+prompt: 'A temperature difference decays as $\Delta T=60e^{-t/15}$ °C with $t$ in minutes. What is $\Delta T$ at $t=30$ min? Give 3 significant figures.'
+answer: 8.12
+unit: °C
+'tolerance':
+  relative: 0.005
+hint: '30 min is two time constants.'
+explanation: '$60e^{-2}=60\cdot0.1353=8.12$ °C. Each time constant multiplies the difference by about 0.37.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+'type': assessment
+id: refresher-check
+'title': Refresher check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: composite
+'type': 'numeric'
+prompt: 'With $f(x)=3x-2$ and $g(x)=x^2$, what is $f(g(4))$?'
+answer: 46
+'tolerance':
+  absolute: 0
+hint: Inner function first.
+explanation: '$g(4)=16$ and $f(16)=48-2=46$.'
+```
+
+```mcf-question
+id: 'freq'
+'type': 'numeric'
+prompt: 'What is the frequency of $7\cos(500t)$, with $t$ in seconds? Give 3 significant figures.'
+answer: 79.6
+unit: Hz
+'tolerance':
+  relative: 0.003
+hint: '$500$ is $\omega=2\pi f$, not $f$.'
+explanation: '$f=\frac{500}{2\pi}=79.6$ Hz. Answering 500 Hz confuses rad/s with cycles per second.'
+```
+
+```mcf-question
+id: product-size
+'type': multiple_choice
+prompt: '$A$ is $2\times3$, $\mathbf{x}$ is $3\times1$. Which product is defined, and what size is it?'
+'options':
+- id: a
+  'text': '$A\mathbf{x}$, which is $2\times1$'
+  'feedback': Correct.
+- id: b
+  'text': Both products are defined
+  'feedback': 'Only one ordering has matching inner sizes.'
+- id: c
+  'text': '$A\mathbf{x}$, which is $3\times1$'
+  'feedback': 'The result has as many rows as $A$, which is 2.'
+- id: d
+  'text': '$\mathbf{x}A$, which is $3\times3$'
+  'feedback': '$(3\times1)(2\times3)$: inner sizes 1 and 2 don''t match.'
+answer: a
+hint: Write the sizes next to each other.
+explanation: '$(2\times3)(3\times1)=2\times1$. The reverse, $(3\times1)(2\times3)$, has inner sizes 1 and 2, so it is undefined.'
+```
+
+```mcf-question
+id: slope
+'type': 'numeric'
+prompt: 'The slope of $y=e^{2x}$ at $x=0$ is what number?'
+answer: 2
+'tolerance':
+  absolute: 0.001
+hint: Chain rule.
+explanation: '$y''=2e^{2x}$, and at $x=0$ this is 2.'
+```
+
+:::mcf-end

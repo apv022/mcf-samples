@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 414" width="480" height="414" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>A randomized, blinded experiment</title>
+<rect width="480" height="414" fill="#ffffff"/>
+<rect x="110" y="10" width="260" height="44" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="38" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Volunteers (all of them)</text>
+<line x1="240" y1="54" x2="240" y2="72" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="240.0,84.0 246.0,72.0 234.0,72.0" fill="#1a1a1a"/>
+<rect x="140" y="86" width="200" height="44" rx="8" fill="#eef2f8" stroke="#1f4e9c" stroke-width="2" /><text x="240" y="114" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Random assignment</text>
+<line x1="200" y1="130" x2="130.943" y2="161.076" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="120.0,166.0 133.4,166.5 128.5,155.6" fill="#1a1a1a"/>
+<line x1="280" y1="130" x2="349.057" y2="161.076" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="360.0,166.0 351.5,155.6 346.6,166.5" fill="#1a1a1a"/>
+<rect x="12" y="168" width="216" height="58" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="120" y="192" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Treatment</text>
+<text x="120" y="213" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >gets the new thing</text>
+<line x1="120" y1="226" x2="120" y2="242" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="120.0,254.0 126.0,242.0 114.0,242.0" fill="#1a1a1a"/>
+<rect x="12" y="256" width="216" height="58" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="120" y="280" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Outcome measured</text>
+<text x="120" y="301" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >by a blinded rater</text>
+<rect x="252" y="168" width="216" height="58" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="360" y="192" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Control</text>
+<text x="360" y="213" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >gets the comparison</text>
+<line x1="360" y1="226" x2="360" y2="242" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="360.0,254.0 366.0,242.0 354.0,242.0" fill="#1a1a1a"/>
+<rect x="252" y="256" width="216" height="58" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="360" y="280" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Outcome measured</text>
+<text x="360" y="301" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >by a blinded rater</text>
+<line x1="120" y1="314" x2="120" y2="336" stroke="#1a1a1a" stroke-width="2.2" />
+<line x1="360" y1="314" x2="360" y2="336" stroke="#1a1a1a" stroke-width="2.2" />
+<line x1="120" y1="336" x2="360" y2="336" stroke="#1a1a1a" stroke-width="2.2" />
+<line x1="240" y1="336" x2="240" y2="346" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="240.0,358.0 246.0,346.0 234.0,346.0" fill="#1a1a1a"/>
+<rect x="130" y="360" width="220" height="44" rx="8" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="388" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Compare the groups</text>
+</svg>

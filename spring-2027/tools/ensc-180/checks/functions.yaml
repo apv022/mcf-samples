@@ -1,0 +1,24 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+- []
+questions:
+  fn-trace: prompt
+  fn-capture: prompt
+  fn-scope: |-
+    function v = ohm(i)
+    v = R*i;
+    end
+    R=8; e=0; try, ohm(2); catch, e=1; end; assert(e==1)
+  fn-order: |-
+    assemble
+    assert(abs(my_rms([3 4])-sqrt(12.5))<1e-12)
+  fn-compose: prompt
+  fn-check-trace: prompt
+  fn-default: '= 0.5*1.225*0.47*0.05*20^2'
+  fn-vector: 'f=@(x)x.^2+1; assert(isequal(f([1 2 3]),[2 5 10]))'

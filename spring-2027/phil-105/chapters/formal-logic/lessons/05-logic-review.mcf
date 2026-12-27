@@ -1,0 +1,333 @@
+---
+id: logic-review
+title: 'Chapter review: formal logic'
+description: 'Fifteen mixed problems on symbolizing, truth tables, categorical claims and syllogisms.'
+estimated_duration: PT75M
+---
+
+:::mcf-activity
+type: practice
+id: logic-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: '"You can''t have both the tent and the cabin, but you must take one of them." With $T$ and $C$, which is the correct symbolization?'
+options:
+  - id: a
+    text: '$\neg(T\lor C)\land(T\land C)$'
+    feedback: 'Also a contradiction.'
+  - id: b
+    text: '$\neg(T\land C)\lor(T\lor C)$'
+    feedback: '"But" is *and*, not *or*. This one is a tautology.'
+  - id: c
+    text: '$(\neg T\land\neg C)\land(T\lor C)$'
+    feedback: 'This says "neither, and at least one", which is a contradiction.'
+  - id: d
+    text: '$\neg(T\land C)\land(T\lor C)$'
+    feedback: 'Right.'
+answer: d
+hint: '"But" joins two claims, both asserted.'
+explanation: |-
+  "Can't have both" is $\neg(T\land C)$. "Must take one" is $T\lor C$. Both are asserted, so join them with $\land$. Together they give the exclusive "or".
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'In how many of the four rows is $P\leftrightarrow\neg Q$ true?'
+answer: 2
+tolerance:
+  absolute: 0
+hint: 'When do $P$ and $\neg Q$ have the same value?'
+explanation: 'They match when P is true and Q false, or P false and Q true: **2** rows. So $P\leftrightarrow\neg Q$ is another way of writing the exclusive "or".'
+```
+
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: 'Which claim denies "Neither the pump nor the valve is faulty"?'
+options:
+  - id: a
+    text: 'The pump isn''t faulty or the valve isn''t faulty.'
+    feedback: 'This is still true when neither is faulty.'
+  - id: b
+    text: 'The pump is faulty or the valve is faulty (or both).'
+    feedback: 'Right.'
+  - id: c
+    text: 'Exactly one of them is faulty.'
+    feedback: 'If both were faulty, "neither" would also be false.'
+  - id: d
+    text: 'The pump is faulty and the valve is faulty.'
+    feedback: 'More than is needed.'
+answer: b
+hint: '$\neg(\neg P\land\neg V)$'
+explanation: '"Neither" is $\neg P\land\neg V$. By De Morgan its negation is $P\lor V$, with the inclusive "or".'
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: 'Test with the short method. Premises: $A\lor B$, $A\to C$, $B\to D$, $\neg C$. Conclusion: $D$.'
+options:
+  - id: a
+    text: 'Invalid: A true, B false, C false, D false is a bad row.'
+    feedback: 'Then $A\to C$ is false.'
+  - id: b
+    text: 'Invalid: A false, B true, C false, D false is a bad row.'
+    feedback: 'Then $B\to D$ is false.'
+  - id: c
+    text: 'Valid: $\neg C$ forces A false, so B is true, so D is true.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Invalid: A false, B false, C false, D false is a bad row.'
+    feedback: 'Then $A\lor B$ is false.'
+answer: c
+hint: 'Suppose D is false. What do the premises force, one after another?'
+explanation: |-
+  Suppose $D$ is false. $B\to D$ forces $B$ false. $A\lor B$ then forces $A$ true. $A\to C$ forces $C$ true, against $\neg C$. Every step was forced, so no bad row exists: **valid**. In plain steps: modus tollens, disjunctive syllogism, modus ponens.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  "If the grant is renewed, we'll hire a technician. If the grant is renewed, we'll buy the microscope. We bought the microscope. So we'll hire a technician." Which case is a counterexample?
+options:
+  - id: a
+    text: 'The grant isn''t renewed, no microscope is bought, and no technician is hired.'
+    feedback: 'The third premise would be false.'
+  - id: b
+    text: 'The grant is renewed and both things happen.'
+    feedback: 'The conclusion is true.'
+  - id: c
+    text: 'The grant isn''t renewed, the microscope is bought with other money, and no technician is hired.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The grant is renewed, the microscope is bought, and no technician is hired.'
+    feedback: 'The first premise would be false.'
+answer: c
+hint: '$G\to T$, $G\to M$, $M$, so $T$. Make $T$ false.'
+explanation: |-
+  With $T$ false, the first premise forces $G$ false. The second is then true whatever M is, and the third makes M true. That is a bad row: G false, M true, T false. **Invalid.**
+```
+
+```mcf-question
+id: r6
+type: multiple_select
+prompt: 'Which pairs are logically equivalent? Choose all that apply.'
+options:
+  - id: a
+    text: '$P\to Q$ and $\neg Q\to\neg P$'
+  - id: b
+    text: '$P\to Q$ and $\neg P\to\neg Q$'
+  - id: c
+    text: '$P\lor Q$ and $\neg P\to Q$'
+  - id: d
+    text: '$\neg(P\lor Q)$ and $\neg P\land\neg Q$'
+  - id: e
+    text: '$\neg(P\to Q)$ and $P\to\neg Q$'
+answer: [a, c, d]
+scoring: partial
+hint: 'Test a doubtful pair at P false, Q true.'
+explanation: |-
+  The first is contraposition, the second De Morgan, and the third is the "unless" pattern. The inverse differs from the original at P false, Q true. $\neg(P\to Q)$ is true in one row only, whereas $P\to\neg Q$ is true in three.
+```
+
+```mcf-question
+id: r7
+type: matching
+prompt: 'Translate into categorical form, with S = students in the lab and P = people wearing goggles.'
+premises:
+  - id: p1
+    text: 'Not every student in the lab is wearing goggles.'
+  - id: p2
+    text: 'The only students in the lab are people wearing goggles.'
+  - id: p3
+    text: 'The only people wearing goggles are students in the lab.'
+  - id: p4
+    text: 'There isn''t a single student in the lab wearing goggles.'
+responses:
+  - id: r1
+    text: 'All S are P.'
+  - id: r2
+    text: 'All P are S.'
+  - id: r3
+    text: 'No S are P.'
+  - id: r4
+    text: 'Some S are not P.'
+answer:
+  p1: r4
+  p2: r1
+  p3: r2
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: '"The only X are Y" puts X inside Y.'
+explanation: '"Not every S is P" is O. "The only S are P" says every S is P. "The only P are S" says every P is S. "Not a single S is P" is E.'
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: '"No amateur is paid. Some judges are amateurs. So some judges aren''t paid." Test it.'
+options:
+  - id: a
+    text: 'Invalid: the X lies on a line.'
+    feedback: 'The shading from "no amateur is paid" settles its place.'
+  - id: b
+    text: 'Valid: all judges are shown to be unpaid.'
+    feedback: 'The verdict is right, but the reason isn''t. Only *some* are.'
+  - id: c
+    text: 'Valid: the X must go in the region of judges who are amateurs and not paid.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Invalid: a premise is negative.'
+    feedback: 'The conclusion is negative too, as it should be.'
+answer: c
+hint: 'M = amateurs. Shade first.'
+explanation: |-
+  S = judges, P = paid people, M = amateurs. *No M are P*: shade 5, 6. *Some S are M*: X in 4 or 5, so in 4. Region 4 is S and not P: the conclusion is shown.
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: '"All the volunteers were trained. Some of the trained people are nurses. So some of the volunteers are nurses." Test it.'
+options:
+  - id: a
+    text: 'Valid: the nurses are among the trained people, and so are the volunteers.'
+    feedback: 'They may be different trained people.'
+  - id: b
+    text: 'Invalid: the overlap of volunteers and nurses is shaded.'
+    feedback: 'Nothing shades it.'
+  - id: c
+    text: 'Invalid: the X is on the line between trained volunteers and other trained people.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Valid: the X must be in all three circles.'
+    feedback: 'Nothing forces it into the volunteers circle.'
+answer: c
+hint: 'M = trained people. After shading volunteers outside M, where can the X go?'
+explanation: |-
+  S = volunteers, P = nurses, M = trained people. *All S are M*: shade 1, 2. *Some M are P*: X in 5 or 6. Neither is shaded, so the X goes on the line. The conclusion isn't shown: **invalid**.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: 'Someone claims: "All of my posts get fifty likes." Which finding, by itself, shows that this is false?'
+options:
+  - id: a
+    text: 'A post by someone else that got fifty likes'
+    feedback: 'The claim doesn''t say that only their posts do.'
+  - id: b
+    text: 'A post by someone else that got 12 likes'
+    feedback: 'It isn''t their post.'
+  - id: c
+    text: 'One post of theirs that got 12 likes'
+    feedback: 'Right.'
+  - id: d
+    text: 'Their having no posts at all'
+    feedback: 'On the modern reading, the claim would then be true, though hardly worth saying.'
+answer: c
+hint: 'What is the contradictory of "All S are P"?'
+explanation: 'The contradictory is *Some S are not P*, so one post of theirs without fifty likes is enough.'
+```
+
+```mcf-question
+id: r11
+type: ordering
+prompt: 'Order the steps for testing "All M are P; some S are M; so some S are P" on a Venn diagram.'
+items:
+  - id: a
+    text: 'Note that "some S are M" needs an X in one of the two regions shared by S and M.'
+  - id: b
+    text: 'Shade the part of M that lies outside P.'
+  - id: c
+    text: 'Draw three overlapping circles for S, P and M.'
+  - id: d
+    text: 'Put the X in the one that isn''t shaded, inside S, P and M.'
+  - id: e
+    text: 'See that the overlap of S and P now contains an X, and conclude that the argument is valid.'
+answer: [c, b, a, d, e]
+scoring: partial
+hint: 'Universal before particular. Read off the conclusion last.'
+explanation: 'Shading first tells you where the X can''t go. The conclusion is never drawn. You check whether it is already there.'
+```
+
+```mcf-question
+id: r12
+type: true_false
+prompt: 'True or false: an argument whose conclusion is a tautology is valid whatever its premises are.'
+answer: true
+hint: 'Can the conclusion be false in any row?'
+explanation: |-
+  True. A bad row needs a false conclusion, and a tautology is false in no row. "Bananas are blue, so it will rain or it won't" is valid. It is useless as an argument all the same, because its conclusion needed no support.
+```
+
+```mcf-question
+id: r13
+type: multiple_choice
+prompt: |-
+  "If the thermostat is broken, the room is cold. The room is cold. The thermostat was replaced yesterday, so it isn't broken." What do these premises let you conclude about the first claim, "if the thermostat is broken, the room is cold"?
+options:
+  - id: a
+    text: 'It is false, since the room is cold and the thermostat works.'
+    feedback: 'That is the F → T row, where the conditional is true.'
+  - id: b
+    text: 'It must be true, since the room is cold.'
+    feedback: 'With $B$ false and $C$ true the bare $\to$ does come out true, but this shows nothing about the link that the sentence is meant to report.'
+  - id: c
+    text: 'It contradicts the other claims.'
+    feedback: 'All three can be true together.'
+  - id: d
+    text: 'Nothing against it: it doesn''t say that a broken thermostat is the only cause of a cold room.'
+    feedback: 'Right.'
+answer: d
+hint: 'Which row of the table are we in?'
+explanation: |-
+  We are in the row where $B$ is false and $C$ is true. The conditional fails only when $B$ is true and $C$ is false, so this case doesn't count against it. Something else, such as an open window, makes the room cold.
+```
+
+```mcf-question
+id: r14
+type: numeric
+prompt: |-
+  On the numbered three-circle diagram (1 S only, 2 S and P, 3 P only, 4 S and M, 5 all three, 6 P and M, 7 M only), the premises "All S are M" and "No P are M" are drawn. How many of the regions inside the S circle are left unshaded?
+answer: 1
+tolerance:
+  absolute: 0
+hint: 'S contains regions 1, 2, 4, 5.'
+explanation: |-
+  *All S are M* shades 1 and 2. *No P are M* shades 5 and 6. Within S only region **4** is unshaded, so 1 region: S and M but not P. Hence "No S are P" follows.
+```
+
+```mcf-question
+id: r15
+type: multiple_choice
+prompt: |-
+  "Anything that is worth doing is worth doing well. Cleaning the lab isn't worth doing well. So cleaning the lab isn't worth doing." What is the verdict, and where should a critic press?
+options:
+  - id: a
+    text: 'Invalid; it denies the antecedent.'
+    feedback: 'The second premise denies the *consequent*.'
+  - id: b
+    text: 'Valid; so the conclusion must be accepted.'
+    feedback: 'Only if the premises are true.'
+  - id: c
+    text: 'Invalid; the middle term is undistributed.'
+    feedback: 'The second premise places cleaning *outside* "worth doing well".'
+  - id: d
+    text: 'Valid; question the first premise, since some things are worth doing even badly.'
+    feedback: 'Right.'
+answer: d
+hint: 'Turn the first premise into an "if-then" about cleaning the lab.'
+explanation: |-
+  *If it is worth doing, it is worth doing well. It isn't worth doing well. So it isn't worth doing.* Modus tollens, valid. The conclusion is odd, so look at the premises. The first is a proverb, and there are plain exceptions: a quick, imperfect clean may be well worth it.
+```
+
+:::mcf-end

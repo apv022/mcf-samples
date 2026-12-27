@@ -1,0 +1,320 @@
+---
+id: analogy
+title: 'Arguments from analogy'
+description: 'Reasoning from one case to a similar one, judging relevant similarities and differences, and using analogy to test a principle.'
+estimated_duration: PT45M
+learning_outcomes:
+  - id: structure-analogy
+    statement: 'Put an argument from analogy into standard form and name the source, the target and the inferred feature.'
+  - id: judge-analogy
+    statement: 'Judge an analogy by the relevance of the likenesses and differences to the feature inferred.'
+completion:
+  all:
+    - activity: analogy-notes
+      requirement: viewed
+    - activity: analogy-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: analogy-notes
+title: 'This is like that'
+:::
+
+# Rats, violins and phones
+
+> This new compound caused liver damage in rats. So it may cause liver damage in people.
+
+We aren't rats. We are bigger, live longer and don't have tails. Why is this a serious argument, when "rats have tails, so people probably have tails" isn't?
+
+Because for *liver damage* the likenesses between the two matter and the tail doesn't. Judging an analogy is judging **relevance**.
+
+## The form
+
+> 1. The **source** case A has features F, G, H, and also Q.
+> 2. The **target** case B has features F, G, H.
+> 3. *(unstated)* F, G and H are relevant to having Q.
+> 4. So, probably, B has Q too.
+
+The likenesses F, G, H are the *basis*, and Q is the *inferred feature*. Premise 3 does all the work, and hardly anyone states it.
+
+An analogy that is used only to **explain** ("electric current is like water in a pipe") isn't an argument. It becomes one if somebody concludes something from it.
+
+## Judging one
+
+1. **Are the shared features relevant to Q?** Two cars of the same colour needn't use the same amount of fuel. Two of the same model very likely do.
+2. **Are there relevant differences?** A difference counts if it bears on Q. "Rats are smaller" matters for the *dose*. "Rats can't drive" doesn't matter.
+3. **How many and how varied are the source cases?** Damage in rats, dogs *and* monkeys beats damage in rats only.
+4. **How strong is the conclusion?** "May cause damage; don't give it to people yet" needs less than "will cause damage".
+
+The number of likenesses means little by itself. *Any* two things are alike in endless ways.
+
+A **weak** (or *false*) analogy is one whose likenesses don't bear on the conclusion, or that hides a difference that does. "But they aren't the same!" is not a criticism: if they were the same it wouldn't be an analogy. **Name the difference and say why it matters to Q.**
+
+## Two uses
+
+**Predicting.** What happened there will happen here: test animals, model bridges, last year's launch.
+
+**Consistency.** We judge case A in a certain way. B is like A in every way that matters. So we ought to judge B the same way. This is common in law, where like cases are to be treated alike, and in ethics. The reply is the same: find a difference that is relevant to *that judgement*.
+
+This gives a strong test for **principles**, known as *refutation by logical analogy*. If someone reasons "it's legal, so there's nothing wrong with it", offer a case with the same reasoning and a conclusion they reject: "Reading your friend's diary is legal too." They must give up the principle, or accept the unwelcome case, or find a relevant difference.
+
+## Worked example 1
+
+> "A company is like a family. Families don't fire their members when money is short. So companies shouldn't either."
+
+**Plan.** Identify source, target and Q, then look for differences that bear on Q.
+
+**Solve.** Source: families. Target: companies. Basis: a group of people who work together and depend on one another. Q: should not drop members when money is short. *Relevant differences*: people join a company by a contract that either side can end; a family doesn't exist to provide a service or earn an income; a company that keeps everyone while losing money may fail and leave them all without work. Each of these bears on whether dropping members is acceptable. The analogy is **weak** as it stands.
+
+**Check.** That doesn't show that firing people is fine. Some of the likeness may hold, for instance that long loyalty creates obligations. An argument from *that* might do better.
+
+## Worked example 2
+
+> A 1:50 model of a bridge deck was tested in a wind tunnel and began to twist at a scaled wind speed that corresponds to 90 km/h. "So the real deck will probably twist at about 90 km/h."
+
+**Plan.** A prediction. Is the basis relevant to twisting in wind? What differences matter?
+
+**Solve.** The basis is *shape*, and the way a deck responds to wind depends heavily on shape, so the likeness is relevant. Size is an obvious difference, and it matters, but it isn't being ignored: engineers use scaling rules to convert the speed. Remaining differences include joints, damping in the real material, and gusts in open air. The analogy is **strong** for "about", weaker for exactly 90. It is far more than strong enough for the practical conclusion "don't build this shape without changing it".
+
+**Check.** What makes the difference between this and the family example? Here there is a well-tested theory saying *which* features matter to Q.
+
+## Common mistakes
+
+- Counting likenesses and not weighing them.
+- Rejecting an analogy because of a difference with no bearing on Q.
+- Pushing one too far: from "the mind is like a computer" to "so the mind must have an off switch".
+
+## Recap
+
+Source, target, basis, Q. Do the likenesses bear on Q? Does any difference? How strong is the claim? For moral and legal analogies, "what is the relevant difference?" is the question to ask.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: analogy-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  "The last two phones I bought from this maker lasted five years. This is a new phone by the same maker, so it should last about five years." Which new fact weakens the argument **most**?
+options:
+  - id: a
+    text: 'The new phone is blue; the old ones were black.'
+    feedback: 'A difference, with no bearing on lifespan.'
+  - id: b
+    text: 'The maker has since moved to a cheaper supplier for its batteries.'
+    feedback: 'Right: it bears directly on how long a phone lasts.'
+  - id: c
+    text: 'The new phone costs more than the old ones did.'
+    feedback: 'If anything, this may point the other way.'
+  - id: d
+    text: 'The new phone was bought on a different day of the week.'
+    feedback: 'No bearing.'
+answer: b
+hint: 'Q is "lasts about five years". What affects that?'
+explanation: |-
+  Batteries are often what ends a phone's life, so a change of supplier breaks the likeness at the very place that carries the inference. Colour and day are differences that don't matter.
+```
+
+```mcf-question
+id: p2
+type: matching
+prompt: |-
+  "Borrowing a neighbour's ladder without asking is wrong, even if you put it back. Using a neighbour's open wifi without asking is just the same. So that's wrong too." Match the parts.
+premises:
+  - id: p1
+    text: 'borrowing the ladder'
+  - id: p2
+    text: 'using the wifi'
+  - id: p3
+    text: 'using something of a neighbour''s without permission'
+  - id: p4
+    text: 'being wrong'
+responses:
+  - id: r1
+    text: 'Inferred feature'
+  - id: r2
+    text: 'Source case'
+  - id: r3
+    text: 'Basis (shared feature)'
+  - id: r4
+    text: 'Target case'
+answer:
+  p1: r2
+  p2: r4
+  p3: r3
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'Which case is supposed to be agreed already?'
+explanation: |-
+  The ladder is the case that we're expected to judge already. The wifi is the one in dispute. The shared feature is use without permission, and what is carried over is the judgement.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'For the ladder and wifi argument, which reply is the most relevant criticism?'
+options:
+  - id: a
+    text: 'Analogies prove nothing.'
+    feedback: 'They can give good support, and in ethics they''re hard to do without.'
+  - id: b
+    text: 'A ladder is made of metal, and wifi is not.'
+    feedback: 'True, with no bearing on right or wrong.'
+  - id: c
+    text: 'Nobody has ever gone to jail for borrowing a ladder.'
+    feedback: 'The argument is about wrongness, not punishment.'
+  - id: d
+    text: 'While the ladder is gone the neighbour can''t use it, but light use of the wifi may leave the neighbour with all they had.'
+    feedback: 'Right: it bears on why taking the ladder is wrong.'
+answer: d
+hint: 'Why is it wrong to take the ladder?'
+explanation: |-
+  If part of the wrong lies in depriving the neighbour of the ladder, a case without that deprivation is different in a way that matters. The arguer can answer that the wrong lies in *not asking*, or that the wifi use slows the line or creates risks. That moves the discussion to the principle behind the case, which is progress.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'A drug lowered blood pressure in mice. Which facts would make the inference to humans **stronger**? Choose all that apply.'
+options:
+  - id: a
+    text: 'It also lowered blood pressure in dogs and in pigs.'
+  - id: b
+    text: 'Mice and humans both have two ears.'
+  - id: c
+    text: 'The researchers are certain that it will work.'
+  - id: d
+    text: 'It acts on a receptor that works in the same way in mice and humans.'
+answer: [a, d]
+scoring: partial
+hint: 'More and more varied source cases, and a more relevant basis.'
+explanation: |-
+  Success in different species suggests that the effect doesn't depend on something peculiar to mice. A shared mechanism is a likeness that bears directly on Q. Ears don't matter to it. Confidence isn't a likeness.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  A: "I'm entitled to say whatever I like about you online, because I have a right to free speech." B: "Then you're also entitled to shout lies about a restaurant's kitchen at its door until it closes." What is B doing?
+options:
+  - id: a
+    text: 'Proving that there is no right to free speech.'
+    feedback: 'At most, that the right doesn''t cover *whatever* one likes.'
+  - id: b
+    text: 'Changing the subject to restaurants.'
+    feedback: 'The restaurant is an example of the same principle.'
+  - id: c
+    text: 'Attacking a straw man, since A said nothing about restaurants.'
+    feedback: 'B isn''t claiming that A did. B applies A''s own principle.'
+  - id: d
+    text: 'Testing A''s principle with a parallel case that A is likely to reject.'
+    feedback: 'Right: refutation by logical analogy.'
+answer: d
+hint: 'What does "whatever I like" include?'
+explanation: |-
+  A's principle, taken as stated, covers B's case. If A doesn't accept that, the principle needs a limit ("whatever I like, *unless it is a damaging lie*"), and then we can ask whether the online remarks fall within the limit.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: analogy-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which is the weakest basis for predicting that you''ll like a certain film?'
+options:
+  - id: a
+    text: 'It continues a story you''ve enjoyed so far.'
+    feedback: 'Relevant.'
+  - id: b
+    text: 'Friends whose taste has matched yours for years loved it.'
+    feedback: 'A good track record of likeness.'
+  - id: c
+    text: 'It has the same director and writer as three films you liked.'
+    feedback: 'Relevant, and with several source cases.'
+  - id: d
+    text: 'It has the same running time as a film you liked.'
+    feedback: 'Right: length has little to do with liking.'
+answer: d
+hint: 'Which feature bears least on Q, "you''ll like it"?'
+explanation: |-
+  Running time is shared by thousands of films good and bad. The other bases connect to things that shape enjoyment, or to people who have proved to be like you in this respect.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  "You wouldn't sign a lease without reading it. Clicking *I agree* on an app is also entering an agreement. So you shouldn't click without reading." Which is the best objection?
+options:
+  - id: a
+    text: 'The stakes usually differ greatly: a lease commits you to thousands of dollars, and most app terms put much less at risk.'
+    feedback: 'Right: it bears on whether reading is worth the time.'
+  - id: b
+    text: 'A lease isn''t exactly the same as an app agreement.'
+    feedback: 'No analogy has exact sameness. Say which difference matters.'
+  - id: c
+    text: 'Leases are on paper and apps are on screens.'
+    feedback: 'It doesn''t matter for whether you should read them.'
+  - id: d
+    text: 'Everybody clicks without reading.'
+    feedback: 'That''s an appeal to popularity.'
+answer: a
+hint: 'Why should one read a lease?'
+explanation: |-
+  The reason to read a lease is mostly what you stand to lose. If much less is at stake with an app, the reason weakens. The arguer could reply that apps can take personal data that is worth protecting, which argues that the stakes *are* alike after all.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: an argument from analogy with ten shared features is always stronger than one with two.'
+answer: false
+hint: 'How many ways are you like a chair?'
+explanation: |-
+  False. Two relevant likenesses outweigh ten irrelevant ones, and a single relevant difference can undo them all. You and a chair both have legs, a weight, a colour and a place in the room.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  "The nation's budget is just like a household's. A household can't spend more than it earns for years. So neither can a nation." What does a good criticism need?
+options:
+  - id: a
+    text: 'A list of politicians who reject the comparison'
+    feedback: 'Who rejects it doesn''t show why it fails.'
+  - id: b
+    text: 'Proof that the nation''s budget is in good order'
+    feedback: 'That''s a different question from whether the analogy holds.'
+  - id: c
+    text: 'A difference between nations and households that affects how long each can borrow, such as an unlimited lifespan or the power to tax.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The observation that nations are bigger than households'
+    feedback: 'A difference in size alone doesn''t show why borrowing would work differently.'
+answer: c
+hint: 'Q is "can''t spend more than it earns for years".'
+explanation: |-
+  What limits a household's borrowing is that lenders must be repaid within a lifetime from a fairly fixed income. A nation lives on and can change its income by law. These differences bear on Q. Whether a *particular* nation is borrowing too much remains open: a weak analogy for a conclusion doesn't show that the conclusion is false.
+```
+
+:::mcf-end

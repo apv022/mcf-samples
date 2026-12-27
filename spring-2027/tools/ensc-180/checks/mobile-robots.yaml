@@ -1,0 +1,11 @@
+samples:
+- []
+- []
+questions:
+  mo-wheel: = ((0.3+0.5)/2)/((0.5-0.3)/0.4)
+  mo-odometry: '= 1+0.2*cos(0.1)'
+  mo-heading-error: '= 20*sind(1.5)'
+  mo-wrap: '= mod(-160-150+180,360)-180'
+  mo-gain: 'f=@(k)1-k*0.1; assert(abs(f(25))>1&&abs(f(5))<1&&abs(f(10))<1&&abs(f(15))<1)'
+  mo-spin: '= 2*pi/(0.42/0.35)'
+  mo-euler-step: '= 0.1*2*sind(60)'

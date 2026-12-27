@@ -1,0 +1,301 @@
+---
+id: faraday-and-lenz
+title: 'Faraday''s law and Lenz''s law'
+description: 'Magnetic flux, induced emf from any change of flux, and the direction of induced currents.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: faraday
+    statement: 'Calculate the induced emf from a changing magnetic flux.'
+  - id: lenz
+    statement: 'Predict the direction of an induced current with Lenz''s law.'
+completion:
+  all:
+    - activity: faraday-and-lenz-notes
+      requirement: viewed
+    - activity: faraday-and-lenz-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: faraday-and-lenz-notes
+title: 'Electricity from change'
+:::
+
+# Faraday's law and Lenz's law
+
+A steady current makes a steady magnetic field. Does a steady magnetic field make a current? Michael Faraday tried for years and got nothing, until he noticed a flicker in his meter at the moment he switched the magnet *on*, and another when he switched it *off*. What counts isn't the field. It's the *change*. Nearly all the electricity you've ever used was made that way.
+
+## Magnetic flux
+
+Magnetic flux is defined like electric flux, through an open surface bounded by a loop:
+
+$$
+\Phi=\int\vec B\cdot d\vec A,\qquad\text{uniform field, flat loop: }\Phi=BA\cos\theta ,
+$$
+
+with $\theta$ between $\vec B$ and the loop's *normal*. Unit: the weber, $1\ \mathrm{Wb}=1\ \mathrm{T\,m^2}$.
+
+## Faraday's law
+
+For a coil of $N$ turns, each with flux $\Phi$,
+
+$$
+\varepsilon=-N\frac{d\Phi}{dt} .
+$$
+
+(Check the units: $\mathrm{T\,m^2/s=V}$.) The emf drives a current $I=\varepsilon/R$ if the circuit is closed. Because $\Phi=BA\cos\theta$, there are three ways to get an emf: change the field, change the area, or change the angle. In each case only the *rate* matters. A huge steady flux gives nothing.
+
+## Lenz's law
+
+The minus sign is a statement about direction, and easier to use in words:
+
+> The induced current flows in the direction whose magnetic field **opposes the change** in flux that caused it.
+
+![A magnet's north pole approaches a ring. The magnet's field through the ring grows, so the induced current makes a field pointing back toward the magnet.](asset:lenz-magnet)
+
+Four steps, always in this order:
+
+1. Which way does the external field go through the loop?
+2. Is the flux increasing or decreasing?
+3. The induced field *inside the loop* is opposite to the external field if the flux increases, and in the same direction if it decreases.
+4. Right-hand rule: thumb along the induced field, fingers give the current.
+
+Note step 3. Lenz's law opposes the *change*, not the field. In the figure, the ring repels the approaching magnet. Pull the magnet back and the current reverses and attracts it. Either way you have to do work, and that work is the source of the electrical energy. If the sign were the other way, a small push would start a magnet accelerating by itself and give energy for nothing.
+
+## Example 1: a coil in a changing field
+
+*A 200-turn coil of radius 3.00 cm lies with its axis along a field that falls steadily from 0.400 T to zero in 25.0 ms. The coil's resistance is $5.00\ \Omega$. Find the emf and current. Which way does the current flow if the field points out of the page?*
+
+**Solve.** $A=\pi(0.0300)^2=2.827\times10^{-3}\ \mathrm{m^2}$.
+
+$$
+\lvert\varepsilon\rvert=NA\left|\frac{\Delta B}{\Delta t}\right|=(200)(2.827\times10^{-3})\frac{0.400}{0.0250}=9.05\ \mathrm V,\qquad I=\frac{9.05}{5.00}=1.81\ \mathrm A.
+$$
+
+Direction: the outward flux decreases, so the induced field is outward too, and the current is **counter-clockwise**.
+
+**Check.** A quicker change would give a larger emf. That is why pulling the plug on a large electromagnet can produce a dangerous spark.
+
+## Example 2: a field that varies in space
+
+*A rectangular loop with sides $a=0.100$ m (parallel to the wire) and $b=0.200$ m lies with its near side 0.0500 m from a long straight wire, in the same plane. The current in the wire grows at 80.0 A/s. Find the induced emf.*
+
+**Plan.** $B=\mu_0I/2\pi r$ varies across the loop, so integrate the flux over strips of width $dr$ and area $a\,dr$.
+
+**Solve.**
+
+$$
+\Phi=\int_{0.05}^{0.25}\frac{\mu_0I}{2\pi r}\,a\,dr=\frac{\mu_0Ia}{2\pi}\ln\frac{0.250}{0.0500},
+$$
+
+$$
+\lvert\varepsilon\rvert=\frac{\mu_0a}{2\pi}\ln(5.00)\,\frac{dI}{dt}=(2\times10^{-7})(0.100)(1.609)(80.0)=2.58\times10^{-6}\ \mathrm V.
+$$
+
+**Check.** It's tiny, because one turn near one wire is a poor transformer. With 50 Hz mains, $dI/dt$ is much larger, and long parallel cables do pick up measurable hum.
+
+## The induced electric field
+
+If the loop is at rest and only $B$ changes, what pushes the charges? Not a magnetic force, since they aren't moving. A changing magnetic field creates an **electric field**, whose lines form closed loops around the changing flux:
+
+$$
+\oint\vec E\cdot d\vec s=-\frac{d\Phi}{dt}.
+$$
+
+It exists whether or not there's a wire. Unlike the field of charges, it isn't conservative: a charge taken around the loop gains energy. For a cylinder of field with radius $R$, at $r<R$: $E(2\pi r)=\pi r^2\,dB/dt$, so $E=\frac r2\frac{dB}{dt}$. Induction stoves, wireless chargers and metal detectors work with this field. The swirling currents it drives in solid metal are called **eddy currents**.
+
+## Common mistakes
+
+- **"There's flux, so there's an emf."** Only if it changes.
+- **Opposing the field instead of the change.** For a *decreasing* flux, the induced field helps the external one.
+- **Forgetting $N$**, or using the angle from the plane of the loop.
+- **Using the average field without checking.** If $B$ varies over the loop, integrate.
+
+## Recap
+
+$\Phi=BA\cos\theta$; $\varepsilon=-N\,d\Phi/dt$; Lenz: oppose the change; changing $B$ makes a circulating $\vec E$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: faraday-and-lenz-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the magnetic flux, in Wb, through a circular loop of radius 4.00 cm in a uniform 0.995 T field at $60.0^\circ$ to the loop''s normal?'
+answer: 2.50e-3
+unit: 'Wb'
+tolerance:
+  relative: 0.015
+hint: '$\Phi=BA\cos\theta$.'
+explanation: '$A=5.027\times10^{-3}\ \mathrm{m^2}$. $\Phi=(0.995)(5.027\times10^{-3})(0.500)=2.50\times10^{-3}$ Wb.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'The flux through each turn of a 50-turn coil increases steadily from 2.00 mWb to 8.00 mWb in 0.200 s. What is the size of the emf, in V?'
+answer: 1.50
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$\lvert\varepsilon\rvert=N\lvert\Delta\Phi/\Delta t\rvert$.'
+explanation: '$\lvert\varepsilon\rvert=(50)(6.00\times10^{-3})/0.200=1.50$ V.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A loop lies in the page. The field through it points **into** the page and is **increasing**. The induced current is'
+options:
+  - id: a
+    text: 'counter-clockwise.'
+    feedback: 'Correct: the induced field must point out of the page.'
+  - id: b
+    text: 'clockwise.'
+    feedback: 'A clockwise current makes a field into the page, which would add to the change.'
+  - id: c
+    text: 'zero.'
+    feedback: 'The flux is changing.'
+  - id: d
+    text: 'clockwise at first, then counter-clockwise.'
+    feedback: 'The direction stays the same as long as the flux keeps increasing.'
+answer: a
+hint: 'Which way must the induced field point to oppose an increase into the page?'
+explanation: 'The induced field points out of the page inside the loop. Right thumb out of the page: fingers curl counter-clockwise.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A bar magnet falls through a horizontal copper ring, north pole down. While the magnet is **leaving** the ring below, the ring pulls it'
+options:
+  - id: a
+    text: 'neither way, because the flux is the same as when it entered.'
+    feedback: 'The flux is changing, just as on the way in.'
+  - id: b
+    text: 'up.'
+    feedback: 'Correct: Lenz''s law always opposes the relative motion.'
+  - id: c
+    text: 'down.'
+    feedback: 'That would speed the magnet up and create energy from nothing.'
+  - id: d
+    text: 'up only if the ring is made of iron.'
+    feedback: 'Copper isn''t magnetic, but it conducts. The induced current does the pulling.'
+answer: b
+hint: 'Think of the energy, or of "opposes the change".'
+explanation: 'While leaving, the flux decreases. The induced current tries to keep it, and so attracts the departing magnet: a force up. On the way in the ring repelled it, also upward.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The flux through a single loop is $\Phi(t)=(3.00t^2-2.00t)\times10^{-3}$ Wb, with $t$ in s. What is the **size** of the emf at $t=2.00$ s, in V?'
+answer: 0.0100
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: 'Differentiate, then insert the time.'
+explanation: '$d\Phi/dt=(6.00t-2.00)\times10^{-3}=10.0\times10^{-3}$ Wb/s at $t=2.00$ s. $\lvert\varepsilon\rvert=0.0100$ V.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A 100-turn coil with area $8.00\times10^{-3}\ \mathrm{m^2}$ and resistance $12.0\ \Omega$ lies perpendicular to a 0.600 T field. It''s pulled out of the field. How much charge flows through it in total, in C?'
+answer: 0.0400
+unit: 'C'
+tolerance:
+  relative: 0.015
+hint: '$Q=\int I\,dt=\frac1R\int\varepsilon\,dt$. The time cancels.'
+explanation: '$Q=\dfrac{N\Delta\Phi}{R}=\dfrac{(100)(0.600)(8.00\times10^{-3})}{12.0}=0.0400$ C, however quickly you pull. This is a way to measure $B$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: faraday-and-lenz-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A single loop of radius 10.0 cm is perpendicular to a field that grows at 3.00 T/s. What is the size of the emf, in V?'
+answer: 0.0942
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: '$\varepsilon=A\,dB/dt$.'
+explanation: '$\lvert\varepsilon\rvert=\pi(0.100)^2(3.00)=0.0942$ V.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which of these gives **no** emf in a loop in a uniform magnetic field?'
+options:
+  - id: a
+    text: 'Switching the field off'
+    feedback: 'The field changes.'
+  - id: b
+    text: 'Moving the loop without rotating it, so that it stays completely within the field'
+    feedback: 'Correct: neither $B$, $A$ nor $\theta$ changes.'
+  - id: c
+    text: 'Rotating the loop about a diameter'
+    feedback: 'The angle changes.'
+  - id: d
+    text: 'Squashing the loop flat'
+    feedback: 'The area changes.'
+answer: b
+hint: 'In which case does $BA\cos\theta$ stay the same?'
+explanation: 'In a uniform field, moving the loop parallel to itself leaves the flux the same, so $d\Phi/dt=0$.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Two loops lie flat on a table, side by side. The current in the left one is **clockwise** and suddenly **decreases**. Seen from above, the current induced in the right loop is'
+options:
+  - id: a
+    text: 'zero, since the field outside a loop is zero.'
+    feedback: 'The field lines return outside the loop.'
+  - id: b
+    text: 'clockwise.'
+    feedback: 'That would be right for a loop placed on top of the first one. Beside it, the field has the opposite direction.'
+  - id: c
+    text: 'clockwise, and then counter-clockwise.'
+    feedback: 'The flux changes in one sense only.'
+  - id: d
+    text: 'counter-clockwise.'
+    feedback: 'Correct.'
+answer: d
+hint: 'What direction does the left loop''s field have at the location of the right loop?'
+explanation: 'Inside the left loop the field points down (into the table), so outside it, at the right loop, it points up. That upward flux decreases, so the induced field is up: counter-clockwise from above.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Inside a long solenoid of radius 5.00 cm the field changes at 8.00 T/s. What is the size of the induced electric field 3.00 cm from the axis, in V/m?'
+answer: 0.120
+unit: 'V/m'
+tolerance:
+  relative: 0.015
+hint: '$E(2\pi r)=\pi r^2\,dB/dt$.'
+explanation: '$E=\dfrac r2\dfrac{dB}{dt}=(0.0150)(8.00)=0.120$ V/m.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A 25-turn coil of area $4.00\ \mathrm{cm^2}$ sits inside a long solenoid with 2000 turns per metre, on the same axis. What rate of current change in the solenoid, in A/s, gives 9.47 mV in the coil?'
+answer: 377
+unit: 'A/s'
+tolerance:
+  relative: 0.015
+hint: '$\varepsilon=N A\mu_0n\,dI/dt$.'
+explanation: '$NA\mu_0n=(25)(4.00\times10^{-4})(4\pi\times10^{-7})(2000)=2.513\times10^{-5}$ H. $dI/dt=(9.47\times10^{-3})/(2.513\times10^{-5})=377$ A/s.'
+```
+
+:::mcf-end

@@ -1,0 +1,298 @@
+---
+id: potential-and-field
+title: 'Potential and field: two views of the same thing'
+description: 'Getting V from E and E from V, equipotentials, conductors, and potentials of charged spheres, rings and rods.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: field-from-potential
+    statement: 'Find a field component from the slope of the potential, and a potential difference from the field.'
+  - id: equipotentials
+    statement: 'Read equipotential maps and relate them to field lines and conductors.'
+completion:
+  all:
+    - activity: potential-and-field-notes
+      requirement: viewed
+    - activity: potential-and-field-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: potential-and-field-notes
+title: 'Slopes and areas'
+:::
+
+# Potential and field
+
+A bird sits on a 60 000 V power line without harm. Standing on the ground near a fallen line can kill you. High potential isn't the danger. *Difference* in potential across a body is. To know when that happens, we need to know how potential changes from place to place, and that is exactly what the field tells us.
+
+## From field to potential
+
+Potential energy change is minus the work done by the field. Dividing by the charge:
+
+$$
+V_B-V_A=-\int_A^B\vec E\cdot d\vec s .
+$$
+
+For a **uniform field**, moving a distance $d$ along $\vec E$ gives $\Delta V=-Ed$. So between plates a distance $d$ apart, the size of the voltage is
+
+$$
+\Delta V=Ed\qquad\Rightarrow\qquad E=\frac{\Delta V}{d}.
+$$
+
+It follows that $1\ \mathrm{V/m}=1\ \mathrm{N/C}$. Field points from **high to low** potential, always.
+
+## From potential to field
+
+Turn it around. Over a small step $ds$, $dV=-E_s\,ds$, so
+
+$$
+E_x=-\frac{\partial V}{\partial x},\qquad E_y=-\frac{\partial V}{\partial y},\qquad E_z=-\frac{\partial V}{\partial z}.
+$$
+
+The field is the steepness of the potential, pointing downhill. (The curly $\partial$ means: differentiate with respect to one variable and treat the others as constants.) Check it on a point charge: $V=kq/r$ gives $E_r=-dV/dr=kq/r^2$.
+
+A flat piece of a $V(x)$ graph means zero field, even if $V$ is large there. A large field needs a steep slope, even if $V$ passes through zero.
+
+## Example 1: reading a graph
+
+![Graph of V against x: rising from 0 to 40 V between 0 and 2 m, flat to 4 m, then falling to -20 V at 7 m.](asset:potential-slope-graph)
+
+*Find $E_x$ in each region. Where does an electron released from rest at $x=5$ m go?*
+
+**Solve.** $0<x<2$: $E_x=-(40-0)/2=-20$ V/m. $2<x<4$: $E_x=0$. $4<x<7$: $E_x=-(-20-40)/3=+20$ V/m.
+
+At $x=5$ m the field points along $+x$, so the electron accelerates toward $-x$, up the potential hill, since its charge is negative. It has gained 20 eV when it reaches $x=4$ m ($V$ goes from 20 to 40 V), coasts across the flat part, then slows down for $x<2$ m, and turns around where $V$ is back at 20 V, at $x=1$ m.
+
+**Check.** With total energy fixed, it can only be where $V\ge20$ V, that is, from 1 m to 5 m. It oscillates.
+
+## Equipotentials
+
+An **equipotential** is a surface on which $V$ is constant. Moving along it takes no work.
+
+![Left: circular equipotentials around a point charge, spaced more closely near it. Right: evenly spaced straight equipotentials in a uniform field. Field lines cross them at right angles.](asset:equipotentials)
+
+- Field lines cross equipotentials at right angles.
+- Where equipotentials (drawn for equal steps in $V$) are closer, the field is stronger: $E\approx\Delta V/\Delta s$.
+- It works like a contour map: field lines run straight downhill.
+
+**A conductor in equilibrium is one big equipotential**, because $\vec E=0$ inside and is perpendicular at the surface. If two conductors are joined by a wire, charge flows until they're at the same *potential*, not until they have the same charge.
+
+## Potentials of extended objects
+
+**Charged metal sphere.** Outside it acts as a point charge, so $V=kQ/r$. Inside there is no field, so $V$ stays at its surface value $kQ/R$: constant, not zero.
+
+![For a conducting ball, V is constant inside and falls as 1/r outside, while E is zero inside, jumps at the surface, and falls as 1/r squared.](asset:ball-potential-graph)
+
+**Ring and rod.** Potential is the easiest integral, because there are no components: $V=\int k\,dq/r$. For a ring of radius $R$ every element is at $\sqrt{x^2+R^2}$ from an axis point, so $V=\dfrac{kQ}{\sqrt{x^2+R^2}}$. Differentiate:
+
+$$
+E_x=-\frac{dV}{dx}=\frac{kQx}{(x^2+R^2)^{3/2}},
+$$
+
+the same result as before, with no cosine to forget.
+
+## Example 2: two connected spheres
+
+*A metal sphere of radius 12.0 cm carries 30.0 nC. A long thin wire connects it to a neutral sphere of radius 4.00 cm far away. Find the final charges, and compare the surface fields.*
+
+**Plan.** Same potential, and total charge conserved.
+
+**Solve.** $\dfrac{kQ_1}{R_1}=\dfrac{kQ_2}{R_2}$ gives $Q_1/Q_2=3$. With $Q_1+Q_2=30.0$ nC: $Q_1=22.5$ nC, $Q_2=7.50$ nC. Surface fields: $E=kQ/R^2=V/R$, so the small sphere's field is *three times larger*: $4.21\times10^4$ against $1.40\times10^4$ N/C.
+
+**Check.** This is why charge crowds at sharp points: a pointed conductor is like a small sphere joined to a big one.
+
+## Common mistakes
+
+- **$V=0$ means $E=0$**, or the reverse. One is a value, the other a slope.
+- **Losing the minus sign.** Field points toward *decreasing* $V$.
+- **Setting $V=0$ inside a charged conductor.** It equals the surface value.
+
+## Recap
+
+$\Delta V=-\int\vec E\cdot d\vec s$; uniform: $E=\Delta V/d$; $E_x=-\partial V/\partial x$. Equipotentials are perpendicular to field lines. Conductors are equipotentials. Sphere: $kQ/R$ inside and at the surface.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: potential-and-field-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Two parallel plates 1.60 mm apart are connected to a 12.0 V battery. What is the field between them, in V/m?'
+answer: 7500
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$E=\Delta V/d$.'
+explanation: '$E=12.0/(1.60\times10^{-3})=7.50\times10^3$ V/m, from the positive to the negative plate.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'The potential along the $x$ axis is $V(x)=5.0-2.0x+4.0x^2$ (V, with $x$ in m). Find $E_x$ at $x=2.0$ m, in V/m.'
+answer: -14.0
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$E_x=-dV/dx$.'
+explanation: '$dV/dx=-2.0+8.0x=14.0$ V/m at $x=2.0$ m, so $E_x=-14.0$ V/m. It points toward $-x$, downhill.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'On a map with equipotentials every 10 V, the lines are 2 mm apart at A and 5 mm apart at B. The field is'
+options:
+  - id: a
+    text: 'stronger at A, by a factor of 2.5.'
+    feedback: 'Correct: 5000 V/m against 2000 V/m.'
+  - id: b
+    text: 'stronger at B, by a factor of 2.5.'
+    feedback: 'Wider spacing means a gentler slope.'
+  - id: c
+    text: 'stronger at A, by a factor of 6.25.'
+    feedback: 'The slope is inversely proportional to the spacing, not to its square.'
+  - id: d
+    text: 'the same, because the step is 10 V at both.'
+    feedback: 'The distance over which $V$ changes matters.'
+answer: a
+hint: '$E\approx\Delta V/\Delta s$.'
+explanation: '$E_A=10/0.002=5000$ V/m and $E_B=10/0.005=2000$ V/m. The ratio is 2.5.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A metal ball of radius 8.00 cm carries $+20.0$ nC. What is the potential 3.00 cm from its **centre**, in V?'
+answer: 2250
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'The inside of a conductor has the potential of its surface.'
+explanation: '$V=kQ/R=(8.99\times10^9)(2.00\times10^{-8})/0.0800=2.25\times10^3$ V. Using 3.00 cm in the formula would be wrong, because the field inside is zero.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A metal sphere of radius 6.00 cm with $+20.0$ nC is joined by a long wire to a neutral metal sphere of radius 4.00 cm. How much charge, in nC, stays on the larger sphere?'
+answer: 12.0
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: 'Equal potentials: charge is proportional to radius.'
+explanation: '$Q_1/6.00=Q_2/4.00$ and $Q_1+Q_2=20.0$, so $Q_1=20.0(6.00/10.0)=12.0$ nC.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A ring of radius 5.00 cm carries $+26.0$ nC. What is the potential on its axis 12.0 cm from the centre, in V?'
+answer: 1800
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Every element is at distance $\sqrt{0.0500^2+0.120^2}$.'
+explanation: 'The distance is 0.130 m. $V=(8.99\times10^9)(2.60\times10^{-8})/0.130=1.80\times10^3$ V.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'How much work, in J, must you do to carry a $+3.0$ µC charge slowly from one point to another on the **same** 500 V equipotential?'
+answer: 0
+unit: 'J'
+tolerance:
+  absolute: 0.001
+hint: '$W=q\,\Delta V$.'
+explanation: '$W=q\Delta V=(3.0\times10^{-6})(0)=0$ J, whatever path you take, even one that leaves the equipotential on the way.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: potential-and-field-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A uniform field of 160 V/m points along $+x$. Point A is at $x=0.100$ m and point B at $x=0.400$ m. What is $V_A-V_B$ in V?'
+answer: 48.0
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'The potential falls along the field.'
+explanation: '$V_A-V_B=E\,\Delta x=(160)(0.300)=48.0$ V. A is at the higher potential.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'In a region the potential is the same everywhere, 100 V. The field there is'
+options:
+  - id: a
+    text: 'impossible to say without the charge distribution.'
+    feedback: '$E_x=-dV/dx$ is all you need.'
+  - id: b
+    text: '100 V/m.'
+    feedback: 'You need a change of $V$ over a distance.'
+  - id: c
+    text: 'zero.'
+    feedback: 'Correct: no slope, no field.'
+  - id: d
+    text: 'infinite.'
+    feedback: 'That would need a sudden jump in $V$.'
+answer: c
+hint: '$E$ is the slope of $V$.'
+explanation: 'A constant has zero derivative in every direction.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The potential is $V(x,y)=6.0x^2y$ (V, metres). What is the size of $E_y$ at $x=2.0$ m, $y=1.0$ m, in V/m?'
+answer: 24.0
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: 'Treat $x$ as a constant.'
+explanation: '$E_y=-\partial V/\partial y=-6.0x^2=-24.0$ V/m, so its size is 24.0 V/m.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Air sparks at $3.0\times10^6$ V/m. What is the smallest radius, in cm, of a metal sphere that can be raised to 150 kV without sparking?'
+answer: 5.0
+unit: 'cm'
+tolerance:
+  relative: 0.015
+hint: 'For a sphere the surface field is $V/R$.'
+explanation: '$E=kQ/R^2=V/R$, so $R=V/E=(1.50\times10^5)/(3.0\times10^6)=0.050$ m $=5.0$ cm.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'Two metal spheres of different sizes are connected by a wire. After equilibrium they have the same'
+options:
+  - id: a
+    text: 'field at the surface.'
+    feedback: '$E=V/R$ is larger at the smaller sphere.'
+  - id: b
+    text: 'potential.'
+    feedback: 'Correct: otherwise charge would keep flowing.'
+  - id: c
+    text: 'surface charge density.'
+    feedback: 'The smaller sphere has the higher density.'
+  - id: d
+    text: 'charge.'
+    feedback: 'The larger sphere holds more charge.'
+answer: b
+hint: 'What would make charge move along the wire?'
+explanation: 'A potential difference would drive electrons along the wire, so equilibrium means equal potential.'
+```
+
+:::mcf-end

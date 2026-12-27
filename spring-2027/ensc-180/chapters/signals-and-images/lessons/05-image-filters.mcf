@@ -1,0 +1,302 @@
+---
+id: image-filters
+title: 'Filtering images: blur, sharpen and edges'
+description: 'Two-dimensional convolution, kernels, gradients, edge maps, noise removal and image comparison.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+completion:
+  all:
+  - activity: image-filters-notes
+    requirement: viewed
+  - activity: image-filters-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: image-filters-notes
+title: Neighbourhoods
+:::
+
+# Filtering images: blur, sharpen and edges
+
+Where is the edge of the machined part? It is where the brightness changes quickly from one pixel to the next. To find it, a program must look not at a single pixel but at its **neighbourhood**. That is the two-dimensional version of the digital filter.
+
+## Convolution with a kernel
+
+A **kernel** is a small matrix of weights, usually 3×3. Lay it over a pixel, multiply each weight by the pixel under it, and add the nine products. The sum is the new value. Move on to the next pixel.
+
+In MATLAB, `conv2(I, K, 'same')` returns an image of the same size. Strictly, convolution first turns the kernel by 180°. For symmetric kernels that makes no difference; for the edge kernels below it changes only the sign.
+
+| Purpose | Kernel | Sum |
+|---|---|---|
+| Blur (box) | $\frac19\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}$ | 1 |
+| Blur (Gaussian) | $\frac1{16}\begin{bmatrix}1&2&1\\2&4&2\\1&2&1\end{bmatrix}$ | 1 |
+| Sharpen | $\begin{bmatrix}0&-1&0\\-1&5&-1\\0&-1&0\end{bmatrix}$ | 1 |
+| Horizontal change (Sobel $x$) | $\begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix}$ | 0 |
+
+The sum of the weights is the DC gain. A sum of 1 keeps the brightness of flat areas. A sum of 0 gives 0 in flat areas, so that only changes remain.
+
+```matlab
+I = [10 10 10 90 90 90; 10 10 10 90 90 90; 10 10 10 90 90 90; 10 10 10 90 90 90];
+B = conv2(I, ones(3)/9, 'same');
+fprintf('%6.1f', B(2,:)), fprintf('\n')
+```
+```text
+   6.7  10.0  36.7  63.3  90.0  60.0
+```
+
+The sharp step 10 → 90 became a ramp 10, 36.7, 63.3, 90. The values at the left and right ends are too low: `'same'` assumes zeros outside the image. **Treat a border of the width of half a kernel as invalid**, or repeat the edge pixels before you filter.
+
+## Edges: the gradient
+
+Brightness $I(x,y)$ is a function of two variables. Its **gradient** has the components $G_x$ (change to the right) and $G_y$ (change downward). Sobel kernels estimate both and smooth a little at the same time. The strength of the edge is
+$$|G|=\sqrt{G_x^2+G_y^2},$$
+and the direction of the steepest change is $\operatorname{atan2}(G_y,G_x)$, at right angles to the edge itself. Compare $|G|$ with a threshold, and you have an edge map.
+
+![Three small images side by side: a bright disc on a dark background with noise, the blurred version, and the edge strength, which shows a bright ring.](asset:fig-edges)
+
+A derivative amplifies noise, as you saw in numerical differentiation. So **blur first, then differentiate**.
+
+## Sharpening
+
+Sharpening adds back what a blur removes: $I_{sharp}=I+\alpha(I-I_{blur})$. The kernel in the table does this in one step. It also amplifies noise, and no information is created.
+
+## Removing noise
+
+- **Gaussian noise** (every pixel slightly wrong): averaging. The box over 9 pixels reduces it by a factor of 3 and blurs edges.
+- **Salt-and-pepper noise** (some pixels black or white): the **median** of the neighbourhood. Isolated wrong pixels vanish and straight edges stay sharp.
+
+## Comparing images
+
+The usual measure is the mean squared error between two $H\times W$ images and, derived from it, the peak signal-to-noise ratio in decibels:
+$$\text{MSE}=\frac1{HW}\sum(I_1-I_2)^2,\qquad \text{PSNR}=10\log_{10}\frac{255^2}{\text{MSE}} .$$
+Above about 40 dB the difference is hardly visible. The number says nothing about *where* the errors are, so look at the difference image too.
+
+## Worked example 1: a Sobel value by hand
+
+*State.* Compute $G_x$ and $G_y$ at the centre of
+$$\begin{bmatrix}20&20&80\\20&20&80\\20&80&80\end{bmatrix}.$$
+
+*Plan.* $G_x$: right column minus left column with weights 1, 2, 1. $G_y$: bottom row minus top row with the same weights.
+
+*Solve.* $G_x=(80+2\cdot80+80)-(20+2\cdot20+20)=320-80=240$. $G_y=(20+2\cdot80+80)-(20+2\cdot20+80)=260-140=120$. $|G|=\sqrt{240^2+120^2}=268.3$ and the direction is $\operatorname{atan2}(120,240)=26.6^\circ$ below the horizontal (rows count downward).
+
+```matlab
+W = [20 20 80; 20 20 80; 20 80 80];
+Kx = [-1 0 1; -2 0 2; -1 0 1];  Ky = Kx';
+Gx = sum(sum(W.*Kx));  Gy = sum(sum(W.*Ky));
+fprintf('%d %d %.1f %.1f deg\n', Gx, Gy, hypot(Gx,Gy), atan2(Gy,Gx)*180/pi)
+```
+```text
+240 120 268.3 26.6 deg
+```
+
+*Check.* The bright area lies to the right and below, so both components are positive. The gradient points toward the bright side.
+
+## Worked example 2: finding a disc
+
+*State.* Find the radius of a bright disc in a noisy 64×64 image.
+
+*Plan.* Blur, threshold halfway between background and disc, count the area, and compute the radius from $A=\pi r^2$. Counting many pixels averages out the noise, which is more robust than locating single edge points.
+
+*Solve.*
+
+```matlab
+rng(7);
+[X, Y] = meshgrid(1:64, 1:64);
+I = 50 + 150*((X-30).^2 + (Y-34).^2 <= 15^2);
+N = I + 30*randn(64);
+G = [1 2 1; 2 4 2; 1 2 1]/16;
+S = conv2(conv2(N, G, 'same'), G, 'same');
+m = S > 125;
+r = sqrt(sum(m(:))/pi);
+fprintf('radius %.2f, centre (%.1f, %.1f)\n', r, mean(X(m)), mean(Y(m)))
+```
+```text
+radius 14.97, centre (30.0, 34.0)
+```
+
+*Check.* The true values are 15 and (30, 34). The radius is accurate to far better than one pixel, although the edge itself is blurred. (Your digits will differ slightly.)
+
+## Common mistakes and how to spot them
+
+- **Dark frame around the result:** zeros assumed outside the image.
+- **`conv2` on `uint8`.** Convert to `double` first; negative results can't be stored otherwise.
+- **A blur kernel with a sum other than 1.** The picture gets brighter or darker.
+- **Showing $G_x$ without scaling.** Half of the values are negative and look black. Show `abs(Gx)` or use `imagesc`.
+- **Differentiating before smoothing.** The edge map is full of dots.
+
+## Recap
+
+New pixel = weighted sum of the neighbourhood: `conv2(I,K,'same')`. Sum 1 for blur and sharpen, sum 0 for edges. $|G|=\sqrt{G_x^2+G_y^2}$. Average against Gaussian noise, median against isolated pixels. Borders are unreliable.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: image-filters-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: if-box
+type: numeric
+prompt: |-
+  What is the 3×3 box-blur result at the centre of
+  $$\begin{bmatrix}10&20&30\\40&140&40\\30&20&30\end{bmatrix}?$$
+answer: 40
+tolerance:
+  absolute: 0.01
+hint: The mean of the nine values.
+explanation: 'The sum is 360, and $360/9=40$. The single bright pixel was lowered from 140 to 40.'
+```
+
+```mcf-question
+id: if-median
+type: numeric
+prompt: 'What is the 3×3 median at the centre of the same matrix (10, 20, 30, 40, 140, 40, 30, 20, 30)?'
+answer: 30
+tolerance:
+  absolute: 0
+hint: Sort the nine values and take the fifth.
+explanation: 'Sorted: 10, 20, 20, 30, **30**, 30, 40, 40, 140. The outlier has no influence.'
+```
+
+```mcf-question
+id: if-sobel
+type: numeric
+prompt: |-
+  What is $G_x$ (right minus left, weights 1, 2, 1) at the centre of
+  $$\begin{bmatrix}5&9&15\\5&9&15\\5&9&15\end{bmatrix}?$$
+answer: 40
+tolerance:
+  absolute: 0
+hint: '$4\cdot(\text{right}-\text{left})$ for a vertical edge.'
+explanation: '$(15+30+15)-(5+10+5)=60-20=40$. $G_y$ is 0, because the rows are equal.'
+```
+
+```mcf-question
+id: if-sharpen
+type: numeric
+prompt: 'The sharpening kernel $\begin{bmatrix}0&-1&0\\-1&5&-1\\0&-1&0\end{bmatrix}$ is applied to a pixel of value 120 whose four direct neighbours are 100, 110, 100 and 90. What is the result?'
+answer: 200
+tolerance:
+  absolute: 0
+hint: '$5\cdot120$ minus the four neighbours.'
+explanation: '$600-400=200$. In a flat area of value $v$ the result would be $5v-4v=v$.'
+```
+
+```mcf-question
+id: if-kernel-sum
+type: multiple_choice
+prompt: 'A kernel is $\begin{bmatrix}-1&-1&-1\\-1&8&-1\\-1&-1&-1\end{bmatrix}$. What does it return in an area of constant brightness?'
+options:
+- id: a
+  text: '8 times the brightness'
+  feedback: The eight neighbours subtract that again.
+- id: b
+  text: '0'
+  feedback: 'Correct: the weights add to 0, so it responds only to changes.'
+- id: c
+  text: The mean of the neighbourhood
+  feedback: That is the box filter.
+- id: d
+  text: The same brightness
+  feedback: That needs a sum of 1.
+answer: b
+hint: Add up the weights.
+explanation: '$8-8=0$. This Laplacian-type kernel detects points and edges in all directions.'
+```
+
+```mcf-question
+id: if-edge-steps
+type: ordering
+prompt: Order the steps of a simple edge detector.
+items:
+- id: a
+  text: 'Compute `Gx` and `Gy` with the Sobel kernels'
+- id: b
+  text: 'Compute the strength `sqrt(Gx.^2 + Gy.^2)`'
+- id: c
+  text: Compare the strength with a threshold to get a logical edge map
+- id: d
+  text: 'Convert the image to `double`'
+- id: e
+  text: Blur with a Gaussian kernel to reduce noise
+answer: [d, e, a, b, c]
+scoring: partial
+hint: 'Noise must go before the derivative, and the derivative before the strength.'
+explanation: 'In `uint8`, negative slopes would be cut off, so the conversion comes first. Blurring after the derivative would be possible mathematically, but the strength is nonlinear, so it must come after the smoothing.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: image-filters-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: if-psnr
+type: numeric
+prompt: 'Two `uint8` images have the mean squared error 6.5. What is the PSNR in dB? Give 3 significant figures.'
+answer: 40
+unit: dB
+tolerance:
+  absolute: 0.05
+hint: '$10\log_{10}\frac{255^2}{6.5}$.'
+explanation: '$\frac{65025}{6.5}=10004$, and $10\log_{10}10004=40.0$ dB.'
+```
+
+```mcf-question
+id: if-conv2-size
+type: numeric
+prompt: '`conv2(I,K)` without `''same''` returns all positions where the two overlap. What is the number of rows of the result for a 100×80 image and a 5×5 kernel?'
+answer: 104
+tolerance:
+  absolute: 0
+hint: '$H+h-1$, as in one dimension.'
+explanation: '$100+5-1=104$ rows and 84 columns.'
+```
+
+```mcf-question
+id: if-choose
+type: multiple_choice
+prompt: A scanned document has isolated black dots on white paper and thin black letters. Which filter removes the dots with the least harm?
+options:
+- id: a
+  text: A 3×3 median
+  feedback: 'Correct, as long as the letter strokes are wider than about 1 pixel.'
+- id: b
+  text: A 9×9 box blur
+  feedback: Turns dots and letters into grey smudges.
+- id: c
+  text: The sharpening kernel
+  feedback: Also emphasizes them.
+- id: d
+  text: The Sobel filter
+  feedback: Emphasizes the dots.
+answer: a
+hint: Which filter ignores a single outlier among nine pixels?
+explanation: 'One black pixel among nine never is the median. Strokes 2 or more pixels wide survive, because they fill enough of the window.'
+```
+
+```mcf-question
+id: if-gradient
+type: numeric
+prompt: 'At a pixel $G_x=-30$ and $G_y=40$. What is the edge strength?'
+answer: 50
+tolerance:
+  absolute: 0.001
+hint: Pythagoras.
+explanation: '$\sqrt{900+1600}=50$. The minus sign says that it gets darker to the right.'
+```
+
+:::mcf-end

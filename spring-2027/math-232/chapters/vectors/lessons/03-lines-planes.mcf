@@ -1,0 +1,296 @@
+---
+id: lines-planes-cross
+title: "Lines, planes and the cross product"
+estimated_duration: PT75M
+learning_outcomes:
+  - {id: describe, statement: "Convert between vector, parametric and general equations of lines and planes."}
+  - {id: cross, statement: "Use the cross product for normals, areas and volumes."}
+  - {id: distance, statement: "Find distances from points to planes and lines by projection."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Lines, planes and normals"
+:::
+
+# Two ways to describe a flat object
+
+You can describe a plane by saying **how to move in it** (start here, go along these two directions) or by saying **what it forbids** (every point satisfies this equation). The first is parametric, the second is an equation. Moving between them is a skill you will use for solution sets, null spaces and orthogonal complements.
+
+## Lines
+
+The line through $P$ with direction $\mathbf d\neq\mathbf0$ is
+
+$$
+\mathbf x=\mathbf p+t\,\mathbf d,\qquad t\in\mathbb R .
+$$
+
+This works in any $\mathbb R^n$. Component by component you get **parametric equations**. The direction can be any nonzero multiple of $\mathbf d$, and the base point can be any point on the line, so one line has many correct descriptions.
+
+In $\mathbb R^2$ a line is also given by one equation $ax+by=c$. The vector $\mathbf n=(a,b)$ is a **normal**: it is orthogonal to the line.
+
+## Planes
+
+The plane through $P$ with non-parallel directions $\mathbf u,\mathbf v$ is
+
+$$
+\mathbf x=\mathbf p+s\,\mathbf u+t\,\mathbf v .
+$$
+
+In $\mathbb R^3$ a plane is also fixed by a point and a normal $\mathbf n=(a,b,c)$. A point $\mathbf x$ is on the plane exactly when $\mathbf x-\mathbf p$ is orthogonal to $\mathbf n$:
+
+$$
+\mathbf n\cdot(\mathbf x-\mathbf p)=0\quad\Longleftrightarrow\quad ax+by+cz=d,\qquad d=\mathbf n\cdot\mathbf p .
+$$
+
+So you can read a normal straight off the coefficients. Two planes are parallel when their normals are parallel, and the angle between planes is the (acute) angle between normals.
+
+One linear equation in $\mathbb R^3$ gives a plane, not a line. A line in $\mathbb R^3$ needs two equations, as the intersection of two planes.
+
+## The cross product
+
+To go from directions to a normal in $\mathbb R^3$, you want a vector orthogonal to both $\mathbf u$ and $\mathbf v$. The **cross product** is one:
+
+$$
+\mathbf u\times\mathbf v=\begin{bmatrix}u_2v_3-u_3v_2\\u_3v_1-u_1v_3\\u_1v_2-u_2v_1\end{bmatrix}.
+$$
+
+It exists only in $\mathbb R^3$. A reliable way to compute it is to cover one column at a time in
+
+$$
+\begin{bmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\end{bmatrix}
+$$
+
+and take the $2\times2$ determinant of what remains, with signs $+,-,+$.
+
+Its properties:
+
+- $\mathbf u\times\mathbf v$ is orthogonal to $\mathbf u$ and to $\mathbf v$, with direction from the right-hand rule.
+- $\mathbf v\times\mathbf u=-\mathbf u\times\mathbf v$, and $\mathbf u\times\mathbf u=\mathbf0$.
+- $\lVert\mathbf u\times\mathbf v\rVert=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\sin\theta$, the **area of the parallelogram** with sides $\mathbf u,\mathbf v$. A triangle has half that.
+- The **scalar triple product** $\lvert\mathbf u\cdot(\mathbf v\times\mathbf w)\rvert$ is the volume of the parallelepiped with edges $\mathbf u,\mathbf v,\mathbf w$. It is zero when the three vectors lie in one plane.
+
+It is not associative: $(\mathbf u\times\mathbf v)\times\mathbf w$ and $\mathbf u\times(\mathbf v\times\mathbf w)$ usually differ.
+
+## Distance from a point to a plane
+
+![A point Q above a plane, a point P in the plane, the normal n, and the perpendicular distance from Q down to the plane](asset:plane-distance)
+
+Pick any point $P$ on the plane. The distance from $Q$ is the length of the projection of $\overrightarrow{PQ}$ onto the normal:
+
+$$
+D=\frac{\lvert\mathbf n\cdot\overrightarrow{PQ}\rvert}{\lVert\mathbf n\rVert}=\frac{\lvert aq_1+bq_2+cq_3-d\rvert}{\sqrt{a^2+b^2+c^2}} .
+$$
+
+The second form follows because $\mathbf n\cdot P=d$. For a point and a **line**, project $\overrightarrow{PQ}$ onto $\mathbf d$ and take the length of the remainder.
+
+## Example 1: plane through three points
+
+**Problem.** Find an equation of the plane through $A=(1,0,2)$, $B=(3,1,1)$, $C=(2,2,2)$, and the area of triangle $ABC$.
+
+**Plan.** Two edge vectors give directions; their cross product gives the normal and the area.
+
+**Solve.** $\overrightarrow{AB}=(2,1,-1)$ and $\overrightarrow{AC}=(1,2,0)$.
+
+$$
+\mathbf n=(1\cdot0-(-1)\cdot2,\;(-1)\cdot1-2\cdot0,\;2\cdot2-1\cdot1)=(2,-1,3).
+$$
+
+With $A$: $d=2(1)-0+3(2)=8$. The plane is $2x-y+3z=8$.
+
+**Check** all three points: $2-0+6=8$ ✓, $6-1+3=8$ ✓, $4-2+6=8$ ✓. The triangle's area is $\frac12\lVert\mathbf n\rVert=\frac12\sqrt{14}\approx1.87$.
+
+## Example 2: where two planes meet
+
+**Problem.** Describe the intersection of $x+y-z=2$ and $2x-y+z=1$.
+
+**Solve.** Add the equations: $3x=3$, so $x=1$. Then $y-z=1$. Let $z=t$: $y=1+t$. The intersection is the line
+
+$$
+\mathbf x=(1,1,0)+t(0,1,1).
+$$
+
+**Check.** The direction must be orthogonal to both normals: $(0,1,1)\cdot(1,1,-1)=0$ ✓ and $(0,1,1)\cdot(2,-1,1)=0$ ✓.
+
+## Example 3: closest point
+
+**Problem.** Find the distance from $Q=(4,1,5)$ to the plane $2x-y+2z=8$, and the point of the plane closest to $Q$.
+
+**Solve.** $\mathbf n\cdot Q-d=8-1+10-8=9$ and $\lVert\mathbf n\rVert=3$, so $D=3$. To land on the plane, walk back along the normal: $Q-t\mathbf n$ with $t=\frac{9}{\mathbf n\cdot\mathbf n}=\frac99=1$. The closest point is $(4,1,5)-(2,-1,2)=(2,2,3)$.
+
+**Check.** $2(2)-2+2(3)=8$ ✓, and the step has length $3$ ✓.
+
+## Common mistakes
+
+- **Middle sign of the cross product.** Dot your answer with both vectors. Both results must be 0. This takes ten seconds and catches almost every slip.
+- **Mixing up directions and normals.** In $\mathbf x=\mathbf p+t\mathbf d$ the vector $\mathbf d$ lies *in* the line. In $ax+by+cz=d$ the vector $(a,b,c)$ sticks *out* of the plane.
+- **Forgetting the constant** in the distance formula, or the absolute value.
+
+## Recap
+
+- Line: $\mathbf x=\mathbf p+t\mathbf d$. Plane: $\mathbf x=\mathbf p+s\mathbf u+t\mathbf v$ or $\mathbf n\cdot\mathbf x=\mathbf n\cdot\mathbf p$.
+- $\mathbf u\times\mathbf v\perp\mathbf u,\mathbf v$, with length equal to the parallelogram's area.
+- Point to plane: $D=\lvert\mathbf n\cdot Q-d\rvert/\lVert\mathbf n\rVert$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'What is $(1,2,-1)\times(3,0,2)$?'
+options:
+  - {id: a, text: '$(4,5,-6)$', feedback: 'The middle sign is flipped. Dot with $(1,2,-1)$: $4+10+6\ne0$.'}
+  - {id: b, text: '$(-4,5,6)$', feedback: 'This is $\mathbf v\times\mathbf u$, the reverse order.'}
+  - {id: c, text: '$(3,0,-2)$', feedback: 'This multiplies component by component, which is not a cross product.'}
+  - {id: d, text: '$(4,-5,-6)$', feedback: 'Right. It is orthogonal to both vectors.'}
+answer: d
+hint: "Check your result by dotting it with both vectors."
+explanation: '$(2\cdot2-(-1)\cdot0,\;(-1)\cdot3-1\cdot2,\;1\cdot0-2\cdot3)=(4,-5,-6)$. Tests: $4-10+6=0$ and $12+0-12=0$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A plane contains $(2,-1,3)$ and has normal $(4,1,-2)$. Its equation is $4x+y-2z=d$. Find $d$.'
+answer: 1
+tolerance: 0.001
+hint: "Substitute the point."
+explanation: '$d=4(2)+(-1)-2(3)=8-1-6=1$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the area of the triangle with vertices $(0,0,0)$, $(2,1,2)$ and $(1,-1,0)$. Give 3 significant figures.'
+answer: 2.06
+tolerance: 0.01
+hint: "Half the length of a cross product."
+explanation: '$(2,1,2)\times(1,-1,0)=(1\cdot0-2(-1),\;2\cdot1-2\cdot0,\;-2-1)=(2,2,-3)$, with length $\sqrt{17}$. The area is $\frac{\sqrt{17}}{2}\approx2.06$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The line $\mathbf x=(1,2,-1)+t(2,-1,3)$ meets the plane $x+y+z=10$. At what value of $t$?'
+answer: 2
+tolerance: 0.001
+hint: "Substitute the parametric equations into the plane."
+explanation: '$(1+2t)+(2-t)+(-1+3t)=2+4t=10$, so $t=2$ and the point is $(5,0,5)$. Check: $5+0+5=10$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Find the distance from $(1,1,1)$ to the plane $2x+3y-6z=13$.'
+answer: 2
+tolerance: 0.01
+hint: "$\\sqrt{4+9+36}$ is a whole number."
+explanation: '$\lvert2+3-6-13\rvert=14$ and $\lVert(2,3,-6)\rVert=7$, so $D=\frac{14}{7}=2$. Dropping the constant 13 would give $\frac17$, which is a common wrong answer.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Which vector is a direction for the line where $x-2y+z=4$ meets $3x+y-z=1$?'
+options:
+  - {id: a, text: '$(4,-1,0)$', feedback: 'This is the sum of the normals. The direction must be orthogonal to both.'}
+  - {id: b, text: '$(1,4,7)$', feedback: 'Right: it is the cross product of the normals.'}
+  - {id: c, text: '$(1,-4,7)$', feedback: 'Test with the first normal: $1+8+7\neq0$. The middle sign is wrong.'}
+  - {id: d, text: '$(1,-2,1)$', feedback: 'This is the normal of the first plane. It sticks out of that plane.'}
+answer: b
+hint: "It is orthogonal to both normals."
+explanation: '$(1,-2,1)\times(3,1,-1)=(2-1,\;3-(-1),\;1+6)=(1,4,7)$. Tests: $1-8+7=0$ and $3+4-7=0$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'For which $k$ do $(1,0,2)$, $(0,3,1)$ and $(2,3,k)$ lie in a common plane through the origin?'
+answer: 5
+tolerance: 0.001
+hint: "The scalar triple product must be zero."
+explanation: '$(1,0,2)\times(0,3,1)=(0-6,\;0-1,\;3-0)=(-6,-1,3)$. Dot with $(2,3,k)$: $-12-3+3k=0$, so $k=5$. Indeed $(2,3,5)=2(1,0,2)+(0,3,1)$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The plane through $(1,0,0)$, $(0,2,0)$ and $(0,0,4)$ can be written $4x+by+cz=4$. Find $b+c$.'
+answer: 3
+tolerance: 0.001
+hint: "Substitute the points one at a time."
+explanation: 'At $(0,2,0)$: $2b=4$, so $b=2$. At $(0,0,4)$: $4c=4$, so $c=1$. The sum is $3$. The cross product route gives $(-1,2,0)\times(-1,0,4)=(8,4,2)=2(4,2,1)$, the same normal direction.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find the distance between the parallel planes $x-2y+2z=3$ and $x-2y+2z=15$.'
+answer: 4
+tolerance: 0.01
+hint: "Choose a point on one plane and measure to the other."
+explanation: 'The point $(3,0,0)$ is on the first plane. Its distance to the second is $\frac{\lvert3-15\rvert}{3}=4$. Subtracting the constants without dividing by the normal length would give 12.'
+```
+
+```mcf-question
+id: c3
+type: matching
+prompt: "Match each object to its description in $\\mathbb R^3$."
+premises:
+  - {id: one, text: '$2x-y=3$ (with $z$ free)'}
+  - {id: two, text: '$\mathbf x=(1,0,2)+t(3,0,-1)$'}
+  - {id: three, text: '$\mathbf x=s(1,1,0)+t(2,2,0)$'}
+  - {id: four, text: '$\mathbf x=s(1,1,0)+t(1,-1,0)$'}
+responses:
+  - {id: linepoint, text: 'A line that misses the origin'}
+  - {id: lineorigin, text: 'A line through the origin'}
+  - {id: planeorigin, text: 'A plane through the origin'}
+  - {id: planeoff, text: 'A plane that misses the origin'}
+answer: {one: planeoff, two: linepoint, three: lineorigin, four: planeorigin}
+scoring: partial
+hint: "Check whether the two directions are parallel, and whether the origin satisfies the description."
+explanation: |-
+  One equation in $\mathbb R^3$ is a plane, and $(0,0,0)$ fails $2x-y=3$. The second is a line; setting $(1+3t,0,2-t)=\mathbf0$ needs $t=-\frac13$ and $t=2$ at once, so it misses the origin. In the third, $(2,2,0)$ is parallel to $(1,1,0)$, so only a line is covered. In the fourth, the directions are not parallel and they span the plane $z=0$.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $\mathbf u\times\mathbf v=\mathbf0$ for nonzero $\mathbf u,\mathbf v$ in $\mathbb R^3$, then $\mathbf u$ and $\mathbf v$ are orthogonal.'
+answer: false
+hint: "Which trigonometric function appears in the length of the cross product?"
+explanation: 'False. $\lVert\mathbf u\times\mathbf v\rVert=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\sin\theta=0$ means $\theta=0$ or $\pi$, so they are **parallel**. Example: $(1,0,0)$ and $(2,0,0)$ have zero cross product and dot product 2.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Find the distance from $Q=(3,3,1)$ to the line $\mathbf x=(1,0,1)+t(1,1,0)$. Give 3 significant figures.'
+answer: 0.707
+tolerance: 0.005
+hint: "Project $\\overrightarrow{PQ}$ onto the direction and measure the remainder."
+explanation: '$\overrightarrow{PQ}=(2,3,0)$ and $\mathbf d=(1,1,0)$. The projection is $\frac52(1,1,0)$ and the remainder is $(-\frac12,\frac12,0)$, with length $\frac{1}{\sqrt2}\approx0.707$.'
+```
+
+:::mcf-end

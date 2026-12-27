@@ -1,0 +1,288 @@
+---
+id: diagnostic
+title: "Diagnostic quiz"
+estimated_duration: PT40M
+learning_outcomes:
+  - id: readiness
+    statement: "Find which prerequisite skills need review before the first lecture."
+---
+
+:::mcf-activity
+type: notes
+id: diagnostic-notes
+title: "Before you start"
+:::
+
+# Diagnostic quiz
+
+Fourteen questions, no notes, calculator allowed, about 30 minutes. The score does not matter. What matters is which questions you miss, because each explanation names the section of the next lesson, *Prerequisite refresher*, that repairs the gap. Use the atomic weights H 1.008, C 12.011, N 14.007, O 15.999, Na 22.990, Cl 35.45.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: diagnostic-test
+title: "Diagnostic"
+evaluation: automatic
+passing_score: 0.6
+:::
+
+```mcf-question
+id: d-sci
+type: numeric
+prompt: |-
+  Evaluate $\dfrac{(6.0\times10^{23})(2.0\times10^{-3})}{3.0\times10^{20}}$.
+answer: 4.0
+tolerance:
+  relative: 0.01
+hint: |-
+  Handle the front numbers and the powers of ten separately.
+explanation: |-
+  $(6.0)(2.0)/3.0 = 4.0$ and $10^{23-3-20} = 10^{0}$, so the value is 4.0. If you missed it, review *Powers of ten and logarithms*.
+```
+
+```mcf-question
+id: d-unit
+type: numeric
+prompt: |-
+  Mercury has density $1.36\times10^4$ kg/m³. Give the density in g/cm³.
+answer: 13.6
+unit: "g/cm³"
+tolerance:
+  relative: 0.005
+hint: |-
+  1 kg = 1000 g, and 1 m³ is a cube 100 cm on each side.
+explanation: |-
+  $1.36\times10^4\ \dfrac{\text{kg}}{\text{m}^3}\times\dfrac{10^3\ \text{g}}{1\ \text{kg}}\times\dfrac{1\ \text{m}^3}{10^6\ \text{cm}^3} = 13.6$ g/cm³. The usual slip is dividing by 100 instead of $100^3$. Review *Units as algebra*.
+```
+
+```mcf-question
+id: d-rearr
+type: numeric
+prompt: |-
+  In $PV = nRT$, $P = 1.00$, $V = 22.4$, $n = 1.00$ and $T = 273$ (units omitted). Find $R$ to three significant figures.
+answer: 0.0821
+tolerance:
+  relative: 0.01
+hint: |-
+  Isolate $R$ before you substitute.
+explanation: |-
+  $R = PV/(nT) = (1.00)(22.4)/[(1.00)(273)] = 0.0821$. Review *Rearranging formulas*.
+```
+
+```mcf-question
+id: d-log
+type: numeric
+prompt: |-
+  $A = -\log_{10} T$. What is $A$ when $T = 0.00500$? Give three significant figures.
+answer: 2.30
+tolerance:
+  relative: 0.01
+hint: |-
+  Use the $\log_{10}$ key, not $\ln$.
+explanation: |-
+  $-\log_{10}(5.00\times10^{-3}) = 3 - 0.699 = 2.30$. An answer of 5.30 means that you pressed $\ln$. Review *Powers of ten and logarithms*.
+```
+
+```mcf-question
+id: d-name1
+type: multiple_choice
+prompt: |-
+  What is the formula of iron(III) sulfate?
+options:
+  - id: a
+    text: |-
+      $\text{Fe}_2\text{S}_3$
+    feedback: |-
+      That is iron(III) sulfide. Sulfate contains oxygen.
+  - id: b
+    text: |-
+      $\text{Fe}_2(\text{SO}_4)_3$
+    feedback: |-
+      Correct: two 3+ ions balance three 2− ions.
+  - id: c
+    text: |-
+      $\text{FeSO}_4$
+    feedback: |-
+      That is iron(II) sulfate.
+  - id: d
+    text: |-
+      $\text{Fe}_3(\text{SO}_4)_2$
+    feedback: |-
+      The charges have been used on their own ions instead of crossed over: total +9 and −4.
+answer: b
+hint: |-
+  Write the two ions with their charges first.
+explanation: |-
+  $\text{Fe}^{3+}$ and $\text{SO}_4^{2-}$: total charge is zero with $2(+3) + 3(-2)$. Review *Names, formulas and charges*.
+```
+
+```mcf-question
+id: d-name2
+type: multiple_choice
+prompt: |-
+  What is $\text{N}_2\text{O}_4$ called?
+options:
+  - id: a
+    text: |-
+      dinitrogen tetroxide
+    feedback: |-
+      Correct: two nonmetals, so prefixes count the atoms.
+  - id: b
+    text: |-
+      nitrate
+    feedback: |-
+      Nitrate is the ion $\text{NO}_3^-$.
+  - id: c
+    text: |-
+      nitrogen oxide
+    feedback: |-
+      The prefixes are missing, so the name could describe several compounds.
+  - id: d
+    text: |-
+      nitrogen(II) oxide
+    feedback: |-
+      Nitrogen here has oxidation number +4, and prefixes are normal for two nonmetals.
+answer: a
+hint: |-
+  Two nonmetals: use prefixes.
+explanation: |-
+  Two nonmetals take counting prefixes: di-nitrogen tetr-oxide. Review *Names, formulas and charges*.
+```
+
+```mcf-question
+id: d-pne
+type: numeric
+prompt: |-
+  How many electrons does the ion $^{37}_{17}\text{Cl}^{-}$ have?
+answer: 18
+tolerance:
+  absolute: 0
+hint: |-
+  The atomic number counts protons. Then use the charge.
+explanation: |-
+  Chlorine has 17 protons. A charge of 1− means one more electron than protons: 18. The mass number 37 only tells you that there are 20 neutrons. Review *Names, formulas and charges*.
+```
+
+```mcf-question
+id: d-mm
+type: numeric
+prompt: |-
+  Find the molar mass of butane, $\text{C}_4\text{H}_{10}$, in g/mol.
+answer: 58.12
+unit: "g/mol"
+tolerance:
+  relative: 0.002
+hint: |-
+  Add up four carbons and ten hydrogens.
+explanation: |-
+  $4(12.011) + 10(1.008) = 48.044 + 10.080 = 58.12$ g/mol. Review *The mole in one page*.
+```
+
+```mcf-question
+id: d-mol
+type: numeric
+prompt: |-
+  How many moles of water molecules are in 2.70 g of water?
+answer: 0.150
+unit: "mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Molar mass of water is about 18.02 g/mol.
+explanation: |-
+  $2.70/18.02 = 0.1498 \approx 0.150$ mol. Review *The mole in one page*.
+```
+
+```mcf-question
+id: d-bal
+type: numeric
+prompt: |-
+  Balance $\text{C}_4\text{H}_{10} + \text{O}_2 \rightarrow \text{CO}_2 + \text{H}_2\text{O}$ with the smallest whole numbers. What is the coefficient of $\text{O}_2$?
+answer: 13
+tolerance:
+  absolute: 0
+hint: |-
+  Balance C, then H, then O. Double everything if a half appears.
+explanation: |-
+  One butane gives 4 CO₂ and 5 H₂O, which hold 13 O atoms, or $\tfrac{13}{2}$ O₂. Doubling: $2\text{C}_4\text{H}_{10} + 13\text{O}_2 \rightarrow 8\text{CO}_2 + 10\text{H}_2\text{O}$. The coefficient is 13. Review *Balancing*.
+```
+
+```mcf-question
+id: d-stoich
+type: numeric
+prompt: |-
+  Using $\text{C}_3\text{H}_8 + 5\text{O}_2 \rightarrow 3\text{CO}_2 + 4\text{H}_2\text{O}$, how many moles of O₂ react with 1.10 mol of propane?
+answer: 5.50
+unit: "mol"
+tolerance:
+  relative: 0.005
+hint: |-
+  The coefficients give the ratio 5 to 1.
+explanation: |-
+  $1.10 \times \tfrac{5}{1} = 5.50$ mol. Review *The mole in one page*.
+```
+
+```mcf-question
+id: d-conc
+type: numeric
+prompt: |-
+  2.92 g of NaCl is dissolved and made up to 250.0 mL. What is the concentration in mol/L?
+answer: 0.200
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Moles first, then divide by litres of solution.
+explanation: |-
+  $n = 2.92/58.44 = 0.04997$ mol. $c = 0.04997/0.2500 = 0.200$ mol/L. Review *The mole in one page*.
+```
+
+```mcf-question
+id: d-line
+type: numeric
+prompt: |-
+  A straight line passes through $(2.0, 11.0)$ and $(5.0, 23.0)$. What is its slope?
+answer: 4.0
+tolerance:
+  relative: 0.01
+hint: |-
+  Rise over run.
+explanation: |-
+  $(23.0 - 11.0)/(5.0 - 2.0) = 12.0/3.0 = 4.0$. The intercept is then $11.0 - 4.0(2.0) = 3.0$. Review *Straight lines*.
+```
+
+```mcf-question
+id: d-element
+type: multiple_choice
+prompt: |-
+  Which set contains only a halogen, an alkali metal and a noble gas, in that order?
+options:
+  - id: a
+    text: |-
+      I, Li, N
+    feedback: |-
+      Nitrogen is in group 15.
+  - id: b
+    text: |-
+      Cl, Ca, He
+    feedback: |-
+      Calcium is an alkaline earth metal, group 2.
+  - id: c
+    text: |-
+      O, Na, Ne
+    feedback: |-
+      Oxygen is in group 16.
+  - id: d
+    text: |-
+      Br, K, Ar
+    feedback: |-
+      Correct: groups 17, 1 and 18.
+answer: d
+hint: |-
+  Halogens are group 17, alkali metals group 1, noble gases group 18.
+explanation: |-
+  Br is in group 17, K in group 1 and Ar in group 18. If group names are rusty, learn the first four periods with symbols now. Every bonding chapter assumes them.
+```
+
+:::mcf-end

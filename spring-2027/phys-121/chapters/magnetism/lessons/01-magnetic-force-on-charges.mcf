@@ -1,0 +1,306 @@
+---
+id: magnetic-force-on-charges
+title: 'Magnetic force on moving charges'
+description: 'The force law and right-hand rule, circular and helical motion, velocity selectors and mass spectrometers.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: lorentz-force
+    statement: 'Find the size and direction of the magnetic force on a moving charge.'
+  - id: cyclotron
+    statement: 'Analyse circular and helical motion in a uniform magnetic field.'
+completion:
+  all:
+    - activity: magnetic-force-on-charges-notes
+      requirement: viewed
+    - activity: magnetic-force-on-charges-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: magnetic-force-on-charges-notes
+title: 'A force that never does work'
+:::
+
+# Magnetic force on moving charges
+
+The aurora glows near the poles and almost never at the equator. The particles that cause it come from the Sun and arrive from everywhere. Something steers them. That something is the Earth's magnetic field, and its rule is unlike any force you've met: it acts only on *moving* charges, and it pushes *sideways*.
+
+## The force law
+
+A charge $q$ moving with velocity $\vec v$ in a magnetic field $\vec B$ feels
+
+$$
+\vec F=q\,\vec v\times\vec B,\qquad F=\lvert q\rvert vB\sin\phi ,
+$$
+
+where $\phi$ is the angle between $\vec v$ and $\vec B$. The unit of $B$ is the **tesla**, $1\ \mathrm T=1\ \mathrm{N/(A\,m)}$. The Earth's field is about $5\times10^{-5}$ T, a fridge magnet's about $10^{-2}$ T, and a hospital MRI's 1.5 to 3 T.
+
+**Direction, right-hand rule:** fingers along $\vec v$, curl them toward $\vec B$, and the thumb gives $\vec v\times\vec B$. For a *negative* charge the force is opposite to the thumb. In components, $\hat\imath\times\hat\jmath=\hat k$, $\hat\jmath\times\hat k=\hat\imath$, $\hat k\times\hat\imath=\hat\jmath$, and reversing the order reverses the sign.
+
+Three consequences to remember:
+
+- No force on a charge at rest, or moving *along* $\vec B$.
+- The force is perpendicular to both $\vec v$ and $\vec B$.
+- Since $\vec F\perp\vec v$, the magnetic force **does no work**. It can turn a particle but never change its speed.
+
+With both fields present, $\vec F=q(\vec E+\vec v\times\vec B)$, the **Lorentz force**.
+
+## Circles
+
+![A positive charge in a field into the page circles counter-clockwise. The force arrows point to the centre.](asset:charge-circle)
+
+A charge moving perpendicular to a uniform field feels a constant force always at right angles to its velocity: exactly what circular motion needs. Newton's second law, $qvB=mv^2/r$, gives
+
+$$
+r=\frac{mv}{\lvert q\rvert B},\qquad T=\frac{2\pi r}{v}=\frac{2\pi m}{\lvert q\rvert B},\qquad f=\frac{\lvert q\rvert B}{2\pi m}.
+$$
+
+Look at the period: *speed and radius have dropped out.* Fast particles make large circles, slow ones small circles, in the same time. The **cyclotron** accelerator is built on that: a voltage that flips at the fixed frequency $f$ kicks the particle every half turn, however large its circle has grown.
+
+If $\vec v$ also has a component along $\vec B$, that part is unchanged, and the path is a **helix** winding around the field lines. That is how the Earth's field guides solar particles toward the poles.
+
+## Example 1: an electron in a magnetic field
+
+*An electron accelerated from rest through 400 V enters a 1.50 mT field at right angles. Find the radius of its path and the time for one circle.*
+
+**Plan.** Energy gives the speed; then use the radius formula.
+
+**Solve.** $v=\sqrt{2eV/m}=\sqrt{2(1.60\times10^{-19})(400)/(9.11\times10^{-31})}=1.185\times10^7$ m/s. Then
+
+$$
+r=\frac{mv}{eB}=\frac{(9.11\times10^{-31})(1.185\times10^7)}{(1.60\times10^{-19})(1.50\times10^{-3})}=4.50\ \mathrm{cm},\qquad T=\frac{2\pi m}{eB}=2.38\times10^{-8}\ \mathrm s.
+$$
+
+**Check.** $2\pi r/v=0.283/(1.185\times10^7)=2.39\times10^{-8}$ s. A weak field bends an electron beam easily, because the electron is so light.
+
+## Velocity selector and mass spectrometer
+
+![Ions pass undeflected through crossed electric and magnetic fields, then curve through half circles in a second magnetic field. Heavier ions land farther away.](asset:mass-spectrometer)
+
+Cross the two fields so that $qE$ and $qvB$ oppose each other. Only particles with
+
+$$
+v=\frac EB
+$$
+
+go straight, whatever their charge or mass. Slower ones follow $\vec E$, and faster ones the magnetic force.
+
+Behind the slit, a field $B'$ alone bends the ions into half circles. They land a distance $2r$ away, and $m=\dfrac{qB'r}{v}$. This is a **mass spectrometer**. It separates isotopes, dates rocks and detects drugs.
+
+## Example 2: separating isotopes
+
+*Singly charged carbon ions, $^{12}\mathrm C$ and $^{13}\mathrm C$, pass a selector with $E=1.20\times10^5$ V/m and $B=0.600$ T. The second field is 0.800 T. How far apart do they land? (1 u $=1.66\times10^{-27}$ kg.)*
+
+**Solve.** $v=E/B=2.00\times10^5$ m/s. For mass $m$, $2r=\dfrac{2mv}{qB'}$, so the separation is
+
+$$
+\Delta(2r)=\frac{2(\Delta m)v}{qB'}=\frac{2(1.66\times10^{-27})(2.00\times10^5)}{(1.60\times10^{-19})(0.800)}=5.19\ \mathrm{mm}.
+$$
+
+**Check.** $^{12}\mathrm C$ itself lands at $2r=62$ mm, and 1/12 of that is 5.2 mm. An easy separation to detect.
+
+## Common mistakes
+
+- **Forgetting to flip the direction for electrons.**
+- **Using $F=qvB$ when $\vec v$ isn't perpendicular to $\vec B$.** Include $\sin\phi$.
+- **"The field speeds the particle up."** Never by magnetic force alone.
+- **Balancing a selector with $E=B$.** Compare forces: $E=vB$.
+
+## Recap
+
+$F=\lvert q\rvert vB\sin\phi$, sideways, no work. $r=mv/\lvert q\rvert B$; $T=2\pi m/\lvert q\rvert B$, independent of $v$. Selector: $v=E/B$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: magnetic-force-on-charges-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A proton moves at $6.00\times10^5$ m/s perpendicular to a 0.500 T field. What is the size of the force on it, in N?'
+answer: 4.80e-14
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: '$F=qvB$ at right angles.'
+explanation: '$F=(1.60\times10^{-19})(6.00\times10^5)(0.500)=4.80\times10^{-14}$ N.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'An **electron** moves along $+x$ in a field along $+y$. The force on it points along'
+options:
+  - id: a
+    text: '$-y$.'
+    feedback: 'The force is always perpendicular to $\vec B$.'
+  - id: b
+    text: '$-x$.'
+    feedback: 'The force is always perpendicular to $\vec v$.'
+  - id: c
+    text: '$-z$.'
+    feedback: 'Correct: $\hat\imath\times\hat\jmath=\hat k$, and the negative charge reverses it.'
+  - id: d
+    text: '$+z$.'
+    feedback: 'That''s for a positive charge.'
+answer: c
+hint: 'Find $\vec v\times\vec B$, then account for the sign of the charge.'
+explanation: '$\vec v\times\vec B\propto\hat\imath\times\hat\jmath=+\hat k$. With $q=-e$ the force is along $-\hat k$, i.e. $-z$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A proton moving at $1.00\times10^6$ m/s enters a 0.200 T field at a right angle. What is the radius of its path, in cm?'
+answer: 5.22
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$r=mv/(qB)$.'
+explanation: '$r=\dfrac{(1.67\times10^{-27})(1.00\times10^6)}{(1.60\times10^{-19})(0.200)}=0.0522$ m $=5.22$ cm.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'Two protons, one twice as fast as the other, circle in the same uniform field. The time for one full circle is'
+options:
+  - id: a
+    text: 'half as long for the faster one.'
+    feedback: 'Its circle is also twice as large.'
+  - id: b
+    text: 'twice as long for the faster one.'
+    feedback: 'Its circle is twice as large, but it moves twice as fast.'
+  - id: c
+    text: 'four times as long for the faster one.'
+    feedback: 'Combine $T=2\pi r/v$ with $r\propto v$.'
+  - id: d
+    text: 'the same for both.'
+    feedback: 'Correct: $T=2\pi m/(qB)$ doesn''t contain $v$.'
+answer: d
+hint: '$T=2\pi r/v$ and $r=mv/(qB)$.'
+explanation: '$T=2\pi m/(qB)$. The larger circle and higher speed cancel.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A velocity selector has $E=4.50\times10^4$ V/m and $B=0.150$ T. What speed passes undeflected, in m/s?'
+answer: 300000
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: 'The electric and magnetic forces balance.'
+explanation: '$qE=qvB$, so $v=E/B=(4.50\times10^4)/0.150=3.00\times10^5$ m/s.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'An electron moves at $2.00\times10^6$ m/s at $53.1^\circ$ to a 0.100 T field. What is the size of the force, in N?'
+answer: 2.56e-14
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Include $\sin\phi$.'
+explanation: '$F=(1.60\times10^{-19})(2.00\times10^6)(0.100)\sin53.1^\circ=(3.20\times10^{-14})(0.800)=2.56\times10^{-14}$ N.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'In the motion of the previous question, how far does the electron advance **along** the field during one turn of its helix, in m?'
+answer: 4.30e-4
+unit: 'm'
+tolerance:
+  relative: 0.015
+hint: 'Pitch = (velocity along $B$) × (period).'
+explanation: '$T=2\pi m/(eB)=3.577\times10^{-10}$ s. $v_\parallel=(2.00\times10^6)\cos53.1^\circ=1.201\times10^6$ m/s. Pitch $=4.30\times10^{-4}$ m.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: magnetic-force-on-charges-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'What field makes protons circle at $1.00\times10^7$ Hz, in T?'
+answer: 0.656
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$f=qB/(2\pi m)$.'
+explanation: '$B=2\pi mf/q=2\pi(1.67\times10^{-27})(1.00\times10^7)/(1.60\times10^{-19})=0.656$ T.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A charged particle passes through a region with only a uniform magnetic field and comes out moving in a different direction. Its kinetic energy is'
+options:
+  - id: a
+    text: 'larger.'
+    feedback: 'The magnetic force does no work.'
+  - id: b
+    text: 'larger for positive and smaller for negative charges.'
+    feedback: 'The sign sets the direction of turning, not the work.'
+  - id: c
+    text: 'unchanged.'
+    feedback: 'Correct: the force is always perpendicular to the velocity.'
+  - id: d
+    text: 'smaller.'
+    feedback: 'The magnetic force does no work.'
+answer: c
+hint: 'What is $\vec F\cdot\vec v$?'
+explanation: '$\vec F\perp\vec v$ at every moment, so the power $\vec F\cdot\vec v$ is zero and the speed can''t change.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A singly charged ion moving at $5.00\times10^5$ m/s follows a path of radius 2.50 cm in a 0.400 T field. What is its mass, in kg?'
+answer: 3.20e-27
+unit: 'kg'
+tolerance:
+  relative: 0.02
+hint: '$m=qBr/v$.'
+explanation: '$m=\dfrac{(1.60\times10^{-19})(0.400)(0.0250)}{5.00\times10^5}=3.20\times10^{-27}$ kg, about 2 u: deuterium.'
+```
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A proton enters a velocity selector **faster** than $E/B$. It is deflected'
+options:
+  - id: a
+    text: 'in the direction of the magnetic force.'
+    feedback: 'Correct: $qvB>qE$.'
+  - id: b
+    text: 'not at all.'
+    feedback: 'Only $v=E/B$ passes straight.'
+  - id: c
+    text: 'in the direction of the electric force.'
+    feedback: 'That happens to slower protons.'
+  - id: d
+    text: 'opposite to its motion.'
+    feedback: 'Neither force is along the initial velocity.'
+answer: a
+hint: 'Which of $qE$ and $qvB$ depends on speed?'
+explanation: '$qE$ is fixed, while $qvB$ grows with $v$. Above $E/B$ the magnetic force wins.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A proton and an alpha particle (charge $2e$, mass $4m_p$) are accelerated from rest through the same voltage and enter the same field at right angles. What is $r_\alpha/r_p$?'
+answer: 1.41
+tolerance:
+  relative: 0.02
+hint: '$r=mv/(qB)$ with $v=\sqrt{2qV/m}$ gives $r=\frac1B\sqrt{2mV/q}$.'
+explanation: '$\dfrac{r_\alpha}{r_p}=\sqrt{\dfrac{m_\alpha/q_\alpha}{m_p/q_p}}=\sqrt{\dfrac42}=1.41$.'
+```
+
+:::mcf-end

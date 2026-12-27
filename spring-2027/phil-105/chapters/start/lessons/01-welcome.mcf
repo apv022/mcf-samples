@@ -1,0 +1,223 @@
+---
+id: course-overview
+title: 'What this course covers'
+description: 'What critical thinking is taken to mean here, what is confirmed about PHIL 105 and what is inferred, and how the lessons fit together.'
+estimated_duration: PT35M
+learning_outcomes:
+  - id: explain-scope
+    statement: 'Say which skills the course trains and which parts of its scope are confirmed by the SFU calendar.'
+  - id: separate-truth-support
+    statement: 'Distinguish asking whether a claim is true from asking whether the reasons given support it.'
+---
+
+:::mcf-activity
+type: notes
+id: course-overview-notes
+title: 'Two questions to ask of any claim'
+:::
+
+# Two questions to ask of any claim
+
+A poster outside a gym says:
+
+> Nine out of ten members who used our protein bar gained muscle. Get the bar. Get results.
+
+There are two quite different things to check. The first is whether the sentence about members is **true**. Were ten people asked, or a thousand? Who counted? The second is whether the sentence, supposing it is true, gives you a good **reason** to buy the bar. Members of a gym who bother to buy protein bars were probably lifting weights already. Nine out of ten of them might have gained muscle on toast.
+
+Most people jump to the first question, and argue about facts. This course spends most of its time on the second: *if* what I am being told is so, how much does it support what I am being asked to believe or do? That is what logicians call the question of **support**, and it can be studied in its own right.
+
+Keep the two questions apart from the first day:
+
+1. **Truth.** Are the reasons true, or at least well enough established to use?
+2. **Support.** Supposing they are true, how strongly do they back up the conclusion?
+
+An argument fails if it fails either test. A flawless piece of logic built on a false claim proves nothing, and a pile of true facts that don't bear on the conclusion proves nothing either.
+
+## A first worked example
+
+> The new bridge cable passed its load test on Friday, and it was loaded to twice the traffic weight. So the bridge won't fail this winter.
+
+**Truth.** Suppose you check the test report and it says exactly that. The reasons are true.
+
+**Support.** Does a passed load test show that the bridge won't fail *this winter*? It rules out one way of failing: the cable being too weak, on Friday, for that load. It says nothing about ice, corrosion, the foundations or a collision. So the reasons support a narrower claim ("the cable can carry twice the traffic weight") very well and the stated claim only partly.
+
+Notice what we did not say. We did not say the conclusion is false. The bridge will very likely be fine. **A weak argument can have a true conclusion.** Criticizing the support is not the same as denying the conclusion, and mixing those up is one of the commonest errors in written work for this course.
+
+## A second worked example, with a gap to find
+
+> Students who sit in the front row get higher grades. So if you want a higher grade, sit in the front row.
+
+**Truth.** Suppose somebody recorded seats and grades in many classes and the first sentence holds up.
+
+**Support.** The conclusion treats the seat as a *cause* of the grade. The premise only says that the two go together. Keen students might choose the front row and also study more. If so, moving a bored student forward changes nothing. To support the advice we would need evidence about what happens when people are *moved*. That gap between "goes with" and "brings about" is the subject of a whole chapter.
+
+## What this course covers and how we know
+
+**Confirmed by the SFU calendar.** The [Spring 2027 calendar entry for PHIL 105](https://www.sfu.ca/students/calendar/2027/spring/courses/phil/105.html) describes an introduction to the tools of reasoning used in everyday life and in science, worth 3 units, with a Quantitative and a Breadth-Social Sciences designation. The topics it names are:
+
+- constructing, analysing and evaluating arguments
+- logic and probability
+- updating beliefs and making decisions
+- designing experiments
+- interpreting statistics
+- identifying fallacies and biases
+
+It is open to all students and lists no prerequisite. Students with credit for PHIL XX1, the number the course had before, can't take it again for credit.
+
+**Inferred, not confirmed.** The detailed Spring 2027 outline could not be read when this was written, so the following are choices based on how such courses are usually taught. An archived 2014 outline of the older [PHIL XX1](https://sfu.ca/philosophy/courses/courses_archives/1144/philxx1.html) listed deductive and inductive reasoning, causal reasoning, confirming hypotheses, probability, value and decision making, which matches this selection.
+
+- The exact order, the time spent on each topic, and the textbook.
+- How much formal logic is examined. This course includes both truth tables and Venn diagrams. Your section may use one, both, or neither.
+- The amount of calculation. The Quantitative designation suggests some, so probability, base rates, expected value and basic statistics are done with numbers here.
+- The names used for things. Terms such as "cogent" and "inductive" differ a little from book to book.
+
+Your section's own outline decides dates, weights, readings and rules. Where its terms differ from these, use your instructor's.
+
+This is independent study material. SFU did not produce it and does not endorse it.
+
+## How the chapters fit together
+
+| Part | Question it answers |
+|---|---|
+| Finding and mapping arguments | What is being claimed, and on what grounds? |
+| What makes reasoning good; formal logic | Do the grounds guarantee the claim? |
+| Language and sources; fallacies | What is distracting us, and is it really an error? |
+| Samples, causes, probability | If there is no guarantee, how strong is the support? |
+| Bias, decisions and values | How do we go wrong even with good evidence, and what should we do? |
+| Writing | How do we set all this down for a reader? |
+
+The order matters. Later chapters use the vocabulary of the first two constantly, so make sure of *premise*, *conclusion*, *valid* and *strong* before going on. The later chapters on samples, causes and probability can be read in any order after that.
+
+## A common mistake at the start
+
+People often think critical thinking means finding something wrong. It doesn't. The commonest correct answer to "is this a fallacy?" is "no, it is a reasonable argument with a gap you could fill". Several questions in this course have exactly that answer. If you only practise attacking, you will mark good arguments wrong, and you will stop learning from people you disagree with.
+
+## Recap
+
+- Check **truth** and **support** separately.
+- A bad argument can have a true conclusion. Show the gap without claiming the conclusion is false.
+- "Goes together with" is a weaker claim than "causes".
+- The calendar confirms the topics. Your outline settles everything else.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: course-overview-practice
+title: 'Truth or support?'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  A friend says, "The café is closed on Sundays, and today is Sunday, so it's closed." You know the café started opening on Sundays last week. What is wrong with the argument?
+options:
+  - id: a
+    text: 'It has no conclusion.'
+    feedback: 'The conclusion is "it''s closed", marked by "so".'
+  - id: b
+    text: 'A reason it relies on is false; the reasoning from the reasons is fine.'
+    feedback: 'Right. If the café were closed on Sundays, the conclusion would follow.'
+  - id: c
+    text: 'Nothing is wrong with it.'
+    feedback: 'It relies on something you know to be false.'
+  - id: d
+    text: 'The reasons are true but do not support the conclusion.'
+    feedback: 'The first reason is out of date, so it is false. The step from reasons to conclusion is fine.'
+answer: b
+hint: 'Suppose for a moment that both reasons were true. Would the conclusion follow?'
+explanation: |-
+  Imagine the reasons were true: closed on Sundays, and today is Sunday. Then the café would have to be closed, so the **support** is perfect. The trouble is with **truth**: the first reason is no longer true.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  "Our town has more ice cream sales in July, and more drownings in July. So ice cream leads to drowning." Suppose both reports are accurate. Which criticism is best?
+options:
+  - id: a
+    text: 'The reasons are true, but hot weather explains both, so they do not show that ice cream causes drowning.'
+    feedback: 'Right: a support problem.'
+  - id: b
+    text: 'The argument is fine because both facts were checked.'
+    feedback: 'Checking the facts settles truth, not support.'
+  - id: c
+    text: 'The reasons must be false because the conclusion is silly.'
+    feedback: 'We were told the reports are accurate. A silly conclusion can be drawn from true reports by bad reasoning.'
+  - id: d
+    text: 'The conclusion is false, so nobody bought ice cream in July.'
+    feedback: 'A false conclusion would not cancel the sales figures.'
+answer: a
+hint: 'Accept the two facts. What else happens in July?'
+explanation: |-
+  Truth is granted, so look at support. In July it is hot. Heat sends people to the ice cream shop and into the water. The two rise together without either causing the other, so the step to "leads to" fails.
+```
+
+```mcf-question
+id: p3
+type: true_false
+prompt: 'True or false: if you show that an argument''s reasons give its conclusion no support, you have shown that its conclusion is false.'
+answer: false
+hint: 'Could someone give a hopeless argument for something true?'
+explanation: |-
+  False. "Seven is my lucky number, so Paris is in France" has worthless support and a true conclusion. Destroying an argument leaves its conclusion undecided, unless you give a separate reason against it.
+```
+
+```mcf-question
+id: p4
+type: matching
+prompt: 'Which question is each remark raising, truth or support?'
+premises:
+  - id: p1
+    text: '"Where did you get that figure? I''ve seen a much lower one."'
+  - id: p2
+    text: '"Fine, sales doubled, but that could be the holiday rush rather than your new sign."'
+  - id: p3
+    text: '"That study was withdrawn last year."'
+  - id: p4
+    text: '"Even if every word of that is so, it would only show the drug is safe, not that it works."'
+responses:
+  - id: r1
+    text: 'Support for the conclusion'
+  - id: r2
+    text: 'Truth of a reason'
+answer:
+  p1: r2
+  p2: r1
+  p3: r2
+  p4: r1
+scoring: partial
+reuse_responses: true
+hint: 'Look for a remark that grants the reasons and still objects.'
+explanation: |-
+  Challenges to a figure or to a withdrawn study attack whether the reason is **true** or established. "Fine, but..." and "Even if every word of that is so..." grant the reason and attack the **step** to the conclusion.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  A review of a phone case says: "I dropped my phone from waist height once and it survived. This case makes phones unbreakable." Suppose the drop happened just as described. What do the reasons best support?
+options:
+  - id: a
+    text: 'The reviewer is lying.'
+    feedback: 'We were told to suppose the drop happened.'
+  - id: b
+    text: 'The phone in this case can survive at least some drops from waist height.'
+    feedback: 'Right: that is about as far as one drop takes you.'
+  - id: c
+    text: 'The case had nothing to do with the survival.'
+    feedback: 'Nothing in the review shows that either. We don''t know how a bare phone would have done.'
+  - id: d
+    text: 'The case makes phones unbreakable.'
+    feedback: 'One survived drop says nothing about higher falls, corners, or a hundred drops.'
+answer: b
+hint: 'Look for a narrower conclusion that one drop can carry.'
+explanation: |-
+  A single survival shows that survival is *possible* in that kind of fall. "Unbreakable" covers every height, angle and number of drops. A good habit: when support is too thin for the stated conclusion, find the weaker claim it does support.
+```
+
+:::mcf-end

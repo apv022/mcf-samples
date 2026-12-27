@@ -1,0 +1,9 @@
+id: arrays
+title: 'Arrays: the core idea'
+description: 'Building, indexing, combining and filtering vectors and matrices.'
+lessons:
+- lessons/01-creating.mcf
+- lessons/02-indexing.mcf
+- lessons/03-elementwise.mcf
+- lessons/04-logical.mcf
+- lessons/09-review.mcf

@@ -1,0 +1,6 @@
+id: start
+title: 'Start here'
+description: 'What the course covers and how that was checked, a diagnostic quiz, and a short refresher of the arithmetic and reading skills it uses.'
+lessons:
+  - lessons/01-welcome.mcf
+  - lessons/02-diagnostic.mcf

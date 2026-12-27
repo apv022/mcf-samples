@@ -1,0 +1,249 @@
+---
+id: linear-independence
+title: "Linear independence"
+estimated_duration: PT55M
+learning_outcomes:
+  - {id: decide, statement: "Test vectors for linear independence and find a dependence relation when there is one."}
+  - {id: argue, statement: "Write short proofs that use the definition of independence."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "No wasted vectors"
+:::
+
+# Is any of these vectors redundant?
+
+Three sensors each report a combination of the same quantities. If the third report could be calculated from the other two, it adds nothing. In a set of vectors, how do you find out whether one is redundant, and without knowing in advance which?
+
+## Definition
+
+Vectors $\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if the only solution of
+
+$$
+c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_k\mathbf v_k=\mathbf0
+$$
+
+is $c_1=c_2=\dots=c_k=0$. Otherwise they are **linearly dependent**, and an equation with weights that are not all zero is a **dependence relation**.
+
+The equation always has the zero solution. The question is whether it is the *only* one.
+
+**Link to redundancy.** The vectors are dependent exactly when at least one of them is a combination of the others.
+
+*Proof.* If $\mathbf v_1=c_2\mathbf v_2+\dots+c_k\mathbf v_k$, then $\mathbf v_1-c_2\mathbf v_2-\dots-c_k\mathbf v_k=\mathbf0$ has the nonzero weight 1, so they are dependent. Conversely, given a relation with some $c_j\neq0$, divide by $c_j$ and solve for $\mathbf v_j$. ∎
+
+Note "at least one", not "each". In $\{(1,0),(2,0),(0,1)\}$ the third vector isn't a combination of the first two, yet the set is dependent.
+
+## The test
+
+Put the vectors as the columns of $A$. The definition reads: $A\mathbf c=\mathbf0$ has only the trivial solution. So
+
+> The columns of $A$ are independent ⇔ $A$ has a pivot in **every column**.
+
+A free variable gives you a dependence relation: solve $A\mathbf c=\mathbf0$ and read the weights.
+
+**Quick cases.**
+
+- Two vectors: dependent exactly when one is a multiple of the other.
+- Any set containing $\mathbf0$: dependent, because $1\cdot\mathbf0=\mathbf0$ is a relation.
+- More than $n$ vectors in $\mathbb R^n$: always dependent, since there are more columns than possible pivots.
+- $n$ vectors in $\mathbb R^n$: independent exactly when $\det A\neq0$.
+
+## Example 1: test and find the relation
+
+**Problem.** Are $\mathbf v_1=(1,2,-1)$, $\mathbf v_2=(2,5,1)$, $\mathbf v_3=(0,1,3)$ independent?
+
+**Solve.**
+
+$$
+\begin{bmatrix}1&2&0\\2&5&1\\-1&1&3\end{bmatrix}\longrightarrow\begin{bmatrix}1&2&0\\0&1&1\\0&3&3\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&-2\\0&1&1\\0&0&0\end{bmatrix}.
+$$
+
+Column 3 has no pivot, so they are **dependent**. With $c_3=1$: $c_1=2$, $c_2=-1$, giving
+
+$$
+2\mathbf v_1-\mathbf v_2+\mathbf v_3=\mathbf0 .
+$$
+
+**Check**: $(2,4,-2)-(2,5,1)+(0,1,3)=(0,0,0)$ ✓. So $\mathbf v_3=-2\mathbf v_1+\mathbf v_2$.
+
+Look at the RREF again: its third column $(-2,1,0)$ *is* the list of weights of $\mathbf v_3$ in terms of the pivot columns. **Row operations never change the relations between columns**, because they don't change the solutions of $A\mathbf c=\mathbf0$. You'll use this in the next lesson.
+
+## Example 2: with a parameter
+
+**Problem.** For which $h$ are $(1,-1,4)$, $(3,-5,7)$, $(-1,5,h)$ dependent?
+
+**Solve.** $R_2+R_1$, $R_3-4R_1$, then $R_3-\frac52R_2$:
+
+$$
+\begin{bmatrix}1&3&-1\\-1&-5&5\\4&7&h\end{bmatrix}\to\begin{bmatrix}1&3&-1\\0&-2&4\\0&-5&h+4\end{bmatrix}\to\begin{bmatrix}1&3&-1\\0&-2&4\\0&0&h-6\end{bmatrix}.
+$$
+
+Dependent exactly when $h=6$. **Check** with the determinant: $1\cdot(-2)\cdot(h-6)=0$ ⇔ $h=6$ ✓.
+
+## Example 3: proof from the definition
+
+**Claim.** If $\mathbf u,\mathbf v$ are independent, then so are $\mathbf u+\mathbf v$ and $\mathbf u-\mathbf v$.
+
+**Proof.** Suppose $a(\mathbf u+\mathbf v)+b(\mathbf u-\mathbf v)=\mathbf0$. Regroup: $(a+b)\mathbf u+(a-b)\mathbf v=\mathbf0$. Since $\mathbf u,\mathbf v$ are independent, $a+b=0$ and $a-b=0$. Adding, $2a=0$, so $a=0$ and $b=0$. Hence the new vectors are independent. ∎
+
+This is the standard shape for such proofs: **suppose a combination of the new vectors is zero, regroup in the old vectors, use what you know, deduce that the weights are zero.** Starting from "let $a=b=0$" proves nothing.
+
+## Example 4: independence inside a product
+
+**Claim.** If $A\mathbf v_1$ and $A\mathbf v_2$ are independent, then $\mathbf v_1$ and $\mathbf v_2$ are independent.
+
+**Proof.** Suppose $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf0$. Multiply by $A$: $c_1A\mathbf v_1+c_2A\mathbf v_2=\mathbf0$. By assumption $c_1=c_2=0$. ∎
+
+The converse is false: with $A=O$ the images are both $\mathbf0$. It becomes true when $A$ is invertible.
+
+## Common mistakes
+
+- **Checking pairs only.** $(1,0),(0,1),(1,1)$ are pairwise non-parallel but dependent.
+- **Testing rows for pivots.** Independence of the *columns* needs a pivot in each *column*. A pivot in each *row* is about spanning.
+- **Saying "the matrix is independent".** Say its columns are.
+
+## Recap
+
+- Independent: only the zero combination gives $\mathbf0$.
+- Test: vectors as columns, pivot in every column.
+- Dependent: some vector is a combination of the others. Free variables give the relation.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_select
+prompt: 'Which sets are linearly **independent**? Decide without row reducing.'
+options:
+  - {id: a, text: '$\{(1,2,3),(2,4,7)\}$'}
+  - {id: b, text: '$\{(1,0,2),(0,0,0),(3,1,1)\}$', feedback: 'It contains the zero vector.'}
+  - {id: c, text: '$\{(1,2),(3,4),(5,6)\}$', feedback: 'Three vectors in $\mathbb R^2$ are always dependent.'}
+  - {id: d, text: '$\{(1,5,2),(0,2,9),(0,0,3)\}$'}
+answer: [a, d]
+scoring: partial
+hint: "Use the quick cases."
+explanation: '(a): doubling the first gives $(2,4,6)\neq(2,4,7)$, so they aren''t multiples. (d): as columns they form a triangular matrix with determinant $1\cdot2\cdot3=6\neq0$. (b) contains $\mathbf0$ and (c) has too many vectors.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'For which $h$ are $(1,2,1)$, $(1,0,3)$ and $(3,2,h)$ linearly dependent?'
+answer: 7
+tolerance: 0.001
+hint: "Row reduce, or set a determinant to zero."
+explanation: 'Columns: $\begin{bmatrix}1&1&3\\2&0&2\\1&3&h\end{bmatrix}$. $R_2-2R_1=(0,-2,-4)$, $R_3-R_1=(0,2,h-3)$, sum: $(0,0,h-7)$. Dependent when $h=7$. Then $\mathbf v_3=\mathbf v_1+2\mathbf v_2=(3,2,7)$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'The matrix $[\mathbf a_1\ \mathbf a_2\ \mathbf a_3\ \mathbf a_4]$ has RREF $\begin{bmatrix}1&0&2&-1\\0&1&-1&2\\0&0&0&0\end{bmatrix}$, and $\mathbf a_1=(1,2,1)$, $\mathbf a_2=(0,1,1)$. Find the second entry of $\mathbf a_4$.'
+answer: 0
+tolerance: 0.001
+hint: "Relations between columns survive row reduction."
+explanation: 'Column 4 of the RREF is $-1$ times column 1 plus $2$ times column 2, so $\mathbf a_4=-\mathbf a_1+2\mathbf a_2=(-1,-2+2,-1+2)=(-1,0,1)$. The second entry is $0$.'
+```
+
+```mcf-question
+id: p4
+type: true_false
+prompt: 'If $\{\mathbf u,\mathbf v,\mathbf w\}$ is linearly dependent, then $\mathbf w$ is a linear combination of $\mathbf u$ and $\mathbf v$.'
+answer: false
+hint: "Which vector is redundant? The definition doesn't say."
+explanation: 'False. With $\mathbf u=(1,0)$, $\mathbf v=(2,0)$, $\mathbf w=(0,1)$ the set is dependent because $2\mathbf u-\mathbf v=\mathbf0$, but $\mathbf w$ isn''t in the span of the others. It is true that **some** vector is a combination of the others.'
+```
+
+```mcf-question
+id: p5
+type: ordering
+prompt: |-
+  Order the proof: if $\mathbf v_1,\mathbf v_2$ are independent and $A$ is invertible, then $A\mathbf v_1,A\mathbf v_2$ are independent.
+items:
+  - {id: mult, text: 'Multiply by $A^{-1}$ to get $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf0$.'}
+  - {id: suppose, text: 'Suppose $c_1A\mathbf v_1+c_2A\mathbf v_2=\mathbf0$.'}
+  - {id: ind, text: 'Since $\mathbf v_1,\mathbf v_2$ are independent, $c_1=c_2=0$.'}
+  - {id: factor, text: 'Factor: $A(c_1\mathbf v_1+c_2\mathbf v_2)=\mathbf0$.'}
+  - {id: end, text: 'Only zero weights work, so $A\mathbf v_1,A\mathbf v_2$ are independent.'}
+answer: [suppose, factor, mult, ind, end]
+scoring: partial
+hint: "Begin with a zero combination of the vectors you're asked about."
+explanation: 'Begin with $A\mathbf v_1,A\mathbf v_2$, since those are the vectors the claim is about. Factor out $A$, remove it with $A^{-1}$, then use the given independence.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'What is the largest number of linearly independent vectors you can choose from the columns of a $4\times9$ matrix whose echelon form has exactly one zero row?'
+answer: 3
+tolerance: 0.001
+hint: "Count the pivots."
+explanation: 'Four rows with one zero row leave 3 pivots. The 3 pivot columns are independent, and any 4 columns would need 4 pivots.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Given $\mathbf v_1=(1,1,2)$, $\mathbf v_2=(2,3,5)$, $\mathbf v_3=(1,2,3)$, there is a relation $\mathbf v_1+c_2\mathbf v_2+c_3\mathbf v_3=\mathbf0$. Find $c_2$.'
+answer: -1
+tolerance: 0.001
+hint: "Row reduce the matrix with these columns."
+explanation: '$\begin{bmatrix}1&2&1\\1&3&2\\2&5&3\end{bmatrix}\to\begin{bmatrix}1&0&-1\\0&1&1\\0&0&0\end{bmatrix}$. With $c_3=1$: $c_1=1$, $c_2=-1$. Check: $(1,1,2)-(2,3,5)+(1,2,3)=\mathbf0$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'If $\mathbf u,\mathbf v,\mathbf w$ are linearly independent, which set is **dependent**?'
+options:
+  - {id: a, text: '$\{\mathbf u,\mathbf u+\mathbf v,\mathbf u+\mathbf v+\mathbf w\}$', feedback: 'As combinations of $\mathbf u,\mathbf v,\mathbf w$ these give a triangular matrix with ones on the diagonal, so they are independent.'}
+  - {id: b, text: '$\{\mathbf u,2\mathbf v,3\mathbf w\}$', feedback: 'Nonzero scaling keeps independence.'}
+  - {id: c, text: '$\{\mathbf u-\mathbf v,\mathbf v-\mathbf w,\mathbf w-\mathbf u\}$', feedback: 'Right: they add to zero.'}
+  - {id: d, text: '$\{\mathbf u+\mathbf v,\mathbf v+\mathbf w,\mathbf w+\mathbf u\}$', feedback: 'Regrouping gives $a+c=a+b=b+c=0$, which forces $a=b=c=0$.'}
+answer: c
+hint: "Try adding the vectors in each set."
+explanation: '$(\mathbf u-\mathbf v)+(\mathbf v-\mathbf w)+(\mathbf w-\mathbf u)=\mathbf0$ is a relation with weights $1,1,1$.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'If the columns of a $5\times3$ matrix $A$ are linearly independent, then $A\mathbf x=\mathbf b$ has at most one solution for each $\mathbf b$.'
+answer: true
+hint: "What can you say about $\\operatorname{Nul}A$?"
+explanation: 'True. Independence means $A\mathbf x=\mathbf0$ has only the trivial solution, and two solutions of $A\mathbf x=\mathbf b$ would differ by a nonzero null vector. "At most one" is right, because some $\mathbf b$ in $\mathbb R^5$ have none.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'For which **positive** $k$ are $(k,2)$ and $(8,k)$ linearly dependent?'
+answer: 4
+tolerance: 0.001
+hint: "Two vectors in the plane: use a determinant."
+explanation: '$k^2-16=0$, so $k=4$ (or $-4$). Then $(8,4)=2(4,2)$.'
+```
+
+:::mcf-end

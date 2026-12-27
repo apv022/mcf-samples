@@ -1,0 +1,384 @@
+---
+id: syllogisms
+title: 'Testing syllogisms with Venn diagrams'
+description: 'Drawing two categorical premises on three circles and reading off whether the conclusion is already there.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: test-syllogism
+    statement: 'Test a categorical syllogism for validity with a three-circle Venn diagram.'
+  - id: place-x
+    statement: 'Place an X correctly when a premise does not settle which of two regions it belongs to.'
+completion:
+  all:
+    - activity: syllogisms-notes
+      requirement: viewed
+    - activity: syllogisms-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: syllogisms-notes
+title: 'Three circles'
+:::
+
+# Two premises, one shared group
+
+> All drones are noisy. Some drones are robots. So some robots are noisy.
+
+Three groups are mentioned: drones, noisy things, robots. *Drones* occurs in both premises and not in the conclusion. It is the link. An argument with two categorical premises, a categorical conclusion, and three terms each used twice is a **categorical syllogism**.
+
+- The **subject term** S is the subject of the conclusion (robots).
+- The **predicate term** P is the predicate of the conclusion (noisy things).
+- The **middle term** M is in both premises (drones).
+
+## The diagram
+
+Three overlapping circles make eight regions, one for every combination of in and out.
+
+![Three overlapping circles S, P and M with numbered regions: 1 is S only, 2 is S and P, 3 is P only, 4 is S and M, 5 is all three, 6 is P and M, 7 is M only, 8 is outside all three](asset:venn-regions)
+
+- S is regions 1, 2, 4, 5. P is regions 2, 3, 5, 6. M is regions 4, 5, 6, 7.
+- "All S are M" empties the part of S outside M: shade 1 and 2.
+- "No M are P" empties the overlap of M and P: shade 5 and 6.
+- "Some M are P" puts an X in the overlap of M and P: somewhere in 5 or 6.
+
+## The method
+
+1. Translate the claims into form and find S, P and M.
+2. **Draw the premises only.** Never draw the conclusion.
+3. Draw **universal premises (shading) first**, then particular ones (X).
+4. For an X, look at the two regions it could go in. If one is shaded, the X goes in the other. If neither is shaded, put the X **on the line** between them, meaning "in one or the other, we don't know which".
+5. **Read** the diagram. If the conclusion is already shown, the argument is valid. If not, it is invalid.
+
+It works because a valid argument's conclusion says nothing that isn't already in its premises.
+
+## Worked example 1
+
+> All capacitors are lab parts. All lab parts have been tested. So all capacitors have been tested.
+
+**Plan.** S = capacitors, P = tested things, M = lab parts. Premises: All S are M. All M are P. Conclusion: All S are P.
+
+**Solve.** All S are M: shade S outside M (1, 2). All M are P: shade M outside P (4, 7).
+
+![Capacitors outside lab parts and lab parts outside tested things are shaded. The only unshaded part of capacitors is inside tested things](asset:venn-barbara)
+
+The conclusion needs S outside P empty: regions 1 and 4. Both are shaded. **Valid.**
+
+**Check.** If every lab part has been tested and capacitors are lab parts, an untested capacitor would be an untested lab part, and there are none.
+
+## Worked example 2
+
+> All cyclists are commuters. All tired people are commuters. So all cyclists are tired.
+
+**Plan.** S = cyclists, P = tired people, M = commuters. Premises: All S are M. All P are M.
+
+**Solve.** Shade S outside M (1, 2) and P outside M (2, 3).
+
+![Cyclists outside commuters and tired people outside commuters are shaded. The region of cyclists who are commuters but not tired is still blank](asset:venn-undistributed)
+
+The conclusion needs regions 1 and 4 empty. Region 1 is shaded, but 4 (cyclists, commuters, not tired) is blank. **Invalid.** The blank region is the counterexample: cheerful cyclists who commute.
+
+**Check.** Parallel argument: all cats are animals, all dogs are animals, so all cats are dogs. Two groups can sit in the same larger group without touching. This error is known as the **undistributed middle**.
+
+## Worked example 3: the X
+
+> All drones are noisy. Some drones are robots. So some robots are noisy.
+
+**Plan.** S = robots, P = noisy, M = drones. Shade first, X second.
+
+**Solve.** All M are P: shade M outside P (4, 7). Some M are S: X in 4 or 5. Region 4 is shaded, so the X must be in 5.
+
+![Drones outside noisy things are shaded, and an X is in the region where robots, noisy things and drones overlap](asset:venn-some)
+
+Region 5 is in both S and P, so *some robots are noisy* is shown. **Valid.**
+
+Now change the first premise to "**Some** drones are noisy". No shading. "Some drones are robots": X in 4 or 5, so it goes on the line between them. "Some drones are noisy": X in 5 or 6, on that line. No X is *definitely* in the overlap of S and P, so the conclusion is not shown: **invalid**. The robot drones may be silent ones.
+
+An X on a line looks like this. Here the premise is "some robots are noisy", and the X lies on the edge of the drones circle because we aren't told whether those robots are drones.
+
+![An X on the edge of the drones circle, in the overlap of robots and noisy things, showing that we do not know whether it is inside drones](asset:venn-straddle)
+
+## Quick signs of invalidity
+
+You can use these to check a verdict. The diagram is still the real test.
+
+- Two **particular** premises never give a valid syllogism.
+- Two **negative** premises (E or O) never do either.
+- If one premise is negative, a valid conclusion must be negative.
+- On the modern reading, two **universal** premises never give a valid *particular* conclusion: there is no X on the page.
+
+## Common mistakes
+
+- **Drawing the conclusion.** Then it always looks valid.
+- **Putting the X in first**, and then having to shade over it.
+- **Reading an X on a line as a definite fact** about one side.
+- **Letting the middle term change meaning.** "All banks are by a river; my money is in a bank..." has four terms, not three. The diagram can't save it.
+- **Forgetting to translate "only"** before drawing.
+
+## Recap
+
+Premises only, shading first, X on the line when unsure, then look. Valid means that the conclusion is already on the page.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: syllogisms-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  Use the numbered diagram from the notes: 1 is S only, 2 is S and P only, 3 is P only, 4 is S and M only, 5 is all three, 6 is P and M only, 7 is M only. Which regions does "No S are M" shade?
+options:
+  - id: a
+    text: '4 only'
+    feedback: 'Region 5 is also in both S and M.'
+  - id: b
+    text: '1 and 2'
+    feedback: 'This is S *outside* M, which "All S are M" shades.'
+  - id: c
+    text: '2 and 5'
+    feedback: 'This is the overlap of S and P.'
+  - id: d
+    text: '4 and 5'
+    feedback: 'Right: the overlap of S and M.'
+answer: d
+hint: 'Which regions are in S and in M?'
+explanation: '"No S are M" empties the overlap of the S and M circles. That overlap has two parts, one outside P (4) and one inside P (5). Shade both.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"No fish are warm-blooded. All trout are fish. So no trout are warm-blooded." Test it.'
+options:
+  - id: a
+    text: 'Valid'
+    feedback: 'Right.'
+  - id: b
+    text: 'Invalid: it has a negative premise'
+    feedback: 'One negative premise with a negative conclusion is fine.'
+  - id: c
+    text: 'Invalid: an X falls on a line'
+    feedback: 'There are no particular premises, so there is no X.'
+  - id: d
+    text: 'Invalid: some trout might be warm-blooded'
+    feedback: 'Then a warm-blooded trout would be a warm-blooded fish, against the first premise.'
+answer: a
+hint: 'S = trout, P = warm-blooded, M = fish.'
+explanation: 'All S are M: shade 1, 2. No M are P: shade 5, 6. The conclusion *No S are P* needs 2 and 5 empty. Both are shaded: **valid**.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"Some athletes are vegetarians. Some vegetarians are chemists. So some athletes are chemists." What does the diagram show?'
+options:
+  - id: a
+    text: 'The overlap of athletes and chemists is shaded: invalid.'
+    feedback: 'Particular premises never shade.'
+  - id: b
+    text: 'The first X falls in the centre and the second on a line: valid.'
+    feedback: 'Nothing forces the first X into the centre.'
+  - id: c
+    text: 'Both X''s fall in the central region: valid.'
+    feedback: 'Neither premise puts its X definitely in the centre.'
+  - id: d
+    text: 'Both X''s fall on lines, so no X is definitely in the overlap of athletes and chemists: invalid.'
+    feedback: 'Right.'
+answer: d
+hint: 'No region is shaded, so where does each X go?'
+explanation: |-
+  S = athletes, P = chemists, M = vegetarians. "Some S are M": X on the line between 4 and 5. "Some M are P": X on the line between 5 and 6. The athletes who are vegetarians may be different people from the vegetarians who are chemists.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: '"All poisonous mushrooms are bitter. This mushroom isn''t bitter. So this mushroom isn''t poisonous." How does it come out?'
+options:
+  - id: a
+    text: 'Valid, though you shouldn''t eat the mushroom on the strength of it, as the first premise is false.'
+    feedback: 'Right: valid and unsound.'
+  - id: b
+    text: 'Valid, so it is safe to eat.'
+    feedback: 'Validity isn''t enough. Some deadly mushrooms are said to taste mild.'
+  - id: c
+    text: 'Invalid: the middle term is undistributed.'
+    feedback: 'The shared term is "bitter", and one premise puts this mushroom outside it.'
+  - id: d
+    text: 'Invalid, because the conclusion is dangerous.'
+    feedback: 'Danger doesn''t affect validity.'
+answer: a
+hint: 'Treat "this mushroom" as a group with one member.'
+explanation: |-
+  Everything poisonous lies inside *bitter*. This mushroom lies outside *bitter*, so it lies outside *poisonous*: valid. The first premise is false in fact, since there are poisonous mushrooms that aren't bitter, so the argument is unsound. A good example of why both tests matter.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'Which syllogisms are valid on the modern reading? Choose all that apply.'
+options:
+  - id: a
+    text: 'All P are M. No S are M. So no S are P.'
+  - id: b
+    text: 'All M are P. All S are M. So all S are P.'
+  - id: c
+    text: 'All M are P. No S are M. So no S are P.'
+  - id: d
+    text: 'All M are P. All M are S. So some S are P.'
+  - id: e
+    text: 'No P are M. Some S are M. So some S are not P.'
+answer: [a, b, e]
+scoring: partial
+hint: 'Draw each. Watch for a particular conclusion with no X on the page, and for blank regions.'
+explanation: |-
+  First: shade 4, 7, 1, 2, and S outside P (1, 4) is empty: valid. Second: shade 5, 6. The X in 4 or 5 must go in 4, which is S and not P: valid. Third: shade 2, 3 and 4, 5. The overlap of S and P (2, 5) is empty: valid. Fourth: only shading, so there's no X to show "some": invalid, unless you add that there are M's. Fifth: shade 4, 7 and 4, 5. Region 2 stays blank, so an S may be P: invalid.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  "Only licensed electricians may open the panel. Some of the volunteers may open the panel. So some of the volunteers are licensed electricians." Test it.
+options:
+  - id: a
+    text: 'Invalid: it has a particular premise.'
+    feedback: 'One particular premise is fine.'
+  - id: b
+    text: 'Valid: translate "only" as "all who may open the panel are licensed electricians".'
+    feedback: 'Right.'
+  - id: c
+    text: 'Invalid: "only" means that all licensed electricians may open it.'
+    feedback: 'This gets "only" backwards.'
+  - id: d
+    text: 'Invalid: the X falls on a line.'
+    feedback: 'Shading forces it off the line.'
+answer: b
+hint: 'M = people who may open the panel. First shade, then place the X.'
+explanation: |-
+  S = volunteers, P = licensed electricians, M = people who may open the panel. *All M are P*: shade 4, 7. *Some S are M*: X in 4 or 5. Region 4 is shaded, so the X goes in 5, inside both S and P. **Valid.**
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: syllogisms-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"All of the finalists trained daily. Everyone on the red team trained daily. So all of the finalists are on the red team." What does the diagram show?'
+options:
+  - id: a
+    text: 'There can be no finalists on the red team: invalid.'
+    feedback: 'The overlap isn''t ruled out either.'
+  - id: b
+    text: 'Finalists who trained daily but aren''t on the red team are still possible: invalid.'
+    feedback: 'Right.'
+  - id: c
+    text: 'An X falls on a line: invalid.'
+    feedback: 'No particular premise, no X.'
+  - id: d
+    text: 'All finalists outside the red team are ruled out: valid.'
+    feedback: 'Only those who *didn''t train daily* are ruled out.'
+answer: b
+hint: 'Which term is in both premises?'
+explanation: |-
+  S = finalists, P = red team members, M = people who trained daily. Shading: 1, 2 and 2, 3. The conclusion needs 1 and 4 empty, and 4 is blank. It is the undistributed middle again.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"Some proofs are long. No long things are easy to read. So some proofs are not easy to read." Test it.'
+options:
+  - id: a
+    text: 'Invalid: some easy proofs might be long.'
+    feedback: 'The second premise rules that out.'
+  - id: b
+    text: 'Valid'
+    feedback: 'Right.'
+  - id: c
+    text: 'Invalid: a negative premise can''t give a particular conclusion.'
+    feedback: 'It can, if the conclusion is negative, as here.'
+  - id: d
+    text: 'Invalid: the X is on a line.'
+    feedback: 'The shading settles which side it is on.'
+answer: b
+hint: 'Shade the "no" premise first.'
+explanation: |-
+  S = proofs, P = things that are easy to read, M = long things. *No M are P*: shade 5, 6. *Some S are M*: X in 4 or 5. Since 5 is shaded, the X goes in 4: a proof that isn't easy to read. **Valid.**
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which conclusion follows from "No amphibians have fur" and "All otters have fur"?'
+options:
+  - id: a
+    text: 'No otters are amphibians.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Some otters have fur.'
+    feedback: 'This needs the further premise that there are otters.'
+  - id: c
+    text: 'Some amphibians are not otters.'
+    feedback: 'No premise says there are any amphibians. On the modern reading this doesn''t follow.'
+  - id: d
+    text: 'All amphibians are otters.'
+    feedback: 'The premises keep the two groups apart.'
+answer: a
+hint: 'Otters are inside the furry things. Amphibians are outside.'
+explanation: |-
+  With S = otters, P = amphibians, M = things with fur: *All S are M* shades 1, 2 and *No P are M* shades 5, 6. The overlap of S and P (2, 5) is empty, so *No otters are amphibians*. The two "some" options are true in fact, but these premises alone don't provide an X.
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'On the numbered diagram, the premises "All P are M" and "No M are S" are both drawn. How many of the seven regions inside the circles are shaded?'
+answer: 4
+tolerance:
+  absolute: 0
+hint: 'Which regions of P are outside M? Which regions are in both M and S?'
+explanation: |-
+  *All P are M* shades P outside M: 2 and 3. *No M are S* shades the overlap of M and S: 4 and 5. That makes **4**. (The overlap of S and P, regions 2 and 5, is now empty, so "No S are P" follows.)
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"Every bat in this shed is made of wood. Bats are mammals. So some mammals in this shed are made of wood." What is the main fault?'
+options:
+  - id: a
+    text: 'Two negative premises'
+    feedback: 'Neither is negative.'
+  - id: b
+    text: '"Bat" changes meaning between the premises, so there are four terms and no real link.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The X falls on a line'
+    feedback: 'The fault comes before any diagram can be drawn.'
+  - id: d
+    text: 'An undistributed middle'
+    feedback: 'There''s no genuine middle term at all.'
+answer: b
+hint: 'What kind of bat is made of wood?'
+explanation: |-
+  The first "bat" is a piece of sports equipment, and the second is an animal. If the word is given one meaning throughout, one of the premises is false. If it keeps both, the premises don't connect. This is **equivocation**, which comes up again in the chapters on language and on fallacies.
+```
+
+:::mcf-end

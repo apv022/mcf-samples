@@ -1,0 +1,10 @@
+id: covalent
+title: "Covalent bonding and molecular shape"
+description: "Lewis structures, formal charge, resonance, bond energies, VSEPR shapes and polarity."
+lessons:
+  - lessons/01-lewis.mcf
+  - lessons/02-resonance.mcf
+  - lessons/03-bond-energy.mcf
+  - lessons/04-vsepr.mcf
+  - lessons/05-polarity.mcf
+  - lessons/06-review.mcf

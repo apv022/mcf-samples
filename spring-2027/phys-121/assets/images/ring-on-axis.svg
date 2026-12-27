@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Field on the axis of a charged ring</title>
+<desc id="d">Every element dq of the ring is a distance r from P. Sideways parts cancel in opposite pairs, leaving only the part along the axis.</desc>
+<rect width="480" height="270" fill="#ffffff"/>
+<ellipse cx="120.0" cy="140.0" rx="34.0" ry="95.0" fill="none" stroke="#c0392b" stroke-width="7"/>
+<line x1="120.0" y1="140.0" x2="460.0" y2="140.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="120.0" cy="45.0" r="7.0" fill="#c0392b" stroke="#1a1a2e" stroke-width="2"/>
+<circle cx="120.0" cy="235.0" r="7.0" fill="#c0392b" stroke="#1a1a2e" stroke-width="2"/>
+<line x1="120.0" y1="45.0" x2="340.0" y2="140.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120.0" y1="235.0" x2="340.0" y2="140.0" stroke="#1a1a2e" stroke-width="1.4" stroke-dasharray="4 4" stroke-linecap="round"/>
+<line x1="120.0" y1="140.0" x2="120.0" y2="50.0" stroke="#1a1a2e" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="340.0" y1="140.0" x2="407.4" y2="169.1" stroke="#1f5fbf" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="413.4,171.7 402.5,172.4 406.4,163.2" fill="#1f5fbf"/>
+<line x1="340.0" y1="140.0" x2="407.4" y2="110.9" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="413.4,108.3 406.4,116.8 402.5,107.6" fill="#1e7d4f"/>
+<line x1="340.0" y1="140.0" x2="455.4" y2="140.0" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="462.0,140.0 452.2,145.0 452.2,135.0" fill="#c0392b"/>
+<circle cx="340.0" cy="140.0" r="4.0" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<text x="336.0" y="164.0" font-size="18" fill="#1a1a2e" text-anchor="end">P</text>
+<text x="134.0" y="38.0" font-size="17" fill="#1a1a2e" text-anchor="start">dq</text>
+<text x="108.0" y="100.0" font-size="17" fill="#1a1a2e" text-anchor="end">R</text>
+<text x="244.0" y="82.0" font-size="18" fill="#1a1a2e" text-anchor="middle">r</text>
+<text x="230.0" y="158.0" font-size="18" fill="#1a1a2e" text-anchor="middle">x</text>
+<text x="438.0" y="124.0" font-size="18" fill="#c0392b" text-anchor="start">E</text>
+<text x="270.0" y="134.0" font-size="17" fill="#1a1a2e" text-anchor="middle">θ</text>
+</svg>

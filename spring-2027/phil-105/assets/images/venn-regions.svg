@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 356" width="460" height="356" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Eight regions of three circles</title>
+<rect width="460" height="356" fill="#ffffff"/>
+<circle cx="175" cy="140" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="285" cy="140" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="230" cy="232" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<text x="135" y="117" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >1</text>
+<text x="230" y="112" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >2</text>
+<text x="325" y="117" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >3</text>
+<text x="170" y="207" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >4</text>
+<text x="230" y="177" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >5</text>
+<text x="290" y="207" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >6</text>
+<text x="230" y="292" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >7</text>
+<text x="400" y="307" font-size="20" text-anchor="middle" font-weight="bold" fill="#1f4e9c" >8</text>
+<text x="70" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >S</text>
+<text x="392" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >P</text>
+<text x="230" y="344" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >M</text>
+</svg>

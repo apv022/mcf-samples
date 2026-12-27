@@ -1,0 +1,197 @@
+---
+id: matrices-review
+title: "Chapter review: matrices and determinants"
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Before you start"
+:::
+
+# Mixed review
+
+Before each problem, decide whether you need the **whole matrix** or only a **number** about it. Many problems that look long have a short route: a determinant from properties, one entry from a cofactor, one unknown from Cramer's rule.
+
+Keep the invertible matrix theorem in mind, now with one more line: *for square $A$, $\det A\neq0$ ⇔ $A$ is invertible ⇔ $A\mathbf x=\mathbf0$ has only the trivial solution.*
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: review
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Compute $\begin{vmatrix}1&2&0&1\\2&5&1&0\\0&1&2&3\\1&2&1&4\end{vmatrix}$.'
+answer: -2
+tolerance: 0.001
+hint: "Row 1 clears column 1 with whole numbers."
+explanation: '$R_2-2R_1=(0,1,1,-2)$, $R_4-R_1=(0,0,1,3)$. $R_3-R_2=(0,0,1,5)$. $R_4-R_3=(0,0,0,-2)$. Diagonal $1,1,1,-2$: the determinant is $-2$.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&-1&2\\2&-1&3\\1&1&1\end{bmatrix}$. Solve $A\mathbf x=(1,2,4)$ using $A^{-1}$ and enter $x_3$.'
+answer: 3
+tolerance: 0.001
+hint: "Row reduce $[A\\mid I]$, or reduce $[A\\mid\\mathbf b]$ directly to check."
+explanation: '$A^{-1}=\begin{bmatrix}-4&3&-1\\1&-1&1\\3&-2&1\end{bmatrix}$, so $\mathbf x=(-4+6-4,\;1-2+4,\;3-4+4)=(-2,3,3)$ and $x_3=3$. Check row 1: $-2-3+6=1$.'
+```
+
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: '$A$, $B$ are $n\times n$ and invertible. Simplify $(AB^{-1})^{-1}(A^{\mathsf T})^{\mathsf T}$.'
+options:
+  - {id: a, text: '$B$', feedback: 'Right.'}
+  - {id: b, text: '$A^{-1}BA$', feedback: 'The inverse of a product reverses the order: $(AB^{-1})^{-1}=BA^{-1}$.'}
+  - {id: c, text: '$B^{-1}$', feedback: '$(B^{-1})^{-1}=B$.'}
+  - {id: d, text: '$A^2B$', feedback: 'You didn''t invert the $A$.'}
+answer: a
+hint: "Reverse and invert each factor."
+explanation: '$(AB^{-1})^{-1}=(B^{-1})^{-1}A^{-1}=BA^{-1}$, and $(A^{\mathsf T})^{\mathsf T}=A$, so the product is $BA^{-1}A=B$.'
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: 'Factor $A=\begin{bmatrix}2&1&3\\4&4&7\\-2&3&1\end{bmatrix}=LU$ and enter $\ell_{21}+\ell_{31}+\ell_{32}$.'
+answer: 3
+tolerance: 0.001
+hint: "The multipliers are 2, then the one that clears $-2$, then one more."
+explanation: '$R_2-2R_1=(0,2,1)$, $R_3+R_1=(0,4,4)$, $R_3-2R_2=(0,0,2)$. So $\ell_{21}=2$, $\ell_{31}=-1$, $\ell_{32}=2$, with sum $3$.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'With the same $A=\begin{bmatrix}2&1&3\\4&4&7\\-2&3&1\end{bmatrix}$, solve $A\mathbf x=(1,5,3)$ and enter $x_2$.'
+answer: 2
+tolerance: 0.001
+hint: "Forward, then back."
+explanation: '$\mathbf y$: $y_1=1$, $y_2=5-2=3$, $y_3=3+1-6=-2$. Then $2x_3=-2$, $x_3=-1$; $2x_2-1=3$, $x_2=2$; $2x_1+2-3=1$, $x_1=1$.'
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: 'Find the product of all values of $k$ for which $\begin{bmatrix}k&1&0\\1&k&1\\0&1&k\end{bmatrix}$ is singular **and** $k\neq0$.'
+answer: -2
+tolerance: 0.001
+hint: "The determinant is a cubic with an easy factor."
+explanation: '$k(k^2-1)-1(k)=k^3-2k=k(k^2-2)$. The nonzero values are $\pm\sqrt2$, with product $-2$.'
+```
+
+```mcf-question
+id: r7
+type: true_false
+prompt: 'If $AB=O$ and $A$ is invertible, then $B=O$.'
+answer: true
+hint: "Multiply by $A^{-1}$ on the correct side."
+explanation: 'True. $B=A^{-1}(AB)=A^{-1}O=O$. Nonzero matrices can multiply to zero only when both are singular (for square matrices).'
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: '$A$ is $3\times3$ and $\det(2A)=40$. Find $\det(A^{-1}A^{\mathsf T}A)$.'
+answer: 5
+tolerance: 0.001
+hint: "Find $\\det A$ first."
+explanation: '$8\det A=40$, so $\det A=5$. Then $\frac15\cdot5\cdot5=5$.'
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: 'A quadrilateral has corners $(0,0)$, $(5,1)$, $(7,4)$, $(2,3)$ in order. Find its area.'
+answer: 13
+tolerance: 0.01
+hint: "Compare opposite sides."
+explanation: '$(5,1)+(2,3)=(7,4)$, so it is a parallelogram with sides $(5,1)$ and $(2,3)$. The area is $\lvert15-2\rvert=13$.'
+```
+
+```mcf-question
+id: r10
+type: multiple_select
+prompt: '$A$ is $n\times n$. Which conditions guarantee that $A$ is **invertible**?'
+options:
+  - {id: a, text: 'The columns of $A$ span $\mathbb R^n$.'}
+  - {id: b, text: '$A\mathbf x=\mathbf b$ is consistent for some $\mathbf b\neq\mathbf0$.', feedback: 'One consistent right-hand side isn''t enough: $\begin{bmatrix}1&0\\0&0\end{bmatrix}\mathbf x=(1,0)$ is consistent.'}
+  - {id: c, text: '$A^3$ is invertible.'}
+  - {id: d, text: 'All diagonal entries of $A$ are nonzero.', feedback: 'That works for triangular matrices only. Take all entries equal to 1.'}
+answer: [a, c]
+scoring: partial
+hint: "Test the doubtful ones on small matrices."
+explanation: '(a) is in the theorem. (c): $\det(A^3)=(\det A)^3\neq0$ gives $\det A\neq0$. (b) and (d) have the counterexamples in the feedback.'
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: 'Find the $(2,3)$ entry of the inverse of $\begin{bmatrix}1&2&1\\2&3&4\\1&1&2\end{bmatrix}$.'
+answer: -2
+tolerance: 0.001
+hint: "$C_{32}/\\det A$."
+explanation: '$\det A=1(6-4)-2(4-4)+1(2-3)=1$. $C_{32}=-\begin{vmatrix}1&1\\2&4\end{vmatrix}=-(4-2)=-2$. So the entry is $-2$.'
+```
+
+```mcf-question
+id: r12
+type: ordering
+prompt: 'Order the proof: if $A$ is invertible and symmetric, then $A^{-1}$ is symmetric.'
+items:
+  - {id: use, text: 'Since $A^{\mathsf T}=A$, this equals $A^{-1}$.'}
+  - {id: goal, text: 'We must show $(A^{-1})^{\mathsf T}=A^{-1}$.'}
+  - {id: rule, text: 'The transpose rule for inverses gives $(A^{-1})^{\mathsf T}=(A^{\mathsf T})^{-1}$.'}
+  - {id: end, text: 'So $(A^{-1})^{\mathsf T}=A^{-1}$, and $A^{-1}$ is symmetric.'}
+answer: [goal, rule, use, end]
+scoring: partial
+hint: "Say what symmetric means for $A^{-1}$ first."
+explanation: 'State the goal, swap inverse and transpose, use the symmetry of $A$, conclude.'
+```
+
+```mcf-question
+id: r13
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&1\\0&2\end{bmatrix}$. Find the $(1,2)$ entry of $A^5$.'
+answer: 31
+tolerance: 0.001
+hint: "Multiply on the right by $A$: how does the corner change?"
+explanation: 'If $A^k=\begin{bmatrix}1&c_k\\0&2^k\end{bmatrix}$, then $A^{k+1}=A\,A^k$ has corner $c_k+2^k$. So $c_5=1+2+4+8+16=31$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: proofs
+title: "Write it out"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: |-
+  For each statement about $n\times n$ matrices, prove it or give a counterexample:
+
+  1. If $A^2=I$, then $A=I$ or $A=-I$.
+  2. If $A$ is invertible and $A^2=A$, then $A=I$.
+hint: "One is false. A diagonal matrix will settle it."
+explanation: |-
+  1. **False.** $A=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ has $A^2=I$. The tempting argument $(A-I)(A+I)=O$ is correct, but a zero product doesn't force a zero factor.
+
+  2. **True.** Multiply $A^2=A$ on the left by $A^{-1}$: $A^{-1}A^2=A^{-1}A$, so $A=I$. ∎
+
+  A counterexample needs a specific matrix and a check that it breaks the claim. A proof needs to say where the hypothesis (invertible) is used.
+```
+
+:::mcf-end

@@ -1,0 +1,14 @@
+samples:
+- - noout
+- - noout
+questions:
+  st-std: '= std([4 6 8 10])'
+  st-stderr: = round((0.30/0.05)^2)
+  st-uniform: 'x=-5+10*rand(1000,1); assert(all(x>-5&x<5)&&max(x)>4&&min(x)<-4)'
+  st-mcerror: '= 1e4*(0.005/0.0005)^2'
+  st-binom: '= sqrt(0.02*0.98/1e4)'
+  st-combine: '= norm([0.3 0.4 1.2])'
+  st-median: 'x=[2 2 3 3 3 4 4 5 5 60]; assert(median(x)==3.5&&abs(mean(x)-9.1)<1e-12&&abs(std(x)-18)<.5)'
+  st-68: '= 1000*0.05'
+  st-seed: 'for k=1:100, rand(''seed'',5); rand(''state'',5); x(k)=mean(rand(1,50)); end; assert(max(x)==min(x))'
+  st-relative: '= hypot(3,4)'

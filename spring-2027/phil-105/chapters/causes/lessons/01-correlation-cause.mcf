@@ -1,0 +1,346 @@
+---
+id: correlation-causation
+title: 'From correlation to cause'
+description: |-
+  What it means for two things to go together, the rival explanations of a correlation, regression to the mean, and what makes a causal claim more credible.
+estimated_duration: PT60M
+learning_outcomes:
+  - id: rival-explanations
+    statement: 'List and assess the rival explanations of a correlation: chance, reverse cause, common cause and selection.'
+  - id: regression-to-mean
+    statement: 'Recognize regression to the mean and explain why it imitates an effect.'
+completion:
+  all:
+    - activity: correlation-causation-notes
+      requirement: viewed
+    - activity: correlation-causation-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: correlation-causation-notes
+title: 'Five ways to get a pattern'
+:::
+
+# People who carry lighters
+
+People who carry a lighter in their pocket are much more likely to get lung cancer than people who don't. Would it help to throw away the lighter?
+
+No. Smoking explains both the lighter and the cancer. Take the lighter away and change nothing else, and the risk stays where it was.
+
+That is the practical content of a causal claim. **"A causes B" says that if you *changed* A, keeping other things fixed, B (or its probability) would change.** A correlation says only that A and B vary together. It is enough for *predicting*: finding a lighter does tell you something. It isn't enough for *acting*.
+
+## What a correlation is
+
+A and B are **positively correlated** in a population when B is more common among A's than among non-A's. They are **negatively correlated** when it is less common. You always need *both* groups. "80% of divorced couples ate white bread" shows nothing until you know how many still-married couples did.
+
+Note too that a cause needn't be sufficient (many smokers never get lung cancer) or necessary (some non-smokers do). Most of the causes that we care about just **raise the probability** of their effects.
+
+## The rival explanations
+
+![Four patterns: A causes B; B causes A; a third factor C causes both; and A and B both affect whether a case is selected into the data](asset:cause-patterns)
+
+When A and B go together in your data, there are five possibilities to go through.
+
+1. **A causes B.** The claim you're considering.
+2. **Reverse cause**: B causes A. *Hospitals are full of sick people; they don't make most of them sick.*
+3. **Common cause** (a **confounder**): C causes both. *Hot weather, ice cream and drowning.*
+4. **Selection**: A and B both affect who gets into the data. *Suppose a college admits people who are good at sport or good at exams. Among those admitted, the two may be negatively linked, even if they're unrelated in the public: someone who got in without good exam results must be good at sport.*
+5. **Chance**: with small numbers, or after looking at many pairs, some will line up by luck.
+
+More than one can be true at once. Poor sleep can cause stress, and stress poor sleep.
+
+"Correlation is not causation" is only half of the lesson. The other half: a correlation always calls for *some* explanation, and causation is often the right one. The way to argue for it is to **rule out the rivals**.
+
+## Regression to the mean
+
+Ten students with the worst marks on a quiz are given a special candle to burn. On the next quiz most of them do better. Does the candle work?
+
+![A scatter of first and second quiz scores. Most of the points picked for a very high first score lie below the line of equal scores, so those students scored lower the second time](asset:regression-mean)
+
+A quiz mark is partly skill and partly luck. Those at the bottom were, on average, *unlucky* as well as weak. Luck doesn't repeat, so their next marks tend to be nearer the average, with or without a candle. In the same way, the top ten will on average do a bit worse, as in the picture. This is **regression to the mean**. It appears **whenever a group is chosen for being extreme on a measure that is partly luck**.
+
+It fools people constantly. We take medicine when we feel worst, install speed cameras where last year's crashes were worst, and sack coaches after the worst run. Things then get better. Some of that would have happened anyway. The cure is a **comparison group** that was equally extreme and got no treatment.
+
+## What makes a causal claim more credible
+
+None of these is proof. Together they add up.
+
+- The cause comes **before** the effect.
+- The link is **strong**, and **more** of the cause goes with more of the effect.
+- It holds up when known common causes are **held fixed** (compare smokers with smokers).
+- It is found in **different places by different methods**.
+- There is a plausible **mechanism**, a known way for A to produce B.
+- Best of all, B changes when somebody **intervenes** on A, as in an experiment.
+
+## Worked example 1
+
+> "Children with more books at home read better. So giving families books would improve children's reading."
+
+**Plan.** Go through the rivals.
+
+**Solve.** *Reverse*: children who read well ask for books, so their homes fill up. Plausible. *Common cause*: parents who enjoy reading buy books *and* read with their children; so may families with more money or time. Very plausible. *Selection, chance*: this depends on the study. *A causes B*: also plausible, as you can't read books you don't have. So the correlation supports a causal effect only weakly, and the *size* of the effect of a gift may be much smaller than the gap between homes.
+
+**Check.** What would settle it? Give books to randomly chosen families, and compare their children's reading later with that of families who got none.
+
+## Worked example 2
+
+> A city put cameras at the 20 intersections that had the most crashes last year. There were 300 crashes at these last year and 210 this year. "The cameras cut crashes by 30%."
+
+**Plan.** The arithmetic is right: $90/300 = 30\%$. How were the 20 chosen?
+
+**Solve.** They were chosen for being the *worst last year*. Some are truly dangerous and some just had a bad year. We'd expect a fall with no cameras at all. Suppose that at the 20 *next*-worst intersections, or better, at equally bad ones in a similar city without cameras, crashes fell by 20%. Then perhaps 10 points of the 30 are due to the cameras. Without that comparison we can't separate the camera's effect from regression, or from changes in weather and traffic.
+
+**Check.** Does this show that cameras don't work? No. It shows that *this figure* doesn't tell us how well they work.
+
+## Common mistakes
+
+- Saying "correlation isn't causation" and stopping. Name the rival that fits *this* case.
+- Naming a rival that can't explain the pattern. A common cause has to be connected with **both** A and B.
+- Forgetting the comparison group.
+- Treating a cause as if it had to work every time.
+
+## Recap
+
+A pattern between A and B may be A→B, B→A, C→both, selection or chance. Extreme groups drift back towards average. To argue for a cause, rule out the rivals. To test it, change A and watch.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: correlation-causation-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'For each correlation, choose the rival explanation that fits best.'
+premises:
+  - id: p1
+    text: 'The more firefighters at a fire, the greater the damage.'
+  - id: p2
+    text: 'People who use a cane fall more often than people who don''t.'
+  - id: p3
+    text: 'In a table of 300 foods and 1 disease, sour cherries stand out.'
+  - id: p4
+    text: 'Among actors who became famous, the less talented are better looking.'
+responses:
+  - id: r1
+    text: 'Selection into the group being studied'
+  - id: r2
+    text: 'Reverse: being prone to falling leads to A'
+  - id: r3
+    text: 'Common cause: the size of the fire'
+  - id: r4
+    text: 'Chance, after many comparisons'
+answer:
+  p1: r3
+  p2: r2
+  p3: r4
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'For the last one: what gets an actor into the "famous" group?'
+explanation: |-
+  A large fire brings both firefighters and damage. People who are unsteady start using canes. If you test 300 foods, some will stand out by luck. If either looks or talent can make an actor famous, then a famous actor without much talent probably has the looks, even if the two are unrelated in general.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"85% of people who recovered had taken the herbal tea." What do you need most before this supports the claim that the tea works?'
+options:
+  - id: a
+    text: 'The number of people who like the tea'
+    feedback: 'Beside the point.'
+  - id: b
+    text: 'The names of the people who recovered'
+    feedback: 'No.'
+  - id: c
+    text: 'The percentage of those who did **not** recover who had taken it'
+    feedback: 'Right: if that was 85% as well, there''s no link at all.'
+  - id: d
+    text: 'The exact recipe of the tea'
+    feedback: 'Useful later, but it doesn''t show a link.'
+answer: c
+hint: 'A correlation needs two groups.'
+explanation: |-
+  Suppose nearly everyone in the region drinks the tea. Then 85% of those who recovered did, and 85% of those who didn't. You need a comparison: recovery among drinkers against recovery among similar non-drinkers.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  A coach praises players after an unusually good game, and shouts at them after an unusually bad one. He notices that they tend to do worse after praise and better after shouting. "So shouting works, and praise doesn't." What is the best explanation?
+options:
+  - id: a
+    text: 'Unusual games are followed by more ordinary ones whatever the coach does.'
+    feedback: 'Right: regression to the mean.'
+  - id: b
+    text: 'Praise makes players lazy.'
+    feedback: 'Possible, but the pattern would be there without it.'
+  - id: c
+    text: 'The players want to annoy the coach.'
+    feedback: 'Nothing suggests this.'
+  - id: d
+    text: 'Bad games cause good games.'
+    feedback: 'They''re followed by better ones, but don''t produce them.'
+answer: a
+hint: 'What would happen if he said nothing?'
+explanation: |-
+  A game's quality is part skill and part luck. An exceptional game, good or bad, had exceptional luck, which isn't likely to repeat. So the average game after an excellent one is worse, and after a terrible one better. The coach has learned the wrong lesson about shouting.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: |-
+  "Students who go to the review session do better on the exam." Which of these could explain the correlation **without** the session having any effect? Choose all that apply.
+options:
+  - id: a
+    text: 'The session covers the kinds of question that are on the exam.'
+  - id: b
+    text: 'The instructor who runs the session writes the exam too.'
+  - id: c
+    text: 'Students who are failing have already dropped out of going to anything.'
+  - id: d
+    text: 'Students who are keen both study more and go to optional sessions.'
+answer: [c, d]
+scoring: partial
+hint: 'Would the student have done just as well by staying home?'
+explanation: |-
+  The first two describe differences between those who go and those who don't that exist anyway. The last two describe *ways in which the session could help*, which are mechanisms for A causes B, not rivals to it.
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  In a group of 200 people who drink coffee every day, 50 have trouble sleeping. In a group of 120 who don't, 30 do. By how many percentage points is trouble sleeping more common among the coffee drinkers?
+answer: 0
+unit: 'percentage points'
+tolerance:
+  absolute: 0.01
+hint: 'Compare rates, not counts.'
+explanation: |-
+  $50/200 = 25\%$ and $30/120 = 25\%$. The difference is **0** points, so there's no correlation in these data, although 50 is more than 30. (Perhaps people who sleep badly have given up coffee, which could hide a real effect.)
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: correlation-causation-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which statement best expresses "lack of sleep causes errors at work", as a claim about causes?'
+options:
+  - id: a
+    text: 'Errors never happen without lack of sleep.'
+    feedback: 'A cause needn''t be the only one.'
+  - id: b
+    text: 'Workers who make errors have often slept badly.'
+    feedback: 'This is a correlation.'
+  - id: c
+    text: 'Every worker who sleeps badly makes errors.'
+    feedback: 'A cause needn''t work every time.'
+  - id: d
+    text: 'If workers'' sleep were changed and everything else kept the same, their number of errors would tend to change.'
+    feedback: 'Right.'
+answer: d
+hint: 'What would happen *if we changed* the sleep?'
+explanation: 'A causal claim is about the result of an intervention. It allows for exceptions in both directions, and that is why "tend to" is there.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  A study finds that people who own a dog are healthier. A critic says, "Maybe that's because people in poor health don't get dogs." What kind of rival is this?
+options:
+  - id: a
+    text: 'Mechanism for dogs improving health'
+    feedback: 'It''s the opposite of that.'
+  - id: b
+    text: 'Chance'
+    feedback: 'The critic gives a systematic reason.'
+  - id: c
+    text: 'Regression to the mean'
+    feedback: 'No group was picked for being extreme.'
+  - id: d
+    text: 'Reverse cause: health affects dog ownership.'
+    feedback: 'Right.'
+answer: d
+hint: 'Which way does the arrow go in the critic''s story?'
+explanation: |-
+  The claim runs dog → health. The critic runs it as health → dog. A study that followed people from *before* they got a dog would help, and so would one that gave dogs to randomly chosen volunteers.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: '"Towns with more libraries have more crime." Which extra comparison would best test whether population size is the common cause?'
+options:
+  - id: a
+    text: 'Compare towns of about the same population that have different numbers of libraries.'
+    feedback: 'Right: this holds the suspected common cause fixed.'
+  - id: b
+    text: 'Ask librarians whether libraries cause crime.'
+    feedback: 'They don''t have special evidence about that.'
+  - id: c
+    text: 'Compare the largest town with the smallest.'
+    feedback: 'That lets the suspected cause vary as much as possible.'
+  - id: d
+    text: 'Count the books in each library.'
+    feedback: 'It has no bearing.'
+answer: a
+hint: 'Hold C still, and see whether A and B still go together.'
+explanation: 'If size produces both, then among towns of the same size the link should shrink or vanish. If it stays, size isn''t the whole story.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: a clinic that treats people on the worst day of a cold will see most of them improve, even if its treatment does nothing.'
+answer: true
+hint: 'Which way can things go from the worst day?'
+explanation: |-
+  True. By definition the days after the worst day are better. People come for help at the extreme, so they improve on average. A comparison group who came just as ill and got no treatment would show whether the treatment added anything.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  Researchers find that the more hours a week people spend on a certain app, the lonelier they are. The link holds within each age group and each income group. What is now the most reasonable claim?
+options:
+  - id: a
+    text: 'The app causes loneliness.'
+    feedback: 'Reverse cause hasn''t been touched.'
+  - id: b
+    text: 'Age and income don''t explain the link; the app may increase loneliness, or lonely people may use the app more.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The link is explained by age.'
+    feedback: 'It holds within the age groups.'
+  - id: d
+    text: 'There is no real link.'
+    feedback: 'We''ve been told that there is one.'
+answer: b
+hint: 'Which rivals have been removed, and which remain?'
+explanation: |-
+  Holding age and income fixed removes those two as common causes. The reverse direction remains, along with unmeasured common causes such as moving to a new city. Knowing exactly what has and hasn't been ruled out is most of the skill.
+```
+
+:::mcf-end

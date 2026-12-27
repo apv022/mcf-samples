@@ -1,0 +1,261 @@
+---
+id: rank-nullity
+title: "Rank, nullity and the four subspaces"
+estimated_duration: PT55M
+learning_outcomes:
+  - {id: ranktheorem, statement: "Use the rank theorem to relate the dimensions of the spaces attached to a matrix."}
+  - {id: deduce, statement: "Deduce existence and uniqueness of solutions from size and rank alone."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Counting dimensions"
+:::
+
+# What can you say about a system before you solve it?
+
+You're told that a $6\times8$ system $A\mathbf x=\mathbf0$ has a three-dimensional set of solutions. Is $A\mathbf x=\mathbf b$ always solvable? It looks as if you need the matrix. You don't. One short theorem about dimensions settles it.
+
+## Rank
+
+The **rank** of $A$ is the number of pivots in its echelon form. Since $\operatorname{Col}A$ and $\operatorname{Row}A$ each have one basis vector per pivot,
+
+$$
+\operatorname{rank}A=\dim\operatorname{Col}A=\dim\operatorname{Row}A=\operatorname{rank}A^{\mathsf T}.
+$$
+
+This is surprising. The rows live in $\mathbb R^n$ and the columns in $\mathbb R^m$, and yet the number of independent rows always equals the number of independent columns.
+
+The **nullity** of $A$ is $\dim\operatorname{Nul}A$, the number of free variables.
+
+## The rank theorem
+
+**Theorem.** If $A$ has $n$ columns, then
+
+$$
+\operatorname{rank}A+\operatorname{nullity}A=n .
+$$
+
+**Proof.** Each column either has a pivot or doesn't. The first kind is counted by the rank and the second by the nullity. ∎
+
+Think of it as a budget for inputs: $n$ dimensions go in, nullity of them are crushed to zero, and rank of them survive as outputs.
+
+**Bounds.** $\operatorname{rank}A\le\min(m,n)$. If equality holds, $A$ has **full rank**.
+
+## The opening question
+
+$A$ is $6\times8$ with nullity 3. So $\operatorname{rank}A=8-3=5$. The column space is a 5-dimensional subspace of $\mathbb R^6$, not all of it. So **no**: some $\mathbf b$ can't be reached. If the nullity were 2, the rank would be 6, $\operatorname{Col}A=\mathbb R^6$, and every $\mathbf b$ would work.
+
+## The four fundamental subspaces
+
+![Row space and null space inside R^n, column space and null space of A transpose inside R^m, with dimensions r, n minus r, r and m minus r](asset:four-subspaces)
+
+For an $m\times n$ matrix of rank $r$:
+
+| Space | Lives in | Dimension |
+|---|---|---|
+| $\operatorname{Row}A$ | $\mathbb R^n$ | $r$ |
+| $\operatorname{Nul}A$ | $\mathbb R^n$ | $n-r$ |
+| $\operatorname{Col}A$ | $\mathbb R^m$ | $r$ |
+| $\operatorname{Nul}A^{\mathsf T}$ | $\mathbb R^m$ | $m-r$ |
+
+Every vector in $\operatorname{Nul}A$ is orthogonal to every row of $A$, because $A\mathbf x=\mathbf0$ says exactly that each row dotted with $\mathbf x$ is 0. We come back to this in Chapter 7.
+
+## Example 1: all four dimensions
+
+**Problem.** Find the rank, the nullity and all four dimensions for
+
+$$
+A=\begin{bmatrix}1&2&0&3&1\\2&4&1&8&1\\1&2&1&5&0\end{bmatrix}.
+$$
+
+**Solve.** $R_2-2R_1=(0,0,1,2,-1)$, $R_3-R_1=(0,0,1,2,-1)$, so $R_3$ vanishes. Pivots in columns 1 and 3: $r=2$.
+
+$\dim\operatorname{Row}A=2$, $\dim\operatorname{Nul}A=5-2=3$, $\dim\operatorname{Col}A=2$, $\dim\operatorname{Nul}A^{\mathsf T}=3-2=1$.
+
+**Check** the last one: the elimination shows $R_3-R_1-(R_2-2R_1)=\mathbf0$, that is $R_1-R_2+R_3=\mathbf0$. So $(1,-1,1)$ is in $\operatorname{Nul}A^{\mathsf T}$, and it spans it.
+
+## Example 2: from size and rank to solutions
+
+| $A$ | Rank | $A\mathbf x=\mathbf b$ |
+|---|---|---|
+| $5\times5$ | 5 | One solution for every $\mathbf b$ |
+| $3\times7$ | 3 | Infinitely many for every $\mathbf b$ |
+| $7\times3$ | 3 | At most one; none for most $\mathbf b$ |
+| $4\times6$ | 3 | None or infinitely many, depending on $\mathbf b$ |
+
+Read each line as: rank $=m$ gives existence for all $\mathbf b$; rank $=n$ gives uniqueness.
+
+## Example 3: rank of a product
+
+**Claim.** $\operatorname{rank}(AB)\le\operatorname{rank}A$ and $\operatorname{rank}(AB)\le\operatorname{rank}B$.
+
+**Proof.** Each column of $AB$ is $A\mathbf b_j$, which is in $\operatorname{Col}A$. So $\operatorname{Col}(AB)$ is contained in $\operatorname{Col}A$, and its dimension can't be larger. For the second, use transposes: $\operatorname{rank}(AB)=\operatorname{rank}(B^{\mathsf T}A^{\mathsf T})\le\operatorname{rank}B^{\mathsf T}=\operatorname{rank}B$. ∎
+
+**Consequence.** If $A$ is $3\times2$ and $B$ is $2\times3$, then $AB$ is $3\times3$ of rank at most 2, so it is **never** invertible.
+
+## Rank one
+
+If $\mathbf u,\mathbf v$ are nonzero, the matrix $\mathbf u\mathbf v^{\mathsf T}$ has every column a multiple of $\mathbf u$, so its rank is 1. For example $\begin{bmatrix}1\\3\end{bmatrix}\begin{bmatrix}2&5&1\end{bmatrix}=\begin{bmatrix}2&5&1\\6&15&3\end{bmatrix}$. A rank-1 matrix of size $1000\times1000$ needs only 2000 stored numbers. Data compression with the singular value decomposition (Chapter 8) uses this.
+
+## More lines for the invertible matrix theorem
+
+For $n\times n$ matrices, add: $\operatorname{rank}A=n$; $\operatorname{nullity}A=0$; the columns form a basis of $\mathbb R^n$; the rows form a basis of $\mathbb R^n$.
+
+## Software note
+
+`np.linalg.matrix_rank(A)` and MATLAB's `rank(A)` count singular values above a small tolerance. Rounding can turn an exact zero into $10^{-17}$, so rank in floating point is a judgement. By hand it is exact.
+
+## Common mistakes
+
+- Using $m$ in the rank theorem. It is the number of **columns**.
+- Thinking rank equals the number of nonzero rows of $A$ itself. Reduce first.
+- "Rank 3, so the column space is $\mathbb R^3$". For a $5\times3$ matrix it is a 3-dimensional subspace of $\mathbb R^5$.
+
+## Recap
+
+- rank = pivots = $\dim\operatorname{Col}A$ = $\dim\operatorname{Row}A$; rank + nullity = number of columns.
+- rank $=m$: solvable for every $\mathbf b$. rank $=n$: at most one solution.
+- $\operatorname{rank}(AB)\le$ each factor's rank.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A $7\times10$ matrix has a 4-dimensional null space. What is the dimension of its row space?'
+answer: 6
+tolerance: 0.001
+hint: "Rank theorem with 10 columns."
+explanation: 'Rank $=10-4=6$, and the row space has dimension equal to the rank.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'For the same $7\times10$ matrix with nullity 4, what is $\dim\operatorname{Nul}A^{\mathsf T}$?'
+answer: 1
+tolerance: 0.001
+hint: "$A^{\\mathsf T}$ has 7 columns and the same rank."
+explanation: '$\operatorname{rank}A^{\mathsf T}=6$ and $A^{\mathsf T}$ has 7 columns, so the nullity is $7-6=1$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the rank of $\begin{bmatrix}1&0&2&-1\\2&1&3&0\\1&1&1&1\\3&1&5&-1\end{bmatrix}$.'
+answer: 2
+tolerance: 0.001
+hint: "Look for rows that are sums or differences of others."
+explanation: '$R_3=R_2-R_1$ and $R_4=R_1+R_2$, while $R_1,R_2$ aren''t parallel. So the rank is 2. Row reduction shows the same: two zero rows.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: '$A$ is $5\times8$ and $A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^5$. What is the nullity of $A$?'
+options:
+  - {id: a, text: '$0$', feedback: 'That would need rank 8, but there are only 5 rows.'}
+  - {id: b, text: '$5$', feedback: 'That is the rank.'}
+  - {id: c, text: '$3$', feedback: 'Right.'}
+  - {id: d, text: 'It can''t be determined.', feedback: 'Consistency for every $\mathbf b$ fixes the rank.'}
+answer: c
+hint: "Consistency for all $\\mathbf b$ means the rank equals the number of rows."
+explanation: 'The rank is 5, so the nullity is $8-5=3$. Every solution set is a shifted 3-dimensional space.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'If $A$ is $4\times3$ and $B$ is $3\times4$, then $AB$ can be invertible.'
+answer: false
+hint: "Bound the rank of the product."
+explanation: 'False. $AB$ is $4\times4$ but $\operatorname{rank}(AB)\le\operatorname{rank}A\le3$. (The other product $BA$ is $3\times3$ and can be invertible.)'
+```
+
+```mcf-question
+id: p6
+type: matching
+prompt: "Match each description of $A$ to what is true of $A\\mathbf x=\\mathbf b$."
+premises:
+  - {id: one, text: '$6\times6$, rank 6'}
+  - {id: two, text: '$6\times4$, rank 4'}
+  - {id: three, text: '$4\times6$, rank 4'}
+  - {id: four, text: '$4\times6$, rank 3'}
+responses:
+  - {id: exact, text: 'Exactly one solution for every $\mathbf b$'}
+  - {id: atmost, text: 'Never more than one solution, and none for some $\mathbf b$'}
+  - {id: inf, text: 'Infinitely many solutions for every $\mathbf b$'}
+  - {id: either, text: 'No solution for some $\mathbf b$, infinitely many for others'}
+answer: {one: exact, two: atmost, three: inf, four: either}
+scoring: partial
+hint: "Compare the rank with the number of rows (existence) and columns (uniqueness)."
+explanation: 'Rank equals rows: always consistent (first, third). Rank equals columns: unique if it exists (first, second). The fourth has neither, so a solution may fail to exist, and when it exists there are free variables.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'For which $k$ does $\begin{bmatrix}1&2&3\\2&4&k\\-1&-2&-3\end{bmatrix}$ have rank 1?'
+answer: 6
+tolerance: 0.001
+hint: "Every row must be a multiple of the first."
+explanation: '$R_2-2R_1=(0,0,k-6)$ and $R_3+R_1=\mathbf0$. The rank is 1 exactly when $k=6$; otherwise it is 2.'
+```
+
+```mcf-question
+id: c2
+type: multiple_select
+prompt: '$A$ is a $9\times5$ matrix of rank 5. Which are true?'
+options:
+  - {id: a, text: 'The columns of $A$ are linearly independent.'}
+  - {id: b, text: 'The rows of $A$ are linearly independent.', feedback: 'Nine vectors in $\mathbb R^5$ are always dependent.'}
+  - {id: c, text: '$\operatorname{Nul}A=\{\mathbf0\}$.'}
+  - {id: d, text: 'The rows of $A$ span $\mathbb R^5$.'}
+answer: [a, c, d]
+scoring: partial
+hint: "Rank equals the number of columns."
+explanation: 'Rank 5 with 5 columns: independent columns and nullity 0. The row space is a 5-dimensional subspace of $\mathbb R^5$, so it is all of $\mathbb R^5$. The 9 rows can''t be independent.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: '$A$ is $3\times3$ with $A^2=O$ and $A\neq O$. What is the rank of $A$?'
+answer: 1
+tolerance: 0.001
+hint: "$A^2=O$ says every column of $A$ is in $\\operatorname{Nul}A$."
+explanation: '$\operatorname{Col}A$ lies inside $\operatorname{Nul}A$, so $r\le3-r$ and $r\le1.5$. Since $A\neq O$, $r\geq1$. So $r=1$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $A$ is an $m\times n$ matrix, then $A$ and $A^{\mathsf T}$ always have the same nullity.'
+answer: false
+hint: "Same rank, but how many columns?"
+explanation: 'False unless $m=n$. The nullities are $n-r$ and $m-r$. For $A=[1\ 0]$: $A$ has nullity 1 and $A^{\mathsf T}$ has nullity 0.'
+```
+
+:::mcf-end

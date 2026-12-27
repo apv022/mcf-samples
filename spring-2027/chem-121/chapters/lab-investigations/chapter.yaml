@@ -1,0 +1,9 @@
+id: lab-investigations
+title: "Laboratory II: investigations and reports"
+description: "Four pre-lab and data-analysis exercises with synthetic data, and three rubric-marked reports."
+lessons:
+  - lessons/01-report.mcf
+  - lessons/02-vinegar.mcf
+  - lessons/03-nickel.mcf
+  - lessons/04-volatile.mcf
+  - lessons/05-calorimetry.mcf

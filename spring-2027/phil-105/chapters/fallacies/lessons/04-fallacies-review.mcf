@@ -1,0 +1,329 @@
+---
+id: fallacies-review
+title: 'Chapter review: fallacies'
+description: 'Fourteen mixed arguments, some fallacious and some not, for sorting, explaining and repairing.'
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: practice
+id: fallacies-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  "Ms. Lund argues that the bylaw is badly drafted because section 4 contradicts section 9. But Ms. Lund lost her council seat over this bylaw, so we can ignore her." What is the best comment?
+options:
+  - id: a
+    text: 'Her defeat makes her an unreliable witness, so the reply is fair.'
+    feedback: 'She isn''t asking to be believed. She''s pointing to the text.'
+  - id: b
+    text: 'The reply shows that the bylaw is well drafted.'
+    feedback: 'It says nothing about the drafting.'
+  - id: c
+    text: 'Her defeat gives her a motive, but whether section 4 contradicts section 9 can be checked by reading them.'
+    feedback: 'Right.'
+  - id: d
+    text: 'She has committed a fallacy by criticizing a bylaw that cost her a seat.'
+    feedback: 'Having a stake doesn''t make her argument bad.'
+answer: c
+hint: 'Does her claim depend on her word?'
+explanation: 'This is a circumstantial ad hominem. The reason she gives stands or falls with the two sections. Anyone can compare them, whoever pointed them out.'
+```
+
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: '"Of course the new route is safer. A safer route is one with fewer dangers, and the new route is less dangerous." What is wrong?'
+options:
+  - id: a
+    text: '"Safer" is used in two different meanings.'
+    feedback: 'The meaning stays the same, and that is the trouble.'
+  - id: b
+    text: 'The premises are irrelevant.'
+    feedback: 'They''re as relevant as can be.'
+  - id: c
+    text: 'The premise restates the conclusion in other words, so it gives no independent reason.'
+    feedback: 'Right.'
+  - id: d
+    text: 'It appeals to popular opinion.'
+    feedback: 'No opinion is mentioned.'
+answer: c
+hint: 'Translate "less dangerous".'
+explanation: |-
+  "Less dangerous" just means "safer". The definition in the middle makes it look like reasoning. Evidence would be accident counts, the number of crossings, or traffic speeds.
+```
+
+```mcf-question
+id: r3
+type: matching
+prompt: 'Match each argument to the best description.'
+premises:
+  - id: p1
+    text: '"The whole machine is expensive, so each of its screws must be expensive."'
+  - id: p2
+    text: '"You can''t prove that I didn''t pay you back, so I did."'
+  - id: p3
+    text: '"If you were a true fan, you''d have bought the jersey."'
+  - id: p4
+    text: '"We''ve had this rule for forty years. That''s reason enough to keep it."'
+  - id: p5
+    text: '"Either you trust your team or you check their work."'
+responses:
+  - id: r1
+    text: 'Redefining the group to protect a claim'
+  - id: r2
+    text: 'Appeal to tradition'
+  - id: r3
+    text: 'Division'
+  - id: r4
+    text: 'Appeal to ignorance'
+  - id: r5
+    text: 'False dilemma'
+answer:
+  p1: r3
+  p2: r4
+  p3: r1
+  p4: r2
+  p5: r5
+scoring: partial
+reuse_responses: false
+hint: 'Whole to part? Not disproved? A "true" member? Age? Two options?'
+explanation: |-
+  The price of a whole says little about its parts. Lack of disproof isn't proof. "True fan" is defined to fit. A rule's age isn't a reason by itself, although lasting forty years without trouble might be. And you can trust a team and still check its work.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: '"Three different juries, each hearing separate evidence, found the company negligent. It probably was." How should this be judged?'
+options:
+  - id: a
+    text: 'Proof that the company was negligent'
+    feedback: 'The conclusion rightly says "probably".'
+  - id: b
+    text: 'Good support: the juries were independent and had seen the evidence.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Appeal to popularity'
+    feedback: 'The jurors aren''t just a crowd. They were placed to judge.'
+  - id: d
+    text: 'Appeal to authority by people who aren''t experts'
+    feedback: 'Jurors needn''t be experts for their careful finding on evidence to count.'
+answer: b
+hint: 'Were those who agree well placed to know, and independent?'
+explanation: |-
+  Agreement is worth something when it comes from separate, informed judgements. Three juries with separate evidence are close to that ideal. The conclusion is modest, too.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  A: "I'd like the city to try closing Water Street to cars on Sundays." B: "A wants to turn downtown into a car-free zone. Think of the disabled people who need to be dropped off at the door!" What is the best analysis?
+options:
+  - id: a
+    text: 'B''s reply is wholly irrelevant and contains nothing worth answering.'
+    feedback: 'Access on Water Street on Sundays is a fair question.'
+  - id: b
+    text: 'A has committed a slippery slope.'
+    feedback: 'A proposes one thing and predicts nothing.'
+  - id: c
+    text: 'B''s reply defeats the proposal.'
+    feedback: 'It defeats another proposal.'
+  - id: d
+    text: |-
+      B replaces a Sunday trial on one street with a permanent ban downtown; the concern about access is fair, but should be raised against the real proposal.
+    feedback: 'Right.'
+answer: d
+hint: 'Compare the two proposals, and then look for something worth saving in B''s reply.'
+explanation: |-
+  It is a straw man wrapped around a real concern. Careful criticism does both jobs: it corrects the misstatement and keeps the relevant point. "How will people who need door-to-door access manage on Sundays?" deserves an answer from A.
+```
+
+```mcf-question
+id: r6
+type: multiple_select
+prompt: 'Which of these arguments are fallacious **as stated**? Choose all that apply.'
+options:
+  - id: a
+    text: '"Nobody has complained about the new form, so everybody likes it."'
+  - id: b
+    text: '"Nobody in the control room heard the alarm, and it is loud enough to be heard across the street. So it probably didn''t sound."'
+  - id: c
+    text: '"He got rich, so his advice about marriage must be good."'
+  - id: d
+    text: '"She has repaired this model for twenty years and says the motor is burnt out. I''d bet that it is."'
+answer: [a, c]
+scoring: partial
+hint: 'Would complaints be expected? Is the expertise on topic?'
+explanation: |-
+  People often don't bother to complain, so silence doesn't show liking, still less by *everybody*. Wealth isn't expertise in marriage. With the loud alarm, hearing it *was* to be expected, so silence is strong evidence. The repairer's expertise is exactly on target and "I'd bet" is modest.
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: |-
+  A town planner says, "If we approve the café, there's a 70% chance that a bar will follow; if a bar does, a 50% chance that a nightclub will follow; and if a nightclub does, a 40% chance that the street will become unsafe." On these figures, what is the probability that approving the café leads by this route to an unsafe street? Give your answer in percent.
+answer: 14
+unit: '%'
+tolerance:
+  absolute: 0.1
+hint: 'Multiply along the chain.'
+explanation: |-
+  $0.7\times 0.5\times 0.4 = 0.14 = 14\%$. An outcome can sound inevitable when told as a story and have a small probability when the links are multiplied. Whether 14% is too high a risk is another matter, and depends on what the café is worth.
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: '"No vaccine is 100% effective. So vaccines don''t work." Which comment is best?'
+options:
+  - id: a
+    text: 'The conclusion follows, but it is unpopular.'
+    feedback: 'It doesn''t follow.'
+  - id: b
+    text: 'The premise is false; some vaccines are 100% effective.'
+    feedback: 'The premise is fair. The step is the trouble.'
+  - id: c
+    text: '"Works" doesn''t mean "works every time"; the premise is compatible with preventing most cases.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The argument is an ad hominem.'
+    feedback: 'No person is attacked.'
+answer: c
+hint: 'Compare: "No umbrella keeps you perfectly dry. So..."'
+explanation: |-
+  The argument demands perfection and treats anything less as nothing. A measure that prevents nine cases in ten works very well. How well a given vaccine works is a factual question, answered by comparing people who have had it with similar people who haven't.
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: |-
+  "I failed the first quiz, changed my pen, and passed the second. The pen made the difference." Which piece of evidence would best **test** the claim about the pen?
+options:
+  - id: a
+    text: 'A friend who says that new pens help him too'
+    feedback: 'Another story of the same kind.'
+  - id: b
+    text: 'Results from several quizzes, with the pen chosen by coin toss each time'
+    feedback: 'Right.'
+  - id: c
+    text: 'The fact that the second quiz came after the change'
+    feedback: 'We know that already. It is the post hoc reasoning itself.'
+  - id: d
+    text: 'A photo showing that the pen was used in the second quiz'
+    feedback: 'That isn''t in doubt.'
+answer: b
+hint: 'What else could have changed between quizzes, and how would you cancel it out?'
+explanation: |-
+  Between quizzes you may have studied more, or the quiz may have been easier. If a coin decides which pen you use, those other factors have no link with the pen on average, so a steady difference would point to the pen. That is the idea behind a randomized experiment.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  Which criticism of the argument "We should not listen to the students about the exam schedule, because students always want fewer exams" is the most useful?
+options:
+  - id: a
+    text: '"The speaker clearly dislikes students."'
+    feedback: 'It answers one ad hominem with another.'
+  - id: b
+    text: '"Ad hominem fallacy."'
+    feedback: 'Only a label.'
+  - id: c
+    text: '"The reason is about what students usually want. It doesn''t touch the reasons they gave here, such as two exams set for the same hour."'
+    feedback: 'Right.'
+  - id: d
+    text: '"Students don''t always want fewer exams, so their proposal is right."'
+    feedback: 'The conclusion doesn''t follow.'
+answer: c
+hint: 'Which one says why the reason misses the point?'
+explanation: |-
+  Useful criticism names the reason, says why it doesn't bear on the conclusion, and points back to what *would*. Here that is the reasons the students actually gave.
+```
+
+```mcf-question
+id: r11
+type: true_false
+prompt: 'True or false: an argument that begs the question can be valid and can even be sound.'
+answer: true
+hint: 'Test "Paris is in France; so Paris is in France".'
+explanation: |-
+  True. The premise is true, and the conclusion can't be false if the premise is true, so the argument is sound. It's useless as a means of persuasion, since anyone who doubted the conclusion would doubt the premise. Soundness isn't all that we want from an argument.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  "You wouldn't let a pilot fly without training. So you shouldn't let people become parents without training." The reply is, "So you want the government to decide who may have children?" Which statement is most accurate?
+options:
+  - id: a
+    text: 'The analogy is a valid argument, so the reply must be wrong.'
+    feedback: 'Arguments by analogy aren''t valid.'
+  - id: b
+    text: 'Both are straw men.'
+    feedback: 'The first speaker isn''t restating anyone''s view.'
+  - id: c
+    text: 'The reply shows that the analogy fails.'
+    feedback: 'It doesn''t discuss the likeness at all.'
+  - id: d
+    text: 'The analogy is open to question, and the reply attacks a stronger proposal than was made.'
+    feedback: 'Right: there are faults on both sides.'
+answer: d
+hint: '"Shouldn''t without training" leaves open who would decide, and how.'
+explanation: |-
+  The first argument would need parents and pilots to be alike in the ways that matter: the harm done by lack of training, and whether requiring it is practical and fair. That deserves an answer. The reply jumps to government licensing, which the first speaker may or may not intend. The fair move is to ask.
+```
+
+```mcf-question
+id: r13
+type: ordering
+prompt: 'Put these sentences into the order of a well-built short criticism.'
+items:
+  - id: a
+    text: 'The writer concludes that the tutoring program should be closed.'
+  - id: b
+    text: 'That is what we''d expect even if the program works, since students who are struggling are the ones who seek it out.'
+  - id: c
+    text: 'A comparison with equally struggling students who didn''t use the program would be much more informative.'
+  - id: d
+    text: 'The reason given is that students who use it have lower grades than students who don''t.'
+answer: [a, d, b, c]
+scoring: partial
+hint: 'Conclusion, reason, why it falls short, what would help.'
+explanation: 'Fair statement first, then the gap, then the repair. The gap here is a *selection effect*: the two groups differed before the program did anything.'
+```
+
+```mcf-question
+id: r14
+type: multiple_choice
+prompt: '"If the defendant were innocent, he would have testified. He didn''t testify. So he''s guilty." What are the logical form and the best objection?'
+options:
+  - id: a
+    text: 'The form is valid, so he is guilty.'
+    feedback: 'Only if both premises are true.'
+  - id: b
+    text: 'The form is invalid (denying the antecedent), so no objection to the premises is needed.'
+    feedback: 'The second premise denies the *consequent*.'
+  - id: c
+    text: 'The form is invalid (affirming the consequent).'
+    feedback: 'The consequent, "he would have testified", is denied.'
+  - id: d
+    text: 'The form is valid, and the first premise is doubtful: innocent people may stay silent on a lawyer''s advice.'
+    feedback: 'Right.'
+answer: d
+hint: 'P: innocent. Q: he would have testified. The second premise is...'
+explanation: |-
+  *If P then Q. Not Q. So not P.* It's modus tollens, which is valid, with "guilty" for "not innocent". So the fault, if there is one, is in a premise. The first is weak, because there are common innocent reasons for silence. Courts in many places tell jurors not to draw this inference.
+```
+
+:::mcf-end

@@ -1,0 +1,352 @@
+---
+id: images-arrays
+title: Images as arrays
+description: 'Pixels, data types, colour, point operations, histograms, thresholding and geometry.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+completion:
+  all:
+  - activity: images-arrays-notes
+    requirement: viewed
+  - activity: images-arrays-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: images-arrays-notes
+title: A picture is a matrix
+:::
+
+# Images as arrays
+
+A camera on a production line must decide whether a bottle is full. To the computer the picture is a matrix of brightness values, and "is it full?" becomes "how many elements in this region are darker than 80?". You already know how to answer that.
+
+## Pixels and types
+
+A **grey-level image** is an $H\times W$ matrix. Element `(r,c)` is the brightness of the pixel in row `r`, counted from the **top**, and column `c`. Watch the order: a pixel at horizontal position $x$ and vertical position $y$ is `img(y,x)`.
+
+| Type | Range | Black to white |
+|---|---|---|
+| `uint8` | 0 to 255 | 0 to 255 |
+| `double` | any | 0 to 1 by convention |
+| `logical` | 0 or 1 | black or white |
+
+Image files usually give `uint8`. As you saw with floating-point numbers, `uint8` saturates and rounds, so convert before computing: `I = double(img)/255`. (With the Image Processing Toolbox: `im2double`.)
+
+`img = imread('part.png')` reads a file, `imwrite(img,'out.png')` writes one. To display without a toolbox: `imagesc(img); colormap(gray); axis image; colorbar`. `axis image` makes the pixels square.
+
+![A small image of 6 by 6 pixels with the numbers written in the pixels, and beside it the mask of all pixels above 128.](asset:fig-pixels)
+
+## Colour
+
+A colour image is an $H\times W\times3$ array: three layers for red, green and blue. `img(:,:,1)` is the red layer. A pixel with (255, 255, 0) is yellow. For a grey version, weight the layers by the sensitivity of the eye:
+$$Y=0.299R+0.587G+0.114B .$$
+Green counts most and blue least. The weights add to 1, so white stays white.
+
+## Point operations
+
+Each new pixel depends only on the old value at the same place.
+
+```matlab
+I = [50 100; 150 200]/255;
+bright  = min(I + 0.3, 1);
+negative = 1 - I;
+stretched = (I - min(I(:)))/(max(I(:)) - min(I(:)))
+gam = I.^0.5;
+fprintf('%.3f ', bright), fprintf('\n')
+```
+```text
+stretched = 0 0.3333 0.6667 1.0000
+0.496 0.888 0.692 1.000
+```
+
+- **Brightness:** add a constant. **Contrast:** multiply. Limit to 0 to 1 afterwards.
+- **Contrast stretching** maps the darkest value to 0 and the brightest to 1. One single bad pixel spoils it, so percentiles are often used instead of min and max.
+- **Gamma** $I^\gamma$ with $\gamma<1$ brightens the dark parts and leaves black and white where they are.
+
+## Histogram and threshold
+
+The **histogram** of an image counts how many pixels have each brightness. A dark image has its mass on the left. An object on a contrasting background gives two humps, and a threshold in the valley between them separates the two:
+
+```matlab
+img = [ 12  15  14 200 210;
+        10 190 205 220  18;
+        11 195 215  16  13;
+        14  12  17  15  11];
+mask = img > 100;
+[r, c] = find(mask);
+fprintf('%d pixels, centre row %.2f, column %.2f\n', sum(mask(:)), mean(r), mean(c))
+```
+```text
+7 pixels, centre row 2.00, column 3.29
+```
+
+The mask is a logical image. Its sum is the **area** in pixels, and the mean of the coordinates is the **centroid**. If you know the size of one pixel, you have a measuring instrument.
+
+A threshold can be found automatically: start with the mean of the image; split at the threshold; compute the mean of each group; the new threshold is the average of the two means; repeat until it stops changing.
+
+## Geometry by indexing
+
+| Operation | Code |
+|---|---|
+| Crop | `img(20:80, 30:120)` |
+| Mirror left-right | `img(:, end:-1:1)` or `fliplr(img)` |
+| Upside down | `img(end:-1:1, :)` |
+| Rotate 90° counter-clockwise | `rot90(img)` |
+| Half size (crude) | `img(1:2:end, 1:2:end)` |
+
+The crude reduction throws away three quarters of the pixels. Fine patterns can then alias, exactly like undersampled sound. Average 2×2 blocks first:
+
+```matlab
+A = [1 3 10 20; 5 7 30 40; 2 2 0 0; 2 2 0 4];
+B = (A(1:2:end,1:2:end) + A(2:2:end,1:2:end) + A(1:2:end,2:2:end) + A(2:2:end,2:2:end))/4
+```
+```text
+B = 4 25 2 1
+```
+
+## Worked example 1: is the bottle full?
+
+*State.* In a 200×80 image (`uint8`) of a bottle, the liquid is dark (below 90) and the empty part bright. The bottle fills columns 20 to 60. The level is "the highest row in which at least 80% of these pixels are dark". Write the test.
+
+*Plan.* Crop the columns, make a mask, take the mean of each row, find the first row at or above 0.8.
+
+*Solve.* A synthetic image with the surface at row 55:
+
+```matlab
+img = uint8(200*ones(200,80));
+img(55:end, 20:60) = 40;                  % liquid
+img(100:104, 30:35) = 230;                % a reflection
+dark = img(:, 20:60) < 90;
+frac = mean(dark, 2);
+level = find(frac >= 0.8, 1);
+fprintf('surface at row %d of %d\n', level, size(img,1))
+```
+```text
+surface at row 55 of 200
+```
+
+*Check.* The result is the row used for the construction. The reflection covers 6 of 41 pixels, so those rows still reach 85% dark. If the criterion were `all(dark,2)`, the reflection would disturb only rows below the surface, and the first full row would still be found; but one dust speck in row 55 would break it. A tolerance makes the decision robust.
+
+## Worked example 2: an automatic threshold
+
+*State.* Find the threshold for the pixel values `[10 12 14 200 210 13 190]` by the iterative method.
+
+*Plan.* Start with the mean, 92.71. Split, average, repeat.
+
+*Solve.* Below: 10, 12, 14, 13, mean 12.25. Above: 200, 210, 190, mean 200. New threshold: $\frac{12.25+200}2=106.1$. Splitting again gives the same groups, so it is finished.
+
+```matlab
+v = [10 12 14 200 210 13 190];
+T = mean(v);  Told = Inf;
+while abs(T - Told) > 0.5
+    Told = T;
+    T = (mean(v(v <= T)) + mean(v(v > T)))/2;
+end
+fprintf('T = %.1f\n', T)
+```
+```text
+T = 106.1
+```
+
+*Check.* Every value between 15 and 189 separates these two groups. The method picks the middle, which leaves the largest margin for noise.
+
+## Common mistakes and how to spot them
+
+- **`img(x,y)`.** Rows come first. If a crop shows the wrong part, swap.
+- **Arithmetic in `uint8`.** `img*2 - 100` saturates twice. Convert to `double`.
+- **A `double` image with values up to 255** shown with `imshow` is all white. Divide by 255.
+- **`mean(img)` for the overall brightness.** That gives one mean per column. Use `mean(img(:))`.
+- **Forgetting the third dimension.** `size(img)` returns three numbers for a colour image.
+
+## Recap
+
+`img(row,col)` from the top left. Convert to `double`. Point operations are element-wise formulas. Mask = comparison; area = `sum(mask(:))`; centroid = means of `find`. Crop and flip with indices. Average before you shrink.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: images-arrays-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: im-memory
+type: numeric
+prompt: 'How many bytes does an uncompressed 1920×1080 colour image in `uint8` take, in megabytes ($10^6$ bytes)? Give 3 significant figures.'
+answer: 6.22
+unit: MB
+tolerance:
+  relative: 0.004
+hint: 'Three layers, one byte each.'
+explanation: '$1920\cdot1080\cdot3=6.22\times10^6$ bytes.'
+```
+
+```mcf-question
+id: im-grey
+type: numeric
+prompt: 'What is the grey level $Y=0.299R+0.587G+0.114B$ of the colour (200, 100, 50)? Give the value rounded to a whole number.'
+answer: 124
+tolerance:
+  absolute: 0.6
+hint: Weighted sum.
+explanation: '$59.8+58.7+5.7=124.2$, which `uint8` rounds to 124.'
+```
+
+```mcf-question
+id: im-crop
+type: multiple_choice
+prompt: Which expression crops the region with horizontal pixels 100 to 150 and vertical pixels 20 to 60 (from the top)?
+options:
+- id: a
+  text: '`img(20:150, 60:100)`'
+  feedback: The limits are mixed up.
+- id: b
+  text: '`img(100:150, 20:60)`'
+  feedback: Row and column swapped.
+- id: c
+  text: '`img([20 100],[60 150])`'
+  feedback: This picks only four pixels.
+- id: d
+  text: '`img(20:60, 100:150)`'
+  feedback: 'Correct: rows are vertical positions.'
+answer: d
+hint: '`img(row, column)`.'
+explanation: Vertical position = row = first index. The result is 41×51 pixels.
+```
+
+````mcf-question
+id: im-threshold
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  I = [30 180 90; 200 20 160; 100 170 40];
+  m = I >= 100;
+  [r, c] = find(m);
+  disp(sum(m(:)) + mean(c))
+  ```
+answer: 6.8
+tolerance:
+  absolute: 0.001
+hint: Which columns hold the bright pixels?
+explanation: 'Bright: 180 (column 2), 200 (1), 160 (3), 100 (1), 170 (2). That is 5 pixels with the mean column $\frac95=1.8$. The sum is 6.8.'
+````
+
+```mcf-question
+id: im-stretch
+type: numeric
+prompt: 'An image has values from 60 to 180. After stretching to the range 0 to 255, what is the new value of a pixel with 105? Give 1 decimal.'
+answer: 95.6
+tolerance:
+  absolute: 0.1
+hint: '$\frac{v-v_{min}}{v_{max}-v_{min}}\cdot255$.'
+explanation: '$\frac{45}{120}\cdot255=95.6$.'
+```
+
+```mcf-question
+id: im-uint8-bug
+type: multiple_choice
+prompt: '`img` is `uint8`. A student computes the difference of two frames with `d = img1 - img2` and finds changes only where the scene became brighter. Why?'
+options:
+- id: a
+  text: 'Negative differences saturate at 0; use `abs(double(img1) - double(img2))`'
+  feedback: Correct.
+- id: b
+  text: '`uint8` wraps around, so −1 becomes 255'
+  feedback: That is C behaviour. MATLAB saturates.
+- id: c
+  text: 'Cameras can''t record darker changes'
+  feedback: They can.
+- id: d
+  text: The subtraction needs a dot
+  feedback: Subtraction is element-wise.
+answer: a
+hint: 'What is `uint8(20) - uint8(50)` in MATLAB?'
+explanation: It is 0. All information about darkening is lost before you look at the result.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: images-arrays-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: im-area
+type: numeric
+prompt: One pixel corresponds to 0.05 mm × 0.05 mm. A mask has 8400 true pixels. What is the area in mm²?
+answer: 21
+unit: mm²
+tolerance:
+  absolute: 0.01
+hint: Area of one pixel first.
+explanation: '$8400\cdot0.0025=21$ mm².'
+```
+
+```mcf-question
+id: im-gamma
+type: multiple_choice
+prompt: 'For values between 0 and 1, what does `I.^0.4` do?'
+options:
+- id: a
+  text: Darkens the image
+  feedback: That needs an exponent above 1.
+- id: b
+  text: Turns the image into black and white
+  feedback: That needs a threshold.
+- id: c
+  text: Brightens mid-tones and dark parts; black and white stay the same
+  feedback: Correct.
+- id: d
+  text: Multiplies all values by 0.4
+  feedback: 'It is a power, not a product.'
+answer: c
+hint: 'Compute $0^{0.4}$, $0.2^{0.4}$ and $1^{0.4}$.'
+explanation: '$0\to0$, $0.2\to0.525$, $1\to1$. Small values are raised most.'
+```
+
+````mcf-question
+id: im-flip
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  I = [1 2 3; 4 5 6];
+  J = I(end:-1:1, :);
+  disp(J(1,:))
+  ```
+answer: '4 5 6'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: The order of the rows is reversed.
+explanation: The first row of the flipped image is the last row of the original.
+````
+
+```mcf-question
+id: im-iter-threshold
+type: numeric
+prompt: 'Pixel values are 20, 30, 40, 150, 170, 190. One step of the iterative method starts at the mean, 100. What is the new threshold?'
+answer: 100
+tolerance:
+  absolute: 0.001
+hint: Means of the two groups.
+explanation: 'Below: mean 30; above: mean 170; the average is 100. It is already stable, because the groups are symmetric.'
+```
+
+:::mcf-end

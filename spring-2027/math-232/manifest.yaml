@@ -1,0 +1,167 @@
+mcf: "1.1"
+kind: course
+id: spring-2027-math-232
+title: "MATH 232: Applied Linear Algebra"
+language: en-CA
+description: >-
+  Independent study material for the topics of SFU's MATH 232, Applied Linear Algebra: linear systems, matrices,
+  determinants, vector spaces, linear transformations, complex numbers, eigenvalues, orthogonality and least squares,
+  with applications and short proofs. Not produced or endorsed by Simon Fraser University.
+authors: ["Theoria course team"]
+license: CC-BY-4.0
+version: "1.0.0"
+subjects: [mathematics, linear algebra]
+keywords: [linear systems, matrices, determinants, vector spaces, eigenvalues, orthogonality, least squares, linear transformations]
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT110H
+prerequisites:
+  - statement: "Calculus I (SFU calendar: MATH 150 or 151 or MACM 101 with a C- or better, or MATH 154 or 157 with a B or better)."
+  - statement: "Comfortable algebra with fractions, basic trigonometry, and derivatives of exponential functions."
+learning_outcomes:
+  - {id: systems, statement: "Solve linear systems by row reduction, describe the whole solution set, and set up systems from applications."}
+  - {id: matrices, statement: "Compute with matrices, inverses, LU factorizations and determinants, and explain what each one means."}
+  - {id: spaces, statement: "Decide whether sets are subspaces, spanning or independent, and find bases, dimensions and coordinates."}
+  - {id: transformations, statement: "Move between a linear transformation, its geometry and its matrix in a chosen basis."}
+  - {id: eigen, statement: "Find real and complex eigenvalues and eigenvectors, diagonalize, and use them on discrete and continuous dynamical systems."}
+  - {id: orthogonality, statement: "Project onto subspaces, build orthonormal bases, and solve and interpret least squares problems."}
+  - {id: symmetric, statement: "Diagonalize symmetric matrices orthogonally and use this for quadratic forms and the singular value decomposition."}
+  - {id: reasoning, statement: "Justify true statements with short proofs and refute false ones with explicit counterexamples."}
+assets:
+  - id: combination-grid
+    source: assets/images/combination-grid.svg
+    media_type: image/svg+xml
+    title: "Linear combination on a skew grid"
+    description: "Vectors u and v generate a slanted grid; two steps along u and two along v reach 2u + 2v."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: projection
+    source: assets/images/projection.svg
+    media_type: image/svg+xml
+    title: "Projection of u onto a"
+    description: "The vector u split into a part along a and a perpendicular remainder."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: plane-distance
+    source: assets/images/plane-distance.svg
+    media_type: image/svg+xml
+    title: "Distance from a point to a plane"
+    description: "A plane with normal n, a point P on it and a point Q above it; the distance is the length of the projection of PQ onto n."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: system-cases
+    source: assets/images/system-cases.svg
+    media_type: image/svg+xml
+    title: "Three outcomes for two lines"
+    description: "Crossing lines, parallel lines, and coincident lines."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: traffic-network
+    source: assets/images/traffic-network.svg
+    media_type: image/svg+xml
+    title: "Four-intersection traffic network"
+    description: "Intersections A, B, C and D in a one-way loop with flows x1 to x4 and external flows 500 and 200 in, 400 and 300 out."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: two-loop-circuit
+    source: assets/images/two-loop-circuit.svg
+    media_type: image/svg+xml
+    title: "Two-loop resistor circuit"
+    description: "A 14 V source with 2 ohms on the left, an 18 V source with 3 ohms on the right, and a shared 4 ohm middle branch."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: determinant-area
+    source: assets/images/determinant-area.svg
+    media_type: image/svg+xml
+    title: "Determinant as area"
+    description: "The parallelogram with sides (3, 1) and (1, 3) has area 8."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: four-subspaces
+    source: assets/images/four-subspaces.svg
+    media_type: image/svg+xml
+    title: "The four fundamental subspaces"
+    description: "Row space and null space in R^n; column space and null space of A transpose in R^m, with their dimensions."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: coordinate-grid
+    source: assets/images/coordinate-grid.svg
+    media_type: image/svg+xml
+    title: "Coordinates in a second basis"
+    description: "The point (3, 3) is two steps along b1 = (2, 1) and one step along b2 = (-1, 1)."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: transformation-gallery
+    source: assets/images/transformation-gallery.svg
+    media_type: image/svg+xml
+    title: "Gallery of plane transformations"
+    description: "The letter F after a rotation, reflection, shear, scaling and projection."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: eigen-directions
+    source: assets/images/eigen-directions.svg
+    media_type: image/svg+xml
+    title: "Eigenvector directions"
+    description: "For the matrix with rows 2 1 and 1 2, most vectors turn; those along (1, 1) and (-1, 1) keep their line."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: complex-plane
+    source: assets/images/complex-plane.svg
+    media_type: image/svg+xml
+    title: "Complex number and conjugate"
+    description: "A complex number a + bi as an arrow with length r and angle theta, and its mirror image a - bi."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: phase-portraits
+    source: assets/images/phase-portraits.svg
+    media_type: image/svg+xml
+    title: "Three phase portraits"
+    description: "Trajectories for a saddle, a sink and an inward spiral."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: least-squares-line
+    source: assets/images/least-squares-line.svg
+    media_type: image/svg+xml
+    title: "Vertical errors to a fitted line"
+    description: "Five data points, the line y = 0.6 + t, and vertical segments showing the errors."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: projection-onto-subspace
+    source: assets/images/projection-onto-subspace.svg
+    media_type: image/svg+xml
+    title: "Projection onto a subspace"
+    description: "The vector b, its projection p in the plane W, and the perpendicular error b - p."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: principal-axes
+    source: assets/images/principal-axes.svg
+    media_type: image/svg+xml
+    title: "Principal axes of an ellipse"
+    description: "A tilted ellipse with its axes along the eigenvector directions (1, 1) and (1, -1)."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: svd-circle
+    source: assets/images/svd-circle.svg
+    media_type: image/svg+xml
+    title: "Unit circle mapped to an ellipse"
+    description: "Perpendicular vectors v1 and v2 on the unit circle map to the perpendicular semi-axes of an ellipse."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: markov-chain
+    source: assets/images/markov-chain.svg
+    media_type: image/svg+xml
+    title: "Two-state Markov chain"
+    description: "States Bike and Bus with transition probabilities 0.8, 0.2, 0.3 and 0.7."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+chapters:
+  - source: chapters/start-here
+  - source: chapters/vectors
+  - source: chapters/linear-systems
+  - source: chapters/matrices-determinants
+  - source: chapters/vector-spaces
+  - source: chapters/linear-transformations
+  - source: chapters/eigenvalues
+  - source: chapters/orthogonality
+  - source: chapters/symmetric-svd

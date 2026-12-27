@@ -1,0 +1,377 @@
+---
+id: covalent-review
+title: "\"Chapter review: covalent bonding and shape\""
+estimated_duration: PT65M
+rubrics:
+  - id: shape-explanation
+    title: "Explaining a molecular shape"
+    criteria:
+      - id: structures
+        description: "Electron counts, Lewis structures and steric numbers are correct for both species."
+        levels:
+          - {id: full, description: "Everything correct, lone pairs included.", points: 4}
+          - {id: partial, description: "One counting error or a missing lone pair, carried through consistently.", points: 2}
+          - {id: none, description: "Structures missing or both wrong.", points: 0}
+      - id: reasoning
+        description: "The shape and angles are derived from repulsion between electron domains."
+        levels:
+          - {id: full, description: "A causal chain from domains to shape to angle, lone-pair repulsion included.", points: 4}
+          - {id: partial, description: "Shapes correct but only named, or a step is missing.", points: 2}
+          - {id: none, description: "No reasoning.", points: 0}
+      - id: property
+        description: "A property is linked to the difference in shape."
+        levels:
+          - {id: full, description: "Correct property with a vector or symmetry argument.", points: 2}
+          - {id: partial, description: "Property named without a link.", points: 1}
+          - {id: none, description: "Missing or wrong.", points: 0}
+      - id: clarity
+        description: "A classmate could follow it: length, terms and order."
+        levels:
+          - {id: full, description: "Clear, within the word limit, terms used correctly.", points: 2}
+          - {id: partial, description: "Understandable with effort.", points: 1}
+          - {id: none, description: "Hard to follow.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: covalent-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+One chain runs through the chapter: *electron count → Lewis structure → steric number → shape → polarity*. A mistake in the first link spoils all the others, so write down the count for every problem, even when you think that you know the molecule.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: covalent-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: |-
+  How many valence electrons does $\text{BrF}_4^+$ have?
+answer: 34
+tolerance:
+  absolute: 0
+hint: |-
+  Subtract one for the charge.
+explanation: |-
+  $7+28-1 = 34$, the same as $\text{SF}_4$, and so the same seesaw shape.
+```
+
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: |-
+  What is the shape of $\text{BrF}_4^+$?
+options:
+  - id: a
+    text: |-
+      tetrahedral
+    feedback: |-
+      There is a lone pair.
+  - id: b
+    text: |-
+      square pyramidal
+    feedback: |-
+      That has five bonds.
+  - id: c
+    text: |-
+      square planar
+    feedback: |-
+      That needs two lone pairs ($\text{BrF}_4^-$).
+  - id: d
+    text: |-
+      seesaw
+    feedback: |-
+      SN 5 with one lone pair in an equatorial place.
+answer: d
+hint: |-
+  34 electrons, four bonds.
+explanation: |-
+  $34-32 = 2$: one lone pair. SN 5.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  What is the average Cl–O bond order in $\text{ClO}_4^-$ if you draw it with one Cl=O double and three single bonds and average over the equivalent positions?
+answer: 1.25
+tolerance:
+  relative: 0.005
+hint: |-
+  Five bonds, four positions.
+explanation: |-
+  $5/4 = 1.25$. (Structures with more double bonds are also drawn. The four bonds are always equal.)
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: |-
+  Calculate the formal charge of the central nitrogen in the nitrate ion, drawn with one double and two single bonds. (Enter a number without a plus sign.)
+answer: 1
+tolerance:
+  absolute: 0
+hint: |-
+  Four bonds, no lone pair.
+explanation: |-
+  $5-0-4 = +1$. With −1 on two oxygens the sum is $1-2 = -1$ ✓.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  In which species is the central atom surrounded by more than eight electrons?
+options:
+  - id: a
+    text: |-
+      $\text{SeF}_4$
+    feedback: |-
+      Four bonds and one lone pair: 10.
+  - id: b
+    text: |-
+      $\text{NF}_3$
+    feedback: |-
+      8.
+  - id: c
+    text: |-
+      $\text{SiCl}_4$
+    feedback: |-
+      8.
+  - id: d
+    text: |-
+      $\text{BeCl}_2$ (single molecule)
+    feedback: |-
+      Only 4.
+answer: a
+hint: |-
+  Bonds plus lone pairs, times 2.
+explanation: |-
+  $\text{SeF}_4$ has 34 electrons, one lone pair on Se. Period 4 permits this.
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: |-
+  Estimate $\Delta H$ in kJ for $\text{C}_2\text{H}_2(g)+\tfrac52\text{O}_2(g)\rightarrow2\text{CO}_2(g)+\text{H}_2\text{O}(g)$ from C≡C 837, C–H 415, O=O 498, C=O (in CO₂) 799, O–H 464 kJ/mol.
+answer: -1212
+unit: "kJ"
+tolerance:
+  relative: 0.02
+hint: |-
+  Two CO₂ have four C=O bonds.
+explanation: |-
+  Broken: $837+2(415)+2.5(498) = 2912$. Formed: $4(799)+2(464) = 4124$. $\Delta H\approx-1212$ kJ (from formation enthalpies: −1256 kJ).
+```
+
+```mcf-question
+id: r7
+type: multiple_select
+prompt: |-
+  Which species are planar (all atoms in one plane)?
+options:
+  - id: a
+    text: |-
+      $\text{NH}_3$
+    feedback: |-
+      Pyramidal.
+  - id: b
+    text: |-
+      $\text{C}_2\text{H}_4$
+    feedback: |-
+      SN 3 at both carbons, held flat by the double bond.
+  - id: c
+    text: |-
+      $\text{CH}_4$
+    feedback: |-
+      Tetrahedral.
+  - id: d
+    text: |-
+      $\text{SO}_3$
+    feedback: |-
+      Trigonal planar.
+  - id: e
+    text: |-
+      $\text{XeF}_4$
+    feedback: |-
+      Square planar.
+answer: [b, d, e]
+scoring: partial
+hint: |-
+  Steric number and lone pairs of each centre.
+explanation: |-
+  SO₃ SN 3 without a lone pair. XeF₄ SN 6 with two. Ethene has two trigonal planar centres in a common plane.
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: |-
+  Which molecule has the largest dipole moment?
+options:
+  - id: a
+    text: |-
+      $\text{CO}_2$
+    feedback: |-
+      Zero.
+  - id: b
+    text: |-
+      $\text{H}_2\text{O}$
+    feedback: |-
+      Bent, with very polar bonds.
+  - id: c
+    text: |-
+      $\text{H}_2\text{S}$
+    feedback: |-
+      Bent, but $\Delta\chi$ is only 0.38.
+  - id: d
+    text: |-
+      $\text{CCl}_4$
+    feedback: |-
+      Zero.
+answer: b
+hint: |-
+  Exclude symmetrical molecules, then compare $\Delta\chi$.
+explanation: |-
+  1.85 D for water against 0.97 D for hydrogen sulfide.
+```
+
+```mcf-question
+id: r9
+type: ordering
+prompt: |-
+  Order the bonds from the shortest to the longest.
+items:
+  - id: s1
+    text: |-
+      P–P in $\text{P}_4$
+  - id: s2
+    text: |-
+      N≡N in $\text{N}_2$
+  - id: s3
+    text: |-
+      N–N in $\text{N}_2\text{H}_4$
+  - id: s4
+    text: |-
+      N=N in $\text{N}_2\text{H}_2$
+answer: [s2, s4, s3, s1]
+scoring: partial
+hint: |-
+  Bond order first, then atom size.
+explanation: |-
+  About 110, 125, 145 and 221 pm. Phosphorus is a period 3 atom and larger.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  $\text{BF}_3$ reacts with a fluoride ion to $\text{BF}_4^-$. What happens to the shape and the bond length?
+options:
+  - id: a
+    text: |-
+      Tetrahedral becomes trigonal planar
+    feedback: |-
+      The wrong direction.
+  - id: b
+    text: |-
+      The shape stays, only the charge changes
+    feedback: |-
+      SN rises from 3 to 4.
+  - id: c
+    text: |-
+      Trigonal planar becomes tetrahedral, and the B–F bonds become a little longer
+    feedback: |-
+      In $\text{BF}_4^-$ four neighbours share the space.
+  - id: d
+    text: |-
+      Trigonal planar becomes square planar
+    feedback: |-
+      Boron has no lone pairs.
+answer: c
+hint: |-
+  Count domains before and after.
+explanation: |-
+  SN 3 → 4. The added ion crowds the boron atom and carries charge, so the bonds lengthen (131 → 140 pm).
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: |-
+  How many lone pairs does the central iodine in $\text{ICl}_2^-$ have?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  22 electrons.
+explanation: |-
+  $22-16 = 6$ electrons, 3 lone pairs, all equatorial: a linear ion.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  Which argument correctly explains why $\text{NF}_3$ is polar and $\text{BF}_3$ is not?
+options:
+  - id: a
+    text: |-
+      $\text{NF}_3$ contains nitrogen, which always makes molecules polar
+    feedback: |-
+      $\text{N}_2$ is nonpolar.
+  - id: b
+    text: |-
+      $\text{NF}_3$ has two more electrons, which form a lone pair on N; its pyramidal shape leaves a resultant dipole, while three equal dipoles at 120° cancel in $\text{BF}_3$
+    feedback: |-
+      Count, shape, vector sum: a complete argument.
+  - id: c
+    text: |-
+      N–F bonds are more polar than B–F bonds
+    feedback: |-
+      The reverse: $\Delta\chi$ is 0.94 for N–F and 1.94 for B–F.
+  - id: d
+    text: |-
+      $\text{BF}_3$ has nonpolar bonds
+    feedback: |-
+      They are very polar.
+answer: b
+hint: |-
+  What decides: the polarity of a bond or its arrangement?
+explanation: |-
+  24 electrons in $\text{BF}_3$ and 26 in $\text{NF}_3$. The two extra electrons are a lone pair on nitrogen, SN 4, and the shape is no longer flat.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: covalent-review-assignment
+title: "Written explanation: from electron count to properties"
+evaluation: manual
+rubric: shape-explanation
+submission:
+  modes: [text, file]
+:::
+
+Write 200 to 300 words for a classmate who missed the lesson. Choose **one** of these pairs and explain the difference from the electron count upward.
+
+1. $\text{SO}_2$ (bent, polar) and $\text{CO}_2$ (linear, nonpolar)
+2. $\text{XeF}_4$ (square planar) and $\text{CF}_4$ (tetrahedral)
+3. $\text{SO}_3$ (planar) and $\text{SO}_3^{2-}$ (pyramidal)
+
+Include both Lewis structures (as a drawing or in text form), both steric numbers, both shapes with approximate angles, and one property that follows from the difference. End with one sentence that names the *single* fact from which all the rest follows.
+
+*Self-check before you submit:* does each sentence give a reason, or only a name? Replace "because of VSEPR" by what actually repels what.
+
+:::mcf-end

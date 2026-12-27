@@ -1,0 +1,321 @@
+---
+id: ode45
+title: Solving systems with ode45
+description: 'State vectors, function handles with parameters, tolerances, events, and checking a simulation.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: ode45-notes
+    requirement: viewed
+  - activity: ode45-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: ode45-notes
+title: Letting MATLAB choose the step
+:::
+
+# Solving systems with ode45
+
+A ball thrown through air has four changing quantities: two coordinates and two velocities. Drag couples them, and no simple formula exists. MATLAB's `ode45` solves such systems and adjusts the time step by itself: small steps where things change fast, large ones where they don't.
+
+## The interface
+
+```matlab
+f = @(t, y) -0.5*y;
+[t, y] = ode45(f, [0 2], 10);
+fprintf('y(2) = %.4f, exact %.4f\n', y(end), 10*exp(-1))
+```
+```text
+y(2) = 3.6788, exact 3.6788
+```
+
+`ode45(f, tspan, y0)` needs
+
+- `f`: a function of **two** inputs, `t` and `y`, in that order, even if `t` is not used, that returns $dy/dt$ as a **column**;
+- `tspan`: start and end time, or a longer list of times at which you want output;
+- `y0`: the initial state.
+
+It returns a column of times and a matrix `y` with **one row per time and one column per state variable**.
+
+The name means that a 4th- and a 5th-order Runge–Kutta formula are computed together. Their difference estimates the error of each step. If it is too large, the step is repeated with a smaller $h$.
+
+## Systems: the state vector
+
+Collect everything you need to know now in order to predict what comes next. For motion that is position *and* velocity. Then write the derivative of each entry, in the same order.
+
+For a pendulum with $\ddot\theta=-\frac gL\sin\theta-c\,\dot\theta$, let $y_1=\theta$, $y_2=\dot\theta$:
+$$\frac{d}{dt}\begin{bmatrix}y_1\\y_2\end{bmatrix}=\begin{bmatrix}y_2\\-\frac gL\sin y_1-c\,y_2\end{bmatrix}.$$
+
+```matlab
+g = 9.81;  L = 1.0;  c = 0;
+pend = @(t, y) [y(2); -g/L*sin(y(1)) - c*y(2)];
+opts = odeset('RelTol', 1e-8, 'AbsTol', 1e-10);
+[t, y] = ode45(pend, [0 10], [pi/3; 0], opts);
+E = 0.5*L^2*y(:,2).^2 + g*L*(1 - cos(y(:,1)));     % energy per kg
+fprintf('relative energy drift below 1e-6: %d\n', max(abs(E/E(1) - 1)) < 1e-6)
+```
+```text
+relative energy drift below 1e-6: 1
+```
+
+The handle captures `g`, `L` and `c`. For longer equations write a function with extra parameters and wrap it: `@(t,y) myode(t, y, m, k)`.
+
+## Tolerances
+
+The default relative tolerance is $10^{-3}$: about three digits *per step*, which is good for a plot and not for a table. Tighten it with `odeset('RelTol',1e-8,'AbsTol',1e-10)`. The test is the same as always: tighten once more and see whether the digits you report change.
+
+MATLAB and Octave choose slightly different steps, so the number of rows differs. The solutions agree within the tolerance.
+
+## Events: stop when something happens
+
+To stop when the ball hits the ground, supply an **event function** that returns a value whose zero is the event:
+
+```matlab
+function [value, isterminal, direction] = hit_ground(t, y)
+value = y(2);         % height
+isterminal = 1;       % 1: stop the integration
+direction = -1;       % only when falling through zero
+end
+```
+
+Pass it with `odeset('Events', @hit_ground)`. The last row of the solution is then the moment of impact, found by root finding inside the step.
+
+## Worked example 1: projectile with air drag
+
+*State.* A baseball ($m=0.145$ kg, diameter 74 mm, $C_d=0.35$) leaves the bat at 1 m height with 40 m/s at 35°. Compute the range with drag, and compare it with the drag-free range. Air: 1.2 kg/m³.
+
+*Plan.* State $[x\ y\ v_x\ v_y]$. The drag force opposes the velocity: $\mathbf F=-\frac12\rho C_dA\,|\mathbf v|\,\mathbf v$. So the acceleration is $\left(-\kappa|\mathbf v|v_x,\ -g-\kappa|\mathbf v|v_y\right)$ with $\kappa=\frac{\rho C_dA}{2m}$. Event at $y=0$.
+
+*Solve.*
+
+```matlab
+g = 9.81;  m = 0.145;  A = pi*0.074^2/4;
+kap = 1.2*0.35*A/(2*m);
+f = @(t, s) [s(3); s(4); -kap*hypot(s(3),s(4))*s(3); -g - kap*hypot(s(3),s(4))*s(4)];
+s0 = [0; 1; 40*cosd(35); 40*sind(35)];
+opts = odeset('RelTol', 1e-8, 'AbsTol', 1e-9, 'Events', @hit_ground);
+[t, s] = ode45(f, [0 20], s0, opts);
+fprintf('with drag: %.1f m after %.2f s\n', s(end,1), t(end))
+p = [-g/2 s0(4) 1];  tf = max(roots(p));
+fprintf('without:   %.1f m after %.2f s\n', s0(3)*tf, tf)
+```
+```text
+with drag: 95.5 m after 4.11 s
+without:   154.7 m after 4.72 s
+```
+
+![Paths of the ball with and without drag. Without drag the path is a symmetric parabola reaching 155 m; with drag the ball lands near 96 m and its path falls more steeply than it rose.](asset:fig-drag)
+
+*Check.* Set `kap = 0` in the same program: the range must equal the formula's 154.7 m. It does, and that tests all of the code except the drag term. For the drag term check the size: at 40 m/s the drag acceleration is $\kappa v^2=10$ m/s², similar to gravity, so a large effect is expected.
+
+## Worked example 2: a mistake that runs
+
+*State.* A classmate's function for $\ddot x=-4x$ is `@(t,y) [y(1); -4*y(2)]`. `ode45` runs without complaint. How would you notice?
+
+*Plan.* Compare the first derivative line with the definition, then test the physics.
+
+*Solve.* $y_1=x$, so $\dot y_1$ must be the velocity $y_2$, not $y_1$. The wrong system says $\dot x=x$: exponential growth from $x(0)=1$. The correct function gives $\cos2t$:
+
+```matlab
+o = odeset('RelTol',1e-9,'AbsTol',1e-11);
+[~, y] = ode45(@(t,y) [y(2); -4*y(1)], [0 pi], [1; 0], o);
+[~, w] = ode45(@(t,y) [y(1); -4*y(2)], [0 pi], [1; 0], o);
+fprintf('correct: x(pi) = %.4f, wrong: %.4f\n', y(end,1), w(end,1))
+```
+```text
+correct: x(pi) = 1.0000, wrong: 23.1407
+```
+
+*Check.* The period is $\frac{2\pi}2=\pi$, so $x(\pi)$ must be 1 again. The first line of the function for any mechanical system is almost always just "derivative of position = velocity".
+
+## Common mistakes and how to spot them
+
+- **A row instead of a column.** `ode45` says that the function must return a column vector. Use `;`.
+- **`@(y,t)`** in the wrong order. The results are nonsense without an error.
+- **Treating `y` as one row per variable.** `y(:,1)` is the first variable over time.
+- **Ready-made steps:** the returned times aren't equally spaced. Use `tspan = 0:0.1:10` if you need equal spacing.
+- **Stiff problems.** If `ode45` crawls because a very fast process sits beside a slow one, try `ode15s`.
+
+## Recap
+
+`[t,y] = ode45(@(t,y) ..., [t0 tf], y0, opts)`. State = positions and velocities. The function returns a column of derivatives in the same order. Tighten the tolerances to check. Test with a known case: no drag, conserved energy, known period.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ode45-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: od-columns
+type: multiple_choice
+prompt: '`[t, y] = ode45(f, [0 5], [2; 0; 1])` returns 57 times. What is the size of `y`?'
+options:
+- id: a
+  text: '57×3'
+  feedback: 'Correct: one row per time, one column per variable.'
+- id: b
+  text: '57×1'
+  feedback: All three variables are returned.
+- id: c
+  text: '5×3'
+  feedback: 'The interval length doesn''t set the number of rows.'
+- id: d
+  text: '3×57'
+  feedback: 'That is the layout of the state during the calculation, not of the output.'
+answer: a
+hint: How do you get the second variable over time?
+explanation: 'Rows are times. `y(:,2)` is the history of the second state variable, and `y(end,:)` the final state.'
+```
+
+```mcf-question
+id: od-vdp
+type: multiple_choice
+prompt: 'Which handle is right for $\ddot x-2(1-x^2)\dot x+x=0$ with $y=[x;\dot x]$?'
+options:
+- id: a
+  text: '`@(t,y) [y(1); 2*(1-y(1)^2)*y(2) - y(1)]`'
+  feedback: The first line must be the velocity.
+- id: b
+  text: '`@(t,y) [y(2), 2*(1-y(1)^2)*y(2) - y(1)]`'
+  feedback: A row; a column is needed.
+- id: c
+  text: '`@(t,y) [y(2); 2*(1-y(1)^2)*y(2) - y(1)]`'
+  feedback: Correct.
+- id: d
+  text: '`@(t,y) [y(2); 2*(1-y(2)^2)*y(1) - y(2)]`'
+  feedback: 'The roles of $x$ and $\dot x$ are swapped.'
+answer: c
+hint: 'First line: derivative of position. Second line: solve for $\ddot x$.'
+explanation: '$\ddot x=2(1-x^2)\dot x-x$, with $x$ = `y(1)` and $\dot x$ = `y(2)`.'
+```
+
+```mcf-question
+id: od-state-size
+type: numeric
+prompt: Two carts are joined by springs and move along one line. How many entries does the state vector have?
+answer: 4
+tolerance:
+  absolute: 0
+hint: Position and velocity for each.
+explanation: '$[x_1,x_2,v_1,v_2]$: 4 entries. In general there are two per second-order equation.'
+```
+
+```mcf-question
+id: od-kappa
+type: numeric
+prompt: 'For a sphere with $m=0.20$ kg, $A=0.0050$ m², $C_d=0.47$ and $\rho=1.2$ kg/m³, what is the drag acceleration at 25 m/s? Give 3 significant figures.'
+answer: 4.41
+unit: m/s²
+tolerance:
+  relative: 0.005
+hint: '$\frac{\rho C_dA}{2m}v^2$.'
+explanation: '$\frac{1.2\cdot0.47\cdot0.0050}{0.40}=0.00705\ \text{m}^{-1}$, times 625 is $4.41$ m/s².'
+```
+
+```mcf-question
+id: od-solve
+type: numeric
+prompt: 'Solve $\dot y=1-y^2$, $y(0)=0$ with `ode45` and tight tolerances. What is $y(1)$? Give 4 significant figures.'
+answer: 0.7616
+tolerance:
+  absolute: 0.0002
+hint: 'The exact solution is $\tanh t$.'
+explanation: '`[t,y] = ode45(@(t,y) 1-y^2, [0 1], 0, odeset(''RelTol'',1e-8)); y(end)` gives $0.7616=\tanh1$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: ode45-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: od-drag-sign
+type: multiple_choice
+prompt: 'In a projectile simulation the drag term is coded as `-kap*s(4)^2` for the vertical acceleration (plus gravity). What goes wrong?'
+options:
+- id: a
+  text: The ball never comes down
+  feedback: Gravity still acts.
+- id: b
+  text: 'When the ball falls, `s(4)^2` is still positive, so the "drag" points downward and speeds it up'
+  feedback: 'Correct: use `-kap*speed*s(4)`.'
+- id: c
+  text: 'Nothing: drag is proportional to $v^2$'
+  feedback: 'The size may be right, but the direction isn''t.'
+- id: d
+  text: 'MATLAB can''t square an element of the state'
+  feedback: It can.
+answer: b
+hint: What is the sign of the drag while the ball falls?
+explanation: 'Drag opposes the velocity. $|\mathbf v|v_y$ carries the sign of $v_y$, but $v_y^2$ doesn''t. In addition $|\mathbf v|$ must include the horizontal speed.'
+```
+
+```mcf-question
+id: od-terminal
+type: numeric
+prompt: 'A falling sphere obeys $\dot v=9.81-0.02v^2$. What speed does the simulation approach? Give 3 significant figures.'
+answer: 22.1
+unit: m/s
+tolerance:
+  relative: 0.004
+hint: 'At the terminal speed $\dot v=0$.'
+explanation: '$v=\sqrt{9.81/0.02}=22.1$ m/s. The final value of the simulation must agree with it, and this is a test of the program.'
+```
+
+```mcf-question
+id: od-checks
+type: multiple_select
+prompt: Which checks give independent evidence that a pendulum simulation is right? Select all that apply.
+options:
+- id: a
+  text: 'Tightening `RelTol` from 1e-6 to 1e-9 doesn''t change the reported digits'
+  feedback: Tests the numerical error.
+- id: b
+  text: The plot looks smooth
+  feedback: So do the wrong solutions.
+- id: c
+  text: Without friction the energy stays constant
+  feedback: A conservation law.
+- id: d
+  text: '`ode45` finishes without an error message'
+  feedback: Wrong equations also run.
+- id: e
+  text: 'For small angles the period is near $2\pi\sqrt{L/g}$'
+  feedback: A known limiting case.
+answer: [a, c, e]
+scoring: partial
+hint: Which findings would be different if the equations were wrong?
+explanation: 'The first two test the *equations*, the third tests the *numerics*. You need both kinds.'
+```
+
+```mcf-question
+id: od-event
+type: short_answer
+prompt: 'An event function for a rocket must stop the simulation at the highest point. The state is `y = [height; velocity]`. Which expression belongs after `value =`? Write it as MATLAB code without a semicolon.'
+answer: y(2)
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: What is zero at the top?
+explanation: 'At the highest point the velocity passes through zero, so `value = y(2)`, with `direction = -1`, since the velocity goes from positive to negative.'
+```
+
+:::mcf-end

@@ -1,0 +1,154 @@
+---
+id: assignment-toolbox
+title: 'Programming assignment 1: a tested unit toolbox'
+description: 'Write, test and document three small functions to a specification.'
+estimated_duration: PT120M
+learning_outcomes:
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+rubrics:
+- id: toolbox-rubric
+  title: Tested function toolbox
+  criteria:
+  - id: correctness
+    description: Functions meet the specification for scalars and arrays.
+    levels:
+    - id: full
+      description: 'All listed tests pass, including array and boundary inputs.'
+      points: 4
+    - id: most
+      description: 'One listed test fails, or arrays are not handled in one function.'
+      points: 3
+    - id: some
+      description: Two or three tests fail.
+      points: 1
+    - id: none
+      description: Functions do not run or most tests fail.
+      points: 0
+  - id: testing
+    description: Quality of the added tests.
+    levels:
+    - id: full
+      description: 'At least two new tests per function, each from an independent source (hand case, limit, inverse, scaling), written with assert and a tolerance where needed.'
+      points: 3
+    - id: some
+      description: 'Tests are added but some only repeat the code''s own formula or never could fail.'
+      points: 1
+    - id: none
+      description: No added tests.
+      points: 0
+  - id: clarity
+    description: 'Readable, documented code.'
+    levels:
+    - id: full
+      description: 'Help comment with units, meaningful names, no unexplained numbers, input checks with useful messages.'
+      points: 3
+    - id: some
+      description: Mostly readable; one of these is missing.
+      points: 2
+    - id: none
+      description: Hard to follow or undocumented.
+      points: 0
+completion:
+  all:
+  - activity: assignment-toolbox-notes
+    requirement: viewed
+  - activity: assignment-toolbox-assignment
+    requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: assignment-toolbox-notes
+title: What a good small function looks like
+:::
+
+# Before you start
+
+This assignment practises the whole cycle: read a specification, write tests, write code, find faults, document. The functions are small on purpose. Marks go to correctness on *arrays and boundaries* and to tests that could really fail.
+
+A specification has four parts: the inputs with units and allowed sizes, the output, the behaviour at boundaries, and what happens with invalid input. If any of the four is missing from your help comment, a user has to read your code to find out.
+
+Here is one finished example at the standard expected.
+
+```matlab
+function Rp = parallel_r(R1, R2)
+%PARALLEL_R  Resistance in ohms of two resistors in parallel.
+%   Inputs in ohms, nonnegative, same size or one scalar.
+%   A zero resistance (short circuit) gives 0.
+if any(R1(:) < 0) || any(R2(:) < 0)
+    error('parallel_r: resistances must be nonnegative.')
+end
+Rp = R1.*R2./(R1 + R2);
+Rp(R1 + R2 == 0) = 0;          % 0/0 when both are zero
+end
+
+assert(parallel_r(6,3) == 2)                          % hand case
+assert(parallel_r(100,100) == 50)                     % equal resistors: half
+assert(isequal(parallel_r([0 0],[5 0]), [0 0]))       % limits
+assert(abs(parallel_r(1e9,47) - 47) < 1e-5)           % huge R2 changes nothing
+disp('parallel_r: ok')
+```
+```text
+parallel_r: ok
+```
+
+Notice the third test. Without the line for $R_1+R_2=0$, the result would be `NaN` and the test would fail. The test was written first, and it is the reason the line exists.
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: assignment-toolbox-assignment
+title: 'Assignment: three functions with tests'
+submission:
+  modes:
+  - text
+  - file
+  maximum_files: 6
+rubric: toolbox-rubric
+evaluation: manual
+estimated_duration: PT90M
+:::
+
+Write the three functions below, each in its own file, and one script `test_toolbox.m` that contains all the tests. Submit the code and a paragraph on one fault you found and how you found it.
+
+**1. `T = convert_temp(T, from, to)`** converts temperatures between `'C'`, `'F'` and `'K'`. `T` may be an array. An unknown unit letter is an error. Hint: convert to kelvin first, then out; that needs 3 + 3 rules, not 9.
+
+**2. `[xc, n] = clip_count(x, lo, hi)`** limits every element of `x` to the range `lo` to `hi` and returns how many elements were changed. An element equal to a limit is not changed. `lo > hi` is an error. No loops.
+
+**3. `s = running_mean(x, w)`** returns a vector of the same size as `x` in which element `k` is the mean of the last `w` elements up to and including `k`. For the first elements, where fewer than `w` exist, use those available. You may use a loop.
+
+Starter code for the third:
+
+```matlab
+function s = running_mean(x, w)
+%RUNNING_MEAN  Mean of the last w samples (fewer at the start).
+s = zeros(size(x));
+for k = 1:numel(x)
+    first = ...;               % first index of the window
+    s(k) = mean(x(first:k));
+end
+end
+```
+
+**Tests that must pass** (add at least two of your own per function):
+
+| Call | Expected |
+|---|---|
+| `convert_temp(100,'C','F')` | 212 |
+| `convert_temp([0 -273.15],'C','K')` | `[273.15 0]` |
+| `convert_temp(-40,'F','C')` | −40 |
+| `convert_temp(1,'C','X')` | an error that names the unit |
+| `clip_count([-2 0 3 9], 0, 5)` | `[0 0 3 5]` and 2 |
+| `clip_count([1 5], 1, 5)` | `[1 5]` and 0 |
+| `running_mean([2 4 6 8], 2)` | `[2 3 5 7]` |
+| `running_mean([5; 5; 5], 10)` | `[5; 5; 5]` (still a column) |
+
+**Reference solution outline, for after your own attempt.** For `running_mean`, `first = max(1, k-w+1)`. For `clip_count`, `xc = min(max(x,lo),hi)` and `n = sum(xc(:) ~= x(:))`. For `convert_temp`, use two `switch` statements, each with an `otherwise` branch that calls `error`. Compare not only the results but the behaviour with a column input and with an empty input.
+
+:::mcf-end

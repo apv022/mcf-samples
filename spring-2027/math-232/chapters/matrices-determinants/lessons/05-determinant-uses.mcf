@@ -1,0 +1,243 @@
+---
+id: determinant-uses
+title: "What determinants mean: area, Cramer's rule and the adjugate"
+estimated_duration: PT55M
+learning_outcomes:
+  - {id: volume, statement: "Interpret a determinant as a signed area or volume scale factor."}
+  - {id: cramer, statement: "Use Cramer's rule and the adjugate formula, and say when they are worth using."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Area, orientation and formulas"
+:::
+
+# What is the determinant measuring?
+
+A graphics program transforms every shape on the screen with one matrix. A 1 cm² sticker comes out 8 cm², wherever it is and whatever its shape. That common factor is the determinant.
+
+## Area and volume
+
+![The parallelogram with sides (3,1) and (1,3), shaded, with area 8](asset:determinant-area)
+
+**Theorem.** The parallelogram with sides $\mathbf a_1,\mathbf a_2$ in $\mathbb R^2$ has area $\lvert\det[\mathbf a_1\ \mathbf a_2]\rvert$. The parallelepiped with edges $\mathbf a_1,\mathbf a_2,\mathbf a_3$ in $\mathbb R^3$ has volume $\lvert\det[\mathbf a_1\ \mathbf a_2\ \mathbf a_3]\rvert$.
+
+**Why.** For perpendicular sides along the axes it is plainly length times width. Now slide $\mathbf a_2$ to $\mathbf a_2+c\mathbf a_1$: the base and height don't change, so neither does the area. That is a column replacement, which doesn't change the determinant either. Any parallelogram can be turned into an axis-aligned rectangle by such slides (and perhaps a swap, which only changes the sign). So the two quantities agree all along.
+
+For the picture: $\begin{vmatrix}3&1\\1&3\end{vmatrix}=8$.
+
+**Zero determinant** means zero area: the columns lie on one line (or in one plane), so space is squashed flat, and that can't be undone.
+
+**The sign** records orientation. If $\det A<0$, the map includes a flip, like a mirror.
+
+## Scale factor of a transformation
+
+**Theorem.** If a region $S$ in $\mathbb R^2$ has area $a$, then its image under $\mathbf x\mapsto A\mathbf x$ has area $\lvert\det A\rvert\,a$. The same holds for volume in $\mathbb R^3$.
+
+Tiny squares become tiny parallelograms, each scaled by the same factor, and a region is made of tiny squares. This also explains $\det(AB)=\det A\det B$: scale by $\det B$, then by $\det A$.
+
+## Example 1: an ellipse from a circle
+
+**Problem.** Find the area inside $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$.
+
+**Solve.** The matrix $A=\begin{bmatrix}3&0\\0&2\end{bmatrix}$ takes the unit disc to this region, since $(x,y)=(3u,2v)$ with $u^2+v^2\le1$. The area is $6\pi$. Rotating the ellipse afterwards changes nothing, because a rotation has determinant 1.
+
+## Example 2: a triangle from its corners
+
+**Problem.** Find the area of the triangle with corners $(1,1)$, $(4,2)$, $(2,5)$.
+
+**Solve.** Edge vectors from $(1,1)$: $(3,1)$ and $(1,4)$. The parallelogram has area $\lvert12-1\rvert=11$, so the triangle has $5.5$. Shift to a corner first. The formula needs vectors, not points.
+
+## Cramer's rule
+
+Let $A$ be invertible and let $A_i(\mathbf b)$ be $A$ with column $i$ replaced by $\mathbf b$. Then the solution of $A\mathbf x=\mathbf b$ is
+
+$$
+x_i=\frac{\det A_i(\mathbf b)}{\det A}.
+$$
+
+**Proof.** Let $I_i(\mathbf x)$ be the identity with column $i$ replaced by $\mathbf x$. Multiplying column by column, $A\,I_i(\mathbf x)=[A\mathbf e_1\ \cdots\ A\mathbf x\ \cdots\ A\mathbf e_n]=A_i(\mathbf b)$. Take determinants: $\det A\cdot\det I_i(\mathbf x)=\det A_i(\mathbf b)$. Expanding along row $i$ gives $\det I_i(\mathbf x)=x_i$. ∎
+
+## Example 3: one unknown by Cramer
+
+**Problem.** Find $y$ only.
+
+$$
+\begin{aligned}2x+y+z&=5\\x+3y+2z&=9\\x+z&=2\end{aligned}
+$$
+
+**Solve.** $\det A=\begin{vmatrix}2&1&1\\1&3&2\\1&0&1\end{vmatrix}=1(2-3)+1(6-1)=4$ along row 3 (the middle entry is 0). Replace column 2 by $(5,9,2)$:
+
+$$
+\begin{vmatrix}2&5&1\\1&9&2\\1&2&1\end{vmatrix}=2(9-4)-5(1-2)+1(2-9)=10+5-7=8 .
+$$
+
+So $y=\frac84=2$. **Check:** the full solution is $(1,2,1)$, and $2+2+1=5$ ✓.
+
+Cramer's rule is good for one unknown of a small system, or when entries contain symbols. For numerical work it is far slower than elimination.
+
+## Example 4: symbols in the matrix
+
+**Problem.** Solve for $x$ in terms of $s$: $sx+2y=1$, $3x+sy=4$. For which $s$ is there a unique solution?
+
+$$
+x=\frac{\begin{vmatrix}1&2\\4&s\end{vmatrix}}{\begin{vmatrix}s&2\\3&s\end{vmatrix}}=\frac{s-8}{s^2-6},\qquad s\neq\pm\sqrt6 .
+$$
+
+Formulas of this kind appear in circuit and control theory, where $s$ is a frequency variable.
+
+## The adjugate
+
+The **adjugate** $\operatorname{adj}A$ is the *transpose* of the matrix of cofactors, and
+
+$$
+A^{-1}=\frac{1}{\det A}\operatorname{adj}A .
+$$
+
+It follows from Cramer's rule with $\mathbf b=\mathbf e_j$: entry $(i,j)$ of $A^{-1}$ is $C_{ji}/\det A$. For $2\times2$ it is the formula you know. Use it when you need **one entry** of an inverse. It also shows that if $A$ has integer entries and $\det A=\pm1$, then $A^{-1}$ has integer entries.
+
+**Example.** For the matrix of Example 3, entry $(1,2)$ of $A^{-1}$ is $\frac14C_{21}=\frac14\cdot\left(-\begin{vmatrix}1&1\\0&1\end{vmatrix}\right)=-\frac14$.
+
+## Common mistakes
+
+- **Forgetting the transpose** in the adjugate: position $(1,2)$ of the inverse uses $C_{21}$.
+- **Reporting a negative area.** Take the absolute value.
+- **Using corner points as columns** without shifting one corner to the origin.
+- Replacing a *row* by $\mathbf b$ in Cramer's rule. It is a column.
+
+## Recap
+
+- $\lvert\det A\rvert$ is the area or volume scale factor; its sign shows orientation.
+- $x_i=\det A_i(\mathbf b)/\det A$.
+- $A^{-1}=\frac{1}{\det A}\operatorname{adj}A$ with $(A^{-1})_{ij}=C_{ji}/\det A$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the area of the triangle with corners $(0,1)$, $(4,-1)$ and $(3,5)$.'
+answer: 11
+tolerance: 0.01
+hint: "Shift $(0,1)$ to the origin."
+explanation: 'Edges: $(4,-2)$ and $(3,4)$. $\begin{vmatrix}4&3\\-2&4\end{vmatrix}=16+6=22$, and half is $11$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A region of area 6 is transformed by $\begin{bmatrix}1&4\\2&3\end{bmatrix}$. What is the area of the image?'
+answer: 30
+tolerance: 0.01
+hint: "Area can't be negative."
+explanation: '$\det=3-8=-5$, so the area is $5\cdot6=30$. The negative sign means the region is also flipped.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Use Cramer''s rule to find $x_2$ if $3x_1+5x_2=4$ and $2x_1+4x_2=6$.'
+answer: 5
+tolerance: 0.001
+hint: "Replace column 2."
+explanation: '$\det A=12-10=2$ and $\begin{vmatrix}3&4\\2&6\end{vmatrix}=18-8=10$, so $x_2=5$. Then $x_1=-7$. Check: $-21+25=4$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the $(1,2)$ entry of the inverse of $\begin{bmatrix}2&0&1\\1&1&0\\3&2&4\end{bmatrix}$. Give 3 decimal places.'
+answer: 0.286
+tolerance: 0.002
+hint: "It uses the cofactor $C_{21}$."
+explanation: '$\det A=2(4-0)-0+1(2-3)=7$. $C_{21}=-\begin{vmatrix}0&1\\2&4\end{vmatrix}=-(0-2)=2$. So the entry is $\frac27\approx0.286$. Using $C_{12}=-4$ by mistake gives $-\frac47$: the adjugate is the transpose of the cofactor matrix.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'If $\det A=0$ for a $3\times3$ matrix $A$, then $\mathbf x\mapsto A\mathbf x$ sends every solid region to a set of volume 0.'
+answer: true
+hint: "Use the scale factor."
+explanation: 'True. Volumes are multiplied by $\lvert\det A\rvert=0$. The columns lie in a common plane through the origin, so every output $A\mathbf x$ lies in that plane.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'An ellipse region is the image of the unit disc under $A=\begin{bmatrix}2&1\\0&3\end{bmatrix}$. What is its area?'
+options:
+  - {id: a, text: '$36\pi$', feedback: 'You squared the determinant. Area scales by $\lvert\det A\rvert$ itself.'}
+  - {id: b, text: '$5\pi$', feedback: 'You added the diagonal entries (the trace).'}
+  - {id: c, text: '$6\pi$', feedback: 'Right.'}
+  - {id: d, text: '$6$', feedback: 'That is the image of a unit square. The unit disc has area $\pi$.'}
+answer: c
+hint: "Start with the area of the unit disc."
+explanation: '$\lvert\det A\rvert=6$ and the disc has area $\pi$, so the image has area $6\pi$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A parallelepiped has edges $(1,0,2)$, $(3,1,0)$ and $(0,2,k)$ with $k>0$ and volume 17. Find $k$.'
+answer: 5
+tolerance: 0.001
+hint: "The determinant is linear in $k$."
+explanation: '$\begin{vmatrix}1&0&2\\3&1&0\\0&2&k\end{vmatrix}=1(k-0)-0+2(6-0)=k+12$. With $k>0$, $k+12=17$ gives $k=5$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Solve $4x-y+z=6$, $x+2y+3z=6$, $2x-z=-1$ for $x$ with Cramer''s rule. Give 3 decimal places.'
+answer: 0.684
+tolerance: 0.003
+hint: "Expand along the row with a zero."
+explanation: '$\det A=\begin{vmatrix}4&-1&1\\1&2&3\\2&0&-1\end{vmatrix}=2(-3-2)-1(8+1)=-19$ along row 3. Replacing column 1: $\begin{vmatrix}6&-1&1\\6&2&3\\-1&0&-1\end{vmatrix}=-1(-3-2)-1(12+6)=5-18=-13$. So $x=\frac{13}{19}\approx0.684$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A $2\times2$ matrix $A$ maps the unit square to a parallelogram of area 4 and reverses orientation. What is $\det(A^3)$?'
+options:
+  - {id: a, text: '$64$', feedback: 'Reversing orientation makes $\det A$ negative.'}
+  - {id: b, text: '$-12$', feedback: 'Determinants multiply, so cube the $-4$; don''t triple it.'}
+  - {id: c, text: '$-4$', feedback: 'That is $\det A$.'}
+  - {id: d, text: '$-64$', feedback: 'Right.'}
+answer: d
+hint: "Find $\\det A$ with its sign first."
+explanation: '$\det A=-4$, and $\det(A^3)=(\det A)^3=-64$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $A$ is a $3\times3$ matrix with integer entries and $\det A=-1$, then every entry of $A^{-1}$ is an integer.'
+answer: true
+hint: "Use the adjugate formula."
+explanation: 'True. Each cofactor is built from integers by multiplying and subtracting, so $\operatorname{adj}A$ has integer entries, and $A^{-1}=\frac{1}{-1}\operatorname{adj}A$.'
+```
+
+:::mcf-end

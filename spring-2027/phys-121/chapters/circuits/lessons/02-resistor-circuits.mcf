@@ -1,0 +1,281 @@
+---
+id: resistor-circuits
+title: 'Resistor combinations and real batteries'
+description: 'Series and parallel resistors, emf and internal resistance, voltage dividers and maximum power.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: reduce-networks
+    statement: 'Reduce a resistor network and find every current and voltage in it.'
+  - id: internal-resistance
+    statement: 'Account for the internal resistance of a real source.'
+completion:
+  all:
+    - activity: resistor-circuits-notes
+      requirement: viewed
+    - activity: resistor-circuits-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: resistor-circuits-notes
+title: 'Circuits that reduce step by step'
+:::
+
+# Resistor combinations and real batteries
+
+Turn on the headlights of an old car while starting the engine, and they dim. The battery is still "12 volts", so why? By the end of this lesson you can calculate how much they dim.
+
+## Series and parallel
+
+**Series**: one path, so one current. Voltages add: $V=IR_1+IR_2$, hence
+
+$$
+R_\text{eq}=R_1+R_2+\cdots
+$$
+
+**Parallel**: both ends joined, so one voltage. Currents add: $I=V/R_1+V/R_2$, hence
+
+$$
+\frac1{R_\text{eq}}=\frac1{R_1}+\frac1{R_2}+\cdots,\qquad\text{for two: }R_\text{eq}=\frac{R_1R_2}{R_1+R_2}.
+$$
+
+In parallel the total is always *smaller* than the smallest member, because every extra branch is an extra path. Two useful shortcuts: $N$ equal resistors in parallel give $R/N$; and currents split in inverse proportion to resistance.
+
+Being in series or parallel depends on the connections, not on how the drawing looks. Two components are in series only if *nothing branches off* between them, and in parallel only if *both* pairs of ends are joined by wire.
+
+## Example 1: reduce, then work back
+
+![A 12.0 V battery, R1 = 4.0 ohms in series with R2 = 6.0 ohms and R3 = 12.0 ohms in parallel.](asset:resistor-network)
+
+*Find the current through and power in each resistor.*
+
+**Solve.** $R_2\parallel R_3=\dfrac{(6.0)(12.0)}{18.0}=4.0\ \Omega$. Add $R_1$: $R_\text{eq}=8.0\ \Omega$. Total current $I=12.0/8.0=1.50$ A, all of it through $R_1$.
+
+$V_1=(1.50)(4.0)=6.0$ V, which leaves 6.0 V for the parallel pair: $I_2=1.00$ A, $I_3=0.50$ A.
+
+Powers: $P_1=I^2R_1=9.0$ W, $P_2=6.0$ W, $P_3=3.0$ W.
+
+**Check.** $I_2+I_3=1.50$ A. The battery delivers $(12.0)(1.50)=18$ W, and $9.0+6.0+3.0=18$ W. The power check catches most mistakes, so do it every time.
+
+## Real batteries
+
+A battery's chemistry gives each coulomb a fixed energy, the **emf** $\varepsilon$ (in volts). But the battery is itself made of material with resistance $r$. Model it as an ideal emf in series with an **internal resistance**:
+
+![A dashed box contains an ideal emf in series with internal resistance r. Its terminals A and B connect to a load R.](asset:real-battery)
+
+$$
+I=\frac{\varepsilon}{R+r},\qquad V_{AB}=\varepsilon-Ir .
+$$
+
+The **terminal voltage** $V_{AB}$ equals $\varepsilon$ only when no current flows. Under heavy load it sags. When the battery is being *charged*, current is forced backwards, and $V_{AB}=\varepsilon+Ir$.
+
+## Example 2: the dimming headlights
+
+*A car battery has $\varepsilon=12.6$ V and $r=0.0200\ \Omega$. Headlights with a total of $1.50\ \Omega$ are on. The starter motor, in parallel, then draws 180 A. Find the terminal voltage before and after, and the drop in headlight power.*
+
+**Solve.** Before: $I=12.6/1.52=8.29$ A, $V=12.6-(8.29)(0.0200)=12.4$ V. After: the total current is 180 A plus the lamps' current, $V/1.50$. So $V=12.6-0.0200(180+V/1.50)$, which gives $V(1+0.01333)=9.00$, so $V=8.88$ V.
+
+Power goes as $V^2$: $(8.88/12.43)^2=0.51$. The lamps drop to about half power.
+
+**Check.** The drop is almost all from $(180)(0.0200)=3.6$ V. An old battery has a larger $r$ and may sag so far that the starter won't turn.
+
+## Voltage divider
+
+Two resistors in series across a voltage $V_\text{in}$ share it in proportion:
+
+$$
+V_2=V_\text{in}\frac{R_2}{R_1+R_2}.
+$$
+
+This is how sensors work: make $R_2$ a thermistor or a light-dependent resistor, and temperature or light becomes a voltage. One warning: attaching a load $R_L$ puts it in parallel with $R_2$ and lowers the output. The formula holds only if $R_L\gg R_2$.
+
+## Maximum power to the load
+
+The power in the load is $P=I^2R=\dfrac{\varepsilon^2R}{(R+r)^2}$. For $R\to0$ and $R\to\infty$ it goes to zero, so there's a maximum in between. Setting $dP/dR=0$ gives $R=r$: a **matched** load, with $P_{\max}=\varepsilon^2/4r$. At this point half the energy is lost inside the source, so matching is used for weak signals (antennas, sensors), not for power stations.
+
+## Common mistakes
+
+- **Stopping after the first half** ($1/R_\text{eq}$) for parallel resistors.
+- **Using the battery voltage across every resistor.** Only components connected directly to both terminals have it.
+- **Assuming a battery supplies constant current.** It supplies (nearly) constant *voltage*. The current depends on the load.
+- **Assuming emf is a force.** The name is historical. It's energy per charge.
+
+## Recap
+
+Series: same $I$, add $R$. Parallel: same $V$, add $1/R$. Real source: $V_{AB}=\varepsilon-Ir$. Divider: $V_2=V_\text{in}R_2/(R_1+R_2)$. Matched load: $R=r$. Check with power.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: resistor-circuits-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the equivalent resistance, in Ω, of $10.0\ \Omega$ and $30.0\ \Omega$ in parallel?'
+answer: 7.50
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'Product over sum.'
+explanation: '$R=\dfrac{(10.0)(30.0)}{40.0}=7.50\ \Omega$, less than the smaller one.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A $5.00\ \Omega$ and a $20.0\ \Omega$ resistor in series are connected to a 12.0 V ideal battery. What is the current in A?'
+answer: 0.480
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Series resistances add.'
+explanation: '$I=12.0/25.0=0.480$ A.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'In the previous circuit, what is the voltage across the $20.0\ \Omega$ resistor, in V?'
+answer: 9.60
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Voltage divider.'
+explanation: '$V=12.0(20.0/25.0)=9.60$ V.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A third identical lamp is connected in parallel with two that are already in parallel across an **ideal** battery. The first two lamps'
+options:
+  - id: a
+    text: 'become dimmer, because the current is now shared three ways.'
+    feedback: 'An ideal battery supplies more current as branches are added.'
+  - id: b
+    text: 'become brighter, because the total resistance is smaller.'
+    feedback: 'The extra current goes through the new lamp only.'
+  - id: c
+    text: 'stay equally bright.'
+    feedback: 'Correct: each still has the full battery voltage.'
+  - id: d
+    text: 'go out.'
+    feedback: 'Nothing has interrupted their path.'
+answer: c
+hint: 'What sets the brightness of each lamp?'
+explanation: '$P=V^2/R$ with $V$ fixed by the battery. The battery''s total current rises by one lamp''s worth. With a real battery, all would dim slightly.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A battery with emf 9.00 V has a terminal voltage of 8.40 V when it supplies 1.20 A. Find its internal resistance in Ω.'
+answer: 0.500
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$V_{AB}=\varepsilon-Ir$.'
+explanation: '$r=(9.00-8.40)/1.20=0.500\ \Omega$.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A 24.0 V ideal battery feeds $6.0\ \Omega$ in series with a parallel pair of $4.0\ \Omega$ and $12.0\ \Omega$. What is the current through the $4.0\ \Omega$ resistor, in A?'
+answer: 2.0
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Find the total current, then the voltage of the pair.'
+explanation: 'Pair: $3.0\ \Omega$. Total: $9.0\ \Omega$, $I=2.667$ A. Pair voltage: $(2.667)(3.0)=8.0$ V. $I_4=8.0/4.0=2.0$ A (and 0.667 A in the other).'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'What is the largest power, in W, that a source with emf 12.0 V and internal resistance $6.00\ \Omega$ can deliver to a load?'
+answer: 6.00
+unit: 'W'
+tolerance:
+  relative: 0.02
+hint: 'The load must equal $r$.'
+explanation: '$P_{\max}=\varepsilon^2/(4r)=144/24.0=6.00$ W, into a $6.00\ \Omega$ load.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: resistor-circuits-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Three $12.0\ \Omega$ resistors are connected so that two in parallel are in series with the third, and then a $2.00\ \Omega$ resistor is added in series. Find the total in Ω.'
+answer: 20.0
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'Two equal resistors in parallel give half of one.'
+explanation: '$6.00+12.0+2.00=20.0\ \Omega$.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A 1.50 V cell with internal resistance $0.300\ \Omega$ powers a $4.70\ \Omega$ lamp. What is the terminal voltage in V?'
+answer: 1.41
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: '$I=\varepsilon/(R+r)$.'
+explanation: '$I=1.50/5.00=0.300$ A. $V=1.50-(0.300)(0.300)=1.41$ V.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Four identical lamps are connected: A and B in series with each other, and that pair in parallel with C. D is in series with the whole group. Which lamp is brightest?'
+options:
+  - id: a
+    text: 'All are the same'
+    feedback: 'The currents are different, so the powers are different.'
+  - id: b
+    text: 'C'
+    feedback: 'C has more current than A or B, but only part of the total.'
+  - id: c
+    text: 'D'
+    feedback: 'Correct: D carries the total current.'
+  - id: d
+    text: 'A and B, equally'
+    feedback: 'They have the smallest current.'
+answer: c
+hint: 'With identical lamps, compare currents.'
+explanation: 'D carries $I$. That splits between C (resistance $R$) and A+B ($2R$) as $\frac23I$ and $\frac13I$. Power goes as current squared: $1:\frac49:\frac19:\frac19$.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A divider has $R_1=3.00\ \mathrm{k\Omega}$ and $R_2=3.00\ \mathrm{k\Omega}$ across 9.00 V. A load of $3.00\ \mathrm{k\Omega}$ is then connected across $R_2$. What is the voltage across the load, in V?'
+answer: 3.00
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'The load is in parallel with $R_2$.'
+explanation: '$R_2\parallel R_L=1.50\ \mathrm{k\Omega}$. $V=9.00\cdot\dfrac{1.50}{4.50}=3.00$ V, down from 4.50 V without the load.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A battery with emf 12.0 V and $r=0.0800\ \Omega$ is being **charged** with 30.0 A. What is its terminal voltage in V?'
+answer: 14.4
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'The current runs backwards through the battery.'
+explanation: '$V=\varepsilon+Ir=12.0+(30.0)(0.0800)=14.4$ V. A charger must supply more than the emf.'
+```
+
+:::mcf-end

@@ -1,0 +1,310 @@
+---
+id: noise-ber
+title: Noise and the bit error rate
+description: 'Gaussian noise, SNR and Eb/N0, the Q function, and a Monte Carlo simulation of BPSK.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+completion:
+  all:
+  - activity: noise-ber-notes
+    requirement: viewed
+  - activity: noise-ber-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: noise-ber-notes
+title: How often is a bit wrong?
+:::
+
+# Noise and the bit error rate
+
+Every receiver adds noise. If it happens to be large and in the wrong direction, a 1 is read as a 0. You can't prevent it; you can predict how often it happens. The **bit error rate** (BER) is the most important number of a digital link, and it can be simulated in ten lines.
+
+## Noise in numbers
+
+Thermal noise is well described by independent normal random numbers with the mean 0 and the standard deviation $\sigma$: `r = s + sigma*randn(size(s))`. This is the **AWGN** channel (additive white Gaussian noise).
+
+Send BPSK symbols $s=\pm1$ and decide by the sign of $r$. A sent $+1$ becomes an error if the noise is below $-1$:
+$$P_e=P(\text{noise}<-1)=Q\!\left(\frac1\sigma\right),\qquad Q(x)=\frac1{\sqrt{2\pi}}\int_x^\infty e^{-t^2/2}dt .$$
+$Q(x)$ is the area under the tail of the bell curve. MATLAB has `erfc`, from which
+$$Q(x)=\tfrac12\operatorname{erfc}\!\left(\frac x{\sqrt2}\right).$$
+
+![Two bell curves centred at minus one and plus one with the decision threshold at zero. The tail of the right curve that lies left of the threshold is shaded: these are the errors.](asset:fig-ber-tails)
+
+```matlab
+Q = @(x) 0.5*erfc(x/sqrt(2));
+fprintf('Q(1)=%.4f  Q(2)=%.5f  Q(3)=%.2e  Q(4)=%.2e\n', Q(1), Q(2), Q(3), Q(4))
+```
+```text
+Q(1)=0.1587  Q(2)=0.02275  Q(3)=1.35e-03  Q(4)=3.17e-05
+```
+
+The probability falls extremely fast. That is why digital links seem to work perfectly and then suddenly not at all.
+
+## Signal-to-noise ratio
+
+The **SNR** compares powers: $\text{SNR}=\frac{P_s}{P_n}$. For symbols ±1 with noise of variance $\sigma^2$ it is $\frac1{\sigma^2}$. In decibels, $10\log_{10}$ of it.
+
+To compare different systems fairly, engineers use the energy per bit divided by the noise density, $E_b/N_0$. For real BPSK symbols $\pm1$, $\sigma^2=\frac{N_0}{2E_b}$, so
+$$\sigma=\frac1{\sqrt{2E_b/N_0}},\qquad P_e=Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right).$$
+Convert from decibels first: $E_b/N_0=10^{(\text{dB})/10}$.
+
+If the receiver adds $N_s$ samples per bit, the signal grows by the factor $N_s$ and the noise only by $\sqrt{N_s}$. So the SNR after the sum is $N_s$ times that of one sample. It is the standard-error rule once more.
+
+## Simulating the BER
+
+```matlab
+rng(1);
+N = 1e6;
+dB = 0:2:8;
+ber = zeros(size(dB));
+for k = 1:numel(dB)
+    EbN0 = 10^(dB(k)/10);
+    sigma = 1/sqrt(2*EbN0);
+    b = randi([0 1], 1, N);
+    r = (2*b - 1) + sigma*randn(1,N);
+    ber(k) = mean((r > 0) ~= b);
+end
+theory = 0.5*erfc(sqrt(10.^(dB/10)));
+fprintf('%2d dB: %.2e  theory %.2e\n', [dB; ber; theory])
+```
+```text
+ 0 dB: 7.86e-02  theory 7.86e-02
+ 2 dB: 3.75e-02  theory 3.75e-02
+ 4 dB: 1.25e-02  theory 1.25e-02
+ 6 dB: 2.40e-03  theory 2.39e-03
+ 8 dB: 1.94e-04  theory 1.91e-04
+```
+
+(Your simulated values will differ in the last digits.) Plot BER curves with `semilogy`, because the values cover many powers of ten.
+
+![Bit error rate of BPSK against Eb/N0 in decibels on a logarithmic axis. The simulated points lie on the theoretical curve, which falls from 0.08 at 0 dB to about 4e-6 at 10 dB; the last simulated points scatter because few errors were counted.](asset:fig-ber-curve)
+
+## How many bits are enough?
+
+The estimate has the relative standard error $\sqrt{\frac{1-p}{Np}}\approx\frac1{\sqrt{\text{number of errors}}}$. So what counts is the number of **errors**, not the number of bits. For ±10% you need about 100 errors, that is $N\approx\frac{100}{\text{BER}}$ bits. For a BER of $10^{-6}$, that is 100 million bits. A result of "0 errors in 10 000 bits" doesn't mean a BER of zero; it only says that the BER is probably below about $3\times10^{-4}$.
+
+## Worked example 1: required SNR
+
+*State.* A BPSK link must have a BER of at most $10^{-5}$. Which $E_b/N_0$ in decibels does it need?
+
+*Plan.* Solve $Q(\sqrt{2x})=10^{-5}$ for $x$. There is no formula: use root finding. Because the values range over many powers of ten, compare the logarithms.
+
+*Solve.*
+
+```matlab
+f = @(d) log10(0.5*erfc(sqrt(10.^(d/10)))) + 5;
+d = fzero(f, [0 15]);
+fprintf('%.2f dB\n', d)
+```
+```text
+9.59 dB
+```
+
+*Check.* $10^{0.959}=9.10$ and $\sqrt{2\cdot9.10}=4.27$; $Q(4.27)$ lies a little below $Q(4)=3.2\times10^{-5}$. Plausible. One more decibel lowers the BER by a factor of about ten here.
+
+## Worked example 2: more samples per bit
+
+*State.* The received samples have amplitude ±0.2 and noise with $\sigma=0.5$. How many samples per bit must be added for a BER of about $10^{-3}$?
+
+*Plan.* After adding $N_s$ samples: signal $0.2N_s$, noise $0.5\sqrt{N_s}$. The ratio must be 3.09, because $Q(3.09)=10^{-3}$.
+
+*Solve.* $\frac{0.2}{0.5}\sqrt{N_s}=3.09$ gives $\sqrt{N_s}=7.73$ and $N_s=60$.
+
+```matlab
+rng(4);
+Ns = 60;  N = 2e5;
+b = randi([0 1], 1, N);
+r = 0.2*repmat(2*b-1, Ns, 1) + 0.5*randn(Ns, N);
+fprintf('BER %.2e\n', mean((sum(r,1) > 0) ~= b))
+```
+```text
+BER 9.75e-04
+```
+
+*Check.* The single samples are hopeless: $Q(0.4)=0.34$, so every third one has the wrong sign. The sum of 60 is reliable to 1 in 1000. The price: a data rate 60 times lower than the sampling rate.
+
+## Common mistakes and how to spot them
+
+- **$20\log_{10}$ for $E_b/N_0$.** It is a ratio of energies: $10\log_{10}$.
+- **`sigma = 1/EbN0`** instead of $\frac1{\sqrt{2E_b/N_0}}$. The curve then has the wrong shape. Compare with theory at 0 dB: 0.0786.
+- **`rand` for `randn`.** Uniform noise from 0 to 1 has the wrong shape and a mean of 0.5.
+- **Trusting three errors.** The uncertainty is about ±60%.
+
+## Recap
+
+$r=s+\sigma\cdot$`randn`. BPSK: $P_e=Q(\sqrt{2E_b/N_0})$, $Q(x)=\frac12\operatorname{erfc}(x/\sqrt2)$. Simulation: `mean(decision ~= b)`. Count at least 100 errors. Adding $N_s$ samples raises the SNR by the factor $N_s$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: noise-ber-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: nb-sigma
+type: numeric
+prompt: '$E_b/N_0=7$ dB. What is $\sigma$ for BPSK symbols ±1? Give 3 significant figures.'
+answer: 0.316
+tolerance:
+  relative: 0.005
+hint: 'Convert to a ratio first: $10^{0.7}=5.01$.'
+explanation: '$\sigma=\frac1{\sqrt{2\cdot5.012}}=0.316$.'
+```
+
+```mcf-question
+id: nb-q
+type: numeric
+prompt: 'Symbols ±1 are received with noise of $\sigma=0.5$. What is the bit error rate? Give 3 significant figures.'
+answer: 0.0228
+tolerance:
+  relative: 0.005
+hint: '$Q(1/\sigma)$.'
+explanation: '$Q(2)=0.0228$, or `0.5*erfc(2/sqrt(2))`.'
+```
+
+```mcf-question
+id: nb-count
+type: numeric
+prompt: 'You simulate $4\times10^6$ bits and count 250 errors. What is the relative standard error of the BER estimate, in percent? Give 2 significant figures.'
+answer: 6.3
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: '$1/\sqrt{\text{errors}}$.'
+explanation: '$\frac1{\sqrt{250}}=0.063$, or 6.3%. The BER is $(6.25\pm0.40)\times10^{-5}$.'
+```
+
+```mcf-question
+id: nb-bits
+type: numeric
+prompt: 'About how many bits must be simulated to see 100 errors at a BER of $2\times10^{-4}$?'
+answer: 500000
+tolerance:
+  absolute: 0
+hint: Errors divided by BER.
+explanation: '$\frac{100}{2\times10^{-4}}=5\times10^5=500000$.'
+```
+
+```mcf-question
+id: nb-zero
+type: multiple_choice
+prompt: A simulation of 1000 bits at 10 dB gives 0 errors. Which statement is justified?
+options:
+- id: a
+  text: 'The BER is probably below about 0.003, but more can''t be said'
+  feedback: 'Correct: 1000 bits can''t show rare errors.'
+- id: b
+  text: The BER is exactly 0.001
+  feedback: No error was seen at all.
+- id: c
+  text: The simulation has a fault
+  feedback: Zero errors are expected here.
+- id: d
+  text: The BER at 10 dB is 0
+  feedback: 'Theory gives $3.9\times10^{-6}$.'
+answer: a
+hint: 'How many errors would you expect in 1000 bits if the BER were $4\times10^{-6}$?'
+explanation: '0.004 errors are expected, so 0 is the normal result. As a rule of thumb, zero errors in $N$ bits means BER $<3/N$ with 95% confidence.'
+```
+
+```mcf-question
+id: nb-sim-order
+type: ordering
+prompt: 'Order the lines of a BER simulation for BPSK at one value of $E_b/N_0$.'
+items:
+- id: a
+  text: '`sigma = 1/sqrt(2*10^(dB/10));`'
+- id: b
+  text: '`r = s + sigma*randn(1, N);`'
+- id: c
+  text: '`b = randi([0 1], 1, N);`'
+- id: d
+  text: '`bhat = r > 0;`'
+- id: e
+  text: '`s = 2*b - 1;`'
+- id: f
+  text: '`ber = mean(bhat ~= b);`'
+answer: [a, c, e, b, d, f]
+scoring: partial
+hint: 'Noise level, bits, symbols, channel, decision, comparison.'
+explanation: 'Compare the decided *bits* with the sent *bits*. At 0 dB the result must be near 0.0786.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: noise-ber-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: nb-snrdb
+type: numeric
+prompt: A signal has the power 0.5 W and the noise 2 mW. What is the SNR in dB? Give 3 significant figures.
+answer: 24
+unit: dB
+tolerance:
+  absolute: 0.05
+hint: 'A ratio of powers: $10\log_{10}$.'
+explanation: '$10\log_{10}250=23.98\approx24.0$ dB.'
+```
+
+```mcf-question
+id: nb-theory
+type: numeric
+prompt: 'What is the theoretical BER of BPSK at $E_b/N_0=5$ dB? Give 2 significant figures.'
+answer: 0.006
+tolerance:
+  relative: 0.02
+hint: '$\frac12\operatorname{erfc}(\sqrt{10^{0.5}})$.'
+explanation: '$\sqrt{3.162}=1.778$ and $\frac12\operatorname{erfc}(1.778)=5.95\times10^{-3}\approx0.0060$.'
+```
+
+```mcf-question
+id: nb-integrate
+type: numeric
+prompt: Adding 16 samples per bit instead of 1 improves the SNR by how many decibels? Give 3 significant figures.
+answer: 12
+unit: dB
+tolerance:
+  absolute: 0.05
+hint: 'The SNR grows by the factor $N_s$.'
+explanation: '$10\log_{10}16=12.0$ dB.'
+```
+
+```mcf-question
+id: nb-threshold
+type: multiple_choice
+prompt: OOK sends 0 or 2 with equal probability in Gaussian noise. Where should the decision threshold be?
+options:
+- id: a
+  text: At 0
+  feedback: Then half of all zeros would be read as ones.
+- id: b
+  text: At 1
+  feedback: 'Correct: halfway, where both bell curves are equally high.'
+- id: c
+  text: At 2
+  feedback: Then half of all ones would be read as zeros.
+- id: d
+  text: 'At $\sigma$'
+  feedback: 'With equal noise on both levels the best threshold doesn''t depend on $\sigma$.'
+answer: b
+hint: Draw the two bell curves.
+explanation: 'At the midpoint the two error probabilities are equal and their sum is smallest. The BER is $Q(1/\sigma)$, as for ±1, but with twice the average power.'
+```
+
+:::mcf-end

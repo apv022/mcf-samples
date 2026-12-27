@@ -1,0 +1,12 @@
+samples:
+- []
+- []
+- []
+questions:
+  ls-slope: 'p=polyfit([1 2 3],[2 3 7],1); disp(p(1))'
+  ls-ssr: 'x=1:3;y=[2 3 7]; disp(sum((y-(2.5*x-1)).^2))'
+  ls-design: 't=(0:.1:2)'';w=3;y=1+2*cos(w*t)-4*sin(w*t);c=[ones(size(t)),cos(w*t),sin(w*t)]\y;assert(norm(c-[1;2;-4])<1e-9)'
+  ls-expfit: = exp(1.10)
+  ls-r2: = 1-4/50
+  ls-origin: 'x=[1 2 3]'';F=[2.1 3.9 6.3]''; disp(x\F)'
+  ls-power: '= exp(0.6931)*4^1.5'

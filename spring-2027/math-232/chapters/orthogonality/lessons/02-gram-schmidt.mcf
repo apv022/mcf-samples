@@ -1,0 +1,263 @@
+---
+id: gram-schmidt-qr
+title: "Gram-Schmidt, orthogonal matrices and QR"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: gs, statement: "Turn a basis into an orthogonal or orthonormal basis with Gram-Schmidt."}
+  - {id: qr, statement: "Write A = QR and use the properties of orthogonal matrices."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Straightening a basis"
+:::
+
+# Making a basis perpendicular
+
+The projection formula needs an orthogonal basis, but the vectors you're given are rarely orthogonal. The fix uses only what you already know: from each new vector, **remove its projection onto the ones you already have**. What is left is perpendicular to all of them.
+
+## The Gram-Schmidt process
+
+Start with a basis $\mathbf a_1,\dots,\mathbf a_k$ of $W$.
+
+$$
+\begin{aligned}
+\mathbf v_1&=\mathbf a_1\\
+\mathbf v_2&=\mathbf a_2-\frac{\mathbf a_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1\\
+\mathbf v_3&=\mathbf a_3-\frac{\mathbf a_3\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}\mathbf v_1-\frac{\mathbf a_3\cdot\mathbf v_2}{\mathbf v_2\cdot\mathbf v_2}\mathbf v_2\\
+&\ \,\vdots
+\end{aligned}
+$$
+
+Then $\{\mathbf v_1,\dots,\mathbf v_k\}$ is an orthogonal basis of $W$. At each stage $\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_j\}=\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_j\}$, and $\mathbf v_j\neq\mathbf0$ because $\mathbf a_j$ isn't in the span of the earlier vectors. To get an **orthonormal** basis, divide each $\mathbf v_j$ by its length **at the end**, which keeps square roots out of the working.
+
+**Allowed shortcut**: you may replace any $\mathbf v_j$ by a nonzero multiple to clear fractions. It stays orthogonal to the others.
+
+## Example 1
+
+**Problem.** Apply Gram-Schmidt to $\mathbf a_1=(1,1,0)$, $\mathbf a_2=(2,0,1)$, $\mathbf a_3=(4,0,-1)$.
+
+**Solve.**
+
+$\mathbf v_1=(1,1,0)$.
+
+$\mathbf v_2=(2,0,1)-\frac22(1,1,0)=(1,-1,1)$.
+
+$\mathbf v_3=(4,0,-1)-\frac42(1,1,0)-\frac33(1,-1,1)=(1,-1,-2)$.
+
+**Check** all three pairs: $\mathbf v_1\cdot\mathbf v_2=0$, $\mathbf v_1\cdot\mathbf v_3=0$, $\mathbf v_2\cdot\mathbf v_3=1+1-2=0$ ✓.
+
+Orthonormal: $\frac{1}{\sqrt2}(1,1,0)$, $\frac{1}{\sqrt3}(1,-1,1)$, $\frac{1}{\sqrt6}(1,-1,-2)$.
+
+Note that the third step projects onto $\mathbf v_1$ and $\mathbf v_2$, **not** onto $\mathbf a_2$.
+
+## Orthogonal matrices
+
+Let $Q$ have orthonormal columns. Entry $(i,j)$ of $Q^{\mathsf T}Q$ is $\mathbf q_i\cdot\mathbf q_j$, which is 1 if $i=j$ and 0 if not:
+
+$$
+Q^{\mathsf T}Q=I .
+$$
+
+If $Q$ is also **square**, then $Q^{-1}=Q^{\mathsf T}$, and $Q$ is called an **orthogonal matrix**. (The name is traditional but misleading: the columns must be ortho*normal*.)
+
+Such matrices keep all geometry. For any $\mathbf x,\mathbf y$:
+
+$$
+(Q\mathbf x)\cdot(Q\mathbf y)=\mathbf x^{\mathsf T}Q^{\mathsf T}Q\mathbf y=\mathbf x\cdot\mathbf y,\qquad\lVert Q\mathbf x\rVert=\lVert\mathbf x\rVert .
+$$
+
+So lengths and angles are unchanged. Taking determinants, $\det Q=\pm1$. Rotations have $+1$ and reflections $-1$, and in $\mathbb R^2$ these are the only orthogonal matrices.
+
+If $Q$ is $m\times n$ with $m>n$, then $Q^{\mathsf T}Q=I_n$ still holds, but $QQ^{\mathsf T}$ is **not** $I_m$. It's the projection onto $\operatorname{Col}Q$.
+
+## QR factorization
+
+Gram-Schmidt, written as a matrix equation: if $A$ is $m\times n$ with independent columns, then
+
+$$
+A=QR,
+$$
+
+where $Q$ is $m\times n$ with orthonormal columns that span $\operatorname{Col}A$, and $R$ is $n\times n$ upper triangular with positive diagonal entries.
+
+**Why triangular?** $\mathbf a_j$ is a combination of $\mathbf q_1,\dots,\mathbf q_j$ only. Later $\mathbf q$'s aren't needed.
+
+**How to find $R$.** Multiply $A=QR$ by $Q^{\mathsf T}$: $R=Q^{\mathsf T}A$, so $r_{ij}=\mathbf q_i\cdot\mathbf a_j$.
+
+## Example 2: QR
+
+**Problem.** Factor $A=\begin{bmatrix}1&4\\2&2\\2&5\end{bmatrix}$.
+
+**Solve.** $\mathbf v_1=(1,2,2)$, of length 3. $\mathbf a_2\cdot\mathbf v_1=4+4+10=18$, so $\mathbf v_2=(4,2,5)-2(1,2,2)=(2,-2,1)$, of length 3.
+
+$$
+Q=\frac13\begin{bmatrix}1&2\\2&-2\\2&1\end{bmatrix},\qquad
+R=Q^{\mathsf T}A=\begin{bmatrix}3&6\\0&3\end{bmatrix}.
+$$
+
+**Check** column 2 of $QR$: $6\cdot\frac13(1,2,2)+3\cdot\frac13(2,-2,1)=(2,4,4)+(2,-2,1)=(4,2,5)$ ✓. The $0$ in $R$ is a check too: $\mathbf q_2\cdot\mathbf a_1=\frac13(2-4+2)=0$ ✓.
+
+## Example 3: use the properties
+
+**Problem.** $Q$ is a $3\times3$ orthogonal matrix, $\lVert\mathbf x\rVert=2$, $\lVert\mathbf y\rVert=5$, $\mathbf x\cdot\mathbf y=-3$. Find $\lVert Q\mathbf x+2Q\mathbf y\rVert$.
+
+**Solve.** $Q\mathbf x+2Q\mathbf y=Q(\mathbf x+2\mathbf y)$ has the length of $\mathbf x+2\mathbf y$. $\lVert\mathbf x+2\mathbf y\rVert^2=4+4(-3)+4(25)=92$. So the length is $\sqrt{92}\approx9.59$.
+
+## Software note
+
+```python
+A = np.array([[1, 4], [2, 2], [2, 5]], float)
+Q, R = np.linalg.qr(A)      # columns of Q may differ from yours by a sign
+```
+
+Software avoids textbook Gram-Schmidt, since rounding makes its vectors slowly lose orthogonality, and uses reflections instead. Some rows of $R$ and columns of $Q$ may come out with opposite signs. The product is the same.
+
+## Common mistakes
+
+- Projecting $\mathbf a_3$ onto $\mathbf a_2$ instead of $\mathbf v_2$.
+- Normalizing halfway and then dividing by $\mathbf v\cdot\mathbf v$ of the *old* vector.
+- Using $QQ^{\mathsf T}=I$ for a tall $Q$.
+- Assuming orthogonal columns (not unit) give $Q^{-1}=Q^{\mathsf T}$.
+
+## Recap
+
+- Gram-Schmidt: subtract projections onto the earlier $\mathbf v$'s. Normalize at the end.
+- $Q^{\mathsf T}Q=I$; square $Q$: $Q^{-1}=Q^{\mathsf T}$, lengths and angles kept, $\det=\pm1$.
+- $A=QR$ with $R=Q^{\mathsf T}A$ upper triangular.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Apply Gram-Schmidt to $\mathbf a_1=(2,1,2)$, $\mathbf a_2=(4,1,0)$. What is $\mathbf v_2$?'
+options:
+  - {id: a, text: '$(2,0,-2)$', feedback: 'Right.'}
+  - {id: b, text: '$(-2,-2,-6)$', feedback: 'You divided 9 by $\lVert\mathbf v_1\rVert=3$. Divide by $\mathbf v_1\cdot\mathbf v_1=9$.'}
+  - {id: c, text: '$(6,2,2)$', feedback: 'The projection must be subtracted, not added.'}
+  - {id: d, text: '$(2,1,2)$', feedback: 'This is the projection itself.'}
+answer: a
+hint: "$\\mathbf a_2\\cdot\\mathbf v_1=9$."
+explanation: '$\mathbf v_2=(4,1,0)-\frac99(2,1,2)=(2,0,-2)$. Check: $(2,0,-2)\cdot(2,1,2)=0$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Gram-Schmidt on $\mathbf a_1=(1,1,1,1)$, $\mathbf a_2=(3,1,3,1)$, $\mathbf a_3=(5,1,-1,-1)$ gives $\mathbf v_1=(1,1,1,1)$ and $\mathbf v_2=(1,-1,1,-1)$. Find the first entry of $\mathbf v_3$.'
+answer: 3
+tolerance: 0.001
+hint: "Two projections to subtract, both with denominator 4."
+explanation: '$\mathbf a_3\cdot\mathbf v_1=4$ and $\mathbf a_3\cdot\mathbf v_2=5-1-1+1=4$. $\mathbf v_3=(5,1,-1,-1)-(1,1,1,1)-(1,-1,1,-1)=(3,1,-3,-1)$. Check: $\mathbf v_3\cdot\mathbf v_2=3-1-3+1=0$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'In $A=QR$ for $A=\begin{bmatrix}3&1\\4&7\end{bmatrix}$ with positive diagonal in $R$, find $r_{12}$.'
+answer: 6.2
+tolerance: 0.02
+hint: "$r_{12}=\\mathbf q_1\\cdot\\mathbf a_2$."
+explanation: '$\mathbf q_1=\frac15(3,4)$ and $r_{12}=\frac{3+28}{5}=6.2$. Also $r_{11}=5$ and $r_{22}=\frac{\lvert\det A\rvert}{r_{11}}=\frac{17}{5}=3.4$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which matrices are orthogonal?'
+options:
+  - {id: a, text: '$\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}$'}
+  - {id: b, text: '$\begin{bmatrix}1&1\\1&-1\end{bmatrix}$', feedback: 'The columns are orthogonal but have length $\sqrt2$.'}
+  - {id: c, text: '$\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$'}
+  - {id: d, text: '$\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$', feedback: 'The columns are orthonormal, but the matrix isn''t square.'}
+answer: [a, c]
+scoring: partial
+hint: "Square, unit columns, perpendicular columns."
+explanation: '(a) is a rotation. (c) permutes the axes. (b) fails on length and (d) on shape: $QQ^{\mathsf T}\neq I$.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'If $Q_1$ and $Q_2$ are $n\times n$ orthogonal matrices, then $Q_1Q_2$ is orthogonal.'
+answer: true
+hint: "Compute $(Q_1Q_2)^{\\mathsf T}(Q_1Q_2)$."
+explanation: 'True. $(Q_1Q_2)^{\mathsf T}(Q_1Q_2)=Q_2^{\mathsf T}Q_1^{\mathsf T}Q_1Q_2=Q_2^{\mathsf T}Q_2=I$. Two length-preserving maps in a row preserve length. The sum $Q_1+Q_2$ usually isn''t orthogonal.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Let $Q=\frac13\begin{bmatrix}1&2\\2&-2\\2&1\end{bmatrix}$ have orthonormal columns. Find the first entry of $QQ^{\mathsf T}\mathbf y$ for $\mathbf y=(9,0,0)$.'
+answer: 5
+tolerance: 0.01
+hint: "$QQ^{\\mathsf T}$ projects onto the column space."
+explanation: '$Q^{\mathsf T}\mathbf y=(3,6)$. $Q(3,6)=\frac13(3+12,\,6-12,\,6+6)=(5,-2,4)$. The first entry is $5$, not 9, since $QQ^{\mathsf T}\ne I$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Apply Gram-Schmidt to $(1,0,1)$ and $(3,2,1)$. What is the sum of the entries of $\mathbf v_2$?'
+answer: 2
+tolerance: 0.001
+hint: "$\\mathbf a_2\\cdot\\mathbf v_1=4$."
+explanation: '$\mathbf v_2=(3,2,1)-\frac42(1,0,1)=(1,2,-1)$, with sum $2$. Check: $(1,2,-1)\cdot(1,0,1)=0$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: '$Q=\frac17\begin{bmatrix}2&3&6\\3&-6&2\\6&2&c\end{bmatrix}$ is orthogonal. Find $c$.'
+answer: -3
+tolerance: 0.001
+hint: "Columns 1 and 3 must be orthogonal."
+explanation: '$12+6+6c=0$ gives $c=-3$. Check columns 2 and 3: $18-12+2(-3)=0$, and the length: $\frac{36+4+9}{49}=1$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: '$A=QR$ where $A$ is $5\times3$ with independent columns. Which statement is **false**?'
+options:
+  - {id: a, text: '$Q^{\mathsf T}Q=I_3$', feedback: 'True: the columns are orthonormal.'}
+  - {id: b, text: '$QQ^{\mathsf T}=I_5$', feedback: 'Right, this is the false one.'}
+  - {id: c, text: '$R$ is invertible', feedback: 'True: it is triangular with positive diagonal.'}
+  - {id: d, text: '$\operatorname{Col}Q=\operatorname{Col}A$', feedback: 'True: Gram-Schmidt keeps the span.'}
+answer: b
+hint: "What is the largest possible rank of $QQ^{\\mathsf T}$?"
+explanation: '$QQ^{\mathsf T}$ is $5\times5$ with rank at most 3, so it can''t be $I_5$. It is the projection onto $\operatorname{Col}A$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'Every real eigenvalue of an orthogonal matrix is $1$ or $-1$.'
+answer: true
+hint: "Take lengths in $Q\\mathbf v=\\lambda\\mathbf v$."
+explanation: 'True. $\lVert\mathbf v\rVert=\lVert Q\mathbf v\rVert=\lvert\lambda\rvert\lVert\mathbf v\rVert$ and $\mathbf v\neq\mathbf0$, so $\lvert\lambda\rvert=1$.'
+```
+
+:::mcf-end

@@ -1,0 +1,168 @@
+---
+id: gauss-law-review
+title: 'Chapter review: Gauss''s law'
+description: 'Mixed exam-style problems on flux, symmetric charge distributions and conductors.'
+estimated_duration: PT75M
+---
+
+:::mcf-activity
+type: practice
+id: gauss-law-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'What is the net flux, in N·m²/C, through a closed surface that encloses 25 billion ($2.50\times10^{10}$) protons and nothing else?'
+answer: 452
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: 'Find the charge first.'
+explanation: '$q=(2.50\times10^{10})(1.60\times10^{-19})=4.00\times10^{-9}$ C. $\Phi=q/\varepsilon_0=452\ \mathrm{N\,m^2/C}$.'
+```
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'A closed surface surrounds an electric dipole. A second dipole is outside. The net flux through the surface is'
+options:
+  - id: a
+    text: 'negative.'
+    feedback: 'The net enclosed charge isn''t negative.'
+  - id: b
+    text: 'impossible to say without the dipole moments.'
+    feedback: 'The flux depends only on the net charge inside.'
+  - id: c
+    text: 'positive.'
+    feedback: 'The net enclosed charge isn''t positive.'
+  - id: d
+    text: 'zero.'
+    feedback: 'Correct: the enclosed charge adds up to zero, and outside charge doesn''t count.'
+answer: d
+hint: 'What is $q_\text{enc}$?'
+explanation: '$q_\text{enc}=+q-q=0$, so the net flux is zero although the field on the surface isn''t.'
+```
+```mcf-question
+id: r3
+type: numeric
+prompt: 'Inside a uniformly charged insulating ball of radius 12.0 cm, at what distance from the centre is the field half its surface value, in cm? (There is also a point outside; give the one inside.)'
+answer: 6.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Inside, $E\propto r$.'
+explanation: '$E=kQr/R^3$, so $E/E_\text{surface}=r/R=0.5$ and $r=6.0$ cm.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'For the same ball ($R=12.0$ cm), how far from the centre is the point **outside** where the field is half its surface value, in cm?'
+answer: 17.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Outside, $E\propto1/r^2$.'
+explanation: '$R^2/r^2=0.5$, so $r=\sqrt2(12.0)=17.0$ cm.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'An electron ($9.11\times10^{-31}$ kg) near a large insulating sheet accelerates toward it at $1.41\times10^{16}\ \mathrm{m/s^2}$. What is the sheet''s surface charge density, in $\mathrm{C/m^2}$?'
+answer: 1.42e-6
+unit: 'C/m^2'
+tolerance:
+  relative: 0.02
+hint: '$a=eE/m$ and $E=\sigma/2\varepsilon_0$.'
+explanation: '$E=ma/e=(9.11\times10^{-31})(1.41\times10^{16})/(1.60\times10^{-19})=8.03\times10^4$ N/C. $\sigma=2\varepsilon_0E=1.42\times10^{-6}\ \mathrm{C/m^2}$, positive because it attracts electrons.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'Two large parallel insulating sheets have $\sigma_1=+4.00\ \mathrm{\mu C/m^2}$ and $\sigma_2=-2.00\ \mathrm{\mu C/m^2}$. What is the size of the field between them, in N/C?'
+answer: 339000
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Superpose. Between the sheets both fields point the same way.'
+explanation: '$E=\dfrac{\sigma_1}{2\varepsilon_0}+\dfrac{\lvert\sigma_2\rvert}{2\varepsilon_0}=\dfrac{6.00\times10^{-6}}{1.77\times10^{-11}}=3.39\times10^5$ N/C, from the positive to the negative sheet.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'For the same two sheets, what is the size of the field in the region **outside** both, in N/C?'
+answer: 113000
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Now the two fields oppose each other.'
+explanation: '$E=\dfrac{(4.00-2.00)\times10^{-6}}{2\varepsilon_0}=1.13\times10^5$ N/C, away from the sheets because the net charge is positive.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'A long solid insulating cylinder of radius 3.00 cm carries 10.0 nC per metre of length, spread evenly through its volume. What is the field 0.200 m from its axis, in N/C?'
+answer: 899
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Outside, it acts like a line.'
+explanation: '$E=2k\lambda/r=2(8.99\times10^9)(1.00\times10^{-8})/0.200=899$ N/C.'
+```
+```mcf-question
+id: r9
+type: numeric
+prompt: 'For the same cylinder, what is the field 2.00 cm from the axis, in N/C?'
+answer: 4000
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'The enclosed fraction is $r^2/R^2$ (area, not volume of a sphere).'
+explanation: '$\lambda_\text{enc}=10.0(2.00/3.00)^2=4.444$ nC/m. $E=2k\lambda_\text{enc}/r=2(8.99\times10^9)(4.444\times10^{-9})/0.0200=4.00\times10^3$ N/C.'
+```
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: 'A coaxial cable has $+\lambda$ on the inner wire and $-3\lambda$ on the thick outer metal tube. The charge per length on the tube''s **outer** surface is'
+options:
+  - id: a
+    text: 'zero'
+    feedback: 'The outer surface would be uncharged only if the tube carried $-\lambda$ in total.'
+  - id: b
+    text: '$-4\lambda$'
+    feedback: 'The inner surface has $-\lambda$, not $+\lambda$.'
+  - id: c
+    text: '$-2\lambda$'
+    feedback: 'Correct: the inner surface has $-\lambda$ and the rest is outside.'
+  - id: d
+    text: '$-3\lambda$'
+    feedback: 'Some of the tube''s charge sits on its inner surface, facing the wire.'
+answer: c
+hint: 'Use a Gaussian cylinder inside the metal of the tube.'
+explanation: '$E=0$ in the metal, so the inner surface has $-\lambda$. The remaining charge is $-3\lambda-(-\lambda)=-2\lambda$.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A ball of radius 8.00 cm has $\rho(r)=\alpha r$ with $\alpha=3.00\times10^{-5}\ \mathrm{C/m^4}$. What is the field at $r=0.0600$ m, in N/C?'
+answer: 3050
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$q_\text{enc}=\pi\alpha r^4$.'
+explanation: '$E=\dfrac{\pi\alpha r^4}{4\pi\varepsilon_0r^2}=\dfrac{\alpha r^2}{4\varepsilon_0}=\dfrac{(3.00\times10^{-5})(0.00360)}{3.54\times10^{-11}}=3.05\times10^3$ N/C.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A point charge sits at the centre of a neutral metal shell of outer radius 0.150 m. The field at 0.300 m from the centre is 899 N/C, pointing **inward**. What is the point charge, in nC (with sign)?'
+answer: -9.0
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: 'A neutral shell doesn''t change the field outside.'
+explanation: '$\lvert q\rvert=Er^2/k=(899)(0.0900)/(8.99\times10^9)=9.00\times10^{-9}$ C. Inward means negative: $-9.00$ nC.'
+```
+
+:::mcf-end

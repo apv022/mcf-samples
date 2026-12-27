@@ -1,0 +1,274 @@
+---
+id: diagnostic
+title: 'Diagnostic quiz and refresher'
+description: 'Twelve short questions on the arithmetic and careful reading the course assumes, followed by a compact refresher for anything you missed.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: check-prerequisites
+    statement: 'Find which of percentages, ratios, averages and careful reading need review before starting.'
+---
+
+:::mcf-activity
+type: notes
+id: diagnostic-intro
+title: 'Before you start the quiz'
+:::
+
+# What the quiz is for
+
+PHIL 105 has no prerequisite, but it does assume school arithmetic and close reading. Do the quiz first, without a calculator where you can. Each explanation tells you which numbered section of the refresher below it to read if you missed that question. If you get ten or more, skip the refresher and go on.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: diagnostic-quiz
+title: 'Diagnostic quiz'
+evaluation: automatic
+:::
+
+```mcf-question
+id: d1
+type: numeric
+prompt: 'A course has 240 students and 15% of them are repeating it. How many students is that?'
+answer: 36
+tolerance:
+  absolute: 0
+hint: '10% of 240, plus half of that.'
+explanation: '$0.15\times 240 = 36$. Or: 10% is 24, 5% is 12, total 36. *If you missed this, read refresher section 1.*'
+```
+
+```mcf-question
+id: d2
+type: numeric
+prompt: 'A fee rises from \$40 to \$50. What is the percentage increase? Give a number in percent.'
+answer: 25
+unit: '%'
+tolerance:
+  absolute: 0.01
+hint: 'Divide the change by the starting value.'
+explanation: |-
+  The change is 10 and the starting value is 40, so $10/40 = 0.25 = 25\%$. Dividing by 50 gives 20%, which is the drop you would need to go back. *If you missed this, read section 1.*
+```
+
+```mcf-question
+id: d3
+type: multiple_choice
+prompt: 'Support for a proposal goes from 20% to 30% of students. Which description is accurate?'
+options:
+  - id: a
+    text: 'It rose by 10 percentage points, which is a 50% increase.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It rose by 50 percentage points.'
+    feedback: 'That would take it to 70%.'
+  - id: c
+    text: 'It rose by 10%.'
+    feedback: 'A 10% increase on 20% would be 22%.'
+  - id: d
+    text: 'It rose by 30%.'
+    feedback: '30% is where it ended, not how much it changed.'
+answer: a
+hint: '"Points" compare by subtracting; "percent" compares by dividing by the start.'
+explanation: 'Subtract: $30-20 = 10$ percentage points. Divide by the start: $10/20 = 50\%$. Both are true, and an advertiser will pick the bigger one. *Section 1.*'
+```
+
+```mcf-question
+id: d4
+type: numeric
+prompt: 'Write $\tfrac{3}{8}$ as a percentage.'
+answer: 37.5
+unit: '%'
+tolerance:
+  absolute: 0.1
+hint: '$\tfrac18 = 12.5\%$.'
+explanation: '$3\times 12.5\% = 37.5\%$. *Section 1.*'
+```
+
+```mcf-question
+id: d5
+type: numeric
+prompt: 'Five commute times, in minutes: 12, 15, 18, 20, 60. What is the mean?'
+answer: 25
+unit: 'min'
+tolerance:
+  absolute: 0.01
+hint: 'Add them and divide by five.'
+explanation: '$12+15+18+20+60 = 125$, and $125/5 = 25$ minutes. *Section 2.*'
+```
+
+```mcf-question
+id: d6
+type: numeric
+prompt: 'For the same times (12, 15, 18, 20, 60 minutes), what is the median?'
+answer: 18
+unit: 'min'
+tolerance:
+  absolute: 0.01
+hint: 'Put them in order and take the middle one.'
+explanation: 'They are already in order, and the third of five is 18 minutes. The one long trip pulls the mean up to 25 but leaves the median alone. *Section 2.*'
+```
+
+```mcf-question
+id: d7
+type: numeric
+prompt: 'In a class of 60, a quarter wear glasses, and a third of those also wear a watch. How many wear both glasses and a watch?'
+answer: 5
+tolerance:
+  absolute: 0
+hint: 'Take a quarter first. Then take a third of the result.'
+explanation: 'A quarter of 60 is 15. A third of 15 is 5. "A third of those" refers to the 15, not to the class. *Section 3.*'
+```
+
+```mcf-question
+id: d8
+type: numeric
+prompt: 'A box has 8 red and 12 blue pens. You take one without looking. What is the probability that it is red? Give a decimal.'
+answer: 0.4
+tolerance:
+  absolute: 0.001
+hint: 'Red pens over all pens.'
+explanation: 'There are 20 pens, so $8/20 = 0.4$. Writing $8/12$ compares red with blue, which is a ratio, not a probability. *Section 3.*'
+```
+
+```mcf-question
+id: d9
+type: multiple_choice
+prompt: '"Every door on this floor is locked." What is the least you need to find to show that this is false?'
+options:
+  - id: a
+    text: 'One unlocked door on some other floor'
+    feedback: 'The claim is only about this floor.'
+  - id: b
+    text: 'One door on this floor that is not locked'
+    feedback: 'Right: one exception is enough.'
+  - id: c
+    text: 'That every door on this floor is unlocked'
+    feedback: 'More than you need. That is the opposite extreme, not the bare denial.'
+  - id: d
+    text: 'That most doors on this floor are unlocked'
+    feedback: 'More than you need.'
+answer: b
+hint: 'How many exceptions does "every" allow?'
+explanation: '"Every" allows no exceptions, so a single unlocked door on this floor makes it false. *Section 4.*'
+```
+
+```mcf-question
+id: d10
+type: multiple_choice
+prompt: '"Not everyone who applied was accepted." Which statement does this commit the speaker to?'
+options:
+  - id: a
+    text: 'No applicants were accepted.'
+    feedback: '"Not everyone" is weaker than "no one".'
+  - id: b
+    text: 'Some people were accepted.'
+    feedback: 'It suggests that in conversation, but the words are true even if nobody got in.'
+  - id: c
+    text: 'At least one applicant was not accepted.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Most applicants were rejected.'
+    feedback: 'It leaves the number open. Perhaps just one was.'
+answer: c
+hint: 'It denies "everyone who applied was accepted".'
+explanation: 'Denying "every applicant was accepted" says there is at least one exception. It does not say how many. *Section 4.*'
+```
+
+```mcf-question
+id: d11
+type: multiple_choice
+prompt: 'A sign reads "Only staff may use this door." Which person''s use of the door breaks the rule?'
+options:
+  - id: a
+    text: 'A visitor who uses it'
+    feedback: 'Right.'
+  - id: b
+    text: 'A staff member who uses it'
+    feedback: 'The rule allows this.'
+  - id: c
+    text: 'A visitor who uses another door'
+    feedback: 'The rule only covers this door.'
+  - id: d
+    text: 'A staff member who uses another door'
+    feedback: 'The rule says nothing about staff using other doors.'
+answer: a
+hint: '"Only staff" tells you something about everyone who may use it.'
+explanation: '"Only staff may use it" means that whoever may use it is staff. A visitor using it breaks that. It does not say staff must use it. *Section 4.*'
+```
+
+```mcf-question
+id: d12
+type: multiple_choice
+prompt: |-
+  Read closely. "In our survey, students who own a bike were more likely than students who do not to say they are satisfied with campus." Which statement does the sentence make?
+options:
+  - id: a
+    text: 'Most satisfied students own bikes.'
+    feedback: 'This reverses the comparison. Bike owners may be few.'
+  - id: b
+    text: 'The share of satisfied students was higher among bike owners than among non-owners.'
+    feedback: 'Right: it compares two shares.'
+  - id: c
+    text: 'Most bike owners are satisfied.'
+    feedback: 'The share could be 20% against 10%.'
+  - id: d
+    text: 'Owning a bike makes students satisfied.'
+    feedback: 'It reports that the two go together, not that one produces the other.'
+answer: b
+hint: 'Two groups are compared. What is measured in each?'
+explanation: |-
+  It compares the satisfied share among owners with the satisfied share among non-owners. It says nothing about whether either share is above half, or about causes. *Section 4.*
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: diagnostic-refresher
+title: 'Refresher'
+:::
+
+# Refresher
+
+Read only the sections you need.
+
+## 1. Percentages
+
+A percentage is a fraction out of 100: $37\% = 0.37$. To take a percentage *of* a number, multiply: 30% of 90 is $0.30\times 90=27$.
+
+**Percentage change** always divides by where you started:
+
+$$
+\text{percentage change} = \frac{\text{new}-\text{old}}{\text{old}}\times 100\%.
+$$
+
+A price that goes from \$80 to \$100 rises by $20/80=25\%$. If it then goes back to \$80, it falls by $20/100 = 20\%$. The same \$20 is a different percentage because the starting point changed.
+
+When the quantity is itself a percentage, say which comparison you mean. A failure rate that goes from 2% to 3% rises by **1 percentage point** and also by **50%**.
+
+## 2. Averages
+
+- The **mean** is the total divided by how many there are. Every value pulls on it, so one extreme value can move it a long way.
+- The **median** is the middle value once they are in order. With an even number of values, take the mean of the middle two: for 3, 5, 9, 20 the median is $(5+9)/2 = 7$, and the mean is $37/4 = 9.25$.
+
+## 3. Fractions of fractions, and simple probability
+
+"A fifth of the parts are plastic, and half of *those* are cracked" means $\tfrac12$ of $\tfrac15$, which is $\tfrac1{10}$ of all the parts. The word *those* tells you what the fraction is a fraction of. Much of the probability chapter depends on asking "out of what?".
+
+If all outcomes are equally likely, the probability of a kind of outcome is the number of that kind divided by the number of all outcomes. It is always between 0 and 1.
+
+## 4. Reading "all", "some", "only" and "not"
+
+| Sentence | What it says | What it leaves open |
+|---|---|---|
+| All labs have a sink. | No lab lacks one. | Whether other rooms have sinks. |
+| Only labs have a sink. | Whatever has a sink is a lab. | Whether every lab has one. |
+| Not all labs have a sink. | At least one lab lacks one. | Whether any lab has one. |
+| Some labs have a sink. | At least one does. | Whether all do. |
+
+In logic, "some" means "at least one, perhaps all". Everyday speech often hints at "some but not all". In this course we go by what is said, and treat the hint separately.
+
+Watch comparisons too. "Cyclists are more likely than drivers to be late" compares two rates. It does not say that most cyclists are late, nor that most late people are cyclists.
+
+:::mcf-end

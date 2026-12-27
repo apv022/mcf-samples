@@ -1,0 +1,373 @@
+---
+id: solids-unit-cells
+title: "Solids and unit cells"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: solid-types
+    statement: "Classify solids by their particles and predict properties."
+  - id: unit-cell
+    statement: "Relate unit-cell geometry to atomic radius, density and formula."
+completion:
+  all:
+    - activity: solids-unit-cells-notes
+      requirement: viewed
+    - activity: solids-unit-cells-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: solids-unit-cells-notes
+title: "Order that repeats"
+:::
+
+# Order that repeats
+
+A cube of gold and a grain of salt have in common that you need to know only a tiny box of a few atoms. The rest is repetition. From the edge of this box, measured with X-rays, you can calculate the density of the metal without ever weighing it.
+
+## Four kinds of crystalline solid
+
+| Kind | Particles | Held by | Properties | Examples |
+|---|---|---|---|---|
+| Ionic | ions | electrostatic attraction | hard, brittle, high m.p., conducts only when molten | NaCl, MgO |
+| Metallic | cations + mobile electrons | metallic bond | conducts, malleable, m.p. low to very high | Cu, W, Na |
+| Molecular | molecules | intermolecular forces | soft, low m.p., insulator | ice, $\text{I}_2$, sugar |
+| Covalent network | atoms | covalent bonds throughout | very hard, very high m.p. | diamond, $\text{SiO}_2$ |
+
+**Amorphous** solids such as glass have no long-range order and soften over a range of temperatures instead of melting sharply.
+
+$\text{CO}_2$ and $\text{SiO}_2$ show why the kind matters more than the formula: carbon dioxide is a molecular solid that sublimes at −78 °C, quartz a network that melts at about 1700 °C.
+
+## Unit cells
+
+A **unit cell** is the smallest box that builds the entire crystal by repetition along its edges. Atoms on its surface are shared:
+
+| Position | belongs to this cell |
+|---|---|
+| corner | 1/8 |
+| edge | 1/4 |
+| face | 1/2 |
+| inside | 1 |
+
+![Simple cubic with 1 atom per cell, body-centred cubic with 2, face-centred cubic with 4, with the relation between edge length and radius and the fraction of space filled](asset:unit-cells)
+
+Where atoms touch determines the relation between edge $a$ and radius $r$:
+
+- **simple cubic:** along the edge, $a = 2r$
+- **body-centred (bcc):** along the space diagonal, $\sqrt3\,a = 4r$
+- **face-centred (fcc):** along the face diagonal, $\sqrt2\,a = 4r$
+
+fcc is one of the two densest ways to pack equal balls (74%), called **cubic close packing**. The other is hexagonal close packing.
+
+## Density from the cell
+
+$$
+\rho = \frac{Z_\text{cell}\,M}{N_A\,a^3}
+$$
+
+with $Z_\text{cell}$ atoms (or formula units) per cell. Use $a$ in cm to obtain g/cm³: 1 pm = $10^{-10}$ cm.
+
+## Ionic crystals
+
+Large ions form the lattice, small ones sit in the holes. In **NaCl** the $\text{Cl}^-$ form an fcc lattice, and $\text{Na}^+$ occupies all octahedral holes (edge centres and body centre). Count: Cl $8\cdot\tfrac18+6\cdot\tfrac12 = 4$, Na $12\cdot\tfrac14+1 = 4$. Formula 1 : 1 ✓, four formula units per cell, and $a = 2(r_++r_-)$. In **CsCl** one ion is at the corners and the other in the centre: one formula unit, 8 neighbours.
+
+## X-ray diffraction
+
+Distances in crystals are comparable with X-ray wavelengths. Reflections from parallel planes at distance $d$ reinforce each other when the path difference is a whole number of wavelengths:
+
+$$
+n\lambda = 2d\sin\theta\qquad\text{(Bragg)}
+$$
+
+## Worked example 1: density of copper
+
+*Copper is fcc with $a = 361.5$ pm. Find its density and atomic radius.*
+
+$$
+\rho = \frac{4\times63.546}{(6.022\times10^{23})(3.615\times10^{-8})^3} = \frac{254.18}{(6.022\times10^{23})(4.724\times10^{-23})} = 8.93\ \text{g/cm}^3
+$$
+
+$$
+r = \frac{\sqrt2\,a}{4} = \frac{1.4142\times361.5}{4} = 127.8\ \text{pm}
+$$
+
+**Check.** Tabulated density: 8.96 g/cm³ ✓.
+
+## Worked example 2: which lattice?
+
+*A metal has density 7.19 g/cm³, molar mass 51.996 g/mol and a cubic cell with $a = 288.4$ pm. Is it bcc or fcc?*
+
+Solve for the number of atoms:
+
+$$
+Z_\text{cell} = \frac{\rho N_Aa^3}{M} = \frac{(7.19)(6.022\times10^{23})(2.884\times10^{-8})^3}{51.996} = 2.00
+$$
+
+Two atoms: **bcc**. The metal is chromium, $r = \sqrt3(288.4)/4 = 124.9$ pm.
+
+**Check.** The result has to be a whole number. That makes this a severe test of the data.
+
+## Common mistakes
+
+- Eight corners as eight atoms.
+- $a = 2r$ for every lattice.
+- Forgetting to cube the conversion pm → cm.
+- Naming $\text{SiO}_2$ a molecular solid because its formula looks like CO₂.
+
+## Recap
+
+Corner 1/8, edge 1/4, face 1/2. sc 1, bcc 2, fcc 4. $\rho = ZM/(N_Aa^3)$. $a = 2r$, $\sqrt3a = 4r$, $\sqrt2a = 4r$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: solids-unit-cells-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: matching
+prompt: |-
+  Match each solid with its kind.
+premises:
+  - id: p1
+    text: |-
+      $\text{KBr}$
+  - id: p2
+    text: |-
+      solid $\text{SO}_2$
+  - id: p3
+    text: |-
+      SiC
+  - id: p4
+    text: |-
+      Ti
+responses:
+  - id: r1
+    text: |-
+      covalent network
+  - id: r2
+    text: |-
+      ionic
+  - id: r3
+    text: |-
+      metallic
+  - id: r4
+    text: |-
+      molecular
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: |-
+  Metal and nonmetal, small molecule, extremely hard, element on the left.
+explanation: |-
+  KBr consists of ions, frozen $\text{SO}_2$ of molecules. Silicon carbide is an abrasive with a network of Si–C bonds, titanium a metal.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  Gold is fcc with $a = 407.8$ pm. Find its density in g/cm³.
+answer: 19.3
+unit: "g/cm³"
+tolerance:
+  relative: 0.01
+hint: |-
+  Four atoms per cell, $a$ in cm.
+explanation: |-
+  $a^3 = (4.078\times10^{-8})^3 = 6.782\times10^{-23}$ cm³. $\rho = 4(196.97)/[(6.022\times10^{23})(6.782\times10^{-23})] = 19.3$ g/cm³.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  Sodium is bcc with $a = 429$ pm. Find its atomic radius in pm.
+answer: 186
+unit: "pm"
+tolerance:
+  relative: 0.01
+hint: |-
+  The atoms touch along the space diagonal.
+explanation: |-
+  $r = \sqrt3(429)/4 = 186$ pm.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  A cell has A at the corners, B in the centres of all faces and C in the body centre. What is the formula?
+options:
+  - id: a
+    text: |-
+      $\text{AB}_3\text{C}$
+    feedback: |-
+      A 8/8 = 1, B 6/2 = 3, C 1.
+  - id: b
+    text: |-
+      ABC
+    feedback: |-
+      Faces give 3, not 1.
+  - id: c
+    text: |-
+      $\text{A}_8\text{B}_6\text{C}$
+    feedback: |-
+      Shared atoms were counted as whole.
+  - id: d
+    text: |-
+      $\text{A}_2\text{B}_3\text{C}$
+    feedback: |-
+      Corners give 1.
+answer: a
+hint: |-
+  Apply the fractions 1/8, 1/2, 1.
+explanation: |-
+  This is the perovskite structure, for instance $\text{CaTiO}_3$ with Ca at the corners, O on the faces and Ti in the centre.
+```
+
+```mcf-question
+id: a5
+type: numeric
+prompt: |-
+  In NaCl the ions touch along the cell edge. With $r(\text{Na}^+) = 102$ pm and $r(\text{Cl}^-) = 181$ pm, find the edge $a$ in pm.
+answer: 566
+unit: "pm"
+tolerance:
+  relative: 0.01
+hint: |-
+  Along one edge: Cl, Na, Cl.
+explanation: |-
+  $a = 2(102+181) = 566$ pm. (Measured: 564 pm.)
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  A white solid melts at 80 °C, does not conduct in any state and dissolves in hexane but not in water. What kind of solid is it?
+options:
+  - id: a
+    text: |-
+      molecular, nonpolar
+    feedback: |-
+      Low melting point and solubility in hexane.
+  - id: b
+    text: |-
+      ionic
+    feedback: |-
+      It would melt high and conduct when molten.
+  - id: c
+    text: |-
+      metallic
+    feedback: |-
+      It would conduct.
+  - id: d
+    text: |-
+      covalent network
+    feedback: |-
+      It would melt very high and dissolve in nothing.
+answer: a
+hint: |-
+  Which force can be overcome at 80 °C?
+explanation: |-
+  Naphthalene is an example: molecules held together only by dispersion.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: solids-unit-cells-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  How many $\text{Ca}^{2+}$ ions are in a unit cell in which $\text{Ca}^{2+}$ occupies all corners and all face centres?
+answer: 4
+tolerance:
+  absolute: 0
+hint: |-
+  1/8 and 1/2.
+explanation: |-
+  $8/8+6/2 = 1+3 = 4$. In fluorite, $\text{CaF}_2$, there are also 8 fluoride ions inside the cell.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  Tungsten is bcc with density 19.25 g/cm³ and $M = 183.84$ g/mol. Find the cell edge in pm.
+answer: 316.5
+unit: "pm"
+tolerance:
+  relative: 0.005
+hint: |-
+  Solve the density formula for $a^3$.
+explanation: |-
+  $a^3 = 2(183.84)/[(6.022\times10^{23})(19.25)] = 3.172\times10^{-23}$ cm³. $a = 3.165\times10^{-8}$ cm $= 316.5$ pm.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  X-rays of 154.2 pm give a first-order reflection ($n = 1$) at $\theta = 22.6$°. Find the distance between the planes, in pm.
+answer: 201
+unit: "pm"
+tolerance:
+  relative: 0.01
+hint: |-
+  $d = n\lambda/(2\sin\theta)$, calculator in degrees.
+explanation: |-
+  $\sin22.6° = 0.3843$. $d = 154.2/0.7686 = 200.6 \approx 201$ pm.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Iron changes at 912 °C from bcc to fcc. If the radius of the atoms stayed the same, what would happen to the density?
+options:
+  - id: a
+    text: |-
+      It would decrease
+    feedback: |-
+      fcc is packed more densely.
+  - id: b
+    text: |-
+      It would stay the same
+    feedback: |-
+      The packing is different.
+  - id: c
+    text: |-
+      It would double, because the cell has 4 atoms instead of 2
+    feedback: |-
+      The cell also becomes larger.
+  - id: d
+    text: |-
+      It would increase
+    feedback: |-
+      74% of the space is filled instead of 68%.
+answer: d
+hint: |-
+  Compare the filled fractions.
+explanation: |-
+  $0.740/0.680 = 1.09$: about 9% denser. (In reality thermal effects change the radius a little.)
+```
+
+:::mcf-end

@@ -1,0 +1,218 @@
+---
+id: area-between-curves
+title: "Area between curves"
+description: "Slice a region vertically or horizontally, find the limits, and handle curves that cross."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: set-up-area
+    statement: "Set up and evaluate the area of a region bounded by curves, choosing dx or dy and splitting at crossings."
+completion:
+  all:
+    - activity: area-notes
+      requirement: viewed
+    - activity: area-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: area-notes
+title: "One slice at a time"
+:::
+
+## The slicing routine
+
+Every application in this chapter uses the same five steps. Learn them here, where the geometry is easy.
+
+1. **Sketch** the region and label the curves.
+2. **Draw one typical thin slice** at a general position $x$ (or $y$) and mark its thickness $dx$ (or $dy$).
+3. **Write what the slice is worth.** Here it is an area, so length times thickness.
+4. **Find where the slices start and stop.** These are the limits.
+5. **Integrate, then check** units, sign and rough size.
+
+For a region with top curve $y=f(x)$ and bottom curve $y=g(x)$, a vertical slice has height $f(x)-g(x)$. This holds even if both curves are below the axis, because the difference of heights is a length. Hence
+
+$$\text{Area}=\int_a^b\bigl(f(x)-g(x)\bigr)\,dx\qquad (f\ge g \text{ on }[a,b]).$$
+
+![Region between the line y equals x plus 2 on top and the parabola y equals x squared below, from x equals minus 1 to 2. One thin vertical slice is marked with height top minus bottom and width dx.](asset:region-between)
+
+## Worked example 1: find the limits yourself
+
+**Problem.** Find the area enclosed by $y=x^2$ and $y=x+2$.
+
+**Plan.** The words "enclosed by" mean that the limits are where the curves meet.
+
+**Solve.** $x^2=x+2$ gives $(x-2)(x+1)=0$, so $x=-1$ and $x=2$. To see which is on top, test a point between them: at $x=0$ the line gives 2 and the parabola gives 0. So
+$$A=\int_{-1}^2(x+2-x^2)\,dx=\left(\frac{x^2}2+2x-\frac{x^3}3\right)\Big|_{-1}^2=\frac{10}3-\left(-\frac76\right)=\frac92 .$$
+
+**Check.** The region fits in a box of width 3 and height 4 (area 12), and the tallest slice has height $2.25$. The area must be below $3(2.25)=6.75$ ✓.
+
+## Curves that cross
+
+If the curves swap places inside the interval, "top minus bottom" changes. The total area is $\int_a^b\lvert f-g\rvert\,dx$: find the crossings, split, and use the right order on each piece. If you skip this, the pieces cancel and your answer is too small.
+
+## Worked example 2: a crossing inside the interval
+
+**Problem.** Find the total area between $y=\sin x$ and $y=\cos x$ for $0\le x\le\frac\pi2$.
+
+**Solve.** They cross where $\tan x=1$, at $x=\frac\pi4$. Cosine is on top before, sine after.
+$$A=\int_0^{\pi/4}(\cos x-\sin x)\,dx+\int_{\pi/4}^{\pi/2}(\sin x-\cos x)\,dx=(\sqrt2-1)+(\sqrt2-1)=2\sqrt2-2\approx0.828 .$$
+
+**Check.** The picture is symmetric about $x=\frac\pi4$, so the two pieces should be equal ✓. Without splitting you would get exactly 0.
+
+## Horizontal slices
+
+Sometimes a vertical slice would have to change its bottom curve halfway along. Then turn the slice. A horizontal slice at height $y$ has length (right curve) − (left curve), with both curves written as $x$ in terms of $y$:
+$$\text{Area}=\int_c^d\bigl(x_{\text{right}}(y)-x_{\text{left}}(y)\bigr)\,dy .$$
+
+## Worked example 3: when $dy$ is better
+
+**Problem.** Find the area enclosed by $x=y^2$ and $x=2y+3$.
+
+**Plan.** The parabola opens to the right. Vertical slices near the left end would run from the lower to the upper branch of the parabola, but farther right from the line to the upper branch. That needs two integrals. A horizontal slice always runs from the parabola to the line.
+
+**Solve.** $y^2=2y+3$ gives $y=-1$ and $y=3$. At $y=0$ the line is at $x=3$ and the parabola at $x=0$, so the line is on the right.
+$$A=\int_{-1}^3(2y+3-y^2)\,dy=\left(y^2+3y-\frac{y^3}3\right)\Big|_{-1}^3=9-\left(-\frac53\right)=\frac{32}3 .$$
+
+**Check.** The longest slice is at $y=1$ with length 4, and the height range is 4, so the area is below 16 ✓.
+
+## What the area can mean
+
+If $f$ and $g$ are rates, the area between them is an accumulated difference. For two velocities it is how much farther one object has gone. For inflow and outflow it is the change in the amount stored. Read the axis units: height unit times width unit.
+
+## Common mistakes
+
+- **Subtracting in the wrong order.** A negative area means top and bottom are swapped.
+- **Assuming one curve is always on top.** Solve $f=g$ and look for solutions *inside* the interval.
+- **Mixing variables:** using $y$-limits with $dx$. The limits always belong to the variable in the differential.
+- **Adding a curve below the axis.** If the bottom curve is negative, subtracting it already makes the slice longer. No extra absolute value is needed.
+
+## Recap
+
+- Vertical slices: $\int(\text{top}-\text{bottom})\,dx$. Horizontal slices: $\int(\text{right}-\text{left})\,dy$.
+- Limits come from intersections. Split at crossings.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: area-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the area enclosed by $y=4x-x^2$ and $y=x$.'
+answer: 4.5
+tolerance: {absolute: 0.01}
+hint: 'They meet at $x=0$ and $x=3$. Test $x=1$ to see which is on top.'
+explanation: 'At $x=1$ the parabola gives 3 and the line 1. $A=\int_0^3(3x-x^2)dx=\frac{27}2-9=4.5$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'The region between $y=\sqrt x$ and $y=\frac x2$ is described by horizontal slices. Which integral gives its area?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^2(y^2-2y)\,dy$', feedback: 'At $y=1$ the line is at $x=2$ and the root curve at $x=1$. The line is on the right, so this is negative.'}
+  - {id: b, text: '$\displaystyle\int_0^4(2y-y^2)\,dy$', feedback: 'The limits must be $y$-values. The curves meet at $(4,2)$, so $y$ stops at 2.'}
+  - {id: c, text: '$\displaystyle\int_0^2(2y-y^2)\,dy$', feedback: 'Correct.'}
+  - {id: d, text: '$\displaystyle\int_0^2\left(\sqrt y-\frac y2\right)dy$', feedback: 'You renamed $x$ as $y$ without solving each equation for $x$.'}
+answer: c
+hint: 'Solve each equation for $x$, then find the $y$-coordinates of the intersections.'
+explanation: '$x=y^2$ and $x=2y$ meet at $y=0$ and $y=2$. The line is on the right between them, so $A=\int_0^2(2y-y^2)dy=\frac43$. Vertical slices give the same: $\int_0^4\left(\sqrt x-\frac x2\right)dx=\frac{16}3-4=\frac43$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the area between $y=e^x$ and $y=e^{-x}$ for $0\le x\le\ln3$, to 3 decimal places.'
+answer: 1.333
+tolerance: {absolute: 0.005}
+hint: 'For $x>0$, $e^x>e^{-x}$.'
+explanation: '$\int_0^{\ln3}(e^x-e^{-x})dx=\left(e^x+e^{-x}\right)\Big|_0^{\ln3}=\left(3+\frac13\right)-2=\frac43$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the total area enclosed by $y=x^3$ and $y=4x$.'
+answer: 8
+tolerance: {absolute: 0.01}
+hint: 'There are three intersection points, so two regions.'
+explanation: 'They meet at $x=-2,0,2$. By symmetry the area is $2\int_0^2(4x-x^3)dx=2(8-4)=8$. A single integral from $-2$ to $2$ gives 0, because the pieces cancel.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Two robots start side by side at $t=0$ and drive the same way. Their speeds are $v_A=6\sqrt t$ and $v_B=2t$ in m/s, with $t$ in seconds. How far ahead is robot A at $t=9$ s, in metres?'
+answer: 27
+unit: m
+tolerance: {absolute: 0.1}
+hint: 'The gap grows at the rate $v_A-v_B$.'
+explanation: 'Gap $=\int_0^9(6\sqrt t-2t)\,dt=\left(4t^{3/2}-t^2\right)\Big|_0^9=108-81=27$ m. The speeds become equal at $t=9$, so this is also the moment when A''s lead is greatest.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'The line $y=mx$ cuts the region between $y=6x-x^2$ and the $x$-axis into two parts of equal area. Find $m$ to 3 decimal places.'
+answer: 1.238
+tolerance: {absolute: 0.005}
+hint: 'The line meets the parabola at $x=0$ and $x=6-m$. The area above the line is $\int_0^{6-m}\left((6-m)x-x^2\right)dx$.'
+explanation: 'The whole area is $\int_0^6(6x-x^2)dx=36$. With $k=6-m$, the area above the line is $\int_0^k(kx-x^2)dx=\frac{k^3}6$. Setting it to 18 gives $k^3=108$, $k=4.762$ and $m=1.238$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: area-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the area bounded by $y=x$, $y=\frac1x$ and $x=3$, to 3 decimal places.'
+answer: 2.901
+tolerance: {absolute: 0.005}
+explanation: 'The curves meet at $x=1$. After that $x>\frac1x$, so $A=\int_1^3\left(x-\frac1x\right)dx=4-\ln3\approx2.901$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find the area enclosed by $x=4-y^2$ and $x=y^2-4$, to 3 decimal places.'
+answer: 21.333
+tolerance: {absolute: 0.05}
+explanation: 'They meet where $y^2=4$. Horizontal slices have length $(4-y^2)-(y^2-4)=8-2y^2$, so $A=\int_{-2}^2(8-2y^2)dy=32-\frac{32}3=\frac{64}3\approx21.333$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Find the total area between $y=\sin x$ and $y=\sin2x$ for $0\le x\le\pi$.'
+answer: 2.5
+tolerance: {absolute: 0.01}
+explanation: '$\sin2x=2\sin x\cos x=\sin x$ inside the interval at $x=\frac\pi3$. First piece: $\int_0^{\pi/3}(\sin2x-\sin x)dx=\frac34-\frac12=\frac14$. Second piece: $\int_{\pi/3}^\pi(\sin x-\sin2x)dx=\frac32+\frac34=\frac94$. Total $\frac52$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'On $[0,5]$ the curves satisfy $f\ge g$ on $[0,2]$ and $g\ge f$ on $[2,5]$. Given $\int_0^2(f-g)\,dx=3$ and $\int_0^5(f-g)\,dx=-4$, what is the total area between the curves?'
+options:
+  - {id: a, text: '4', feedback: 'This is the size of the net integral. The two pieces have partly cancelled in it.'}
+  - {id: b, text: '7', feedback: 'That is the area on $[2,5]$ alone.'}
+  - {id: c, text: '1', feedback: 'This subtracts the numbers without identifying what each one measures.'}
+  - {id: d, text: '10', feedback: 'Correct.'}
+answer: d
+explanation: '$\int_2^5(f-g)dx=-4-3=-7$, so the area on $[2,5]$ is 7. The total is $3+7=10$.'
+```
+
+:::mcf-end

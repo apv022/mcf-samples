@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 282" width="480" height="282" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>A decision tree</title>
+<rect width="480" height="282" fill="#ffffff"/>
+<rect x="8" y="118" width="92" height="50" rx="8" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" /><text x="54" y="139" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Choose</text><text x="54" y="159" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >route</text>
+<line x1="100" y1="130" x2="144.433" y2="75.3134" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="152.0,66.0 139.8,71.5 149.1,79.1" fill="#1a1a1a"/>
+<line x1="100" y1="156" x2="144.574" y2="212.574" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="152.0,222.0 149.3,208.9 139.9,216.3" fill="#1a1a1a"/>
+<ellipse cx="206" cy="64" rx="54" ry="26" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="206" y="70" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Highway</text>
+<line x1="259" y1="58" x2="372.215" y2="36.2627" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="384.0,34.0 371.1,30.4 373.3,42.2" fill="#1a1a1a"/>
+<text x="330" y="26" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >0.7 clear</text>
+<text x="392" y="40" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" >20 min</text>
+<line x1="259" y1="70" x2="372.182" y2="89.92" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="384.0,92.0 373.2,84.0 371.1,95.8" fill="#1a1a1a"/>
+<text x="330" y="112" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >0.3 jam</text>
+<text x="392" y="98" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" >60 min</text>
+<ellipse cx="206" cy="224" rx="54" ry="26" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="206" y="230" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Side roads</text>
+<line x1="259" y1="218" x2="372.215" y2="196.263" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="384.0,194.0 371.1,190.4 373.3,202.2" fill="#1a1a1a"/>
+<text x="330" y="186" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >0.9 clear</text>
+<text x="392" y="200" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" >30 min</text>
+<line x1="259" y1="230" x2="372.182" y2="249.92" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="384.0,252.0 373.2,244.0 371.1,255.8" fill="#1a1a1a"/>
+<text x="330" y="272" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >0.1 jam</text>
+<text x="392" y="258" font-size="18" text-anchor="start" font-weight="bold" fill="#1a1a1a" >40 min</text>
+</svg>

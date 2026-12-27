@@ -1,0 +1,396 @@
+---
+id: orbitals-quantum-numbers
+title: "\"Matter waves, orbitals and quantum numbers\""
+estimated_duration: PT70M
+learning_outcomes:
+  - id: debroglie
+    statement: "Calculate de Broglie wavelengths and explain the meaning of the uncertainty principle."
+  - id: qn
+    statement: "Give and interpret the allowed sets of the four quantum numbers."
+  - id: shapes
+    statement: "Sketch s, p and d orbitals and count their nodes."
+completion:
+  all:
+    - activity: orbitals-quantum-numbers-notes
+      requirement: viewed
+    - activity: orbitals-quantum-numbers-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: orbitals-quantum-numbers-notes
+title: "From orbits to orbitals"
+:::
+
+# From orbits to orbitals
+
+A guitar string fixed at both ends can only vibrate in whole numbers of half waves. Nobody has to forbid the others; they simply cancel themselves. If an electron in an atom were a wave, quantised energies would be equally natural. This idea replaced Bohr's unexplained rule.
+
+## Matter waves
+
+De Broglie (1924) proposed that any particle with momentum $mv$ has a wavelength
+
+$$
+\lambda = \frac h{mv}
+$$
+
+For electrons this was confirmed by diffraction from crystals, and electron microscopes use it. For large objects $\lambda$ is absurdly small: a 60 g tennis ball at 50 m/s has $2\times10^{-34}$ m. Wave behaviour matters only when $\lambda$ is comparable with the space the particle moves in.
+
+## Uncertainty
+
+A wave with a precise wavelength is spread out in space, and a wave packed into a small region mixes many wavelengths. Therefore position and momentum cannot both be sharp:
+
+$$
+\Delta x\,\Delta(mv)\ge\frac h{4\pi}
+$$
+
+This is not clumsiness of the experimenter but a property of waves. A definite orbit, with position *and* velocity known at every instant, does not exist for an electron in an atom.
+
+## Orbitals
+
+Solving Schrödinger's equation for the hydrogen atom gives **wavefunctions** $\psi$, each with a definite energy. $\psi$ itself has no direct meaning, but $\psi^2$ is the **probability density** of finding the electron at a point. A one-electron wavefunction is called an **orbital**. We draw it as the surface that holds, for example, 90% of the probability.
+
+## Quantum numbers
+
+| Name | Symbol | Allowed values | Tells you |
+|---|---|---|---|
+| Principal | $n$ | 1, 2, 3, … | size, and in H the energy |
+| Angular momentum | $\ell$ | 0, 1, …, $n-1$ | shape: s, p, d, f for 0, 1, 2, 3 |
+| Magnetic | $m_\ell$ | $-\ell,\ldots,0,\ldots,+\ell$ | orientation |
+| Spin | $m_s$ | $+\tfrac12$ or $-\tfrac12$ | spin direction of the electron |
+
+$n$ defines the **shell**, $n$ with $\ell$ the **subshell** (such as 3p), and $n,\ell,m_\ell$ one orbital. A subshell has $2\ell+1$ orbitals: 1, 3, 5, 7 for s, p, d, f. A shell has $n^2$ orbitals.
+
+**Pauli exclusion principle:** no two electrons in an atom have the same four quantum numbers. So an orbital holds at most two electrons, with opposite spins, and a shell at most $2n^2$.
+
+## Shapes and nodes
+
+![s orbital: a sphere. Three p orbitals: two lobes each, along z, x and y. Five d orbitals: four with four lobes, and one with two lobes and a ring. Shading shows opposite signs of the wavefunction](asset:orbital-shapes)
+
+A **node** is a surface on which $\psi = 0$. There are
+
+- $n-1$ nodes in total,
+- $\ell$ of them **angular** (planes or cones through the nucleus),
+- $n-\ell-1$ **radial** (spheres).
+
+More nodes mean higher energy, as on the guitar string.
+
+## How far from the nucleus?
+
+$\psi^2$ of a 1s electron is greatest *at* the nucleus. But there is little volume near the nucleus. The **radial distribution** multiplies the density by the area of a sphere of radius $r$ and tells how likely each *distance* is.
+
+![Radial distributions of hydrogen. 1s peaks at one Bohr radius. 2s has a small inner peak and a large outer one near 5.2. 2p peaks at 4](asset:radial-distribution)
+
+For 1s the maximum is exactly at $a_0 = 52.9$ pm, Bohr's radius. In the new picture it is the most probable distance, not an orbit. Note the small inner peak of 2s: a 2s electron spends some time very close to the nucleus, which 2p hardly does. This **penetration** decides the order of energies in the next lesson.
+
+## Worked example 1: electron and ball
+
+*Calculate the wavelength of an electron moving at $2.19\times10^6$ m/s (typical for hydrogen).*
+
+$$
+\lambda = \frac{6.626\times10^{-34}}{(9.109\times10^{-31})(2.19\times10^6)} = 3.32\times10^{-10}\ \text{m} = 332\ \text{pm}
+$$
+
+This equals $2\pi a_0$ (332 pm): exactly one wave fits round Bohr's first orbit. The electron is a wave as large as the atom, so it cannot be treated as a small ball.
+
+## Worked example 2: counting
+
+*(a) How many electrons in an atom can have $n = 4$ and $m_\ell = +1$? (b) How many radial nodes has a 4p orbital?*
+
+**(a)** $\ell$ may be 0, 1, 2, 3. $m_\ell = +1$ exists for $\ell = 1, 2, 3$: three orbitals, six electrons.
+
+**(b)** $n-\ell-1 = 4-1-1 = 2$ radial nodes, plus one angular node. Total 3 $= n-1$.
+
+## Common mistakes
+
+- $\ell = n$: impossible. No 1p, 2d or 3f exist.
+- Reading an orbital picture as a path or as a hard container.
+- Taking the shading of the lobes for charge. It is the sign of $\psi$, which will matter for bonds.
+- Mass in g in de Broglie's formula.
+
+## Recap
+
+$\lambda = h/mv$. $\psi^2$ is a probability density. $\ell<n$, $\lvert m_\ell\rvert\le\ell$, two electrons per orbital. Nodes: $\ell$ angular, $n-\ell-1$ radial.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: orbitals-quantum-numbers-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: q1
+type: multiple_select
+prompt: |-
+  Which sets $(n,\ell,m_\ell,m_s)$ are allowed?
+options:
+  - id: a
+    text: |-
+      $(3,2,-1,+\tfrac12)$
+    feedback: |-
+      A 3d electron.
+  - id: b
+    text: |-
+      $(4,0,0,-\tfrac12)$
+    feedback: |-
+      A 4s electron.
+  - id: c
+    text: |-
+      $(1,0,0,0)$
+    feedback: |-
+      $m_s$ is $+\tfrac12$ or $-\tfrac12$.
+  - id: d
+    text: |-
+      $(2,2,0,+\tfrac12)$
+    feedback: |-
+      $\ell$ must be smaller than $n$.
+  - id: e
+    text: |-
+      $(3,1,-2,+\tfrac12)$
+    feedback: |-
+      $\lvert m_\ell\rvert\le\ell = 1$.
+answer: [a, b]
+scoring: partial
+hint: |-
+  Test $\ell<n$, then $\lvert m_\ell\rvert\le\ell$, then the spin.
+explanation: |-
+  The first two sets pass all three tests. Each other set breaks exactly one rule.
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: |-
+  How many electrons can a 3d subshell hold at most?
+answer: 10
+tolerance:
+  absolute: 0
+hint: |-
+  $2\ell+1$ orbitals with two electrons each.
+explanation: |-
+  $\ell = 2$: five orbitals, 10 electrons.
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: |-
+  How many *radial* nodes does a 3p orbital have?
+answer: 1
+tolerance:
+  absolute: 0
+hint: |-
+  $n-\ell-1$.
+explanation: |-
+  $3-1-1 = 1$ radial node, and also 1 angular node.
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: |-
+  Find the de Broglie wavelength, in pm, of an electron moving at $1.00\times10^7$ m/s. ($m_e = 9.109\times10^{-31}$ kg)
+answer: 72.7
+unit: "pm"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\lambda = h/(mv)$, then convert m to pm.
+explanation: |-
+  $\lambda = 6.626\times10^{-34}/(9.109\times10^{-24}) = 7.27\times10^{-11}$ m $= 72.7$ pm, comparable with distances between atoms. That is why electrons diffract from crystals.
+```
+
+```mcf-question
+id: q5
+type: multiple_choice
+prompt: |-
+  What does the uncertainty principle say about an electron in an atom?
+options:
+  - id: a
+    text: |-
+      Its energy can never be known
+    feedback: |-
+      Orbital energies are sharp.
+  - id: b
+    text: |-
+      It is always at the most probable distance
+    feedback: |-
+      The distribution is wide.
+  - id: c
+    text: |-
+      It cannot have a definite position and a definite momentum at the same time
+    feedback: |-
+      This is why there are no orbits.
+  - id: d
+    text: |-
+      Our instruments are not yet good enough to follow it
+    feedback: |-
+      The limit is in nature, not in the instrument.
+answer: c
+hint: |-
+  A sharp momentum requires a widely spread wave.
+explanation: |-
+  $\Delta x\,\Delta p\ge h/4\pi$. A path would need both to be sharp.
+```
+
+```mcf-question
+id: q6
+type: matching
+prompt: |-
+  Match each orbital with its number of angular and radial nodes.
+premises:
+  - id: p1
+    text: |-
+      1s
+  - id: p2
+    text: |-
+      2s
+  - id: p3
+    text: |-
+      2p
+  - id: p4
+    text: |-
+      4d
+  - id: p5
+    text: |-
+      3s
+responses:
+  - id: r1
+    text: |-
+      0 angular, 2 radial
+  - id: r2
+    text: |-
+      2 angular, 1 radial
+  - id: r3
+    text: |-
+      0 angular, 1 radial
+  - id: r4
+    text: |-
+      1 angular, 0 radial
+  - id: r5
+    text: |-
+      0 angular, 0 radial
+answer:
+  p1: r5
+  p2: r3
+  p3: r4
+  p4: r2
+  p5: r1
+scoring: partial
+reuse_responses: false
+hint: |-
+  Angular: $\ell$. Radial: $n-\ell-1$.
+explanation: |-
+  For 4d: $\ell = 2$ angular and $4-2-1 = 1$ radial. The total is always $n-1$.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: orbitals-quantum-numbers-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  How many orbitals in total belong to the shell $n = 4$?
+answer: 16
+tolerance:
+  absolute: 0
+hint: |-
+  Add 1, 3, 5, ... for each allowed $\ell$.
+explanation: |-
+  $1+3+5+7 = 16 = n^2$.
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: |-
+  How many electrons in one atom can have $n = 3$ and $m_\ell = -1$ at most?
+answer: 4
+tolerance:
+  absolute: 0
+hint: |-
+  Which $\ell$ values allow $m_\ell = -1$?
+explanation: |-
+  $\ell = 1$ and $\ell = 2$: two orbitals, 4 electrons.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  Why is the radial distribution of a 1s electron zero at the nucleus although $\psi^2$ is greatest there?
+options:
+  - id: a
+    text: |-
+      The 1s orbital has a node at the nucleus
+    feedback: |-
+      s orbitals have none there.
+  - id: b
+    text: |-
+      The electron is repelled by the nucleus at short distances
+    feedback: |-
+      It is attracted.
+  - id: c
+    text: |-
+      The uncertainty principle forbids electrons at the nucleus
+    feedback: |-
+      It says nothing about a single point.
+  - id: d
+    text: |-
+      A sphere of radius zero has no area, so the probability for the *distance* $r = 0$ is zero
+    feedback: |-
+      The factor $4\pi r^2$ vanishes.
+answer: d
+hint: |-
+  Density times area.
+explanation: |-
+  $P(r) = 4\pi r^2\psi^2$. Near the nucleus the density is high, but there is hardly any volume at that distance.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  Which quantum number distinguishes $2p_x$, $2p_y$ and $2p_z$?
+options:
+  - id: a
+    text: |-
+      $m_s$
+    feedback: |-
+      It distinguishes two electrons in the same orbital.
+  - id: b
+    text: |-
+      $m_\ell$
+    feedback: |-
+      It fixes the orientation.
+  - id: c
+    text: |-
+      $n$
+    feedback: |-
+      It is 2 for all three.
+  - id: d
+    text: |-
+      $\ell$
+    feedback: |-
+      It is 1 for all three.
+answer: b
+hint: |-
+  Same size, same shape, different direction.
+explanation: |-
+  The three p orbitals of a shell have the same $n$ and $\ell$ and differ in $m_\ell$.
+```
+
+:::mcf-end

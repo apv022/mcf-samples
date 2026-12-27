@@ -1,0 +1,320 @@
+---
+id: current-and-resistance
+title: 'Current, resistance and power'
+description: 'Current and drift speed, current density, resistivity and temperature, Ohm''s law and electric power.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: drift
+    statement: 'Relate current to drift speed and carrier density.'
+  - id: resistance
+    statement: 'Calculate resistance from geometry and material, and the power a component uses.'
+completion:
+  all:
+    - activity: current-and-resistance-notes
+      requirement: viewed
+    - activity: current-and-resistance-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: current-and-resistance-notes
+title: 'Charge on the move'
+:::
+
+# Current, resistance and power
+
+Flip a switch and the lamp lights at once. Yet the electrons in the wire creep along more slowly than a snail. How can both be true? And why does the thin filament glow while the thick wire leading to it stays cool, when the same current goes through both?
+
+## Current
+
+**Current** is the rate at which charge passes through a cross-section:
+
+$$
+I=\frac{dQ}{dt},\qquad 1\ \mathrm A=1\ \mathrm{C/s}.
+$$
+
+Its direction is defined as the way *positive* charge would move. In metals the moving charges are electrons, going the other way. Except in the Hall effect (a later lesson), this makes no difference to any calculation.
+
+![A wire in which electrons drift to the left while the current and the field point to the right.](asset:drift-current)
+
+Say there are $n$ free electrons per cubic metre, drifting at average speed $v_d$ through a wire of cross-section $A$. In time $\Delta t$ all those within a length $v_d\Delta t$ pass, so $\Delta Q=neAv_d\Delta t$ and
+
+$$
+I=neAv_d,\qquad J=\frac IA=nev_d .
+$$
+
+$J$ is the **current density** (A/m²).
+
+## Example 1: the snail in the wire
+
+*A copper wire of diameter 1.00 mm carries 2.00 A. Copper has $n=8.5\times10^{28}\ \mathrm{m^{-3}}$. Find the drift speed.*
+
+**Solve.** $A=\pi(0.500\times10^{-3})^2=7.85\times10^{-7}\ \mathrm{m^2}$, so
+
+$$
+v_d=\frac{I}{neA}=\frac{2.00}{(8.5\times10^{28})(1.60\times10^{-19})(7.85\times10^{-7})}=1.87\times10^{-4}\ \mathrm{m/s}.
+$$
+
+That's 0.19 mm per second, over an hour per metre. **So why does the lamp light at once?** The wire is already full of electrons. Closing the switch sets up a field along the whole wire at nearly the speed of light, and all the electrons start to drift together, like water in a full pipe when you open the tap.
+
+## Resistance and resistivity
+
+In a metal the field pushes the electrons, collisions with the vibrating atoms slow them, and the average drift speed is proportional to the field. So $J\propto E$, and we write
+
+$$
+E=\rho J,
+$$
+
+where $\rho$ is the **resistivity** of the material. For a uniform wire of length $L$, $\Delta V=EL=\rho JL=\rho\dfrac LA I$, so
+
+$$
+\Delta V=IR,\qquad R=\frac{\rho L}{A}.
+$$
+
+$R$ is the **resistance** in ohms, $1\ \Omega=1\ \mathrm{V/A}$. Resistivity belongs to the material, resistance to the object.
+
+| Material (20 °C) | $\rho$ (Ω·m) |
+|---|---|
+| Copper | $1.7\times10^{-8}$ |
+| Aluminium | $2.8\times10^{-8}$ |
+| Tungsten | $5.6\times10^{-8}$ |
+| Nichrome | $1.1\times10^{-6}$ |
+| Glass | $10^{10}$ to $10^{14}$ |
+
+**Ohm's law** is the statement that $R$ is constant, whatever the voltage. It's a property of some materials, not a law of nature. A lamp filament, a diode and your skin don't obey it. $R=\Delta V/I$ still defines a resistance at each voltage.
+
+![Current against voltage. A resistor gives a straight line; a lamp's curve bends over at higher voltage.](asset:iv-graphs)
+
+Metals resist more when hot, because the atoms vibrate more:
+
+$$
+R=R_0\left[1+\alpha(T-T_0)\right],\qquad \alpha\approx4\times10^{-3}\ \mathrm{K^{-1}}\ \text{for many metals}.
+$$
+
+## Power
+
+Charge $dq$ falling through $\Delta V$ loses energy $dq\,\Delta V$, so
+
+$$
+P=I\,\Delta V .
+$$
+
+This holds for any component. For a resistor, all of it becomes heat, and with $\Delta V=IR$
+
+$$
+P=I^2R=\frac{(\Delta V)^2}{R}.
+$$
+
+Do larger resistances give more heat or less? It depends on what's held fixed. With the same *current* (series), more. With the same *voltage* (parallel, household), less. The filament and its lead-in wires are in series, sharing one current, so the filament with the far larger $R$ gets the heat. That settles the opening question.
+
+## Example 2: designing a heater
+
+*A 120 V heater must give 1200 W using nichrome wire of diameter 0.800 mm. How long must the wire be?*
+
+**Plan.** Power gives $R$, and $R=\rho L/A$ gives $L$.
+
+**Solve.** $R=V^2/P=14400/1200=12.0\ \Omega$. $A=\pi(0.400\times10^{-3})^2=5.027\times10^{-7}\ \mathrm{m^2}$. So
+
+$$
+L=\frac{RA}{\rho}=\frac{(12.0)(5.027\times10^{-7})}{1.1\times10^{-6}}=5.48\ \mathrm m .
+$$
+
+**Check.** The current is 10 A. A coil of 5 m of wire in a toaster-sized box is reasonable. In copper you'd need over 350 m.
+
+**Kilowatt-hours.** A utility sells energy, not power: $1\ \mathrm{kWh}=(1000\ \mathrm W)(3600\ \mathrm s)=3.6$ MJ.
+
+## Common mistakes
+
+- **Thinking current is "used up".** The same current that enters a lamp leaves it. Energy is what's delivered.
+- **Using the diameter as the radius** in $A=\pi r^2$: a factor of 4.
+- **"Larger $R$ means more power."** Only at fixed current.
+
+## Recap
+
+$I=dQ/dt=neAv_d$; $R=\rho L/A$; $\Delta V=IR$; $R=R_0[1+\alpha\Delta T]$; $P=IV=I^2R=V^2/R$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: current-and-resistance-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A battery delivers 0.300 A for one hour. How much charge passes, in C?'
+answer: 1080
+unit: 'C'
+tolerance:
+  relative: 0.02
+hint: '$Q=It$ with time in seconds.'
+explanation: '$Q=(0.300)(3600)=1080$ C. A phone battery marked "4000 mAh" can deliver 14 400 C.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the resistance, in Ω, of 20.0 m of copper wire ($\rho=1.70\times10^{-8}\ \Omega$·m) with diameter 1.00 mm?'
+answer: 0.433
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'The radius is 0.500 mm.'
+explanation: '$A=7.854\times10^{-7}\ \mathrm{m^2}$. $R=(1.70\times10^{-8})(20.0)/(7.854\times10^{-7})=0.433\ \Omega$.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A wire is replaced by one of the same material with twice the length and twice the diameter. Its resistance becomes'
+options:
+  - id: a
+    text: 'a quarter as large.'
+    feedback: 'That accounts for the diameter only. The answer combining both is 1/2.'
+  - id: b
+    text: 'the same.'
+    feedback: 'Doubling the diameter multiplies the area by 4, not 2.'
+  - id: c
+    text: 'twice as large.'
+    feedback: 'That accounts for the length only.'
+  - id: d
+    text: 'half as large.'
+    feedback: 'Correct: length gives 2, area gives 1/4.'
+answer: d
+hint: '$R=\rho L/A$ and $A\propto d^2$.'
+explanation: '$R''=\rho(2L)/(4A)=\frac12R$.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A lamp is marked 100 W, 120 V. What is its resistance when lit, in Ω?'
+answer: 144
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$P=V^2/R$.'
+explanation: '$R=V^2/P=(120)^2/100=144\ \Omega$. Cold, it''s more than ten times less, which is why lamps usually burn out at the moment they''re switched on.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A wire of cross-section $4.50\times10^{-6}\ \mathrm{m^2}$ carries 2.00 A. It has $8.50\times10^{28}$ free electrons per m³. What is the drift speed in m/s?'
+answer: 3.27e-5
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$I=neAv_d$.'
+explanation: '$v_d=\dfrac{2.00}{(8.50\times10^{28})(1.60\times10^{-19})(4.50\times10^{-6})}=\dfrac{2.00}{6.12\times10^4}=3.27\times10^{-5}$ m/s.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A tungsten filament has a resistance of $9.50\ \Omega$ at 293 K and $107\ \Omega$ when lit. With $\alpha=4.50\times10^{-3}\ \mathrm{K^{-1}}$ (assumed constant), estimate its temperature in K.'
+answer: 2574
+unit: 'K'
+tolerance:
+  relative: 0.015
+hint: 'Solve $R=R_0[1+\alpha\Delta T]$ for $\Delta T$.'
+explanation: '$107/9.50=11.26$, so $\alpha\Delta T=10.26$ and $\Delta T=2281$ K. $T=293+2281=2574$ K. The linear formula is stretched here, but the result is reasonable for a filament.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A 1500 W heater runs for 3.6 hours. How much energy does it use, in kWh?'
+answer: 5.4
+unit: 'kWh'
+tolerance:
+  relative: 0.02
+hint: 'Power in kW times time in hours.'
+explanation: '$E=(1.5)(3.6)=5.4$ kWh $=1.9\times10^7$ J.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: current-and-resistance-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A $30.0\ \Omega$ resistor carries 200 mA. What is the voltage across it, in V?'
+answer: 6.00
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$V=IR$ with amperes.'
+explanation: '$V=(0.200)(30.0)=6.00$ V.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Two lamps are marked 60 W and 100 W for the same voltage. Which has the **larger resistance** when lit normally?'
+options:
+  - id: a
+    text: 'The 60 W lamp'
+    feedback: 'Correct: at the same voltage $R=V^2/P$.'
+  - id: b
+    text: 'They are equal'
+    feedback: '$V$ is the same but $P$ isn''t.'
+  - id: c
+    text: 'The 100 W lamp'
+    feedback: 'At a fixed voltage more power means more current, so less resistance.'
+  - id: d
+    text: 'It can''t be known without the voltage'
+    feedback: 'The voltage cancels in the ratio $R_{60}/R_{100}=100/60$.'
+answer: a
+hint: 'At fixed voltage use $P=V^2/R$.'
+explanation: '$R=V^2/P$ is larger for smaller $P$.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A resistor connected to 12.0 V uses 7.68 W. What power does it use, in W, when connected to 6.00 V instead?'
+answer: 1.92
+unit: 'W'
+tolerance:
+  relative: 0.02
+hint: '$R$ is unchanged and $P\propto V^2$.'
+explanation: 'Half the voltage gives a quarter of the power: $7.68/4=1.92$ W.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A metal rod 0.500 m long and 4.00 mm in diameter has 1.50 V across it and carries 14.2 A. What is its resistivity, in Ω·m?'
+answer: 2.65e-6
+unit: 'Ω·m'
+tolerance:
+  relative: 0.02
+hint: 'Find $R$ first, then $\rho=RA/L$.'
+explanation: '$R=1.50/14.2=0.1056\ \Omega$. $A=\pi(2.00\times10^{-3})^2=1.257\times10^{-5}\ \mathrm{m^2}$. $\rho=(0.1056)(1.257\times10^{-5})/0.500=2.65\times10^{-6}\ \Omega$·m.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'In a series circuit of a battery and two different lamps, the current through the second lamp compared with the first is'
+options:
+  - id: a
+    text: 'smaller, if the second lamp has a larger resistance.'
+    feedback: 'In series there''s one path, so there''s one current.'
+  - id: b
+    text: 'larger, if the second lamp has a smaller resistance.'
+    feedback: 'In series there''s one path, so there''s one current.'
+  - id: c
+    text: 'smaller, because the first lamp used some of it.'
+    feedback: 'Current isn''t used up. Energy is delivered.'
+  - id: d
+    text: 'the same.'
+    feedback: 'Correct: charge isn''t stored or used up in a lamp.'
+answer: d
+hint: 'Is charge conserved?'
+explanation: 'Charge can''t build up anywhere in a steady circuit, so the same current flows through everything in series.'
+```
+
+:::mcf-end

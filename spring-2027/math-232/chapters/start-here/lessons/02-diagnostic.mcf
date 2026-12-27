@@ -1,0 +1,164 @@
+---
+id: diagnostic
+title: "Prerequisite check and refresher"
+estimated_duration: PT50M
+completion:
+  all:
+    - activity: diagnostic-quiz
+      requirement: attempted
+    - activity: refresher-notes
+      requirement: viewed
+---
+
+:::mcf-activity
+type: assessment
+id: diagnostic-quiz
+title: "Diagnostic: try this before the refresher"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: d1
+type: numeric
+prompt: 'Compute $\dfrac{2}{3}-\dfrac{5}{4}\cdot\dfrac{2}{5}$ as a decimal to 3 places.'
+answer: 0.167
+tolerance: 0.002
+hint: "Multiply before you subtract."
+explanation: |-
+  $\frac54\cdot\frac25=\frac12$, and $\frac23-\frac12=\frac16\approx0.167$. If you missed this, do the **fractions** part of the refresher: row reduction is mostly this.
+```
+
+```mcf-question
+id: d2
+type: multiple_choice
+prompt: 'Simplify $-3(2x-y)+2(x-4y)$.'
+options:
+  - {id: a, text: '$-4x-11y$', feedback: 'You have $-3\cdot(-y)=+3y$, not $-3y$. Review **signs**.'}
+  - {id: b, text: '$-4x-5y$', feedback: 'Right: $-6x+3y+2x-8y$.'}
+  - {id: c, text: '$8x-5y$', feedback: 'The first product is $-6x$, not $+6x$. Review **signs**.'}
+  - {id: d, text: '$-4x+11y$', feedback: 'The second product is $-8y$. Review **signs**.'}
+answer: b
+explanation: '$-6x+3y+2x-8y=-4x-5y$. Elimination multiplies whole equations by negative numbers, so this step appears hundreds of times.'
+```
+
+```mcf-question
+id: d3
+type: numeric
+prompt: 'Solve $3x+2y=4$ and $5x-y=11$. Enter $x$.'
+answer: 2
+tolerance: 0.001
+explanation: |-
+  From the second equation $y=5x-11$. Then $3x+10x-22=4$, so $13x=26$ and $x=2$, $y=-1$. Check: $6-2=4$. If this was slow, review **two equations**.
+```
+
+```mcf-question
+id: d4
+type: numeric
+prompt: 'Enter the larger root of $\lambda^2-4\lambda-12=0$.'
+answer: 6
+tolerance: 0.001
+explanation: |-
+  $\lambda^2-4\lambda-12=(\lambda-6)(\lambda+2)$, so the roots are $6$ and $-2$. Finding eigenvalues means factoring polynomials like this one. Review **quadratics** if needed.
+```
+
+```mcf-question
+id: d5
+type: multiple_choice
+prompt: 'What is $\cos\frac{2\pi}{3}$?'
+options:
+  - {id: a, text: '$\frac12$', feedback: 'That is $\cos\frac{\pi}{3}$. The angle is in quadrant II, where cosine is negative. Review **trigonometry**.'}
+  - {id: b, text: '$-\frac{\sqrt3}{2}$', feedback: 'That is $\cos\frac{5\pi}{6}$. Review **trigonometry**.'}
+  - {id: c, text: '$\frac{\sqrt3}{2}$', feedback: 'That is $\sin\frac{2\pi}{3}$. Review **trigonometry**.'}
+  - {id: d, text: '$-\frac12$', feedback: 'Right.'}
+answer: d
+explanation: 'The reference angle is $\frac{\pi}{3}$ and the angle lies in quadrant II, so $\cos\frac{2\pi}{3}=-\frac12$. Rotation matrices need these values.'
+```
+
+```mcf-question
+id: d6
+type: numeric
+prompt: 'How long is the segment from $(1,-2)$ to $(4,2)$?'
+answer: 5
+tolerance: 0.001
+explanation: 'The differences are $3$ and $4$, so the length is $\sqrt{9+16}=5$. The norm of a vector is this formula in any number of dimensions.'
+```
+
+```mcf-question
+id: d7
+type: multiple_choice
+prompt: 'If $y(t)=3e^{-2t}$, which equation does $y$ satisfy?'
+options:
+  - {id: a, text: "$y'=-6y$", feedback: "$y'=-6e^{-2t}$, but $e^{-2t}=y/3$. Review **exponentials**."}
+  - {id: b, text: "$y'=3y$", feedback: 'The factor 3 is the starting value, not the rate. Review **exponentials**.'}
+  - {id: c, text: "$y'=-2y$", feedback: 'Right.'}
+  - {id: d, text: "$y'=-2ty$", feedback: 'The chain rule brings down the constant $-2$, not $-2t$. Review **exponentials**.'}
+answer: c
+explanation: "$y'=3(-2)e^{-2t}=-2y$. Systems of differential equations in the eigenvalue chapter build on this."
+```
+
+```mcf-question
+id: d8
+type: numeric
+prompt: 'For how many real values of $k$ does $\dfrac{k^2-4}{k-2}=0$ hold?'
+answer: 1
+tolerance: 0.001
+explanation: |-
+  The top is zero at $k=2$ and $k=-2$, but the expression is undefined at $k=2$. Only $k=-2$ works. Problems with a parameter punish dividing by something that might be zero; review **dividing by an expression**.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: refresher-notes
+title: "Compact refresher"
+:::
+
+# The algebra this course leans on
+
+Read the parts the diagnostic pointed to.
+
+## Fractions
+
+To add, use a common denominator: $\frac{2}{3}+\frac{3}{4}=\frac{8}{12}+\frac{9}{12}=\frac{17}{12}$. To multiply, go straight across after cancelling: $\frac{5}{6}\cdot\frac{9}{10}=\frac{1}{2}\cdot\frac{3}{2}=\frac{3}{4}$. In row reduction you can usually delay fractions by swapping a row with a leading 1 to the top.
+
+## Signs
+
+Write the multiple before you add. To compute $R_2-3R_1$ with $R_1=(1,-2,4)$ and $R_2=(3,1,5)$, first write $-3R_1=(-3,6,-12)$, then add: $(0,7,-7)$. Most lost marks in this course are sign slips in this step.
+
+## Two equations
+
+Substitution and elimination both work. Elimination is the one that scales. For $2x+3y=7$ and $x-y=1$: subtract twice the second from the first to get $5y=5$, so $y=1$ and $x=2$. Always substitute back into **both** equations.
+
+## Quadratics
+
+For $\lambda^2+b\lambda+c$, look for two numbers with sum $-b$ and product $c$; those are the roots. Otherwise
+
+$$
+\lambda=\frac{-b\pm\sqrt{b^2-4c}}{2}.
+$$
+
+When $b^2-4c<0$ the roots are complex, which this course uses rather than avoids. For a cubic with integer coefficients, try the divisors of the constant term, then divide out the factor you find. Example: $\lambda^3-6\lambda^2+11\lambda-6$ is zero at $\lambda=1$, and dividing by $\lambda-1$ leaves $\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)$.
+
+## Trigonometry
+
+| $\theta$ | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{4}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ |
+|---|---|---|---|---|---|
+| $\cos\theta$ | $1$ | $\frac{\sqrt3}{2}$ | $\frac{\sqrt2}{2}$ | $\frac12$ | $0$ |
+| $\sin\theta$ | $0$ | $\frac12$ | $\frac{\sqrt2}{2}$ | $\frac{\sqrt3}{2}$ | $1$ |
+
+A point at angle $\theta$ on the unit circle is $(\cos\theta,\sin\theta)$. Signs follow the quadrant. You also need $\cos^2\theta+\sin^2\theta=1$ and the angle-sum formulas, which you will re-derive with matrices.
+
+## Exponentials
+
+$\frac{d}{dt}e^{kt}=ke^{kt}$, so $y=Ce^{kt}$ solves $y'=ky$ with $y(0)=C$. It decays when $k<0$ and grows when $k>0$.
+
+## Dividing by an expression
+
+If $k$ is unknown, "divide by $k-2$" is only allowed when $k\ne2$. Split into cases: do the work for $k\neq2$, then put $k=2$ into the original and look separately.
+
+## Summation notation
+
+$\sum_{i=1}^{n}a_ib_i=a_1b_1+a_2b_2+\dots+a_nb_n$. With two indices, as in $\sum_{k}a_{ik}b_{kj}$, the index being summed ($k$) runs while $i$ and $j$ stay fixed. That is the rule for one entry of a matrix product.
+
+:::mcf-end

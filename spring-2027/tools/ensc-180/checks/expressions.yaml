@@ -1,0 +1,17 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+questions:
+  precedence-a: prompt
+  translate-denominator: 'a=1;b=3;c=4; assert((a+b)/(2*c)==0.5); assert((a+b)/2*c~=0.5); assert(a+b/(2*c)~=0.5)'
+  mod-negative: prompt
+  gaussian: 'x=12;mu=10;s=1.5;printf(''%.10g'',1/(s*sqrt(2*pi))*exp(-(x-mu)^2/(2*s^2)))'
+  stale: prompt
+  precedence-b: prompt
+  fix-floor: prompt
+  find-degree-bug: 'assert(abs(5*sin(30)+4.9402)<1e-3); assert(abs(5*sind(30)-2.5)<1e-12)'
+  parallel: 'R1=6;R2=3;disp(R1*R2/R1+R2)'
+  legal-names: 'assert(all([isvarname(''v_max'') isvarname(''Temp2'') isvarname(''xDot'')])); assert(~any([isvarname(''2ndRun'') isvarname(''peak-load'') isvarname(''end'')]))'

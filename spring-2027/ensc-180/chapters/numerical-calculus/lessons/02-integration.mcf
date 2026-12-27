@@ -1,0 +1,289 @@
+---
+id: integration
+title: Numerical integration
+description: 'Rectangle, trapezoid and Simpson rules, error order, trapz, cumtrapz and integral.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+completion:
+  all:
+  - activity: integration-notes
+    requirement: viewed
+  - activity: integration-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: integration-notes
+title: Areas from numbers
+:::
+
+# Numerical integration
+
+The energy taken from a battery is $\int P\,dt$. You have a power reading every minute, not a formula. And even when there is a formula, as in $\int_0^1e^{-x^2}dx$, there may be no antiderivative in terms of ordinary functions. In both cases you add up thin strips.
+
+## The trapezoidal rule
+
+Join neighbouring points with straight lines. A strip of width $h$ between $y_k$ and $y_{k+1}$ has the area $h\,\frac{y_k+y_{k+1}}2$. With $n$ equal strips:
+$$T_n=h\left(\tfrac12y_0+y_1+\dots+y_{n-1}+\tfrac12y_n\right),\qquad h=\frac{b-a}n.$$
+Every inner point belongs to two strips and counts fully; the ends count half.
+
+![A curve with four trapezoids under it. Between the points the straight tops lie slightly below the curve, which bends downward; the thin gaps are the error.](asset:fig-trapezoid)
+
+The error is
+$$\int_a^bf\,dx-T_n=-\frac{(b-a)h^2}{12}f''(\xi)\quad\text{for some }\xi\text{ in }[a,b].$$
+It is second order. The sign is useful: where the curve bends down ($f''<0$), the trapezoids lie below it and the result is too *small*.
+
+## Simpson's rule
+
+Replace the straight tops with parabolas through three points each. This needs an **even** number $n$ of strips:
+$$S_n=\frac h3\left(y_0+4y_1+2y_2+4y_3+\dots+4y_{n-1}+y_n\right).$$
+The weights are 1, 4, 2, 4, ..., 2, 4, 1. The error is proportional to $h^4$: halve $h$ and it falls by a factor of 16. The rule is exact for polynomials up to degree 3.
+
+## In MATLAB
+
+| Situation | Function |
+|---|---|
+| Sampled data | `trapz(x,y)` |
+| Running integral of sampled data | `cumtrapz(x,y)` |
+| A function you can evaluate anywhere | `integral(f,a,b)` |
+
+`trapz(y)` without `x` assumes a spacing of 1, a frequent source of errors. `integral` chooses its points by itself, puts more where the function changes quickly, and aims for about ten correct digits. The function **must accept arrays**, so write it with dots. Infinite limits are allowed: `integral(@(x) exp(-x.^2),-Inf,Inf)` returns $\sqrt\pi$.
+
+## Worked example 1: all three rules
+
+*State.* Compute $\int_0^2x^3dx$ (exact: 4) with $n=4$ strips using the trapezoidal and the Simpson rule.
+
+*Plan.* $h=0.5$; the values at 0, 0.5, 1, 1.5, 2 are 0, 0.125, 1, 3.375, 8.
+
+*Solve.* Trapezoid: $0.5\,(0+0.125+1+3.375+4)=4.25$. Simpson: $\frac{0.5}{3}(0+4\cdot0.125+2\cdot1+4\cdot3.375+8)=\frac{0.5}{3}\cdot24=4$.
+
+```matlab
+x = linspace(0,2,5);  y = x.^3;  h = x(2)-x(1);
+T = trapz(x,y);
+S = h/3*(y(1) + 4*sum(y(2:2:end-1)) + 2*sum(y(3:2:end-2)) + y(end));
+fprintf('trapezoid %.4f, Simpson %.4f\n', T, S)
+```
+```text
+trapezoid 4.2500, Simpson 4.0000
+```
+
+*Check.* The curve bends upward, so the trapezoids are too large: 4.25 > 4. The error formula gives $\frac{2\cdot0.25}{12}f''$ with $f''=6x$ between 0 and 12, so between 0 and 0.5. It is 0.25. Simpson's rule is exact for a cubic.
+
+Look at the MATLAB indices: `y(2:2:end-1)` are $y_1,y_3,\dots$ (weight 4), because MATLAB counts from 1.
+
+## Worked example 2: from acceleration to distance
+
+*State.* A car's acceleration is logged at `t = [0 1 2 4 6]` s as `a = [3.0 2.6 2.1 1.2 0.4]` m/s². It starts from rest. Find the speed at every logged time and the distance after 6 s.
+
+*Plan.* The spacing is not constant, so no fixed $h$. Integrate twice with `cumtrapz(t,...)`.
+
+*Solve.*
+
+```matlab
+t = [0 1 2 4 6];
+a = [3.0 2.6 2.1 1.2 0.4];
+v = cumtrapz(t, a);
+d = trapz(t, v);
+fprintf('%.2f ', v), fprintf('m/s\n')
+fprintf('distance %.2f m\n', d)
+```
+```text
+0.00 2.80 5.15 8.45 10.05 m/s
+distance 37.48 m
+```
+
+*Check.* The speed gained in the first second is about $2.8\text{ m/s}^2\cdot1$ s. The final speed is reasonable for an average acceleration of 1.7 m/s². The distance must be less than $10.05\cdot6=60$ m and more than half of that, because the speed rises quickly at first. Using `trapz(a)` without `t` would give 7.6, and the program would not complain.
+
+## How do you know the error without the exact answer?
+
+Compute with $n$ and with $2n$ strips and compare. For the trapezoidal rule the error of $T_{2n}$ is about $\frac13|T_{2n}-T_n|$, because the error of $T_n$ is four times that of $T_{2n}$. This is the practical test: *refine until the digits you need stop changing.* The combination $\frac{4T_{2n}-T_n}3$ removes the leading error, and it is Simpson's rule.
+
+## Common mistakes and how to spot them
+
+- **`trapz(y)` for `trapz(x,y)`.** The result is wrong by the factor $1/h$.
+- **`integral(@(x) x^2,0,1)`.** Error: the dots are missing.
+- **`sum(y)*h`.** That is a rectangle rule with one strip too many. With 11 points there are only 10 strips.
+- **Simpson with an odd number of strips.** Count strips, not points: 5 points make 4 strips.
+- **A narrow spike** can be missed by any method that samples. Plot the integrand first.
+
+## Recap
+
+Trapezoid: ends half, inner points full, error $\propto h^2$, too small where the curve bends down. Simpson: 1-4-2-…-4-1 times $h/3$, even $n$, error $\propto h^4$. Data: `trapz(x,y)`, `cumtrapz`. Functions: `integral`. Check by halving $h$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: integration-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: ni-trap
+type: numeric
+prompt: 'Use the trapezoidal rule with 4 strips for $\int_0^4\frac{dx}{1+x}$. Give 4 significant figures.'
+answer: 1.683
+tolerance:
+  absolute: 0.001
+hint: 'Values at 0, 1, 2, 3, 4 are 1, 1/2, 1/3, 1/4, 1/5.'
+explanation: '$1\cdot(0.5+0.5+0.3333+0.25+0.1)=1.683$. The exact value is $\ln5=1.609$. The curve bends upward, so the rule gives too much.'
+```
+
+```mcf-question
+id: ni-simpson
+type: numeric
+prompt: 'Use Simpson''s rule with 4 strips for the same integral, $\int_0^4\frac{dx}{1+x}$. Give 4 significant figures.'
+answer: 1.622
+tolerance:
+  absolute: 0.001
+hint: '$\frac13(1+4\cdot\frac12+2\cdot\frac13+4\cdot\frac14+\frac15)$.'
+explanation: '$\frac13(1+2+0.6667+1+0.2)=\frac{4.8667}{3}=1.622$. The error is 0.013, against 0.074 for the trapezoids.'
+```
+
+```mcf-question
+id: ni-uneven
+type: numeric
+prompt: 'Flow readings of 2.0, 2.6, 3.0 and 1.0 L/min are taken at 0, 2, 5 and 6 min. What volume has passed, by the trapezoidal rule?'
+answer: 15
+unit: L
+tolerance:
+  absolute: 0.01
+hint: 'The strips are 2, 3 and 1 min wide.'
+explanation: '$2\cdot2.3+3\cdot2.8+1\cdot2.0=4.6+8.4+2.0=15.0$ L.'
+```
+
+```mcf-question
+id: ni-richardson
+type: numeric
+prompt: 'Trapezoidal estimates are $T_{10}=2.0700$ and $T_{20}=2.0175$. What does $\frac{4T_{20}-T_{10}}{3}$ give?'
+answer: 2
+tolerance:
+  absolute: 0.0005
+hint: Just insert.
+explanation: '$\frac{8.0700-2.0700}{3}=2.0000$. The remaining error of $T_{20}$ was about $\frac13\cdot0.0525=0.0175$, which matches.'
+```
+
+```mcf-question
+id: ni-integral-error
+type: multiple_choice
+prompt: '`integral(@(x) x*exp(-x), 0, 3)` stops with an error. What is the correct call?'
+options:
+- id: a
+  text: '`integral(@(x) x*exp(-x), [0 3])`'
+  feedback: 'The limits are separate arguments, and the dot is still missing.'
+- id: b
+  text: '`trapz(@(x) x*exp(-x), 0, 3)`'
+  feedback: '`trapz` works on data, not on functions.'
+- id: c
+  text: '`integral(@(x) x.*exp(-x), 0, 3)`'
+  feedback: 'Correct: `integral` passes arrays of points.'
+- id: d
+  text: '`integral(x*exp(-x), 0, 3)`'
+  feedback: The first argument must be a function handle.
+answer: c
+hint: 'What size is `x` when `integral` calls your function?'
+explanation: 'With an array `x`, `x*exp(-x)` is an invalid matrix product. The value is $1-4e^{-3}=0.8009$.'
+```
+
+```mcf-question
+id: ni-order
+type: numeric
+prompt: 'Simpson''s rule with 8 strips has the error $3.2\times10^{-6}$. About what error do you expect with 16 strips?'
+answer: 2.0e-07
+tolerance:
+  relative: 0.02
+hint: Fourth order.
+explanation: '$3.2\times10^{-6}/2^4=2.0\times10^{-7}=0.0000002$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: integration-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: ni-cumtrapz
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  q = cumtrapz([0 1 3], [4 6 2]);
+  disp(q(end))
+  ```
+answer: 13
+tolerance:
+  absolute: 0.0001
+hint: 'Two strips, of widths 1 and 2.'
+explanation: '$\frac{4+6}2\cdot1+\frac{6+2}2\cdot2=5+8=13$.'
+````
+
+```mcf-question
+id: ni-sign
+type: multiple_choice
+prompt: 'On an interval $f''''>0$ everywhere. How does the trapezoidal estimate compare with the exact integral?'
+options:
+- id: a
+  text: 'It depends on whether $f$ is positive'
+  feedback: 'The bending decides, not the sign of $f$.'
+- id: b
+  text: Too large
+  feedback: 'Correct: the chords lie above the curve.'
+- id: c
+  text: Too small
+  feedback: 'That is the case for $f''''<0$.'
+- id: d
+  text: Exact
+  feedback: Only for straight lines.
+answer: b
+hint: Sketch a parabola that opens upward and one chord.
+explanation: 'For a curve that bends upward each chord lies above the curve, so every strip is overestimated.'
+```
+
+```mcf-question
+id: ni-missing-dx
+type: numeric
+prompt: '`y` holds samples of a power in watts taken every 0.2 s. A student reports `trapz(y) = 850` as the energy in joules. What is the correct energy?'
+answer: 170
+unit: J
+tolerance:
+  absolute: 0.01
+hint: '`trapz(y)` assumes a spacing of 1.'
+explanation: 'The spacing is 0.2 s, so the energy is $0.2\cdot850=170$ J. Correct code: `0.2*trapz(y)` or `trapz(t,y)`.'
+```
+
+```mcf-question
+id: ni-simpson-code
+type: ordering
+prompt: 'Order the lines of a function that applies Simpson''s rule with `n` strips.'
+items:
+- id: a
+  text: '`end`'
+- id: b
+  text: '`y = f(a + (0:n)*h);`'
+- id: c
+  text: '`if mod(n,2) ~= 0, error(''n must be even''), end`'
+- id: d
+  text: '`function S = simpson(f, a, b, n)`'
+- id: e
+  text: '`S = h/3*(y(1) + 4*sum(y(2:2:n)) + 2*sum(y(3:2:n-1)) + y(n+1));`'
+- id: f
+  text: '`h = (b - a)/n;`'
+answer: [d, c, f, b, e, a]
+scoring: partial
+hint: 'Check the input, then the step, the values, the weighted sum.'
+explanation: '`y` has `n+1` elements. Positions 2, 4, ..., n have weight 4 and positions 3, 5, ..., n−1 weight 2. A test: for $x^3$ on $[0,2]$ it must return exactly 4.'
+```
+
+:::mcf-end

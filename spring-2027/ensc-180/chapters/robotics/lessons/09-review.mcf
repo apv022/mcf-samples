@@ -1,0 +1,196 @@
+---
+id: robotics-review
+title: 'Chapter review: robotics'
+description: 'Mixed problems on frames, arms and mobile robots.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+---
+
+:::mcf-activity
+type: practice
+id: robotics-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: rr-frame
+type: numeric
+prompt: 'A drone at (10, 4) m faces 180° (to the left). It sees a mast at (6, −2) in its own frame ($x$ ahead, $y$ to the left). What is the mast''s $y$ coordinate in the room?'
+answer: 6
+unit: m
+tolerance:
+  absolute: 0.0005
+hint: '$R(180°)=-I$.'
+explanation: '$(-6,2)+(10,4)=(4,6)$.'
+```
+
+```mcf-question
+id: rr-det
+type: numeric
+prompt: 'What is the determinant of $\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}$?'
+answer: 1
+tolerance:
+  absolute: 0.0001
+hint: Is this a rotation?
+explanation: '$0.36+0.64=1$. It is the rotation by $\operatorname{atan2}(0.8,0.6)=53.1°$.'
+```
+
+```mcf-question
+id: rr-fk
+type: numeric
+prompt: '$L_1=0.5$ m, $L_2=0.5$ m, $\theta_1=45^\circ$, $\theta_2=90^\circ$. How far is the tip from the shoulder? Give 3 significant figures.'
+answer: 0.707
+unit: m
+tolerance:
+  relative: 0.004
+hint: 'The distance depends only on $\theta_2$.'
+explanation: '$r^2=0.25+0.25+0.5\cos90°=0.5$, so $r=0.707$ m. (The tip is at $(0,\,0.707)$.)'
+```
+
+```mcf-question
+id: rr-ik-count
+type: multiple_choice
+prompt: 'An arm with $L_1=0.6$ m and $L_2=0.3$ m must reach (0.9, 0). How many joint solutions are there (angles within one turn)?'
+options:
+- id: a
+  text: Exactly one
+  feedback: 'Correct: the arm is fully stretched and both elbow solutions coincide.'
+- id: b
+  text: None
+  feedback: '$r=0.9=L_1+L_2$ is just reachable.'
+- id: c
+  text: Infinitely many
+  feedback: 'This would happen for $r=0$ with equal links.'
+- id: d
+  text: Two
+  feedback: That is the case inside the ring of reach.
+answer: a
+hint: 'Compare $r$ with $L_1+L_2$.'
+explanation: '$\cos\theta_2=1$, so $\theta_2=0$ is the only solution. It is also a singular position.'
+```
+
+```mcf-question
+id: rr-speeds
+type: numeric
+prompt: 'A robot with the wheel distance 0.5 m drives with $v=1.0$ m/s and $\omega=-0.4$ rad/s (to the right). What is $v_L$?'
+answer: 1.1
+unit: m/s
+tolerance:
+  absolute: 0.001
+hint: '$v_L=v-\frac b2\omega$.'
+explanation: '$1.0+0.25\cdot0.4=1.1$ m/s. In a right curve the left wheel is on the outside and runs faster.'
+```
+
+```mcf-question
+id: rr-odo-two
+type: numeric
+prompt: 'Odometry with $b=0.4$ m: from (0, 0, 0°) the robot drives $\Delta s_L=\Delta s_R=1$ m, turns on the spot with $\Delta s_L=-0.314159$ and $\Delta s_R=0.314159$ m, and drives 2 m straight. What is its $y$ coordinate?'
+answer: 2
+unit: m
+tolerance:
+  absolute: 0.001
+hint: 'Compute the turn: $\Delta\theta=\frac{0.628318}{0.4}$.'
+explanation: '$\Delta\theta=1.5708$ rad $=90°$. So it goes 1 m to the right and 2 m up: (1, 2).'
+```
+
+````mcf-question
+id: rr-order-text
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  R = [0 -1; 1 0];
+  P = [1 2 0; 0 1 3];
+  Q = R*P;
+  disp(Q(1,:))
+  ```
+answer: '0 -1 -3'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'The first row of the result is minus the second row of `P`.'
+explanation: 'Each column $(x,y)$ becomes $(-y,x)$, so the new $x$ values are 0, −1, −3.'
+````
+
+```mcf-question
+id: rr-jac-det
+type: numeric
+prompt: '$L_1=0.5$, $L_2=0.4$ m and $\theta_2=30°$. What is $\det J$ in m²?'
+answer: 0.1
+unit: m²
+tolerance:
+  absolute: 0.0005
+hint: '$L_1L_2\sin\theta_2$.'
+explanation: '$0.2\cdot0.5=0.10$ m².'
+```
+
+```mcf-question
+id: rr-gain
+type: numeric
+prompt: 'A heading controller $\omega=ke$ runs every 50 ms. For which gain $k$ is the simulated heading error exactly zero after one step?'
+answer: 20
+unit: '1/s'
+tolerance:
+  absolute: 0.01
+hint: 'The factor per step is $1-k\Delta t$.'
+explanation: '$1-0.05k=0$ gives $k=20\ \text{s}^{-1}$. In a real robot such a high gain amplifies noise and delays, so one uses much less.'
+```
+
+```mcf-question
+id: rr-pipeline
+type: ordering
+prompt: 'A camera on a moving robot sees an object. Order the steps that give the object''s position on the room map.'
+items:
+- id: a
+  text: Plot it and check it against a known landmark
+- id: b
+  text: Transform the point from the robot frame to the room frame
+- id: c
+  text: 'Get the object''s position in the camera frame'
+- id: d
+  text: Transform it into the robot frame with the fixed mounting pose of the camera
+- id: e
+  text: 'Take the robot''s pose in the room from odometry or a landmark'
+answer: [c, d, e, b, a]
+scoring: partial
+hint: 'From the inside out: camera, robot, room.'
+explanation: 'In matrices: $\mathbf p_{room}=T_{room\leftarrow robot}T_{robot\leftarrow cam}\mathbf p_{cam}$.'
+```
+
+````mcf-question
+id: rr-bug
+type: multiple_choice
+prompt: |-
+  A simulated robot should drive a circle but moves along a straight line in the direction of its first heading. Which line is at fault?
+
+  ```matlab
+  for k = 1:N
+      x = x + v*cos(theta0)*dt;     % line 1
+      y = y + v*sin(theta0)*dt;     % line 2
+      theta = theta + w*dt;         % line 3
+  end
+  ```
+options:
+- id: a
+  text: '`dt` is too large'
+  feedback: 'A large step gives a polygon, not a straight line.'
+- id: b
+  text: Line 3 should come first
+  feedback: The order changes little; the path would still be straight.
+- id: c
+  text: 'Lines 1 and 2 use `theta0`, which never changes, instead of `theta`'
+  feedback: Correct.
+- id: d
+  text: 'Line 3 needs `mod`'
+  feedback: 'Wrapping isn''t needed for the cosine.'
+answer: c
+hint: Which variable in lines 1 and 2 changes during the loop?
+explanation: '`theta` is updated but never used. In MATLAB''s editor such unused values are underlined, a hint worth noticing.'
+````
+
+:::mcf-end

@@ -1,0 +1,182 @@
+---
+id: orthogonality-review
+title: "Chapter review: orthogonality and least squares"
+estimated_duration: PT75M
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Before you start"
+:::
+
+# Mixed review
+
+One idea runs through the whole chapter: **the error is orthogonal to the subspace**. The rest is choosing the cheapest way to use it.
+
+| You have | Use |
+|---|---|
+| An orthogonal basis of $W$ | Sum of one-dimensional projections |
+| Any other basis of $W$ | Gram-Schmidt first, or normal equations with the basis as columns |
+| $W$ with a one-dimensional complement | Project onto $W^\perp$ and subtract |
+| Data and a model linear in its coefficients | Normal equations |
+| A matrix with orthonormal columns | $\operatorname{proj}=UU^{\mathsf T}\mathbf y$ |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: review
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Gram-Schmidt on $(1,1,0)$, $(1,3,2)$ gives $\mathbf v_1=(1,1,0)$ and $\mathbf v_2$. What is the first entry of $\mathbf v_2$?'
+answer: -1
+tolerance: 0.001
+hint: "Subtract twice $\\mathbf v_1$."
+explanation: '$\frac{\mathbf a_2\cdot\mathbf v_1}{\mathbf v_1\cdot\mathbf v_1}=\frac42=2$, so $\mathbf v_2=(1,3,2)-(2,2,0)=(-1,1,2)$.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Find the slope of the least squares line through $(1,2)$, $(2,2)$, $(3,5)$, $(4,7)$.'
+answer: 1.8
+tolerance: 0.01
+hint: "$\\sum t=10$, $\\sum t^2=30$, $\\sum y=16$, $\\sum ty=49$."
+explanation: '$4c+10m=16$, $10c+30m=49$. $R_2-\frac52R_1$: $5m=9$, so $m=1.8$ and $c=-0.5$.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: 'Find the least squares error for $A=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}$, $\mathbf b=(1,2,6)$, to 3 significant figures.'
+answer: 1.73
+tolerance: 0.01
+hint: "$\\hat{\\mathbf x}$ first, then $\\mathbf b-A\\hat{\\mathbf x}$. Or find a normal to the column space."
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, $A^{\mathsf T}\mathbf b=(7,8)$, so $\hat{\mathbf x}=(2,3)$ and the error vector is $(1,2,6)-(2,3,5)=(-1,-1,1)$, of length $\sqrt3\approx1.73$.'
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: 'Find the distance from $(1,2,3,4)$ to the subspace $x_1-x_2+x_3-x_4=0$ of $\mathbb R^4$.'
+answer: 1
+tolerance: 0.005
+hint: "The complement is a line."
+explanation: '$\mathbf n=(1,-1,1,-1)$: $\frac{\lvert1-2+3-4\rvert}{2}=1$.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: '$W$ is spanned by 5 vectors in $\mathbb R^7$, and the matrix with these vectors as rows has rank 3. What is $\dim W^\perp$?'
+answer: 4
+tolerance: 0.001
+hint: "The dimension of $W$ isn't 5."
+explanation: '$\dim W=3$, so $\dim W^\perp=7-3=4$.'
+```
+
+```mcf-question
+id: r6
+type: true_false
+prompt: 'For every matrix $A$, $\operatorname{Nul}(A^{\mathsf T}A)=\operatorname{Nul}A$.'
+answer: true
+hint: "Multiply $A^{\\mathsf T}A\\mathbf x=\\mathbf0$ by $\\mathbf x^{\\mathsf T}$."
+explanation: 'True. If $A\mathbf x=\mathbf0$, then $A^{\mathsf T}A\mathbf x=\mathbf0$. Conversely, $A^{\mathsf T}A\mathbf x=\mathbf0$ gives $0=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=\lVert A\mathbf x\rVert^2$, so $A\mathbf x=\mathbf0$.'
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: '$Q$ is a $3\times3$ orthogonal matrix, $\mathbf x=(1,2,2)$ and $\mathbf y=(0,0,1)$. Find $\lVert Q\mathbf x-Q\mathbf y\rVert$ to 3 significant figures.'
+answer: 2.45
+tolerance: 0.01
+hint: "$Q$ keeps distances."
+explanation: '$\lVert Q(\mathbf x-\mathbf y)\rVert=\lVert(1,2,1)\rVert=\sqrt6\approx2.45$.'
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: 'Let $P$ be the matrix of the orthogonal projection onto $\operatorname{span}\{(1,1,0),(1,-1,1)\}$. Find its $(1,1)$ entry to 3 decimal places.'
+answer: 0.833
+tolerance: 0.003
+hint: "Add two rank-one projections. Are the vectors orthogonal?"
+explanation: 'They are orthogonal. $P=\frac12\mathbf u_1\mathbf u_1^{\mathsf T}+\frac13\mathbf u_2\mathbf u_2^{\mathsf T}$, so the entry is $\frac12+\frac13=\frac56\approx0.833$. As a check, the complement is spanned by $(1,-1,-2)$ and $1-\frac16=\frac56$.'
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: 'In $A=QR$ for $A=\begin{bmatrix}1&2\\0&1\\1&0\end{bmatrix}$, find $r_{22}$ to 3 significant figures.'
+answer: 1.73
+tolerance: 0.01
+hint: "$r_{22}$ is the length of $\\mathbf v_2$ before normalizing."
+explanation: '$\mathbf v_1=(1,0,1)$, $\mathbf v_2=(2,1,0)-\frac22(1,0,1)=(1,1,-1)$, whose length is $\sqrt3\approx1.73$.'
+```
+
+```mcf-question
+id: r10
+type: numeric
+prompt: 'The model $y=ke^{at}$ is fitted by least squares on $\ln y$ to data with $(t,\ln y)=(0,1)$, $(1,2)$, $(2,2)$. Find $a$.'
+answer: 0.5
+tolerance: 0.005
+hint: "$\\ln y=\\ln k+at$ is a line."
+explanation: '$\begin{bmatrix}3&3\\3&5\end{bmatrix}\begin{bmatrix}\ln k\\a\end{bmatrix}=\begin{bmatrix}5\\6\end{bmatrix}$. Subtract: $2a=1$, so $a=0.5$ and $\ln k=\frac{7}{6}$.'
+```
+
+```mcf-question
+id: r11
+type: multiple_select
+prompt: '$P$ is the matrix of the orthogonal projection onto a 2-dimensional subspace of $\mathbb R^5$. Which are true?'
+options:
+  - {id: a, text: '$P^2=P$'}
+  - {id: b, text: '$\operatorname{rank}P=2$'}
+  - {id: c, text: '$P$ is an orthogonal matrix', feedback: 'It shrinks some vectors to $\mathbf0$, so it can''t keep lengths.'}
+  - {id: d, text: 'The trace of $P$ is 2'}
+answer: [a, b, d]
+scoring: partial
+hint: "Find the eigenvalues of $P$ from geometry."
+explanation: 'Projecting twice is the same as once. The range is the subspace, so the rank is 2. The eigenvalues are $1,1,0,0,0$, so the trace is 2. An "orthogonal projection" isn''t an "orthogonal matrix".'
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: 'You fit the constant model $y=c$ to measurements $y_1,\dots,y_n$ by least squares. What is $c$?'
+options:
+  - {id: a, text: 'The median of the $y_i$', feedback: 'The median minimizes the sum of absolute errors, not of squares.'}
+  - {id: b, text: 'The largest $y_i$', feedback: 'Then every other error would be negative, and they wouldn''t add to 0.'}
+  - {id: c, text: 'The mean of the $y_i$', feedback: 'Right.'}
+  - {id: d, text: '$\sqrt{\frac1n\sum y_i^2}$', feedback: 'That is the root mean square.'}
+answer: c
+hint: "$A$ is a single column of ones."
+explanation: '$A^{\mathsf T}A=n$ and $A^{\mathsf T}\mathbf b=\sum y_i$, so $c=\frac1n\sum y_i$: the projection of the data vector onto $(1,\dots,1)$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: proofs
+title: "Write it out"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Let $W$ be a subspace of $\mathbb R^n$ and $\mathbf y\in\mathbb R^n$. Prove that $\lVert\operatorname{proj}_W\mathbf y\rVert\le\lVert\mathbf y\rVert$, and say exactly when equality holds.'
+hint: "Decompose $\\mathbf y$ and use Pythagoras."
+explanation: |-
+  Write $\mathbf y=\hat{\mathbf y}+\mathbf z$ with $\hat{\mathbf y}=\operatorname{proj}_W\mathbf y\in W$ and $\mathbf z\in W^\perp$. These are orthogonal, so $\lVert\mathbf y\rVert^2=\lVert\hat{\mathbf y}\rVert^2+\lVert\mathbf z\rVert^2\ge\lVert\hat{\mathbf y}\rVert^2$. Take square roots. ∎
+
+  Equality holds exactly when $\mathbf z=\mathbf0$, that is when $\mathbf y=\hat{\mathbf y}\in W$. For a one-dimensional $W$ this is the Cauchy-Schwarz inequality.
+```
+
+:::mcf-end

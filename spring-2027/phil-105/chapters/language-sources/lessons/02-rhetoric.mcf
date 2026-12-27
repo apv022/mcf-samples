@@ -1,0 +1,333 @@
+---
+id: rhetoric-loaded-language
+title: 'Rhetoric and loaded language'
+description: 'How word choice, framing, implication and presentation move people without giving reasons, and how to separate the content of a claim from its force.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: identify-devices
+    statement: 'Identify euphemism, dysphemism, weasel words, proof surrogates, innuendo, loaded questions and framing.'
+  - id: neutral-restatement
+    statement: 'Restate loaded prose in neutral language that both sides could accept.'
+completion:
+  all:
+    - activity: rhetoric-loaded-language-notes
+      requirement: viewed
+    - activity: rhetoric-loaded-language-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: rhetoric-loaded-language-notes
+title: 'Persuasion without reasons'
+:::
+
+# Same facts, two reports
+
+> **Report A.** Developer's scheme will bulldoze beloved green space for luxury towers.
+>
+> **Report B.** Proposal would replace vacant lot with 200 homes.
+
+Suppose that both are about the same site: an unbuilt lot where some neighbours walk their dogs, and a plan for 200 apartments sold at market prices. Nothing in either is flatly false. Yet you can predict which reader will sign which petition. The work is being done by *scheme*, *bulldoze*, *beloved*, *luxury*, and on the other side by *vacant* and *homes*.
+
+**Rhetoric** is the use of language to persuade. It isn't a bad thing in itself. A good argument can also be moving. Trouble begins when the feeling **replaces** a reason, or hides the lack of one.
+
+A word has a **cognitive** content (what it says about the world) and an **emotive** force (the attitude it carries). *Slim*, *thin* and *scrawny* may describe the same person.
+
+## Devices to know
+
+| Device | What it does | Example |
+|---|---|---|
+| **Euphemism** | Makes something sound better | "rightsizing" for firing people |
+| **Dysphemism** | Makes something sound worse | "pencil-pusher" for office worker |
+| **Weasel words** | Empty a claim while keeping its sound | "*up to* 50% off", "*may* help" |
+| **Downplayers** | Shrink something without a reason | "so-called expert", scare quotes, "mere" |
+| **Proof surrogates** | Hint at evidence without giving any | "Studies show", "Everybody knows" |
+| **Innuendo** | Suggests a claim without asserting it | "I'm not saying he was drunk. I'm saying he was at the party." |
+| **Loaded question** | Assumes something not granted | "When did you stop cheating?" |
+| **Hyperbole** | Exaggerates | "This is the worst policy in history." |
+
+**Weasel words** deserve care, because honest speakers also use *may* and *some*. "This drug may cause drowsiness" is informative: it warns of a possibility. "This cream may reduce wrinkles" is on a box to make you think that it *does*. Ask what the sentence would commit the speaker to if you took it literally. "Up to 50% off" is true if one item is half price and everything else is full price. In fact it is true if nothing is more than 50% off.
+
+A **proof surrogate** isn't the same as a citation. "A 2024 survey of 3000 tenants by the housing agency found..." can be checked. "Research has shown..." can't, until somebody says which research.
+
+## Framing
+
+The same information can be put as a gain or as a loss. "95% of patients survive the operation" and "5% of patients die" state the same fact, and people respond differently to the two. The choice of a starting point does it too: a \$5 *discount for cash* and a \$5 *surcharge for cards* may be the same prices.
+
+You can't speak without some frame. The defence is to **restate the claim in the other frame** and see whether your opinion moves. If it does, the frame was doing the work, not the facts.
+
+What gets counted, and what is left out, also frames. "Crime rose by 100 incidents" leaves you to wonder: from what number, in how many people, over how long?
+
+## Neutralizing
+
+To judge a loaded passage:
+
+1. **Replace** each loaded word with a plain one that *both sides* would accept.
+2. **Ask** which reasons are left.
+3. **Rebuild** any reason that the loaded word was hinting at, as an explicit claim, and mark it.
+
+Step 3 is charity again. *Luxury* may be hinting at a real reason ("these homes will be too expensive for people who live here"), and that deserves an answer. Cutting it out as mere rhetoric would be unfair.
+
+Neutral doesn't mean bland. If a company knowingly sold a dangerous toy, "sold a dangerous toy" is accurate and damning at once. Strong words are fine when the facts back them up.
+
+## Worked example 1
+
+> So-called "safety experts" want to force every hard-working cyclist to strap a plastic bucket on their head. Do we really want to live in a nanny state?
+
+**Plan.** Replace, then see what is left.
+
+**Solve.** Neutral version: *Some safety specialists propose requiring cyclists to wear helmets. Such a requirement would limit people's freedom to make their own choices about risks to themselves.* The second sentence rebuilds the hint in "force" and "nanny state". What is left is one real reason, about personal freedom. No evidence is given about injuries, enforcement or cycling rates. "So-called" and the scare quotes attack the specialists without giving any reason to doubt them.
+
+**Check.** Would a supporter of the rule accept the neutral version as a fair statement of the opposing view? Yes. That is the test of step 1.
+
+## Worked example 2
+
+> A tutoring firm's ad: "Studies show that students can improve by up to two letter grades. Isn't your future worth it?"
+
+**Plan.** Take it literally and list what it commits the firm to.
+
+**Solve.** "Studies show": no study is named (proof surrogate). "Can improve": at least one did, or could (weasel). "Up to two letter grades": no one improved by more than two (weasel). It doesn't say what the *typical* student gained, or whether similar students without tutoring gained as much. "Isn't your future worth it?" is a loaded question: a "no" sounds like not caring about your future, when you might just doubt that the tutoring works.
+
+**Check.** Suppose that the average student in the program improved by nothing at all and one improved by two grades. Is the ad's literal claim still true? Yes. So the ad gives almost no information about what you should expect.
+
+## Common mistakes
+
+- **Thinking that spotting rhetoric refutes the claim.** Heated words may sit on top of a sound argument. Strip and check.
+- **Spotting it only on the other side.** Practise on writers you agree with.
+- **Calling every hedge a weasel word.** Scientists say "may" when they mean "may".
+
+## Recap
+
+Separate what is said from how it is meant to make you feel. Neutralize, see what reasons remain, and rebuild those that were only hinted at. Flip the frame and see whether your view flips with it.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: rhetoric-loaded-language-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each phrase to the device it best illustrates.'
+premises:
+  - id: p1
+    text: '"The army *neutralized* the village."'
+  - id: p2
+    text: '"It is widely known that this diet works."'
+  - id: p3
+    text: '"Our lozenge *helps fight* colds."'
+  - id: p4
+    text: '"I won''t say she lied. I''ll just say the numbers changed after she touched them."'
+  - id: p5
+    text: '"Why do you always ignore good advice?"'
+responses:
+  - id: r1
+    text: 'Proof surrogate'
+  - id: r2
+    text: 'Innuendo'
+  - id: r3
+    text: 'Euphemism'
+  - id: r4
+    text: 'Loaded question'
+  - id: r5
+    text: 'Weasel words'
+answer:
+  p1: r3
+  p2: r1
+  p3: r5
+  p4: r2
+  p5: r4
+scoring: partial
+reuse_responses: false
+hint: 'Which one softens, which hints at evidence, which hints at guilt, which takes something for granted?'
+explanation: |-
+  "Neutralized" covers over killing or destroying. "Widely known" points at evidence that never arrives. "Helps fight" commits the maker to nothing measurable. The third-party hint accuses while denying that it does. The question assumes that you ignore good advice, and always do.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A store advertises "Everything up to 70% off!" Which discovery would make the claim, read literally, **false**?'
+options:
+  - id: a
+    text: 'One item is 80% off.'
+    feedback: 'Right: "up to 70%" sets a ceiling.'
+  - id: b
+    text: 'Only one item is 70% off.'
+    feedback: 'Quite consistent.'
+  - id: c
+    text: 'The average discount is 10%.'
+    feedback: 'Consistent too.'
+  - id: d
+    text: 'Most items are 5% off.'
+    feedback: 'Below the ceiling, so it''s literally consistent.'
+answer: a
+hint: 'What does "up to" rule out?'
+explanation: |-
+  "Up to 70%" says that no discount exceeds 70%. It says nothing about the typical one. Read naturally, it also suggests that at least something is 70% off, but not that much is. The claim that customers *hear*, "big discounts everywhere", is never made.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Which is the best neutral restatement of "Bureaucrats are plotting to strangle small shops with yet more red tape"?'
+options:
+  - id: a
+    text: 'City staff are proposing additional regulations that will protect the public from careless shops.'
+    feedback: 'This swaps one slant for the other.'
+  - id: b
+    text: 'City staff are proposing additional regulations that would add costs for small shops.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Bureaucrats want to add red tape.'
+    feedback: 'Still loaded.'
+  - id: d
+    text: 'City staff are doing their job.'
+    feedback: 'It loses the content.'
+answer: b
+hint: 'Would both a shop owner and a city official accept the wording?'
+explanation: |-
+  "Bureaucrats", "plotting", "strangle" and "red tape" carry the attitude. The content is that staff propose more rules, and that these would be costly for small shops. The last part is a real reason that can be argued about, so it is kept.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  Clinic X says that a treatment "fails in only 10% of cases". Clinic Y says that its treatment "works in 88% of cases". Assuming that every case either works or fails, which has the better record?
+options:
+  - id: a
+    text: 'They can''t be compared, because one reports failures and the other successes'
+    feedback: 'Convert one to the other.'
+  - id: b
+    text: 'Clinic X, at 90% success against 88%'
+    feedback: 'Right.'
+  - id: c
+    text: 'Clinic Y, because it reports success and not failure'
+    feedback: 'That is the frame talking.'
+  - id: d
+    text: 'Clinic Y, at 88% against 10%'
+    feedback: '10% is X''s *failure* rate.'
+answer: b
+hint: 'Put both in the same frame.'
+explanation: |-
+  Failing in 10% means working in $100\% - 10\% = 90\%$. So X has 90% against Y's 88%. The gap is small, and before choosing you would want to know the number and kind of patients at each.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'In which of these is the hedging word doing honest work rather than weaselling? Choose all that apply.'
+options:
+  - id: a
+    text: 'An ad: "Our bracelet may restore your body''s natural balance."'
+  - id: b
+    text: 'A label: "Contains ingredients that some say promote focus."'
+  - id: c
+    text: 'A paper: "The effect may be due to age; we didn''t measure it."'
+  - id: d
+    text: 'A pharmacist: "This may make you drowsy, so don''t drive until you know how you react."'
+answer: [c, d]
+scoring: partial
+hint: 'Does the hedge give you information, or does it let a claim be suggested without being made?'
+explanation: |-
+  The pharmacist's "may" warns of a real possibility and says what to do about it. The paper's marks a limit of the study. The bracelet ad suggests an effect it won't assert, and "natural balance" is undefined. "Some say" passes the claim to nobody in particular.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: rhetoric-loaded-language-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"Have you told your parents yet that you wasted the money?" What makes this a **loaded** question?'
+options:
+  - id: a
+    text: 'It uses emotional language.'
+    feedback: 'Mostly plain words. "Wasted" is where the assumption hides.'
+  - id: b
+    text: 'It can be answered "yes" or "no".'
+    feedback: 'So can "Is it raining?" The trouble is that both answers accept the assumption.'
+  - id: c
+    text: 'It is about a sensitive subject.'
+    feedback: 'A question may be sensitive and fair.'
+  - id: d
+    text: 'It takes it for granted that you wasted the money.'
+    feedback: 'Right.'
+answer: d
+hint: 'What have you admitted if you answer "no"?'
+explanation: 'Either answer concedes that the money was wasted. The proper reply is to question the assumption: "I didn''t waste it. Here is what I spent it on."'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  A blog writes: "The minister's 'plan' for the ferry is a joke. It has no budget line, and the terminal it depends on was closed in March." After neutralizing, what is left?
+options:
+  - id: a
+    text: 'Two checkable reasons for doubting the plan: no budget, and a closed terminal.'
+    feedback: 'Right.'
+  - id: b
+    text: 'A proof that the plan will fail.'
+    feedback: 'Good reasons for doubt, but the money and the terminal could still be provided.'
+  - id: c
+    text: 'Nothing, as the post is only mockery.'
+    feedback: 'The second sentence contains real reasons.'
+  - id: d
+    text: 'The claim that the plan is a joke, which is a reason.'
+    feedback: 'That''s a verdict in loaded words, not a reason.'
+answer: a
+hint: 'Separate the mocking sentence from the informative one.'
+explanation: |-
+  Scare quotes and "a joke" are rhetoric. "No budget line" and "the terminal was closed" are claims that can be checked, and they support doubt about the plan. Finding rhetoric in a passage doesn't mean there is no argument in it.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  "Nine out of ten dentists recommend our toothpaste." The dentists were asked to tick every brand they would be willing to recommend. Which description is best?
+options:
+  - id: a
+    text: 'Literally true and misleading: it suggests that they prefer this brand to others.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Fine, because the figure is accurate.'
+    feedback: 'Accuracy isn''t the whole of honesty.'
+  - id: c
+    text: 'False, because dentists can''t recommend several brands.'
+    feedback: 'They can.'
+  - id: d
+    text: 'A euphemism.'
+    feedback: 'Nothing unpleasant is being softened.'
+answer: a
+hint: 'Could nine out of ten also have ticked every rival brand?'
+explanation: |-
+  With "tick all that apply", every brand might get nine out of ten. Readers hear "nine out of ten prefer it". The impression goes beyond what was measured, and the question asked is the missing piece of information.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: if a passage is full of loaded language, its conclusion is not supported by any good reason.'
+answer: false
+hint: 'Think of the ferry post.'
+explanation: |-
+  False. Loaded language and good reasons can go together. The method is to strip the loading and then judge the reasons that remain. Throwing the whole thing out is an error in the other direction.
+```
+
+:::mcf-end

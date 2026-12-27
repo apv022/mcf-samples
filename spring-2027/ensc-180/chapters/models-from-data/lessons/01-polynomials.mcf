@@ -1,0 +1,300 @@
+---
+id: polynomials
+title: Polynomials in MATLAB
+description: 'Coefficient vectors, polyval, roots, conv, and derivatives and integrals of polynomials.'
+estimated_duration: PT45M
+learning_outcomes:
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+completion:
+  all:
+  - activity: polynomials-notes
+    requirement: viewed
+  - activity: polynomials-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: polynomials-notes
+title: Polynomials as vectors
+:::
+
+# Polynomials in MATLAB
+
+Sensor calibration curves, projectile paths, filter designs and the pieces of a smooth curve through data are all polynomials. MATLAB has no polynomial type. It uses a plain row vector of coefficients and a small set of functions.
+
+## The convention
+
+$$p(x)=c_1x^n+c_2x^{n-1}+\cdots+c_nx+c_{n+1}$$
+
+The coefficients are stored from the **highest power down to the constant**. A vector of length $n+1$ is a polynomial of degree $n$. Missing powers need a **zero**: $2x^3-5x+7$ is `[2 0 -5 7]`. With `[2 -5 7]` you would have $2x^2-5x+7$, and no error message.
+
+| Task | Function |
+|---|---|
+| Value at `x` (any array) | `polyval(p,x)` |
+| All roots | `roots(p)` |
+| Polynomial with given roots | `poly(r)` |
+| Product | `conv(p,q)` |
+| Division | `[q,r] = deconv(p,d)` |
+| Derivative, antiderivative | `polyder(p)`, `polyint(p)` |
+
+```matlab
+p = [2 0 -5 7];
+fprintf('%g ', polyval(p, [0 1 2])), fprintf('\n')
+fprintf('%g ', polyder(p)), fprintf('\n')
+fprintf('%g ', conv([1 -1],[1 3])), fprintf('\n')
+```
+```text
+7 4 13
+6 0 -5
+1 2 -3
+```
+
+The last line says $(x-1)(x+3)=x^2+2x-3$.
+
+## Why polynomial multiplication is called `conv`
+
+Multiply $(1+2x+3x^2)(4+5x)$ by hand: the coefficient of $x^k$ collects every product $a_ib_j$ with $i+j=k$:
+$$c_k=\sum_i a_i\,b_{k-i}.$$
+That sum is a **convolution**. The same formula describes a digital filter, and in the signals chapter you will use the same function `conv` on sound.
+
+The degree of the product is the sum of the degrees. So the result has `numel(p)+numel(q)-1` coefficients. To *add* polynomials of different length, pad the shorter one with zeros **in front**: $x^2+3$ plus $2x$ is `[1 0 3] + [0 2 0]`.
+
+## Horner's method
+
+How should you evaluate $2x^3-6x^2+2x-1$? Term by term it takes many multiplications for the powers. Rewrite it as nested brackets:
+$$((2x-6)x+2)x-1.$$
+Only three multiplications remain, and there are fewer rounding errors. `polyval` does this. As a loop:
+
+```matlab
+p = [2 -6 2 -1];  x = 3;
+y = p(1);
+for k = 2:numel(p)
+    y = y*x + p(k);
+end
+disp([y, polyval(p,x)])
+```
+```text
+5 5
+```
+
+By hand at $x=3$: $2\to2\cdot3-6=0\to0\cdot3+2=2\to2\cdot3-1=5$.
+
+## Roots
+
+`roots(p)` returns all $n$ roots, complex ones included, with small rounding errors. Real roots may appear with a tiny imaginary part. Select what makes physical sense: real, positive, in range.
+
+## Worked example 1: when does the ball land?
+
+*State.* A ball's height is $y=1.5+12t-4.905t^2$ (m, s). When does it land, and how high does it go?
+
+*Plan.* Write the coefficients in descending order. The landing time is the positive root. The peak is where the derivative is zero.
+
+*Solve.*
+
+```matlab
+p = [-4.905 12 1.5];
+r = roots(p);
+tLand = r(r > 0);
+tTop = roots(polyder(p));
+fprintf('lands at %.3f s, top %.3f m at %.3f s\n', tLand, polyval(p,tTop), tTop)
+```
+```text
+lands at 2.566 s, top 8.839 m at 1.223 s
+```
+
+*Check.* `polyval(p,tLand)` must be 0. By hand, $t_{top}=12/9.81=1.223$ s. The landing time is a bit more than twice this, as it must be for a launch from above the ground. The negative root, −0.119 s, is when the ball *would have* left ground level. It is mathematics without physical meaning here.
+
+## Worked example 2: the best box
+
+*State.* Squares of side $x$ are cut from the corners of a 30 cm × 20 cm sheet, and the sides are folded up. Which $x$ gives the largest volume?
+
+*Plan.* $V(x)=x(30-2x)(20-2x)$. Build it with `conv`, differentiate, find the roots, and keep the one with $0<x<10$.
+
+*Solve.*
+
+```matlab
+V = conv([1 0], conv([-2 30], [-2 20]));
+xc = roots(polyder(V));
+x = xc(xc > 0 & xc < 10);
+fprintf('V = %gx^3 %+gx^2 %+gx %+g\n', V)
+fprintf('x = %.3f cm, volume %.1f cm^3\n', x, polyval(V,x))
+```
+```text
+V = 4x^3 -100x^2 +600x +0
+x = 3.924 cm, volume 1056.3 cm^3
+```
+
+*Check.* The volume is 0 at $x=0$ and $x=10$ and positive between, so the single critical point there is a maximum. Try a neighbour: $V(4)=4\cdot22\cdot12=1056.0$, slightly less. The other root, 12.74 cm, is impossible: the sheet is only 20 cm wide.
+
+## Common mistakes and how to spot them
+
+- **Ascending order.** `polyval([7 -5 0 2],x)` is another polynomial. Test with $x=0$: the value must be the constant term, the *last* coefficient.
+- **Missing zeros.** The degree should be `numel(p)-1`. Check it.
+- **`p(3)` for "p at 3".** That is the third coefficient. Write `polyval(p,3)`.
+- **`p.*q` for a product.** Use `conv`.
+
+## Recap
+
+Highest power first, zeros for missing powers. `polyval`, `roots`, `polyder`, `conv`. Product length = sum of lengths − 1. Always filter roots by what is physically possible.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: polynomials-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: poly-vector
+type: short_answer
+prompt: 'Write the MATLAB coefficient vector of $4x^4-x^2+6x$ in square brackets, with single spaces between the numbers.'
+answer: '[4 0 -1 6 0]'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Degree 4 means five coefficients.
+explanation: 'The coefficients of $x^4,x^3,x^2,x,1$ are 4, 0, −1, 6, 0. Both the missing $x^3$ and the missing constant need zeros.'
+```
+
+````mcf-question
+id: poly-conv
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  c = conv([1 2 3], [2 0 -1]);
+  disp(c(3))
+  ```
+answer: 5
+tolerance:
+  absolute: 0
+hint: '$(x^2+2x+3)(2x^2-1)$: the coefficient of $x^2$.'
+explanation: 'The product is $2x^4+4x^3+(6-1)x^2-2x-3$. The third coefficient belongs to $x^2$ and is 5.'
+````
+
+```mcf-question
+id: poly-roots
+type: numeric
+prompt: 'The deflection of a beam is proportional to $x^3-9x^2+18x$ for $0\le x\le3$. What is the position of the largest deflection? Give 3 significant figures.'
+answer: 1.27
+tolerance:
+  relative: 0.005
+hint: Roots of the derivative inside the interval.
+explanation: '$3x^2-18x+18=0$ gives $x=3\pm\sqrt3$. Only $3-\sqrt3=1.27$ lies in $[0,3]$.'
+```
+
+```mcf-question
+id: poly-horner
+type: numeric
+prompt: 'Evaluate $x^4-3x^3+2x-5$ at $x=4$ with Horner''s method. What is the value?'
+answer: 67
+tolerance:
+  absolute: 0
+hint: 'Don''t forget the zero for $x^2$: coefficients 1, −3, 0, 2, −5.'
+explanation: '$1\to4-3=1\to4+0=4\to16+2=18\to72-5=67$.'
+```
+
+```mcf-question
+id: poly-add
+type: multiple_choice
+prompt: 'How do you compute the sum of $p=x^3+2x$ and $q=5x+1$?'
+options:
+- id: a
+  text: '`[1 0 2 0] + [5 1 0 0]`'
+  feedback: 'Zeros added at the end multiply $q$ by $x^2$.'
+- id: b
+  text: '`[1 0 2 0] + [5 1]`'
+  feedback: 'The sizes 4 and 2 don''t match.'
+- id: c
+  text: '`[1 0 2 0] + [0 0 5 1]`'
+  feedback: 'Correct: the sum is $x^3+7x+1$.'
+- id: d
+  text: '`conv([1 0 2 0],[5 1])`'
+  feedback: That is the product.
+answer: c
+hint: Equal powers must stand in equal positions.
+explanation: 'Pad the shorter polynomial in front. The result is `[1 0 7 1]`.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: polynomials-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: poly-degree
+type: numeric
+prompt: '`p` has 6 coefficients and `q` has 4. What is the degree of the polynomial `conv(p,q)` (leading coefficients nonzero)?'
+answer: 8
+tolerance:
+  absolute: 0
+hint: Degree = number of coefficients − 1.
+explanation: 'Degrees 5 and 3 add to 8. The vector has $6+4-1=9$ entries.'
+```
+
+````mcf-question
+id: poly-int
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  p = [6 0 2];
+  q = polyint(p);
+  disp(polyval(q,2) - polyval(q,1))
+  ```
+answer: 16
+tolerance:
+  absolute: 0.0001
+hint: 'This is $\int_1^2(6x^2+2)\,dx$.'
+explanation: '$\left[2x^3+2x\right]_1^2=20-4=16$.'
+````
+
+```mcf-question
+id: poly-index
+type: multiple_choice
+prompt: '`p = [3 -2 1]`. What is `p(2)`?'
+options:
+- id: a
+  text: '`-2`, the second coefficient'
+  feedback: Correct.
+- id: b
+  text: '`1`, the coefficient of $x^0$'
+  feedback: 'That is `p(3)`.'
+- id: c
+  text: '`9`, the value of the polynomial at 2'
+  feedback: 'That is `polyval(p,2)`.'
+- id: d
+  text: 'An error, because `p` is a polynomial'
+  feedback: To MATLAB it is an ordinary vector.
+answer: a
+hint: Round brackets after an array always mean indexing.
+explanation: '$3\cdot4-2\cdot2+1=9$ would need `polyval`. `p(2)` just reads the vector.'
+```
+
+```mcf-question
+id: poly-physical
+type: numeric
+prompt: 'A tank''s volume is $V=\pi h^2(3-h/3)$ m³ for depth $0\le h\le6$. `roots([-pi/3 3*pi 0 -20])` returns 8.75, 1.61 and −1.36 (rounded). What is the depth in metres when the tank holds 20 m³?'
+answer: 1.61
+unit: m
+tolerance:
+  absolute: 0.02
+hint: Which root lies in the allowed range?
+explanation: 'Only 1.61 m lies between 0 and 6 m. Check: $\pi\cdot1.61^2(3-0.537)=20.06\approx20$.'
+```
+
+:::mcf-end

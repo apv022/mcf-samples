@@ -1,0 +1,422 @@
+---
+id: functions
+title: Functions
+description: 'Function files, inputs and outputs, scope, anonymous functions, and default arguments.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+completion:
+  all:
+  - activity: functions-notes
+    requirement: viewed
+  - activity: functions-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: functions-notes
+title: Writing functions
+:::
+
+# Functions
+
+You have computed the area of a circle in four scripts. In one of them you typed `pi*d^2` instead of `pi*d^2/4`. A **function** stores a calculation once, under a name, with stated inputs and outputs. You test it once and then trust it everywhere.
+
+## Anatomy
+
+```matlab
+function A = circle_area(d)
+%CIRCLE_AREA  Area of a circle from its diameter.
+%   A = circle_area(d) returns pi*d^2/4. d may be an array.
+A = pi*d.^2/4;
+end
+```
+
+- `function` starts the definition; `A` is the **output**; `d` is the **input**.
+- The comment under the first line is the help text.
+- The body must assign the output variable. There is no `return value` as in C; whatever `A` holds at the end is returned.
+- Save it in a file with the same name, `circle_area.m`.
+
+Call it as `circle_area(0.1)`. The names in the call need not match: `s = circle_area(pipeDiam)` works.
+
+A script may also contain functions at its end, called **local functions**. (Octave needs functions in a script to be defined *before* the line that calls them. Separate files work the same in both.)
+
+## Several inputs and outputs
+
+```matlab
+function [xmin, xmax, r] = data_range(x)
+%DATA_RANGE  Smallest value, largest value and range.
+xmin = min(x(:));
+xmax = max(x(:));
+r = xmax - xmin;
+end
+```
+
+```matlab
+[lo, hi] = data_range([4 9 1 7])
+[~, ~, r] = data_range([4 9 1 7])
+only = data_range([4 9 1 7])
+```
+```text
+lo = 1 hi = 9
+r = 8
+only = 1
+```
+
+Outputs are matched **by position**. If you ask for fewer, you get the first ones. `~` skips an output.
+
+## Scope: each function has its own workspace
+
+Variables inside a function are **local**. They are created when it is called and vanish when it ends. The function can't see the caller's variables, and changing an input inside does not change the caller's copy.
+
+```matlab
+function y = double_it(x)
+x = 2*x;
+y = x;
+end
+
+x = 5;
+y = double_it(x);
+fprintf('x = %d, y = %d\n', x, y)
+```
+```text
+x = 5, y = 10
+```
+
+This isolation is the point: the only ways in and out are the argument list and the outputs, so you can reason about a function without knowing who calls it. If a function needs a value, pass it in. Avoid `global` variables, which reopen the hole.
+
+## Anonymous functions
+
+A one-line function can be written on the spot:
+
+```matlab
+g = 9.81;
+h = @(t, v0) v0*t - 0.5*g*t.^2;
+disp(h(1, 20))
+g = 0;
+disp(h(1, 20))
+```
+```text
+15.0950
+15.0950
+```
+
+`@(inputs) expression` creates a **function handle**. A handle *captures* the values of other variables (here `g`) at the moment it is created. Changing `g` later has no effect.
+
+Handles let you pass a function to another function. `integral(@(x) x.^2, 0, 1)` hands the integrand to an integrator. To pass an existing function, write `@sin` or `@circle_area`.
+
+## Optional inputs
+
+`nargin` is the number of inputs that were actually given. Use it for defaults:
+
+```matlab
+function F = drag_force(v, A, Cd)
+%DRAG_FORCE  Drag in newtons; Cd is 0.47 (sphere) if omitted.
+if nargin < 3
+    Cd = 0.47;
+end
+rho = 1.225;                 % kg/m^3
+F = 0.5*rho*Cd*A.*v.^2;
+end
+
+fprintf('%.3f %.3f\n', drag_force(10, 0.01), drag_force(10, 0.01, 1.0))
+```
+```text
+0.288 0.613
+```
+
+Newer MATLAB versions also offer an `arguments` block for this. Octave 8 does not have it, so `nargin` is the portable way.
+
+## Worked example 1: resistance of a wire
+
+*State.* Write a function for the resistance of a round wire, $R=\rho\ell/A$, with diameter in millimetres.
+
+*Plan.* Inputs: resistivity (Ω·m), length (m), diameter (mm). Convert inside and document the units. Reuse `circle_area`.
+
+*Solve.*
+
+```matlab
+function R = wire_resistance(rho, len, dmm)
+%WIRE_RESISTANCE  R in ohms. rho in ohm*m, len in m, dmm in mm.
+R = rho*len./circle_area(dmm/1000);
+end
+
+fprintf('%.4f ohm\n', wire_resistance(1.68e-8, 10, 1.0))
+```
+```text
+0.2139 ohm
+```
+
+*Check.* Doubling the length should double $R$, and doubling the diameter should divide it by 4. The test `wire_resistance(1.68e-8,10,2)` gives 0.0535, a quarter. Such *scaling tests* need no table of known answers.
+
+## Worked example 2: a function that takes a function
+
+*State.* Write `mean_value(f,a,b)`, the average height of $f$ on $[a,b]$, estimated from 1000 midpoints. Test it on $\sin x$ over $[0,\pi]$, whose exact average is $2/\pi$.
+
+*Plan.* The midpoints are $a+(k-\frac12)h$ with $h=(b-a)/n$. Average `f` over them.
+
+*Solve.*
+
+```matlab
+function m = mean_value(f, a, b)
+n = 1000;
+h = (b - a)/n;
+x = a + ((1:n) - 0.5)*h;
+m = mean(f(x));
+end
+
+fprintf('%.6f  exact %.6f\n', mean_value(@sin, 0, pi), 2/pi)
+```
+```text
+0.636620  exact 0.636620
+```
+
+*Check.* The two agree to six decimals. A constant function, `mean_value(@(x) 3*ones(size(x)),0,5)`, must give exactly 3. Note the `ones(size(x))`: `@(x) 3` would return a single number whatever the size of `x`.
+
+## Common mistakes and how to spot them
+
+- **Printing instead of returning.** A function that only calls `fprintf` can't be used in a calculation. Return the value; let the caller print.
+- **Output never assigned.** The message is "Output argument ... not assigned". Often only one branch of an `if` sets it.
+- **File name differs from function name.** MATLAB goes by the file name.
+- **Forgetting the dots.** Your function works for one value and fails for a vector. Test both.
+- **Calling a handle without parentheses.** `h` is the function; `h(2,20)` is its value.
+
+## Recap
+
+`function [out1,out2] = name(in1,in2)` ... `end`. Position decides which argument is which. Workspaces are separate. `@(x) ...` makes a handle and captures current values. Test each function with a scaling test, a known value, and an array input.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: functions-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: fn-trace
+type: numeric
+prompt: |-
+  What does this display? (In MATLAB the function sits at the end of the script.)
+
+  ```matlab
+  a = 2;
+  b = twist(a, 5);
+  disp(10*a + b)
+
+  function a = twist(b, c)
+  a = b*c - c;
+  end
+  ```
+answer: 25
+tolerance:
+  absolute: 0
+hint: 'Inside the function, `b` is 2 and `c` is 5, whatever the caller''s names are.'
+explanation: '`twist(2,5)` returns $2\cdot5-5=5$. The caller''s `a` is still 2, since the function''s `a` is local. $10\cdot2+5=25$.'
+````
+
+````mcf-question
+id: fn-capture
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  k = 3;
+  f = @(x) k*x + 1;
+  k = 10;
+  disp(f(2))
+  ```
+answer: 7
+tolerance:
+  absolute: 0
+hint: 'Which value of `k` did the handle capture?'
+explanation: 'The handle stored `k = 3` when it was created: $3\cdot2+1=7$. Using the new `k` would give 21.'
+````
+
+```mcf-question
+id: fn-outputs
+type: multiple_choice
+prompt: 'A function begins `function [Q, v] = pipe_flow(d, dp)`. You need only the velocity `v`. Which call is right?'
+options:
+- id: a
+  text: '`[v] = pipe_flow(0.05, 2000);`'
+  feedback: 'Same as `v = ...`: you get the first output.'
+- id: b
+  text: '`v = pipe_flow(0.05, 2000);`'
+  feedback: 'This stores the *first* output, `Q`, in a variable called `v`.'
+- id: c
+  text: '`pipe_flow(0.05, 2000).v`'
+  feedback: The outputs are not fields of a structure.
+- id: d
+  text: '`[~, v] = pipe_flow(0.05, 2000);`'
+  feedback: 'Correct: `~` skips the first output.'
+answer: d
+hint: 'Outputs are matched by position, not by name.'
+explanation: 'The variable''s name in the call has no influence. To reach the second output you must ask for two, or skip the first with `~`.'
+```
+
+````mcf-question
+id: fn-scope
+type: multiple_choice
+prompt: |-
+  What happens when this runs in an otherwise empty workspace?
+
+  ```matlab
+  R = 8;
+  disp(ohm(2))
+
+  function v = ohm(i)
+  v = R*i;
+  end
+  ```
+options:
+- id: a
+  text: It displays 16
+  feedback: 'Only if `R` were passed in as an input.'
+- id: b
+  text: It displays 2
+  feedback: 'The product needs a value for `R`.'
+- id: c
+  text: It displays 0
+  feedback: MATLAB does not fill undefined variables with zero.
+- id: d
+  text: 'An error: `R` is undefined inside `ohm`'
+  feedback: 'Correct: functions can''t see the caller''s variables.'
+answer: d
+hint: 'What is in the function''s own workspace?'
+explanation: 'Only `i` exists inside `ohm`. Fix: `function v = ohm(i, R)` and call `ohm(2, R)`.'
+````
+
+```mcf-question
+id: fn-order
+type: ordering
+prompt: Assemble a function that returns the root-mean-square of a vector.
+items:
+- id: a
+  text: '`r = sqrt(mean(s));`'
+- id: b
+  text: '`s = x(:).^2;`'
+- id: c
+  text: '`end`'
+- id: d
+  text: '`%MY_RMS  Root-mean-square of a vector.`'
+- id: e
+  text: '`function r = my_rms(x)`'
+answer: [e, d, b, a, c]
+scoring: partial
+hint: 'Header, help comment, work, output, end.'
+explanation: 'Square first, then average, then take the root. For `[3 4]` the result is $\sqrt{12.5}=3.536$.'
+```
+
+````mcf-question
+id: fn-compose
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  f = @(x) x^2 - 1;
+  g = @(h, x) h(h(x));
+  disp(g(f, 2))
+  ```
+answer: 8
+tolerance:
+  absolute: 0
+hint: '`g` applies its first argument twice.'
+explanation: '$f(2)=3$, then $f(3)=8$.'
+````
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: functions-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: fn-check-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  x = 1; y = 4;
+  [y, x] = mix(x, y);
+  disp(100*x + y)
+
+  function [s, p] = mix(x, y)
+  s = x + y;
+  p = x*y;
+  end
+  ```
+answer: 405
+tolerance:
+  absolute: 0
+hint: 'The first output goes to the caller''s `y`.'
+explanation: '`s = 5` goes to `y` and `p = 4` goes to `x`. $100\cdot4+5=405$.'
+````
+
+```mcf-question
+id: fn-print
+type: multiple_choice
+prompt: 'A teammate''s function computes a stress and ends with `fprintf(''%.1f MPa\n'', s)`, with no output variable. Why is this a problem?'
+options:
+- id: a
+  text: '`fprintf` is not allowed inside functions'
+  feedback: It is allowed.
+- id: b
+  text: 'The value can''t be stored or used in further calculations; it should be returned as an output'
+  feedback: Correct.
+- id: c
+  text: The value is rounded inside the workspace
+  feedback: 'Printing doesn''t change stored values.'
+- id: d
+  text: 'Functions can''t use the unit MPa'
+  feedback: The unit in the text has no effect.
+answer: b
+hint: What would you write to compute a safety factor from the result?
+explanation: '`s = stress(F,A)` fails if no output is declared. Compute and return in the function; print in the script.'
+```
+
+```mcf-question
+id: fn-default
+type: numeric
+prompt: 'With `drag_force` from the notes, what is `drag_force(20, 0.05)` in newtons? Give 3 significant figures. ($\rho=1.225$, default $C_d=0.47$)'
+answer: 5.76
+unit: 'N'
+tolerance:
+  relative: 0.005
+hint: '$\frac12\rho C_dAv^2$ with the default coefficient.'
+explanation: '$0.5\cdot1.225\cdot0.47\cdot0.05\cdot400=5.76$ N.'
+```
+
+```mcf-question
+id: fn-vector
+type: multiple_choice
+prompt: '`f = @(x) x^2 + 1;` works for `f(3)` but not for `f([1 2 3])`. What is the smallest correct fix?'
+options:
+- id: a
+  text: '`f = @(x) x^2 .+ 1;`'
+  feedback: The addition needs no dot; the power does.
+- id: b
+  text: '`f = @(x) sum(x)^2 + 1;`'
+  feedback: 'This gives one number, not three.'
+- id: c
+  text: '`f = @(x) x*x + 1;`'
+  feedback: A 1×3 times a 1×3 is an error.
+- id: d
+  text: '`f = @(x) x.^2 + 1;`'
+  feedback: Correct.
+answer: d
+hint: Which operator is a matrix operator?
+explanation: '`^` on a row vector is an error; `.^` squares each element, and `+ 1` applies to all of them.'
+```
+
+:::mcf-end

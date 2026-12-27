@@ -1,0 +1,7 @@
+id: periodic-ionic
+title: "Periodic trends and ionic bonding"
+description: "Effective nuclear charge, size, ionization, electron affinity, ions and lattice energy."
+lessons:
+  - lessons/01-trends.mcf
+  - lessons/02-ionic.mcf
+  - lessons/03-review.mcf

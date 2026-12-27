@@ -1,0 +1,19 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+- []
+questions:
+  loop-trace: prompt
+  while-trace: prompt
+  nested-count: prompt
+  row-sums-bug: 'A=[1 2;3 4]; s=0; for i=1:2, for j=1:2, s=s+A(i,j); end, r(i)=s; end, assert(isequal(r,[3 10])); for i=1:2, s=0; for j=1:2, s=s+A(i,j); end, r(i)=s; end, assert(isequal(r,[3 7]))'
+  break-trace: prompt
+  while-order: |-
+    assemble
+    assert(n==7)
+  recurrence: prompt
+  column-loop: 'n=0; for x=[5;6;7], n=n+1; end; assert(n==1)'
+  heron-step: 'x=5; for k=1:2, x=.5*(x+20/x); end, printf(''%.10g'',x)'

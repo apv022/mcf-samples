@@ -1,0 +1,358 @@
+---
+id: hybridization
+title: "\"Valence bond theory: hybrid orbitals, sigma and pi bonds\""
+estimated_duration: PT65M
+learning_outcomes:
+  - id: hybrid
+    statement: "Assign hybridization from steric number and name the overlapping orbitals."
+  - id: sigma-pi
+    statement: "Count sigma and pi bonds and explain restricted rotation."
+completion:
+  all:
+    - activity: hybridization-notes
+      requirement: viewed
+    - activity: hybridization-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: hybridization-notes
+title: "Which orbitals make the bond?"
+:::
+
+# Which orbitals make the bond?
+
+VSEPR says that methane is a tetrahedron. But carbon's valence orbitals are a sphere (2s) and three dumbbells at 90° to each other (2p). None of them points to the corner of a tetrahedron. How do orbitals and shapes fit together?
+
+## Overlap
+
+In **valence bond theory** a covalent bond forms when an orbital of one atom **overlaps** with one of another, and two electrons with paired spins share the region of overlap. Better overlap means a stronger bond. In $\text{H}_2$ two 1s orbitals overlap, in HF the 1s of H with a 2p of F.
+
+## Hybrid orbitals
+
+Orbitals are waves, and waves on the same atom can be added. Mixing the 2s with some of the 2p orbitals gives an equal number of **hybrid orbitals** that each have one large lobe:
+
+![sp: two orbitals at 180 degrees, two p orbitals left over. sp2: three at 120 degrees, one p left over. sp3: four at 109.5 degrees, none left](asset:hybrid-orbitals)
+
+| SN | Hybrid | Mixed from | Geometry | p orbitals left |
+|---|---|---|---|---|
+| 2 | sp | s + p | linear | 2 |
+| 3 | sp² | s + 2p | trigonal planar | 1 |
+| 4 | sp³ | s + 3p | tetrahedral | 0 |
+
+Rules: $k$ orbitals in, $k$ orbitals out. Hybrid orbitals hold **σ bonds and lone pairs**. Leftover p orbitals make **π bonds**. The steric number from the Lewis structure therefore gives the hybridization directly.
+
+Hybridization is a *description* that we adapt to the known shape. It is not a process that atoms go through, and it is not the reason for the shape. For SN 5 and 6 older books write sp³d and sp³d². Modern calculations show that d orbitals contribute very little there, but many courses still use the labels. Learn which convention your course expects.
+
+## Sigma and pi
+
+- **σ bond:** overlap *along* the line between the nuclei. The electron density is symmetrical about that line. Every bond contains exactly one σ.
+- **π bond:** *sideways* overlap of two parallel p orbitals. The density lies in two halves, above and below the line. The second and third bonds of a multiple bond are π.
+
+![Ethene. A sigma bond of two sp2 orbitals lies on the line between the carbons, and a pi bond lies above and below the plane](asset:sigma-pi)
+
+Single = 1σ. Double = 1σ + 1π. Triple = 1σ + 2π.
+
+Sideways overlap is weaker, which is why C=C (611) has less than twice the energy of C–C (345).
+
+**No free rotation.** You can turn one half of ethane against the other, since a σ bond is symmetrical about its axis. Turning ethene by 90° would destroy the overlap of the p orbitals and cost about 270 kJ/mol. That is why cis and trans isomers can be kept in separate bottles.
+
+## Worked example 1: every atom of a molecule
+
+*Describe the bonding in propenal, $\text{H}_2\text{C=CH–CH=O}$.*
+
+All three carbons: 3 domains, sp². Oxygen: one bond (double) and 2 lone pairs, SN 3, sp².
+
+**σ bonds:** 4 C–H, 2 C–C, 1 C–O = 7. **π bonds:** C=C and C=O = 2. 
+
+Electrons: $3(4)+4(1)+6 = 22$: 9 bond pairs + 2 lone pairs = 22 ✓. The molecule can be flat, and all p orbitals can then stand parallel.
+
+## Worked example 2: carbon dioxide
+
+*Why are the two π bonds in CO₂ at right angles?*
+
+Carbon: SN 2, sp. Two p orbitals are left, $p_y$ and $p_z$, perpendicular to each other. Each can make a π bond with *one* oxygen: $p_y$ with the left and $p_z$ with the right one. So the planes of the two π bonds are perpendicular.
+
+**Same idea, other molecule.** In allene, $\text{H}_2\text{C=C=CH}_2$, the central carbon is sp as well. The end groups must follow their π bonds, so the two $\text{CH}_2$ groups stand at 90° to each other. The molecule is *not* flat. The Lewis structure alone does not tell you this.
+
+## Common mistakes
+
+- Counting π bonds as domains when you find the hybridization.
+- "The double bond consists of two σ bonds."
+- Assigning hybridization to hydrogen. It uses its 1s orbital.
+- sp³ for the oxygen of a C=O group. It has three domains.
+
+## Recap
+
+SN 2, 3, 4 → sp, sp², sp³. σ along the axis, π from leftover p orbitals. Double bonds do not rotate.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: hybridization-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: matching
+prompt: |-
+  Give the hybridization of the atom named.
+premises:
+  - id: p1
+    text: |-
+      C in $\text{CCl}_4$
+  - id: p2
+    text: |-
+      C in HCN
+  - id: p3
+    text: |-
+      C in $\text{H}_2\text{CO}$
+  - id: p4
+    text: |-
+      N in $\text{NH}_3$
+  - id: p5
+    text: |-
+      B in $\text{BF}_3$
+responses:
+  - id: r1
+    text: |-
+      sp³
+  - id: r2
+    text: |-
+      sp
+  - id: r3
+    text: |-
+      sp²
+answer:
+  p1: r1
+  p2: r2
+  p3: r3
+  p4: r1
+  p5: r3
+scoring: partial
+reuse_responses: true
+hint: |-
+  Count domains, with multiple bonds as one.
+explanation: |-
+  Steric numbers are 4, 2, 3, 4 (with the lone pair) and 3.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  How many σ bonds are in $\text{CH}_3\text{–CH=CH–CH}_3$?
+answer: 11
+tolerance:
+  absolute: 0
+hint: |-
+  One σ for every pair of bonded atoms.
+explanation: |-
+  8 C–H and 3 C–C: 11 σ. There is also 1 π bond.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  How many π bonds are in the ethyne molecule, HC≡CH?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  One of the three pairs is σ.
+explanation: |-
+  A triple bond is 1σ + 2π: 2 π bonds.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  Which orbitals overlap to form the C–H bond in ethyne?
+options:
+  - id: a
+    text: |-
+      C sp and H sp
+    feedback: |-
+      Hydrogen has no p orbital in its valence shell.
+  - id: b
+    text: |-
+      C sp³ and H 1s
+    feedback: |-
+      That is methane or ethane.
+  - id: c
+    text: |-
+      C sp and H 1s
+    feedback: |-
+      Carbon has SN 2.
+  - id: d
+    text: |-
+      C 2p and H 1s
+    feedback: |-
+      The two p orbitals are used for the π bonds.
+answer: c
+hint: |-
+  Steric number of carbon in ethyne?
+explanation: |-
+  Each carbon has two domains: sp. Hydrogen uses 1s.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Why can the groups in 1,2-dichloroethene not rotate freely around the C=C bond?
+options:
+  - id: a
+    text: |-
+      The chlorine atoms attract each other
+    feedback: |-
+      They repel slightly.
+  - id: b
+    text: |-
+      The σ bond prevents every rotation
+    feedback: |-
+      σ bonds alone allow rotation, as in ethane.
+  - id: c
+    text: |-
+      Rotation would end the sideways overlap of the p orbitals and so break the π bond
+    feedback: |-
+      It would cost about 270 kJ/mol.
+  - id: d
+    text: |-
+      The molecule has no lone pairs
+    feedback: |-
+      Chlorine has three on each atom, and they do not matter here.
+answer: c
+hint: |-
+  Which bond is not symmetrical about the axis?
+explanation: |-
+  The p orbitals must be parallel to overlap.
+```
+
+```mcf-question
+id: a6
+type: numeric
+prompt: |-
+  What is the approximate C–C–O angle around the carbon of the COOH group in acetic acid, in degrees?
+answer: 120
+unit: "°"
+tolerance:
+  absolute: 2
+hint: |-
+  How many domains has this carbon?
+explanation: |-
+  Three domains (C, =O, –OH), sp², about 120°.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: hybridization-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  What is the hybridization of the *nitrogen* and of the *oxygen* in the skeleton H₂N–CH=O drawn with one lone pair on N and two on O (use the steric numbers of this structure)?
+options:
+  - id: a
+    text: |-
+      N sp³, O sp³
+    feedback: |-
+      Oxygen has only three domains.
+  - id: b
+    text: |-
+      N sp³, O sp²
+    feedback: |-
+      SN 4 and SN 3.
+  - id: c
+    text: |-
+      N sp², O sp
+    feedback: |-
+      Neither count fits.
+  - id: d
+    text: |-
+      N sp², O sp³
+    feedback: |-
+      Both reversed.
+answer: b
+hint: |-
+  N: three bonds and one pair. O: one double bond and two pairs.
+explanation: |-
+  In this structure N has four domains, O three. (Real amides are flatter at N, because a second resonance structure with C=N matters. This is a limit of using one structure.)
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  How many σ bonds does acrylonitrile, $\text{H}_2\text{C=CH–C≡N}$, have?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Three C–H and every bond of the chain.
+explanation: |-
+  3 C–H + C–C (of C=C) + C–C + C–N = 6 σ bonds. In addition: 1 + 2 = 3 π bonds.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  How many π bonds does acrylonitrile, $\text{H}_2\text{C=CH–C≡N}$, have?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  A double and a triple bond.
+explanation: |-
+  $1+2 = 3$.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Which statement compares σ and π bonds correctly?
+options:
+  - id: a
+    text: |-
+      π bonds are formed by hybrid orbitals
+    feedback: |-
+      They use the unhybridised p orbitals.
+  - id: b
+    text: |-
+      π bonds are usually weaker because sideways overlap is smaller
+    feedback: |-
+      Correct.
+  - id: c
+    text: |-
+      σ bonds exist only between s orbitals
+    feedback: |-
+      Any head-on overlap gives a σ bond.
+  - id: d
+    text: |-
+      A double bond contains two π bonds
+    feedback: |-
+      One σ and one π.
+answer: b
+hint: |-
+  Compare C–C 345 and C=C 611 kJ/mol.
+explanation: |-
+  The second bond adds only 266 kJ/mol, less than the first.
+```
+
+:::mcf-end

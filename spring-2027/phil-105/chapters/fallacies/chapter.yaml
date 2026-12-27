@@ -1,0 +1,8 @@
+id: fallacies
+title: 'Fallacies, with charity'
+description: 'Common patterns of bad reasoning, and how to tell each from the respectable argument it resembles.'
+lessons:
+  - lessons/01-relevance.mcf
+  - lessons/02-presumption.mcf
+  - lessons/03-charity.mcf
+  - lessons/04-fallacies-review.mcf

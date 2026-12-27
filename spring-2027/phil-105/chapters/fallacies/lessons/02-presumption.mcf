@@ -1,0 +1,376 @@
+---
+id: fallacies-presumption
+title: 'Fallacies of presumption and weak induction'
+description: |-
+  Begging the question, false dilemma, slippery slope, hasty generalization, composition and division, false cause and weak analogy, and how each differs from a sound argument with the same outline.
+estimated_duration: PT60M
+learning_outcomes:
+  - id: name-presumption
+    statement: 'Identify begging the question, false dilemma, slippery slope, composition, division, hasty generalization and false cause.'
+  - id: supply-missing
+    statement: 'Say what would have to be added for an argument of one of these types to become a good one.'
+completion:
+  all:
+    - activity: fallacies-presumption-notes
+      requirement: viewed
+    - activity: fallacies-presumption-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: fallacies-presumption-notes
+title: 'Taking too much for granted'
+:::
+
+# When the reasons are on topic and still not enough
+
+> "We have two choices: cut the music program or raise fees. Nobody wants higher fees. So we must cut the music program."
+
+This reason *is* relevant. If there really were only two choices, and one were ruled out, the other would follow. The trouble is hidden in the first sentence. Nobody has shown that the list is complete.
+
+Fallacies of **presumption** take for granted something that needs support. Fallacies of **weak induction** offer relevant evidence, but much too little. In both groups the pattern has a respectable twin, which has the missing piece. So always ask: **what would have to be added to make this good, and is it there?**
+
+## Begging the question
+
+An argument **begs the question** when a premise assumes the very thing to be proved, so that nobody who doubted the conclusion could accept the premise.
+
+> "The book is reliable, because it says so on page 1, and a reliable book wouldn't lie."
+
+Such arguments are often *valid*: P, so P. They fail because they give a doubter no reason. The circle is easy to miss when the wording changes: "Free trade is good for the country, because the unrestricted exchange of goods benefits the nation."
+
+(In everyday speech "that begs the question" often means "that *raises* the question". In this course it has the logical meaning.)
+
+## False dilemma
+
+A **false dilemma** gives a list of options that leaves out live ones. *"Either you support this budget or you don't care about children."* The form is valid. The "or" premise is false. Reply by naming a third option.
+
+It isn't false if the options really are all there are: "either the test was positive or it wasn't".
+
+## Slippery slope
+
+> "If we let students hand in one assignment late, soon nobody will hand in anything on time, and in the end the degree will be worthless."
+
+A **slippery slope** argument claims that a first step will lead by a chain to a disaster. It is a fallacy when the links are merely asserted. It is a good argument when there is evidence for *each* link.
+
+Chains also weaken quickly. Suppose there are four links and each is 80% likely, given the one before. Then the chance of reaching the end is $0.8^4\approx 0.41$, less than half, even though each link sounded likely.
+
+## Hasty generalization
+
+A conclusion about a whole group from too few cases, or untypical ones. *"I met two people from that town and both were rude."* The chapter on samples says how many, and chosen how.
+
+## False cause
+
+Taking it that B was caused by A because B came after A (**post hoc**) or because A and B go together. *"I wore my green socks and we won."* There's a whole chapter on doing this properly.
+
+## Composition and division
+
+- **Composition**: what is true of every *part* is true of the *whole*. *"Each of these players is excellent, so the team will be excellent."*
+- **Division**: what is true of the *whole* is true of each *part*. *"The orchestra is world-famous, so its second oboist is world-famous."*
+
+Some properties do carry over. If every tile is blue, the tiled floor is blue. If every part is lighter than a kilogram, the whole needn't be. So ask whether *this* property carries over.
+
+## Others worth knowing
+
+- **Equivocation**: see the lesson on clarity.
+- **Weak analogy**: see the lesson on analogy.
+- **Special pleading**: claiming an exception to a rule without a relevant difference. *"Everyone should queue, but I'm in a hurry."*
+- **Moving the goalposts**: raising the standard each time it is met.
+- **No true Scotsman**: protecting a generalization from counterexamples by redefining the group. *"No engineer forgets units." "Joan did." "Then she's no real engineer."*
+- **Perfect solution**: rejecting an improvement because it doesn't fix everything. *"Seat belts don't prevent every death, so why bother?"*
+
+## Worked example 1
+
+> "Wikipedia can't be trusted, because anyone can edit it, and something that can't be trusted shouldn't be relied on for facts."
+
+**Plan.** Is the conclusion assumed anywhere? What is the main step?
+
+**Solve.** The conclusion, that Wikipedia can't be trusted, is supported by "anyone can edit it". That is a different claim, so this isn't question-begging. (The last part only draws a further consequence.) The step takes it for granted that whatever anyone can edit is unreliable. That's an unsupported premise. We'd want to know how fast errors get corrected, and how its accuracy compares with other sources. So: **a relevant reason, too weak as it stands**. No dramatic name is needed.
+
+**Check.** What would make it good? Evidence that, on the topics in question, errors are frequent or last long.
+
+## Worked example 2
+
+> "If the city permits one food truck in the square, others will apply. It would be hard to refuse them, because the bylaw says that all applicants must be treated alike. There are eleven trucks licensed in the city and room for four in the square. So permitting one is likely to lead to a crowded square."
+
+**Plan.** It has the outline of a slippery slope. Check each link.
+
+**Solve.** Link 1: others will apply. Plausible, though more evidence would help. Link 2: they can't easily be refused, and *a reason is given*, the equal-treatment bylaw. Link 3: more would come than there is room for, and *numbers are given*. The conclusion is moderate ("likely", "crowded"). **Not a fallacy.** It is a reasonable argument about consequences, and its weakest part is link 1.
+
+**Check.** Take out the bylaw and the numbers and say "soon the whole city will be nothing but food trucks". Now it is the fallacy.
+
+## Common mistakes
+
+- **"All circular arguments are invalid."** They are typically valid. The fault is that they can't persuade a doubter.
+- **"It mentions a chain of consequences, so it's a slippery slope."** Look at the evidence for the links.
+- **"It offers two options, so it's a false dilemma."** Only if there is another live option. Name it.
+
+## Recap
+
+For each pattern know the missing piece: independent support (begging the question), a complete list (dilemma), evidence for each link (slope), enough typical cases (generalization), control of other causes (false cause), a property that carries over (composition and division).
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: fallacies-presumption-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each argument to its fault.'
+premises:
+  - id: p1
+    text: '"Every brick in this wall weighs under 3 kg, so the wall weighs under 3 kg."'
+  - id: p2
+    text: '"This law firm wins most of its cases, so its newest lawyer must win most of hers."'
+  - id: p3
+    text: '"She is honest, because she told me so, and honest people don''t lie."'
+  - id: p4
+    text: '"If you''re not a morning person, you''re lazy."'
+  - id: p5
+    text: '"We changed the logo and then sales fell. The logo drove customers away."'
+responses:
+  - id: r1
+    text: 'Composition'
+  - id: r2
+    text: 'False dilemma'
+  - id: r3
+    text: 'Begging the question'
+  - id: r4
+    text: 'False cause (post hoc)'
+  - id: r5
+    text: 'Division'
+answer:
+  p1: r1
+  p2: r5
+  p3: r3
+  p4: r2
+  p5: r4
+scoring: partial
+reuse_responses: false
+hint: 'Parts to whole, whole to part, assuming the conclusion, too few options, or after and therefore because?'
+explanation: |-
+  The weights add up, so "under 3 kg" doesn't carry over to the wall. The firm's record is that of the whole firm. Her word is evidence only if we already accept that she's honest. There are plenty of hard-working people who hate mornings. Sales may have fallen for other reasons, such as the season.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  "Capital punishment is wrong because the state should never execute anyone." Why is this a poor argument to give someone who supports capital punishment?
+options:
+  - id: a
+    text: 'The premise says nearly the same as the conclusion, so it gives them no independent reason.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Its conclusion is false.'
+    feedback: 'Whether it is true is just what is in dispute.'
+  - id: c
+    text: 'It is invalid.'
+    feedback: 'If the state should never execute anyone, capital punishment is wrong. It is valid.'
+  - id: d
+    text: 'The premise is irrelevant.'
+    feedback: 'It couldn''t be more relevant. That''s the trouble.'
+answer: a
+hint: 'Would a supporter accept the premise?'
+explanation: |-
+  Anyone who doubted the conclusion would doubt the premise for the same reason. The argument begs the question. An argument that *could* move a supporter would start from something shared, such as the risk of executing an innocent person. An equally circular argument can be made on the other side: "It is right, because murderers should be executed."
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"Either we ban phones in class or we accept that nobody will ever pay attention again." What is the best reply?'
+options:
+  - id: a
+    text: '"Attention isn''t important."'
+    feedback: 'It accepts the two options and defends the bad one.'
+  - id: b
+    text: '"There are options in between, such as phones in bags except for set activities."'
+    feedback: 'Right: it names a live third option.'
+  - id: c
+    text: '"That''s a false dilemma."'
+    feedback: 'True, but it doesn''t show why. Name the missing option.'
+  - id: d
+    text: '"The argument has an invalid form."'
+    feedback: '"P or Q, not Q, so P" is valid.'
+answer: b
+hint: 'Attack the "or" premise by showing that it''s false.'
+explanation: 'The form is fine. The disjunction is false because other policies exist. Naming one refutes it at once, and it moves the discussion forward.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: |-
+  A slippery slope has five links. Each has a probability of 0.9, given that the earlier ones have happened. What is the probability that the whole chain happens? Give two decimal places.
+answer: 0.59
+tolerance:
+  absolute: 0.006
+hint: 'Multiply 0.9 by itself five times.'
+explanation: |-
+  $0.9^5 = 0.59049\approx 0.59$. Every link looks nearly certain, yet the final outcome is only a little better than a coin toss. The chain also ignores that people may step in along the way.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  "Our members are all generous people. Paul never gives to charity." "Paul can't really be one of us, then." Paul has a membership card and pays his dues. What has the second speaker done?
+options:
+  - id: a
+    text: 'Given a counterexample to the generalization'
+    feedback: 'Paul *is* the counterexample. The second speaker dismisses him.'
+  - id: b
+    text: 'Protected the generalization by quietly changing what "member" means'
+    feedback: 'Right.'
+  - id: c
+    text: 'Attacked Paul''s character in order to reject his argument'
+    feedback: 'Paul has given no argument.'
+  - id: d
+    text: 'Shown that the generalization is true'
+    feedback: 'It''s now true by redefinition only.'
+answer: b
+hint: 'Before the reply, was Paul a member?'
+explanation: |-
+  By the ordinary test, a card and dues, Paul is a member, and he shows that "all" is false. Saying that he isn't a *real* member swaps in a new meaning on which the claim can't fail, and also no longer tells us anything.
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: 'Which of these inferences from parts to whole are reasonable? Choose all that apply.'
+options:
+  - id: a
+    text: 'Every plank in this deck is made of cedar, so the deck''s planking is cedar.'
+  - id: b
+    text: 'Each ingredient tastes good, so the dish will taste good.'
+  - id: c
+    text: 'Each sentence of the essay is clear, so the essay is clear.'
+  - id: d
+    text: 'Each of the four boxes weighs at least 10 kg, so together they weigh at least 40 kg.'
+answer: [a, d]
+scoring: partial
+hint: 'Does this property carry over from the parts?'
+explanation: |-
+  Material carries over, and minimum weights add. Taste depends on how things combine (try sardines with chocolate). Clear sentences can be in a hopeless order. The word "fallacy" fits only where the property doesn't carry over and no reason is given to think that it does.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: fallacies-presumption-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: |-
+  "Allowing doctors to refuse a patient's request is the first step to doctors refusing to treat anyone at all." What would be needed for this to be a **good** argument?
+options:
+  - id: a
+    text: 'Evidence for each step between a single refusal and refusing to treat anyone'
+    feedback: 'Right.'
+  - id: b
+    text: 'Proof that the final outcome would be bad'
+    feedback: 'Everyone agrees that it would be. The question is whether it would happen.'
+  - id: c
+    text: 'A list of many people who fear it'
+    feedback: 'Fear isn''t evidence for the links.'
+  - id: d
+    text: 'Nothing: once a first step is allowed, the rest has to follow'
+    feedback: 'Many first steps lead nowhere.'
+answer: a
+hint: 'What is asserted here but not supported?'
+explanation: |-
+  The argument leaps from a limited permission to a total refusal. If there were evidence that similar permissions had grown in this way, or that nothing could stop them from growing, it would be worth hearing. As it stands, the links are only imagined.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"Everyone I know voted for the challenger, so she must have won easily." Which fault is the main one?'
+options:
+  - id: a
+    text: 'Division'
+    feedback: 'It goes from a part to the whole.'
+  - id: b
+    text: 'Appeal to popularity'
+    feedback: 'The conclusion is about votes, so how many people voted for her is quite relevant.'
+  - id: c
+    text: 'Hasty generalization from an untypical sample'
+    feedback: 'Right: people you know are likely to resemble you.'
+  - id: d
+    text: 'Begging the question'
+    feedback: 'The premise doesn''t assume that she won.'
+answer: c
+hint: 'How were these voters "sampled"?'
+explanation: |-
+  Votes *are* what decides an election, so the reason is on topic. But friends tend to share views, and there are only a few of them. It would be just as weak whichever candidate your friends supported.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which of these begs the question?'
+options:
+  - id: a
+    text: '"The witness is truthful: she had nothing to gain and was well placed to see."'
+    feedback: 'Independent support.'
+  - id: b
+    text: '"The witness is truthful, because if she weren''t we''d have to start the case over."'
+    feedback: 'This has a different fault. It gives a reason to *wish* that she is truthful.'
+  - id: c
+    text: '"The witness is truthful: three security cameras confirm her account."'
+    feedback: 'Independent support.'
+  - id: d
+    text: '"The witness is truthful: she swears that everything she says is true."'
+    feedback: 'Right: her oath helps only if she''s already taken to be truthful.'
+answer: d
+hint: 'Which reason could a doubter not accept?'
+explanation: |-
+  Someone who doubts her word will doubt her word about her word. The cameras and her position can be accepted by a doubter. The last one appeals to the unwelcome consequences of a belief, which has no bearing on whether it's true.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: an argument that presents exactly two options commits the fallacy of false dilemma.'
+answer: false
+hint: '"The number is even or odd."'
+explanation: 'False. It''s a fallacy only if there is some further live option. "Either the parcel arrived or it didn''t" leaves nothing out.'
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"Recycling won''t stop climate change on its own, so there is no point in doing it." What is the best criticism?'
+options:
+  - id: a
+    text: 'The arguer probably doesn''t recycle.'
+    feedback: 'Beside the point.'
+  - id: b
+    text: 'A measure can be worth doing though it isn''t a complete solution; the question is what it achieves for its cost.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Recycling will stop climate change on its own.'
+    feedback: 'The arguer''s premise is reasonable. The fault is in the step.'
+  - id: d
+    text: 'Everybody recycles, so it must be worthwhile.'
+    feedback: 'An appeal to popularity.'
+answer: b
+hint: 'Apply the same reasoning to seat belts.'
+explanation: |-
+  Hardly anything solves a large problem alone. If that were a good reason for not acting, nothing would ever be done. An argument against recycling is possible, but it would have to compare what it achieves with what it costs.
+```
+
+:::mcf-end

@@ -1,0 +1,17 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  ar-fk: '= 1*cosd(90)+0.5*cosd(0)'
+  ar-elbow: = acosd((0.5-0.5)/0.5)
+  ar-reach: 'r=[hypot(.8,.6) .5 hypot(.9,.7) hypot(.1,.2)]; assert(isequal(r>=0.3&r<=1.1,[1 1 0 0]==1))'
+  ar-jac: '= (0.4*cosd(0)+0.3*cosd(90))*2'
+  ar-ik-code: |-
+    assemble-with L1=.4;L2=.3;x=.2;y=.5;
+    assert(err<1e-12)
+  ar-fk2: '= 0.6*sind(20)+0.4*sind(55)'
+  ar-ik-q1: 'q2=acos((1.2^2-2)/2);disp((atan2(1.2,0)-atan2(sin(q2),1+cos(q2)))*180/pi)'
+  ar-atan: 'assert(abs(atan2(.4,-.3)*180/pi-126.87)<.01)'
+  ar-qd: 'qd=[-.5 -.3;.4 0]\[0;.2];disp(qd(2))'

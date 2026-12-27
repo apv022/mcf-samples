@@ -1,0 +1,12 @@
+samples:
+- []
+- []
+- []
+questions:
+  rf-steps: = ceil(log2(2/0.001))
+  rf-bisect-hand: 'a=1;b=2;f=@(x)x^2-3; for k=1:2, m=(a+b)/2; if f(a)*f(m)<=0, b=m; else, a=m; end, end, printf(''%.10g'',(a+b)/2)'
+  rf-newton: = 2-(-2)/12
+  rf-fzero-form: 'assert(abs(fzero(@(x)cos(x)-2*x,[0 1])-0.4502)<1e-4)'
+  rf-diode: '= fzero(@(x)x+log(x)-3,[1 3])'
+  rf-newton-code: prompt
+  rf-pole: 'r=fzero(@tan,[1 2]); assert(abs(r-pi/2)<1e-6&&abs(tan(r))>1e6)'

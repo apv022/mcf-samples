@@ -1,0 +1,482 @@
+---
+id: lab-safety
+title: "Safety, WHMIS and preparing for a lab session"
+estimated_duration: PT55M
+learning_outcomes:
+  - id: whmis
+    statement: "Read a WHMIS label and safety data sheet and turn them into precautions."
+  - id: respond
+    statement: "Choose the right first action in common laboratory incidents."
+completion:
+  all:
+    - activity: lab-safety-notes
+      requirement: viewed
+    - activity: lab-safety-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: lab-safety-notes
+title: "Hazard, risk and the rules that follow"
+:::
+
+# Hazard, risk and the rules that follow
+
+Two students each stand beside a bottle. One holds a dilute vinegar solution, the other concentrated acetic acid. The substance is the same. The danger is not. Laboratory safety starts from that difference:
+
+- A **hazard** is a property of the material: concentrated acetic acid burns skin and its vapour burns.
+- **Risk** combines the hazard with exposure: how likely contact is, how much, and for how long.
+
+You usually cannot change the hazard. You can always change the risk, and every rule in a teaching lab is a way to do so.
+
+## WHMIS: how hazards are communicated
+
+In Canada, the Workplace Hazardous Materials Information System (WHMIS) requires three things: **labels** on containers, a **safety data sheet** (SDS) for each hazardous product, and **training** for the people who use them.
+
+![Nine pictograms: flame, flame over circle, gas cylinder, corrosion, exploding bomb, skull and crossbones, health hazard, exclamation mark and biohazard, each with a short meaning](asset:whmis-pictograms)
+
+Pairs that people mix up:
+
+- **Flame** means the material burns. **Flame over circle** means it is an *oxidizer*: it feeds a fire in something else, so it must be stored away from anything that burns.
+- **Skull and crossbones** means that a small amount can kill or poison quickly. **Health hazard** (the figure with a star) means serious harm that may appear later: cancer, damage to unborn children, organ damage, breathing allergies. **Exclamation mark** covers less severe effects such as skin irritation.
+- Some hazards have no pictogram, combustible dust and simple asphyxiants among them. A label with no pictogram is not a promise of safety.
+
+A **supplier label** also carries a signal word (*Danger* is more severe than *Warning*), hazard statements, precautionary statements, the product name and the supplier. When you pour a chemical into another container, a **workplace label** is needed: at least the product name, safe-handling information and a reference to the SDS. In a student lab that means that every beaker you walk away from has a name and concentration on it.
+
+## Reading an SDS in two minutes
+
+An SDS always has 16 sections in the same order. Before a lab session you need five of them:
+
+| Section | Question it answers |
+|---|---|
+| 2 Hazard identification | What can it do to me? |
+| 4 First-aid measures | What do I do in the first minute? |
+| 6 Accidental release | How is a spill handled? |
+| 7 Handling and storage | What must it be kept away from? |
+| 8 Exposure controls, personal protection | Fume hood? Which gloves? |
+
+## Controls, strongest first
+
+Ask in this order: can the hazard be *eliminated*, can a safer material be *substituted*, can *engineering* contain it (fume hood), can *procedure* limit exposure (small quantities, order of addition), and only then what *personal protective equipment* is needed. Eye protection comes last in the list because it works only after everything else has failed. That is also why it must be on your face all the time, including when you are only washing up and someone nearby is still working.
+
+Standard rules and the reason for each:
+
+- **Splash-proof eyewear always.** Most eye injuries hit people who had finished their own work.
+- **Lab coat, long trousers, closed shoes, hair tied back.** Cloth buys the seconds in which you can take it off.
+- **No food, drink, or touching your face or phone with gloves.** Swallowing traces is a hidden route into the body.
+- **Gloves are temporary.** Every glove lets some chemicals through in time. Change them after a splash and remove them before touching door handles.
+- **Add acid to water, slowly, with stirring.** Mixing releases heat. In a large volume of water the heat is spread out. A little water dropped into concentrated acid can boil and throw acid at you.
+- **Never return unused reagent to the bottle.** One contaminated scoop spoils everyone's results.
+- **Never work alone, and never try an unauthorised variation.**
+
+## When something goes wrong
+
+| Event | First action |
+|---|---|
+| Chemical in the eye | Eyewash at once, eyelids held open, 15 minutes or as the SDS says, while someone else calls the instructor |
+| Chemical on skin | Remove contaminated clothing and rinse with plenty of running water. Do not neutralise it on the skin, because that releases heat |
+| Clothes on fire | Stop, drop and roll, or the safety shower |
+| Small beaker fire | Cover it to cut off air and turn off the heat |
+| Broken glass | Tell staff. Use a brush and pan, then the broken-glass box, never your fingers or the ordinary bin |
+| Any spill | Warn people nearby, tell staff, then clean up as directed |
+
+Waste goes into the labelled container for its type. Halogenated organics, other organics, acids and heavy metals are collected separately because mixing can produce heat, gas or an untreatable mixture. "Down the sink" is a decision for the lab manual, not for you.
+
+## Worked example 1: from label to plan
+
+*A procedure uses 5 mL of 6 mol/L nitric acid. The label shows flame over circle and corrosion, with the word Danger. What follows?*
+
+**Corrosion:** it burns skin and eyes, so wear eyewear and gloves, and know where the eyewash is. **Oxidizer:** it can start a fire with organic matter, so never wipe a spill with a dry paper towel, and never pour it into the organic waste. **Quantity:** take 5 mL in a small labelled beaker rather than carrying the bottle to your bench. The plan comes from both pictograms, not only the more familiar one.
+
+## Worked example 2: choosing between procedures
+
+*Two methods determine the same metal. Method A uses 50 mL of a solution with the health hazard pictogram. Method B uses 1 mL of the same solution and a spectrophotometer. Which is safer, and why?*
+
+The hazard is identical, since the substance is the same. The risk is lower in B: fifty times less material is handled, spilled and thrown away. Reducing the scale is a procedural control and ranks above adding thicker gloves.
+
+## Before each session
+
+Prepare a half page in your notebook: the aim, the reaction, a table of each chemical with quantity, main hazard and precaution, the steps as a flow chart, and an empty table for data. If you cannot say why a step is there, that step is where the mistake will happen.
+
+## Recap
+
+Hazard belongs to the substance, risk to the situation. WHMIS gives you label, SDS and training. Know nine pictograms and five SDS sections. Choose controls from the top of the list. Water first for almost any splash.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-safety-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: pict
+type: matching
+prompt: |-
+  Match each pictogram to the kind of hazard it signals.
+premises:
+  - id: p1
+    text: |-
+      Flame over circle
+  - id: p2
+    text: |-
+      Skull and crossbones
+  - id: p3
+    text: |-
+      Health hazard (figure with a star)
+  - id: p4
+    text: |-
+      Corrosion
+  - id: p5
+    text: |-
+      Gas cylinder
+responses:
+  - id: r1
+    text: |-
+      Contents under pressure
+  - id: r2
+    text: |-
+      Small amounts can poison quickly
+  - id: r3
+    text: |-
+      Feeds a fire in other materials
+  - id: r4
+    text: |-
+      Destroys skin, eyes or metal
+  - id: r5
+    text: |-
+      Serious harm that may appear later, such as cancer
+answer:
+  p1: r3
+  p2: r2
+  p3: r5
+  p4: r4
+  p5: r1
+scoring: partial
+reuse_responses: false
+hint: |-
+  Separate "burns" from "helps other things burn", and "fast" from "slow" harm.
+explanation: |-
+  Flame over circle marks oxidizers. The skull marks acute toxicity in categories 1 to 3, the health hazard symbol marks long-term effects such as carcinogenicity and organ damage. Corrosion covers skin, eyes and metals, and the cylinder covers compressed or liquefied gases.
+```
+
+```mcf-question
+id: risk
+type: multiple_choice
+prompt: |-
+  You replace 100 mL of a flammable solvent by 5 mL of the same solvent. What have you changed?
+options:
+  - id: a
+    text: |-
+      The risk, but not the hazard
+    feedback: |-
+      Right: the same property, far less fuel and vapour.
+  - id: b
+    text: |-
+      Both the hazard and the risk
+    feedback: |-
+      Hazard is a property of the substance, which has not changed.
+  - id: c
+    text: |-
+      Neither, because it still burns
+    feedback: |-
+      The consequences and likelihood of a fire are much smaller.
+  - id: d
+    text: |-
+      The hazard, but not the risk
+    feedback: |-
+      The solvent is exactly as flammable per millilitre as before.
+answer: a
+hint: |-
+  Which word describes a property of the material itself?
+explanation: |-
+  Hazard is intrinsic. Risk depends on quantity and exposure, so scale-down lowers risk.
+```
+
+```mcf-question
+id: acid-water
+type: multiple_choice
+prompt: |-
+  Why is concentrated acid added to water and not the reverse?
+options:
+  - id: a
+    text: |-
+      Acid added to water does not release heat
+    feedback: |-
+      The same heat is released. It is only spread through more water.
+  - id: b
+    text: |-
+      Adding water to acid changes the final concentration
+    feedback: |-
+      The final amounts, and so the concentration, would be the same.
+  - id: c
+    text: |-
+      Acid is denser than water, so water would never mix with it
+    feedback: |-
+      They mix either way. The heat is the problem.
+  - id: d
+    text: |-
+      The large mass of water absorbs the heat of mixing, so nothing boils and spatters
+    feedback: |-
+      Correct.
+answer: d
+hint: |-
+  Think about where the heat goes in the first second.
+explanation: |-
+  Dilution releases heat. Drops of water landing on acid are heated above 100 °C and spatter. Drops of acid in much water raise its temperature only a little.
+```
+
+```mcf-question
+id: controls
+type: ordering
+prompt: |-
+  Put these controls in order from the most to the least effective.
+items:
+  - id: s1
+    text: |-
+      Leave out the toxic step because the result is not needed
+  - id: s2
+    text: |-
+      Wear gloves and eye protection
+  - id: s3
+    text: |-
+      Work with smaller quantities under a written procedure
+  - id: s4
+    text: |-
+      Do the reaction in a fume hood
+  - id: s5
+    text: |-
+      Use a less toxic reagent that does the same job
+answer: [s1, s5, s4, s3, s2]
+scoring: partial
+hint: |-
+  Eliminate, substitute, engineer, procedure, equipment.
+explanation: |-
+  The hierarchy is elimination, substitution, engineering controls, administrative (procedural) controls, personal protective equipment. Each lower level depends more on people behaving perfectly.
+```
+
+```mcf-question
+id: eye
+type: multiple_choice
+prompt: |-
+  A drop of dilute sodium hydroxide splashes into your partner's eye. What do you do first?
+options:
+  - id: a
+    text: |-
+      Take them to the eyewash and rinse at once with the eyelids held open
+    feedback: |-
+      Correct. Seconds matter with bases.
+  - id: b
+    text: |-
+      Ask them to rub the eye until it waters
+    feedback: |-
+      Rubbing spreads the base and scratches the cornea.
+  - id: c
+    text: |-
+      Look up section 4 of the SDS
+    feedback: |-
+      Useful, but someone else reads it while rinsing has already begun.
+  - id: d
+    text: |-
+      Neutralise it with a dilute acid
+    feedback: |-
+      Never. This adds a second corrosive material and heat.
+answer: a
+hint: |-
+  What removes the chemical soonest?
+explanation: |-
+  Immediate long rinsing with water removes and dilutes the base. The instructor and the SDS come in parallel, through a second person.
+```
+
+```mcf-question
+id: sds
+type: multiple_select
+prompt: |-
+  Which facts would you look for in section 8 (Exposure controls, personal protection) of an SDS?
+options:
+  - id: a
+    text: |-
+      How to treat someone who swallowed it
+    feedback: |-
+      That is in section 4, first-aid measures.
+  - id: b
+    text: |-
+      Which glove material resists the product
+    feedback: |-
+      Yes.
+  - id: c
+    text: |-
+      Whether local exhaust such as a fume hood is needed
+    feedback: |-
+      Yes.
+  - id: d
+    text: |-
+      The product's boiling point
+    feedback: |-
+      That is in section 9, physical and chemical properties.
+  - id: e
+    text: |-
+      Occupational exposure limits
+    feedback: |-
+      Yes.
+answer: [b, c, e]
+scoring: partial
+hint: |-
+  The section title says what it controls.
+explanation: |-
+  Section 8 collects exposure limits, ventilation and protective equipment. Boiling point is in section 9, first aid in section 4.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: lab-safety-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: pict2
+type: multiple_choice
+prompt: |-
+  A cylinder of oxygen used in a lab should carry which two pictograms?
+options:
+  - id: a
+    text: |-
+      Flame over circle and gas cylinder
+    feedback: |-
+      Correct: it is an oxidizing gas under pressure.
+  - id: b
+    text: |-
+      Exploding bomb and gas cylinder
+    feedback: |-
+      The exploding bomb is for explosives and similarly unstable substances.
+  - id: c
+    text: |-
+      Flame and gas cylinder
+    feedback: |-
+      Oxygen itself does not burn. It makes other things burn faster.
+  - id: d
+    text: |-
+      Exclamation mark and flame over circle
+    feedback: |-
+      Pressure is missing, and oxygen is not an irritant.
+answer: a
+hint: |-
+  Oxygen is not a fuel.
+explanation: |-
+  Oxygen supports combustion (oxidizer) and is stored compressed (gas under pressure).
+```
+
+```mcf-question
+id: nolabel
+type: multiple_choice
+prompt: |-
+  You find an unlabelled beaker of clear liquid in the fume hood you want to use. What is the correct action?
+options:
+  - id: a
+    text: |-
+      Pour it down the drain with plenty of water
+    feedback: |-
+      An unknown must never go into the drain.
+  - id: b
+    text: |-
+      Leave it, tell the instructor and wait
+    feedback: |-
+      Correct. Unknowns are treated as hazardous.
+  - id: c
+    text: |-
+      Assume it is water because it is clear
+    feedback: |-
+      Most hazardous solutions are colourless.
+  - id: d
+    text: |-
+      Smell it carefully to identify it
+    feedback: |-
+      Smelling an unknown can injure you and proves nothing.
+answer: b
+hint: |-
+  Which choice does not depend on a guess?
+explanation: |-
+  Without a label you do not know the hazard, so you cannot choose a control. This is why a workplace label is required on any transferred container.
+```
+
+```mcf-question
+id: gloves
+type: multiple_choice
+prompt: |-
+  A student wears the same pair of gloves for the whole session, including to use the door and a phone. What is the main problem?
+options:
+  - id: a
+    text: |-
+      The gloves carry chemicals to surfaces that other people touch bare-handed
+    feedback: |-
+      Correct.
+  - id: b
+    text: |-
+      Gloves make the hands sterile
+    feedback: |-
+      Sterility is not the purpose in a chemistry lab.
+  - id: c
+    text: |-
+      Gloves conduct heat
+    feedback: |-
+      Not the main concern here.
+  - id: d
+    text: |-
+      Gloves are unnecessary when a lab coat is worn
+    feedback: |-
+      They protect different things.
+answer: a
+hint: |-
+  Think about everyone else in the building.
+explanation: |-
+  A contaminated glove protects its wearer but contaminates handles and phones. Gloves are changed after contact and removed before touching shared surfaces.
+```
+
+```mcf-question
+id: spill
+type: multiple_select
+prompt: |-
+  You spill 20 mL of 0.1 mol/L hydrochloric acid on the bench. Which actions are appropriate?
+options:
+  - id: a
+    text: |-
+      Leave it to evaporate
+    feedback: |-
+      Water leaves first, and hydrogen chloride and more concentrated acid remain.
+  - id: b
+    text: |-
+      Neutralise the acid on your sleeve with solid sodium hydroxide
+    feedback: |-
+      Never. That is more dangerous than the spill.
+  - id: c
+    text: |-
+      Tell the instructor and follow the spill procedure
+    feedback: |-
+      Yes.
+  - id: d
+    text: |-
+      Keep your eyewear on while cleaning
+    feedback: |-
+      Yes.
+  - id: e
+    text: |-
+      Warn the people beside you
+    feedback: |-
+      Yes.
+answer: [c, d, e]
+scoring: partial
+hint: |-
+  Protect people first, then deal with the liquid.
+explanation: |-
+  Warn, report, then clean with the approved material while still protected. A corrosive solid on clothing makes things worse, and evaporation concentrates the acid and releases irritating vapour.
+```
+
+:::mcf-end

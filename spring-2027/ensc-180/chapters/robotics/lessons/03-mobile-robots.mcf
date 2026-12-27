@@ -1,0 +1,283 @@
+---
+id: mobile-robots
+title: 'Mobile robots: motion, odometry and control'
+description: 'The unicycle and differential-drive models, simulating a path, dead reckoning, and steering to a goal.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+completion:
+  all:
+  - activity: mobile-robots-notes
+    requirement: viewed
+  - activity: mobile-robots-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: mobile-robots-notes
+title: Driving by numbers
+:::
+
+# Mobile robots: motion, odometry and control
+
+A robot vacuum cleaner has two driven wheels and no idea where it is, except for what its wheels tell it. How does it drive a curve, and how far off is its idea of its position after a minute? This lesson joins three things you already know: rotation, Euler's method and random errors.
+
+## The motion model
+
+The **pose** of a robot in the plane is $(x,y,\theta)$: position and heading. Driving forward at speed $v$ and turning at rate $\omega$:
+$$\dot x=v\cos\theta,\qquad\dot y=v\sin\theta,\qquad\dot\theta=\omega .$$
+The robot can only move in the direction it faces. That is what makes parking hard.
+
+With two wheels at a distance $b$ apart, at the speeds $v_L$ and $v_R$:
+$$v=\frac{v_R+v_L}2,\qquad\omega=\frac{v_R-v_L}b .$$
+Equal speeds: straight ahead. Opposite speeds: turning on the spot. With constant $v$ and $\omega\ne0$ the path is a circle with the radius
+$$\rho=\frac v\omega=\frac b2\cdot\frac{v_R+v_L}{v_R-v_L}.$$
+
+## Simulating it
+
+One Euler step of length $\Delta t$:
+
+```matlab
+function p = drive_step(p, v, w, dt)
+%DRIVE_STEP  One time step of a unicycle robot; p = [x; y; theta].
+p = p + dt*[v*cos(p(3)); v*sin(p(3)); w];
+end
+
+p = [0; 0; 0];  dt = 0.01;
+v = 0.5;  w = 0.25;                 % radius 2 m
+for k = 1:round(2*pi/w/dt)          % one full circle
+    p = drive_step(p, v, w, dt);
+end
+fprintf('after one turn: (%.3f, %.3f), heading %.1f deg\n', p(1), p(2), p(3)*180/pi)
+```
+```text
+after one turn: (-0.001, 0.000), heading 360.0 deg
+```
+
+The robot should come back to the origin; the error is about 1 mm. You can do better at no cost by using the heading in the *middle* of the step, $\theta+\frac12\omega\Delta t$.
+
+## Odometry
+
+An encoder measures how far each wheel has turned since the last reading: $\Delta s_L$ and $\Delta s_R$. Then
+$$\Delta s=\frac{\Delta s_R+\Delta s_L}2,\quad\Delta\theta=\frac{\Delta s_R-\Delta s_L}b,\qquad x\mathrel{+}=\Delta s\cos\!\left(\theta+\tfrac{\Delta\theta}2\right),\ \ y\mathrel{+}=\Delta s\sin\!\left(\theta+\tfrac{\Delta\theta}2\right).$$
+This is **dead reckoning**: adding up small motions. Errors add up too. A wheel that slips once leaves an error that never disappears, and a small error in heading is the worst: after a distance $d$ it has become a sideways error of about $d\,\Delta\theta$. An error of 2° (0.035 rad) amounts to 35 cm after 10 m. So real robots correct themselves now and then with a landmark, a camera or GPS.
+
+## Steering to a goal
+
+To reach the goal $(x_g,y_g)$, compute the direction to it and the heading error:
+$$\theta_g=\operatorname{atan2}(y_g-y,\ x_g-x),\qquad e=\operatorname{wrap}(\theta_g-\theta),$$
+and turn in proportion to the error: $\omega=k_\theta e$. This is **proportional control**. For the speed, $v=k_vd$ with the distance $d$, limited to a maximum, makes it slow down near the goal.
+
+**Wrap the angle** to $[-\pi,\pi)$. If the heading is 170° and the goal direction is −170°, the difference is −340°. Without wrapping, the robot turns almost once around instead of 20° to the left. `mod(e+pi, 2*pi) - pi` does it.
+
+![Paths of a simulated robot that starts at the origin facing up and drives to a goal at (4, 1). With a small gain the path is a wide arc; with a larger gain it turns quickly and heads straight to the goal.](asset:fig-robot-path)
+
+## Worked example 1: which wheel speeds?
+
+*State.* A robot with $b=0.30$ m must drive a left curve of radius 1.2 m at 0.40 m/s. What wheel speeds are needed? How long does a quarter circle take?
+
+*Plan.* $\omega=\frac v\rho$; then solve $v_R+v_L=2v$, $v_R-v_L=b\omega$.
+
+*Solve.* $\omega=0.3333$ rad/s, $b\omega=0.10$ m/s: $v_R=0.45$, $v_L=0.35$ m/s. The time is $\frac{\pi/2}{0.3333}=4.71$ s.
+
+*Check.* The right wheel is on the outside of a left curve and runs on the radius $1.2+0.15=1.35$ m: $0.3333\cdot1.35=0.45$ m/s. It agrees.
+
+## Worked example 2: drive to a goal
+
+*State.* Simulate the controller with $k_\theta=2\ \text{s}^{-1}$, $k_v=0.8\ \text{s}^{-1}$ and a maximum of 0.5 m/s from the pose (0, 0, 90°) to the goal (4, 1). Stop within 5 cm.
+
+*Plan.* A `while` loop with a time limit. In each step: measure, compute, move.
+
+*Solve.*
+
+```matlab
+goal = [4; 1];  p = [0; 0; pi/2];
+dt = 0.02;  t = 0;
+while norm(goal - p(1:2)) > 0.05 && t < 60
+    dd = goal - p(1:2);
+    e = mod(atan2(dd(2), dd(1)) - p(3) + pi, 2*pi) - pi;
+    v = min(0.8*norm(dd), 0.5);
+    p = drive_step(p, v, 2*e, dt);
+    t = t + dt;
+end
+fprintf('arrived after %.1f s at (%.2f, %.2f)\n', t, p(1), p(2))
+```
+```text
+arrived after 10.4 s at (3.95, 0.99)
+```
+
+*Check.* The straight distance is 4.12 m, which takes 8.2 s at 0.5 m/s. The curve at the start and the slow approach at the end explain the rest. The approach is exponential, since $v=k_vd$ means $\dot d=-k_vd$: from $d=0.625$ m (where the limit ends) to 0.05 m takes $\frac{\ln12.5}{0.8}=3.2$ s. Total: about $\frac{4.12-0.625}{0.5}+3.2=10.2$ s, plus a little for the turn.
+
+## Common mistakes and how to spot them
+
+- **Heading in degrees inside `cos`.** The path is a scribble.
+- **No wrapping.** The robot sometimes turns the long way round.
+- **Gain too large for the time step.** $k_\theta\Delta t>1$ makes the heading oscillate, and above 2 it diverges: Euler's stability limit again.
+- **Exact arrival test** `while d > 0`. It never ends. Use a tolerance.
+- **Trusting odometry for long.** Compare it with an external measurement.
+
+## Recap
+
+Pose $(x,y,\theta)$; $\dot x=v\cos\theta$, $\dot y=v\sin\theta$, $\dot\theta=\omega$. $v=\frac{v_R+v_L}2$, $\omega=\frac{v_R-v_L}b$, radius $\frac v\omega$. Odometry adds up small steps and small errors. Control: direction with `atan2`, wrap the error, multiply by a gain, limit the speed.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mobile-robots-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: mo-wheel
+type: numeric
+prompt: '$v_L=0.30$ m/s, $v_R=0.50$ m/s, wheel distance 0.40 m. What is the radius of the path of the centre?'
+answer: 0.8
+unit: m
+tolerance:
+  absolute: 0.001
+hint: '$\rho=v/\omega$.'
+explanation: '$v=0.40$ m/s, $\omega=\frac{0.20}{0.40}=0.5$ rad/s, $\rho=0.80$ m, a left curve.'
+```
+
+```mcf-question
+id: mo-odometry
+type: numeric
+prompt: 'A robot at (1.0, 2.0) faces 0°. The wheels report $\Delta s_L=0.18$ m and $\Delta s_R=0.22$ m; $b=0.20$ m. What is the new $x$ with the midpoint formula? Give 4 significant figures.'
+answer: 1.199
+unit: m
+tolerance:
+  absolute: 0.0008
+hint: '$\Delta s=0.20$ m, $\Delta\theta=0.20$ rad.'
+explanation: '$x=1.0+0.20\cos(0.10)=1.199$ m, $y=2.0+0.20\sin(0.10)=2.020$ m, heading 0.20 rad.'
+```
+
+```mcf-question
+id: mo-heading-error
+type: numeric
+prompt: 'A robot''s heading is wrong by 1.5° from the start. By how much is it off to the side after driving 20 m? Give 3 significant figures in metres.'
+answer: 0.524
+unit: m
+tolerance:
+  relative: 0.005
+hint: Distance × angle in radians.
+explanation: '$20\sin1.5°=20\cdot0.02618=0.524$ m.'
+```
+
+```mcf-question
+id: mo-wrap
+type: numeric
+prompt: The heading is 150° and the direction to the goal is −160°. What is the wrapped heading error in degrees (positive = turn left)?
+answer: 50
+unit: deg
+tolerance:
+  absolute: 0.001
+hint: −160 − 150 = −310; add a full turn.
+explanation: '$-310+360=50°$: turn left by 50°. `mod(-310+180,360)-180` gives 50.'
+```
+
+```mcf-question
+id: mo-gain
+type: multiple_choice
+prompt: 'A heading controller $\omega=k e$ runs with the time step 0.1 s. Which gain makes the simulated heading oscillate with growing amplitude?'
+options:
+- id: a
+  text: '$k=10\ \text{s}^{-1}$'
+  feedback: 'The factor is 0: the error is gone after one step.'
+- id: b
+  text: '$k=25\ \text{s}^{-1}$'
+  feedback: 'Correct: $k\Delta t=2.5>2$, so the factor $1-k\Delta t=-1.5$.'
+- id: c
+  text: '$k=15\ \text{s}^{-1}$'
+  feedback: 'The factor is −0.5: it oscillates but dies out.'
+- id: d
+  text: '$k=5\ \text{s}^{-1}$'
+  feedback: 'The factor is 0.5: smooth approach.'
+answer: b
+hint: 'Each step multiplies the error by $1-k\Delta t$.'
+explanation: 'Growth needs $|1-k\Delta t|>1$, that is $k\Delta t>2$. It is the stability limit of Euler''s method.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: mobile-robots-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: mo-spin
+type: numeric
+prompt: 'A robot with $b=0.35$ m turns on the spot with $v_R=0.21$ and $v_L=-0.21$ m/s. How many seconds does a full turn take? Give 3 significant figures.'
+answer: 5.24
+unit: s
+tolerance:
+  relative: 0.004
+hint: '$\omega=\frac{0.42}{0.35}$.'
+explanation: '$\omega=1.2$ rad/s and $\frac{2\pi}{1.2}=5.24$ s.'
+```
+
+```mcf-question
+id: mo-euler-step
+type: numeric
+prompt: 'A robot at (0, 0) with the heading 60° drives at 2 m/s and turns at 0.5 rad/s. What is $y$ after **one** Euler step of 0.1 s? Give 3 significant figures.'
+answer: 0.173
+unit: m
+tolerance:
+  relative: 0.004
+hint: Euler uses the heading at the beginning of the step.
+explanation: '$0.1\cdot2\cdot\sin60°=0.173$ m. The turn affects only the next step.'
+```
+
+```mcf-question
+id: mo-loop
+type: ordering
+prompt: Order the operations in one pass of the go-to-goal control loop.
+items:
+- id: a
+  text: Read the current pose
+- id: b
+  text: Send the commands (or do one simulation step)
+- id: c
+  text: Compute the speed and turn rate from the gains and limits
+- id: d
+  text: Compute the direction and distance to the goal
+- id: e
+  text: Compute the heading error and wrap it to ±180°
+answer: [a, d, e, c, b]
+scoring: partial
+hint: 'Measure, compare, decide, act.'
+explanation: 'Wrapping belongs directly after the difference of the angles, before the gain is applied. After the last step the loop starts again with a new measurement, and that corrects earlier errors.'
+```
+
+```mcf-question
+id: mo-why-feedback
+type: multiple_choice
+prompt: 'Why does the go-to-goal controller reach the goal although the wheels slip a little, while a precomputed list of wheel speeds would miss it?'
+options:
+- id: a
+  text: It measures the pose in every pass and corrects the remaining error
+  feedback: 'Correct: feedback (provided that the pose is measured, not only integrated from the slipping wheels).'
+- id: b
+  text: It uses a smaller time step
+  feedback: 'The step size isn''t the difference.'
+- id: c
+  text: The gains cancel the slip exactly
+  feedback: No exact knowledge of the slip is needed.
+- id: d
+  text: 'Slip can''t occur at low speed'
+  feedback: It can.
+answer: a
+hint: What does the loop do with the consequences of an error?
+explanation: 'Feedback acts on the *measured* difference. A fixed plan has no way to notice that something went wrong.'
+```
+
+:::mcf-end

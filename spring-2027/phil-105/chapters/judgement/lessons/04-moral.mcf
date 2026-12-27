@@ -1,0 +1,362 @@
+---
+id: moral-practical-reasoning
+title: 'Moral and practical arguments'
+description: |-
+  Arguments whose conclusions say what ought to be done: factual and evaluative premises, principles and counterexamples, consistency, and disagreeing well.
+estimated_duration: PT55M
+learning_outcomes:
+  - id: separate-fact-value
+    statement: 'Separate factual from evaluative premises and supply a missing principle.'
+  - id: test-principle
+    statement: 'Test a moral principle by its consequences and counterexamples, and refine it.'
+completion:
+  all:
+    - activity: moral-practical-reasoning-notes
+      requirement: viewed
+    - activity: moral-practical-reasoning-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: moral-practical-reasoning-notes
+title: 'From "is" to "ought"'
+:::
+
+# Can you argue about right and wrong?
+
+> "It takes less energy to make a can from recycled aluminium than from ore. So you ought to recycle your cans."
+
+Most people accept both sentences. But look at the step. The premise says how things **are**. The conclusion says what someone **ought** to do. Nothing in the premise mentions what is good, right or worth doing. Something has been left out: *we ought to save energy when it's easy to do so.*
+
+The philosopher David Hume drew attention to this gap in the 1700s. For our purposes the rule is:
+
+> **An argument with an "ought" in its conclusion needs an evaluative claim somewhere in its premises.** If there's none, find the unstated one and write it down.
+
+That doesn't make moral arguments bad. It shows where to look. Many heated quarrels are over one kind of premise while both sides think that it's the other.
+
+## Two kinds of premise
+
+- **Factual (descriptive)**: says how things are, were or would be. *The dam would flood 200 homes.* Settled by evidence, at least in principle.
+- **Evaluative (normative)**: says what is good, bad, right, fair, or ought to be. *It's wrong to force people from their homes for a small gain.* Supported by reasons and by judgements about cases, and tested for consistency.
+
+Some words do both jobs: *cruel*, *generous*, *waste*. Split them when you standardize.
+
+**Practical arguments** in general, not only moral ones, have this shape:
+
+> 1. We want (or ought) to bring about G. *(evaluative)*
+> 2. Doing A would bring about G. *(factual, often causal)*
+> 3. There's no better way, and the side effects aren't worse than G is good. *(both)*
+> 4. So, we ought to do A.
+
+Premise 3 is the one people leave out. An argument that a policy would do some good isn't yet an argument for the policy.
+
+## Testing a principle
+
+The missing premise is often a general **principle**. You test it much as you test a definition or a universal claim: *look for a case that it covers where its verdict seems plainly wrong.*
+
+> "It's always wrong to lie."
+>
+> *What about lying to a violent man who asks where his victim is hiding?*
+
+There are three honest replies.
+
+1. **Refine** the principle: "It's wrong to lie *unless it's needed to prevent serious harm*." Then test the new version.
+2. **Accept** the odd verdict, with reasons.
+3. **Give up** the principle and look for another.
+
+What isn't honest is to use the principle where it suits you and forget it elsewhere. Moving to and fro between principles and judgements about cases until they fit together is a widely used method in ethics. (John Rawls called the goal *reflective equilibrium*.)
+
+**Common kinds of principle** that you'll meet as reasons: *consequences* (how much good and harm results, and for whom), *rights and duties* (some things may not be done to people even for a good result), *fairness* (like cases alike; a fair share of the burdens), and *character* (what a kind or honest person would do). They often agree. Hard cases are where they don't. It helps to say which of them a premise appeals to.
+
+## Consistency
+
+**Treat like cases alike.** If you judge two cases differently, there should be a relevant difference between them. You met the tool in the lesson on analogy. A quick version: *would I accept this reasoning if I were on the receiving end?*
+
+## Three shortcuts to avoid
+
+- **"That's just your opinion."** Some views are better supported than others. A view that rests on false facts, or that its holder won't apply to themselves, is in worse shape than one that doesn't.
+- **"Who's to say?"** That a question is hard doesn't mean that it has no better or worse answers. And "you should respect all opinions" is itself a moral claim.
+- **"It's legal / natural / traditional / common, so it's right."** Each needs a premise that turns out to have counterexamples.
+
+Understanding a view is different from agreeing with it. In a course like this you'll be asked to state, as strongly as you can, positions that you reject.
+
+## Worked example 1
+
+> "Tuition should be free, because education benefits everyone in society."
+
+**Plan.** Sort the premises, supply the principle, test it, and see what is left over.
+
+**Solve.**
+
+> 1. Education benefits everyone in society. *(factual)*
+> 2. *(unstated)* What benefits everyone should be free to those who use it. *(evaluative)*
+> 3. So, tuition should be free.
+
+*Testing 2*: buses, dentists and farms benefit everyone too, and many people don't think that they should all be free. The principle as stated is too broad. *Refinement*: "What benefits everyone should be paid for by everyone, at least in proportion to the benefit." This supports *some* public funding, and most countries have that already. Whether it should be *full* funding depends on how the benefit is shared between students and the public (factual), and on what counts as a fair share (evaluative).
+
+**Check.** Do the same to an argument on the other side. "Students gain higher incomes, so they should pay for it all themselves." Its unstated principle, *those who gain should pay the full cost*, is too broad as well: it would have parents of young children pay the full cost of grade one. Both sides have work to do, and the refined question is much more precise than the one that we started with.
+
+## Worked example 2
+
+> "We shouldn't use facial recognition in the residence. It would catch a few thefts, but it treats every student as a suspect."
+
+**Plan.** Which kinds of reason are weighed? What would settle the matter?
+
+**Solve.** Factual: it would catch a few thefts. Evaluative: treating people who have done nothing as suspects is wrong, or at least a serious cost. The unstated premise is that this cost outweighs the benefit of preventing a few thefts. The first reason is about *consequences*, and the second about *rights or respect*. Someone may disagree on the facts (perhaps it would stop many thefts, and assaults too) or on the value (perhaps scanning isn't treating people as suspects, any more than a lock on the door is).
+
+**Check.** Which facts could move the arguer? If the answer is "none", the disagreement is about values, and quoting more crime figures won't help. If the answer is "if there were many assaults", the facts matter after all.
+
+## Common mistakes
+
+- Leaving the evaluative premise out and thinking that the facts did all the work.
+- Taking one counterexample as refuting *every* version of a principle.
+- Comparing the *ideal* form of your own proposal with the *actual* form of the alternative.
+
+## Recap
+
+No "ought" without an evaluative premise. Sort facts from values. State the principle, look for a case that breaks it, refine. Like cases alike. Find out whether a disagreement is about facts, values, or both.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: moral-practical-reasoning-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Factual or evaluative? Judge each claim by what kind of claim it is, not by whether it''s true.'
+premises:
+  - id: p1
+    text: 'Closing the clinic would add an hour to some patients'' trips.'
+  - id: p2
+    text: 'It''s unfair for rural patients to have longer trips.'
+  - id: p3
+    text: 'Most residents believe that the closure is unfair.'
+  - id: p4
+    text: 'The savings are worth the inconvenience.'
+responses:
+  - id: r1
+    text: 'Evaluative'
+  - id: r2
+    text: 'Factual'
+answer:
+  p1: r2
+  p2: r1
+  p3: r2
+  p4: r1
+scoring: partial
+reuse_responses: true
+hint: 'Could a survey, a clock or an account book settle it?'
+explanation: |-
+  The first is a prediction that can be checked. The second judges fairness. The third is about *what people believe*, and a survey can settle that, though the belief itself is evaluative. "Worth" weighs one thing against another by some standard of value.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"Animals can feel pain. So it''s wrong to keep hens in cages too small to turn round in." Which unstated premise fits best?'
+options:
+  - id: a
+    text: 'Everything that feels pain has the same rights as a human being.'
+    feedback: 'Far stronger than necessary.'
+  - id: b
+    text: 'Hens are animals.'
+    feedback: 'Needed too, but it''s factual and doesn''t get us to "wrong".'
+  - id: c
+    text: 'Most people dislike cages.'
+    feedback: 'That''s a fact about opinions, and doesn''t give an "ought".'
+  - id: d
+    text: 'It''s wrong to cause serious suffering to a creature that can feel pain, without a very good reason.'
+    feedback: 'Right.'
+answer: d
+hint: 'You need an evaluative claim, and no stronger than necessary.'
+explanation: |-
+  The premise is a fact, and the conclusion says "wrong", so an evaluative link is needed. The first option supplies one that is modest and widely shared, with room for "a very good reason". It also leaves two factual gaps to fill: that such cages do cause serious suffering, and that there's no such reason.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Someone holds the principle, "It''s always wrong to break a promise." Which case tests it hardest?'
+options:
+  - id: a
+    text: 'You promised to meet a friend for lunch, and on the way you find an injured child who needs your help.'
+    feedback: 'Right: keeping the promise seems clearly wrong here.'
+  - id: b
+    text: 'You promised to meet a friend for lunch, and you''d rather stay in bed.'
+    feedback: 'The principle''s verdict seems right.'
+  - id: c
+    text: 'You never made any promise.'
+    feedback: 'The principle doesn''t apply.'
+  - id: d
+    text: 'A friend broke a promise to you.'
+    feedback: 'It''s agreed to be wrong.'
+answer: a
+hint: 'Look for a case that it covers and where its verdict looks mistaken.'
+explanation: |-
+  "Always" allows no exceptions, and most people judge that you should help the child. Options: refine it ("wrong *unless a much weightier duty conflicts*"), or keep it and accept that you should leave the child. The refined form explains why the lazy case is still wrong.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: |-
+  Two people disagree about whether a city should ban cars from its centre. Which remarks show that the disagreement is, at least in part, about **facts**? Choose all that apply.
+options:
+  - id: a
+    text: '"It isn''t fair to people who live far out." "I think it''s perfectly fair."'
+  - id: b
+    text: '"It would make the air cleaner." "Not noticeably, since most of it blows in from the highway."'
+  - id: c
+    text: '"Clean air matters more than convenience." "I don''t agree. People should decide for themselves how to travel."'
+  - id: d
+    text: '"Shops there would lose a third of their trade." "No, trade would go up."'
+answer: [b, d]
+scoring: partial
+hint: 'Which could be tested by trying it out and measuring?'
+explanation: |-
+  Trade and air quality can be measured before and after. The other two exchanges are about how much things matter and about what is fair. (A disagreement about fairness may still rest on a hidden factual one, such as how good the buses are.)
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: '"Everyone cheats a little on their taxes, so it''s all right." Which is the best reply using consistency?'
+options:
+  - id: a
+    text: '"Not everyone does."'
+    feedback: 'It questions the fact, and leaves the principle alone.'
+  - id: b
+    text: '"It''s illegal."'
+    feedback: 'True, but the speaker may think that legal and right are different.'
+  - id: c
+    text: '"Would you say that it''s all right for your landlord to cheat you a little, if all landlords did?"'
+    feedback: 'Right: the same principle in a case the speaker is likely to reject.'
+  - id: d
+    text: '"That''s just your opinion."'
+    feedback: 'It ends the discussion without giving a reason.'
+answer: c
+hint: 'What principle is being used? Try it on another case.'
+explanation: |-
+  The principle is "whatever everyone does is all right". A parallel case where the speaker is the one who loses shows what the principle allows. The speaker can give it up, or explain what makes the two cases different.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: moral-practical-reasoning-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which argument is **not** missing an evaluative premise?'
+options:
+  - id: a
+    text: '"The levy would raise \$3 million. So we should have it."'
+    feedback: 'It needs a claim about whether that is worth the cost.'
+  - id: b
+    text: '"Other cities have the levy. So we should."'
+    feedback: 'It needs "we should do as other cities do".'
+  - id: c
+    text: '"The levy would take most from those who can least afford it, and burdens shouldn''t fall hardest on the poorest. So we shouldn''t have the levy."'
+    feedback: 'Right: "burdens shouldn''t fall..." is stated.'
+  - id: d
+    text: '"The levy is unpopular. So we shouldn''t have it."'
+    feedback: 'It needs something like "we shouldn''t adopt what is unpopular".'
+answer: c
+hint: 'Find the one that has a "should" among its *premises*.'
+explanation: |-
+  The first gives a factual premise and an evaluative one, so the step is out in the open. It may still be challenged, on the fact, on the principle, or on whether other benefits outweigh it. The others go straight from facts to "should".
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: 'True or false: if two people agree on all the relevant facts, they must reach the same conclusion about what ought to be done.'
+answer: false
+hint: 'Think of the pianist and the accountant.'
+explanation: |-
+  False. They may weigh the same outcomes differently, or accept different principles. This doesn't mean that nothing more can be said. They can test their principles against cases and look for shared ones.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: '"Eating meat is natural for humans, so there''s nothing wrong with it." What is the most effective criticism of **this argument**?'
+options:
+  - id: a
+    text: 'Eating meat is wrong.'
+    feedback: 'That denies the conclusion without touching the argument.'
+  - id: b
+    text: 'Some people enjoy vegetables.'
+    feedback: 'Beside the point.'
+  - id: c
+    text: 'Humans don''t naturally eat meat.'
+    feedback: 'A factual reply, and a doubtful one. The main weakness is the principle.'
+  - id: d
+    text: 'It relies on "what is natural is not wrong", and aggression is natural too.'
+    feedback: 'Right: it finds the principle and gives a counterexample.'
+answer: d
+hint: 'State the hidden principle, then break it.'
+explanation: |-
+  The appeal to nature needs a link from *natural* to *not wrong*. Natural things include aggression and disease, so the link is false as stated. This doesn't show that eating meat is wrong. Those who defend it have better arguments than this one, and so do those who oppose it.
+```
+
+```mcf-question
+id: c4
+type: ordering
+prompt: 'Put the steps for analysing a moral argument into a sensible order.'
+items:
+  - id: a
+    text: 'Test the principle on other cases and refine it if necessary.'
+  - id: b
+    text: 'List the stated premises, and sort them into factual and evaluative.'
+  - id: c
+    text: 'Judge whether the facts and the refined principle support the conclusion.'
+  - id: d
+    text: 'Supply the principle that is needed to reach the conclusion, if it is unstated.'
+  - id: e
+    text: 'State the conclusion as a claim about what ought, or ought not, to be done.'
+answer: [e, b, d, a, c]
+scoring: partial
+hint: 'You can''t test a principle before you''ve found it.'
+explanation: |-
+  The conclusion shows what is needed. Sorting the premises shows what is missing. The supplied principle is tested by cases. The final judgement uses its best version, so that you criticize the argument in its strongest form.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  A committee member says: "My plan, if everyone cooperated, would cut waste to zero. The current system, with all its missed pickups, cuts it only by half." What is the flaw in the comparison?
+options:
+  - id: a
+    text: 'It sets an ideal version of one option against the real-life version of the other.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It uses facts and not values.'
+    feedback: 'Facts are needed, and the value of less waste is shared.'
+  - id: c
+    text: 'It begs the question.'
+    feedback: 'The premise doesn''t assume that the plan is better.'
+  - id: d
+    text: 'It is an ad hominem.'
+    feedback: 'Nobody is attacked.'
+answer: a
+hint: 'Would everyone cooperate?'
+explanation: |-
+  The fair comparison is real with real (what would the plan achieve with ordinary people and the odd missed pickup?), or ideal with ideal. This slip is common on every side of policy debates.
+```
+
+:::mcf-end

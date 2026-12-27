@@ -1,0 +1,304 @@
+---
+id: curved-mirrors
+title: 'Curved mirrors and image formation'
+description: 'Focal point of a spherical mirror, principal rays, the mirror equation, magnification and sign conventions.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: mirror-image
+    statement: 'Locate and describe the image in a concave or convex mirror by ray diagram and by equation.'
+completion:
+  all:
+    - activity: curved-mirrors-notes
+      requirement: viewed
+    - activity: curved-mirrors-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: curved-mirrors-notes
+title: 'Curved mirrors'
+:::
+
+# Curved mirrors
+
+A shaving mirror makes your face larger. A shop's security mirror makes the whole room smaller. Hold a shiny soup spoon at arm's length and your image in the hollow side is upside down. All of these are the law of reflection on a curved surface, and one equation covers them.
+
+## The focal point
+
+A **concave** mirror curves toward the object like the inside of a bowl; a **convex** mirror bulges toward it. For a mirror that is part of a sphere of radius $R$, call the centre of the sphere $C$ and the line through $C$ and the middle of the mirror the **axis**.
+
+Send in a ray parallel to the axis at height $h$. The normal at the point it hits is the radius to $C$, so the angle of incidence satisfies $\sin\theta=h/R$. The reflected ray makes angle $2\theta$ with the axis. For rays near the axis the angles are small, so $\theta\approx h/R$, and the ray crosses the axis a distance $f$ from the mirror where $2\theta\approx h/f$. Combining,
+
+$$
+f=\frac{R}{2}.
+$$
+
+The height $h$ cancelled. That is the important part: *all* parallel rays near the axis pass through one point, the **focal point** $F$. For rays far from the axis the small-angle step fails and the focus blurs (spherical aberration), which is why telescope mirrors are parabolas instead.
+
+A convex mirror spreads parallel rays so that they seem to come from a point behind it, also at distance $R/2$. Its focal length is taken as negative.
+
+## Three principal rays
+
+To find the image of an arrow's tip, draw any two of these:
+
+1. In parallel to the axis, out through $F$ (concave) or as if from $F$ (convex).
+2. In through $F$ (or heading for it), out parallel to the axis.
+3. To the middle of the mirror, out at the same angle on the other side of the axis.
+
+![Concave mirror with an object beyond the centre of curvature. Three rays from the tip reflect and meet at a real, inverted, smaller image between C and F.](asset:concave-mirror-rays)
+
+![Convex mirror. Reflected rays spread apart; dashed extensions behind the mirror meet at an upright, smaller, virtual image between the mirror and F.](asset:convex-mirror-rays)
+
+## The mirror equation
+
+Let $d_o$ be the object distance and $d_i$ the image distance, measured from the mirror along the axis. Ray 3 makes two similar triangles, one with sides $h_o,d_o$ and one with sides $h_i,d_i$, so the sizes are in the ratio $d_i/d_o$. Ray 1 makes two more: the ray passes from height $h_o$ at the mirror through $F$ to the image, so the sizes are also in the ratio $(d_i-f)/f$. Setting them equal,
+
+$$
+\frac{d_i}{d_o}=\frac{d_i-f}{f}\quad\Longrightarrow\quad \frac{1}{d_o}+\frac{1}{d_i}=\frac{1}{f}.
+$$
+
+The **magnification** is
+
+$$
+m=\frac{h_i}{h_o}=-\frac{d_i}{d_o},
+$$
+
+where the minus sign makes $m$ negative for an inverted image.
+
+**Signs** (the "real is positive" convention, also used for lenses):
+
+| Quantity | Positive | Negative |
+|---|---|---|
+| $f$ | concave mirror | convex mirror |
+| $d_i$ | real image, in front of the mirror | virtual image, behind it |
+| $m$ | upright | inverted |
+
+## Example 1: concave, object far away
+
+*A 5.0 cm tall candle stands 45.0 cm in front of a concave mirror with $R=30.0$ cm. Describe the image.*
+
+**Plan.** $f=+15.0$ cm; solve for $d_i$, then $m$.
+
+**Solve.** $\dfrac1{d_i}=\dfrac1{15.0}-\dfrac1{45.0}=\dfrac{3-1}{45.0}$, so $d_i=+22.5$ cm. Then $m=-22.5/45.0=-0.500$, so $h_i=-2.5$ cm.
+
+The image is real, inverted, half size, 22.5 cm in front of the mirror. You could catch it on a small card.
+
+**Check.** The object is beyond $C$ (30 cm), and the image lies between $F$ (15 cm) and $C$, which matches the ray diagram.
+
+## Example 2: choosing a shaving mirror
+
+*You want an upright image 2.50 times life size when your face is 24.0 cm from a mirror. What radius of curvature do you need?*
+
+**Plan.** Upright means $m=+2.50$. Get $d_i$, then $f$, then $R$.
+
+**Solve.** $m=-d_i/d_o$ gives $d_i=-2.50(24.0)=-60.0$ cm, a virtual image. Then
+
+$$
+\frac1f=\frac1{24.0}-\frac1{60.0}=0.02500\ \mathrm{cm^{-1}}\quad\Rightarrow\quad f=40.0\ \mathrm{cm},\ R=80.0\ \mathrm{cm}.
+$$
+
+**Check.** $f$ is positive, so the mirror is concave, and the object is inside the focal length ($24<40$), which is the only way a concave mirror gives an upright image. A convex mirror could not do this: its image is always smaller than the object.
+
+## What to expect
+
+| Mirror and object position | Image |
+|---|---|
+| Concave, $d_o>2f$ | real, inverted, smaller |
+| Concave, $d_o=2f$ | real, inverted, same size |
+| Concave, $f<d_o<2f$ | real, inverted, larger |
+| Concave, $d_o<f$ | virtual, upright, larger |
+| Convex, any $d_o$ | virtual, upright, smaller |
+
+You don't need to memorize the table if you can redraw rays 1 and 3. As the object moves from far away toward $F$, the real image runs from $F$ out to infinity; as the object crosses $F$, the image reappears behind the mirror.
+
+## Common mistakes
+
+- **Forgetting to invert.** After $1/d_i=0.0444$, the answer is 22.5, not 0.0444. If your image distance is tiny, look here first.
+- **Using $R$ for $f$.** The focal length is half the radius.
+- **Leaving out the negative sign of a convex mirror's $f$.** The check is easy: a convex mirror must give $d_i<0$ and $0<m<1$.
+
+## Recap
+
+$f=R/2$ (negative for convex), $\dfrac1{d_o}+\dfrac1{d_i}=\dfrac1f$, $m=-\dfrac{d_i}{d_o}$. Negative $d_i$ means virtual, and negative $m$ means inverted.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: curved-mirrors-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A concave mirror has a radius of curvature of 1.20 m. How far from the mirror does sunlight come to a focus, in m?'
+answer: 0.60
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'The Sun is so far away that its rays arrive parallel.'
+explanation: 'Parallel rays meet at the focal point, $f=R/2=1.20/2=0.60$ m.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'An object is 20.0 cm from a concave mirror of focal length 12.0 cm. Find the image distance in cm.'
+answer: 30.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$1/d_i=1/f-1/d_o$, then invert.'
+explanation: '$1/d_i=1/12.0-1/20.0=0.08333-0.05000=0.03333\ \mathrm{cm^{-1}}$, so $d_i=+30.0$ cm. It is real, in front of the mirror.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For the object in the previous question ($d_o=20.0$ cm, $f=12.0$ cm), what is the magnification, with its sign?'
+answer: -1.50
+tolerance:
+  relative: 0.02
+hint: '$m=-d_i/d_o$.'
+explanation: '$d_i=30.0$ cm, so $m=-30.0/20.0=-1.50$: inverted and 1.5 times larger. That fits the table, since $f<d_o<2f$.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A convex mirror has focal length of magnitude 30.0 cm. An object is 40.0 cm in front of it. Find $d_i$ in cm, including the sign.'
+answer: -17.1
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'For a convex mirror $f=-30.0$ cm.'
+explanation: '$1/d_i=-1/30.0-1/40.0=-0.05833\ \mathrm{cm^{-1}}$, so $d_i=-17.1$ cm. The image is virtual, 17.1 cm behind the mirror.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'You see an upright, enlarged image of your eye in a mirror. Which is true?'
+options:
+  - id: a
+    text: 'The mirror is concave and your eye is closer than the focal length.'
+    feedback: 'Correct: this is the shaving-mirror case.'
+  - id: b
+    text: 'The mirror is flat.'
+    feedback: 'A flat mirror gives an upright image of the same size.'
+  - id: c
+    text: 'The mirror is concave and your eye is beyond the centre of curvature.'
+    feedback: 'That gives an inverted, reduced image.'
+  - id: d
+    text: 'The mirror is convex and your eye is closer than the focal length.'
+    feedback: 'A convex mirror always gives a reduced image.'
+answer: a
+hint: 'Which mirror can ever give $m>1$?'
+explanation: '$m=-d_i/d_o>1$ needs a virtual image farther from the mirror than the object. Only a concave mirror with $d_o<f$ does that.'
+```
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put these steps in order to find where to place an object so that a concave mirror of known $f$ gives a real image twice as large as the object.'
+items:
+  - id: s1
+    text: 'Substitute into $1/d_o+1/d_i=1/f$ to get $\frac{3}{2d_o}=\frac1f$.'
+  - id: s2
+    text: 'Note that a real image formed by a single mirror is inverted, so $m=-2$.'
+  - id: s3
+    text: 'Check that $f<d_o<2f$, as an enlarged real image requires.'
+  - id: s4
+    text: 'Use $m=-d_i/d_o$ to write $d_i=2d_o$.'
+  - id: s5
+    text: 'Solve: $d_o=\frac32f$.'
+answer: [s2, s4, s1, s5, s3]
+scoring: partial
+hint: 'Decide the sign of $m$ before any algebra.'
+explanation: 'A real single-mirror image is inverted, so $m=-2$, giving $d_i=2d_o$. Then $\frac1{d_o}+\frac1{2d_o}=\frac3{2d_o}=\frac1f$, so $d_o=1.5f$, which lies between $f$ and $2f$ as expected.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A shop''s convex mirror must show a 1.80 m tall customer standing 6.00 m away with an image 0.193 m tall. What is the magnitude of the mirror''s radius of curvature, in m?'
+answer: 1.44
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Find $d_i$ from the magnification. Virtual image: $d_i$ is negative.'
+explanation: '$m=0.193/1.80=0.1072$, so $d_i=-0.1072(6.00)=-0.6433$ m. Then $1/f=1/6.00-1/0.6433=0.1667-1.5544=-1.3877\ \mathrm{m^{-1}}$, $f=-0.7206$ m and $\lvert R\rvert=1.44$ m.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: curved-mirrors-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'An object is placed 12.0 cm in front of a concave mirror with $f=18.0$ cm. Find $d_i$ in cm, with its sign.'
+answer: -36.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'The object is inside the focal length. What kind of image do you expect?'
+explanation: '$1/d_i=1/18.0-1/12.0=-0.02778\ \mathrm{cm^{-1}}$, so $d_i=-36.0$ cm: virtual, behind the mirror, with $m=+3.00$.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'An object moves from very far away toward the focal point of a concave mirror, never crossing it. The real image'
+options:
+  - id: a
+    text: 'moves away from the mirror and grows.'
+    feedback: 'Correct: from $F$ out toward infinity.'
+  - id: b
+    text: 'moves toward the mirror and shrinks.'
+    feedback: 'Check two values: with $f=10$ cm, $d_o=100$ gives $d_i=11.1$, but $d_o=15$ gives $30$.'
+  - id: c
+    text: 'stays at the focal point.'
+    feedback: 'Only for objects very far away.'
+  - id: d
+    text: 'becomes virtual.'
+    feedback: 'It turns virtual only once the object is inside $F$.'
+answer: a
+hint: 'Try $f=10$ cm with $d_o=100$ cm and then $15$ cm.'
+explanation: '$1/d_i=1/f-1/d_o$. As $d_o$ falls toward $f$, the right side falls toward zero, so $d_i$ grows without limit, and $\lvert m\rvert=d_i/d_o$ grows too.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A concave mirror forms a real image three times the size of the object when the object is 26.7 cm away. What is its radius of curvature in cm?'
+answer: 40.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Real means inverted, so $m=-3$.'
+explanation: '$d_i=3(26.7)=80.1$ cm. $1/f=1/26.7+1/80.1=0.04994\ \mathrm{cm^{-1}}$, so $f=20.0$ cm and $R=2f=40.0$ cm.'
+```
+```mcf-question
+id: c4
+type: multiple_select
+prompt: 'Which statements are true of **every** image in a convex mirror (real object)?'
+options:
+  - id: a
+    text: 'It is virtual.'
+  - id: b
+    text: 'It is upright.'
+  - id: c
+    text: 'It is smaller than the object.'
+  - id: d
+    text: 'It can be caught on a screen.'
+  - id: e
+    text: 'It lies farther from the mirror than the object does.'
+answer: [a, b, c]
+scoring: partial
+hint: 'With $f<0$, look at the sign of $1/d_i=1/f-1/d_o$.'
+explanation: 'Both terms on the right are negative, so $d_i<0$: virtual, and it can''t be caught on a screen. Since $1/\lvert d_i\rvert=1/\lvert f\rvert+1/d_o>1/d_o$, we get $\lvert d_i\rvert<d_o$, so $0<m<1$: upright and reduced.'
+```
+
+:::mcf-end

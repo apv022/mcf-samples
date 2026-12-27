@@ -1,0 +1,10 @@
+id: integration-techniques
+title: "Integration techniques"
+description: "Parts, trigonometric integrals, trigonometric substitution, partial fractions, and how to choose."
+lessons:
+  - lessons/01-integration-by-parts.mcf
+  - lessons/02-trigonometric-integrals.mcf
+  - lessons/03-trigonometric-substitution.mcf
+  - lessons/04-partial-fractions.mcf
+  - lessons/05-strategy.mcf
+  - lessons/06-chapter-review.mcf

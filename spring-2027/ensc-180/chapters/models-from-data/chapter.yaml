@@ -1,0 +1,9 @@
+id: models-from-data
+title: Models from data
+description: 'Polynomials, interpolation, least squares, statistics and Monte Carlo simulation.'
+lessons:
+- lessons/01-polynomials.mcf
+- lessons/02-interpolation.mcf
+- lessons/03-least-squares.mcf
+- lessons/04-statistics-simulation.mcf
+- lessons/09-review.mcf

@@ -1,0 +1,322 @@
+---
+id: diagnostic-and-refresher
+title: 'Diagnostic quiz and prerequisite refresher'
+description: 'A 14-question diagnostic on vectors, mechanics, calculus and units, then a compact refresher keyed to it.'
+estimated_duration: PT75M
+learning_outcomes:
+  - id: vector-components
+    statement: 'Resolve and add vectors by components.'
+  - id: integrate-small-pieces
+    statement: 'Set up a sum over small pieces as an integral.'
+---
+
+:::mcf-activity
+type: assessment
+id: diagnostic-and-refresher-test
+title: 'Diagnostic quiz: take this first'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: d1
+type: numeric
+prompt: 'Two forces act on a ring: 5.00 N along $+x$, and 3.00 N at $130^\circ$ measured counter-clockwise from $+x$. What is the magnitude of the resultant, in N?'
+answer: 3.84
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Add components, not magnitudes. The second force has a negative $x$ component.'
+explanation: '$F_x = 5.00+3.00\cos130^\circ = 5.00-1.928 = 3.072$ N and $F_y = 3.00\sin130^\circ = 2.298$ N. So $F=\sqrt{3.072^2+2.298^2}=3.84$ N. If you got 8.00 N you added magnitudes; review section 1.'
+```
+```mcf-question
+id: d2
+type: multiple_choice
+prompt: 'A vector has components $A_x=-4.0$ and $A_y=+3.0$. What angle does it make with $+x$, measured counter-clockwise?'
+options:
+  - id: a
+    text: '$127^\circ$'
+    feedback: 'You measured from the $y$ axis and added $90^\circ$ to the wrong angle. Review section 1.'
+  - id: b
+    text: '$-37^\circ$'
+    feedback: 'This is what $\tan^{-1}(3.0/(-4.0))$ gives, but it points into the fourth quadrant, where $x$ is positive. Review section 1.'
+  - id: c
+    text: '$143^\circ$'
+    feedback: 'Correct: second quadrant, $180^\circ-36.9^\circ$.'
+  - id: d
+    text: '$37^\circ$'
+    feedback: 'The sign of $A_x$ was dropped. Sketch the vector first; review section 1.'
+answer: c
+hint: 'Which quadrant is the vector in?'
+explanation: 'The reference angle is $\tan^{-1}(3.0/4.0)=36.9^\circ$. With $x$ negative and $y$ positive the vector is in the second quadrant, so the angle is $180^\circ-36.9^\circ=143^\circ$.'
+```
+```mcf-question
+id: d3
+type: numeric
+prompt: 'Write 450 nm in metres.'
+answer: 4.5e-7
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Nano means $10^{-9}$.'
+explanation: '$450\ \mathrm{nm}=450\times10^{-9}\ \mathrm m=4.5\times10^{-7}\ \mathrm m$. Prefixes are in section 2.'
+```
+```mcf-question
+id: d4
+type: numeric
+prompt: 'A square plate has area $0.32\ \mathrm{cm^2}$. What is this in $\mathrm{m^2}$?'
+answer: 3.2e-5
+unit: 'm^2'
+tolerance:
+  relative: 0.02
+hint: '$1\ \mathrm{cm^2}$ is a square 0.01 m on a side.'
+explanation: '$1\ \mathrm{cm^2}=(10^{-2}\ \mathrm m)^2=10^{-4}\ \mathrm{m^2}$, so $0.32\ \mathrm{cm^2}=3.2\times10^{-5}\ \mathrm{m^2}$. If you got $3.2\times10^{-3}$ you converted length, not area; see section 2.'
+```
+```mcf-question
+id: d5
+type: numeric
+prompt: 'A 0.50 kg ball starts from rest and a constant net force of 4.0 N acts on it over a distance of 25 m. What is its final speed in m/s?'
+answer: 20
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: 'Work done equals the change in kinetic energy.'
+explanation: '$W=Fd=(4.0)(25)=100$ J $=\tfrac12mv^2$, so $v=\sqrt{2(100)/0.50}=20$ m/s. Review section 3 if the work-energy theorem didn''t come to mind.'
+```
+```mcf-question
+id: d6
+type: multiple_choice
+prompt: 'A particle moves in a circle of radius $r$ at constant speed $v$. Which statement about the net force is correct?'
+options:
+  - id: a
+    text: 'It points along the velocity.'
+    feedback: 'A force along the velocity would change the speed. Review section 3.'
+  - id: b
+    text: 'It has magnitude $mv^2/r$ and points toward the centre.'
+    feedback: 'Correct. We use this for charges in magnetic fields.'
+  - id: c
+    text: 'It is zero because the speed is constant.'
+    feedback: 'Velocity is changing direction, so there is an acceleration. Review section 3.'
+  - id: d
+    text: 'It has magnitude $mv^2/r$ and points outward.'
+    feedback: 'The acceleration points toward the centre, and so must the net force. Review section 3.'
+answer: b
+hint: 'Which way is the velocity changing?'
+explanation: 'The velocity vector turns toward the centre, so the acceleration $v^2/r$ and the net force $mv^2/r$ both point inward.'
+```
+```mcf-question
+id: d7
+type: multiple_choice
+prompt: 'Which expression is $\displaystyle\int_1^{\infty}\frac{dx}{x^2}$?'
+options:
+  - id: a
+    text: 'Infinite'
+    feedback: 'That is true for $1/x$, not $1/x^2$. Review section 4.'
+  - id: b
+    text: '$-1$'
+    feedback: 'The antiderivative is $-1/x$; subtracting the lower limit gives a positive number. Review section 4.'
+  - id: c
+    text: '1'
+    feedback: 'Correct.'
+  - id: d
+    text: '0'
+    feedback: 'You evaluated only the upper limit. Review section 4.'
+answer: c
+hint: 'The antiderivative of $x^{-2}$ is $-x^{-1}$.'
+explanation: '$\left[-\tfrac1x\right]_1^\infty = 0-(-1)=1$. This integral reappears when we find electric potential.'
+```
+```mcf-question
+id: d8
+type: numeric
+prompt: 'Solve $e^{-x}=0.500$ for $x$.'
+answer: 0.693
+tolerance:
+  relative: 0.02
+hint: 'Take the natural logarithm of both sides.'
+explanation: '$-x=\ln0.500=-0.693$, so $x=0.693$. Exponentials appear in every RC and RL problem; see section 4.'
+```
+```mcf-question
+id: d9
+type: numeric
+prompt: 'Solve the pair $x+y=10$ and $2x-3y=5$. Give $x$.'
+answer: 7.0
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Multiply the first equation by 3 and add.'
+explanation: '$3x+3y=30$. Adding $2x-3y=5$ gives $5x=35$, so $x=7.0$ (and $y=3.0$). Circuit problems need this often.'
+```
+```mcf-question
+id: d10
+type: multiple_choice
+prompt: 'A rod of length $L$ has linear density $\lambda(x)=bx$ (kg/m), with $x$ measured from one end. What is its total mass?'
+options:
+  - id: a
+    text: '$b$'
+    feedback: 'You differentiated instead of integrating. Review section 5.'
+  - id: b
+    text: '$bL^2$'
+    feedback: 'You multiplied the density at the far end by the length, but the density is smaller elsewhere. Review section 5.'
+  - id: c
+    text: '$\tfrac12 bL^2$'
+    feedback: 'Correct: add up $dm=\lambda\,dx$.'
+  - id: d
+    text: '$bL$'
+    feedback: 'That is the density at $x=L$, with units kg/m, not a mass. Review section 5.'
+answer: c
+hint: 'A short piece $dx$ has mass $\lambda(x)\,dx$.'
+explanation: '$M=\int_0^L bx\,dx=\tfrac12bL^2$. The same reasoning gives the field of a charged rod.'
+```
+```mcf-question
+id: d11
+type: numeric
+prompt: 'Convert $3.00^\circ$ to radians.'
+answer: 0.0524
+unit: 'rad'
+tolerance:
+  relative: 0.02
+hint: '$180^\circ=\pi$ rad.'
+explanation: '$3.00\times\pi/180=0.0524$ rad. For angles this small, $\sin\theta\approx\tan\theta\approx\theta$ in radians.'
+```
+```mcf-question
+id: d12
+type: multiple_choice
+prompt: 'For small $\theta$ in radians, which approximation is right?'
+options:
+  - id: a
+    text: '$\sin\theta\approx1-\theta$'
+    feedback: 'At $\theta=0$ sine is 0, not 1. Review section 4.'
+  - id: b
+    text: '$\sin\theta\approx\tan\theta\approx\theta$'
+    feedback: 'Correct. We use it in lenses and interference.'
+  - id: c
+    text: '$\cos\theta\approx\theta$'
+    feedback: 'Cosine is near 1 at small angles. Review section 4.'
+  - id: d
+    text: '$\sin\theta\approx\theta$ with $\theta$ in degrees'
+    feedback: 'Try $\theta=3$: $\sin3^\circ=0.052$, not 3. Review section 4.'
+answer: b
+hint: 'Test each with $\theta=0.05$ on a calculator.'
+explanation: '$\sin0.05=0.04998$ and $\tan0.05=0.05004$, both nearly 0.05.'
+```
+```mcf-question
+id: d13
+type: numeric
+prompt: 'A right triangle has hypotenuse 2.00 m and the side adjacent to angle $\theta$ is 1.00 m. Find $\theta$ in degrees.'
+answer: 60.0
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'Adjacent over hypotenuse.'
+explanation: '$\cos\theta=1.00/2.00$, so $\theta=60.0^\circ$.'
+```
+```mcf-question
+id: d14
+type: multiple_choice
+prompt: 'A length is measured as $L=2.00\pm0.02$ m. What is the percentage uncertainty in $L^2$?'
+options:
+  - id: a
+    text: '1%'
+    feedback: 'That is the percentage uncertainty in $L$ itself. Review section 6.'
+  - id: b
+    text: '0.04%'
+    feedback: 'You squared the percentage. Review section 6.'
+  - id: c
+    text: '4%'
+    feedback: 'You doubled twice. Review section 6.'
+  - id: d
+    text: '2%'
+    feedback: 'Correct: powers multiply percentage uncertainties.'
+answer: d
+hint: '$L^2=L\times L$, and percentage uncertainties of a product of the same quantity add.'
+explanation: 'The relative uncertainty in $L$ is $0.02/2.00=1\%$. Raising to the power 2 doubles it to 2%.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: diagnostic-and-refresher-notes
+title: 'Prerequisite refresher'
+:::
+
+# Prerequisite refresher
+
+Read only the sections your diagnostic pointed to. Each has the idea, one worked example, and the place in the course where you'll need it.
+
+## 1. Vectors by components
+
+To add vectors, add components:
+
+$$
+A_x=A\cos\theta,\quad A_y=A\sin\theta,\quad A=\sqrt{A_x^2+A_y^2},
+$$
+
+where $\theta$ is measured counter-clockwise from $+x$. Getting the angle back needs care. A calculator's $\tan^{-1}$ only returns angles between $-90^\circ$ and $90^\circ$, so if $A_x<0$ you add $180^\circ$.
+
+**Example.** Add 6.0 N along $+y$ and 8.0 N along $-x$. Components: $(-8.0,\,6.0)$ N. Magnitude $\sqrt{64+36}=10$ N. The calculator gives $\tan^{-1}(6.0/(-8.0))=-36.9^\circ$. Since $x$ is negative, the direction is $180^\circ-36.9^\circ=143.1^\circ$. A quick sketch confirms it: up and to the left.
+
+The **cross product** $\vec A\times\vec B$ has magnitude $AB\sin\phi$, where $\phi$ is the angle between the vectors. Its direction is perpendicular to both, given by the right-hand rule: point the fingers of your right hand along $\vec A$, curl them toward $\vec B$ through the smaller angle, and your thumb gives the direction. For example, $\hat\imath\times\hat\jmath=\hat k$. The **dot product** $\vec A\cdot\vec B=AB\cos\phi=A_xB_x+A_yB_y+A_zB_z$ is a number. We need cross products for magnetic forces and dot products for work and flux.
+
+## 2. Prefixes and powers of ten
+
+| Prefix | Symbol | Factor | Typical use here |
+|---|---|---|---|
+| pico | p | $10^{-12}$ | capacitance |
+| nano | n | $10^{-9}$ | wavelength, charge |
+| micro | $\mu$ | $10^{-6}$ | charge, capacitance |
+| milli | m | $10^{-3}$ | current, length |
+| kilo | k | $10^{3}$ | resistance, voltage |
+| mega | M | $10^{6}$ | resistance, frequency |
+
+Area and volume conversions use the square and cube of the length factor: $1\ \mathrm{mm^2}=10^{-6}\ \mathrm{m^2}$, not $10^{-3}$.
+
+**Example.** A wire of diameter 1.0 mm has cross-section $\pi(0.50\times10^{-3})^2=7.9\times10^{-7}\ \mathrm{m^2}$.
+
+## 3. Mechanics you will reuse
+
+- Newton's second law: $\sum\vec F=m\vec a$. With constant acceleration, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\,\Delta x$.
+- Circular motion: net force $mv^2/r$ toward the centre.
+- Work by a constant force: $W=Fd\cos\theta$. Net work equals the change in $K=\tfrac12mv^2$.
+- Conservative forces: $W=-\Delta U$, so $K+U$ stays constant if only they do work.
+- Torque: $\tau=rF\sin\theta$.
+
+**Example.** An electron ($9.11\times10^{-31}$ kg) starts from rest and a force of $1.6\times10^{-15}$ N acts over 2.0 cm. The work is $3.2\times10^{-17}$ J, so $v=\sqrt{2W/m}=\sqrt{2(3.2\times10^{-17})/(9.11\times10^{-31})}=8.4\times10^{6}$ m/s. That is about 3% of the speed of light, so Newtonian mechanics is fine.
+
+## 4. Calculus and small angles
+
+The integrals we need most:
+
+$$
+\int x^n\,dx=\frac{x^{n+1}}{n+1}\ (n\neq-1),\qquad \int\frac{dx}{x}=\ln|x|,\qquad \int e^{ax}\,dx=\frac{1}{a}e^{ax}.
+$$
+
+Two facts about exponentials: $\ln(e^{x})=x$, and if $y=y_0e^{-t/\tau}$ then $\ln y=\ln y_0-t/\tau$, a straight line in $t$ with slope $-1/\tau$. That trick turns capacitor data into a straight-line fit.
+
+For small angles in radians, $\sin\theta\approx\tan\theta\approx\theta$ and $\cos\theta\approx1-\tfrac12\theta^2$. At $10^\circ$ the error in $\sin\theta\approx\theta$ is about 0.5%.
+
+You will also use the expansion $(1+x)^n\approx1+nx$ for $|x|\ll1$. It shows how a complicated field simplifies far away.
+
+## 5. Adding up small pieces
+
+This is the step from Calculus I to this course. Suppose a quantity depends on position. Cut the object into pieces so small that the quantity is constant over each, write the contribution of one piece, then integrate.
+
+**Example.** A 0.60 m rod carries charge with density $\lambda(x)=(5.0\ \mathrm{\mu C/m^2})\,x$. A piece from $x$ to $x+dx$ carries $dq=\lambda(x)\,dx$. So
+
+$$
+Q=\int_0^{0.60}5.0\,x\,dx=5.0\left[\tfrac12x^2\right]_0^{0.60}=0.90\ \mathrm{\mu C}.
+$$
+
+Check: the density at the far end is 3.0 µC/m and the average is half that, 1.5 µC/m, times 0.60 m gives 0.90 µC. For circles and spheres the pieces are thin rings and shells: an area element $dA=2\pi r\,dr$ and a volume element $dV=4\pi r^2\,dr$.
+
+## 6. Uncertainty in one page
+
+A measured value is written $x\pm\delta x$. For independent uncertainties:
+
+- Sum or difference, $z=x\pm y$: $\delta z=\sqrt{\delta x^2+\delta y^2}$.
+- Product or quotient, $z=x^ay^b$: $\dfrac{\delta z}{|z|}=\sqrt{\left(a\dfrac{\delta x}{x}\right)^2+\left(b\dfrac{\delta y}{y}\right)^2}$.
+
+Two results agree if their difference is smaller than about two times the combined uncertainty. The labs use exactly these rules.
+
+**Example.** $R=V/I$ with $V=5.00\pm0.05$ V and $I=0.200\pm0.004$ A. Then $R=25.0\ \Omega$ and $\delta R/R=\sqrt{(0.010)^2+(0.020)^2}=0.022$, so $R=25.0\pm0.6\ \Omega$. The current measurement dominates, so improving the voltmeter would gain almost nothing.
+
+:::mcf-end

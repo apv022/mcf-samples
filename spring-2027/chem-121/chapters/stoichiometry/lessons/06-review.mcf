@@ -1,0 +1,239 @@
+---
+id: stoichiometry-review
+title: "\"Chapter review: stoichiometry and reactions\""
+estimated_duration: PT70M
+---
+
+:::mcf-activity
+type: notes
+id: stoichiometry-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+The problems are mixed on purpose. For each, write the chain of quantities before you calculate anything, for example *mL → mol → mol → g → %*. If you cannot write the chain, that is the skill to repair, not the arithmetic.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: stoichiometry-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: |-
+  Bromine (atomic weight 79.904) consists of $^{79}\text{Br}$ (78.918 u) and $^{81}\text{Br}$ (80.916 u). What percentage is $^{79}\text{Br}$?
+answer: 50.7
+unit: "%"
+tolerance:
+  relative: 0.005
+hint: |-
+  One unknown fraction $f$.
+explanation: |-
+  $f = (80.916-79.904)/(80.916-78.918) = 1.012/1.998 = 0.507$, or 50.7%.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  Caffeine is 49.48% C, 5.19% H, 28.85% N and 16.48% O, with $M = 194.19$ g/mol. How many oxygen atoms does a molecule contain?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  You do not need the empirical formula: find the grams of oxygen in one mole.
+explanation: |-
+  $0.1648\times194.19 = 32.00$ g of O per mole, or 2.00 mol. The formula is $\text{C}_8\text{H}_{10}\text{N}_4\text{O}_2$ with 2 O.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  12.0 g of $\text{CS}_2$ burns in 20.0 g of O₂: $\text{CS}_2+3\text{O}_2\rightarrow\text{CO}_2+2\text{SO}_2$. What mass of $\text{SO}_2$ forms if the yield is 85.0%?
+answer: 17.2
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Limiting reactant first, and the percent yield at the very end.
+explanation: |-
+  $\text{CS}_2$: $12.0/76.13 = 0.1576$. O₂: $0.6250/3 = 0.2083$. $\text{CS}_2$ limits. $\text{SO}_2$: $2(0.1576)(64.06) = 20.19$ g. $0.850\times20.19 = 17.2$ g.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: |-
+  Which net ionic equation describes nickel(II) carbonate dissolving in hydrochloric acid?
+options:
+  - id: a
+    text: |-
+      $\text{NiCO}_3(s)+2\text{HCl}\rightarrow\text{NiCl}_2+\text{H}_2\text{O}+\text{CO}_2$
+    feedback: |-
+      This is the molecular equation.
+  - id: b
+    text: |-
+      $\text{NiCO}_3(s)+2\text{H}^+\rightarrow\text{Ni}^{2+}+\text{H}_2\text{O}+\text{CO}_2$
+    feedback: |-
+      The solid stays whole, chloride is a spectator.
+  - id: c
+    text: |-
+      $\text{CO}_3^{2-}+2\text{H}^+\rightarrow\text{H}_2\text{O}+\text{CO}_2$
+    feedback: |-
+      $\text{NiCO}_3$ is insoluble, so there is hardly any free carbonate.
+  - id: d
+    text: |-
+      $\text{Ni}^{2+}+2\text{Cl}^-\rightarrow\text{NiCl}_2(s)$
+    feedback: |-
+      Nickel(II) chloride is soluble.
+answer: b
+hint: |-
+  Solid, strong acid, soluble salt: which of these are split?
+explanation: |-
+  Insoluble solids are written whole, HCl as $\text{H}^+$ and $\text{Cl}^-$. Chloride cancels.
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: |-
+  25.00 mL of a solution of oxalic acid, $\text{H}_2\text{C}_2\text{O}_4$, needs 38.50 mL of 0.1200 mol/L NaOH for both hydrogens. Find the concentration of the acid in mol/L.
+answer: 0.0924
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Two moles of base per mole of acid.
+explanation: |-
+  $4.620$ mmol of NaOH, 2.310 mmol of acid, $2.310/25.00 = 0.0924$ mol/L.
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: |-
+  What is the oxidation number of sulfur in $\text{H}_2\text{SO}_4$?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  $2(+1)+x+4(-2) = 0$.
+explanation: |-
+  $x = 8-2 = +6$.
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: |-
+  100.0 mL of 0.120 mol/L $\text{Na}_3\text{PO}_4$ is mixed with 100.0 mL of 0.150 mol/L $\text{CaCl}_2$. What mass of $\text{Ca}_3(\text{PO}_4)_2$ ($M = 310.18$ g/mol) forms?
+answer: 1.55
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Compare $n(\text{Ca}^{2+})/3$ with $n(\text{PO}_4^{3-})/2$.
+explanation: |-
+  $\text{Ca}^{2+}$: $15.0/3 = 5.00$ mmol. $\text{PO}_4^{3-}$: $12.0/2 = 6.00$ mmol. Calcium limits. $5.00\times10^{-3}\times310.18 = 1.55$ g.
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: |-
+  For the same mixture (100.0 mL of 0.120 mol/L $\text{Na}_3\text{PO}_4$ and 100.0 mL of 0.150 mol/L $\text{CaCl}_2$), find the concentration of phosphate left, in mol/L.
+answer: 0.0100
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Phosphate used is $2\xi$. The total volume is 200.0 mL.
+explanation: |-
+  $12.0-2(5.00) = 2.0$ mmol in 200.0 mL gives 0.0100 mol/L.
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: |-
+  Copper(II) ions in 50.00 mL of solution are precipitated, and 0.4772 g of CuO is obtained after heating. The solution was made from 1.665 g of a sample of $\text{CuSO}_4\cdot5\text{H}_2\text{O}$ in the same 50.00 mL. What is the purity of the sample in percent?
+answer: 90.0
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  One CuO for each copper sulfate.
+explanation: |-
+  $0.4772/79.545 = 5.999\times10^{-3}$ mol. $\times249.68 = 1.498$ g of the pure hydrate. $1.498/1.665 = 90.0\%$.
+```
+
+```mcf-question
+id: r10
+type: numeric
+prompt: |-
+  Balance $\text{Cu}+\text{NO}_3^-+\text{H}^+\rightarrow\text{Cu}^{2+}+\text{NO}+\text{H}_2\text{O}$ with the smallest whole numbers. What is the coefficient of $\text{H}^+$?
+answer: 8
+tolerance:
+  absolute: 0
+hint: |-
+  $\text{NO}_3^-+4\text{H}^++3e^-\rightarrow\text{NO}+2\text{H}_2\text{O}$, and copper loses 2.
+explanation: |-
+  Multiply the reduction by 2 and the oxidation by 3: $3\text{Cu}+2\text{NO}_3^-+8\text{H}^+\rightarrow3\text{Cu}^{2+}+2\text{NO}+4\text{H}_2\text{O}$. Charge: $-2+8 = +6 = 3(+2)$. The coefficient is 8.
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: |-
+  0.4110 g of a metal M reacts completely with acid, $\text{M}+2\text{H}^+\rightarrow\text{M}^{2+}+\text{H}_2$. The solution started with 50.00 mL of 0.5000 mol/L HCl, and the leftover acid needs 44.00 mL of 0.2500 mol/L NaOH. Find the molar mass of the metal in g/mol.
+answer: 58.7
+unit: "g/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  This is a back titration.
+explanation: |-
+  Added 25.00 mmol, left 11.00 mmol, used 14.00 mmol, so 7.000 mmol of M. $0.4110/0.007000 = 58.7$ g/mol: nickel fits.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  Equal masses of $\text{H}_2$ and $\text{O}_2$ react to water. Which statement is correct?
+options:
+  - id: a
+    text: |-
+      Both are used up because the masses are equal
+    feedback: |-
+      Equations count molecules, not grams.
+  - id: b
+    text: |-
+      The mass of water equals the mass of H₂ plus O₂ at the start
+    feedback: |-
+      Only what reacts becomes water.
+  - id: c
+    text: |-
+      H₂ is limiting because two H₂ are needed for one O₂
+    feedback: |-
+      There are 16 times as many moles of H₂ as of O₂.
+  - id: d
+    text: |-
+      O₂ is limiting and most of the H₂ is left over
+    feedback: |-
+      One gram of H₂ is 0.50 mol, one gram of O₂ is 0.031 mol.
+answer: d
+hint: |-
+  Convert 1 g of each to moles.
+explanation: |-
+  $n(\text{H}_2)/2 = 0.248$ and $n(\text{O}_2)/1 = 0.0313$. Oxygen limits, and 87% of the hydrogen is left.
+```
+
+:::mcf-end

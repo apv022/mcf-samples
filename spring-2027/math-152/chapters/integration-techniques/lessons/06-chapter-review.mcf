@@ -1,0 +1,178 @@
+---
+id: techniques-review
+title: "Chapter review: integration techniques"
+description: "Fourteen problems in mixed order, plus reasoning about methods."
+estimated_duration: PT90M
+completion:
+  all:
+    - activity: ch3-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch3-map
+title: "How to use this set"
+:::
+
+Go through the whole list once and write only the method and the first line for each integral. Then go back and finish them. The first pass trains the skill that exams reward: deciding within twenty seconds.
+
+If you're stuck, ask in this order. Can it be simplified? Is some inside function's derivative present? Is it a product, a rational function, a trig power or a root of a quadratic?
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch3-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1x^2e^{2x}\,dx$, to 3 decimal places.'
+answer: 1.597
+tolerance: {absolute: 0.004}
+hint: 'Parts twice, or the table with $x^2,2x,2$.'
+explanation: 'The table gives $e^{2x}\left(\frac{x^2}2-\frac x2+\frac14\right)$. From 0 to 1: $\frac{e^2}4-\frac14=\frac{e^2-1}4\approx1.597$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/4}\frac{\sec^2x}{(2+\tan x)^2}\,dx$, to 3 decimal places.'
+answer: 0.167
+tolerance: {absolute: 0.001}
+hint: 'The derivative of the inside is present.'
+explanation: '$u=2+\tan x$ from 2 to 3: $\int_2^3u^{-2}du=\frac12-\frac13=\frac16\approx0.167$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_2^3\frac{x^2+x-1}{x^2-1}\,dx$, to 3 decimal places.'
+answer: 1.49
+tolerance: {absolute: 0.004}
+hint: 'Divide first: the quotient is 1.'
+explanation: '$\frac{x^2+x-1}{x^2-1}=1+\frac{x}{x^2-1}$. The integral is $1+\frac12\ln\frac83\approx1.490$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\cos^5x\,dx$, to 3 decimal places.'
+answer: 0.533
+tolerance: {absolute: 0.002}
+hint: 'Save one cosine.'
+explanation: '$\int_0^1(1-u^2)^2du=1-\frac23+\frac15=\frac8{15}\approx0.533$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\sqrt3}\frac{x^2}{\sqrt{4-x^2}}\,dx$, to 3 decimal places.'
+answer: 1.228
+tolerance: {absolute: 0.004}
+hint: '$x=2\sin\theta$ and the upper limit becomes $\frac\pi3$.'
+explanation: '$\int_0^{\pi/3}4\sin^2\theta\,d\theta=\left(2\theta-\sin2\theta\right)\Big|_0^{\pi/3}=\frac{2\pi}3-\frac{\sqrt3}2\approx1.228$.'
+```
+
+```mcf-question
+id: q6
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\frac{2x+3}{x^2+9}\,dx$.'
+options:
+  - {id: a, text: '$\ln(x^2+9)+3\arctan\dfrac x3+C$', feedback: '$\int\frac{3\,dx}{x^2+9}=3\cdot\frac13\arctan\frac x3$.'}
+  - {id: b, text: '$\ln(x^2+9)+C$', feedback: 'The constant 3 on top contributes an arctangent.'}
+  - {id: c, text: '$2\ln(x^2+9)+\arctan\dfrac x3+C$', feedback: '$2x$ is already the full derivative of $x^2+9$.'}
+  - {id: d, text: '$\ln(x^2+9)+\arctan\dfrac x3+C$', feedback: 'Correct.'}
+answer: d
+hint: 'Split into a part with $2x$ and a part with 3.'
+explanation: '$\int\frac{2x}{x^2+9}dx=\ln(x^2+9)$ and $3\cdot\frac13\arctan\frac x3=\arctan\frac x3$.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^{e}\frac{(\ln x)^2}{x^2}\,dx$, to 3 decimal places.'
+answer: 0.161
+tolerance: {absolute: 0.002}
+hint: '$u=\ln x$ turns it into $\int_0^1u^2e^{-u}\,du$.'
+explanation: 'With $x=e^u$, $\frac{dx}{x^2}=e^{-u}du$. $\int_0^1u^2e^{-u}du=-(u^2+2u+2)e^{-u}\Big|_0^1=2-\frac5e\approx0.161$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{dx}{(x+1)(x+2)(x+3)}$, to 4 decimal places.'
+answer: 0.0849
+tolerance: {absolute: 0.0005}
+hint: 'Use the cover-up rule three times.'
+explanation: 'The constants are $\frac12$, $-1$, $\frac12$. The integral is $\frac12\ln2-\ln\frac32+\frac12\ln\frac43=0.34657-0.40547+0.14384\approx0.0849$. Size check: the integrand falls from $\frac16$ to $\frac1{24}$ ✓.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/3}\tan x\sec^3x\,dx$, to 3 decimal places.'
+answer: 2.333
+tolerance: {absolute: 0.008}
+hint: 'Save $\sec x\tan x$.'
+explanation: '$u=\sec x$ from 1 to 2: $\int_1^2u^2du=\frac73\approx2.333$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{1/2}\arcsin x\,dx$, to 3 decimal places.'
+answer: 0.128
+tolerance: {absolute: 0.001}
+hint: 'Parts with $dv=dx$.'
+explanation: '$x\arcsin x+\sqrt{1-x^2}$ from 0 to $\frac12$: $\frac\pi{12}+\frac{\sqrt3}2-1\approx0.2618+0.8660-1=0.128$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^{9}\frac{dx}{\sqrt x\,(1+\sqrt x)^2}$.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+hint: 'Let $u=1+\sqrt x$.'
+explanation: '$du=\frac{dx}{2\sqrt x}$, so the integral is $2\int_2^4u^{-2}du=2\left(\frac12-\frac14\right)=\frac12$.'
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'Two students find $\int\sin x\cos x\,dx$. One gets $\frac12\sin^2x+C$, the other $-\frac14\cos2x+C$. Who is right?'
+options:
+  - {id: a, text: 'Only the first', feedback: 'Differentiate the second: $\frac12\sin2x=\sin x\cos x$.'}
+  - {id: b, text: 'Both', feedback: 'Correct.'}
+  - {id: c, text: 'Only the second', feedback: 'Differentiate the first: $\sin x\cos x$.'}
+  - {id: d, text: 'Neither. The answer is $-\frac12\cos^2x+\sin x+C$', feedback: 'The derivative of that has an extra $\cos x$.'}
+answer: b
+hint: 'Use $\cos2x=1-2\sin^2x$.'
+explanation: '$-\frac14\cos2x=-\frac14+\frac12\sin^2x$. The two answers differ by the constant $\frac14$, which $C$ absorbs.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'The region under $y=\ln x$, $1\le x\le e$, is rotated about the $x$-axis. Find the volume to 3 decimal places.'
+answer: 2.257
+tolerance: {absolute: 0.008}
+hint: 'You need $\int(\ln x)^2dx$.'
+explanation: '$V=\pi\int_1^e(\ln x)^2dx=\pi\left[x(\ln x)^2-2x\ln x+2x\right]_1^e=\pi(e-2)\approx2.257$.'
+```
+
+```mcf-question
+id: q14
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{1}\frac{x+4}{x^2+2x+5}\,dx$, to 3 decimal places.'
+answer: 0.718
+tolerance: {absolute: 0.003}
+hint: 'Write $x+4=(x+1)+3$ and complete the square.'
+explanation: '$\int_0^1\frac{x+1}{x^2+2x+5}dx=\frac12\ln\frac85=0.23500$. $3\int_0^1\frac{dx}{(x+1)^2+4}=\frac32\left(\arctan1-\arctan\frac12\right)=\frac32(0.32175)=0.48263$. The sum is $0.718$.'
+```
+
+:::mcf-end

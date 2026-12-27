@@ -1,0 +1,282 @@
+---
+id: investigation-calorimetry
+title: "\"Investigation 4: enthalpy of formation of MgO by Hess's law\""
+estimated_duration: PT110M
+learning_outcomes:
+  - id: calorimetry-analysis
+    statement: "Extrapolate temperature data, calculate molar enthalpies and combine them in a Hess cycle."
+rubrics:
+  - id: calorimetry-report
+    title: "Calorimetry report"
+    criteria:
+      - id: extrapolation
+        description: "Temperature changes are found from a graph by extrapolation."
+        levels:
+          - {id: full, description: "Both graphs correct, cooling line fitted, change read at the time of mixing.", points: 4}
+          - {id: partial, description: "Highest reading used, or only one graph correct.", points: 2}
+          - {id: none, description: "No graph.", points: 0}
+      - id: heat
+        description: "Heats and molar enthalpies are correct in size, sign and unit."
+        levels:
+          - {id: full, description: "Everything correct, cup included, limiting reactant justified.", points: 4}
+          - {id: partial, description: "One error of sign, mass or moles.", points: 2}
+          - {id: none, description: "Several basic errors.", points: 0}
+      - id: hess
+        description: "The Hess cycle is written out and its equations add to the target."
+        levels:
+          - {id: full, description: "All equations with states and signs, species cancelled visibly.", points: 4}
+          - {id: partial, description: "Correct result, cycle incomplete.", points: 2}
+          - {id: none, description: "Cycle missing or wrong.", points: 0}
+      - id: evaluation
+        description: "The result is compared with the literature and the main limits of the method are evaluated."
+        levels:
+          - {id: full, description: "Percent error, largest uncertainty with a number, direction of heat loss considered.", points: 4}
+          - {id: partial, description: "Comparison with general remarks.", points: 2}
+          - {id: none, description: "No evaluation.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: investigation-calorimetry-notes
+title: "Pre-lab and data"
+:::
+
+# Investigation 4: a reaction that you cannot do in a cup
+
+**The data in this lesson are synthetic.** They are for analysis only.
+
+## Question
+
+Magnesium burns in air with a blinding flame at about 3000 °C. No foam cup survives that. Yet its heat can be found with two gentle reactions in dilute acid.
+
+## Principle
+
+$$
+\begin{aligned}
+(1)\quad&\text{Mg}(s)+2\text{H}^+(aq)\rightarrow\text{Mg}^{2+}(aq)+\text{H}_2(g) &&\Delta H_1\ \text{(measure)}\\
+(2)\quad&\text{MgO}(s)+2\text{H}^+(aq)\rightarrow\text{Mg}^{2+}(aq)+\text{H}_2\text{O}(l) &&\Delta H_2\ \text{(measure)}\\
+(3)\quad&\text{H}_2(g)+\tfrac12\text{O}_2(g)\rightarrow\text{H}_2\text{O}(l) &&\Delta H_3 = -285.8\ \text{kJ/mol (table)}
+\end{aligned}
+$$
+
+Target: $\text{Mg}(s)+\tfrac12\text{O}_2(g)\rightarrow\text{MgO}(s)$. Try to combine the equations before you go on.
+
+(1) as it stands, (2) reversed, (3) as it stands: $\text{Mg}^{2+}$, $\text{H}^+$, $\text{H}_2$ and $\text{H}_2\text{O}$ cancel. So
+
+$$\Delta_fH^\circ(\text{MgO}) = \Delta H_1-\Delta H_2+\Delta H_3$$
+
+## Hazards to look up before such a session
+
+Hydrochloric acid (1 mol/L) irritates skin and eyes. Hydrogen is extremely flammable: fume hood, no flames. Magnesium ribbon must never be lit in this experiment. Magnesium oxide dust irritates the airways.
+
+## Data (synthetic)
+
+50.0 g of 1.00 mol/L HCl in a foam cup with $C_\text{cal} = 12$ J/K. The solid was added at $t = 4.0$ min. Specific heat of the mixtures 4.18 J g⁻¹ K⁻¹.
+
+**Table 1.** Run A: 0.150 g Mg. Run B: 0.800 g MgO.
+
+| $t$ / min | 0 to 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|
+| A: $T$ / °C | 21.2 | 33.9 | 33.7 | 33.5 | 33.3 | 33.1 | 32.9 |
+| B: $T$ / °C | 21.4 | 34.4 | 34.2 | 34.1 | 33.9 | 33.8 | 33.6 |
+
+## Before calculating: which reactant limits?
+
+Acid: $0.0500$ mol of $\text{H}^+$. Mg: $0.150/24.305 = 6.17\times10^{-3}$ mol needs 0.0123 mol. MgO: $0.800/40.304 = 0.01985$ mol needs 0.0397 mol. In both runs the acid is in excess, and the solid limits.
+
+## Extrapolation
+
+![A calorimeter record. The cooling line after mixing is extended back to the time of mixing to find the corrected temperature change](asset:calorimeter-extrapolation)
+
+(The figure shows the method with other numbers.) For run A the cooling is exactly 0.20 °C per minute. Back to 4.0 min: 34.1 °C. For run B a fitted line is needed, because the readings are rounded to 0.1 °C.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: investigation-calorimetry-practice
+title: "Data analysis, step by step"
+evaluation: automatic
+:::
+
+```mcf-question
+id: s1
+type: numeric
+prompt: |-
+  Find the corrected temperature change of run A at the time of mixing, in K.
+answer: 12.9
+unit: "K"
+tolerance:
+  relative: 0.004
+hint: |-
+  From 5 min to 4 min the line rises by 0.20.
+explanation: |-
+  $33.9+0.2 = 34.1$ °C at 4.0 min. $34.1-21.2 = 12.9$ K. The highest *reading* would have given only 12.7.
+```
+
+```mcf-question
+id: s2
+type: numeric
+prompt: |-
+  Find $\Delta H_1$ in kJ per mole of Mg, with its sign. (Total mass 50.15 g)
+answer: -463
+unit: "kJ/mol"
+tolerance:
+  relative: 0.008
+hint: |-
+  $q = (mc+C_\text{cal})\Delta T$.
+explanation: |-
+  $C = 50.15\times4.18+12 = 221.6$ J/K. $q = 221.6\times12.9 = 2859$ J. $n = 6.172\times10^{-3}$ mol. $\Delta H_1 = -2.859/6.172\times10^{-3} = -463$ kJ/mol.
+```
+
+```mcf-question
+id: s3
+type: numeric
+prompt: |-
+  Fit a line to the six cooling points of run B and extend it to 4.0 min. What is the corrected temperature change in K, to three significant figures?
+answer: 13.1
+unit: "K"
+tolerance:
+  relative: 0.008
+hint: |-
+  The mean point is (7.5 min, 34.0 °C). The slope is about −0.154 K/min.
+explanation: |-
+  $T(4.0) = 34.0+0.154\times3.5 = 34.54$ °C. $34.54-21.4 = 13.1$ K.
+```
+
+```mcf-question
+id: s4
+type: numeric
+prompt: |-
+  Find $\Delta H_2$ in kJ per mole of MgO, with its sign. (Total mass 50.80 g; use $\Delta T = 13.1$ K)
+answer: -148
+unit: "kJ/mol"
+tolerance:
+  relative: 0.012
+hint: |-
+  The same formula as for run A.
+explanation: |-
+  $C = 50.80\times4.18+12 = 224.3$ J/K. $q = 224.3\times13.1 = 2939$ J. $\Delta H_2 = -2.939/0.01985 = -148$ kJ/mol.
+```
+
+```mcf-question
+id: s5
+type: numeric
+prompt: |-
+  Combine $\Delta H_1 = -463$, $\Delta H_2 = -148$ and $\Delta H_3 = -285.8$ kJ/mol to find $\Delta_fH^\circ(\text{MgO})$ in kJ/mol, with its sign.
+answer: -601
+unit: "kJ/mol"
+tolerance:
+  relative: 0.006
+hint: |-
+  Subtract $\Delta H_2$.
+explanation: |-
+  $-463-(-148)+(-285.8) = -601$ kJ/mol.
+```
+
+```mcf-question
+id: s6
+type: numeric
+prompt: |-
+  The literature value is −601.6 kJ/mol. How large is the percent error of −600.8 kJ/mol (size only, one decimal)?
+answer: 0.1
+unit: "%"
+tolerance:
+  absolute: 0.06
+hint: |-
+  Difference over literature value.
+explanation: |-
+  $0.8/601.6 = 0.13\% \approx 0.1\%$. That is better than the method deserves: a single $\Delta T$ is uncertain by ±0.1 K, which is 0.8%, or about 4 kJ/mol in $\Delta H_1$. Good agreement is partly luck, and a report should say so.
+```
+
+```mcf-question
+id: s7
+type: multiple_choice
+prompt: |-
+  What would happen to $\Delta_fH^\circ(\text{MgO})$ if you used the highest readings instead of the extrapolated values in both runs?
+options:
+  - id: a
+    text: |-
+      It would be less negative, since $\Delta H_1$ is reduced more than $\Delta H_2$
+    feedback: |-
+      About −456 and −145 instead of −463 and −148.
+  - id: b
+    text: |-
+      It would be correct, because the errors cancel completely
+    feedback: |-
+      They cancel only in part.
+  - id: c
+    text: |-
+      It would become positive
+    feedback: |-
+      The term −285.8 alone rules that out.
+  - id: d
+    text: |-
+      It would be more negative
+    feedback: |-
+      Both heats become smaller.
+answer: a
+hint: |-
+  Calculate the change of both terms.
+explanation: |-
+  Run A: 12.7 K → −456. Run B: 13.0 K → −147. The sum is about −595. The larger enthalpy loses more.
+```
+
+```mcf-question
+id: s8
+type: multiple_choice
+prompt: |-
+  The surface of the magnesium ribbon was already partly oxidised. What effect does this have on $\Delta H_1$?
+options:
+  - id: a
+    text: |-
+      No effect, because MgO reacts with the acid as well
+    feedback: |-
+      It reacts, but with a different heat.
+  - id: b
+    text: |-
+      Less negative, because part of the weighed mass is MgO and releases less heat
+    feedback: |-
+      Clean the ribbon before weighing.
+  - id: c
+    text: |-
+      More negative, because MgO also releases heat
+    feedback: |-
+      Per gram MgO releases much less than Mg.
+  - id: d
+    text: |-
+      The sign changes
+    feedback: |-
+      Both reactions are exothermic.
+answer: b
+hint: |-
+  Compare the heat per gram: 463/24.3 with 148/40.3.
+explanation: |-
+  Mg releases 19 kJ/g and MgO 3.7 kJ/g. Every bit of oxide in the mass reduces the measured heat.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: investigation-calorimetry-assignment
+title: "Lab report: enthalpy of formation of magnesium oxide"
+evaluation: manual
+rubric: calorimetry-report
+submission:
+  modes: [text, file]
+:::
+
+Write a report of 2 to 3 pages on the synthetic data of Investigation 4.
+
+1. **Purpose and theory.** Write the three equations with states, show how they add up to the target, and explain in two sentences why this detour is necessary.
+2. **Data.** Reproduce Table 1 with your own title and units.
+3. **Graphs.** Draw $T$ against $t$ for both runs. Fit the cooling points, extend the line to $t = 4.0$ min, and mark $\Delta T$.
+4. **Calculations.** One run completely with units and signs, the other as a table. Show why the solid is the limiting reactant.
+5. **Result.** $\Delta_fH^\circ(\text{MgO})$ with an estimated uncertainty. Start from ±0.1 K in each $\Delta T$ and ±0.002 g in the mass of magnesium. Which of them matters more?
+6. **Evaluation.** Compare with −601.6 kJ/mol. Discuss heat loss, oxide on the ribbon and the assumption $c = 4.18$ J g⁻¹ K⁻¹: for each the direction and, where you can, the size.
+7. **Conclusion** in one or two sentences.
+
+State that the data are synthetic. Do not try either reaction outside a supervised laboratory.
+
+:::mcf-end

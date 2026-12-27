@@ -1,0 +1,219 @@
+---
+id: parametric-slopes
+title: "Parametric curves and their slopes"
+description: "Describe a path by where you are at each time, and find tangents and concavity without solving for y."
+estimated_duration: PT50M
+learning_outcomes:
+  - id: parametric-tangent
+    statement: "Sketch parametric curves, eliminate the parameter, and compute first and second derivatives."
+completion:
+  all:
+    - activity: param-notes
+      requirement: viewed
+    - activity: param-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: param-notes
+title: "Position as a function of time"
+:::
+
+## Why not just $y=f(x)$?
+
+A path that crosses itself, stands vertical or turns back isn't the graph of a function. But a moving point always has one position at each time. So give both coordinates as functions of a third variable, the **parameter** $t$:
+$$x=x(t),\qquad y=y(t),\qquad a\le t\le b .$$
+The curve is the set of points. The parametrization also tells you *when* the point is where, how fast it moves, and in which direction.
+
+Three standard ones:
+
+- **Segment** from $(x_0,y_0)$ to $(x_1,y_1)$: $x=x_0+(x_1-x_0)t$, $y=y_0+(y_1-y_0)t$, $0\le t\le1$.
+- **Circle** of radius $R$ about $(h,k)$, counterclockwise: $x=h+R\cos t$, $y=k+R\sin t$, $0\le t\le2\pi$.
+- **Ellipse:** $x=a\cos t$, $y=b\sin t$.
+
+**Eliminating the parameter.** Solve one equation for $t$, or use an identity such as $\cos^2t+\sin^2t=1$. Then check which part of the resulting curve is actually traced. For example, $x=\cos^2t,\ y=\sin^2t$ gives $x+y=1$, but only the segment with $0\le x\le1$, walked back and forth.
+
+## Slopes
+
+If $x'(t)\ne0$, the chain rule $\frac{dy}{dt}=\frac{dy}{dx}\frac{dx}{dt}$ gives
+$$\frac{dy}{dx}=\frac{y'(t)}{x'(t)} .$$
+
+- **Horizontal tangent:** $y'(t)=0$ and $x'(t)\ne0$.
+- **Vertical tangent:** $x'(t)=0$ and $y'(t)\neq0$.
+
+For the second derivative, apply the same rule to the function $\frac{dy}{dx}$:
+$$\frac{d^2y}{dx^2}=\frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{x'(t)} .$$
+It is **not** $\frac{y''(t)}{x''(t)}$.
+
+## Worked example 1: a curve with a loop
+
+**Problem.** For $x=t^2-2$, $y=t^3-4t$: find where the curve crosses itself and the slopes there, all horizontal and vertical tangents, and where it is concave up.
+
+![The curve x equals t squared minus 2, y equals t cubed minus 4t. It comes from the lower right, crosses itself at the point 2, 0, makes a loop that reaches left to x equals minus 2, and leaves to the upper right.](asset:param-loop)
+
+**Self-crossing.** We need two different times with the same point. $x$ is the same for $t$ and $-t$, and $y(-t)=-y(t)$. So $y$ must be 0: $t(t^2-4)=0$ gives $t=\pm2$ and the point $(2,0)$.
+
+**Slopes.** $\frac{dy}{dx}=\frac{3t^2-4}{2t}$. At $t=2$ it is $\frac84=2$, and at $t=-2$ it is $-2$. One point, two tangent lines, because the curve passes through it twice.
+
+**Horizontal tangents.** $3t^2=4$, $t=\pm\frac2{\sqrt3}\approx\pm1.155$. The points are $\left(-\frac23,\mp3.08\right)$.
+
+**Vertical tangent.** $2t=0$, so $t=0$ and the point is $(-2,0)$. There $y'(0)=-4\ne0$ ✓.
+
+**Concavity.** Write $\frac{dy}{dx}=\frac32t-\frac2t$. Then
+$$\frac{d^2y}{dx^2}=\frac{\frac32+\frac2{t^2}}{2t}=\frac{3t^2+4}{4t^3},$$
+which is positive for $t>0$ and negative for $t<0$. The branch with $t>0$ is concave up: the lower half of the loop and then the upper right arm.
+
+**Check.** The picture is symmetric about the $x$-axis, as $x(-t)=x(t)$ and $y(-t)=-y(t)$ require ✓.
+
+## Worked example 2: a projectile
+
+**Problem.** A ball leaves the ground at 20 m/s at $60^\circ$ above the horizontal. Ignore air resistance. Find its path, its direction after 1 s, and where it lands.
+
+**Solve.** The components are $20\cos60^\circ=10$ and $20\sin60^\circ=17.32$ m/s, so
+$$x=10t,\qquad y=17.32t-4.9t^2 .$$
+Eliminating $t=\frac x{10}$ gives $y=1.732x-0.049x^2$, a parabola. After 1 s the slope is $\frac{y'}{x'}=\frac{17.32-9.8}{10}=0.752$, an angle of $\arctan0.752=36.9^\circ$. It lands when $y=0$: $t=\frac{17.32}{4.9}=3.53$ s, at $x=35.3$ m.
+
+**Check.** The slope at $t=0$ is $1.732=\tan60^\circ$ ✓.
+
+The **speed** is $\sqrt{x'(t)^2+y'(t)^2}$. At $t=1$ it is $\sqrt{100+56.6}=12.5$ m/s.
+
+## Common mistakes
+
+- **Inverting the slope:** it is $y'$ over $x'$.
+- **$\frac{d^2y}{dx^2}=\frac{y''}{x''}$.** Divide the $t$-derivative of the *slope* by $x'$.
+- **Ignoring the range of $t$** after elimination.
+- **Giving $t$ when asked for a point.**
+
+## Recap
+
+- $\frac{dy}{dx}=\frac{y'}{x'}$ and $\frac{d^2y}{dx^2}=\frac{(dy/dx)'}{x'}$. Speed $=\sqrt{x'^2+y'^2}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: param-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'What curve does $x=3\cos t$, $y=2\sin t$, $0\le t\le\pi$ trace?'
+options:
+  - {id: a, text: 'The whole ellipse $\frac{x^2}9+\frac{y^2}4=1$', feedback: 'Look at the range of $t$. When is $y$ negative?'}
+  - {id: b, text: 'The upper half of $\frac{x^2}4+\frac{y^2}9=1$', feedback: 'The 3 belongs to $x$.'}
+  - {id: c, text: 'The upper half of $\frac{x^2}9+\frac{y^2}4=1$, from right to left', feedback: 'Correct.'}
+  - {id: d, text: 'The upper half of $\frac{x^2}9+\frac{y^2}4=1$, from left to right', feedback: 'At $t=0$ the point is $(3,0)$.'}
+answer: c
+hint: 'Find the points at $t=0$, $\frac\pi2$ and $\pi$.'
+explanation: '$\cos^2t+\sin^2t=1$ gives the ellipse. The points are $(3,0)$, $(0,2)$ and $(-3,0)$, so it is the upper half, traced from right to left.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find the slope of $x=t^2+t$, $y=t^3+2t$ at $t=1$, to 3 decimal places.'
+answer: 1.667
+tolerance: {absolute: 0.003}
+hint: '$y''$ over $x''$.'
+explanation: '$\frac{3t^2+2}{2t+1}$ at $t=1$ is $\frac53\approx1.667$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'The curve $x=t^3-12t$, $y=t^2$ has vertical tangents at two points. What is the larger $x$-coordinate?'
+answer: 16
+tolerance: {absolute: 0.05}
+hint: 'Solve $x''(t)=0$ and evaluate $x$.'
+explanation: '$3t^2-12=0$ gives $t=\pm2$. $x(-2)=-8+24=16$ and $x(2)=-16$. In both cases $y''=2t\ne0$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'For $x=t^2$, $y=t^3+t$, find $\dfrac{d^2y}{dx^2}$ at $t=1$.'
+answer: 0.5
+tolerance: {absolute: 0.003}
+hint: 'First write $\frac{dy}{dx}=\frac32t+\frac1{2t}$.'
+explanation: '$\frac{d}{dt}\left(\frac32t+\frac1{2t}\right)=\frac32-\frac1{2t^2}$, which is $1$ at $t=1$. Divide by $x''=2$ to get $\frac12$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A ball follows $x=12t$, $y=16t-4.9t^2$ (metres, seconds). Find its speed at $t=2$ s in m/s, to 1 decimal place.'
+answer: 12.5
+unit: m/s
+tolerance: {absolute: 0.06}
+hint: 'Speed is $\sqrt{x''^2+y''^2}$.'
+explanation: '$x''=12$ and $y''=16-19.6=-3.6$. Speed $=\sqrt{144+12.96}=12.5$ m/s. The ball is already falling.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'The tangent line to $x=e^t$, $y=te^{-t}$ at $t=0$ meets the vertical line $x=4$ at what height?'
+answer: 3
+tolerance: {absolute: 0.01}
+hint: 'Find the point and the slope at $t=0$.'
+explanation: 'The point is $(1,0)$. The slope is $\frac{(1-t)e^{-t}}{e^t}=1$ at $t=0$. The line is $y=x-1$, so at $x=4$ the height is 3.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: param-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the slope of $x=2\cos t$, $y=\sin2t$ at $t=\frac\pi6$.'
+answer: -1
+tolerance: {absolute: 0.005}
+explanation: '$\frac{2\cos2t}{-2\sin t}$ at $t=\frac\pi6$: $\frac{2(0.5)}{-2(0.5)}=-1$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which parametrization describes the segment from $(1,4)$ to $(5,-2)$, traced in that direction for $0\le t\le1$?'
+options:
+  - {id: a, text: '$x=1+5t,\ y=4-2t$', feedback: 'At $t=1$ this gives $(6,2)$. Use the differences of the coordinates.'}
+  - {id: b, text: '$x=5-4t,\ y=-2+6t$', feedback: 'This starts at $(5,-2)$.'}
+  - {id: c, text: '$x=1+4t,\ y=4+6t$', feedback: 'The $y$-coordinate must decrease.'}
+  - {id: d, text: '$x=1+4t,\ y=4-6t$', feedback: 'Correct.'}
+answer: d
+explanation: 'Differences: $5-1=4$ and $-2-4=-6$. Check: $t=0$ gives $(1,4)$ and $t=1$ gives $(5,-2)$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The curve $x=t^2-t$, $y=t^3-3t^2$ has two horizontal tangents. What is the smaller $y$-coordinate of the two points?'
+answer: -4
+tolerance: {absolute: 0.02}
+explanation: '$y''=3t^2-6t=0$ gives $t=0$ and $t=2$, where $x''=2t-1$ is $-1$ and $3$, not zero. $y(0)=0$ and $y(2)=8-12=-4$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'For $x=t^3$, $y=t^2$ with $t>0$, what is $\dfrac{d^2y}{dx^2}$?'
+options:
+  - {id: a, text: '$\dfrac{1}{3t}$', feedback: 'That is $\frac{y''''(t)}{x''''(t)}$, which is not the second derivative.'}
+  - {id: b, text: '$-\dfrac{2}{9t^4}$', feedback: 'Correct.'}
+  - {id: c, text: '$-\dfrac{2}{3t^2}$', feedback: 'That is the $t$-derivative of the slope. Divide by $x''(t)$ as well.'}
+  - {id: d, text: '$\dfrac{2}{3t}$', feedback: 'That is the first derivative.'}
+answer: b
+explanation: '$\frac{dy}{dx}=\frac{2t}{3t^2}=\frac2{3t}$. Its $t$-derivative is $-\frac2{3t^2}$. Divide by $x''=3t^2$: $-\frac2{9t^4}$. Check with $y=x^{2/3}$: $y''''=-\frac29x^{-4/3}=-\frac29t^{-4}$ ✓.'
+```
+
+:::mcf-end

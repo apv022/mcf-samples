@@ -1,0 +1,314 @@
+---
+id: inductance-and-rl
+title: 'Inductance, magnetic energy and RL circuits'
+description: 'Self-inductance and mutual inductance, energy in a magnetic field, and transients in RL circuits.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: inductance
+    statement: 'Calculate self-inductance and the voltage across an inductor.'
+  - id: rl
+    statement: 'Analyse the growth and decay of current in an RL circuit.'
+completion:
+  all:
+    - activity: inductance-and-rl-notes
+      requirement: viewed
+    - activity: inductance-and-rl-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: inductance-and-rl-notes
+title: 'Current with inertia'
+:::
+
+# Inductance, magnetic energy and RL circuits
+
+Unplug a vacuum cleaner while it's running, and a spark jumps in the socket. The circuit was broken, yet the current seemed determined to continue. A coil resists any change of its current, much as a heavy cart resists any change of its velocity. That property is inductance.
+
+## Self-inductance
+
+A current in a coil makes a flux through the coil itself, proportional to the current. Define the **inductance** by
+
+$$
+N\Phi=LI,\qquad 1\ \mathrm H\ (\text{henry})=1\ \mathrm{V\,s/A}.
+$$
+
+If the current changes, so does the flux, and Faraday's law gives a "back emf"
+
+$$
+\varepsilon_L=-L\frac{dI}{dt}.
+$$
+
+With steady current an ideal inductor is only a piece of wire. When the current is *growing*, the inductor acts like a battery opposing it. When the current is *falling*, it acts like a battery keeping it going. In a loop equation, crossing the inductor along the current gives $-L\,dI/dt$.
+
+**Solenoid.** $B=\mu_0nI$ and $\Phi=BA$, with $N=n\ell$ turns:
+
+$$
+L=\frac{N\Phi}{I}=\mu_0n^2A\ell=\frac{\mu_0N^2A}{\ell}.
+$$
+
+As with capacitance, only geometry counts. Note $N^2$: twice as many turns make twice the field, which passes through twice as many turns.
+
+**Mutual inductance.** If two coils share flux, a change in one drives an emf in the other: $\varepsilon_2=-M\,dI_1/dt$. Transformers and wireless chargers use this.
+
+## Example 1: a real coil
+
+*A solenoid has 600 turns, length 0.200 m and area $5.00\ \mathrm{cm^2}$. Find $L$. What voltage appears if a current of 2.00 A in it is cut off in 0.500 ms?*
+
+**Solve.** $L=\dfrac{(4\pi\times10^{-7})(600)^2(5.00\times10^{-4})}{0.200}=1.13$ mH. $\lvert\varepsilon\rvert=L\,\Delta I/\Delta t=(1.13\times10^{-3})(2.00)/(5.00\times10^{-4})=4.5$ V.
+
+**Check.** Cut it off in 1 µs, as a switch does, and it's 2260 V. That's the spark. It's also how an ignition coil makes 20 kV from a 12 V battery, and why engineers put a diode across a relay coil.
+
+## Energy in the magnetic field
+
+To build up the current against the back emf takes power $P=I\,L\,dI/dt$, so the stored energy is
+
+$$
+U=\int_0^ILI'\,dI'=\tfrac12LI^2 .
+$$
+
+For a solenoid, substitute $L=\mu_0n^2A\ell$ and $I=B/\mu_0n$:
+
+$$
+U=\frac{B^2}{2\mu_0}(A\ell)\quad\Rightarrow\quad u_B=\frac{B^2}{2\mu_0}.
+$$
+
+Compare $u_E=\frac12\varepsilon_0E^2$. Both will be needed for light waves.
+
+## RL circuits
+
+![Left: a battery, switch, resistor and inductor in series. Right: the current rises toward emf over R, reaching 63 percent after a time L/R.](asset:rl-circuit)
+
+Close the switch at $t=0$. The loop rule: $\varepsilon-IR-L\dfrac{dI}{dt}=0$. It has the same form as the charging capacitor's equation, and the same kind of solution:
+
+$$
+I=\frac\varepsilon R\left(1-e^{-t/\tau}\right),\qquad\tau=\frac LR .
+$$
+
+If the battery is replaced by a wire, the current dies away as $I=I_0e^{-t/\tau}$.
+
+- **At $t=0$** the current in an inductor can't jump: if it was zero, treat the inductor as a **break**.
+- **After a long time** nothing changes: treat it as a **plain wire**.
+
+That's exactly the *reverse* of a capacitor. A larger $R$ makes an RC circuit slower but an RL circuit faster.
+
+## Example 2: a relay
+
+*A relay coil has $L=0.180$ H and $R=60.0\ \Omega$, and is connected to 12.0 V. It closes at 0.150 A. How long does that take?*
+
+**Solve.** $I_\infty=12.0/60.0=0.200$ A, $\tau=0.180/60.0=3.00$ ms.
+
+$$
+0.150=0.200(1-e^{-t/\tau})\ \Rightarrow\ e^{-t/\tau}=0.250\ \Rightarrow\ t=\tau\ln4=4.16\ \mathrm{ms}.
+$$
+
+**Check.** 75% lies between $\tau$ and $2\tau$, so between 3 and 6 ms.
+
+**Energy at the end:** $\frac12LI^2=\frac12(0.180)(0.200)^2=3.6$ mJ.
+
+## Common mistakes
+
+- **$\tau=LR$.** Check units: H/Ω = s.
+- **"The voltage across an inductor can't jump."** It can. The *current* can't.
+- **Treating an inductor as a wire at $t=0$.** That's the capacitor's rule.
+- **Forgetting the square on $N$.**
+
+## Recap
+
+$\varepsilon_L=-L\,dI/dt$; $L_\text{solenoid}=\mu_0N^2A/\ell$; $U=\frac12LI^2$; $u_B=B^2/2\mu_0$; $\tau=L/R$; $I=(\varepsilon/R)(1-e^{-t/\tau})$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: inductance-and-rl-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The current in a 40.0 mH inductor increases at 6.00 A/s. What is the size of the voltage across it, in V?'
+answer: 0.240
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$\lvert\varepsilon\rvert=L\,dI/dt$.'
+explanation: '$\lvert\varepsilon\rvert=(0.0400)(6.00)=0.240$ V.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the inductance, in H, of a solenoid with 800 turns, length 0.160 m and cross-section $6.00\ \mathrm{cm^2}$?'
+answer: 3.02e-3
+unit: 'H'
+tolerance:
+  relative: 0.02
+hint: '$L=\mu_0N^2A/\ell$.'
+explanation: '$L=\dfrac{(4\pi\times10^{-7})(6.40\times10^5)(6.00\times10^{-4})}{0.160}=3.02\times10^{-3}$ H.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'The number of turns of a solenoid is doubled while its length and area stay the same. Its inductance'
+options:
+  - id: a
+    text: 'halves.'
+    feedback: 'More turns mean more flux linkage.'
+  - id: b
+    text: 'becomes 4 times as large.'
+    feedback: 'Correct: $L\propto N^2$.'
+  - id: c
+    text: 'doubles.'
+    feedback: 'The field doubles *and* links twice as many turns.'
+  - id: d
+    text: 'stays the same.'
+    feedback: 'The geometry of the winding has changed.'
+answer: b
+hint: '$L=\mu_0N^2A/\ell$.'
+explanation: '$L\propto N^2$, so doubling $N$ gives a factor of 4.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'What is the time constant, in s, of a 2.50 H inductor in series with $50.0\ \Omega$?'
+answer: 0.0500
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: '$\tau=L/R$.'
+explanation: '$\tau=2.50/50.0=0.0500$ s.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'That circuit is connected to a 20.5 V battery at $t=0$. What is the current at $t=0.0500$ s, in A?'
+answer: 0.259
+unit: 'A'
+tolerance:
+  relative: 0.015
+hint: 'One time constant.'
+explanation: '$I_\infty=20.5/50.0=0.410$ A. $I=0.410(1-e^{-1})=0.259$ A.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'What is the energy density in the 2.00 T field of an MRI scanner, in $\mathrm{J/m^3}$ (two significant figures)?'
+answer: 1.59e+6
+unit: 'J/m^3'
+tolerance:
+  relative: 0.02
+hint: '$u=B^2/(2\mu_0)$.'
+explanation: '$u=\dfrac{4.00}{2(4\pi\times10^{-7})}=1.59\times10^6\ \mathrm{J/m^3}$, or $1.6\times10^6$. That''s 40 000 times the largest electric energy density possible in air.'
+```
+```mcf-question
+id: p7
+type: multiple_choice
+prompt: 'A battery, a switch, a resistor and an inductor are in series. Just after the switch is closed, the voltage across the **inductor** is'
+options:
+  - id: a
+    text: 'zero.'
+    feedback: 'That''s after a long time.'
+  - id: b
+    text: 'half of the emf.'
+    feedback: 'That happens later, at $t=\tau\ln2$.'
+  - id: c
+    text: 'infinite.'
+    feedback: 'The loop rule limits it to $\varepsilon$.'
+  - id: d
+    text: 'equal to the battery''s emf.'
+    feedback: 'Correct: with $I=0$ there''s no voltage on the resistor.'
+answer: d
+hint: 'What is the current just after closing the switch?'
+explanation: '$I(0)=0$, so $IR=0$ and the loop rule gives $V_L=\varepsilon$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: inductance-and-rl-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'How much energy is stored in an 80.0 mH inductor carrying 1.20 A, in J?'
+answer: 0.0576
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$U=\frac12LI^2$.'
+explanation: '$U=\frac12(0.0800)(1.20)^2=0.0576$ J.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A current of 3.00 A in a 0.600 H coil decays through $150\ \Omega$. How long does it take to fall to 0.300 A, in ms?'
+answer: 9.21
+unit: 'ms'
+tolerance:
+  relative: 0.015
+hint: '$t=\tau\ln(I_0/I)$.'
+explanation: '$\tau=0.600/150=4.00$ ms. $t=4.00\ln10.0=9.21$ ms.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A resistor $R_1$ is in series with a battery. After it, a resistor $R_2$ and an ideal inductor are in parallel. After a **long** time, the current through $R_2$ is'
+options:
+  - id: a
+    text: 'zero.'
+    feedback: 'Correct: the inductor is a wire and shorts it out.'
+  - id: b
+    text: '$\varepsilon/R_2$.'
+    feedback: '$R_2$ would need the full emf across it.'
+  - id: c
+    text: '$\varepsilon/(R_1+R_2)$.'
+    feedback: 'That''s just after closing the switch, when the inductor is a break.'
+  - id: d
+    text: '$\varepsilon/R_1$.'
+    feedback: 'That''s the current through the inductor.'
+answer: a
+hint: 'What does an inductor become when nothing changes any more?'
+explanation: 'A plain wire. Zero voltage across it means zero voltage across $R_2$, so all of $\varepsilon/R_1$ goes through the inductor.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Two coils have a mutual inductance $M$. When the current in one changes at 40.0 A/s, 0.600 V appears in the other. What is $M$, in mH?'
+answer: 15.0
+unit: 'mH'
+tolerance:
+  relative: 0.02
+hint: '$\lvert\varepsilon_2\rvert=M\,dI_1/dt$.'
+explanation: '$M=0.600/40.0=0.0150$ H $=15.0$ mH.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'An RC and an RL circuit each have their resistance **doubled**. The time constants'
+options:
+  - id: a
+    text: 'halve for both.'
+    feedback: '$\tau_{RC}=RC$ grows with $R$.'
+  - id: b
+    text: 'double for both.'
+    feedback: '$\tau_{RL}=L/R$ falls when $R$ increases.'
+  - id: c
+    text: 'halve for RC and double for RL.'
+    feedback: 'It''s the other way round.'
+  - id: d
+    text: 'double for RC and halve for RL.'
+    feedback: 'Correct: $RC$ and $L/R$.'
+answer: d
+hint: 'Write both time constants.'
+explanation: '$\tau_{RC}=RC\to2\tau_{RC}$; $\tau_{RL}=L/R\to\frac12\tau_{RL}$.'
+```
+
+:::mcf-end

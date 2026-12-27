@@ -1,0 +1,383 @@
+---
+id: logical-indexing
+title: 'Logical indexing, find, and choosing data by condition'
+description: 'Comparisons that return arrays, masks, find, any and all, sorting, and cleaning data.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+completion:
+  all:
+  - activity: logical-indexing-notes
+    requirement: viewed
+  - activity: logical-indexing-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: logical-indexing-notes
+title: Selecting by condition
+:::
+
+# Logical indexing
+
+A pressure sensor returned 5000 readings, and a few of them are impossible values such as −999. You want the mean of the good ones. The question "which elements?" is now answered by a *condition*, not by positions.
+
+## Comparisons return arrays
+
+The operators `==`, `~=`, `<`, `<=`, `>`, `>=` compare element by element and return a **logical array** of 1 (true) and 0 (false).
+
+```matlab
+p = [101 99 -999 103 98 -999];
+good = p > 0
+nGood = sum(good)
+```
+```text
+good = 1 1 0 1 1 0
+nGood = 4
+```
+
+Because true counts as 1, `sum(condition)` **counts** and `mean(condition)` gives the **fraction**. Note `==` for comparison and `=` for assignment. Not-equal is `~=` in MATLAB (Octave also accepts `!=`, but MATLAB doesn't, so avoid it).
+
+Combine conditions on arrays with `&` (and), `|` (or), `~` (not):
+
+```matlab
+inBand = p >= 98 & p <= 101
+```
+```text
+inBand = 1 1 0 0 1 0
+```
+
+You can't write `98 <= p <= 101`. MATLAB evaluates `98 <= p` first, which gives 0s and 1s, and then asks whether those are `<= 101`. The answer is always true.
+
+## A logical array as an index
+
+Put a logical array of the same size inside the parentheses and you get the elements where it is true. Such an array is called a **mask**.
+
+```matlab
+clean = p(good)
+m = mean(p(p > 0))
+p(p < 0) = NaN
+```
+```text
+clean = 101 99 103 98
+m = 100.2500
+p = 101 99 NaN 103 98 NaN
+```
+
+Read `p(p > 0)` aloud as "the elements of p where p is greater than 0". A mask also works on the left side of an assignment, as the last line shows.
+
+`NaN` ("not a number") marks missing data. It spreads: `mean(p)` is now `NaN`. It is also not equal to anything, even itself, so `p == NaN` is false everywhere. Use `isnan(p)`, as in `mean(p(~isnan(p)))`.
+
+## `find`, `any`, `all`
+
+`find(condition)` returns the *positions* that are true. Use it when you need the index itself: `find(v > 5, 1)` is the first one. For merely selecting values, `v(v > 5)` is simpler than `v(find(v > 5))`.
+
+`any(c)` is true if at least one element is true; `all(c)` if every one is. For a matrix they work down the columns, like `sum`.
+
+For whole-matrix masks the result is a column, because the selected elements no longer form a rectangle. Filtering the *rows* of a table needs the mask in the row position:
+
+```matlab
+D = [1 20.1; 2 85.0; 3 21.4; 4 19.8];   % id, temperature
+keep = D(:,2) < 50;
+D2 = D(keep,:)
+```
+```text
+D2 = 1.0000 20.1000 3.0000 21.4000 4.0000 19.8000
+```
+
+## Sorting and carrying partners along
+
+`[s, k] = sort(v)` returns the sorted values and the original positions. Use `k` to reorder a partner array in the same way: `names(k)`. Sorting two related columns separately destroys the pairing.
+
+## Worked example 1: when does the signal settle?
+
+*State.* A step response is sampled at `t = 0:0.5:4` s with values `y = [0 0.55 1.20 1.13 0.97 0.96 1.01 1.00 1.00]`. Find the first time at which $y$ reaches 1, and the *settling time*: the earliest sample after which every value stays within 0.05 of 1.
+
+*Plan.* First crossing: `find(y >= 1, 1)`. For settling, find the *last* sample outside the band; the next sample is the answer.
+
+*Solve.*
+
+```matlab
+t = 0:0.5:4;
+y = [0 0.55 1.20 1.13 0.97 0.96 1.01 1.00 1.00];
+k1 = find(y >= 1, 1);
+kLast = find(abs(y - 1) > 0.05, 1, 'last');
+fprintf('first reaches 1 at t = %.1f s\n', t(k1))
+fprintf('settled from t = %.1f s\n', t(kLast+1))
+```
+```text
+first reaches 1 at t = 1.0 s
+settled from t = 2.0 s
+```
+
+![Step response samples against time with a shaded band from 0.95 to 1.05. Samples up to 1.5 s lie outside the band; from 2.0 s on every sample lies inside.](asset:fig-settling)
+
+*Check.* The values outside the band are 0, 0.55, 1.20 and 1.13 (samples 1 to 4). Sample 5, at 2.0 s, is 0.97: inside. A tempting shortcut, `find(abs(y-1) <= 0.05, 1)`, happens to give the same answer here, but it finds the first *entry* into the band, which can be long before the signal settles if it swings through.
+
+## Worked example 2: a piecewise function without a loop
+
+*State.* A shipping cost is 5 dollars for a mass up to 1 kg, 5 dollars plus 2 dollars per extra kilogram up to 10 kg, and 30 dollars above that. Compute it for a vector of masses.
+
+*Plan.* Start with an array of the right size and fill it with one mask per piece. The masks must cover every case once.
+
+*Solve.*
+
+```matlab
+m = [0.4 1 3 10 25];
+c = zeros(size(m));
+c(m <= 1) = 5;
+mid = m > 1 & m <= 10;
+c(mid) = 5 + 2*(m(mid) - 1);
+c(m > 10) = 30
+```
+```text
+c = 5 5 9 23 30
+```
+
+*Check.* At the boundary $m=1$ the second formula also gives 5, so the cost is continuous there. At 10 kg it is 23 and jumps to 30, as the rule says. Notice `m(mid)` on the right: both sides must select the same elements, or the counts differ and MATLAB stops.
+
+## Common mistakes and how to spot them
+
+- **`a < x < b`.** Always true or nonsense. Write `x > a & x < b`.
+- **`=` inside a condition.** `p(p = 3)` is a syntax error; you need `==`.
+- **`p == NaN`.** Always false. Use `isnan`.
+- **Comparing decimals with `==`.** `0.1+0.2 == 0.3` is false. Use a tolerance: `abs(a-b) < 1e-9`. The floating-point lesson explains why.
+- **`&&` on arrays.** `&&` and `||` are for single true/false values in `if` and `while`. On arrays use `&` and `|`.
+
+## Recap
+
+A comparison gives a mask. `sum(mask)` counts, `x(mask)` selects, `x(mask) = value` replaces, `D(mask,:)` filters rows, `find(mask)` gives positions. Combine with `&`, `|`, `~`.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: logical-indexing-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: count-mask
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [3 -1 8 0 5 -6];
+  disp(sum(v > 0) + sum(v(v < 0)))
+  ```
+answer: -4
+tolerance:
+  absolute: 0
+hint: 'The first `sum` counts; the second adds values.'
+explanation: 'Three elements are positive (3, 8, 5). The negative elements sum to $-7$. Total $3-7=-4$.'
+````
+
+```mcf-question
+id: chain-compare
+type: multiple_choice
+prompt: '`x = [2 5 9]`. What does `disp(3 < x < 7)` show, and why?'
+options:
+- id: a
+  text: '`0  1  0`: only 5 lies between 3 and 7'
+  feedback: 'That is what the author wanted: `x > 3 & x < 7`.'
+- id: b
+  text: '`0  1  1`: only the first comparison is used'
+  feedback: 'The second comparison is also applied, to 0 1 1.'
+- id: c
+  text: '`1  1  1`: each result of `3 < x` is 0 or 1, and both are less than 7'
+  feedback: Correct.
+- id: d
+  text: 'An error: chained comparisons are illegal'
+  feedback: 'The syntax is legal, which is why the mistake is dangerous.'
+answer: c
+hint: Evaluate left to right.
+explanation: '`3 < x` is `[0 1 1]`. Then `[0 1 1] < 7` is `[1 1 1]`.'
+```
+
+````mcf-question
+id: mean-nan
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  q = [4 NaN 8 NaN 9];
+  disp(mean(q(~isnan(q))))
+  ```
+answer: 7
+tolerance:
+  absolute: 0.001
+hint: Remove the missing values before averaging.
+explanation: 'The valid values are 4, 8, 9 with mean $21/3=7$. `mean(q)` would be `NaN`.'
+````
+
+````mcf-question
+id: find-last
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  y = [0.2 0.9 1.4 1.1 0.8 1.02 0.99];
+  disp(find(abs(y - 1) > 0.05, 1, 'last'))
+  ```
+answer: 5
+tolerance:
+  absolute: 0
+hint: 'List `abs(y-1)` and mark those above 0.05.'
+explanation: '$|y-1|$ is 0.8, 0.1, 0.4, 0.1, 0.2, 0.02, 0.01. The last above 0.05 is in position 5.'
+````
+
+```mcf-question
+id: filter-rows
+type: multiple_choice
+prompt: '`D` has columns time, speed. Which statement keeps only the rows where the speed is above 20?'
+options:
+- id: a
+  text: '`D = D(:, D(:,2) > 20);`'
+  feedback: Mask in the column position.
+- id: b
+  text: '`D = D(D(:,2) > 20, :);`'
+  feedback: 'Correct: mask in the row position, all columns.'
+- id: c
+  text: '`D = D(D > 20);`'
+  feedback: 'Tests every element, including times, and returns a column.'
+- id: d
+  text: '`D = D(D(2,:) > 20, :);`'
+  feedback: 'Tests row 2, not column 2.'
+answer: b
+hint: 'You want whole rows, chosen by a test on column 2.'
+explanation: '`D(:,2) > 20` has one true/false per row. Used as the row index with `:` for columns, it keeps complete rows.'
+```
+
+```mcf-question
+id: piecewise-order
+type: ordering
+prompt: 'Order the lines so that the script computes $y=x^2$ for $x<0$ and $y=\sqrt x$ for $x\ge0$, then displays the sum of `y`.'
+items:
+- id: a
+  text: '`neg = x < 0;`'
+- id: b
+  text: '`x = [-3 -1 4 9];`'
+- id: c
+  text: '`y = zeros(size(x));`'
+- id: d
+  text: '`y(neg) = x(neg).^2;`'
+- id: e
+  text: '`y(~neg) = sqrt(x(~neg));`'
+- id: f
+  text: '`disp(sum(y))`'
+answer: [b, c, a, d, e, f]
+scoring: partial
+hint: 'Data, then space for the answer, then the mask, then the pieces (negative first), then the output.'
+explanation: '`y` must exist at full size before you fill it, and `neg` before it is used. The result is $9+1+2+3=15$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: logical-indexing-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: fraction-true
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  T = [18 22 25 31 19 27 30 23 24 28];
+  disp(mean(T >= 20 & T < 30))
+  ```
+answer: 0.6
+tolerance:
+  absolute: 0.0001
+hint: The mean of 0s and 1s is a fraction.
+explanation: 'The values 22, 25, 27, 23, 24 and 28 satisfy both conditions; 30 does not, because the upper limit is strict. That is 6 of 10, or 0.6.'
+````
+
+````mcf-question
+id: sort-partner
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  id   = [101 102 103 104];
+  load = [40 75 20 55];
+  [s, k] = sort(load);
+  disp(id(k(2)))
+  ```
+answer: 101
+tolerance:
+  absolute: 0
+hint: '`k` lists original positions in order of increasing load.'
+explanation: 'Sorted loads are 20, 40, 55, 75 from positions `k = [3 1 4 2]`. `k(2)` is 1, so the id is 101.'
+````
+
+````mcf-question
+id: mask-assign
+type: multiple_choice
+prompt: |-
+  What is displayed?
+
+  ```matlab
+  a = [5 12 7 20];
+  a(a > 10) = 10;
+  disp(a)
+  ```
+options:
+- id: a
+  text: '`10 12 10 20`'
+  feedback: This clips the wrong elements.
+- id: b
+  text: '`10 10`'
+  feedback: 'The mask selects two elements, but the assignment changes `a` in place.'
+- id: c
+  text: '`5 7`'
+  feedback: Nothing is deleted.
+- id: d
+  text: '`5 10 7 10`'
+  feedback: 'Correct: values above 10 are clipped to 10.'
+answer: d
+hint: 'The mask is on the left side of `=`.'
+explanation: 'The mask is `[0 1 0 1]`. Those two places receive 10 and the others stay. This is *saturation*, a common model of amplifiers and sensors.'
+````
+
+```mcf-question
+id: true-claims
+type: multiple_select
+prompt: '`v` is a nonempty numeric vector with no NaN. Which statements are always true? Select all that apply.'
+options:
+- id: a
+  text: '`v(v > 0)` has the same number of elements as `v`'
+  feedback: Only if all are positive.
+- id: b
+  text: '`v(v > 0)` and `v(find(v > 0))` are the same'
+  feedback: Both select the same elements.
+- id: c
+  text: '`sum(v > 0) + sum(v <= 0)` equals `numel(v)`'
+  feedback: Every element satisfies exactly one of the two.
+- id: d
+  text: 'If `all(v > 0)` is true then `any(v > 0)` is true'
+  feedback: 'With at least one element, yes.'
+- id: e
+  text: '`find(v > 0)` returns the positive values'
+  feedback: It returns positions.
+answer: [b, c, d]
+scoring: partial
+hint: 'Test each claim on `v = [2 -1 0]`.'
+explanation: 'The two conditions split the elements into two groups, a mask and its `find` select the same places, and "all" implies "any" for a nonempty vector. `find` gives indices, and a mask usually shortens the array.'
+```
+
+:::mcf-end

@@ -1,0 +1,309 @@
+---
+id: confirmation-calibration
+title: 'Confirmation bias and calibration'
+description: 'Seeking and weighing evidence one-sidedly, motivated reasoning, procedures that help, and measuring whether your confidence is deserved.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: detect-confirmation
+    statement: 'Recognize one-sided search, one-sided interpretation and motivated reasoning.'
+  - id: choose-debiasing
+    statement: 'Choose a procedure that counters a given bias, and assess calibration from a record.'
+completion:
+  all:
+    - activity: confirmation-calibration-notes
+      requirement: viewed
+    - activity: confirmation-calibration-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: confirmation-calibration-notes
+title: 'Looking for trouble'
+:::
+
+# Three numbers
+
+You are told that the triple **2, 4, 6** fits a rule, and that you have to discover the rule. You may propose other triples, and will be told "fits" or "doesn't fit".
+
+Most people try 8, 10, 12. *Fits.* 20, 22, 24. *Fits.* 100, 102, 104. *Fits.* "The rule is: even numbers going up by two!" *No.*
+
+The rule was "any three numbers in increasing order". Everything they tried was a case that their own guess said *would* fit. Trying 1, 2, 3 or 6, 4, 2 would have shown more at once, because it might have proved them wrong. (The puzzle is due to the psychologist Peter Wason.)
+
+**Confirmation bias** is the tendency to seek, notice, interpret and remember evidence in ways that favour what we already believe.
+
+## Where it gets in
+
+1. **Search.** Typing "is coffee good for you" and not "effects of coffee on health".
+2. **Interpretation.** Taking a friendly study at its word, and combing an unfriendly one for flaws.
+3. **Memory.** Remembering the times when the dream came true.
+
+The second is especially tricky, since looking for flaws is a good thing. The fault is a **double standard**. Its sign is the question we ask. For what we want to believe: *"Can I believe this?"* For what we don't: *"Must I believe this?"*
+
+When the wish drives the process, it is called **motivated reasoning**. Being clever is no protection. A clever person can be better at finding reasons for what they wanted to believe anyway.
+
+## Procedures that help
+
+Good intentions do little. These change what you *do*.
+
+| Procedure | What it counters |
+|---|---|
+| **Consider the opposite**: write down two reasons why you might be wrong | confirmation bias, overconfidence |
+| **Decide the test in advance**: "I'll change my mind if..." | motivated interpretation |
+| **Same-standard check**: would I accept this method if the result were the opposite? | double standards |
+| **Reference class**: how have similar cases gone? | planning fallacy, representativeness |
+| **Estimate before you look**: write your number before seeing another | anchoring |
+| **Blind the judge**: remove names from essays or applications | halo, in-group bias |
+| **Independent opinions first**, then discuss | following the first or loudest speaker |
+| **Pre-mortem**: imagine that the project has failed, and explain why | overconfidence in a plan |
+| **Keep a record** of predictions with probabilities | hindsight, overconfidence |
+
+## Calibration
+
+You are **well calibrated** if, among all the things you say you're 80% sure of, about 80% turn out true. The same goes for 60% and 95%.
+
+It is a different thing from knowing a lot. Someone who says "50-50" about every coin toss is perfectly calibrated and useless as a prophet. We want forecasts that are calibrated *and* informative (often well away from 50%).
+
+You can measure it. Write down predictions with a probability, group them, and compare.
+
+## Worked example 1
+
+> Over a term, Rosa made 100 predictions. Of 50 to which she gave 90%, 35 came true. Of 50 to which she gave 60%, 30 did. How well calibrated is she?
+
+**Plan.** For each group compare the stated confidence with the share that came true.
+
+**Solve.** At 90%: $35/50 = 70\%$ came true. She is **overconfident** there by 20 points. At 60%: $30/50 = 60\%$. Spot on. Advice: treat her "90%" as "about 70%", at least until she has more of a record.
+
+**Check.** Might it be luck? If she were really right 90% of the time, we'd expect 45 out of 50. The typical luck in such a count is about $\sqrt{50\times0.9\times0.1}\approx 2$, so being 10 short is far beyond bad luck.
+
+## Worked example 2
+
+> Dan believes that his allergy tablets work. He says, "I've noticed that on lots of days when I take one, I feel fine." How should he go about finding out?
+
+**Plan.** Which cells of evidence is he noticing? What is he leaving out?
+
+**Solve.** There are four kinds of day.
+
+| | Felt fine | Felt bad |
+|---|---|---|
+| Took a tablet | *noticed* | easily excused |
+| No tablet | *not noticed* | noticed |
+
+"Lots of days in the first cell" is compatible with feeling fine just as often without the tablet. He needs the *rates*: fine days out of tablet days, against fine days out of other days. Procedure: each morning toss a coin to decide whether to take one; each evening write down a score from 0 to 10, before looking at whether he took it (better still, have someone give him identical-looking dummy tablets); decide in advance to do it for 60 days.
+
+**Check.** Which biases does this counter? Selective noticing (every day is recorded), motivated interpretation (the score and the length are fixed in advance), and expectation (dummy tablets).
+
+## Common mistakes
+
+- Thinking that being open-minded means giving every view the same weight. It means being *movable by evidence*, at the rate that the evidence deserves.
+- Looking for opposing views only in their weakest form.
+- Using "that's confirmation bias" on others only.
+
+## Recap
+
+Look for what would prove you wrong. Apply one standard. Fix your test in advance. Compare rates, not memories. Record predictions and check your calibration.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: confirmation-calibration-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  You suspect that a rule for number triples is "numbers that go up by the same amount each time". 3, 6, 9 fits. Which triple is the most informative one to try next?
+options:
+  - id: a
+    text: '1, 2, 10'
+    feedback: 'Right: your guess says that it won''t fit, so the answer "fits" would refute you.'
+  - id: b
+    text: '4, 8, 12'
+    feedback: 'And another.'
+  - id: c
+    text: '100, 200, 300'
+    feedback: 'Another case of the same kind.'
+  - id: d
+    text: '5, 10, 15'
+    feedback: 'Your guess says that this fits. So would many other rules.'
+answer: a
+hint: 'Which one tests something your guess says *won''t* fit?'
+explanation: |-
+  Three more examples of equal steps would "confirm" the guess and also "any increasing numbers", "positive numbers", and so on. With 1, 2, 10 the rival rules give different answers, so you learn something either way.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  A forecaster gave a 70% chance of rain on 40 days. It rained on 22 of them. By how many percentage points was the forecaster **overconfident** about rain on those days?
+answer: 15
+unit: 'percentage points'
+tolerance:
+  absolute: 0.01
+hint: 'What share of the days had rain?'
+explanation: '$22/40 = 55\%$. The forecast said 70%, so it was too high by $70-55 = 15$ points.'
+```
+
+```mcf-question
+id: p3
+type: matching
+prompt: 'Choose the procedure that fits each risk best.'
+premises:
+  - id: p1
+    text: 'A teacher marks essays by students that she likes and dislikes.'
+  - id: p2
+    text: 'A team is excited about its plan and nobody mentions risks.'
+  - id: p3
+    text: 'You''re about to look at a seller''s asking price.'
+  - id: p4
+    text: 'In a meeting everybody tends to agree with whoever speaks first.'
+responses:
+  - id: r1
+    text: 'Remove the names before marking'
+  - id: r2
+    text: 'Collect written opinions before any discussion'
+  - id: r3
+    text: 'Write down your own estimate first'
+  - id: r4
+    text: 'Pre-mortem: suppose that it failed, and explain why'
+answer:
+  p1: r1
+  p2: r4
+  p3: r3
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'Which bias is the danger in each? What would block it?'
+explanation: |-
+  Names bring in halo effects. A pre-mortem makes it safe to voice doubts. An estimate written beforehand can't be anchored by the price. Opinions collected beforehand are independent of one another.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  Lena reads two studies of a policy that she supports. She calls the favourable one "solid", though it has 40 participants, and rejects the unfavourable one because "it has just 60 participants". What is going on?
+options:
+  - id: a
+    text: 'Nothing, since she is entitled to her opinion.'
+    feedback: 'She is, and the reasoning is still uneven.'
+  - id: b
+    text: 'A double standard: her objection counts even more against the study that she accepted.'
+    feedback: 'Right.'
+  - id: c
+    text: 'A sound objection, as 60 is a small number.'
+    feedback: 'It may be, but 40 is smaller.'
+  - id: d
+    text: 'Regression to the mean'
+    feedback: 'No one was picked for being extreme.'
+answer: b
+hint: 'Apply the same-standard check.'
+explanation: |-
+  She should ask whether she'd have accepted the 40-person study if its result had gone the other way. Either both studies are too small, or both count for something. The same applies to people who oppose the policy.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'A person is perfectly calibrated. Which of these must be true? Choose all that apply.'
+options:
+  - id: a
+    text: 'Of the many things they call "90% likely", about nine in ten happen.'
+  - id: b
+    text: 'Of the many things they call "20% likely", about one in five happens.'
+  - id: c
+    text: 'They never change their mind.'
+  - id: d
+    text: 'They''re nearly always right.'
+answer: [a, b]
+scoring: partial
+hint: 'Is somebody who says "50%" about every coin toss calibrated?'
+explanation: |-
+  Calibration is agreement between stated confidence and actual frequency. It doesn't ask for certainty. A calibrated person who often says "60%" will often be wrong, 40% of the time in fact. Updating on evidence is a part of staying calibrated.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: confirmation-calibration-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which question is most likely to counter your own confirmation bias about a belief?'
+options:
+  - id: a
+    text: '"What further examples support what I think?"'
+    feedback: 'This feeds the bias.'
+  - id: b
+    text: '"Do my friends agree with me?"'
+    feedback: 'They probably share your sources.'
+  - id: c
+    text: '"What would I expect to see if I were wrong, and have I looked for it?"'
+    feedback: 'Right.'
+  - id: d
+    text: '"How strongly do I feel about it?"'
+    feedback: 'Strength of feeling isn''t evidence.'
+answer: c
+hint: 'Look for the question that sends you after evidence on the other side.'
+explanation: |-
+  Confirmation bias acts on the *search*. A question about what you'd see if you were wrong changes the search. It's also half of the likelihood ratio, $P(E\mid\text{not-}H)$.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"I''ve dreamt of friends calling, and then they called! It has happened four times." Which information is most needed?'
+options:
+  - id: a
+    text: 'Exactly what each friend said'
+    feedback: 'It adds colour, not evidence.'
+  - id: b
+    text: 'How often such dreams were not followed by a call, and calls were not preceded by a dream'
+    feedback: 'Right: the cells that go unnoticed.'
+  - id: c
+    text: 'Whether other people have had this experience'
+    feedback: 'They would be remembering selectively too.'
+  - id: d
+    text: 'Whether the dreams were vivid'
+    feedback: 'It bears on memory, not on prediction.'
+answer: b
+hint: 'Draw the two-by-two table.'
+explanation: |-
+  With hundreds of dreams and hundreds of calls, some will match by luck. The four hits are remembered because they're striking. Whether dreams predict calls depends on whether calls are more frequent after such dreams than on other days.
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'An engineer said "95% sure" about 200 estimates. Of these, 164 were right. What percentage were right?'
+answer: 82
+unit: '%'
+tolerance:
+  absolute: 0.01
+hint: 'Divide, and compare it with 95.'
+explanation: '$164/200 = 82\%$, so the engineer is overconfident by 13 points at that level. When this engineer says "95%", plan as if it were a bit over 80%.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: fixing in advance what result would change your mind makes it harder to explain away an unwelcome result later.'
+answer: true
+hint: 'What can motivated reasoning do with a test that hasn''t been agreed on?'
+explanation: |-
+  True. After the fact there's nearly always some excuse to be found. If you've written down "if fewer than 10 out of 20 improve, I'll drop it", then you'd have to break your own rule openly. Pre-registration in science works in the same way.
+```
+
+:::mcf-end

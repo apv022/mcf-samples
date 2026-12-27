@@ -1,0 +1,308 @@
+---
+id: biot-savart
+title: 'Magnetic fields of currents: the Biot-Savart law'
+description: 'The field of a current element, integration for straight wires, arcs and loops, and the force between parallel wires.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: biot-savart-integral
+    statement: 'Set up and evaluate Biot-Savart integrals for wires, arcs and loops.'
+  - id: wire-superposition
+    statement: 'Combine the fields of several wires with correct directions.'
+completion:
+  all:
+    - activity: biot-savart-notes
+      requirement: viewed
+    - activity: biot-savart-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: biot-savart-notes
+title: 'Where magnetic fields come from'
+:::
+
+# Magnetic fields of currents
+
+In 1820 Hans Christian Ørsted noticed that a compass needle turned when he switched on a nearby current. Until then electricity and magnetism were separate subjects. The needle showed that a current *makes* a magnetic field. This lesson says exactly how much.
+
+## The law
+
+A short piece $d\vec l$ of a wire with current $I$ produces at a point P, a distance $r$ away in direction $\hat r$ (from the piece *to* P), the field
+
+$$
+d\vec B=\frac{\mu_0}{4\pi}\,\frac{I\,d\vec l\times\hat r}{r^2},\qquad dB=\frac{\mu_0}{4\pi}\frac{I\,dl\sin\theta}{r^2},
+$$
+
+with $\mu_0=4\pi\times10^{-7}$ T·m/A. This is the **Biot-Savart law**.
+
+![A current element I dl on a horizontal wire, and a point P above. The line r from the element to P makes angle theta with the wire. The field at P comes out of the page.](asset:biot-savart-element)
+
+Compare it with Coulomb's law for $dE$. Both go as $1/r^2$ and both add up by superposition. But the magnetic field points *around* the current rather than away from it, and a piece of wire makes no field straight ahead of itself ($\theta=0$).
+
+## The straight wire
+
+*Find $B$ at a distance $R$ from a long straight wire.*
+
+All elements make a field in the same direction at P, so we can add sizes. Let the element be at position $x$ along the wire with the origin at the foot of the perpendicular. Then $r=\sqrt{x^2+R^2}$ and $\sin\theta=R/r$:
+
+$$
+B=\frac{\mu_0I}{4\pi}\int_{-\infty}^{\infty}\frac{R\,dx}{(x^2+R^2)^{3/2}}=\frac{\mu_0I}{4\pi}\left[\frac{x}{R\sqrt{x^2+R^2}}\right]_{-\infty}^{\infty}=\frac{\mu_0I}{2\pi R}.
+$$
+
+The bracket goes from $-1/R$ to $+1/R$. (You can check the antiderivative by differentiating, or get it with the substitution $x=R\tan u$ from Calculus II.)
+
+![End view: field lines circle counter-clockwise around a current coming out of the page. Side view: current up, field circling the wire.](asset:wire-field)
+
+**Direction:** point your right thumb along the current. Your fingers curl the way the field goes. The field lines are closed circles. Magnetic field lines never begin or end anywhere, because there are no magnetic charges.
+
+## Arcs and loops
+
+**At the centre of a circular arc** of radius $R$ and angle $\phi$ (radians), every element is at distance $R$ and perpendicular to $\hat r$. So $\sin\theta=1$ and
+
+$$
+B=\frac{\mu_0I}{4\pi R^2}\int dl=\frac{\mu_0I\phi}{4\pi R},\qquad\text{full circle: }B=\frac{\mu_0I}{2R}.
+$$
+
+**On the axis of a loop,**
+
+![On the axis of a current loop the sideways parts of dB from opposite elements cancel. The axial parts add.](asset:loop-field)
+
+only axial parts survive, each with a factor $R/r$:
+
+$$
+B=\frac{\mu_0IR^2}{2(x^2+R^2)^{3/2}} .
+$$
+
+Far away this becomes $\dfrac{\mu_0}{2\pi}\dfrac{\mu}{x^3}$ with $\mu=I\pi R^2$, the same $1/x^3$ as an electric dipole. For $N$ turns, multiply by $N$.
+
+## Example 1: a bent wire
+
+*A long wire comes in along a straight line aimed at point P, bends into a quarter circle of radius 5.00 cm centred on P, and leaves along a straight line pointing away from P. $I=12.0$ A. Find $B$ at P.*
+
+**Plan.** The straight parts point at P, so $\sin\theta=0$ and they give nothing. Only the arc counts, with $\phi=\pi/2$.
+
+**Solve.**
+
+$$
+B=\frac{\mu_0I}{4\pi R}\cdot\frac\pi2=\frac{(10^{-7})(12.0)}{0.0500}(1.571)=3.77\times10^{-5}\ \mathrm T.
+$$
+
+**Check.** A full circle would give $\mu_0I/2R=1.51\times10^{-4}$ T, and a quarter of that is $3.77\times10^{-5}$ T.
+
+## Example 2: two wires
+
+*Two long parallel wires 10.0 cm apart carry 8.00 A and 5.00 A in **opposite** directions. Find $B$ midway between them, and the force per metre between the wires.*
+
+**Solve.** At the midpoint ($R=5.00$ cm) the right-hand rule gives both fields the *same* direction when the currents are opposite:
+
+$$
+B=\frac{\mu_0}{2\pi R}(I_1+I_2)=\frac{(2\times10^{-7})(13.0)}{0.0500}=5.20\times10^{-5}\ \mathrm T.
+$$
+
+Wire 1 makes a field $B_1=\mu_0I_1/2\pi d$ at wire 2, which feels a force $I_2LB_1$. Per metre,
+
+$$
+\frac FL=\frac{\mu_0I_1I_2}{2\pi d}=\frac{(2\times10^{-7})(8.00)(5.00)}{0.100}=8.00\times10^{-5}\ \mathrm{N/m}.
+$$
+
+![Parallel wires: currents in the same direction attract each other, opposite currents repel.](asset:parallel-wires)
+
+**Direction:** *parallel currents attract, opposite currents repel.* That's the reverse of what you'd expect from charges, so work it out once with the right-hand rule and convince yourself.
+
+## Common mistakes
+
+- **Using the long-wire formula for a short segment.** For a segment, keep the finite limits in the integral.
+- **Forgetting that a wire aimed at the point contributes zero.**
+- **Mixing up $\mu_0I/2\pi R$ (wire) and $\mu_0I/2R$ (loop).** The $\pi$ is there for the wire only.
+- **Giving the arc angle in degrees.**
+- **Adding fields without directions.** Decide "into" or "out of" the page for each wire first.
+
+## Recap
+
+$dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,dl\sin\theta}{r^2}$. Long wire $\dfrac{\mu_0I}{2\pi R}$; arc $\dfrac{\mu_0I\phi}{4\pi R}$; loop centre $\dfrac{\mu_0I}{2R}$; axis $\dfrac{\mu_0IR^2}{2(x^2+R^2)^{3/2}}$. Force per length $\dfrac{\mu_0I_1I_2}{2\pi d}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: biot-savart-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the magnetic field 7.50 cm from a long straight wire carrying 15.0 A, in T?'
+answer: 4.00e-5
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$B=\mu_0I/(2\pi R)$ and $\mu_0/2\pi=2\times10^{-7}$.'
+explanation: '$B=(2\times10^{-7})(15.0)/0.0750=4.00\times10^{-5}$ T, comparable to the Earth''s field. A compass that close to a wire is useless.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A flat circular coil of 40 turns and radius 4.00 cm carries 2.00 A. What is the field at its centre, in T?'
+answer: 1.26e-3
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$N\mu_0I/(2R)$.'
+explanation: '$B=\dfrac{(40)(4\pi\times10^{-7})(2.00)}{2(0.0400)}=1.26\times10^{-3}$ T.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A long horizontal wire carries current to the **right**. At a point directly **above** it (in the plane of the page), the field points'
+options:
+  - id: a
+    text: 'into the page.'
+    feedback: 'That''s below the wire.'
+  - id: b
+    text: 'out of the page.'
+    feedback: 'Correct: right thumb along the current, fingers come toward you above the wire.'
+  - id: c
+    text: 'upward, away from the wire.'
+    feedback: 'Magnetic fields circle a wire; they don''t point away from it.'
+  - id: d
+    text: 'to the right.'
+    feedback: 'The field is never along the current that makes it.'
+answer: b
+hint: 'Thumb along the current. Which way do your fingers point above the wire?'
+explanation: '$d\vec l\times\hat r=\hat\imath\times\hat\jmath=\hat k$: out of the page.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A wire bent into an arc of $120^\circ$ and radius 6.00 cm carries 6.00 A. Find the field of the arc at its centre, in T.'
+answer: 2.09e-5
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Convert the angle to radians.'
+explanation: '$\phi=2.094$. $B=(10^{-7})(6.00)(2.094)/0.0600=2.09\times10^{-5}$ T.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Two parallel wires 5.00 cm apart each carry 5.00 A in the same direction. What is the size of the force per metre, in N/m?'
+answer: 1.00e-4
+unit: 'N/m'
+tolerance:
+  relative: 0.02
+hint: '$F/L=\mu_0I_1I_2/(2\pi d)$.'
+explanation: '$F/L=(2\times10^{-7})(25.0)/0.0500=1.00\times10^{-4}$ N/m, attractive.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Two long parallel wires are 0.200 m apart and carry 3.00 A and 5.00 A in the **same** direction. How far from the 3.00 A wire, between them, is the field zero, in m?'
+answer: 0.0750
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Between wires with parallel currents the fields oppose each other.'
+explanation: '$\dfrac{3.00}{x}=\dfrac{5.00}{0.200-x}$, so $0.600-3.00x=5.00x$ and $x=0.0750$ m.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A single loop of radius 5.00 cm carries 3.00 A. What is the field on its axis 5.00 cm from the centre, in T?'
+answer: 1.33e-5
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$B=\mu_0IR^2/[2(x^2+R^2)^{3/2}]$ with $x=R$.'
+explanation: '$x^2+R^2=5.00\times10^{-3}$, and its 3/2 power is $3.536\times10^{-4}$. $B=\dfrac{(4\pi\times10^{-7})(3.00)(2.50\times10^{-3})}{2(3.536\times10^{-4})}=1.33\times10^{-5}$ T.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: biot-savart-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Wires along the $z$ axis at $x=0$ and $x=0.400$ m carry 10.0 A each in **opposite** directions. What is the size of the field at $x=0.200$ m, in T?'
+answer: 2.00e-5
+unit: 'T'
+tolerance:
+  relative: 0.015
+hint: 'Do the two fields add or cancel midway between opposite currents?'
+explanation: 'They add: $B=2\cdot\dfrac{(2\times10^{-7})(10.0)}{0.200}=2.00\times10^{-5}$ T.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A square loop near a long straight wire, in the same plane, has its nearest side parallel to the wire with current in the **same** direction as the wire. The loop is'
+options:
+  - id: a
+    text: 'repelled by the wire.'
+    feedback: 'That happens if the near side carries current the opposite way.'
+  - id: b
+    text: 'attracted to the wire.'
+    feedback: 'Correct: the near side is attracted more strongly than the far side is repelled.'
+  - id: c
+    text: 'pushed along the wire.'
+    feedback: 'The forces on the two sides perpendicular to the wire cancel.'
+  - id: d
+    text: 'not affected.'
+    feedback: 'The wire''s field isn''t uniform, so the forces on the two sides don''t cancel.'
+answer: b
+hint: 'Compare the near and the far side.'
+explanation: 'The near side (parallel current) is attracted, and the far side (opposite) is repelled but in a weaker field. The net force is toward the wire.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A long wire is bent so that it has a **semicircle** of radius 3.00 cm between two straight parts that lie along the line of the diameter. With 6.00 A, what is the field at the semicircle''s centre, in T?'
+answer: 6.28e-5
+unit: 'T'
+tolerance:
+  relative: 0.015
+hint: 'The straight parts point at the centre.'
+explanation: 'Only the arc counts: $B=\dfrac{\mu_0I}{4R}=\dfrac{(10^{-7})(6.00)(\pi)}{0.0300}=6.28\times10^{-5}$ T.'
+```
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'The field at the centre of a current loop is $B$. The same length of wire is wound into a loop with **two** turns (half the radius), with the same current. The field at the centre becomes'
+options:
+  - id: a
+    text: '$4B$'
+    feedback: 'Correct: twice the turns and half the radius.'
+  - id: b
+    text: '$B/2$'
+    feedback: 'A smaller loop has a stronger field at its centre.'
+  - id: c
+    text: '$B$'
+    feedback: 'The changes add to each other; they don''t cancel.'
+  - id: d
+    text: '$2B$'
+    feedback: 'You counted either the turns or the radius, but both change.'
+answer: a
+hint: '$B=N\mu_0I/(2R)$.'
+explanation: '$N\to2$ and $R\to R/2$, so $B\to4B$.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Two long wires cross at right angles without touching, one along $x$ and one along $y$, each carrying 4.00 A in the positive direction. What is the size of the field at $(0.0200\ \mathrm m,\,-0.0300\ \mathrm m)$, in T?'
+answer: 6.67e-5
+unit: 'T'
+tolerance:
+  relative: 0.015
+hint: 'Find the direction, into or out of the page, for each wire at that point.'
+explanation: 'Wire along $x$: the point is below it, so its field goes into the page, $(2\times10^{-7})(4.00)/0.0300=2.67\times10^{-5}$ T. Wire along $y$ (current up): the point is to its right, also into the page, $(8.00\times10^{-7})/0.0200=4.00\times10^{-5}$ T. Total: $6.67\times10^{-5}$ T into the page.'
+```
+
+:::mcf-end

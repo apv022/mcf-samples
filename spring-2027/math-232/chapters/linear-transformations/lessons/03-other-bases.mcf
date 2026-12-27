@@ -1,0 +1,228 @@
+---
+id: matrix-in-basis
+title: "The matrix of a transformation in another basis"
+estimated_duration: PT50M
+learning_outcomes:
+  - {id: bmatrix, statement: "Find the matrix of a transformation relative to a given basis."}
+  - {id: similar, statement: "Use similarity to compare matrices of the same transformation."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Same action, simpler matrix"
+:::
+
+# Choosing directions that suit the problem
+
+The reflection in the line $y=2x$ has the matrix $\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$. Nothing about those numbers says "reflection". But describe it in words and it's simple: keep the part along the line, flip the part across it. If we used directions *along* and *across* the line as axes, its matrix would be $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$. This lesson shows how to change axes for a transformation.
+
+## The matrix relative to a basis
+
+Let $T:\mathbb R^n\to\mathbb R^n$ be linear and $\mathcal B=\{\mathbf b_1,\dots,\mathbf b_n\}$ a basis. The **$\mathcal B$-matrix** of $T$ is the matrix $[T]_{\mathcal B}$ with
+
+$$
+[T(\mathbf x)]_{\mathcal B}=[T]_{\mathcal B}[\mathbf x]_{\mathcal B},\qquad
+[T]_{\mathcal B}=\Big[[T(\mathbf b_1)]_{\mathcal B}\ \cdots\ [T(\mathbf b_n)]_{\mathcal B}\Big].
+$$
+
+Recipe: apply $T$ to each basis vector, and write the result **in the same basis**.
+
+## Link with the standard matrix
+
+Let $A$ be the standard matrix and $P=[\mathbf b_1\ \cdots\ \mathbf b_n]$. To apply $T$ in $\mathcal B$-coordinates: convert to standard ($P$), apply $A$, convert back ($P^{-1}$). So
+
+$$
+[T]_{\mathcal B}=P^{-1}AP,\qquad A=P\,[T]_{\mathcal B}\,P^{-1}.
+$$
+
+Read each product from right to left.
+
+## Similar matrices
+
+Square matrices $A$ and $B$ are **similar** if $B=P^{-1}AP$ for some invertible $P$. Similar matrices are the same transformation seen in different bases. So everything about the *action* agrees:
+
+$$
+\det(P^{-1}AP)=\frac{1}{\det P}\det A\,\det P=\det A,
+$$
+
+and likewise the rank, the trace, invertibility and (next chapter) the eigenvalues. For the trace, use $\operatorname{tr}(XY)=\operatorname{tr}(YX)$: $\operatorname{tr}(P^{-1}(AP))=\operatorname{tr}((AP)P^{-1})=\operatorname{tr}A$.
+
+If the determinants or traces differ, the matrices are **not** similar. If they agree, you can't conclude anything yet: $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ and $I$ share trace 2 and determinant 1, but the only matrix similar to $I$ is $P^{-1}IP=I$.
+
+Being similar isn't the same as being row equivalent. Row reduction changes determinant and trace freely.
+
+## Example 1: the reflection
+
+**Problem.** Find the standard matrix of the reflection in $y=2x$ by way of a good basis.
+
+**Solve.** Take $\mathbf b_1=(1,2)$ along the line and $\mathbf b_2=(-2,1)$ across it. Then $T(\mathbf b_1)=\mathbf b_1$ and $T(\mathbf b_2)=-\mathbf b_2$, so $D=[T]_{\mathcal B}=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$. With $P=\begin{bmatrix}1&-2\\2&1\end{bmatrix}$ and $P^{-1}=\frac15\begin{bmatrix}1&2\\-2&1\end{bmatrix}$:
+
+$$
+A=PDP^{-1}=\frac15\begin{bmatrix}1&2\\2&-1\end{bmatrix}\begin{bmatrix}1&2\\-2&1\end{bmatrix}=\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}.
+$$
+
+It matches the formula from the first lesson ✓, and trace $0$ and determinant $-1$ agree with $D$ ✓.
+
+## Example 2: a general change
+
+**Problem.** $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $\mathcal B=\{(1,0),(1,1)\}$. Find $[T]_{\mathcal B}$.
+
+**Solve by the recipe.** $T(\mathbf b_1)=(1,3)=-2(1,0)+3(1,1)$. $T(\mathbf b_2)=(3,7)=-4(1,0)+7(1,1)$. So
+
+$$
+[T]_{\mathcal B}=\begin{bmatrix}-2&-4\\3&7\end{bmatrix}.
+$$
+
+**Check**: trace $5=1+4$ ✓ and determinant $-14+12=-2=4-6$ ✓. These two checks take seconds and catch most errors.
+
+This basis didn't simplify anything. Which basis does? One where each $T(\mathbf b_i)$ is a multiple of $\mathbf b_i$.
+
+## Example 3: a basis that makes it diagonal
+
+**Problem.** $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$, $\mathcal B=\{(1,1),(1,-2)\}$. Find $[T]_{\mathcal B}$ and use it to compute $T^3(3,0)$.
+
+**Solve.** $A(1,1)=(5,5)=5\mathbf b_1$ and $A(1,-2)=(2,-4)=2\mathbf b_2$. So $[T]_{\mathcal B}=\begin{bmatrix}5&0\\0&2\end{bmatrix}$.
+
+Next, $(3,0)=2\mathbf b_1+1\mathbf b_2$. Applying $T$ three times multiplies the coordinates by $5^3$ and $2^3$: $T^3(3,0)=250(1,1)+8(1,-2)=(258,234)$.
+
+**Check** the slow way: $(3,0)\to(12,6)\to(54,42)\to(258,234)$ ✓.
+
+Powers became trivial. The next chapter is about finding such a basis.
+
+## Example 4: a rotation in space
+
+A rotation by $\theta$ about the axis $\operatorname{span}\{\mathbf w\}$ in $\mathbb R^3$ looks complicated in standard coordinates. In a basis $\mathbf b_1,\mathbf b_2,\mathbf b_3$ of perpendicular unit vectors with $\mathbf b_3$ along $\mathbf w$ (right-handed), its matrix is just the $z$-axis rotation. Then $A=PR_zP^{-1}$. Robotics and graphics software build rotations this way. The trace is $1+2\cos\theta$ in any basis, so you can read the angle from the standard matrix without finding the axis.
+
+## Common mistakes
+
+- Computing $PAP^{-1}$ for $[T]_{\mathcal B}$. The $P$ next to the input converts $\mathcal B$ to standard, so it is on the **right**: $P^{-1}AP$.
+- Writing $T(\mathbf b_1)$ in standard coordinates and calling it a column of $[T]_{\mathcal B}$.
+- Simplifying $P^{-1}AP$ to $A$. The factors don't commute.
+
+## Recap
+
+- Columns of $[T]_{\mathcal B}$: $[T(\mathbf b_j)]_{\mathcal B}$. Formula: $P^{-1}AP$.
+- Similar matrices share determinant, trace, rank and eigenvalues.
+- A basis with $T(\mathbf b_i)=\lambda_i\mathbf b_i$ makes the matrix diagonal.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ and $\mathcal B=\{(1,1),(1,0)\}$. Find the $(1,2)$ entry of $[T]_{\mathcal B}$.'
+answer: 1
+tolerance: 0.001
+hint: "Column 2 is $T(\\mathbf b_2)$ in $\\mathcal B$-coordinates."
+explanation: '$A(1,0)=(2,1)=1(1,1)+1(1,0)$, so column 2 is $(1,1)$ and the entry is $1$. Column 1: $A(1,1)=(3,3)=3\mathbf b_1$. So $[T]_{\mathcal B}=\begin{bmatrix}3&1\\0&1\end{bmatrix}$, with trace 4 and determinant 3 as for $A$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'With $P=[\mathbf b_1\ \mathbf b_2]$ and standard matrix $A$, which product gives $[T]_{\mathcal B}$?'
+options:
+  - {id: a, text: '$PAP^{-1}$', feedback: 'This has the conversions on the wrong sides.'}
+  - {id: b, text: '$P^{\mathsf T}AP$', feedback: 'The transpose equals the inverse only for special $P$.'}
+  - {id: c, text: '$P^{-1}AP$', feedback: 'Right.'}
+  - {id: d, text: '$AP$', feedback: 'This gives $T(\mathbf b_j)$ in standard coordinates. You still have to convert back.'}
+answer: c
+hint: "The input arrives in $\\mathcal B$-coordinates, and it meets the rightmost matrix first."
+explanation: '$P$ converts the input to standard coordinates, $A$ acts, $P^{-1}$ converts the output to $\mathcal B$-coordinates.'
+```
+
+```mcf-question
+id: p3
+type: true_false
+prompt: '$\begin{bmatrix}3&1\\2&4\end{bmatrix}$ and $\begin{bmatrix}5&3\\1&2\end{bmatrix}$ are similar.'
+answer: false
+hint: "Compare determinant and trace."
+explanation: 'False. Both have trace 7, but the determinants are $10$ and $7$. Similar matrices have equal determinants.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A linear $T$ satisfies $T(1,1)=(3,3)$ and $T(1,-1)=(-1,1)$. Find the $(1,2)$ entry of its **standard** matrix.'
+answer: 2
+tolerance: 0.001
+hint: "In the basis $\\{(1,1),(1,-1)\\}$ the matrix is diagonal."
+explanation: '$D=\operatorname{diag}(3,-1)$, $P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, $P^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$. $PDP^{-1}=\frac12\begin{bmatrix}3&-1\\3&1\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}1&2\\2&1\end{bmatrix}$. The entry is $2$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: '$B=P^{-1}AP$ with $A=\begin{bmatrix}1&7&2\\0&2&5\\0&0&3\end{bmatrix}$. Find $\det(2B)$.'
+answer: 48
+tolerance: 0.001
+hint: "You don't need $P$."
+explanation: '$\det B=\det A=1\cdot2\cdot3=6$ and $\det(2B)=2^3\cdot6=48$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '$T$ is the projection of $\mathbb R^2$ onto the line spanned by $(2,3)$. In the basis $\mathcal B=\{(2,3),(-3,2)\}$, what is $[T]_{\mathcal B}$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&0\\0&-1\end{bmatrix}$', feedback: 'This is the reflection in the line.'}
+  - {id: b, text: '$\frac{1}{13}\begin{bmatrix}4&6\\6&9\end{bmatrix}$', feedback: 'This is the standard matrix.'}
+  - {id: c, text: '$\begin{bmatrix}2&-3\\3&2\end{bmatrix}$', feedback: 'This is $P$, the change-of-basis matrix.'}
+  - {id: d, text: '$\begin{bmatrix}1&0\\0&0\end{bmatrix}$', feedback: 'Right.'}
+answer: d
+hint: "What does $T$ do to each basis vector?"
+explanation: '$T(\mathbf b_1)=\mathbf b_1$ gives column $(1,0)$. $\mathbf b_2$ is perpendicular to the line, so $T(\mathbf b_2)=\mathbf0$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}5&-2\\1&2\end{bmatrix}$ and $\mathcal B=\{(1,1),(2,1)\}$. The matrix $[T]_{\mathcal B}$ is diagonal. What is its $(2,2)$ entry?'
+answer: 4
+tolerance: 0.001
+hint: "Compute $A(2,1)$."
+explanation: '$A(2,1)=(8,4)=4(2,1)$, so the entry is $4$. Also $A(1,1)=(3,3)$, giving $3$ for the first. The trace $7$ and determinant $12$ match.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'If $A$ is similar to $B$, then $A^2$ is similar to $B^2$.'
+answer: true
+hint: "Square $P^{-1}AP$."
+explanation: 'True. $B^2=(P^{-1}AP)(P^{-1}AP)=P^{-1}A(PP^{-1})AP=P^{-1}A^2P$. The inner factors cancel, which is what makes powers easy.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A rotation in $\mathbb R^3$ has standard matrix $\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$. What is its rotation angle in degrees, between 0 and 180?'
+answer: 120
+unit: "°"
+tolerance: 0.5
+hint: "The trace is $1+2\\cos\\theta$ in every basis."
+explanation: 'The trace is $0$, so $\cos\theta=-\frac12$ and $\theta=120$ degrees. The axis is $(1,1,1)$, which the matrix fixes, and three such turns give the identity.'
+```
+
+:::mcf-end

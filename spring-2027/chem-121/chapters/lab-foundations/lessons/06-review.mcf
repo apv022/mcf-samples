@@ -1,0 +1,318 @@
+---
+id: lab-foundations-review
+title: "\"Chapter review: laboratory foundations\""
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: notes
+id: lab-foundations-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+Twelve problems from the whole chapter, not in the order of the lessons. In a lab exam nobody tells you which rule applies, so decide first: is this a safety judgement, a precision question, a mole chain or a line?
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-foundations-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: rv1
+type: numeric
+prompt: |-
+  Three titrations of 0.6125 g portions of KHP ($M = 204.22$ g/mol) need 25.52, 25.56 and 25.54 mL of NaOH. Find the mean concentration of NaOH in mol/L, to four significant figures.
+answer: 0.1174
+unit: "mol/L"
+tolerance:
+  relative: 0.004
+hint: |-
+  The masses are equal, so you may average the volumes.
+explanation: |-
+  $\bar V = 25.54$ mL. $n = 0.6125/204.22 = 2.9992\times10^{-3}$ mol. $c = 2.9992\times10^{-3}/0.02554 = 0.1174$ mol/L.
+```
+
+```mcf-question
+id: rv2
+type: multiple_choice
+prompt: |-
+  A buret is certified ±0.02 mL per reading. You need the relative uncertainty of the delivered volume to be below 0.1%. Which target volume is large enough?
+options:
+  - id: a
+    text: |-
+      10 mL
+    feedback: |-
+      $0.028/10 = 0.28\%$.
+  - id: b
+    text: |-
+      20 mL
+    feedback: |-
+      $0.028/20 = 0.14\%$.
+  - id: c
+    text: |-
+      35 mL
+    feedback: |-
+      $0.028/35 = 0.08\%$.
+  - id: d
+    text: |-
+      5 mL
+    feedback: |-
+      $0.028/5 = 0.57\%$.
+answer: c
+hint: |-
+  The delivered volume uses two readings.
+explanation: |-
+  $u_V = 0.02\sqrt2 = 0.028$ mL. Then $V > 0.0283/0.001 = 28.3$ mL. This is why procedures aim for 25 to 40 mL of titrant.
+```
+
+```mcf-question
+id: rv3
+type: numeric
+prompt: |-
+  Two dyes do not react with each other. At 520 nm dye P alone has $A = 0.412$ and dye Q alone has $A = 0.395$, each in a 1.00 cm cell. Equal volumes of the two solutions are mixed and measured in a 4.00 cm cell. What absorbance do you expect?
+answer: 1.61
+tolerance:
+  relative: 0.01
+hint: |-
+  Absorbances add. What does mixing do to each concentration, and what does the cell do?
+explanation: |-
+  Mixing halves each concentration: $(0.412+0.395)/2 = 0.4035$ in a 1 cm cell. Four times the path gives $4\times0.4035 = 1.61$. That is too high to be measured reliably.
+```
+
+```mcf-question
+id: rv4
+type: multiple_choice
+prompt: |-
+  A label reads "Danger" and shows the flame-over-circle pictogram. Which storage rule follows directly from the pictogram?
+options:
+  - id: a
+    text: |-
+      Keep it under water
+    feedback: |-
+      That applies to some pyrophoric materials, not to oxidizers in general.
+  - id: b
+    text: |-
+      Chain it to the wall
+    feedback: |-
+      That is for gas cylinders.
+  - id: c
+    text: |-
+      Keep it away from solvents, paper and other combustible material
+    feedback: |-
+      It is an oxidizer.
+  - id: d
+    text: |-
+      Keep it in a refrigerator
+    feedback: |-
+      Nothing on the label asks for cold.
+answer: c
+hint: |-
+  What does an oxidizer need to cause a fire?
+explanation: |-
+  Oxidizers supply oxygen or react like it, so contact with fuel is the danger.
+```
+
+```mcf-question
+id: rv5
+type: numeric
+prompt: |-
+  A cylinder of steel has diameter 1.262 cm, length 4.015 cm and mass 40.27 g. Find its density in g/cm³, to three significant figures.
+answer: 8.02
+unit: "g/cm³"
+tolerance:
+  relative: 0.01
+hint: |-
+  $V = \pi(d/2)^2\ell$.
+explanation: |-
+  $V = \pi(0.6310)^2(4.015) = 5.022$ cm³. $\rho = 40.27/5.022 = 8.02$ g/cm³, typical of stainless steel.
+```
+
+```mcf-question
+id: rv6
+type: numeric
+prompt: |-
+  In the previous problem the diameter is known to ±0.0028 cm, the length to ±0.002 cm and the mass to ±0.01 g. Find the relative uncertainty of the density in percent, to two significant figures.
+answer: 0.45
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  The diameter is squared in the formula.
+explanation: |-
+  Diameter: $2\times0.0028/1.262 = 0.444\%$. Length 0.050%, mass 0.025%. Quadrature gives 0.447%, that is 0.45%. The diameter decides nearly everything.
+```
+
+```mcf-question
+id: rv7
+type: multiple_choice
+prompt: |-
+  A student wants 100.0 mL of 0.0500 mol/L $\text{CuSO}_4$ from the pentahydrate but uses the molar mass of anhydrous $\text{CuSO}_4$ to calculate the mass. The solution made is
+options:
+  - id: a
+    text: |-
+      too dilute
+    feedback: |-
+      The calculated mass is too small, because the hydrate is heavier per mole of copper.
+  - id: b
+    text: |-
+      correct, since the water of crystallisation does not absorb light
+    feedback: |-
+      The number of moles of copper weighed out is still wrong.
+  - id: c
+    text: |-
+      too concentrated
+    feedback: |-
+      That would need too much solid.
+  - id: d
+    text: |-
+      too dilute only if the flask was wet
+    feedback: |-
+      A wet flask does not matter when you fill to the mark.
+answer: a
+hint: |-
+  Compare 159.6 and 249.7 g/mol.
+explanation: |-
+  The student weighs $0.00500\times159.60 = 0.798$ g instead of 1.248 g. The real concentration is $0.0500\times159.60/249.68 = 0.0320$ mol/L.
+```
+
+```mcf-question
+id: rv8
+type: numeric
+prompt: |-
+  Three replicate results have mean 10.12 and a 95% confidence interval of ±0.25. If $s = 0.1006$, which value of Student's $t$ was used? Four significant figures.
+answer: 4.303
+tolerance:
+  relative: 0.01
+hint: |-
+  Solve $ts/\sqrt N = 0.25$ for $t$.
+explanation: |-
+  $t = 0.25\sqrt3/0.1006 = 4.30$, the tabulated 4.303 for $N = 3$.
+```
+
+```mcf-question
+id: rv9
+type: multiple_select
+prompt: |-
+  Which of these errors would make a calculated acid concentration too *high* when an acid aliquot is titrated with standard NaOH?
+options:
+  - id: a
+    text: |-
+      The buret rinsed only with water, so the NaOH is a little diluted
+    feedback: |-
+      More volume is needed, while the higher label concentration is used in the calculation.
+  - id: b
+    text: |-
+      The titration flask wet with water
+    feedback: |-
+      No effect.
+  - id: c
+    text: |-
+      A drop of titrant left hanging from the buret tip at the end
+    feedback: |-
+      Recorded but not delivered.
+  - id: d
+    text: |-
+      Going past the end point
+    feedback: |-
+      Too much base recorded.
+  - id: e
+    text: |-
+      Aliquot pipet rinsed only with water
+    feedback: |-
+      The aliquot is diluted, so less base is needed and the result is too low.
+answer: [a, c, d]
+scoring: partial
+hint: |-
+  For each, ask whether the recorded volume of base is larger than it should be.
+explanation: |-
+  $c(\text{acid})$ is proportional to the recorded volume of base times its labelled concentration. The first three increase the recorded volume. Water in the flask changes nothing, and water in the pipet removes acid.
+```
+
+```mcf-question
+id: rv10
+type: numeric
+prompt: |-
+  A 0.4150 g sample of an ore is dissolved, its iron converted to a coloured complex and made up to 250.0 mL. 5.00 mL of this is diluted to 100.0 mL and reads $A = 0.370$ in a 1.00 cm cell. $\varepsilon = 1.10\times10^4$ L mol⁻¹ cm⁻¹. Find the mass percent of iron ($M = 55.845$ g/mol).
+answer: 2.26
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Cell → undo dilution → moles in 250.0 mL → grams → percent.
+explanation: |-
+  In the cell $c = 0.370/(1.10\times10^4) = 3.364\times10^{-5}$ mol/L. Original: $\times20.0 = 6.727\times10^{-4}$ mol/L. Moles: $\times0.2500 = 1.682\times10^{-4}$ mol. Mass: $9.392\times10^{-3}$ g. Percent: $9.392\times10^{-3}/0.4150 = 2.26\%$.
+```
+
+```mcf-question
+id: rv11
+type: multiple_choice
+prompt: |-
+  A calibration plot has $R^2 = 0.994$. The residuals from the lowest to the highest standard are −0.012, +0.006, +0.013, +0.007, −0.014. What does this tell you?
+options:
+  - id: a
+    text: |-
+      The intercept should be forced through zero
+    feedback: |-
+      This does not cure curvature.
+  - id: b
+    text: |-
+      The scatter is random and more standards would help
+    feedback: |-
+      Random residuals would not run −, +, +, +, −.
+  - id: c
+    text: |-
+      The response curves, so a straight line is the wrong model over this range
+    feedback: |-
+      The signs form a pattern.
+  - id: d
+    text: |-
+      The line is excellent because $R^2$ is above 0.99
+    feedback: |-
+      $R^2$ does not detect curvature well.
+answer: c
+hint: |-
+  Look at the sequence of signs.
+explanation: |-
+  Low at both ends and high in the middle is the mark of a curve that bends downward, as absorbance does at high concentration. Use only the lower, straight part or dilute.
+```
+
+```mcf-question
+id: rv12
+type: multiple_choice
+prompt: |-
+  Which quantity must be measured with a volumetric pipet, not a graduated cylinder?
+options:
+  - id: a
+    text: |-
+      The water used to rinse the flask walls
+    feedback: |-
+      It does not enter the calculation.
+  - id: b
+    text: |-
+      The acid added in excess to dissolve a metal
+    feedback: |-
+      Only "enough" matters.
+  - id: c
+    text: |-
+      The vinegar sample whose acid content is reported
+    feedback: |-
+      It enters the calculation.
+  - id: d
+    text: |-
+      The water put in a beaker for a water bath
+    feedback: |-
+      The amount is irrelevant.
+answer: c
+hint: |-
+  Ask of each volume: does it appear in the formula for the result?
+explanation: |-
+  The aliquot volume divides the moles found, so its relative error passes straight into the answer.
+```
+
+:::mcf-end

@@ -1,0 +1,301 @@
+---
+id: condensed-review
+title: "\"Chapter review: liquids, solids and solutions\""
+estimated_duration: PT65M
+---
+
+:::mcf-activity
+type: notes
+id: condensed-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+Ask first *which particles* you have (ions, molecules, atoms) and *what holds them together*. The qualitative questions follow from this. For the calculations, make a sketch: a heating curve, a cell with touching atoms, or a list of masses.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: condensed-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  Which substance has the highest boiling point?
+options:
+  - id: a
+    text: |-
+      $\text{CH}_3\text{CH}_2\text{CH}_2\text{OH}$
+    feedback: |-
+      Same size, one OH group.
+  - id: b
+    text: |-
+      $\text{HOCH}_2\text{CH}_2\text{OH}$
+    feedback: |-
+      Two OH groups per molecule.
+  - id: c
+    text: |-
+      $\text{CH}_3\text{OCH}_2\text{CH}_3$
+    feedback: |-
+      No H on O.
+  - id: d
+    text: |-
+      $\text{CH}_3\text{CH}_2\text{CH}_2\text{CH}_3$
+    feedback: |-
+      Dispersion only.
+answer: b
+hint: |-
+  All have about 60 g/mol.
+explanation: |-
+  197, 97, 7 and −1 °C. At the same size the number of hydrogen bonds decides.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  How many grams of steam at 100 °C must condense and cool to 40.0 °C to warm 400.0 g of water from 20.0 °C to 40.0 °C? ($\Delta H_\text{vap} = 40.7$ kJ/mol, no losses)
+answer: 13.3
+unit: "g"
+tolerance:
+  relative: 0.015
+hint: |-
+  One gram of steam releases heat in two steps.
+explanation: |-
+  Per gram: $40700/18.015 = 2259$ J from condensing and $4.184\times60.0 = 251$ J from cooling: 2510 J. Needed: $400.0\times4.184\times20.0 = 33472$ J. $33472/2510 = 13.3$ g.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  Aluminium is fcc with density 2.70 g/cm³ and $M = 26.982$ g/mol. Find the atomic radius in nm.
+answer: 0.143
+unit: "nm"
+tolerance:
+  relative: 0.01
+hint: |-
+  Find $a$ first, then the face diagonal.
+explanation: |-
+  $a^3 = 4(26.982)/[(6.022\times10^{23})(2.70)] = 6.638\times10^{-23}$ cm³, $a = 4.049\times10^{-8}$ cm. $r = \sqrt2a/4 = 1.431\times10^{-8}$ cm $= 0.143$ nm.
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: |-
+  Ethanol boils at 78.4 °C at 101.3 kPa, with $\Delta H_\text{vap} = 38.6$ kJ/mol. At what temperature, in K, does it boil under 80.0 kPa?
+answer: 345.4
+unit: "K"
+tolerance:
+  relative: 0.003
+hint: |-
+  Boiling: vapour pressure = external pressure.
+explanation: |-
+  $\ln(80.0/101.3) = -0.2361$. $1/T = 1/351.55+\dfrac{8.314}{38600}(0.2361) = 2.8445\times10^{-3}+5.085\times10^{-5} = 2.8954\times10^{-3}$. $T = 345.4$ K (72.2 °C).
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  A substance has a triple point at 60 °C and 12 kPa and a critical point at 210 °C and 40 bar. What happens when the solid is warmed slowly at 1 atm from 20 °C?
+options:
+  - id: a
+    text: |-
+      It changes directly into a gas at 60 °C
+    feedback: |-
+      Only on the solid-gas line.
+  - id: b
+    text: |-
+      It becomes supercritical without boiling
+    feedback: |-
+      Only above 40 bar.
+  - id: c
+    text: |-
+      It melts and later boils
+    feedback: |-
+      1 atm lies above the triple-point pressure and below the critical pressure.
+  - id: d
+    text: |-
+      It sublimes
+    feedback: |-
+      Only below 12 kPa.
+answer: c
+hint: |-
+  Compare 101 kPa with 12 kPa and 40 bar.
+explanation: |-
+  The horizontal line at 1 atm crosses first the solid-liquid line, near 60 °C, then the liquid-gas line.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: |-
+  What is the formula of a compound in which X forms an fcc lattice and Y fills *half* of the eight tetrahedral holes in the cell?
+options:
+  - id: a
+    text: |-
+      $\text{XY}_2$
+    feedback: |-
+      That is with all eight holes filled.
+  - id: b
+    text: |-
+      $\text{XY}_4$
+    feedback: |-
+      Count X per cell: 4.
+  - id: c
+    text: |-
+      XY
+    feedback: |-
+      4 X and 4 Y per cell.
+  - id: d
+    text: |-
+      $\text{X}_2\text{Y}$
+    feedback: |-
+      That would be 2 Y.
+answer: c
+hint: |-
+  fcc contains four atoms per cell.
+explanation: |-
+  4 X and $\tfrac12\times8 = 4$ Y. This is the structure of zinc blende, ZnS.
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: |-
+  A solution of 0.0850 mol/kg $\text{MgCl}_2$ behaves as if $i = 2.70$. What is its freezing point in °C, with its sign? ($K_f = 1.86$ °C kg/mol)
+answer: -0.427
+unit: "°C"
+tolerance:
+  relative: 0.02
+hint: |-
+  Use the measured $i$, not 3.
+explanation: |-
+  $\Delta T_f = 2.70\times1.86\times0.0850 = 0.427$ °C. The freezing point is −0.427 °C.
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: |-
+  Benzene ($P^\circ = 12.7$ kPa) and toluene ($P^\circ = 3.79$ kPa) form an ideal solution at 25 °C with $x(\text{benzene}) = 0.400$. Find the total vapour pressure in kPa.
+answer: 7.35
+unit: "kPa"
+tolerance:
+  relative: 0.01
+hint: |-
+  Raoult's law for both.
+explanation: |-
+  $0.400(12.7)+0.600(3.79) = 5.08+2.27 = 7.35$ kPa.
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: |-
+  What is the mole percent of benzene in the *vapour* above the solution of the previous problem ($P_\text{benzene} = 5.08$ kPa, $P_\text{total} = 7.35$ kPa)?
+answer: 69.1
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Dalton's law in the gas.
+explanation: |-
+  $5.08/7.354 = 69.1\%$, compared with 40% in the liquid. The more volatile component is enriched.
+```
+
+```mcf-question
+id: r10
+type: multiple_select
+prompt: |-
+  Which observations are explained by hydrogen bonding?
+options:
+  - id: a
+    text: |-
+      NaCl melts at 801 °C
+    feedback: |-
+      Ionic attraction.
+  - id: b
+    text: |-
+      $\text{I}_2$ is a solid at room temperature
+    feedback: |-
+      Dispersion.
+  - id: c
+    text: |-
+      HF boils higher than HCl
+    feedback: |-
+      H on F.
+  - id: d
+    text: |-
+      Ice floats on water
+    feedback: |-
+      Open structure with four neighbours.
+  - id: e
+    text: |-
+      Ethanol mixes with water in all proportions
+    feedback: |-
+      O–H on both sides.
+answer: [c, d, e]
+scoring: partial
+hint: |-
+  H on N, O or F must be involved.
+explanation: |-
+  Iodine and sodium chloride contain no hydrogen.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: |-
+  Red blood cells are placed in pure water. What happens?
+options:
+  - id: a
+    text: |-
+      Nothing, because the membrane is closed
+    feedback: |-
+      It lets water through.
+  - id: b
+    text: |-
+      Water flows into the cells, and they may burst
+    feedback: |-
+      The concentration is higher inside.
+  - id: c
+    text: |-
+      Salt leaves the cells until both sides are equal
+    feedback: |-
+      The membrane holds the solutes back.
+  - id: d
+    text: |-
+      Water leaves the cells and they shrink
+    feedback: |-
+      This happens in concentrated salt solution.
+answer: b
+hint: |-
+  Solvent flows toward the higher concentration of solute.
+explanation: |-
+  Osmosis dilutes the more concentrated side. Infusions therefore have the same osmotic pressure as blood.
+```
+
+```mcf-question
+id: r12
+type: numeric
+prompt: |-
+  0.500 mol of a salt $\text{MX}_n$ in 2.000 kg of water lowers the freezing point by 1.395 °C. Assuming complete dissociation ($K_f = 1.86$), what is $n$?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  Find $i$ first.
+explanation: |-
+  $m = 0.250$ mol/kg. $i = 1.395/(1.86\times0.250) = 3.00$. Three particles: one $\text{M}^{2+}$ and 2 $\text{X}^-$, so $n = 2$.
+```
+
+:::mcf-end

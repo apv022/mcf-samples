@@ -1,0 +1,8 @@
+id: parametric-polar
+title: "Parametric and polar curves"
+description: "Curves described by motion or by angle: slopes, areas and lengths."
+lessons:
+  - lessons/01-parametric-curves-slopes.mcf
+  - lessons/02-parametric-area-length.mcf
+  - lessons/03-polar-coordinates.mcf
+  - lessons/04-chapter-review.mcf

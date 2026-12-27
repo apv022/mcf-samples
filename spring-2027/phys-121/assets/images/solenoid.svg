@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Cross-section of a solenoid</title>
+<desc id="d">The field inside a long solenoid is uniform and along the axis; outside it is nearly zero. A rectangular path of length ℓ has one side inside.</desc>
+<rect width="480" height="260" fill="#ffffff"/>
+<circle cx="40.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="40.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="40.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="34.6" y1="174.6" x2="45.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="34.6" y1="185.4" x2="45.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="68.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="68.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="68.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="62.6" y1="174.6" x2="73.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="62.6" y1="185.4" x2="73.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="96.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="96.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="96.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="90.6" y1="174.6" x2="101.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="90.6" y1="185.4" x2="101.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="124.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="124.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="124.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="118.6" y1="174.6" x2="129.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="118.6" y1="185.4" x2="129.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="152.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="152.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="152.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="146.6" y1="174.6" x2="157.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="146.6" y1="185.4" x2="157.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="180.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="180.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="180.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="174.6" y1="174.6" x2="185.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="174.6" y1="185.4" x2="185.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="208.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="208.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="208.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="202.6" y1="174.6" x2="213.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="202.6" y1="185.4" x2="213.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="236.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="236.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="236.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="230.6" y1="174.6" x2="241.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="230.6" y1="185.4" x2="241.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="264.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="264.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="264.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="258.6" y1="174.6" x2="269.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="258.6" y1="185.4" x2="269.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="292.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="292.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="292.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="286.6" y1="174.6" x2="297.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="286.6" y1="185.4" x2="297.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="320.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="320.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="320.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="314.6" y1="174.6" x2="325.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="314.6" y1="185.4" x2="325.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="348.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="348.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="348.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="342.6" y1="174.6" x2="353.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="342.6" y1="185.4" x2="353.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="376.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="376.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="376.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="370.6" y1="174.6" x2="381.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="370.6" y1="185.4" x2="381.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="404.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="404.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="404.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="398.6" y1="174.6" x2="409.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="398.6" y1="185.4" x2="409.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="432.0" cy="70.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="432.0" cy="70.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<circle cx="432.0" cy="180.0" r="9.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="426.6" y1="174.6" x2="437.4" y2="185.4" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="426.6" y1="185.4" x2="437.4" y2="174.6" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="34.0" y1="98.0" x2="433.4" y2="98.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="440.0,98.0 430.2,103.0 430.2,93.0" fill="#1e7d4f"/>
+<line x1="34.0" y1="125.0" x2="433.4" y2="125.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="440.0,125.0 430.2,130.0 430.2,120.0" fill="#1e7d4f"/>
+<line x1="34.0" y1="152.0" x2="433.4" y2="152.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="440.0,152.0 430.2,157.0 430.2,147.0" fill="#1e7d4f"/>
+<rect x="150.0" y="24.0" width="168.0" height="86.0" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="234.0" y="18.0" font-size="18" fill="#1f5fbf" text-anchor="middle">ℓ</text>
+<text x="456.0" y="130.0" font-size="19" fill="#1e7d4f" text-anchor="middle">B</text>
+<text x="240.0" y="222.0" font-size="16" fill="#1a1a2e" text-anchor="middle">n turns per metre, current I</text>
+<text x="240.0" y="246.0" font-size="15" fill="#1a1a2e" text-anchor="middle">top: out of the page, bottom: into the page</text>
+</svg>

@@ -1,0 +1,442 @@
+---
+id: intermolecular-forces
+title: "Intermolecular forces"
+estimated_duration: PT55M
+learning_outcomes:
+  - id: imf
+    statement: "Identify the forces between particles and rank boiling points and other properties."
+completion:
+  all:
+    - activity: intermolecular-forces-notes
+      requirement: viewed
+    - activity: intermolecular-forces-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: intermolecular-forces-notes
+title: "Why water is a liquid"
+:::
+
+# Why water is a liquid
+
+Water has nearly the same molar mass as methane. Methane boils at −161 °C, water at +100 °C. Boiling does not break a single O–H bond: steam consists of the same $\text{H}_2\text{O}$ molecules. What must be overcome are the forces *between* molecules. They are 10 to 100 times weaker than covalent bonds, and they decide whether a substance is a gas, a liquid or a solid in your room.
+
+## The forces
+
+**London dispersion.** The electron cloud of any particle fluctuates. For an instant one side is slightly negative. This induces a dipole in the neighbour, and the two attract each other. It exists between *all* particles, and it is the only force between nonpolar ones. It increases with **polarizability**, how easily the cloud is deformed: more electrons, larger atoms, more contact surface.
+
+**Dipole-dipole.** Polar molecules line up positive end to negative end. For molecules of similar size this comes on top of dispersion.
+
+**Hydrogen bond.** An especially strong attraction between an H atom bonded to **N, O or F** and a lone pair on another N, O or F. H is so small, and its electron is pulled away so far, that the lone pair can come very close. Strength about 10 to 40 kJ/mol.
+
+![Water molecules joined by dotted lines from a hydrogen of one molecule to the oxygen of the next](asset:hydrogen-bond)
+
+**Ion-dipole.** Between ions and polar molecules, as in salt water. This is the strongest of the group and the reason why salts dissolve.
+
+| Force | Needs | Typical kJ/mol |
+|---|---|---|
+| Dispersion | any particles | 0.1 to 40, grows with size |
+| Dipole-dipole | permanent dipoles | 2 to 20 |
+| Hydrogen bond | H on N, O, F and a lone pair on N, O, F | 10 to 40 |
+| Ion-dipole | ions and polar molecules | 40 to 600 |
+| (covalent bond, for comparison) | | 150 to 1000 |
+
+A common error follows from this list: "hydrogen bond > dipole > dispersion" is a comparison for molecules of *similar size*. In large molecules dispersion wins. $\text{I}_2$ (nonpolar) is a solid, HCl (polar) a gas.
+
+## Evidence in one plot
+
+![Boiling points of hydrides against period. Group 14 falls smoothly toward methane. Water, hydrogen fluoride and ammonia lie far above the lines of their groups](asset:hydride-boiling-points)
+
+From period 3 to 5 the boiling points rise with size: dispersion. If the line of group 16 were extended to period 2, water would boil near −90 °C. The missing 190 degrees are the work of hydrogen bonds. A water molecule can form up to four, HF and NH₃ on average only two, so water stands out most.
+
+Ice has an open structure with four neighbours per molecule. It is therefore less dense than liquid water and floats.
+
+## What follows from strong attraction
+
+- higher **boiling and melting points**, larger $\Delta H_\text{vap}$
+- lower **vapour pressure**
+- higher **viscosity** (resistance to flow)
+- higher **surface tension**: molecules at the surface lack neighbours above and are pulled inward
+
+**Solubility:** "like dissolves like". Mixing works if the new attractions are about as strong as the lost ones. Ethanol mixes with water (hydrogen bonds on both sides), hexane does not: it would have to interrupt the water network without giving anything in return.
+
+## Procedure for ranking
+
+1. Ions? Then those come first by far (lattice).
+2. Can molecules of the *pure* substance form hydrogen bonds with one another? Count how many.
+3. Compare size and shape (dispersion).
+4. At similar size, polar beats nonpolar.
+
+## Worked example 1: the same formula
+
+*Rank by boiling point: butan-1-ol, diethyl ether (both $\text{C}_4\text{H}_{10}\text{O}$) and pentane ($\text{C}_5\text{H}_{12}$, 72 g/mol).*
+
+All have about the same size, so dispersion is similar. Butanol has O–H: hydrogen bonds. Ether has O but no H *on* O: it cannot form hydrogen bonds with itself, only weak dipole forces. Pentane has only dispersion.
+
+Prediction: pentane ≲ ether << butanol. Measured: 36, 35 and 118 °C. Pentane and ether are practically equal: the small dipole adds nearly nothing.
+
+## Worked example 2: shape matters
+
+*Pentane boils at 36 °C and its isomer 2,2-dimethylpropane at 10 °C. Why?*
+
+Both are $\text{C}_5\text{H}_{12}$, nonpolar, with the same number of electrons. The straight chain lies against its neighbours along its entire length. The branched one is almost a ball and touches at one spot. Less contact, less dispersion.
+
+## Common mistakes
+
+- "Water boils when its bonds break."
+- Hydrogen bonds for every molecule that contains H and O. $\text{CH}_3\text{OCH}_3$ and $\text{H}_2\text{CO}$ have none with themselves.
+- Forgetting dispersion in polar molecules.
+- Explaining the boiling points of HCl < HBr < HI with polarity (which *falls* in this order). Dispersion grows.
+
+## Recap
+
+Dispersion always, growing with size and contact. Dipoles add. H on N, O, F adds much more. Stronger forces: higher boiling point, lower vapour pressure.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: intermolecular-forces-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: multiple_choice
+prompt: |-
+  What is the strongest force between molecules of liquid $\text{CH}_3\text{F}$?
+options:
+  - id: a
+    text: |-
+      covalent bonds
+    feedback: |-
+      They hold the atoms together *within* the molecule.
+  - id: b
+    text: |-
+      dipole-dipole
+    feedback: |-
+      H is on carbon, not on fluorine, so there is no hydrogen bond.
+  - id: c
+    text: |-
+      ion-dipole
+    feedback: |-
+      No ions are present.
+  - id: d
+    text: |-
+      hydrogen bonds
+    feedback: |-
+      H must be bonded *to* N, O or F.
+answer: b
+hint: |-
+  To which atom is each H bonded?
+explanation: |-
+  $\text{CH}_3\text{F}$ is polar with 1.85 D, but all H atoms are on carbon. Dispersion is also present, but the molecule is small.
+```
+
+```mcf-question
+id: a2
+type: ordering
+prompt: |-
+  Order by increasing boiling point.
+items:
+  - id: s1
+    text: |-
+      $\text{H}_2\text{O}$
+  - id: s2
+    text: |-
+      HCl
+  - id: s3
+    text: |-
+      Ne
+  - id: s4
+    text: |-
+      NaCl
+  - id: s5
+    text: |-
+      $\text{CH}_4$
+  - id: s6
+    text: |-
+      $\text{NH}_3$
+answer: [s3, s5, s2, s6, s1, s4]
+scoring: partial
+hint: |-
+  Smallest dispersion first, ionic last.
+explanation: |-
+  −246, −161, −85, −33, 100 and 1465 °C.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  $\text{Cl}_2$ is a gas, $\text{Br}_2$ a liquid and $\text{I}_2$ a solid at room temperature. What is the reason?
+options:
+  - id: a
+    text: |-
+      More electrons and larger clouds make dispersion stronger from Cl₂ to I₂
+    feedback: |-
+      Polarizability increases.
+  - id: b
+    text: |-
+      Iodine forms hydrogen bonds
+    feedback: |-
+      It contains no hydrogen.
+  - id: c
+    text: |-
+      Iodine molecules are polar
+    feedback: |-
+      Equal atoms.
+  - id: d
+    text: |-
+      The covalent bond becomes stronger from Cl₂ to I₂
+    feedback: |-
+      It becomes weaker (243, 190, 150), and it is not broken.
+answer: a
+hint: |-
+  Which force exists between nonpolar molecules?
+explanation: |-
+  34, 70 and 106 electrons. The larger the cloud, the more easily it is deformed.
+```
+
+```mcf-question
+id: a4
+type: multiple_select
+prompt: |-
+  Which molecules can form hydrogen bonds with molecules *of the same kind*?
+options:
+  - id: a
+    text: |-
+      $\text{CH}_3\text{COCH}_3$ (acetone)
+    feedback: |-
+      It accepts from water but has no H on O.
+  - id: b
+    text: |-
+      $\text{H}_2\text{S}$
+    feedback: |-
+      Sulfur is not electronegative enough.
+  - id: c
+    text: |-
+      HF
+    feedback: |-
+      Yes.
+  - id: d
+    text: |-
+      $\text{CH}_3\text{OH}$
+    feedback: |-
+      O–H and lone pairs on O.
+  - id: e
+    text: |-
+      $\text{CH}_3\text{NH}_2$
+    feedback: |-
+      N–H and a lone pair on N.
+answer: [c, d, e]
+scoring: partial
+hint: |-
+  You need both parts in the same substance.
+explanation: |-
+  Donor: H on N, O or F. Acceptor: a lone pair on N, O or F. Acetone has only the acceptor.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Which liquid has the highest vapour pressure at 20 °C?
+options:
+  - id: a
+    text: |-
+      water
+    feedback: |-
+      Hydrogen bonds: 2.3 kPa only.
+  - id: b
+    text: |-
+      diethyl ether
+    feedback: |-
+      Weakest forces of the four.
+  - id: c
+    text: |-
+      ethane-1,2-diol
+    feedback: |-
+      Two OH groups per molecule: a very low vapour pressure.
+  - id: d
+    text: |-
+      butan-1-ol
+    feedback: |-
+      Hydrogen bonds and more dispersion.
+answer: b
+hint: |-
+  Weak attraction, easy escape.
+explanation: |-
+  Ether, about 59 kPa at 20 °C, boils at 35 °C.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  Why does ammonia boil at a lower temperature than water, although both form hydrogen bonds?
+options:
+  - id: a
+    text: |-
+      Ammonia has no dispersion forces
+    feedback: |-
+      Every molecule has them.
+  - id: b
+    text: |-
+      N–H is less polar than O–H, and ammonia has one lone pair for three H atoms, so it forms fewer and weaker hydrogen bonds
+    feedback: |-
+      Correct.
+  - id: c
+    text: |-
+      Ammonia is nonpolar
+    feedback: |-
+      Pyramidal and polar.
+  - id: d
+    text: |-
+      Ammonia has a larger molar mass
+    feedback: |-
+      It is slightly smaller.
+answer: b
+hint: |-
+  Count donors and acceptors per molecule.
+explanation: |-
+  Water: 2 H and 2 lone pairs, balanced, up to four hydrogen bonds. Ammonia is limited by its one lone pair.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: intermolecular-forces-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  HI boils higher (−35 °C) than HCl (−85 °C) although HCl is more polar. What does this show?
+options:
+  - id: a
+    text: |-
+      HI forms hydrogen bonds
+    feedback: |-
+      Iodine is not among N, O, F.
+  - id: b
+    text: |-
+      Dispersion can matter more than dipole-dipole forces
+    feedback: |-
+      HI has 54 electrons, HCl 18.
+  - id: c
+    text: |-
+      The measured values must be wrong
+    feedback: |-
+      They are reliable.
+  - id: d
+    text: |-
+      The H–I bond is stronger
+    feedback: |-
+      It is weaker, and does not break.
+answer: b
+hint: |-
+  Compare the numbers of electrons.
+explanation: |-
+  Size wins over polarity here.
+```
+
+```mcf-question
+id: b2
+type: multiple_choice
+prompt: |-
+  Which solvent dissolves solid iodine best?
+options:
+  - id: a
+    text: |-
+      liquid ammonia
+    feedback: |-
+      Polar with hydrogen bonds.
+  - id: b
+    text: |-
+      hexane
+    feedback: |-
+      Both nonpolar: only dispersion is lost and gained.
+  - id: c
+    text: |-
+      an aqueous NaCl solution
+    feedback: |-
+      Even stronger attraction between the solvent particles.
+  - id: d
+    text: |-
+      water
+    feedback: |-
+      Its hydrogen bonds would be interrupted without compensation.
+answer: b
+hint: |-
+  Like dissolves like.
+explanation: |-
+  Iodine is nonpolar with strong dispersion, which hexane can replace.
+```
+
+```mcf-question
+id: b3
+type: ordering
+prompt: |-
+  Order by increasing viscosity at 20 °C.
+items:
+  - id: s1
+    text: |-
+      water
+  - id: s2
+    text: |-
+      glycerol, $\text{HOCH}_2\text{CH(OH)CH}_2\text{OH}$
+  - id: s3
+    text: |-
+      pentane
+answer: [s3, s1, s2]
+scoring: partial
+hint: |-
+  Compare hydrogen bonds per molecule and size.
+explanation: |-
+  About 0.24, 1.0 and 1400 mPa s. Glycerol has three OH groups and forms a dense network.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  What happens to the *molecules* when ice melts?
+options:
+  - id: a
+    text: |-
+      O–H bonds break and form H and O atoms
+    feedback: |-
+      That would cost 464 kJ/mol each.
+  - id: b
+    text: |-
+      The molecules lose their polarity
+    feedback: |-
+      They remain polar.
+  - id: c
+    text: |-
+      The molecules become smaller
+    feedback: |-
+      Their size stays the same.
+  - id: d
+    text: |-
+      Some of the hydrogen bonds between molecules break, and the O–H bonds inside remain
+    feedback: |-
+      Correct.
+answer: d
+hint: |-
+  Melting: 6 kJ/mol. O–H bond: 464 kJ/mol.
+explanation: |-
+  6.01 kJ/mol is enough only to loosen part of the hydrogen-bond network.
+```
+
+:::mcf-end

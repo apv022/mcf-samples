@@ -1,0 +1,280 @@
+---
+id: energy-and-dielectrics
+title: 'Energy in capacitors and dielectrics'
+description: 'Stored energy, energy density of the field, and what an insulating material does between the plates.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: cap-energy
+    statement: 'Calculate the energy stored in a capacitor and decide which form of the formula to use.'
+  - id: dielectrics
+    statement: 'Predict how a dielectric changes C, Q, V, E and U with the battery connected or removed.'
+completion:
+  all:
+    - activity: energy-and-dielectrics-notes
+      requirement: viewed
+    - activity: energy-and-dielectrics-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: energy-and-dielectrics-notes
+title: 'Where the energy is'
+:::
+
+# Energy in capacitors and dielectrics
+
+A defibrillator delivers about 200 J to a patient's chest in a few milliseconds. That energy sat in a capacitor no larger than a drinks can. How much can a capacitor hold, and where in it is the energy?
+
+## Stored energy
+
+Charge the capacitor bit by bit. When it already has charge $q$, its voltage is $q/C$, and moving the next $dq$ takes work $(q/C)\,dq$. In total,
+
+$$
+U=\int_0^Q\frac qC\,dq=\frac{Q^2}{2C}=\tfrac12QV=\tfrac12CV^2 .
+$$
+
+The factor $\tfrac12$ is there because the first bits of charge cost almost nothing, and only the last ones cost the full voltage. All three forms are equal. Choose the one with the quantity that is *constant* in your problem: $\tfrac12CV^2$ if a battery holds $V$, $Q^2/2C$ if the capacitor is isolated.
+
+## The energy is in the field
+
+For parallel plates, put $C=\varepsilon_0A/d$ and $V=Ed$ into $\tfrac12CV^2$:
+
+$$
+U=\tfrac12\varepsilon_0E^2\,(Ad).
+$$
+
+$Ad$ is the volume between the plates, so the **energy density** is
+
+$$
+u=\tfrac12\varepsilon_0E^2\quad(\mathrm{J/m^3}).
+$$
+
+This holds for *any* electric field in vacuum, not only between plates. It's how sunlight carries energy across empty space.
+
+## Example 1: a defibrillator
+
+*A $32.0\ \mathrm{\mu F}$ capacitor must store 200 J. What voltage is needed? If it discharges in 4.0 ms, what is the average power?*
+
+**Solve.** $V=\sqrt{2U/C}=\sqrt{400/(32.0\times10^{-6})}=3.54$ kV. Power: $200/0.0040=50$ kW, which is the demand of a dozen houses, from a small box.
+
+## Dielectrics
+
+Fill the gap with an insulator (glass, paper, plastic) and the capacitance *increases* by a factor $\kappa$, the **dielectric constant**:
+
+$$
+C=\kappa C_0=\frac{\kappa\varepsilon_0A}{d}.
+$$
+
+![Without the dielectric the field is E0. With it, bound charges on the dielectric's surfaces oppose the plate charges, and the field drops to E0 over kappa.](asset:capacitor-dielectric)
+
+**Why.** The field polarizes the molecules. Inside the material, neighbouring charges cancel, but at the surfaces there is a layer of bound charge, *opposite* to the plate next to it. Its field points against the original, so for the same plate charge the net field drops to $E_0/\kappa$. Less field means less voltage, so $C=Q/V$ is larger.
+
+| Material | $\kappa$ | Breakdown field (V/m) |
+|---|---|---|
+| Vacuum | 1 | none |
+| Air | 1.0006 | $3\times10^6$ |
+| Paper | 3.7 | $16\times10^6$ |
+| Glass | about 5 | $14\times10^6$ |
+| Water | 80 | not used: it conducts |
+
+(Typical textbook values; real materials vary.) A dielectric also keeps the plates apart and stands a higher field before sparking (**dielectric strength**), so a real capacitor gains three ways.
+
+## Example 2: slide it in, two ways
+
+*A 100 pF air capacitor is charged to 40.0 V. A slab with $\kappa=3.00$ fills the gap. Find the new $Q$, $V$ and $U$ if (a) the battery was removed first, (b) it stays connected.*
+
+Before: $Q_0=4.00$ nC, $U_0=\tfrac12(100\ \mathrm{pF})(40.0)^2=80.0$ nJ. After, $C=300$ pF in both cases.
+
+**(a) Isolated: $Q$ fixed.** $V=4.00\ \mathrm{nC}/300\ \mathrm{pF}=13.3$ V. $U=Q^2/2C=26.7$ nJ. The energy *fell*: the field pulled the slab in and did work on it. You'd have to hold it back.
+
+**(b) Connected: $V$ fixed.** $Q=(300\ \mathrm{pF})(40.0)=12.0$ nC. $U=\tfrac12CV^2=240$ nJ. The energy *rose*, though the slab is again pulled in. The battery supplied $V\Delta Q=(40.0)(8.00\ \mathrm{nC})=320$ nJ: half went into the field ($+160$), and half into pulling the slab.
+
+**Check.** The same final $C$, opposite change in energy. So the first question is always: *is the battery connected?*
+
+## Where did the energy go?
+
+In the last lesson a $4.00\ \mathrm{\mu F}$ capacitor at 50.0 V was joined to an empty $6.00\ \mathrm{\mu F}$ one and both ended at 20.0 V. Before: 5.00 mJ. After: $\frac12(10.0\ \mathrm{\mu F})(20.0)^2=2.00$ mJ. The other 3.00 mJ heated the connecting wires (with a little radiated in the spark), and it is 3.00 mJ *whatever the wire's resistance*. Charge is conserved here; the capacitors' energy isn't.
+
+## Common mistakes
+
+- **Forgetting the $\tfrac12$.** The battery supplies $QV$, but the capacitor stores half.
+- **Assuming energy conservation when charge is shared.**
+- **Using $\kappa$ to multiply the field.** It divides it, for fixed charge.
+- **Choosing $\tfrac12CV^2$ for an isolated capacitor and holding $V$ constant.**
+
+## Recap
+
+$U=\tfrac12CV^2=Q^2/2C=\tfrac12QV$; $u=\tfrac12\varepsilon_0E^2$; $C=\kappa C_0$. Isolated: $Q$ fixed, $E$, $V$, $U$ fall by $\kappa$. Connected: $V$, $E$ fixed, $Q$, $U$ rise by $\kappa$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: energy-and-dielectrics-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'How much energy, in J, does a $10.0\ \mathrm{\mu F}$ capacitor store at 110 V?'
+answer: 0.0605
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$U=\frac12CV^2$.'
+explanation: '$U=\frac12(1.00\times10^{-5})(110)^2=0.0605$ J.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'The voltage on a capacitor is tripled. Its stored energy'
+options:
+  - id: a
+    text: 'becomes 9 times as large.'
+    feedback: 'Correct: $U\propto V^2$.'
+  - id: b
+    text: 'becomes 3 times as large.'
+    feedback: 'That''s the charge.'
+  - id: c
+    text: 'becomes 6 times as large.'
+    feedback: 'Energy goes with the square of the voltage.'
+  - id: d
+    text: 'doesn''t change, since $C$ is constant.'
+    feedback: '$C$ is constant, but $U=\frac12CV^2$ depends on $V$.'
+answer: a
+hint: '$U=\frac12CV^2$.'
+explanation: '$U''=\frac12C(3V)^2=9U$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A parallel-plate capacitor has plates of area $80.0\ \mathrm{cm^2}$, 0.400 mm apart, with plastic of $\kappa=3.00$ between. Find $C$ in pF.'
+answer: 531
+unit: 'pF'
+tolerance:
+  relative: 0.02
+hint: '$80.0\ \mathrm{cm^2}=8.00\times10^{-3}\ \mathrm{m^2}$.'
+explanation: '$C=\dfrac{(3.00)(8.85\times10^{-12})(8.00\times10^{-3})}{4.00\times10^{-4}}=5.31\times10^{-10}$ F $=531$ pF.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'What is the energy density, in $\mathrm{J/m^3}$, of an electric field of $3.00\times10^6$ V/m in air (the largest possible before sparking)?'
+answer: 39.8
+unit: 'J/m^3'
+tolerance:
+  relative: 0.02
+hint: '$u=\frac12\varepsilon_0E^2$.'
+explanation: '$u=\frac12(8.85\times10^{-12})(9.00\times10^{12})=39.8\ \mathrm{J/m^3}$. Petrol holds about $3\times10^{10}\ \mathrm{J/m^3}$, a billion times more, which is why cars don''t run on air capacitors.'
+```
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'A capacitor is charged and **disconnected**. A dielectric is then inserted. Which quantities **decrease**?'
+options:
+  - id: a
+    text: 'The capacitance'
+  - id: b
+    text: 'The stored energy'
+  - id: c
+    text: 'The field between the plates'
+  - id: d
+    text: 'The voltage'
+  - id: e
+    text: 'The charge'
+answer: [b, c, d]
+scoring: partial
+hint: '$Q$ is fixed and $C$ increases.'
+explanation: '$V=Q/C$ falls, $E=V/d$ falls, and $U=Q^2/2C$ falls. $Q$ stays the same and $C$ increases by $\kappa$.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A $3.00\ \mathrm{\mu F}$ capacitor charged to 80.0 V is connected to an uncharged $5.00\ \mathrm{\mu F}$ one. How much energy, in mJ, is lost to heat (and radiation)?'
+answer: 6.00
+unit: 'mJ'
+tolerance:
+  relative: 0.02
+hint: 'Charge is conserved. Compare energies before and after.'
+explanation: 'Before: $\frac12(3.00\ \mathrm{\mu F})(80.0)^2=9.60$ mJ. $Q=240\ \mathrm{\mu C}$ on $8.00\ \mathrm{\mu F}$: $U=(240)^2/(2\times8.00)=3600\ \mathrm{\mu J}=3.60$ mJ. Lost: 6.00 mJ.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: energy-and-dielectrics-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'What voltage does a $50.0\ \mathrm{\mu F}$ capacitor need to store 5.00 J, in V?'
+answer: 447
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: 'Solve $U=\frac12CV^2$ for $V$.'
+explanation: '$V=\sqrt{2(5.00)/(5.00\times10^{-5})}=\sqrt{2.00\times10^5}=447$ V.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A capacitor remains connected to a battery while a dielectric with $\kappa=4$ is inserted. The stored energy'
+options:
+  - id: a
+    text: 'becomes 16 times as large.'
+    feedback: '$U$ is proportional to $C$, not to its square, at fixed $V$.'
+  - id: b
+    text: 'becomes 1/4 as large.'
+    feedback: 'That''s for an isolated capacitor.'
+  - id: c
+    text: 'stays the same.'
+    feedback: '$C$ changes, so $\frac12CV^2$ changes.'
+  - id: d
+    text: 'becomes 4 times as large.'
+    feedback: 'Correct: $V$ is fixed and $C$ grows by 4.'
+answer: d
+hint: 'Fixed $V$: use $U=\frac12CV^2$.'
+explanation: '$U''=\frac12(4C)V^2=4U$. The battery supplies the extra energy.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'An isolated capacitor reads 90.0 V. With a slab filling the gap it reads 20.0 V. What is the slab''s dielectric constant?'
+answer: 4.50
+tolerance:
+  relative: 0.02
+hint: '$Q$ is fixed: $V=V_0/\kappa$.'
+explanation: '$\kappa=V_0/V=90.0/20.0=4.50$.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A sheet of paper 1.00 mm thick has a dielectric strength of $1.60\times10^7$ V/m. What is the largest voltage it can withstand between two plates, in V?'
+answer: 16000
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$V=Ed$.'
+explanation: '$V=(1.60\times10^7)(1.00\times10^{-3})=1.60\times10^4$ V. Air of the same thickness breaks down at 3000 V.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A $2.00\ \mathrm{\mu F}$ and a $6.00\ \mathrm{\mu F}$ capacitor are in series with a 4.00 V source. What is the energy stored in the **smaller** one, in µJ?'
+answer: 9.00
+unit: 'µJ'
+tolerance:
+  relative: 0.02
+hint: 'Same charge on both: use $Q^2/2C$.'
+explanation: '$C_\text{eq}=1.50\ \mathrm{\mu F}$, so $Q=6.00\ \mathrm{\mu C}$. $U=\dfrac{(6.00)^2}{2(2.00)}=9.00\ \mathrm{\mu J}$. The larger one stores only $3.00\ \mathrm{\mu J}$.'
+```
+
+:::mcf-end

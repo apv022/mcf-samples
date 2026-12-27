@@ -1,0 +1,299 @@
+---
+id: base-rates
+title: 'Conditional probability and base rates'
+description: 'Why P(A given B) is not P(B given A), and how to work out what a test result means with natural frequencies.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: use-natural-frequencies
+    statement: 'Use a natural frequency tree to find the probability of a hypothesis given a test result.'
+  - id: avoid-inverse
+    statement: 'Avoid the inverse fallacy and base-rate neglect, including the prosecutor''s fallacy.'
+completion:
+  all:
+    - activity: base-rates-notes
+      requirement: viewed
+    - activity: base-rates-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: base-rates-notes
+title: 'Out of how many?'
+:::
+
+# The alarm goes off. Is the part cracked?
+
+A factory tests metal parts with an ultrasonic detector.
+
+- 2% of parts are cracked.
+- If a part is cracked, the detector sounds 90% of the time.
+- If a part is fine, it still sounds 5% of the time.
+
+It sounds for the part in your hand. How likely is it that the part is cracked? Most people say about 90%. The answer is about **27%**.
+
+## Count things
+
+Forget percentages and imagine **1000 parts**.
+
+![A tree: 1000 parts split into 20 cracked and 980 fine. Of the cracked, 18 set off the alarm and 2 don't. Of the fine, 49 set off the alarm and 931 don't. Alarms are 18 plus 49, or 67, of which 18 are cracked](asset:tree-frequency)
+
+- 2% of 1000 are cracked: **20**. The other **980** are fine.
+- 90% of the 20 cracked parts sound the alarm: **18**.
+- 5% of the 980 fine parts sound it too: **49**.
+
+So $18+49 = 67$ parts sound the alarm, and 18 of them are cracked:
+
+$$
+P(\text{cracked}\mid\text{alarm}) = \frac{18}{67}\approx 0.27.
+$$
+
+Most alarms are false alarms. The detector isn't bad. There are just so many fine parts that a small share of them outnumbers a large share of the few cracked ones.
+
+Writing the problem in whole numbers of things, or **natural frequencies**, makes it easy to see "out of how many". It isn't an approximation. It's the same arithmetic.
+
+## The words
+
+| Name | Meaning | Here |
+|---|---|---|
+| **Base rate** (prior) | how common the condition is before testing | 2% |
+| **Sensitivity** | $P(\text{positive}\mid\text{condition})$ | 90% |
+| **False positive rate** | $P(\text{positive}\mid\text{no condition})$ | 5% |
+| **Specificity** | $P(\text{negative}\mid\text{no condition})$ | 95% |
+| **Positive predictive value** | $P(\text{condition}\mid\text{positive})$ | 27% |
+
+## Two errors
+
+**The inverse fallacy.** Taking $P(A\mid B)$ for $P(B\mid A)$. *Nearly every professional basketball player is tall. It isn't so that nearly every tall person is a professional basketball player.* $P(\text{alarm}\mid\text{cracked})=0.90$ but $P(\text{cracked}\mid\text{alarm})=0.27$.
+
+**Base-rate neglect.** Leaving out how common the condition was to begin with.
+
+The **prosecutor's fallacy** is the inverse fallacy in court. "The chance that an innocent person would match this trace is 1 in 10 000. So there's just a 1 in 10 000 chance that the defendant is innocent." No. In a city of a million adults about 100 innocent people would match. If the match is *all* the evidence, the defendant is one of about 101 matching people. Other evidence, such as a motive or having been nearby, is what narrows it down.
+
+## Worked example 1
+
+> 1% of the people screened have a certain disease. The test finds 80% of those who have it, and wrongly flags 10% of those who don't. What does a positive result mean? What does a negative one mean?
+
+**Plan.** Take 1000 people and fill in the tree.
+
+**Solve.** 10 have the disease: 8 test positive, 2 negative. 990 don't: 99 test positive, 891 negative.
+
+Positive: $8/(8+99) = 8/107\approx 0.075$, or 7.5%.
+
+Negative: $2/(2+891) = 2/893\approx 0.002$, or 0.2%.
+
+**Check.** The positive result raised the chance from 1% to 7.5%, a big jump that still leaves it unlikely. The negative one lowered it from 1% to 0.2%. Both moved in the right direction. Screening tests are often used in just this way: a positive means "do a better test", not "you have it".
+
+## Worked example 2
+
+> The same test is given to people who already have clear symptoms, among whom 40% have the disease. What does a positive result mean now?
+
+**Plan.** The test is the same. The base rate has changed.
+
+**Solve.** Of 1000 such people, 400 have it: 320 positive. 600 don't: 60 positive. So $320/380\approx 0.84$.
+
+**Check.** Same test, same result, and 84% instead of 7.5%. **A test result has no fixed meaning by itself.** It changes what you believed before, so the answer depends on where you started.
+
+## Where the base rate comes from
+
+You need the right **reference class**: a group that this case belongs to, for which the rate is known. The person with symptoms belongs with *people who have these symptoms*, not with *the population at large*. Choose the narrowest group for which you have good figures. When there's doubt, try two and see how much the answer changes.
+
+## Common mistakes
+
+- Answering with the sensitivity.
+- Dividing by everyone (18/1000) and not by everyone who tested positive (18/67).
+- Forgetting the false positives because the test is "accurate".
+- Using 100 cases when that gives fractions. Use 1000 or 10 000.
+
+## Recap
+
+Imagine 1000 cases. Split by the base rate. Split each group by the result. Then divide the true positives by *all* the positives. Rare condition, and a test that isn't perfect: expect false alarms.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: base-rates-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  5% of the emails reaching an office are phishing. A filter flags 96% of the phishing emails and 4% of the honest ones. What percentage of **flagged** emails are phishing? Give one decimal place.
+answer: 55.8
+unit: '%'
+tolerance:
+  absolute: 0.2
+hint: 'Take 10 000 emails.'
+explanation: |-
+  Phishing: 500, of which 480 are flagged. Honest: 9500, of which 380 are flagged. So $480/(480+380) = 480/860\approx 55.8\%$. Nearly half of what is caught is honest mail, so don't delete it unread.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  Same filter: 5% of emails are phishing, 96% of them are flagged, and 4% of the honest ones are. Out of 10 000 emails, how many phishing emails get through **unflagged**?
+answer: 20
+tolerance:
+  absolute: 0.01
+hint: '4% of the phishing emails.'
+explanation: '$500-480 = 20$. (Honest unflagged ones: $9500-380 = 9120$, so an unflagged email is phishing with probability $20/9140\approx 0.2\%$.)'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"Most of the people who win the lottery have bought many tickets. So most people who buy many tickets win the lottery." What is the mistake?'
+options:
+  - id: a
+    text: 'It takes P(many tickets | win) for P(win | many tickets).'
+    feedback: 'Right: the inverse fallacy.'
+  - id: b
+    text: 'The gambler''s fallacy'
+    feedback: 'Nothing is said about being due for a win.'
+  - id: c
+    text: 'There''s no mistake.'
+    feedback: 'Nearly everyone who buys many tickets loses.'
+  - id: d
+    text: 'The conjunction fallacy'
+    feedback: 'No "and" is being ranked.'
+answer: a
+hint: 'Out of whom, in each sentence?'
+explanation: |-
+  The first percentage is out of *winners*, of whom there are few. The second is out of *people who buy many tickets*, of whom there are many, nearly all of them losers.
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: |-
+  In a town of 200 000 adults, one unknown person left a trace at a scene. The chance that a given innocent adult would match it is 1 in 20 000. The guilty person is sure to match. About how many **innocent** adults in the town would be expected to match?
+answer: 10
+tolerance:
+  absolute: 0.01
+hint: 'Multiply the number of adults by the chance of a match.'
+explanation: |-
+  $200\,000\times\tfrac{1}{20\,000} = 10$ (counting all but one of the adults as innocent changes nothing that matters). So if the match is the only evidence, a matching person is one of about 11, and the chance of guilt is about $1/11\approx 9\%$, not 99.995%.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  A drug test is 99% accurate in both directions. It is given to all the employees of a firm where very few use the drug. An employee tests positive. What should the manager think?
+options:
+  - id: a
+    text: 'It may well be a false positive, so do a different, confirming test first.'
+    feedback: 'Right.'
+  - id: b
+    text: 'There is a 99% chance that the employee uses the drug.'
+    feedback: 'This confuses P(positive | user) with P(user | positive).'
+  - id: c
+    text: 'The test is useless.'
+    feedback: 'It raises the probability a great deal. It isn''t enough alone.'
+  - id: d
+    text: 'There is a 1% chance that the employee uses the drug.'
+    feedback: 'That''s the false positive rate, another inverse mistake.'
+answer: a
+hint: 'Suppose that 1 in 200 use it. Out of 20 000 people...'
+explanation: |-
+  With 1 in 200: of 20 000 people 100 use it, and 99 test positive. Of the 19 900 who don't, 199 test positive. So only $99/298\approx 33\%$ of positives are users. If use is even rarer, the figure is lower still.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: base-rates-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  10% of the used laptops in a lot have a faulty battery. A quick check flags 70% of the faulty ones and 20% of the good ones. A laptop is flagged. What is the probability that its battery is faulty? Give two decimal places.
+answer: 0.28
+tolerance:
+  absolute: 0.005
+hint: 'Out of 1000: 100 faulty and 900 good.'
+explanation: 'Flagged and faulty: 70. Flagged and good: 180. So $70/250 = 0.28$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: |-
+  Same lot: 10% have a faulty battery, 70% of the faulty ones are flagged, and 20% of the good ones are flagged. A laptop is **not** flagged. What is the probability that its battery is faulty? Give three decimal places.
+answer: 0.040
+tolerance:
+  absolute: 0.001
+hint: 'Look at the other two branches.'
+explanation: 'Not flagged and faulty: 30. Not flagged and good: 720. So $30/750 = 0.040$, down from 10%.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  Two hospitals use the same test with the same accuracy. In hospital A, 60% of positives turn out to be real. In hospital B, 15% do. What is the most likely explanation?
+options:
+  - id: a
+    text: 'B''s staff read the results wrongly.'
+    feedback: 'Possible, but the first explanation needs no error at all.'
+  - id: b
+    text: 'A tests more people.'
+    feedback: 'The number of people doesn''t affect the proportion.'
+  - id: c
+    text: 'The test works less well at B.'
+    feedback: 'We were told that its accuracy is the same.'
+  - id: d
+    text: 'The disease is more common among the people tested at A.'
+    feedback: 'Right.'
+answer: d
+hint: 'What else, besides accuracy, goes into the tree?'
+explanation: 'The predictive value depends on the base rate. A may test people who have been referred with symptoms, and B may screen everyone who comes in.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: if a test never misses a case (100% sensitivity), then a positive result means that you have the condition.'
+answer: false
+hint: 'What does sensitivity say about people *without* the condition?'
+explanation: |-
+  False. A machine that says "positive" to everybody has perfect sensitivity. What a positive means also depends on the false positives and the base rate. With 100% sensitivity it is a **negative** result that settles things: no one with the condition ever gets one.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  A witness says that a taxi in a hit-and-run was blue. 85% of the city's taxis are green and 15% are blue. Tested under similar conditions, the witness names each colour correctly 80% of the time. How likely is it that the taxi was blue?
+options:
+  - id: a
+    text: '15%'
+    feedback: 'That''s the base rate, without the witness.'
+  - id: b
+    text: 'About 41%'
+    feedback: 'Right: 12 out of 29.'
+  - id: c
+    text: 'About 12%'
+    feedback: 'That''s the share of *all* taxis that are blue and called blue. Divide by all those called blue.'
+  - id: d
+    text: '80%'
+    feedback: 'That''s how reliable the witness is, without the base rate.'
+answer: b
+hint: 'Imagine 100 taxis. How many would be *called* blue?'
+explanation: |-
+  Of 100 taxis 15 are blue, and 12 of them are called blue. Of the 85 green ones, 20% are called blue: 17. So $12/(12+17) = 12/29\approx 41\%$. The testimony raised it a lot, from 15%, and green is still slightly more likely. (This is a version of a well-known problem studied by Tversky and Kahneman. It takes all taxis to be equally likely to be in accidents.)
+```
+
+:::mcf-end

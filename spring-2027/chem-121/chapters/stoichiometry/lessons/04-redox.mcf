@@ -1,0 +1,335 @@
+---
+id: redox-basics
+title: "\"Oxidation numbers and electron-transfer reactions\""
+estimated_duration: PT60M
+learning_outcomes:
+  - id: oxnum
+    statement: "Assign oxidation numbers and identify what is oxidized and reduced."
+  - id: halfrxn
+    statement: "Balance a redox equation in acidic solution with half-reactions."
+completion:
+  all:
+    - activity: redox-basics-notes
+      requirement: viewed
+    - activity: redox-basics-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: redox-basics-notes
+title: "Keeping track of electrons"
+:::
+
+# Keeping track of electrons
+
+A strip of zinc in blue copper(II) sulfate solution becomes coated with copper while the blue fades. No oxygen is involved, yet chemists call this an oxidation. The word now means something wider: **loss of electrons**.
+
+$$
+\text{Zn}(s)+\text{Cu}^{2+}(aq)\rightarrow\text{Zn}^{2+}(aq)+\text{Cu}(s)
+$$
+
+Zinc loses two electrons (it is **oxidized**), copper(II) gains them (it is **reduced**). The two always happen together. The substance that is oxidized is the **reducing agent**, because it supplies electrons. The one that is reduced is the **oxidizing agent**.
+
+CHEM 121 needs redox for equations and stoichiometry. Cells and voltages belong to CHEM 122.
+
+## Oxidation numbers
+
+In ionic reactions the electrons are easy to follow. In molecules they are shared, so we use a bookkeeping rule: give both electrons of every bond to the more electronegative atom and see what charge results. That imagined charge is the **oxidation number**. In practice, apply these rules in order. If two conflict, the earlier one wins.
+
+1. A free element has oxidation number 0 ($\text{O}_2$, $\text{P}_4$, Fe).
+2. The sum over all atoms equals the total charge of the species.
+3. Group 1 is +1, group 2 is +2, and fluorine is −1 in compounds.
+4. Hydrogen is +1 (with metals, −1).
+5. Oxygen is −2 (in peroxides −1).
+6. Group 17 is −1, group 16 is −2, group 15 is −3 when bonded to less electronegative atoms.
+
+An oxidation number is written +3. A real ionic charge is written 3+. In $\text{MnO}_4^-$, manganese is +7, but there is no $\text{Mn}^{7+}$ ion in the solution. It is a count, not a measured charge.
+
+**Test for redox:** if any element's oxidation number changes, the reaction is redox. An increase means oxidation, a decrease means reduction. Precipitation and acid-base reactions change none.
+
+## Balancing with half-reactions (acidic solution)
+
+1. Write separate oxidation and reduction halves.
+2. Balance all atoms except O and H.
+3. Balance O with $\text{H}_2\text{O}$.
+4. Balance H with $\text{H}^+$.
+5. Balance charge with electrons.
+6. Multiply so that the electrons are equal, add, and cancel.
+
+If the solution is basic, finish by adding one $\text{OH}^-$ to *both* sides for each $\text{H}^+$, combine them to water and cancel.
+
+## Worked example 1: oxidation numbers
+
+*Find the oxidation number of the central atom in $\text{Cr}_2\text{O}_7^{2-}$, $\text{NH}_4^+$, $\text{H}_2\text{O}_2$ and $\text{S}_2\text{O}_3^{2-}$.*
+
+- $\text{Cr}_2\text{O}_7^{2-}$: $2x+7(-2) = -2$, so $x = +6$.
+- $\text{NH}_4^+$: $x+4(+1) = +1$, so N is $-3$.
+- $\text{H}_2\text{O}_2$: H is +1 by the earlier rule, so $2(+1)+2x = 0$ and O is $-1$: a peroxide.
+- $\text{S}_2\text{O}_3^{2-}$: $2x+3(-2) = -2$, so $x = +2$. This is an *average* over two sulfur atoms that are not alike. Fractional averages, such as +2.5 for S in $\text{S}_4\text{O}_6^{2-}$, are also allowed.
+
+## Worked example 2: permanganate and iron(II)
+
+*Balance the reaction of $\text{MnO}_4^-$ with $\text{Fe}^{2+}$ in acid, giving $\text{Mn}^{2+}$ and $\text{Fe}^{3+}$.*
+
+**Reduction.** Mn is balanced. Four O need four water: $\text{MnO}_4^-\rightarrow\text{Mn}^{2+}+4\text{H}_2\text{O}$. Eight H need eight $\text{H}^+$. Charge: left $-1+8 = +7$, right $+2$, so five electrons on the left:
+
+$$\text{MnO}_4^-+8\text{H}^++5e^-\rightarrow\text{Mn}^{2+}+4\text{H}_2\text{O}$$
+
+**Oxidation.** $\text{Fe}^{2+}\rightarrow\text{Fe}^{3+}+e^-$, multiplied by 5.
+
+**Sum.**
+
+$$\text{MnO}_4^-+5\text{Fe}^{2+}+8\text{H}^+\rightarrow\text{Mn}^{2+}+5\text{Fe}^{3+}+4\text{H}_2\text{O}$$
+
+**Check.** Charge left: $-1+10+8 = +17$. Right: $+2+15 = +17$. Electron count: Mn goes from +7 to +2 (5 gained), 5 Fe lose 1 each.
+
+This reaction is its own indicator: permanganate is deep purple, $\text{Mn}^{2+}$ almost colourless, so the first lasting pink marks the end point. The next lesson uses it.
+
+## Worked example 3: is it redox?
+
+*$2\text{NO}_2+\text{H}_2\text{O}\rightarrow\text{HNO}_3+\text{HNO}_2$.*
+
+N is +4 in $\text{NO}_2$, +5 in $\text{HNO}_3$, +3 in $\text{HNO}_2$. One nitrogen is oxidized, another reduced: the same substance is both agents. This is called **disproportionation**.
+
+## Common mistakes
+
+- Calling the substance that is oxidized the oxidizing agent.
+- Balancing atoms but not charge.
+- Adding $\text{H}^+$ to a reaction in basic solution and leaving it there.
+- Multiplying a half-reaction without multiplying its electrons.
+
+## Recap
+
+OIL RIG: oxidation is loss, reduction is gain. The sum of oxidation numbers is the charge. Half-reactions: atoms, O with water, H with $\text{H}^+$, charge with $e^-$, equalise, add, check charge.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: redox-basics-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: o1
+type: numeric
+prompt: |-
+  What is the oxidation number of nitrogen in $\text{NO}_3^-$? (Enter a number without the plus sign.)
+answer: 5
+tolerance:
+  absolute: 0
+hint: |-
+  $x+3(-2) = -1$.
+explanation: |-
+  $x = -1+6 = +5$.
+```
+
+```mcf-question
+id: o2
+type: numeric
+prompt: |-
+  What is the oxidation number of carbon in $\text{CH}_4$? Include the sign.
+answer: -4
+tolerance:
+  absolute: 0
+hint: |-
+  Hydrogen is +1.
+explanation: |-
+  $x+4(+1) = 0$, so $x = -4$.
+```
+
+```mcf-question
+id: o3
+type: multiple_choice
+prompt: |-
+  Which equation is *not* a redox reaction?
+options:
+  - id: a
+    text: |-
+      $\text{Mg}+2\text{HCl}\rightarrow\text{MgCl}_2+\text{H}_2$
+    feedback: |-
+      Mg 0 to +2, H +1 to 0.
+  - id: b
+    text: |-
+      $2\text{H}_2\text{O}_2\rightarrow2\text{H}_2\text{O}+\text{O}_2$
+    feedback: |-
+      O goes from −1 to −2 and 0.
+  - id: c
+    text: |-
+      $\text{CaCO}_3\rightarrow\text{CaO}+\text{CO}_2$
+    feedback: |-
+      Ca +2, C +4 and O −2 on both sides.
+  - id: d
+    text: |-
+      $2\text{Na}+\text{Cl}_2\rightarrow2\text{NaCl}$
+    feedback: |-
+      Na 0 to +1, Cl 0 to −1.
+answer: c
+hint: |-
+  Whenever a free element appears on one side only, there is redox.
+explanation: |-
+  In the decomposition of calcium carbonate no oxidation number changes.
+```
+
+```mcf-question
+id: o4
+type: multiple_choice
+prompt: |-
+  In $3\text{Cu}+8\text{HNO}_3\rightarrow3\text{Cu(NO}_3)_2+2\text{NO}+4\text{H}_2\text{O}$, what is the oxidizing agent?
+options:
+  - id: a
+    text: |-
+      $\text{HNO}_3$
+    feedback: |-
+      Its nitrogen goes from +5 to +2 in NO: reduced, so it is the oxidizing agent.
+  - id: b
+    text: |-
+      Cu
+    feedback: |-
+      It is oxidized, so it is the reducing agent.
+  - id: c
+    text: |-
+      NO
+    feedback: |-
+      It is a product.
+  - id: d
+    text: |-
+      $\text{H}^+$, which becomes $\text{H}_2$
+    feedback: |-
+      No hydrogen gas forms. H stays +1.
+answer: a
+hint: |-
+  Look for the element whose oxidation number falls.
+explanation: |-
+  Cu 0 → +2 loses electrons. N in two of the eight $\text{HNO}_3$ goes +5 → +2 and takes them. The other six supply nitrate for the salt.
+```
+
+```mcf-question
+id: o5
+type: numeric
+prompt: |-
+  Balance $\text{Cr}_2\text{O}_7^{2-}\rightarrow2\text{Cr}^{3+}$ as a half-reaction in acid. How many electrons appear on the left?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Chromium goes from +6 to +3, and there are two of them.
+explanation: |-
+  $\text{Cr}_2\text{O}_7^{2-}+14\text{H}^++6e^-\rightarrow2\text{Cr}^{3+}+7\text{H}_2\text{O}$. Charge: $-2+14-6 = +6$ and $2(+3) = +6$. Six electrons.
+```
+
+```mcf-question
+id: o6
+type: ordering
+prompt: |-
+  Order the steps for balancing a half-reaction in acidic solution.
+items:
+  - id: s1
+    text: |-
+      Balance charge by adding electrons
+  - id: s2
+    text: |-
+      Balance O by adding $\text{H}_2\text{O}$
+  - id: s3
+    text: |-
+      Balance H by adding $\text{H}^+$
+  - id: s4
+    text: |-
+      Balance atoms other than O and H
+answer: [s4, s2, s3, s1]
+scoring: partial
+hint: |-
+  Electrons go last because they depend on all other charges.
+explanation: |-
+  Water must come before $\text{H}^+$, since it brings in hydrogen. Electrons come last because $\text{H}^+$ carries charge.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: redox-basics-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: |-
+  What is the oxidation number of carbon in the oxalate ion, $\text{C}_2\text{O}_4^{2-}$?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  Two carbons share the total.
+explanation: |-
+  $2x+4(-2) = -2$, so $x = +3$.
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: |-
+  Balance $\text{Cr}_2\text{O}_7^{2-}+\text{Fe}^{2+}\rightarrow\text{Cr}^{3+}+\text{Fe}^{3+}$ in acid with the smallest whole numbers. What is the coefficient of $\text{H}^+$?
+answer: 14
+tolerance:
+  absolute: 0
+hint: |-
+  Seven oxygens become water.
+explanation: |-
+  $\text{Cr}_2\text{O}_7^{2-}+6\text{Fe}^{2+}+14\text{H}^+\rightarrow2\text{Cr}^{3+}+6\text{Fe}^{3+}+7\text{H}_2\text{O}$. Charge: $-2+12+14 = 24$, and $6+18 = 24$. The coefficient is 14.
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: |-
+  Balance $\text{MnO}_4^-+\text{C}_2\text{O}_4^{2-}\rightarrow\text{Mn}^{2+}+\text{CO}_2$ in acid with the smallest whole numbers. What is the coefficient of $\text{C}_2\text{O}_4^{2-}$?
+answer: 5
+tolerance:
+  absolute: 0
+hint: |-
+  Each oxalate loses two electrons. Each permanganate gains five.
+explanation: |-
+  The smallest common multiple of 5 and 2 is 10: $2\text{MnO}_4^-+5\text{C}_2\text{O}_4^{2-}+16\text{H}^+\rightarrow2\text{Mn}^{2+}+10\text{CO}_2+8\text{H}_2\text{O}$. The coefficient is 5.
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: |-
+  Which statement about $\text{Mg}+\text{Cu}^{2+}\rightarrow\text{Mg}^{2+}+\text{Cu}$ is correct?
+options:
+  - id: a
+    text: |-
+      Magnesium is oxidized and is the oxidizing agent
+    feedback: |-
+      What is oxidized is the *reducing* agent.
+  - id: b
+    text: |-
+      Magnesium is oxidized and is the reducing agent
+    feedback: |-
+      It loses electrons and so supplies them.
+  - id: c
+    text: |-
+      Copper(II) is the reducing agent
+    feedback: |-
+      It takes electrons, so it oxidizes.
+  - id: d
+    text: |-
+      Copper(II) loses electrons
+    feedback: |-
+      It gains two.
+answer: b
+hint: |-
+  Oxidation is loss. The donor reduces the other partner.
+explanation: |-
+  Mg goes from 0 to +2 (loss), $\text{Cu}^{2+}$ from +2 to 0 (gain).
+```
+
+:::mcf-end

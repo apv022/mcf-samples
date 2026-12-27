@@ -1,0 +1,205 @@
+---
+id: error-bounds
+title: "Error bounds and choosing n"
+description: "Guarantee the accuracy of a numerical integral before you compute it."
+estimated_duration: PT45M
+learning_outcomes:
+  - id: error-bound-use
+    statement: "Bound the error of the trapezoidal, midpoint and Simpson's rules and find an n that meets a tolerance."
+completion:
+  all:
+    - activity: errbound-notes
+      requirement: viewed
+    - activity: errbound-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: errbound-notes
+title: "A promise about the unknown error"
+:::
+
+## The problem with "looks close enough"
+
+If you knew the exact integral, you wouldn't approximate it. So how can you say how good an approximation is? You can't know the error, but you can know a **bound**: a number the error is guaranteed not to exceed. Such a promise needs one piece of information about the function: how much it bends.
+
+A trapezoid is exact on straight lines. Its error comes from curvature, which is measured by $f''$. Simpson's rule is exact for cubics, and its error comes from the fourth derivative.
+
+## The bounds
+
+Let $E=\int_a^bf\,dx-(\text{approximation})$.
+
+If $\lvert f''(x)\rvert\le K$ on $[a,b]$:
+$$\lvert E_T\rvert\le\frac{K(b-a)^3}{12n^2},\qquad \lvert E_M\rvert\le\frac{K(b-a)^3}{24n^2}.$$
+
+If $\lvert f^{(4)}(x)\rvert\le K$ on $[a,b]$ ($n$ even):
+$$\lvert E_S\rvert\le\frac{K(b-a)^5}{180n^4}.$$
+
+**Read the powers of $n$.** Double $n$ and the trapezoidal and midpoint bounds shrink by a factor of 4, while Simpson's shrinks by 16. That is the real advantage of Simpson's rule.
+
+**Where does $\frac1{12}$ come from?** On one strip of width $h$, take the simplest curved function, $f=\frac K2x^2$ with $f''=K$, on $[0,h]$. The exact area is $\frac{Kh^3}6$ and the trapezoid gives $\frac h2\cdot\frac{Kh^2}2=\frac{Kh^3}4$. The difference is $\frac{Kh^3}{12}$. With $n$ strips and $h=\frac{b-a}n$, the total is $n\cdot\frac{Kh^3}{12}=\frac{K(b-a)^3}{12n^2}$. The general proof shows that no function with $\lvert f''\rvert\le K$ does worse.
+
+## Finding $K$
+
+$K$ is any number that is at least as large as the largest $\lvert f''\rvert$ on the interval. You don't need the exact maximum. A slightly generous $K$ is fine and costs only a slightly larger $n$. In order of effort:
+
+1. If $f''$ is monotone on $[a,b]$, check the endpoints.
+2. Bound the pieces: $\lvert\sin\rvert\le1$, $\lvert A+B\rvert\le\lvert A\rvert+\lvert B\rvert$.
+3. Otherwise find the maximum with calculus or a graph.
+
+Use $\lvert f''\rvert$, not $f''$: a large negative value counts.
+
+## Worked example 1: how many strips?
+
+**Problem.** How large must $n$ be so that the trapezoidal rule gives $\displaystyle\int_1^3\ln x\,dx$ with error at most $0.0001$? And Simpson's rule?
+
+**Solve (trapezoid).** $f'=\frac1x$, $f''=-\frac1{x^2}$. On $[1,3]$, $\lvert f''\rvert$ is largest at $x=1$, so $K=1$. With $b-a=2$,
+$$\frac{1\cdot2^3}{12n^2}\le10^{-4}\ \Longrightarrow\ n^2\ge\frac{8}{12\times10^{-4}}=6666.7\ \Longrightarrow\ n\ge81.65 .$$
+Take $n=82$.
+
+**Solve (Simpson).** $f^{(4)}=-\frac6{x^4}$, so $K=6$:
+$$\frac{6\cdot2^5}{180n^4}\le10^{-4}\ \Longrightarrow\ n^4\ge10\,667\ \Longrightarrow\ n\ge10.16 .$$
+$n$ must be a whole **even** number, so $n=12$.
+
+**Check.** The actual error of $T_4$ is $1.2958-1.2821=0.0137$. The bound for $n=4$ is $\frac{8}{192}=0.0417$. The error respects the bound, which is about three times too cautious. Bounds usually are.
+
+## Worked example 2: a bound with some thinking
+
+**Problem.** Bound the error in using $M_{10}$ for $\displaystyle\int_0^1e^{-x^2}\,dx$.
+
+**Solve.** $f'=-2xe^{-x^2}$ and $f''=(4x^2-2)e^{-x^2}$. On $[0,1]$ the factor $4x^2-2$ lies between $-2$ and $2$, and $0<e^{-x^2}\le1$. So $\lvert f''\rvert\le2$ and
+$$\lvert E_M\rvert\le\frac{2\cdot1^3}{24\cdot10^2}\approx0.00083 .$$
+
+**Interpretation.** With $M_{10}=0.7471$ we may state: the integral lies between $0.7463$ and $0.7479$. (The true value is $0.7468$ ✓.)
+
+## Common mistakes
+
+- **Evaluating $f''$ only at the endpoints** when it isn't monotone.
+- **Taking the maximum of $f''$ instead of $\lvert f''\rvert$.** For $\ln x$ the largest value of $f''$ on $[1,3]$ is $-\frac19$. That is not $K$.
+- **Rounding $n$ down.** 81.65 means 82.
+- **Odd $n$ for Simpson.**
+- **Using the bound as the error.** "The error is at most $0.04$" is a statement about the worst case.
+
+## Recap
+
+- $K$ bounds $\lvert f''\rvert$ (for $T$, $M$) or $\lvert f^{(4)}\rvert$ (for $S$) on the **whole** interval.
+- $T$: $\frac{K(b-a)^3}{12n^2}$. $M$: half of that. $S$: $\frac{K(b-a)^5}{180n^4}$.
+- Solve the inequality for $n$ and round up (to an even number for $S$).
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: errbound-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'For $f(x)=x^4-6x^2$ on $[0,2]$, find the smallest valid $K$ in the trapezoidal error bound.'
+answer: 36
+tolerance: {absolute: 0.1}
+hint: 'Compute $f''''$ and find the largest absolute value on the interval. Check both ends.'
+explanation: |-
+  $f''(x)=12x^2-12$, which increases from $-12$ at $x=0$ to $36$ at $x=2$. The largest absolute value is $36$.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Using $K$ from the previous question, what error bound does the trapezoidal rule with $n=20$ have on $[0,2]$? Give 3 decimal places.'
+answer: 0.06
+tolerance: {absolute: 0.0006}
+hint: '$\frac{K(b-a)^3}{12n^2}$.'
+explanation: '$\frac{36\cdot8}{12\cdot400}=0.060$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the smallest $n$ for which the bound guarantees that $M_n$ approximates $\displaystyle\int_0^2e^{x}\,dx$ with error at most $0.001$?'
+answer: 50
+tolerance: {absolute: 0.5}
+hint: '$K=e^2$, and the midpoint rule has 24 in the denominator.'
+explanation: '$\frac{e^2\cdot8}{24n^2}\le0.001$ gives $n^2\ge\frac{e^2}{0.003}=2463.0$, so $n\ge49.63$ and $n=50$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'What is the smallest $n$ for which the bound guarantees that Simpson''s rule gives $\displaystyle\int_0^{\pi}\sin x\,dx$ with error at most $10^{-5}$?'
+answer: 22
+tolerance: {absolute: 0.5}
+hint: 'All derivatives of sine are bounded by 1. Remember which $n$ are allowed.'
+explanation: '$\frac{\pi^5}{180n^4}\le10^{-5}$ gives $n^4\ge\frac{306.02}{0.0018}=170\,011$, so $n\ge20.31$. The next even number is 22.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'You replace $n=10$ by $n=30$. By what factors do the *bounds* for $T_n$ and $S_n$ shrink?'
+options:
+  - {id: a, text: '3 and 3', feedback: 'The bounds contain powers of $n$.'}
+  - {id: b, text: '9 and 27', feedback: 'Simpson''s bound has $n^4$ in the denominator.'}
+  - {id: c, text: '9 and 81', feedback: 'Correct.'}
+  - {id: d, text: '12 and 180', feedback: 'Those numbers are constants in the formulas and do not change with $n$.'}
+answer: c
+hint: 'Look at the exponent of $n$ in each formula.'
+explanation: 'The factors are $3^2=9$ and $3^4=81$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: errbound-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'What is the smallest $n$ for which the bound guarantees that $T_n$ approximates $\displaystyle\int_1^2\frac{dx}{x}$ with error at most $0.0005$?'
+answer: 19
+tolerance: {absolute: 0.5}
+explanation: |-
+  $f''(x)=\frac2{x^3}$, largest at $x=1$, so $K=2$. $\frac{2}{12n^2}\le0.0005$ gives $n^2\ge333.3$, so $n\ge18.26$ and $n=19$.
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'For $\displaystyle\int_0^1\cos(2x)\,dx$, what error bound does Simpson''s rule have with $n=4$, using the simplest bound $\lvert\cos\rvert\le1$? Give your answer times $10^{-4}$, to 2 decimal places (for example, enter 1.23 for $1.23\times10^{-4}$).'
+answer: 3.47
+tolerance: {absolute: 0.02}
+explanation: '$f^{(4)}(x)=16\cos2x$, so $K=16$. $\frac{16\cdot1}{180\cdot256}=3.47\times10^{-4}$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  For $f(x)=\cos x$ on $[0,\pi]$ a student writes: "$f''(x)=-\cos x$, $f''(0)=-1$ and $f''\!\left(\frac\pi2\right)=0$, so the maximum is $K=0$ on $[0,\frac\pi2]$ and the error is 0." What is the mistake?
+options:
+  - {id: a, text: '$K$ must bound $\lvert f''''\rvert$, so $K=1$.', feedback: 'Correct.'}
+  - {id: b, text: 'The second derivative is wrong.', feedback: 'The second derivative of $\cos x$ is $-\cos x$.'}
+  - {id: c, text: 'The bound needs the fourth derivative.', feedback: 'That is for Simpson''s rule.'}
+  - {id: d, text: 'There is no mistake.', feedback: 'A trapezoid cannot be exact on a curved graph like this one.'}
+answer: a
+explanation: 'The size of the curvature matters, not its sign. $\lvert-\cos x\rvert\le1$, so $K=1$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'An integral over $[0,3]$ has $\lvert f''''(x)\rvert\le4$. With $M_{15}=7.214$, what is the largest value the exact integral can have according to the bound? Give 3 decimal places.'
+answer: 7.234
+tolerance: {absolute: 0.001}
+explanation: '$\lvert E_M\rvert\le\frac{4\cdot27}{24\cdot225}=0.020$. So the integral is at most $7.234$.'
+```
+
+:::mcf-end

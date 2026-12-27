@@ -1,0 +1,273 @@
+---
+id: eigenvalues-eigenvectors
+title: "Eigenvalues and eigenvectors"
+estimated_duration: PT70M
+learning_outcomes:
+  - {id: find, statement: "Find eigenvalues from the characteristic equation and a basis for each eigenspace."}
+  - {id: reason, statement: "Use the defining equation to reason about powers, inverses and singular matrices."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Directions that don't turn"
+:::
+
+# Which vectors only get stretched?
+
+Apply $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ to every arrow on the unit circle. Almost all of them turn. But $(1,1)$ goes to $(3,3)$: same direction, three times as long. And $(-1,1)$ goes to itself. Along those two directions the matrix acts like a plain number. If you know these directions, you know almost everything about the matrix.
+
+![The unit circle and its image under A, a tilted ellipse. The images of e1 and e2 point in new directions, while the vectors along (1,1) and (-1,1) stay on their own lines](asset:eigen-directions)
+
+## Definition
+
+Let $A$ be $n\times n$. If
+
+$$
+A\mathbf v=\lambda\mathbf v\qquad\text{with }\mathbf v\neq\mathbf0 ,
+$$
+
+then $\lambda$ is an **eigenvalue** of $A$ and $\mathbf v$ is an **eigenvector** for $\lambda$.
+
+The condition $\mathbf v\neq\mathbf0$ matters, because $A\mathbf0=\lambda\mathbf0$ holds for every $\lambda$ and says nothing. But $\lambda=0$ is allowed: it means $A\mathbf v=\mathbf0$ for some nonzero $\mathbf v$.
+
+**To check** a proposed eigenvector, just multiply. For $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $A(1,1)=(5,5)$, so $(1,1)$ is an eigenvector with $\lambda=5$. $A(1,0)=(4,2)$ isn't a multiple of $(1,0)$, so $(1,0)$ isn't one.
+
+## Finding eigenvalues
+
+Rewrite $A\mathbf v=\lambda\mathbf v$ as $(A-\lambda I)\mathbf v=\mathbf0$. A nonzero solution exists exactly when $A-\lambda I$ is singular:
+
+$$
+\det(A-\lambda I)=0 .
+$$
+
+This is the **characteristic equation**. The left side is a polynomial of degree $n$ in $\lambda$, the **characteristic polynomial**. For $2\times2$ matrices it is
+
+$$
+\lambda^2-(\operatorname{tr}A)\lambda+\det A .
+$$
+
+For a **triangular** matrix the eigenvalues are the diagonal entries, because $A-\lambda I$ is triangular too.
+
+## Finding eigenvectors
+
+For each eigenvalue, solve $(A-\lambda I)\mathbf v=\mathbf0$. The solution set, $\operatorname{Nul}(A-\lambda I)$, is the **eigenspace** of $\lambda$. It is a subspace, so answer with a **basis**. Row reduction of $A-\lambda I$ must give at least one zero row. If it doesn't, your $\lambda$ is wrong.
+
+## Example 1: a 2 by 2 matrix
+
+**Problem.** Find the eigenvalues and eigenspaces of $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$.
+
+**Eigenvalues.** $\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$, so $\lambda=5,2$.
+
+**$\lambda=5$:** $A-5I=\begin{bmatrix}-1&1\\2&-2\end{bmatrix}\to\begin{bmatrix}1&-1\\0&0\end{bmatrix}$. So $v_1=v_2$, basis $\{(1,1)\}$.
+
+**$\lambda=2$:** $A-2I=\begin{bmatrix}2&1\\2&1\end{bmatrix}\to\begin{bmatrix}2&1\\0&0\end{bmatrix}$. So $v_2=-2v_1$, basis $\{(1,-2)\}$.
+
+**Check**: $A(1,-2)=(2,-4)=2(1,-2)$ ✓.
+
+## Example 2: a repeated eigenvalue
+
+**Problem.** Do the same for $A=\begin{bmatrix}4&-1&6\\2&1&6\\2&-1&8\end{bmatrix}$, given that $\lambda=2$ is an eigenvalue.
+
+**$\lambda=2$:** $A-2I=\begin{bmatrix}2&-1&6\\2&-1&6\\2&-1&6\end{bmatrix}\to\begin{bmatrix}2&-1&6\\0&0&0\\0&0&0\end{bmatrix}$. So $v_2=2v_1+6v_3$: a **plane** of eigenvectors with basis $\{(1,2,0),(0,6,1)\}$.
+
+**The rest.** The trace is $4+1+8=13$, and it equals the sum of the eigenvalues. A two-dimensional eigenspace means that 2 counts at least twice, so the third eigenvalue is $13-4=9$. Solve $(A-9I)\mathbf v=\mathbf0$: rows $(-5,-1,6)$, $(2,-8,6)$, $(2,-1,-1)$, and $\mathbf v=(1,1,1)$ works in each.
+
+**Check**: $A(1,1,1)=(9,9,9)$ ✓.
+
+## Facts that save work
+
+Let $\lambda_1,\dots,\lambda_n$ be all the eigenvalues, complex ones included and repeated according to multiplicity.
+
+- $\lambda_1+\dots+\lambda_n=\operatorname{tr}A$ and $\lambda_1\lambda_2\cdots\lambda_n=\det A$. Use these as a check every time.
+- $A$ is invertible exactly when $0$ is **not** an eigenvalue. (Another line for the theorem.)
+- $A$ and $A^{\mathsf T}$ have the same eigenvalues.
+- Row operations **change** eigenvalues. Never row reduce $A$ before finding them.
+
+If $A\mathbf v=\lambda\mathbf v$, then with the *same* eigenvector: $A^k$ has eigenvalue $\lambda^k$, $A+cI$ has $\lambda+c$, and $A^{-1}$ has $1/\lambda$ if $A$ is invertible.
+
+*Proof for $A^{-1}$.* Multiply $A\mathbf v=\lambda\mathbf v$ by $A^{-1}$: $\mathbf v=\lambda A^{-1}\mathbf v$. Here $\lambda\neq0$, so $A^{-1}\mathbf v=\frac1\lambda\mathbf v$. ∎
+
+## Independence of eigenvectors
+
+**Theorem.** Eigenvectors for *different* eigenvalues are linearly independent.
+
+**Proof for two.** Let $A\mathbf v_1=\lambda_1\mathbf v_1$, $A\mathbf v_2=\lambda_2\mathbf v_2$, $\lambda_1\neq\lambda_2$, and suppose $c_1\mathbf v_1+c_2\mathbf v_2=\mathbf0$. Multiply by $A$: $c_1\lambda_1\mathbf v_1+c_2\lambda_2\mathbf v_2=\mathbf0$. Subtract $\lambda_2$ times the first equation: $c_1(\lambda_1-\lambda_2)\mathbf v_1=\mathbf0$. Since $\mathbf v_1\neq\mathbf0$ and $\lambda_1\neq\lambda_2$, $c_1=0$. Then $c_2\mathbf v_2=\mathbf0$ gives $c_2=0$. ∎
+
+## Example 3: eigenvalues without computing
+
+**Problem.** Find the eigenvalues of the reflection in a line through the origin in $\mathbb R^2$, and of the projection onto it.
+
+**Solve.** Vectors along the line are fixed by both, so $\lambda=1$. Vectors across it flip under the reflection ($\lambda=-1$) and vanish under the projection ($\lambda=0$). No angles, no determinant.
+
+## Software note
+
+```python
+vals, vecs = np.linalg.eig(np.array([[4, 1], [2, 3]], float))
+# vals: [5. 2.]   columns of vecs: unit eigenvectors, e.g. (0.707, 0.707)
+```
+
+Software returns eigenvectors of length 1, so they may be multiples of yours. Large problems aren't solved through the characteristic polynomial, whose roots are very sensitive to rounding, but by iterative methods built on QR factorization.
+
+## Common mistakes
+
+- Giving $\mathbf0$ as an eigenvector.
+- Writing $\det A-\lambda$, or subtracting $\lambda$ from every entry. Subtract it from the **diagonal** only.
+- Row reducing $A$ first.
+- Stopping at one eigenvector when $A-\lambda I$ has two free variables.
+
+## Recap
+
+- $A\mathbf v=\lambda\mathbf v$, $\mathbf v\ne\mathbf0$. Solve $\det(A-\lambda I)=0$, then $\operatorname{Nul}(A-\lambda I)$.
+- Sum of eigenvalues = trace, product = determinant.
+- Different eigenvalues give independent eigenvectors.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The vector $(1,-1,1)$ is an eigenvector of $\begin{bmatrix}3&1&2\\-1&2&-1\\2&0&2\end{bmatrix}$. What is its eigenvalue?'
+answer: 4
+tolerance: 0.001
+hint: "Just multiply."
+explanation: 'Row 1: $3-1+2=4$. Row 2: $-1-2-1=-4$. Row 3: $2-0+2=4$. The result is $4(1,-1,1)$, so $\lambda=4$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find the larger eigenvalue of $\begin{bmatrix}7&-2\\4&1\end{bmatrix}$.'
+answer: 5
+tolerance: 0.001
+hint: "Trace 8, determinant 15."
+explanation: '$\lambda^2-8\lambda+15=(\lambda-3)(\lambda-5)$. The larger is $5$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Which is an eigenvector of $\begin{bmatrix}7&-2\\4&1\end{bmatrix}$ for $\lambda=3$?'
+options:
+  - {id: a, text: '$(1,2)$', feedback: 'Right.'}
+  - {id: b, text: '$(1,1)$', feedback: 'This belongs to $\lambda=5$.'}
+  - {id: c, text: '$(2,1)$', feedback: 'You swapped the entries: $4v_1-2v_2=0$ gives $v_2=2v_1$.'}
+  - {id: d, text: '$(0,0)$', feedback: 'The zero vector is never an eigenvector.'}
+answer: a
+hint: "Solve $(A-3I)\\mathbf v=\\mathbf0$, or test each option."
+explanation: '$A-3I=\begin{bmatrix}4&-2\\4&-2\end{bmatrix}$, so $v_2=2v_1$. Check: $A(1,2)=(3,6)$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A singular $3\times3$ matrix has trace 6, and 4 is one of its eigenvalues. What is its smallest **nonzero** eigenvalue?'
+answer: 2
+tolerance: 0.001
+hint: "Singular gives you a second eigenvalue at once."
+explanation: 'Singular means $0$ is an eigenvalue. The three add to the trace: $4+0+\lambda=6$, so $\lambda=2$. The eigenvalues are $4,2,0$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'What is the dimension of the eigenspace of $\begin{bmatrix}2&2&-1\\1&3&-1\\-1&-2&2\end{bmatrix}$ for $\lambda=1$?'
+answer: 2
+tolerance: 0.001
+hint: "Find the rank of $A-I$."
+explanation: '$A-I=\begin{bmatrix}1&2&-1\\1&2&-1\\-1&-2&1\end{bmatrix}$ has rank 1, so the eigenspace has dimension $3-1=2$. (The third eigenvalue is $7-2=5$ by the trace.)'
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: '$A\mathbf v=3\mathbf v$ with $\mathbf v\neq\mathbf0$, and $A$ is invertible. Which are true?'
+options:
+  - {id: a, text: '$\mathbf v$ is an eigenvector of $A^2+I$ with eigenvalue 10.'}
+  - {id: b, text: '$\mathbf v$ is an eigenvector of $A^{-1}$ with eigenvalue $\frac13$.'}
+  - {id: c, text: '$2\mathbf v$ is an eigenvector of $A$ with eigenvalue 6.', feedback: '$A(2\mathbf v)=6\mathbf v=3(2\mathbf v)$. The eigenvalue is still 3.'}
+  - {id: d, text: '$\mathbf v$ is an eigenvector of $A^{\mathsf T}$ with eigenvalue 3.', feedback: '3 is an eigenvalue of $A^{\mathsf T}$, but usually with a different eigenvector.'}
+answer: [a, b]
+scoring: partial
+hint: "Apply each matrix to $\\mathbf v$."
+explanation: '$(A^2+I)\mathbf v=9\mathbf v+\mathbf v=10\mathbf v$, and $A^{-1}\mathbf v=\frac13\mathbf v$. Scaling an eigenvector keeps the eigenvalue. For (d), $\begin{bmatrix}3&1\\0&1\end{bmatrix}$ has eigenvector $(1,0)$ but its transpose sends $(1,0)$ to $(3,1)$.'
+```
+
+```mcf-question
+id: p7
+type: true_false
+prompt: 'If $\mathbf u$ and $\mathbf v$ are eigenvectors of $A$ for different eigenvalues, then $\mathbf u+\mathbf v$ is an eigenvector of $A$.'
+answer: false
+hint: "Compute $A(\\mathbf u+\\mathbf v)$."
+explanation: 'False. $A(\mathbf u+\mathbf v)=\lambda\mathbf u+\mu\mathbf v$. If this were $\nu(\mathbf u+\mathbf v)$, independence would give $\nu=\lambda$ and $\nu=\mu$, a contradiction. For example $\operatorname{diag}(1,2)$ sends $(1,1)$ to $(1,2)$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the **negative** eigenvalue of $\begin{bmatrix}1&3\\2&2\end{bmatrix}$.'
+answer: -1
+tolerance: 0.001
+hint: "$\\lambda^2-3\\lambda-4$."
+explanation: 'Trace 3 and determinant $2-6=-4$: $\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)$, so the negative one is $-1$, with eigenvector $(3,-2)$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'For which $k$ is $(2,1)$ an eigenvector of $\begin{bmatrix}3&k\\1&1\end{bmatrix}$?'
+answer: 0
+tolerance: 0.001
+hint: "The second row fixes $\\lambda$."
+explanation: '$A(2,1)=(6+k,\,3)$. The second entry must be $\lambda\cdot1$, so $\lambda=3$. The first must be $2\lambda=6$, so $k=0$.'
+```
+
+```mcf-question
+id: c3
+type: ordering
+prompt: 'Order the proof that a square matrix $A$ is singular exactly when 0 is an eigenvalue.'
+items:
+  - {id: def, text: '0 is an eigenvalue of $A$ means: there is $\mathbf v\neq\mathbf0$ with $A\mathbf v=0\mathbf v$.'}
+  - {id: rew, text: 'Since $0\mathbf v=\mathbf0$, this says that $A\mathbf x=\mathbf0$ has a nontrivial solution.'}
+  - {id: imt, text: 'By the invertible matrix theorem, that happens exactly when $A$ is not invertible.'}
+answer: [def, rew, imt]
+scoring: partial
+hint: "Unpack the definition of eigenvalue."
+explanation: 'Definition, rewrite, theorem. Every step is "exactly when", so the proof covers both directions at once.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'The matrix $A=\begin{bmatrix}1&2&1\\0&3&1\\0&0&3\end{bmatrix}$ has eigenvalues 1 and 3. What is a basis of the eigenspace for $\lambda=3$?'
+options:
+  - {id: a, text: '$\{(1,1,0),(0,0,1)\}$', feedback: 'Test $(0,0,1)$: $A(0,0,1)=(1,1,3)$, which isn''t a multiple.'}
+  - {id: b, text: '$\{(1,0,0)\}$', feedback: 'This belongs to $\lambda=1$.'}
+  - {id: c, text: '$\{(1,1,0)\}$', feedback: 'Right.'}
+  - {id: d, text: '$\{(-2,2,0),(1,1,0)\}$', feedback: 'Test $(-2,2,0)$: $A(-2,2,0)=(2,6,0)$, which isn''t $3(-2,2,0)$.'}
+answer: c
+hint: "How many free variables does $A-3I$ have?"
+explanation: '$A-3I=\begin{bmatrix}-2&2&1\\0&0&1\\0&0&0\end{bmatrix}$ gives $v_3=0$, $v_1=v_2$. One free variable, although 3 is a double root.'
+```
+
+:::mcf-end

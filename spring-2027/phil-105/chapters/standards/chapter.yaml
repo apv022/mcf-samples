@@ -1,0 +1,9 @@
+id: standards
+title: 'What makes reasoning good'
+description: 'Validity and soundness, strength and cogency, necessary and sufficient conditions, and the common conditional argument forms.'
+lessons:
+  - lessons/01-validity.mcf
+  - lessons/02-strength.mcf
+  - lessons/03-conditions.mcf
+  - lessons/04-argument-forms.mcf
+  - lessons/05-standards-review.mcf

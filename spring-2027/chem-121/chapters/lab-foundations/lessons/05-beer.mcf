@@ -1,0 +1,393 @@
+---
+id: lab-beer
+title: "Spectrophotometry and calibration lines"
+estimated_duration: PT70M
+learning_outcomes:
+  - id: beer
+    statement: "Relate transmittance, absorbance, molar absorptivity, path length and concentration."
+  - id: calibrate
+    statement: "Build a calibration line, use it for an unknown, and judge whether the reading is trustworthy."
+completion:
+  all:
+    - activity: lab-beer-notes
+      requirement: viewed
+    - activity: lab-beer-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: lab-beer-notes
+title: "Measuring concentration with light"
+:::
+
+# Measuring concentration with light
+
+Tea looks darker when it is stronger and when the cup is deeper. A spectrophotometer turns that observation into a number. A solution of nickel(II) sulfate looks green because its ions absorb red and violet light and let green pass. The more ions in the beam, the less light arrives.
+
+## From transmitted light to absorbance
+
+![A beam of intensity I-zero enters a cuvette of path length b with solution of concentration c, and a weaker beam I leaves. T is I over I-zero, and A is minus log T](asset:beer-law)
+
+The **transmittance** is $T = I/I_0$, between 0 and 1 (often shown as a percentage). Imagine the cell cut into thin equal slices. Each slice absorbs the same *fraction* of the light that reaches it. If one slice passes half, two pass a quarter and three an eighth. The transmitted light falls exponentially with thickness and with concentration, so $T$ is not proportional to concentration, but its logarithm is. This is why we define the **absorbance**
+
+$$
+A = -\log_{10}T
+$$
+
+and why the **Beer-Lambert law** is linear:
+
+$$
+A = \varepsilon b c
+$$
+
+$b$ is the path length (usually 1.00 cm), $c$ the concentration in mol/L, and $\varepsilon$ the **molar absorptivity** in L mol⁻¹ cm⁻¹. $\varepsilon$ depends on the substance and the wavelength, not on how much of it there is. $A$ has no unit.
+
+| $T$ | 100% | 50% | 10% | 1% |
+|---|---|---|---|---|
+| $A$ | 0 | 0.301 | 1.00 | 2.00 |
+
+## Choosing the wavelength
+
+Record a spectrum ($A$ against wavelength) and work at the wavelength of maximum absorbance, $\lambda_\text{max}$, for two reasons. There the response per mole is largest. And the curve is flat at its top, so a small error in the wavelength setting changes $A$ very little.
+
+A solution shows the colour that it does *not* absorb. An orange solution absorbs blue.
+
+## Blank and cuvettes
+
+The **blank** contains everything except the absorbing species, in the same kind of cell. Setting it to $A = 0$ removes absorption and reflection by the solvent, other reagents and the cell walls. Hold cuvettes by the frosted sides, wipe the clear ones, and place them the same way round. Bubbles scatter light and make $A$ too high.
+
+## The calibration line
+
+You could calculate $c = A/(\varepsilon b)$ from a tabulated $\varepsilon$. A **calibration line** is safer because it is measured on *your* instrument on the same day:
+
+1. Prepare 4 to 6 standards of known concentration by dilution that bracket the expected unknown.
+2. Measure $A$ of each, and plot $A$ ($y$) against $c$ ($x$).
+3. Fit the straight line $A = mc + b_0$ by least squares. The slope should equal $\varepsilon b$, the intercept should be close to zero.
+4. Measure the unknown at the same settings and solve $c = (A - b_0)/m$.
+
+![Six standards on a straight line of absorbance against nickel concentration, with a dashed line from absorbance 0.352 across to the line and down to 0.0683 mol per litre](asset:calibration-line)
+
+Least squares chooses the $m$ and $b_0$ that make the sum of squared vertical distances as small as possible:
+
+$$
+m = \frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}\qquad b_0 = \bar y - m\bar x
+$$
+
+A spreadsheet does this with SLOPE, INTERCEPT and RSQ. Look at the *plot* too: $R^2 = 0.995$ can hide a clear curve. The differences between points and line (**residuals**) should scatter at random. A pattern such as −, +, +, − means curvature.
+
+## Limits of the law
+
+- **High absorbance.** At $A = 2$ only 1% of the light arrives, and stray light in the instrument becomes important. The line bends downward. Aim for about $0.1 < A < 1$ and dilute a sample that is too strong. Never extend the line beyond the last standard.
+- **Chemistry.** If the absorbing species reacts, pairs up or breaks apart when the concentration changes, $A$ is no longer proportional to the total concentration.
+- **Light that is not of one wavelength** mixes several values of $\varepsilon$ and also bends the line.
+
+## Worked example 1: from percent transmittance
+
+*A 1.00 cm cell of a dye at $4.20\times10^{-5}$ mol/L transmits 28.0% of the light. Find $\varepsilon$.*
+
+$$
+A = -\log_{10}(0.280) = 0.5528\qquad
+\varepsilon = \frac{A}{bc} = \frac{0.5528}{(1.00\ \text{cm})(4.20\times10^{-5}\ \text{mol/L})} = 1.32\times10^{4}\ \text{L mol}^{-1}\text{cm}^{-1}
+$$
+
+**Check.** Values near $10^4$ are typical of intensely coloured dyes. Hydrated transition-metal ions have $\varepsilon$ of only 1 to 100, which is why nickel solutions need concentrations near 0.05 mol/L.
+
+## Worked example 2: an unknown with a dilution (synthetic data)
+
+*Standards of nickel(II) at 0, 0.0200, 0.0400, 0.0600, 0.0800 and 0.1000 mol/L give $A$ = 0.002, 0.105, 0.207, 0.309, 0.414 and 0.513. An alloy sample of 1.250 g is dissolved and made up to 100.0 mL. This solution is diluted 10.00 mL to 25.00 mL, and then $A = 0.352$. Find the mass percent of nickel.*
+
+**Fit.** Mean $\bar x = 0.0500$, $\bar y = 0.2583$. The formulas give $m = 5.120$ L/mol and $b_0 = 0.0023$.
+
+**Unknown in the cell.** $c = (0.352-0.0023)/5.120 = 0.0683$ mol/L.
+
+**Undo the dilution.** $0.0683\times25.00/10.00 = 0.1707$ mol/L in the 100.0 mL flask.
+
+**Mass.** $n = 0.1707\times0.1000 = 0.01707$ mol, and $m = 0.01707\times58.693 = 1.002$ g.
+
+**Percent.** $1.002/1.250 = 80.2\%$.
+
+**Check.** $A = 0.352$ lies between the standards 0.309 and 0.414, so $c$ must be between 0.06 and 0.08. It is.
+
+## Common mistakes
+
+- Putting percent transmittance into $A = -\log T$ without dividing by 100. That gives a negative number.
+- Halving the concentration and expecting $T$ to double. *A* halves. $T$ becomes its square root: 25% → 50%, but 64% → 80%.
+- Using the line for an absorbance above the last standard.
+- Forgetting the dilution between the flask and the cell.
+
+## Recap
+
+$A = -\log_{10}T = \varepsilon bc$. Work at $\lambda_\text{max}$ against a blank, bracket the unknown with standards, inspect the residuals, and undo every dilution.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-beer-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a-from-t
+type: numeric
+prompt: |-
+  A solution transmits 38.0% of the light. What is its absorbance? Three significant figures.
+answer: 0.420
+tolerance:
+  relative: 0.01
+hint: |-
+  Convert the percentage to a fraction first.
+explanation: |-
+  $A = -\log_{10}(0.380) = 0.420$.
+```
+
+```mcf-question
+id: t-from-a
+type: numeric
+prompt: |-
+  A solution has $A = 0.710$. What percentage of the light does it transmit?
+answer: 19.5
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Invert the definition: $T = 10^{-A}$.
+explanation: |-
+  $T = 10^{-0.710} = 0.195$, that is 19.5%.
+```
+
+```mcf-question
+id: conc-eps
+type: numeric
+prompt: |-
+  A dye has $\varepsilon = 8.65\times10^{3}$ L mol⁻¹ cm⁻¹. In a 1.00 cm cell $A = 0.320$. The concentration is $x\times10^{-5}$ mol/L. Find $x$.
+answer: 3.70
+tolerance:
+  relative: 0.01
+hint: |-
+  $c = A/(\varepsilon b)$.
+explanation: |-
+  $c = 0.320/(8650\times1.00) = 3.70\times10^{-5}$ mol/L, so $x = 3.70$.
+```
+
+```mcf-question
+id: halve
+type: numeric
+prompt: |-
+  A solution transmits 36.0% of the light. It is diluted to half its concentration and measured in the same cell. What percentage does it transmit now?
+answer: 60.0
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Half the concentration means half the absorbance. What does that do to $T = 10^{-A}$?
+explanation: |-
+  $10^{-A/2} = \sqrt{10^{-A}} = \sqrt{0.360} = 0.600$, so 60.0%. It is not 72%, because $T$ is not proportional to concentration.
+```
+
+```mcf-question
+id: slope
+type: numeric
+prompt: |-
+  A calibration line is $A = (12.4\ \text{L/mol})\,c + 0.005$. An unknown reads $A = 0.640$. Find its concentration in mol/L.
+answer: 0.0512
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Subtract the intercept before dividing by the slope.
+explanation: |-
+  $c = (0.640-0.005)/12.4 = 0.0512$ mol/L.
+```
+
+```mcf-question
+id: wavelength
+type: multiple_choice
+prompt: |-
+  Why is absorbance normally measured at $\lambda_\text{max}$?
+options:
+  - id: a
+    text: |-
+      Beer's law is false at every other wavelength
+    feedback: |-
+      It holds elsewhere too, with a smaller $\varepsilon$.
+  - id: b
+    text: |-
+      The sensitivity is highest there, and a small wavelength error hardly changes $A$
+    feedback: |-
+      Both reasons hold at the top of a peak.
+  - id: c
+    text: |-
+      The blank absorbs most strongly there
+    feedback: |-
+      That would be a reason to avoid it.
+  - id: d
+    text: |-
+      The path length is largest there
+    feedback: |-
+      The path length is fixed by the cell.
+answer: b
+hint: |-
+  What does a curve look like at its maximum?
+explanation: |-
+  At a maximum the slope of the spectrum is zero, so wavelength errors matter little, and $\varepsilon$ is at its largest.
+```
+
+```mcf-question
+id: colour
+type: multiple_choice
+prompt: |-
+  A solution looks blue. Which filter colour (light passed on to the sample) would give a useful absorbance?
+options:
+  - id: a
+    text: |-
+      any colour
+    feedback: |-
+      The absorbance depends strongly on wavelength.
+  - id: b
+    text: |-
+      none, because coloured light cannot be absorbed
+    feedback: |-
+      Absorption of part of white light is what makes the solution coloured.
+  - id: c
+    text: |-
+      orange
+    feedback: |-
+      A blue solution absorbs orange light, its complement.
+  - id: d
+    text: |-
+      blue
+    feedback: |-
+      It transmits blue, so $A$ would be close to zero.
+answer: c
+hint: |-
+  You see what is left over after absorption.
+explanation: |-
+  Blue light is transmitted. The absorbed light is the complementary colour, orange, near 600 nm.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: lab-beer-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: ck-eps
+type: numeric
+prompt: |-
+  A 0.150 mol/L solution of a metal salt has $A = 0.609$ in a 2.00 cm cell. Find $\varepsilon$ in L mol⁻¹ cm⁻¹.
+answer: 2.03
+unit: "L/(mol cm)"
+tolerance:
+  relative: 0.01
+hint: |-
+  The path length is not 1 cm.
+explanation: |-
+  $\varepsilon = A/(bc) = 0.609/(2.00\times0.150) = 2.03$ L mol⁻¹ cm⁻¹.
+```
+
+```mcf-question
+id: ck-dil
+type: numeric
+prompt: |-
+  5.00 mL of an unknown is diluted to 50.0 mL. The diluted solution reads $A = 0.483$ on a line $A = 20.5c$ ($c$ in mol/L). Find the original concentration in mol/L.
+answer: 0.236
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Read the line first, then multiply by the dilution factor.
+explanation: |-
+  $c = 0.483/20.5 = 0.02356$ mol/L. The dilution factor is $50.0/5.00 = 10.0$, so the original is 0.236 mol/L.
+```
+
+```mcf-question
+id: ck-high-a
+type: multiple_choice
+prompt: |-
+  Standards run from $A = 0.10$ to $A = 0.85$. Your unknown reads 1.62. What is the best next step?
+options:
+  - id: a
+    text: |-
+      Divide 1.62 by 3 and use the line
+    feedback: |-
+      Arithmetic cannot stand in for a measurement if the law fails at 1.62.
+  - id: b
+    text: |-
+      Dilute the unknown by a known factor, about threefold, and measure again
+    feedback: |-
+      It then falls near 0.5, inside the calibrated range.
+  - id: c
+    text: |-
+      Extend the straight line to 1.62 and read the concentration
+    feedback: |-
+      The line was never tested there and probably bends.
+  - id: d
+    text: |-
+      Use a longer cell
+    feedback: |-
+      That would raise the absorbance further.
+answer: b
+hint: |-
+  Where was the line tested?
+explanation: |-
+  Results must fall inside the range of the standards. A dilution with a pipet and volumetric flask adds only a small, known uncertainty.
+```
+
+```mcf-question
+id: ck-fit
+type: numeric
+prompt: |-
+  Three standards (synthetic data) with $c$ = 0.0100, 0.0200 and 0.0300 mol/L give $A$ = 0.0610, 0.1200 and 0.1820. Find the least-squares slope in L/mol, to three significant figures.
+answer: 6.05
+unit: "L/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  With three equally spaced points the middle one drops out of the slope formula.
+explanation: |-
+  $\bar x = 0.0200$. $\sum(x_i-\bar x)(y_i-\bar y) = (-0.0100)(0.0610)+(0.0100)(0.1820) = 1.210\times10^{-3}$, and $\sum(x_i-\bar x)^2 = 2.00\times10^{-4}$. Slope $= 6.05$ L/mol.
+```
+
+```mcf-question
+id: ck-finger
+type: multiple_choice
+prompt: |-
+  A fingerprint on the clear side of the *sample* cuvette, but not on the blank, makes the calculated concentration
+options:
+  - id: a
+    text: |-
+      impossible to calculate
+    feedback: |-
+      You would still get a number, and it would be wrong.
+  - id: b
+    text: |-
+      too low
+    feedback: |-
+      $A$ would have to fall.
+  - id: c
+    text: |-
+      unchanged, because the blank corrects for the cell
+    feedback: |-
+      The blank corrects only for effects that are the same in both cells.
+  - id: d
+    text: |-
+      too high
+    feedback: |-
+      Less light reaches the detector, so $A$ rises.
+answer: d
+hint: |-
+  What happens to the transmitted light?
+explanation: |-
+  The print scatters and absorbs light, $T$ falls and $A$ increases. The excess is read as extra solute.
+```
+
+:::mcf-end

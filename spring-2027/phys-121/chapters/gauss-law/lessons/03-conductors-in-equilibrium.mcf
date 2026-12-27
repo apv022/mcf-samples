@@ -1,0 +1,261 @@
+---
+id: conductors-in-equilibrium
+title: 'Conductors in electrostatic equilibrium'
+description: 'Why the field vanishes inside a conductor, where excess charge sits, cavities, shielding and the surface field.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: conductor-rules
+    statement: 'Use the properties of conductors in equilibrium to find surface charges and fields.'
+completion:
+  all:
+    - activity: conductors-in-equilibrium-notes
+      requirement: viewed
+    - activity: conductors-in-equilibrium-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: conductors-in-equilibrium-notes
+title: 'Metals at rest'
+:::
+
+# Conductors in electrostatic equilibrium
+
+In a thunderstorm the inside of a car is one of the safer places to be. Lightning can hit the roof, and the people inside feel nothing. The rubber tyres have nothing to do with it. The metal shell does, and Gauss's law tells us why.
+
+## One fact and four consequences
+
+**Fact.** In a conductor, some electrons are free to move. If there were a field inside the metal, it would push them and there would be a current. So once everything has settled (**electrostatic equilibrium**, usually within a tiny fraction of a nanosecond),
+
+$$
+\vec E=0\ \text{everywhere inside the metal}.
+$$
+
+**1. Any excess charge is on the surface.** Draw a Gaussian surface just inside the metal. $\vec E=0$ on it, so the flux is zero, so the net charge inside is zero. This works for any shape of surface you draw within the metal.
+
+**2. The field just outside is perpendicular to the surface.** A component along the surface would push charges along it.
+
+**3. Just outside, $E=\sigma/\varepsilon_0$**, with $\sigma$ the *local* surface density. Use a small pillbox half in and half out of the metal. The inner face has no field, so the flux is $EA$, not $2EA$: $EA=\sigma A/\varepsilon_0$.
+
+**4. Charge crowds where the surface curves sharply.** Near a point, the field can be so strong that it tears electrons from air molecules (about $3\times10^6$ N/C), and the air conducts. Lightning rods are pointed for this reason, and high-voltage equipment is rounded for the same reason.
+
+![A conducting ball in a field. Negative charge gathers on one side and positive on the other, field lines meet the surface at right angles, and the field inside is zero.](asset:conductor-in-field)
+
+**Why $\sigma/\varepsilon_0$ here but $\sigma/2\varepsilon_0$ for a sheet?** The sheet has field on both sides. At a conductor's surface, the charge on the rest of the conductor adds exactly as much field outside as the local patch, and cancels it inside. Two halves add up outside and cancel inside.
+
+## Cavities and shielding
+
+![A charge plus q in the cavity of a conducting shell. The inner surface has charge minus q and the outer surface plus q.](asset:conductor-cavity)
+
+**Empty cavity.** If a hollow conductor has no charge in its cavity, there is no charge on the cavity wall and no field in the cavity, whatever goes on outside. This is **shielding**: a Faraday cage. A car body is close enough, even with windows.
+
+**Charge in the cavity.** Put $+q$ inside. A Gaussian surface within the metal has zero flux, so it encloses zero net charge: the inner wall must carry $-q$. If the shell has total charge $Q$, the rest, $Q+q$, is on the outer surface.
+
+Note what is *not* shielded: the outside world still sees a charge $Q+q$. A shell hides the outside from the inside, but doesn't hide a charge inside from the outside, unless the shell is grounded.
+
+## Example 1: a shell around a charge
+
+*A metal spherical shell has inner radius 6.00 cm, outer radius 8.00 cm and net charge $-5.00$ nC. A $+3.00$ nC charge sits at the centre. Find the charge on each surface and the field at $r=4.00$, $7.00$ and $10.0$ cm.*
+
+**Plan.** The Gaussian surface in the metal gives the inner charge, conservation gives the outer, and Gauss's law with the enclosed charge gives each field.
+
+**Solve.** Inner surface: $-3.00$ nC. Outer surface: $-5.00-(-3.00)=-2.00$ nC.
+
+- $r=4.00$ cm: $q_\text{enc}=+3.00$ nC, $E=(8.99\times10^9)(3.00\times10^{-9})/(0.0400)^2=1.69\times10^4$ N/C outward.
+- $r=7.00$ cm: in the metal, $E=0$.
+- $r=10.0$ cm: $q_\text{enc}=3.00-3.00-2.00=-2.00$ nC, $E=1.80\times10^3$ N/C inward.
+
+**Check.** The total charge is $+3.00-5.00=-2.00$ nC, which matches the outside field.
+
+## Example 2: how much charge can a ball hold?
+
+*Air breaks down at about $3.0\times10^6$ N/C. What is the largest charge on a metal ball of radius 15.0 cm, and the surface density then?*
+
+**Solve.** The field is largest at the surface: $E=kQ/R^2$, so $Q=ER^2/k=(3.0\times10^6)(0.0225)/(8.99\times10^9)=7.5\ \mathrm{\mu C}$. And $\sigma=\varepsilon_0E=2.7\times10^{-5}\ \mathrm{C/m^2}$.
+
+**Check.** $\sigma\cdot4\pi R^2=(2.66\times10^{-5})(0.2827)=7.5\ \mathrm{\mu C}$. Both routes agree. Per surface atom this is only about one extra electron for every 100 000 atoms: a "strongly charged" conductor is still almost neutral.
+
+## Common mistakes
+
+- **Using $\sigma/2\varepsilon_0$ at a conductor's surface**, or $\sigma/\varepsilon_0$ for a single insulating sheet.
+- **Forgetting that the net charge of the shell is shared by two surfaces.**
+- **Saying "the field is zero inside" of a cavity that has a charge in it.** Zero field is guaranteed in the *metal*.
+- **Thinking a charged conductor has the same $\sigma$ everywhere.** Only an isolated sphere does.
+
+## Recap
+
+In the metal $E=0$; excess charge on surfaces; just outside $E=\sigma/\varepsilon_0$, perpendicular; charge $q$ in a cavity means $-q$ on the wall; outer surface gets the rest.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: conductors-in-equilibrium-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The field just outside a charged metal surface is $6.00\times10^4$ N/C. What is the surface charge density there, in $\mathrm{C/m^2}$?'
+answer: 5.31e-7
+unit: 'C/m^2'
+tolerance:
+  relative: 0.02
+hint: '$E=\sigma/\varepsilon_0$ for a conductor.'
+explanation: '$\sigma=\varepsilon_0E=(8.85\times10^{-12})(6.00\times10^4)=5.31\times10^{-7}\ \mathrm{C/m^2}$.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A hollow conductor has net charge $+7.00$ nC. A $+4.00$ nC charge hangs inside its cavity without touching. What is the charge on the **outer** surface, in nC?'
+answer: 11.0
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: 'First find the charge on the cavity wall.'
+explanation: 'The wall has $-4.00$ nC. The rest of the conductor''s charge is outside: $7.00-(-4.00)=+11.0$ nC.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A charge is placed off-centre inside the cavity of a neutral conducting **spherical** shell. Outside the shell, the field is'
+options:
+  - id: a
+    text: 'exactly that of the same charge at the shell''s centre.'
+    feedback: 'Correct: the outer surface charge spreads evenly whatever happens inside.'
+  - id: b
+    text: 'that of a charge at its actual, off-centre position.'
+    feedback: 'The metal, with $E=0$ inside, cuts off any information about where the charge is.'
+  - id: c
+    text: 'stronger on the side nearer to the charge.'
+    feedback: 'Only the inner wall''s charge is uneven.'
+  - id: d
+    text: 'zero, because of shielding.'
+    feedback: 'A shell shields the inside from the outside. The outer surface still has $+q$.'
+answer: a
+hint: 'What decides how charge spreads on the outer surface?'
+explanation: 'The inner wall''s $-q$ arranges itself to cancel the field of $q$ in the metal. The remaining $+q$ on the outer sphere feels no field from inside, so it spreads evenly.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'You sit inside a metal cage while a strong field is applied outside. The field inside is nearly zero because'
+options:
+  - id: a
+    text: 'metal absorbs electric field lines.'
+    feedback: 'Lines end on charges. It''s the rearranged charge that matters.'
+  - id: b
+    text: 'charges on the cage rearrange until they cancel the external field inside.'
+    feedback: 'Correct.'
+  - id: c
+    text: 'the cage is grounded.'
+    feedback: 'Shielding from outside works without grounding.'
+  - id: d
+    text: 'the field can''t pass through the gaps between bars.'
+    feedback: 'A field needs no path. It is the induced charge that cancels it, and small gaps matter little.'
+answer: b
+hint: 'What do free electrons in the cage do when the field is switched on?'
+explanation: 'They move until there''s no field in the metal, and the surface charge they form also cancels the field in the empty cavity.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A metal plate with an area of $0.0900\ \mathrm{m^2}$ on each side carries a total excess charge $Q$, spread evenly over **both** sides. Just outside, $E=2.84\times10^3$ N/C. Find $Q$ in C.'
+answer: 4.52e-9
+unit: 'C'
+tolerance:
+  relative: 0.015
+hint: '$\sigma=\varepsilon_0E$ on each side.'
+explanation: '$\sigma=(8.85\times10^{-12})(2.84\times10^3)=2.513\times10^{-8}\ \mathrm{C/m^2}$. Total area is $0.180\ \mathrm{m^2}$: $Q=4.52\times10^{-9}$ C.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: conductors-in-equilibrium-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A conducting shell with zero net charge surrounds a $+6.00$ nC charge. What is the total charge on its inner surface, in nC (with sign)?'
+answer: -6.00
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: 'Gaussian surface inside the metal.'
+explanation: 'The flux through a surface in the metal is zero, so the enclosed charge is zero: $6.00+q_\text{inner}=0$ and $q_\text{inner}=-6.00$ nC.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A solid metal ball of radius 10.0 cm carries $+20.0$ nC. What is the electric field 5.00 cm from its centre, in N/C?'
+answer: 0
+unit: 'N/C'
+tolerance:
+  absolute: 0.01
+hint: 'It is metal, not an insulator with charge throughout.'
+explanation: 'All the charge is on the surface, and the field inside the metal is 0. (An insulating ball with the same charge would have $9\times10^3$ N/C there.)'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Just outside a **conductor** with local density $\sigma$ the field is $\sigma/\varepsilon_0$. Just outside a thin insulating sheet with the same $\sigma$ it is'
+options:
+  - id: a
+    text: 'the same.'
+    feedback: 'The pillbox for the sheet has two faces with field; for the conductor only one.'
+  - id: b
+    text: 'twice as large.'
+    feedback: 'It''s the other way round.'
+  - id: c
+    text: 'half as large.'
+    feedback: 'Correct: the sheet''s flux leaves through both sides.'
+  - id: d
+    text: 'zero.'
+    feedback: 'A charged sheet has a field.'
+answer: c
+hint: 'Compare the two pillboxes.'
+explanation: 'Conductor: $EA=\sigma A/\varepsilon_0$. Sheet: $2EA=\sigma A/\varepsilon_0$, giving $\sigma/2\varepsilon_0$.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A metal ball of radius 2.00 cm with $+8.00$ nC is at the centre of a thick, neutral metal shell with inner radius 4.00 cm and outer radius 5.00 cm. What is the field at $r=5.65$ cm, in N/C?'
+answer: 22500
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'The neutral shell doesn''t change the enclosed charge out there.'
+explanation: '$q_\text{enc}=+8.00$ nC in total (the shell has $-8.00$ inside and $+8.00$ outside). $E=71.92/(0.0565)^2=2.25\times10^4$ N/C.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'A charged conductor is shaped like a pear. Where is the field just outside it strongest?'
+options:
+  - id: a
+    text: 'The same everywhere, since it''s a conductor'
+    feedback: 'The *potential* is the same everywhere, but the field isn''t.'
+  - id: b
+    text: 'At the wide end'
+    feedback: 'The charge density is lower where the surface is flatter.'
+  - id: c
+    text: 'Inside, at the centre'
+    feedback: 'The field in the metal is zero.'
+  - id: d
+    text: 'At the narrow end'
+    feedback: 'Correct: charge crowds where the curvature is sharpest.'
+answer: d
+hint: '$E=\sigma/\varepsilon_0$, so where is $\sigma$ largest?'
+explanation: 'Charge density, and with it the field, is greatest at the most sharply curved part.'
+```
+
+:::mcf-end

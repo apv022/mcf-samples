@@ -1,0 +1,261 @@
+---
+id: composition-kernel-range
+title: "Composition, kernel and range"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: compose, statement: "Combine transformations by multiplying matrices in the right order."}
+  - {id: kernel, statement: "Find the kernel and range and use them to decide whether a map is one-to-one, onto or invertible."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Chaining and losing information"
+:::
+
+# What does a transformation lose?
+
+A camera turns a three-dimensional scene into a flat picture. Two different points on the same line of sight land on the same pixel, and no software can tell which it was from one picture. A rotation of the picture loses nothing. This lesson measures what is lost, and shows how to chain transformations.
+
+## Composition is multiplication
+
+If $T(\mathbf x)=B\mathbf x$ and $S(\mathbf x)=A\mathbf x$, then doing $T$ first and $S$ second gives
+
+$$
+S(T(\mathbf x))=A(B\mathbf x)=(AB)\mathbf x .
+$$
+
+**The transformation done first is written on the right.** Since $AB\neq BA$ in general, order matters.
+
+## Example 1: order matters
+
+**Problem.** Find the matrix for "reflect in the $x$-axis, then rotate 90° counterclockwise", and for the opposite order.
+
+**Solve.** $F=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$, $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.
+
+$$
+RF=\begin{bmatrix}0&1\\1&0\end{bmatrix}\ (\text{reflect first}),\qquad FR=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}\ (\text{rotate first}).
+$$
+
+The first is the reflection in $y=x$ and the second is the reflection in $y=-x$. **Check** with $(1,0)$: reflecting leaves it, then the rotation gives $(0,1)$, matching column 1 of $RF$ ✓.
+
+Determinants predict the type: a rotation times a reflection has determinant $-1$, so the result must be a reflection.
+
+## Kernel and range
+
+Let $T:\mathbb R^n\to\mathbb R^m$ have standard matrix $A$.
+
+- The **kernel** is the set of inputs sent to zero: $\ker T=\{\mathbf x:T(\mathbf x)=\mathbf0\}=\operatorname{Nul}A$.
+- The **range** is the set of all outputs: $\{T(\mathbf x)\}=\operatorname{Col}A$.
+
+These are the subspaces you already know, seen as properties of an action. The rank theorem becomes
+
+$$
+\dim(\ker T)+\dim(\text{range of }T)=n .
+$$
+
+## One-to-one and onto
+
+- $T$ is **one-to-one** if different inputs always give different outputs.
+- $T$ is **onto** $\mathbb R^m$ if every vector in $\mathbb R^m$ is an output.
+
+**Theorem.** A linear $T$ is one-to-one exactly when $\ker T=\{\mathbf0\}$.
+
+**Proof.** If $T$ is one-to-one, then since $T(\mathbf0)=\mathbf0$ no other vector goes to $\mathbf0$. Conversely, suppose $\ker T=\{\mathbf0\}$ and $T(\mathbf u)=T(\mathbf v)$. Then $T(\mathbf u-\mathbf v)=\mathbf0$, so $\mathbf u-\mathbf v=\mathbf0$ and $\mathbf u=\mathbf v$. ∎
+
+In terms of pivots:
+
+| Property | Matrix condition | Needs |
+|---|---|---|
+| One-to-one | Pivot in every column | $n\le m$ |
+| Onto | Pivot in every row | $n\ge m$ |
+| Both (invertible) | $A$ square and invertible | $n=m$ |
+
+If $T$ is invertible, the inverse transformation has matrix $A^{-1}$. This makes some inverses obvious: $R_\theta^{-1}=R_{-\theta}$, and a reflection is its own inverse.
+
+## Example 2: kernel and range of a projection
+
+**Problem.** Let $T$ project $\mathbb R^3$ onto the plane $x+y+z=0$. Describe the kernel and range without a matrix, then find the matrix.
+
+**Geometry.** What goes to $\mathbf0$? The vectors perpendicular to the plane: $\ker T=\operatorname{span}\{(1,1,1)\}$. The outputs fill the plane, so the range is the plane. Dimensions: $1+2=3$ ✓.
+
+**Matrix.** Subtract the part along $\mathbf n=(1,1,1)$: $T(\mathbf x)=\mathbf x-\frac{\mathbf n\cdot\mathbf x}{3}\mathbf n$, so
+
+$$
+A=I-\tfrac13\mathbf n\mathbf n^{\mathsf T}=\frac13\begin{bmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{bmatrix}.
+$$
+
+**Check**: $A(1,1,1)=\mathbf0$ ✓ and $A(1,-1,0)=\frac13(3,-3,0)=(1,-1,0)$ ✓.
+
+$T$ is neither one-to-one nor onto $\mathbb R^3$. Projecting twice changes nothing more, so $A^2=A$. That equation is the algebraic signature of a projection.
+
+## Example 3: from a formula
+
+**Problem.** $T(x,y,z)=(x+2y+z,\;2x+5y+z,\;x+y+2z)$. Is $T$ one-to-one? Is $(1,3,0)$ in the range? Describe all inputs with that output.
+
+**Solve.**
+
+$$
+\left[\begin{array}{rrr|r}1&2&1&1\\2&5&1&3\\1&1&2&0\end{array}\right]\to
+\left[\begin{array}{rrr|r}1&2&1&1\\0&1&-1&1\\0&-1&1&-1\end{array}\right]\to
+\left[\begin{array}{rrr|r}1&0&3&-1\\0&1&-1&1\\0&0&0&0\end{array}\right]
+$$
+
+Column 3 has no pivot, so $T$ is **not** one-to-one, and $\ker T=\operatorname{span}\{(-3,1,1)\}$. The system is consistent, so $(1,3,0)$ **is** in the range, and the inputs that reach it are $(-1,1,0)+t(-3,1,1)$: one particular input plus the whole kernel.
+
+## Example 4: transformations of polynomials
+
+Differentiation $D:P_2\to P_1$, $D(p)=p'$, is linear, since $(p+q)'=p'+q'$ and $(cp)'=cp'$. In coordinates, $D(a+bt+ct^2)=b+2ct$, so its matrix from $\{1,t,t^2\}$ to $\{1,t\}$ is $\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}$. Its kernel is the set of constants, which is exactly the "$+C$" of integration.
+
+## Common mistakes
+
+- Multiplying in reading order. "First $T$, then $S$" is $AB$ with $B$ for $T$.
+- Saying "one-to-one because the matrix has a pivot in every row". That is onto.
+- Forgetting that a map $\mathbb R^3\to\mathbb R^2$ can't be one-to-one and a map $\mathbb R^2\to\mathbb R^3$ can't be onto.
+
+## Recap
+
+- $S\circ T$ has matrix $AB$: first map on the right.
+- $\ker T=\operatorname{Nul}A$, range $=\operatorname{Col}A$, dimensions add to $n$.
+- One-to-one ⇔ kernel is $\{\mathbf0\}$. Onto ⇔ pivot in every row.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which matrix does "scale the $x$-direction by 2, **then** reflect in $y=x$"?'
+options:
+  - {id: a, text: '$\begin{bmatrix}0&1\\2&0\end{bmatrix}$', feedback: 'Right.'}
+  - {id: b, text: '$\begin{bmatrix}0&2\\1&0\end{bmatrix}$', feedback: 'This reflects first and scales second.'}
+  - {id: c, text: '$\begin{bmatrix}2&1\\1&1\end{bmatrix}$', feedback: 'You added the matrices. Composition is multiplication.'}
+  - {id: d, text: '$\begin{bmatrix}2&0\\0&1\end{bmatrix}$', feedback: 'This is only the scaling.'}
+answer: a
+hint: "Follow $\\mathbf e_1$ through both steps."
+explanation: '$\mathbf e_1\to(2,0)\to(0,2)$ and $\mathbf e_2\to(0,1)\to(1,0)$, which are the columns. As a product: $\begin{bmatrix}0&1\\1&0\end{bmatrix}\begin{bmatrix}2&0\\0&1\end{bmatrix}$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the dimension of the kernel of $T(x_1,x_2,x_3,x_4)=(x_1-x_2,\;x_3+2x_4,\;x_1-x_2+x_3+2x_4)$?'
+answer: 2
+tolerance: 0.001
+hint: "The third output is the sum of the first two."
+explanation: 'The matrix has rank 2, so $\dim\ker T=4-2=2$. The kernel is spanned by $(1,1,0,0)$ and $(0,0,-2,1)$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: '$T:\mathbb R^3\to\mathbb R^5$ is linear and one-to-one. Which must be true?'
+options:
+  - {id: a, text: 'The range of $T$ has dimension 3.'}
+  - {id: b, text: 'The columns of its standard matrix are linearly independent.'}
+  - {id: c, text: '$T$ is onto $\mathbb R^5$.', feedback: 'The range has dimension at most 3.'}
+  - {id: d, text: 'If $T(\mathbf u)=T(\mathbf v)$, then $\mathbf u=\mathbf v$.'}
+answer: [a, b, d]
+scoring: partial
+hint: "The kernel is $\\{\\mathbf0\\}$. Use the rank theorem."
+explanation: '$\dim\ker T=0$, so the range has dimension 3, the matrix has 3 pivots and its columns are independent. (d) is the definition. (c) is impossible, since $3<5$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Let $T$ be the rotation by 40° counterclockwise and $S$ the rotation by 25° clockwise. $S\circ S\circ T$ is a rotation by how many degrees counterclockwise? (Give a negative number for clockwise.)'
+answer: -10
+unit: "°"
+tolerance: 0.01
+hint: "Angles add."
+explanation: '$40-25-25=-10$, so it is a rotation by 10° clockwise. In the plane, rotations about the origin commute, so the order doesn''t matter here.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'If $A$ is the matrix of a projection onto a line in $\mathbb R^2$, then $A^2=A$.'
+answer: true
+hint: "What does projecting a second time do?"
+explanation: 'True. After one projection the vector is on the line, and the projection fixes vectors on the line. In symbols with a unit vector $\mathbf u$: $(\mathbf u\mathbf u^{\mathsf T})(\mathbf u\mathbf u^{\mathsf T})=\mathbf u(\mathbf u^{\mathsf T}\mathbf u)\mathbf u^{\mathsf T}=\mathbf u\mathbf u^{\mathsf T}$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the $(1,1)$ entry of the matrix that projects $\mathbb R^3$ onto the plane $x+2y+2z=0$. Give 3 decimal places.'
+answer: 0.889
+tolerance: 0.003
+hint: "$I-\\dfrac{\\mathbf n\\mathbf n^{\\mathsf T}}{\\mathbf n\\cdot\\mathbf n}$."
+explanation: '$\mathbf n=(1,2,2)$ and $\mathbf n\cdot\mathbf n=9$. The entry is $1-\frac19=\frac89\approx0.889$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'First rotate by 90° counterclockwise, then shear with $\begin{bmatrix}1&3\\0&1\end{bmatrix}$. Where does $(2,1)$ go? Enter the $x$-coordinate.'
+answer: 5
+tolerance: 0.001
+hint: "Do the steps one at a time."
+explanation: 'Rotation: $(2,1)\to(-1,2)$. Shear: $x\to-1+3(2)=5$, $y\to2$. The other order would give $(2,1)\to(5,1)\to(-1,5)$.'
+```
+
+```mcf-question
+id: c2
+type: ordering
+prompt: 'Order the proof: if $T$ is linear with $\ker T=\{\mathbf0\}$ and $\mathbf v_1,\mathbf v_2$ are independent, then $T(\mathbf v_1),T(\mathbf v_2)$ are independent.'
+items:
+  - {id: lin, text: 'By linearity, $T(c_1\mathbf v_1+c_2\mathbf v_2)=\mathbf0$.'}
+  - {id: sup, text: 'Suppose $c_1T(\mathbf v_1)+c_2T(\mathbf v_2)=\mathbf0$.'}
+  - {id: end, text: 'By independence of $\mathbf v_1,\mathbf v_2$, $c_1=c_2=0$.'}
+  - {id: ker, text: 'So $c_1\mathbf v_1+c_2\mathbf v_2$ is in $\ker T=\{\mathbf0\}$, that is, it equals $\mathbf0$.'}
+answer: [sup, lin, ker, end]
+scoring: partial
+hint: "Start from a zero combination of the images."
+explanation: 'Zero combination of the images; pull $T$ out by linearity; use the kernel; use independence.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: '$T:\mathbb R^6\to\mathbb R^4$ is linear and onto. What is $\dim\ker T$?'
+options:
+  - {id: a, text: '$4$', feedback: 'That is the dimension of the range.'}
+  - {id: b, text: '$2$', feedback: 'Right.'}
+  - {id: c, text: '$0$', feedback: 'That would be one-to-one, which is impossible from $\mathbb R^6$ to $\mathbb R^4$.'}
+  - {id: d, text: '$6$', feedback: 'Then every vector would go to $\mathbf0$.'}
+answer: b
+hint: "Onto fixes the dimension of the range."
+explanation: 'The range is $\mathbb R^4$, so $\dim\ker T=6-4=2$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $S\circ T$ is one-to-one, where $T:\mathbb R^n\to\mathbb R^m$ and $S:\mathbb R^m\to\mathbb R^p$ are linear, then $T$ is one-to-one.'
+answer: true
+hint: "Suppose $T(\\mathbf x)=\\mathbf0$."
+explanation: 'True. If $T(\mathbf x)=\mathbf0$, then $S(T(\mathbf x))=S(\mathbf0)=\mathbf0$, so $\mathbf x=\mathbf0$ because $S\circ T$ is one-to-one. Information lost by $T$ can''t be recovered by $S$. Note that $S$ need not be one-to-one.'
+```
+
+:::mcf-end

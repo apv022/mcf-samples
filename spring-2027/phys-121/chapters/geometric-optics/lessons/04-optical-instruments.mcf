@@ -1,0 +1,285 @@
+---
+id: optical-instruments
+title: 'Two-lens systems, the eye and optical instruments'
+description: 'Chaining lenses, correcting vision, angular magnification, the magnifier, microscope and telescope.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: chain-lenses
+    statement: 'Analyse a system of two lenses by using the first image as the second object.'
+  - id: instruments
+    statement: 'Calculate corrective lens power and the angular magnification of simple instruments.'
+completion:
+  all:
+    - activity: optical-instruments-notes
+      requirement: viewed
+    - activity: optical-instruments-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: optical-instruments-notes
+title: 'Combining lenses'
+:::
+
+# Two-lens systems, the eye and optical instruments
+
+One lens gives you a magnifier. Two lenses give you a microscope that shows cells or a telescope that shows the moons of Jupiter. Only one new idea is needed: *the image made by the first lens is the object for the second.*
+
+## The chain rule for lenses
+
+![Two lenses on one axis. The object's image from lens 1 lies between the lenses and serves as the object for lens 2. Distances d_o1, d_i1, d_o2 and d_i2 are marked.](asset:two-lens-system)
+
+For lenses separated by $L$:
+
+1. Find $d_{i1}$ from lens 1, ignoring lens 2.
+2. Set $d_{o2}=L-d_{i1}$.
+3. Find $d_{i2}$ from lens 2.
+4. Multiply: $m=m_1m_2$.
+
+Step 2 takes care of every case by itself. If image 1 would form beyond lens 2, then $d_{o2}$ comes out negative: a virtual object. The light is already converging when it reaches lens 2. Put the negative number into the lens equation and carry on.
+
+## Example 1: a two-lens system
+
+*Lens 1 ($f_1=+10.0$ cm) and lens 2 ($f_2=+8.00$ cm) are 42.0 cm apart. An object is 15.0 cm in front of lens 1. Find the final image.*
+
+**Solve.** Lens 1: $1/d_{i1}=1/10.0-1/15.0$, so $d_{i1}=30.0$ cm. Then $d_{o2}=42.0-30.0=12.0$ cm and
+
+$$
+\frac1{d_{i2}}=\frac1{8.00}-\frac1{12.0}\ \Rightarrow\ d_{i2}=+24.0\ \mathrm{cm}.
+$$
+
+Magnification: $m_1=-30.0/15.0=-2.00$, $m_2=-24.0/12.0=-2.00$, so $m=+4.00$. The final image is real, upright, four times larger, 24.0 cm beyond lens 2.
+
+**Check.** Two real images in a row invert twice, so upright is right.
+
+## The eye
+
+The eye is a camera with a fixed image distance of about 2 cm and a lens whose focal length changes (**accommodation**). The closest point you can focus on is your **near point** $N$, taken as 25 cm for a normal adult eye. The farthest is the **far point**, normally infinity.
+
+- **Short-sighted** (myopic) eyes focus parallel light in front of the retina. The far point is close. A diverging lens corrects this.
+- **Long-sighted** (hyperopic) eyes have a near point too far away. A converging lens corrects this.
+
+![Above, parallel rays focus in front of the retina of a short-sighted eye. Below, a diverging lens in front of the eye spreads the rays so they focus on the retina.](asset:eye-correction)
+
+The job of a corrective lens is to take the object you want to see and place its *virtual image* at a distance your eye can manage.
+
+**Example 2.** *A student can't see clearly beyond 80 cm. Another can't read closer than 60 cm. Find the contact lens each needs.*
+
+Student 1: distant objects ($d_o=\infty$) must have an image at the far point, $d_i=-0.80$ m. So $P=1/f=0+1/(-0.80)=-1.25$ D.
+
+Student 2: a book at 25 cm must have an image at 60 cm: $P=\dfrac1{0.25}+\dfrac1{-0.60}=4.00-1.67=+2.33$ D.
+
+**Check.** Diverging for short sight, converging for long sight. The virtual images are on the same side as the objects, hence the negative $d_i$.
+
+## Angular size is what counts
+
+Your eye judges size by the **angle** an object covers. The largest useful angle for an object of height $h$ without help is with the object at the near point: $\theta_0\approx h/N$. The **angular magnification** of an instrument is $M=\theta/\theta_0$.
+
+**Magnifier.** Put the object at the focal point of a converging lens. Parallel light comes out, your eye relaxes, and the angle is $\theta\approx h/f$. So
+
+$$
+M=\frac{N}{f}=\frac{25\ \mathrm{cm}}{f}.
+$$
+
+A 5.0 cm lens gives $M=5$. Bringing the image in to the near point instead gives slightly more, $M=N/f+1$, at the cost of eye strain.
+
+**Compound microscope.** The objective, with short focal length $f_{ob}$, forms a real enlarged image near the focal point of the eyepiece, which then acts as a magnifier. If $\ell$ is the distance from the objective's far focal point to the image (the tube length, often 16 cm), the first stage gives $m_{ob}\approx-\ell/f_{ob}$, and
+
+$$
+M\approx-\frac{\ell}{f_{ob}}\cdot\frac{25\ \mathrm{cm}}{f_e}.
+$$
+
+**Refracting telescope.** A star is far away, so its light is parallel and focuses at $f_o$. The eyepiece is placed so that this point is also its focal point; the lens separation is then $f_o+f_e$.
+
+![Telescope. The objective focuses parallel rays from a star to a point one focal length away. The eyepiece, one of its own focal lengths beyond that point, sends out parallel rays at a larger angle.](asset:refracting-telescope)
+
+Light arriving at a small angle $\theta_0$ forms an image of height $f_o\theta_0$, and the eyepiece shows it at angle $f_o\theta_0/f_e$. So
+
+$$
+M=-\frac{f_o}{f_e},
+$$
+
+with the minus sign for an inverted view. Compare the two instruments: a microscope wants a *short* objective focal length, a telescope a *long* one.
+
+## Common mistakes
+
+- **Using $L$ as the second object distance.** It's $L-d_{i1}$.
+- **Adding magnifications.** They multiply.
+- **Writing a corrective lens problem with $d_i$ positive.** The image must be virtual, on the object's side.
+- **Confusing $m$ with $M$.** A telescope makes the Moon's image far *smaller* than the Moon ($m\ll1$). It works because the angle is larger.
+
+## Recap
+
+$d_{o2}=L-d_{i1}$, $m=m_1m_2$. Vision: put a virtual image where the eye can focus. $M_\text{magnifier}=25\ \mathrm{cm}/f$, $M_\text{microscope}\approx-(\ell/f_{ob})(25\ \mathrm{cm}/f_e)$, $M_\text{telescope}=-f_o/f_e$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: optical-instruments-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A short-sighted person has a far point of 50.0 cm. What contact lens power, in dioptres, lets them see distant objects clearly?'
+answer: -2.00
+unit: 'D'
+tolerance:
+  relative: 0.02
+hint: 'Object at infinity, virtual image at the far point.'
+explanation: '$P=1/d_o+1/d_i=0+1/(-0.500)=-2.00$ D, a diverging lens.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the angular magnification of a magnifier with $f=4.00$ cm used with a relaxed eye? Use a near point of 25.0 cm.'
+answer: 6.25
+tolerance:
+  relative: 0.02
+hint: '$M=N/f$.'
+explanation: '$M=25.0/4.00=6.25$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A telescope has an objective of focal length 1.20 m and an eyepiece of focal length 15.0 mm. What is the size (absolute value) of its angular magnification?'
+answer: 80
+tolerance:
+  relative: 0.02
+hint: 'Put both focal lengths in the same unit.'
+explanation: '$\lvert M\rvert=f_o/f_e=1200/15.0=80$. The tube is about $1.20+0.015=1.215$ m long.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'An object is 30.0 cm in front of lens 1 ($f_1=+20.0$ cm). Lens 2 ($f_2=-15.0$ cm) is 50.0 cm beyond lens 1. Find $d_{i2}$ in cm, with its sign.'
+answer: 30.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$d_{i1}=60.0$ cm. What is $50.0-60.0$?'
+explanation: '$1/d_{i1}=1/20.0-1/30.0$, so $d_{i1}=60.0$ cm. $d_{o2}=50.0-60.0=-10.0$ cm, a virtual object. $1/d_{i2}=1/(-15.0)-1/(-10.0)=-0.06667+0.1000=+0.03333$, so $d_{i2}=+30.0$ cm. The lens only weakens the convergence, and the light still comes to a real focus.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'To increase the angular magnification of a telescope without changing the eyepiece, you should use an objective with'
+options:
+  - id: a
+    text: 'a higher index of refraction and the same focal length.'
+    feedback: 'Only the focal length appears in $M$.'
+  - id: b
+    text: 'a shorter focal length.'
+    feedback: 'That is right for a microscope objective, not for a telescope.'
+  - id: c
+    text: 'a longer focal length.'
+    feedback: 'Correct: $\lvert M\rvert=f_o/f_e$.'
+  - id: d
+    text: 'a larger diameter.'
+    feedback: 'That gathers more light and resolves finer detail, but it doesn''t change $f_o/f_e$.'
+answer: c
+hint: 'Look at $M=-f_o/f_e$.'
+explanation: 'The first image has height $f_o\theta_0$, so a longer $f_o$ makes a bigger image for the eyepiece to examine.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A microscope has an objective with $f_{ob}=5.00$ mm, a tube length of 16.0 cm and an eyepiece with $f_e=5.00$ cm. Find the size of its overall magnification with a 25.0 cm near point.'
+answer: 160
+tolerance:
+  relative: 0.02
+hint: 'Multiply the objective''s $\ell/f_{ob}$ by the eyepiece''s $25/f_e$.'
+explanation: '$\lvert M\rvert=(160\ \mathrm{mm}/5.00\ \mathrm{mm})(25.0/5.00)=32.0\times5.00=160$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: optical-instruments-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A long-sighted person''s near point is 47.0 cm. What contact lens power, in dioptres, lets them read at 25.0 cm?'
+answer: 1.87
+unit: 'D'
+tolerance:
+  relative: 0.02
+hint: 'The virtual image of the page must form at their near point.'
+explanation: '$P=1/0.250+1/(-0.470)=4.000-2.128=+1.87$ D.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Lens 1 ($f_1=12.0$ cm) and lens 2 ($f_2=4.00$ cm) are 48.0 cm apart. An object is 18.0 cm in front of lens 1. How far beyond lens 2 is the final image, in cm?'
+answer: 6.00
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'First image, then subtract from the separation.'
+explanation: '$1/d_{i1}=1/12.0-1/18.0$ gives $d_{i1}=36.0$ cm. $d_{o2}=48.0-36.0=12.0$ cm. $1/d_{i2}=1/4.00-1/12.0=0.1667$, so $d_{i2}=6.00$ cm.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'For the system in the previous question, what is the overall magnification?'
+options:
+  - id: a
+    text: '$+0.33$'
+    feedback: 'You divided the final image distance by the first object distance and skipped the middle stage.'
+  - id: b
+    text: '$-1.0$'
+    feedback: 'Two inversions give an upright image, so the sign is positive.'
+  - id: c
+    text: '$+1.0$'
+    feedback: 'Correct: $m_1=-2.0$ and $m_2=-0.50$.'
+  - id: d
+    text: '$-2.5$'
+    feedback: 'You added the two magnifications. They multiply.'
+answer: c
+hint: '$m=m_1m_2$ with $m=-d_i/d_o$ at each stage.'
+explanation: '$m_1=-36.0/18.0=-2.00$ and $m_2=-6.00/12.0=-0.500$, so $m=+1.0$: upright and the same size as the object.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A telescope with angular magnification of size 35.0 has an eyepiece with $f_e=1.50$ cm. How far apart are the lenses when a star is viewed with a relaxed eye, in cm?'
+answer: 54.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'The two focal points coincide between the lenses.'
+explanation: '$f_o=35.0(1.50)=52.5$ cm, so the separation is $f_o+f_e=52.5+1.50=54.0$ cm.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'A diverging lens corrects short sight because it'
+options:
+  - id: a
+    text: 'magnifies the object so that it''s easier to see.'
+    feedback: 'Its images are reduced, not enlarged. Blur is the problem, not size.'
+  - id: b
+    text: 'forms a virtual image of distant objects at the far point, where the eye can focus.'
+    feedback: 'Correct.'
+  - id: c
+    text: 'moves the retina''s image back by making the light converge more.'
+    feedback: 'A diverging lens makes light converge *less*. The eye''s own lens is already too strong.'
+  - id: d
+    text: 'forms a real image on the retina by itself.'
+    feedback: 'A diverging lens can''t form a real image of a real object.'
+answer: b
+hint: 'Where does a diverging lens put the image of a very distant object?'
+explanation: 'Parallel light through a lens of focal length $f=-(\text{far point distance})$ appears to come from the far point. The eye can focus on that, so the distant scene is sharp.'
+```
+
+:::mcf-end

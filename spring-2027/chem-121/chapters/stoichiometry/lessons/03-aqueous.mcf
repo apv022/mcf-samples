@@ -1,0 +1,465 @@
+---
+id: aqueous-reactions
+title: "\"Reactions in water: precipitation, acids and net ionic equations\""
+estimated_duration: PT60M
+learning_outcomes:
+  - id: net-ionic
+    statement: "Write molecular, complete ionic and net ionic equations."
+  - id: predict
+    statement: "Predict precipitates, neutralisations and gas formation from solubility rules."
+completion:
+  all:
+    - activity: aqueous-reactions-notes
+      requirement: viewed
+    - activity: aqueous-reactions-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: aqueous-reactions-notes
+title: "What actually happens in the beaker"
+:::
+
+# What actually happens in the beaker
+
+Mix clear solutions of silver nitrate and sodium chloride: white solid. Mix silver nitrate with potassium chloride: the same white solid. Mix sodium nitrate with potassium chloride: nothing. The first two are one reaction, and the third is none. Writing equations with *ions* shows why.
+
+## What is dissolved?
+
+A **strong electrolyte** is present in water entirely as ions, a **weak electrolyte** mostly as molecules with a few ions, a **nonelectrolyte** only as molecules.
+
+| Class | Which substances | Write in ionic equations as |
+|---|---|---|
+| Strong electrolyte | soluble ionic compounds; strong acids HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄ (first H); strong bases: hydroxides of group 1, Ca, Sr, Ba | separate ions |
+| Weak electrolyte | weak acids (HF, CH₃COOH, H₂CO₃, H₃PO₄), ammonia | whole molecules |
+| Nonelectrolyte | sugars, alcohols, most molecular compounds | whole molecules |
+
+"Strong" describes the fraction that ionises, not the concentration or the danger. 0.001 mol/L HCl is a dilute solution of a strong acid.
+
+When a salt dissolves, water molecules surround each ion: oxygen ends point to cations, hydrogen ends to anions. If this pull repays the energy that holds the crystal together, the salt may dissolve.
+
+## Solubility rules (water, 25 °C)
+
+Take them in order. An earlier rule beats a later one.
+
+1. Salts of group 1 ions and $\text{NH}_4^+$ are soluble.
+2. Nitrates, acetates and perchlorates are soluble.
+3. Chlorides, bromides and iodides are soluble, except with $\text{Ag}^+$, $\text{Pb}^{2+}$ and $\text{Hg}_2^{2+}$.
+4. Sulfates are soluble, except with $\text{Ba}^{2+}$, $\text{Sr}^{2+}$, $\text{Pb}^{2+}$ (and $\text{Ca}^{2+}$, only slightly soluble).
+5. Hydroxides are insoluble, except with group 1 and $\text{Ba}^{2+}$, $\text{Sr}^{2+}$, (slightly) $\text{Ca}^{2+}$.
+6. Carbonates, phosphates and sulfides are insoluble, except with group 1 and $\text{NH}_4^+$.
+
+"Insoluble" is shorthand for "so little dissolves that we ignore it here". How much really dissolves is a CHEM 122 question.
+
+## Three equations for one reaction
+
+**Molecular:** $\text{Pb(NO}_3)_2(aq)+2\text{KI}(aq)\rightarrow\text{PbI}_2(s)+2\text{KNO}_3(aq)$
+
+**Complete ionic:** strong electrolytes split.
+
+$$
+\text{Pb}^{2+}+2\text{NO}_3^-+2\text{K}^++2\text{I}^-\rightarrow\text{PbI}_2(s)+2\text{K}^++2\text{NO}_3^-
+$$
+
+**Net ionic:** cancel what appears unchanged on both sides (the **spectator ions**).
+
+$$
+\text{Pb}^{2+}(aq)+2\text{I}^-(aq)\rightarrow\text{PbI}_2(s)
+$$
+
+Check two things: atoms balance *and* total charge balances. If everything cancels, no reaction occurred.
+
+## Kinds of driving force
+
+Exchange reactions go forward when they remove ions from solution:
+
+- **Precipitation:** an insoluble solid forms.
+- **Neutralisation:** strong acid with strong base always gives $\text{H}^+(aq)+\text{OH}^-(aq)\rightarrow\text{H}_2\text{O}(l)$, whatever the salt.
+- **Gas formation:** acids act on carbonates ($\text{CO}_3^{2-}+2\text{H}^+\rightarrow\text{H}_2\text{O}+\text{CO}_2$), sulfides ($\rightarrow\text{H}_2\text{S}$) and sulfites ($\rightarrow\text{SO}_2$), and strong bases act on ammonium ($\rightarrow\text{NH}_3$).
+
+A Brønsted **acid** donates $\text{H}^+$, a **base** accepts it. In water the proton is attached to water molecules, and $\text{H}^+(aq)$ and $\text{H}_3\text{O}^+(aq)$ are two notations for the same thing.
+
+## Worked example 1: predicting a precipitate
+
+*Solutions of ammonium phosphate and calcium chloride are mixed. Write the net ionic equation.*
+
+**Ions present:** $\text{NH}_4^+$, $\text{PO}_4^{3-}$, $\text{Ca}^{2+}$, $\text{Cl}^-$.
+
+**New pairs:** $\text{NH}_4\text{Cl}$ is soluble (rule 1). Calcium phosphate is insoluble (rule 6).
+
+**Formula from charges:** $\text{Ca}_3(\text{PO}_4)_2$.
+
+$$
+3\text{Ca}^{2+}(aq)+2\text{PO}_4^{3-}(aq)\rightarrow\text{Ca}_3(\text{PO}_4)_2(s)
+$$
+
+**Check.** Charge on the left: $+6-6 = 0$. Right: 0.
+
+## Worked example 2: a weak acid and a mixed driving force
+
+*Barium hydroxide solution is added to dilute sulfuric acid. What is the net ionic equation? What does the electrical conductivity do?*
+
+Both products leave the solution as ions: $\text{BaSO}_4$ is insoluble (rule 4) and water is a molecule.
+
+$$
+\text{Ba}^{2+}+2\text{OH}^-+\text{H}^++\text{HSO}_4^-\rightarrow\text{BaSO}_4(s)+2\text{H}_2\text{O}(l)
+$$
+
+(With $\text{SO}_4^{2-}+2\text{H}^+$ on the left, the equation is equally accepted at this level.) No spectator ions are left, so conductivity falls almost to zero at the equivalence point and rises again when extra base is added. That is a way to follow a titration without an indicator.
+
+*Compare:* acetic acid with sodium hydroxide gives
+
+$$
+\text{CH}_3\text{COOH}(aq)+\text{OH}^-(aq)\rightarrow\text{CH}_3\text{COO}^-(aq)+\text{H}_2\text{O}(l)
+$$
+
+The acid stays whole on the left because it is weak: before the reaction it is mostly molecules.
+
+## Common mistakes
+
+- Splitting solids, gases, water or weak acids into ions.
+- Splitting polyatomic ions: $\text{NO}_3^-$ never becomes N and O.
+- Keeping subscripts from the reactants. $\text{CaCl}_2$ gives $\text{Ca}^{2+}+2\text{Cl}^-$, not $\text{Cl}_2^{2-}$.
+- Net ionic equations with unbalanced charge.
+
+## Recap
+
+Split only strong electrolytes, cancel spectators, balance atoms and charge. Precipitates, water, weak electrolytes and gases drive the reaction.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: aqueous-reactions-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: e1
+type: multiple_select
+prompt: |-
+  Which substances should be written as separate ions in an ionic equation for an aqueous solution?
+options:
+  - id: a
+    text: |-
+      $\text{CH}_3\text{OH}$
+    feedback: |-
+      A nonelectrolyte.
+  - id: b
+    text: |-
+      $\text{HNO}_3$
+    feedback: |-
+      A strong acid.
+  - id: c
+    text: |-
+      $\text{Ba(OH)}_2$
+    feedback: |-
+      A strong base.
+  - id: d
+    text: |-
+      $\text{HF}$
+    feedback: |-
+      A weak acid: mostly molecules.
+  - id: e
+    text: |-
+      $\text{Na}_3\text{PO}_4$
+    feedback: |-
+      Soluble, rule 1.
+  - id: f
+    text: |-
+      $\text{AgBr}$
+    feedback: |-
+      An insoluble solid.
+answer: [b, c, e]
+scoring: partial
+hint: |-
+  Strong acids, strong bases and soluble salts.
+explanation: |-
+  Only strong electrolytes are split. HF is weak, methanol does not ionise and AgBr stays solid.
+```
+
+```mcf-question
+id: e2
+type: multiple_choice
+prompt: |-
+  Which pair of solutions gives a precipitate when mixed?
+options:
+  - id: a
+    text: |-
+      $\text{NH}_4\text{Cl}$ and $\text{KNO}_3$
+    feedback: |-
+      All combinations are soluble.
+  - id: b
+    text: |-
+      $\text{Na}_2\text{SO}_4$ and $\text{MgCl}_2$
+    feedback: |-
+      $\text{MgSO}_4$ is soluble.
+  - id: c
+    text: |-
+      $\text{BaCl}_2$ and $\text{NaNO}_3$
+    feedback: |-
+      Barium nitrate and sodium chloride are soluble.
+  - id: d
+    text: |-
+      $\text{Na}_2\text{CO}_3$ and $\text{Ca(NO}_3)_2$
+    feedback: |-
+      $\text{CaCO}_3$ is insoluble, rule 6.
+answer: d
+hint: |-
+  Exchange partners and test the two new salts.
+explanation: |-
+  $\text{Ca}^{2+}+\text{CO}_3^{2-}\rightarrow\text{CaCO}_3(s)$. In every other case both possible salts are soluble.
+```
+
+```mcf-question
+id: e3
+type: multiple_choice
+prompt: |-
+  What is the net ionic equation for hydrochloric acid with aqueous ammonia?
+options:
+  - id: a
+    text: |-
+      $\text{H}^++\text{Cl}^-+\text{NH}_3\rightarrow\text{NH}_4\text{Cl}$
+    feedback: |-
+      Chloride is a spectator and the salt is soluble.
+  - id: b
+    text: |-
+      $\text{HCl}+\text{NH}_3\rightarrow\text{NH}_4\text{Cl}$
+    feedback: |-
+      That is the molecular equation. HCl and $\text{NH}_4\text{Cl}$ are strong electrolytes.
+  - id: c
+    text: |-
+      $\text{H}^++\text{OH}^-\rightarrow\text{H}_2\text{O}$
+    feedback: |-
+      Very little $\text{OH}^-$ is present in aqueous ammonia.
+  - id: d
+    text: |-
+      $\text{H}^++\text{NH}_3\rightarrow\text{NH}_4^+$
+    feedback: |-
+      Ammonia is weak and stays as a molecule.
+answer: d
+hint: |-
+  Which species is a weak electrolyte?
+explanation: |-
+  $\text{Cl}^-$ appears on both sides and cancels. Ammonia is written as $\text{NH}_3$ since most of it is not ionised.
+```
+
+```mcf-question
+id: e4
+type: numeric
+prompt: |-
+  Balance the net ionic equation $\text{Fe}^{3+}(aq)+x\,\text{OH}^-(aq)\rightarrow\text{Fe(OH)}_3(s)$. What is $x$?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  Charge must balance as well as atoms.
+explanation: |-
+  Three hydroxide ions supply $-3$ to cancel $+3$ and give the three OH groups of the solid. $x = 3$.
+```
+
+```mcf-question
+id: e5
+type: matching
+prompt: |-
+  Match each mixture with what you see.
+premises:
+  - id: p1
+    text: |-
+      $\text{K}_2\text{CO}_3(aq)$ + $\text{HCl}(aq)$
+  - id: p2
+    text: |-
+      $\text{AgNO}_3(aq)$ + $\text{NaBr}(aq)$
+  - id: p3
+    text: |-
+      $\text{NaOH}(aq)$ + $\text{HCl}(aq)$
+  - id: p4
+    text: |-
+      $\text{NaCl}(aq)$ + $\text{KNO}_3(aq)$
+responses:
+  - id: r1
+    text: |-
+      Bubbles of a colourless, odourless gas
+  - id: r2
+    text: |-
+      No change at all
+  - id: r3
+    text: |-
+      Warm, clear solution, no solid and no gas
+  - id: r4
+    text: |-
+      A pale solid forms
+answer:
+  p1: r1
+  p2: r4
+  p3: r3
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: |-
+  Carbonate with acid gives CO₂. Halides with silver give solids.
+explanation: |-
+  Carbonate and acid release CO₂. $\text{Ag}^+$ and $\text{Br}^-$ give $\text{AgBr}(s)$. Neutralisation releases heat but the salt is soluble. In the last case all ions are spectators.
+```
+
+```mcf-question
+id: e6
+type: multiple_choice
+prompt: |-
+  A solution contains one of $\text{Ag}^+$, $\text{Ba}^{2+}$, $\text{Cu}^{2+}$. It gives no solid with NaCl but a white solid with $\text{Na}_2\text{SO}_4$. Which ion is it?
+options:
+  - id: a
+    text: |-
+      $\text{Ba}^{2+}$
+    feedback: |-
+      Barium chloride is soluble and barium sulfate is not.
+  - id: b
+    text: |-
+      $\text{Cu}^{2+}$
+    feedback: |-
+      Copper(II) chloride and sulfate are both soluble, and the solution would be blue.
+  - id: c
+    text: |-
+      It cannot be decided
+    feedback: |-
+      Each ion gives a different pattern.
+  - id: d
+    text: |-
+      $\text{Ag}^+$
+    feedback: |-
+      It would form AgCl with the first reagent.
+answer: a
+hint: |-
+  Apply rules 3 and 4 to every ion.
+explanation: |-
+  Rule 3 excludes silver and rule 4 excludes copper. Only barium fits both observations.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: aqueous-reactions-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: k1
+type: multiple_choice
+prompt: |-
+  What is the net ionic equation when solutions of $\text{Pb(NO}_3)_2$ and $\text{Na}_2\text{SO}_4$ are mixed?
+options:
+  - id: a
+    text: |-
+      $\text{Pb}^{2+}+2\text{NO}_3^-+2\text{Na}^++\text{SO}_4^{2-}\rightarrow\text{PbSO}_4(s)+2\text{Na}^++2\text{NO}_3^-$
+    feedback: |-
+      That is the complete ionic equation: spectators have not been cancelled.
+  - id: b
+    text: |-
+      $\text{Na}^++\text{NO}_3^-\rightarrow\text{NaNO}_3(s)$
+    feedback: |-
+      Sodium nitrate is soluble.
+  - id: c
+    text: |-
+      No reaction
+    feedback: |-
+      Lead(II) sulfate is insoluble.
+  - id: d
+    text: |-
+      $\text{Pb}^{2+}+\text{SO}_4^{2-}\rightarrow\text{PbSO}_4(s)$
+    feedback: |-
+      Lead is an exception in rule 4.
+answer: d
+hint: |-
+  Find the insoluble product, then cancel spectators.
+explanation: |-
+  Sodium and nitrate ions are spectators. What remains is the formation of $\text{PbSO}_4$.
+```
+
+```mcf-question
+id: k2
+type: multiple_select
+prompt: |-
+  Which ions stay in solution as spectators when excess $\text{Ba(NO}_3)_2$ solution is added to $\text{K}_2\text{SO}_4$ solution?
+options:
+  - id: a
+    text: |-
+      $\text{K}^+$
+    feedback: |-
+      Always soluble.
+  - id: b
+    text: |-
+      $\text{SO}_4^{2-}$
+    feedback: |-
+      It is removed as $\text{BaSO}_4$.
+  - id: c
+    text: |-
+      $\text{NO}_3^-$
+    feedback: |-
+      Always soluble.
+  - id: d
+    text: |-
+      $\text{Ba}^{2+}$
+    feedback: |-
+      Some is left over because it is in excess, but it takes part in the reaction, so it is not a spectator.
+answer: [a, c]
+scoring: partial
+hint: |-
+  A spectator is unchanged in the equation.
+explanation: |-
+  $\text{Ba}^{2+}+\text{SO}_4^{2-}\rightarrow\text{BaSO}_4(s)$. Potassium and nitrate do not appear in it.
+```
+
+```mcf-question
+id: k3
+type: multiple_choice
+prompt: |-
+  Why is $\text{CH}_3\text{COOH}$ not split into ions in a net ionic equation, although it is an acid?
+options:
+  - id: a
+    text: |-
+      Only a small fraction of its molecules is ionised in solution
+    feedback: |-
+      It is a weak acid.
+  - id: b
+    text: |-
+      It is insoluble in water
+    feedback: |-
+      It mixes with water in all proportions.
+  - id: c
+    text: |-
+      It contains carbon
+    feedback: |-
+      Many carbon-containing salts ionise completely.
+  - id: d
+    text: |-
+      Its solutions are always dilute
+    feedback: |-
+      Weak refers to the fraction ionised, not to the concentration.
+answer: a
+hint: |-
+  Strong or weak, not concentrated or dilute.
+explanation: |-
+  We write the form in which most of the substance is present. For acetic acid that is the molecule.
+```
+
+```mcf-question
+id: k4
+type: numeric
+prompt: |-
+  In the balanced net ionic equation for solid magnesium hydroxide dissolving in hydrochloric acid, how many $\text{H}^+$ ions react with one formula unit of $\text{Mg(OH)}_2$?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  Each hydroxide needs one $\text{H}^+$.
+explanation: |-
+  $\text{Mg(OH)}_2(s)+2\text{H}^+(aq)\rightarrow\text{Mg}^{2+}(aq)+2\text{H}_2\text{O}(l)$. Chloride is a spectator, and the insoluble hydroxide is written whole. The coefficient is 2.
+```
+
+:::mcf-end

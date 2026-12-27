@@ -1,0 +1,367 @@
+---
+id: mo-diatomics
+title: "\"Molecular orbitals of diatomic molecules\""
+estimated_duration: PT75M
+learning_outcomes:
+  - id: mo-build
+    statement: "Fill MO diagrams of period 1 and 2 diatomics and calculate the bond order."
+  - id: mo-use
+    statement: "Predict magnetism and compare bond strength from an MO diagram."
+completion:
+  all:
+    - activity: mo-diatomics-notes
+      requirement: viewed
+    - activity: mo-diatomics-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: mo-diatomics-notes
+title: "Oxygen sticks to a magnet"
+:::
+
+# Oxygen sticks to a magnet
+
+Pour liquid oxygen between the poles of a strong magnet and it stays there, bridging the gap. So $\text{O}_2$ has unpaired electrons. But the Lewis structure O=O pairs all twelve. No rearrangement of dots repairs this. We need a model in which electrons belong to the entire molecule.
+
+## Combining waves
+
+When two atoms approach, their orbitals can be added in two ways:
+
+- **in phase:** the waves reinforce between the nuclei. More electron density there, lower energy: a **bonding** orbital, σ or π.
+- **out of phase:** the waves cancel between the nuclei. There is a node, less density, higher energy: an **antibonding** orbital, σ* or π*.
+
+Two atomic orbitals always give two **molecular orbitals** (MOs). The number is conserved. Antibonding orbitals are raised a little more than bonding ones are lowered.
+
+MOs are filled like atomic orbitals: lowest first, two per orbital (Pauli), singly in orbitals of the same energy (Hund). Then
+
+$$
+\text{bond order} = \tfrac12(\text{electrons in bonding MOs}-\text{electrons in antibonding MOs})
+$$
+
+![MO diagrams. H2 has two electrons in sigma 1s, bond order 1. He2 has two in sigma and two in sigma star, bond order 0](asset:mo-h2)
+
+$\text{He}_2$: the antibonding pair cancels the bonding one. No bond, and helium is in fact a gas of single atoms. $\text{He}_2^+$, with three electrons, has bond order ½ and has been observed.
+
+## Period 2
+
+Each atom has one 2s and three 2p. The 2s orbitals give $\sigma_{2s}$ and $\sigma^*_{2s}$. Of the 2p, one pair points along the axis ($\sigma_{2p}$, $\sigma^*_{2p}$), the other two pairs are parallel to each other and give *two* π and *two* π*.
+
+For **O₂, F₂ (and Ne₂)** the order is
+
+$$
+\sigma_{2s}<\sigma^*_{2s}<\sigma_{2p}<\pi_{2p}<\pi^*_{2p}<\sigma^*_{2p}
+$$
+
+For **Li₂ to N₂** the $\sigma_{2p}$ lies *above* the $\pi_{2p}$:
+
+$$
+\sigma_{2s}<\sigma^*_{2s}<\pi_{2p}<\sigma_{2p}<\pi^*_{2p}<\sigma^*_{2p}
+$$
+
+The reason is **s-p mixing**. In the lighter atoms 2s and 2p are close in energy. The $\sigma_{2s}$ and $\sigma_{2p}$ orbitals have the same symmetry, so they influence each other, and $\sigma_{2p}$ is pushed up. In O and F the 2s lies too far below for that.
+
+![MO diagram of N2. All six 2p electrons are in the two pi and the sigma 2p bonding orbitals. Bond order 3](asset:mo-n2)
+
+![MO diagram of O2. The last two electrons are in the two pi star orbitals, one in each. Bond order 2](asset:mo-o2)
+
+There is the answer to the magnet: the last two electrons of O₂ enter two $\pi^*$ orbitals of equal energy, one each, with parallel spins. Bond order $\tfrac12(8-4) = 2$ as in the Lewis structure, *and* two unpaired electrons.
+
+| | B₂ | C₂ | N₂ | O₂ | F₂ |
+|---|---|---|---|---|---|
+| valence electrons | 6 | 8 | 10 | 12 | 14 |
+| bond order | 1 | 2 | 3 | 2 | 1 |
+| unpaired | 2 | 0 | 0 | 2 | 0 |
+| length / pm | 159 | 124 | 110 | 121 | 142 |
+| bond energy / kJ mol⁻¹ | 290 | 600 | 946 | 498 | 160 |
+
+B₂ is an experimental proof of the order: it is paramagnetic, which works only if π lies below σ.
+
+## Worked example 1: a family of oxygen species
+
+*Compare $\text{O}_2^+$, $\text{O}_2$, $\text{O}_2^-$ and $\text{O}_2^{2-}$: bond order, magnetism, relative length.*
+
+Only the number of $\pi^*$ electrons changes:
+
+| | $\pi^*$ electrons | bond order | unpaired |
+|---|---|---|---|
+| $\text{O}_2^+$ | 1 | 2.5 | 1 |
+| $\text{O}_2$ | 2 | 2 | 2 |
+| $\text{O}_2^-$ | 3 | 1.5 | 1 |
+| $\text{O}_2^{2-}$ | 4 | 1 | 0 |
+
+Length increases downward: 112, 121, about 133, about 149 pm. **Removing** an electron from O₂ makes the bond *stronger*, because the electron was antibonding.
+
+## Worked example 2: ionizing nitrogen
+
+*What happens to the bond when $\text{N}_2$ loses an electron?*
+
+The highest occupied orbital is $\sigma_{2p}$, a bonding one. $\text{N}_2^+$: bond order $\tfrac12(7-2) = 2.5$. The bond becomes weaker and longer (110 → 112 pm). The opposite effect to O₂, from one rule: look at *which* orbital the electron leaves.
+
+## Common mistakes
+
+- Using bond order = bonding − antibonding without the ½.
+- Filling one $\pi^*$ orbital with two electrons while the other is empty.
+- Counting core electrons (they cancel, so they can be left out) in one place and not in another.
+- Assuming that ions with fewer electrons always have weaker bonds.
+
+## Recap
+
+$n$ AOs → $n$ MOs. BO = ½(b − a). Order of 2p MOs: π below σ up to N₂, σ below π from O₂. Unpaired electrons in degenerate MOs mean paramagnetism.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mo-diatomics-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  What is the bond order of $\text{H}_2^-$?
+answer: 0.5
+tolerance:
+  absolute: 0
+hint: |-
+  Three electrons in σ and σ*.
+explanation: |-
+  $\tfrac12(2-1) = 0.5$.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  What is the bond order of $\text{N}_2^-$?
+answer: 2.5
+tolerance:
+  absolute: 0
+hint: |-
+  The extra electron goes into $\pi^*$.
+explanation: |-
+  11 valence electrons: 8 bonding, 3 antibonding. $\tfrac12(8-3) = 2.5$.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  How many unpaired electrons does the MO model predict for $\text{B}_2$?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  π lies below σ in light molecules.
+explanation: |-
+  Six electrons: $\sigma_{2s}^2\,\sigma_{2s}^{*2}\,\pi_{2p}^2$. The last two are in two different π orbitals: 2 unpaired.
+```
+
+```mcf-question
+id: a4
+type: ordering
+prompt: |-
+  Order by increasing bond length.
+items:
+  - id: s1
+    text: |-
+      $\text{O}_2^{2-}$
+  - id: s2
+    text: |-
+      $\text{O}_2$
+  - id: s3
+    text: |-
+      $\text{O}_2^-$
+  - id: s4
+    text: |-
+      $\text{O}_2^+$
+answer: [s4, s2, s3, s1]
+scoring: partial
+hint: |-
+  Each added electron enters $\pi^*$.
+explanation: |-
+  Bond orders 2.5, 2, 1.5, 1. A lower bond order means a longer bond.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Why does $\text{Be}_2$ not form a normal chemical bond according to this model?
+options:
+  - id: a
+    text: |-
+      Beryllium's orbitals do not overlap
+    feedback: |-
+      They do, but both MOs are filled.
+  - id: b
+    text: |-
+      Beryllium has no valence electrons
+    feedback: |-
+      It has two.
+  - id: c
+    text: |-
+      Two electrons in $\sigma_{2s}$ and two in $\sigma^*_{2s}$ give a bond order of 0
+    feedback: |-
+      They cancel.
+  - id: d
+    text: |-
+      Its electrons are unpaired
+    feedback: |-
+      They are all paired.
+answer: c
+hint: |-
+  Four valence electrons.
+explanation: |-
+  $\tfrac12(2-2) = 0$, like $\text{He}_2$.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  What distinguishes an antibonding orbital from a bonding one?
+options:
+  - id: a
+    text: |-
+      It contains electrons with parallel spins only
+    feedback: |-
+      It holds a pair like any orbital.
+  - id: b
+    text: |-
+      It cannot contain electrons
+    feedback: |-
+      It can, and it often does.
+  - id: c
+    text: |-
+      It lies outside the molecule
+    feedback: |-
+      It extends over the entire molecule.
+  - id: d
+    text: |-
+      A node between the nuclei and an energy higher than that of the separate atoms
+    feedback: |-
+      Correct.
+answer: d
+hint: |-
+  What does out-of-phase combination do between the nuclei?
+explanation: |-
+  The waves cancel there. Less density between the nuclei means that the nuclei are not held together.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: mo-diatomics-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  What is the bond order of $\text{F}_2^+$?
+answer: 1.5
+tolerance:
+  absolute: 0
+hint: |-
+  Remove one $\pi^*$ electron from F₂.
+explanation: |-
+  13 valence electrons: 8 bonding and 5 antibonding: $\tfrac12(8-5) = 1.5$, stronger than in F₂.
+```
+
+```mcf-question
+id: b2
+type: multiple_select
+prompt: |-
+  Which species are paramagnetic according to the MO model?
+options:
+  - id: a
+    text: |-
+      $\text{N}_2^+$
+    feedback: |-
+      One electron left in $\sigma_{2p}$.
+  - id: b
+    text: |-
+      $\text{F}_2$
+    feedback: |-
+      All paired.
+  - id: c
+    text: |-
+      $\text{B}_2$
+    feedback: |-
+      Two unpaired π electrons.
+  - id: d
+    text: |-
+      $\text{C}_2$
+    feedback: |-
+      Four electrons fill both π orbitals.
+  - id: e
+    text: |-
+      $\text{O}_2$
+    feedback: |-
+      Two unpaired $\pi^*$ electrons.
+answer: [a, c, e]
+scoring: partial
+hint: |-
+  Find partly filled levels.
+explanation: |-
+  O₂: $\pi^{*2}$. $\text{N}_2^+$: $\sigma_{2p}^1$. B₂: $\pi^2$ in two orbitals. The other two have only full levels.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  Which change makes the bond stronger?
+options:
+  - id: a
+    text: |-
+      $\text{O}_2\rightarrow\text{O}_2^++e^-$
+    feedback: |-
+      An antibonding electron leaves: 2 → 2.5.
+  - id: b
+    text: |-
+      $\text{N}_2+e^-\rightarrow\text{N}_2^-$
+    feedback: |-
+      An antibonding electron is added: 3 → 2.5.
+  - id: c
+    text: |-
+      $\text{N}_2\rightarrow\text{N}_2^++e^-$
+    feedback: |-
+      A bonding electron leaves: 3 → 2.5.
+  - id: d
+    text: |-
+      $\text{C}_2\rightarrow\text{C}_2^++e^-$
+    feedback: |-
+      A bonding electron leaves: 2 → 1.5.
+answer: a
+hint: |-
+  From or into which kind of orbital does the electron go?
+explanation: |-
+  Taking away an antibonding electron raises the bond order, here from 2 to 2.5.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  How many molecular orbitals form from the 2s and 2p orbitals of two nitrogen atoms?
+answer: 8
+tolerance:
+  absolute: 0
+hint: |-
+  The number of orbitals is conserved.
+explanation: |-
+  Four from each atom: 8 MOs (σ, σ*, two π, two π*, σ, σ*).
+```
+
+:::mcf-end

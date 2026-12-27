@@ -1,0 +1,364 @@
+---
+id: phase-changes
+title: "\"Phase changes, vapour pressure and phase diagrams\""
+estimated_duration: PT70M
+learning_outcomes:
+  - id: heating
+    statement: "Calculate the heat for a path through several phases."
+  - id: clausius
+    statement: "Use the Clausius-Clapeyron equation."
+  - id: phase-diagram
+    statement: "Read a phase diagram, including triple and critical points."
+completion:
+  all:
+    - activity: phase-changes-notes
+      requirement: viewed
+    - activity: phase-changes-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: phase-changes-notes
+title: "Between solid, liquid and gas"
+:::
+
+# Between solid, liquid and gas
+
+On Mount Everest water boils at about 70 °C and an egg never becomes hard. In a pressure cooker it boils at 120 °C. "Water boils at 100 °C" is a statement about air pressure as much as about water.
+
+## Energy and phase changes
+
+Solid → liquid (melting), liquid → gas (vaporisation) and solid → gas (sublimation) need energy to loosen attractions. The reverse processes release the same amount. For water $\Delta H_\text{fus} = 6.01$ and $\Delta H_\text{vap} = 40.7$ kJ/mol (at 100 °C). Vaporisation costs far more, because it separates the molecules completely. By Hess's law, at the same temperature $\Delta H_\text{sub} = \Delta H_\text{fus}+\Delta H_\text{vap}$.
+
+![Heating curve of one mole of ice from minus 20 degrees. Slopes in the single phases, a short plateau at 0 degrees and a long one at 100 degrees](asset:heating-curve)
+
+On the slopes use $q = mc\Delta T$. On the plateaus use $q = n\Delta H$. The temperature does *not* rise during a phase change, because all the energy goes into separating the molecules. Specific heats: ice 2.09, water 4.184, steam 1.86 J g⁻¹ K⁻¹.
+
+## Vapour pressure
+
+In a closed flask, molecules leave the liquid's surface and others return. When both rates are equal, the pressure is constant: the **equilibrium vapour pressure**. It depends on the substance and the temperature, but *not* on the amount of liquid or the size of the container, as long as some liquid is left.
+
+A liquid **boils** when its vapour pressure equals the external pressure: only then can bubbles survive inside it. The **normal boiling point** is the temperature at which it is 1 atm (101.3 kPa).
+
+Vapour pressure rises steeply with temperature, since the fraction of molecules with enough energy grows exponentially:
+
+$$
+\ln\frac{P_2}{P_1} = -\frac{\Delta H_\text{vap}}{R}\left(\frac1{T_2}-\frac1{T_1}\right)\qquad\text{(Clausius-Clapeyron)}
+$$
+
+A plot of $\ln P$ against $1/T$ is a line of slope $-\Delta H_\text{vap}/R$. This is a standard way to measure $\Delta H_\text{vap}$.
+
+## Phase diagrams
+
+A phase diagram shows which phase is stable at each pressure and temperature. On the lines two phases exist together.
+
+![Phase diagram of water. The solid-liquid line leans to the left. Triple point at 0.01 degrees and 0.611 kPa. Critical point at 374 degrees and 221 bar](asset:phase-water)
+
+- **Triple point:** solid, liquid and gas together, at exactly one $T$ and $P$.
+- **Critical point:** the end of the liquid-gas line. Beyond it, no pressure produces a separate liquid. The **supercritical fluid** is neither liquid nor gas.
+- **Slope of the solid-liquid line:** normally to the right: pressure favours the denser phase, the solid. For **water** it leans to the left, because ice is less dense than the liquid.
+
+![Phase diagram of carbon dioxide. The triple point lies at 5.2 bar, above atmospheric pressure, so at 1 atm the solid sublimes at minus 78.5 degrees](asset:phase-co2)
+
+For CO₂ the triple-point pressure is 5.2 bar. At 1 atm no liquid exists at any temperature: dry ice sublimes.
+
+## Worked example 1: from ice to steam
+
+*How much heat turns 25.0 g of ice at −10.0 °C into steam at 100 °C?*
+
+$n = 25.0/18.015 = 1.388$ mol.
+
+| Step | Calculation | kJ |
+|---|---|---|
+| warm ice | $25.0\times2.09\times10.0$ | 0.52 |
+| melt | $1.388\times6.01$ | 8.34 |
+| warm water | $25.0\times4.184\times100.0$ | 10.46 |
+| vaporise | $1.388\times40.7$ | 56.48 |
+
+Sum: 75.8 kJ. **Check.** Three quarters go into vaporisation. This is why steam burns are much worse than burns from boiling water: condensing on skin, steam gives back 40.7 kJ/mol first.
+
+## Worked example 2: boiling on a mountain
+
+*At what temperature does water boil where the air pressure is 62.0 kPa?* ($\Delta H_\text{vap} = 40.7$ kJ/mol)
+
+$$
+\frac1{T_2} = \frac1{T_1}-\frac{R}{\Delta H_\text{vap}}\ln\frac{P_2}{P_1} = \frac1{373.15}-\frac{8.314}{40700}\ln\frac{62.0}{101.3}
+$$
+
+$\ln(0.6120) = -0.4910$, so $1/T_2 = 2.6799\times10^{-3}+1.003\times10^{-4} = 2.7802\times10^{-3}$ and $T_2 = 359.7$ K $= 86.5$ °C.
+
+**Check.** Lower pressure, lower boiling point ✓. Common slip: °C in the fraction or kJ with $R$ in J.
+
+## Common mistakes
+
+- $mc\Delta T$ for the entire path without the plateaus.
+- "The vapour pressure is higher in a larger flask."
+- Reading a phase diagram as if every substance had a liquid at 1 atm.
+- Mixing $\log_{10}$ and $\ln$.
+
+## Recap
+
+Slopes $mc\Delta T$, plateaus $n\Delta H$. Boiling: vapour pressure = external pressure. $\ln(P_2/P_1) = -\frac{\Delta H}{R}(1/T_2-1/T_1)$. Triple point below 1 atm: liquid possible at 1 atm. Above: sublimation.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: phase-changes-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  How much heat, in kJ, is needed to vaporise 50.0 g of water that is already at 100 °C? ($\Delta H_\text{vap} = 40.7$ kJ/mol)
+answer: 113
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  No temperature change: $q = n\Delta H$.
+explanation: |-
+  $n = 2.775$ mol. $q = 2.775\times40.7 = 113$ kJ.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  How much heat, in kJ, turns 36.0 g of ice at 0 °C into water at 65.0 °C?
+answer: 21.8
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Melt, then warm.
+explanation: |-
+  $1.998\times6.01 = 12.01$ kJ. $36.0\times4.184\times65.0 = 9.79$ kJ. Together 21.8 kJ.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  Calculate the vapour pressure of water at 80.0 °C in kPa from its normal boiling point (101.3 kPa at 100.0 °C) and $\Delta H_\text{vap} = 40.7$ kJ/mol.
+answer: 48.2
+unit: "kPa"
+tolerance:
+  relative: 0.02
+hint: |-
+  Kelvins, and $\Delta H$ in J/mol.
+explanation: |-
+  $\dfrac1{353.15}-\dfrac1{373.15} = 1.5177\times10^{-4}$. $\ln(P_2/101.3) = -4895\times1.5177\times10^{-4} = -0.7429$. $P_2 = 101.3\times0.4757 = 48.2$ kPa. (Tabulated: 47.3. $\Delta H_\text{vap}$ is not quite constant.)
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  Water at 25 °C stands in a closed 1 L flask half full. You move it to a closed 10 L flask in which some liquid still remains. The equilibrium vapour pressure
+options:
+  - id: a
+    text: |-
+      becomes ten times larger
+    feedback: |-
+      Nothing would cause this.
+  - id: b
+    text: |-
+      becomes ten times smaller
+    feedback: |-
+      More water evaporates until the same pressure is reached.
+  - id: c
+    text: |-
+      stays the same
+    feedback: |-
+      It depends only on the substance and on temperature.
+  - id: d
+    text: |-
+      becomes zero
+    feedback: |-
+      Liquid is still present.
+answer: c
+hint: |-
+  On what does vapour pressure depend?
+explanation: |-
+  3.17 kPa in both cases. In the larger flask more molecules are in the gas.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  What happens to CO₂ at a constant 1 atm when it is warmed from −100 °C to 25 °C?
+options:
+  - id: a
+    text: |-
+      The solid sublimes directly to a gas at −78.5 °C
+    feedback: |-
+      1 atm is below the triple-point pressure.
+  - id: b
+    text: |-
+      It stays solid
+    feedback: |-
+      At 25 °C and 1 atm it is a gas.
+  - id: c
+    text: |-
+      It melts and then boils
+    feedback: |-
+      Liquid does not exist below 5.2 bar.
+  - id: d
+    text: |-
+      It becomes supercritical
+    feedback: |-
+      That needs at least 31 °C and 73.8 bar.
+answer: a
+hint: |-
+  Draw a horizontal line at 1 atm in its phase diagram.
+explanation: |-
+  The line crosses only the solid-gas boundary.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  Ice at −1 °C is put under strong pressure at constant temperature. What may happen?
+options:
+  - id: a
+    text: |-
+      It boils
+    feedback: |-
+      Pressure works against that.
+  - id: b
+    text: |-
+      It sublimes
+    feedback: |-
+      That needs very *low* pressure.
+  - id: c
+    text: |-
+      It becomes harder but never melts
+    feedback: |-
+      This holds for most other substances.
+  - id: d
+    text: |-
+      It melts, because liquid water is denser than ice
+    feedback: |-
+      The solid-liquid line leans to the left.
+answer: d
+hint: |-
+  Which phase takes up less room?
+explanation: |-
+  A vertical path upward in the diagram of water crosses the melting line near 0 °C.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: phase-changes-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  A liquid has vapour pressures of 12.0 kPa at 20.0 °C and 40.0 kPa at 50.0 °C. Find $\Delta H_\text{vap}$ in kJ/mol.
+answer: 31.6
+unit: "kJ/mol"
+tolerance:
+  relative: 0.02
+hint: |-
+  Solve Clausius-Clapeyron for $\Delta H$.
+explanation: |-
+  $\ln(40.0/12.0) = 1.2040$. $1/323.15-1/293.15 = -3.1669\times10^{-4}$. $\Delta H = 8.314\times1.2040/3.1669\times10^{-4} = 3.16\times10^4$ J/mol $= 31.6$ kJ/mol.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  40.0 g of ice at 0 °C is added to 100.0 g of water at 20.0 °C in an insulated cup. What is the final temperature in °C? (Test first whether all the ice can melt.)
+answer: 0
+unit: "°C"
+tolerance:
+  absolute: 0.3
+hint: |-
+  Compare the heat for melting all the ice with the heat released by cooling the water to 0 °C.
+explanation: |-
+  Melting all: $(40.0/18.015)(6.01) = 13.3$ kJ. Water down to 0 °C gives only $100.0\times4.184\times20.0 = 8.37$ kJ. Not enough: part of the ice remains, and the temperature is 0 °C. About 25.1 g of ice melts.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  At which point of a phase diagram do liquid and gas become indistinguishable?
+options:
+  - id: a
+    text: |-
+      the critical point
+    feedback: |-
+      The densities become equal.
+  - id: b
+    text: |-
+      the triple point
+    feedback: |-
+      Three separate phases exist there.
+  - id: c
+    text: |-
+      the melting point
+    feedback: |-
+      Solid and liquid.
+  - id: d
+    text: |-
+      the normal boiling point
+    feedback: |-
+      Two clearly different phases.
+answer: a
+hint: |-
+  Where does the liquid-gas line end?
+explanation: |-
+  Along the line the liquid expands and the vapour is compressed until both have the same density.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Liquid A has a larger $\Delta H_\text{vap}$ than liquid B. In a plot of $\ln P$ against $1/T$ the line of A is
+options:
+  - id: a
+    text: |-
+      less steep
+    feedback: |-
+      That is B.
+  - id: b
+    text: |-
+      steeper
+    feedback: |-
+      Slope $-\Delta H_\text{vap}/R$.
+  - id: c
+    text: |-
+      horizontal
+    feedback: |-
+      That would mean $\Delta H_\text{vap} = 0$.
+  - id: d
+    text: |-
+      rising with $1/T$
+    feedback: |-
+      $P$ falls when $1/T$ increases.
+answer: b
+hint: |-
+  What is the slope?
+explanation: |-
+  The vapour pressure of a liquid with strong attraction depends more strongly on temperature.
+```
+
+:::mcf-end

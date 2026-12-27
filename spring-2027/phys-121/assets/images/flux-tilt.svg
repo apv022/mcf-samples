@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Flux through a flat surface at three angles</title>
+<desc id="d">The flux is largest when the area vector is parallel to the field, smaller when tilted, and zero when the surface lies along the field.</desc>
+<rect width="480" height="230" fill="#ffffff"/>
+<line x1="19.0" y1="50.0" x2="147.6" y2="50.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.0,50.0 145.0,54.1 145.0,45.9" fill="#1e7d4f"/>
+<line x1="19.0" y1="80.0" x2="147.6" y2="80.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.0,80.0 145.0,84.1 145.0,75.9" fill="#1e7d4f"/>
+<line x1="19.0" y1="110.0" x2="147.6" y2="110.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.0,110.0 145.0,114.1 145.0,105.9" fill="#1e7d4f"/>
+<line x1="19.0" y1="140.0" x2="147.6" y2="140.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.0,140.0 145.0,144.1 145.0,135.9" fill="#1e7d4f"/>
+<line x1="19.0" y1="170.0" x2="147.6" y2="170.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.0,170.0 145.0,174.1 145.0,165.9" fill="#1e7d4f"/>
+<polygon points="85.0,58.0 97.0,48.0 97.0,152.0 85.0,162.0" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="89.0" y1="108.0" x2="128.4" y2="108.0" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="135.0,108.0 125.2,113.0 125.2,103.0" fill="#c0392b"/>
+<text x="143.0" y="128.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">A</text>
+<text x="85.0" y="212.0" font-size="15.5" fill="#1a1a2e" text-anchor="middle">θ = 0: Φ = EA</text>
+<line x1="174.0" y1="50.0" x2="302.6" y2="50.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="308.0,50.0 300.0,54.1 300.0,45.9" fill="#1e7d4f"/>
+<line x1="174.0" y1="80.0" x2="302.6" y2="80.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="308.0,80.0 300.0,84.1 300.0,75.9" fill="#1e7d4f"/>
+<line x1="174.0" y1="110.0" x2="302.6" y2="110.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="308.0,110.0 300.0,114.1 300.0,105.9" fill="#1e7d4f"/>
+<line x1="174.0" y1="140.0" x2="302.6" y2="140.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="308.0,140.0 300.0,144.1 300.0,135.9" fill="#1e7d4f"/>
+<line x1="174.0" y1="170.0" x2="302.6" y2="170.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="308.0,170.0 300.0,174.1 300.0,165.9" fill="#1e7d4f"/>
+<polygon points="200.2,76.6 212.2,66.6 291.8,133.4 279.8,143.4" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="244.0" y1="108.0" x2="269.3" y2="77.8" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="273.6,72.8 271.1,83.5 263.4,77.1" fill="#c0392b"/>
+<text x="291.3" y="63.6" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">A</text>
+<text x="240.0" y="212.0" font-size="15.5" fill="#1a1a2e" text-anchor="middle">Φ = EA cos θ</text>
+<line x1="329.0" y1="50.0" x2="457.6" y2="50.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="463.0,50.0 455.0,54.1 455.0,45.9" fill="#1e7d4f"/>
+<line x1="329.0" y1="80.0" x2="457.6" y2="80.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="463.0,80.0 455.0,84.1 455.0,75.9" fill="#1e7d4f"/>
+<line x1="329.0" y1="110.0" x2="457.6" y2="110.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="463.0,110.0 455.0,114.1 455.0,105.9" fill="#1e7d4f"/>
+<line x1="329.0" y1="140.0" x2="457.6" y2="140.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="463.0,140.0 455.0,144.1 455.0,135.9" fill="#1e7d4f"/>
+<line x1="329.0" y1="170.0" x2="457.6" y2="170.0" stroke="#1e7d4f" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="463.0,170.0 455.0,174.1 455.0,165.9" fill="#1e7d4f"/>
+<polygon points="343.0,110.0 355.0,100.0 459.0,100.0 447.0,110.0" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="399.0" y1="108.0" x2="399.0" y2="68.6" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="399.0,62.0 404.0,71.8 394.0,71.8" fill="#c0392b"/>
+<text x="409.0" y="50.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">A</text>
+<text x="395.0" y="212.0" font-size="15.5" fill="#1a1a2e" text-anchor="middle">θ = 90°: Φ = 0</text>
+</svg>

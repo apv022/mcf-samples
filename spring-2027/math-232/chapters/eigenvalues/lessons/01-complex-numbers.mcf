@@ -1,0 +1,258 @@
+---
+id: complex-numbers
+title: "Complex numbers"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: arithmetic, statement: "Add, multiply, divide and conjugate complex numbers."}
+  - {id: polar, statement: "Convert between Cartesian and polar form, and use them for products, powers and roots."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Numbers in a plane"
+:::
+
+# Why a rotation needs new numbers
+
+Which direction does a 90° rotation of the plane leave on its own line? None. So the matrix $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has no real "stretching factor", and the equation that would find one is $\lambda^2=-1$. Complex numbers solve that equation, and it turns out that they describe rotation exactly. You need them for the second half of this chapter, and they return in circuits, vibrations and signals.
+
+## Cartesian form
+
+A **complex number** is $z=a+bi$ with real $a,b$ and $i^2=-1$. Its **real part** is $\operatorname{Re}z=a$ and its **imaginary part** is $\operatorname{Im}z=b$ (the real number $b$, not $bi$).
+
+Add part by part. Multiply as you would any brackets, then use $i^2=-1$:
+
+$$
+(a+bi)(c+di)=(ac-bd)+(ad+bc)i .
+$$
+
+For example $(2+3i)(1-4i)=2-8i+3i-12i^2=14-5i$.
+
+## Conjugate, modulus, division
+
+The **conjugate** of $z=a+bi$ is $\bar z=a-bi$. The **modulus** is $\lvert z\rvert=\sqrt{a^2+b^2}$, the distance from 0. They are linked by
+
+$$
+z\bar z=a^2+b^2=\lvert z\rvert^2 .
+$$
+
+This makes division possible: multiply top and bottom by the conjugate of the bottom.
+
+$$
+\frac{3+i}{1-2i}=\frac{(3+i)(1+2i)}{1^2+2^2}=\frac{3+6i+i+2i^2}{5}=\frac{1+7i}{5}.
+$$
+
+Conjugation respects sums and products: $\overline{z+w}=\bar z+\bar w$ and $\overline{zw}=\bar z\,\bar w$. Hence:
+
+**Theorem.** If a polynomial has **real** coefficients and $z$ is a root, then $\bar z$ is a root.
+
+**Proof.** Take the conjugate of $c_nz^n+\dots+c_1z+c_0=0$. Real coefficients don't change, so $c_n\bar z^n+\dots+c_1\bar z+c_0=0$. ∎
+
+So complex roots of real polynomials, and complex eigenvalues of real matrices, come in conjugate pairs.
+
+**Fundamental theorem of algebra** (stated without proof): every polynomial of degree $n\ge1$ has exactly $n$ complex roots, counted with multiplicity. So an $n\times n$ matrix always has $n$ eigenvalues over the complex numbers.
+
+## Polar form
+
+![A complex number a + bi drawn as an arrow of length r at angle theta in the complex plane, with its mirror image a minus bi below the real axis](asset:complex-plane)
+
+Let $r=\lvert z\rvert$ and let $\theta$ be the angle from the positive real axis (the **argument**). Then $a=r\cos\theta$, $b=r\sin\theta$, and
+
+$$
+z=r(\cos\theta+i\sin\theta)=re^{i\theta},
+$$
+
+where **Euler's formula** $e^{i\theta}=\cos\theta+i\sin\theta$ can be taken as the definition of $e^{i\theta}$. (It agrees with the power series of $e^x$ if you put $x=i\theta$ and separate the even and odd powers.)
+
+**Finding $\theta$.** $\tan\theta=b/a$, but $\arctan(b/a)$ alone only covers the right half-plane. **Sketch the point first.** If $a<0$, add $\pi$.
+
+## Multiplication rotates and stretches
+
+$$
+(r_1e^{i\theta_1})(r_2e^{i\theta_2})=r_1r_2\,e^{i(\theta_1+\theta_2)} .
+$$
+
+Moduli multiply, angles add. (Expand and use the angle-sum formulas, which came from multiplying rotation matrices.) Multiplying by $e^{i\theta}$ **is** a rotation by $\theta$. In matrix terms, multiplication by $a+bi$ acts on $(x,y)$ as
+
+$$
+\begin{bmatrix}a&-b\\b&a\end{bmatrix}=r\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}.
+$$
+
+Repeating gives **De Moivre's formula**: $(re^{i\theta})^n=r^ne^{in\theta}$.
+
+## Example 1: convert
+
+**Problem.** Write $z=-1+\sqrt3\,i$ in polar form.
+
+**Solve.** $r=\sqrt{1+3}=2$. The point is in quadrant II. $\cos\theta=-\frac12$ and $\sin\theta=\frac{\sqrt3}{2}$ give $\theta=\frac{2\pi}{3}$. So $z=2e^{2\pi i/3}$. (The calculator's $\arctan(-\sqrt3)=-\frac\pi3$ is in the wrong quadrant.)
+
+## Example 2: a high power
+
+**Problem.** Compute $(1+i)^{10}$.
+
+**Solve.** $1+i=\sqrt2\,e^{i\pi/4}$. Then $(1+i)^{10}=(\sqrt2)^{10}e^{10i\pi/4}=32\,e^{5i\pi/2}=32\,e^{i\pi/2}=32i$.
+
+**Check** another way: $(1+i)^2=2i$, so $(1+i)^{10}=(2i)^5=32i^5=32i$ ✓.
+
+## Example 3: roots of a real polynomial
+
+**Problem.** Solve $\lambda^2-4\lambda+13=0$ and $\lambda^3-3\lambda^2+4\lambda-2=0$.
+
+**Solve.** First: $\lambda=\frac{4\pm\sqrt{16-52}}{2}=\frac{4\pm6i}{2}=2\pm3i$, a conjugate pair.
+
+Second: try $\lambda=1$: $1-3+4-2=0$ ✓. Divide: $(\lambda-1)(\lambda^2-2\lambda+2)$, so the other roots are $1\pm i$. **Check**: the sum of the roots is $1+2=3$, minus the $\lambda^2$ coefficient ✓.
+
+## Example 4: roots of a number
+
+**Problem.** Solve $z^3=8i$.
+
+**Solve.** $8i=8e^{i\pi/2}$, and the same number is $8e^{i(\pi/2+2\pi k)}$. Taking cube roots: $z=2e^{i(\pi/6+2\pi k/3)}$ for $k=0,1,2$. That gives $\sqrt3+i$, $-\sqrt3+i$, $-2i$: three points equally spaced on a circle of radius 2.
+
+## Software note
+
+Python writes $i$ as `1j`: `z = 3+1j`, `abs(z)`, `np.angle(z)`, `z.conjugate()`. MATLAB has `1i`, `abs`, `angle`, `conj`. `np.angle` picks the correct quadrant for you.
+
+## Common mistakes
+
+- $\lvert z\rvert^2=z^2$. It is $z\bar z$. For $z=i$: $z^2=-1$ but $\lvert z\rvert^2=1$.
+- Wrong quadrant from arctangent.
+- Including the $i$ in the modulus: $\lvert3+4i\rvert=\sqrt{9+16}$, not $\sqrt{9-16}$.
+
+## Recap
+
+- $z\bar z=\lvert z\rvert^2$; divide by multiplying with the conjugate.
+- $z=re^{i\theta}$: moduli multiply, angles add.
+- Non-real roots of real polynomials come in conjugate pairs.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the imaginary part of $(3-2i)(1+4i)$.'
+answer: 10
+tolerance: 0.001
+hint: "Collect the terms with one $i$."
+explanation: '$3+12i-2i-8i^2=11+10i$, so the imaginary part is $10$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Simplify $\dfrac{5}{2+i}$.'
+options:
+  - {id: a, text: '$2+i$', feedback: 'Check by multiplying: $(2+i)(2+i)=3+4i\neq5$.'}
+  - {id: b, text: '$\frac52-5i$', feedback: 'You can''t split the denominator into two fractions.'}
+  - {id: c, text: '$\frac{10-5i}{3}$', feedback: '$(2+i)(2-i)=4-i^2=5$, not 3.'}
+  - {id: d, text: '$2-i$', feedback: 'Right.'}
+answer: d
+hint: "Multiply the top and bottom by $2-i$."
+explanation: '$\frac{5(2-i)}{(2+i)(2-i)}=\frac{5(2-i)}{5}=2-i$. Check: $(2+i)(2-i)=5$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the argument of $-2-2i$ in degrees, between 0 and 360.'
+answer: 225
+unit: "°"
+tolerance: 0.5
+hint: "Sketch the point before you use arctangent."
+explanation: 'The point is in quadrant III with reference angle 45°, so $\theta=180+45=225$ degrees. $\arctan(1)=45°$ alone gives the opposite direction.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the real part of $(\sqrt3+i)^6$.'
+answer: -64
+tolerance: 0.01
+hint: "Polar form first."
+explanation: '$\sqrt3+i=2e^{i\pi/6}$. The sixth power is $64e^{i\pi}=-64$, which is real.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A real quadratic $\lambda^2+b\lambda+c$ has $3-2i$ as a root. Find $c$.'
+answer: 13
+tolerance: 0.001
+hint: "What is the other root?"
+explanation: 'The other root is $3+2i$. $c$ is the product of the roots: $(3-2i)(3+2i)=9+4=13$, and $b=-6$.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'For all complex numbers $z$, $z+\bar z$ is real and $z-\bar z$ is a real multiple of $i$.'
+answer: true
+hint: "Write $z=a+bi$."
+explanation: 'True. $z+\bar z=2a$ and $z-\bar z=2bi$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find $\left\lvert\dfrac{(3+4i)(1-i)}{\sqrt2\,i}\right\rvert$.'
+answer: 5
+tolerance: 0.01
+hint: "The modulus of a product is the product of the moduli."
+explanation: '$\frac{5\cdot\sqrt2}{\sqrt2\cdot1}=5$. You don''t need to multiply anything out.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'The cubic $\lambda^3-5\lambda^2+17\lambda-13$ has the root 1 and a conjugate pair $a\pm bi$ with $b>0$. Find $b$.'
+answer: 3
+tolerance: 0.001
+hint: "Divide out $\\lambda-1$."
+explanation: '$\lambda^3-5\lambda^2+17\lambda-13=(\lambda-1)(\lambda^2-4\lambda+13)$. The quadratic has roots $\frac{4\pm\sqrt{-36}}{2}=2\pm3i$, so $b=3$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Multiplying a complex number by $\frac12(1+\sqrt3\,i)$ does what to its arrow?'
+options:
+  - {id: a, text: 'Rotates it by 60° and halves its length', feedback: 'The factor $\frac12$ is already inside the modulus: $\frac12\sqrt{1+3}=1$.'}
+  - {id: b, text: 'Rotates it by 60° and keeps its length', feedback: 'Right.'}
+  - {id: c, text: 'Rotates it by 30° and keeps its length', feedback: '$\cos\theta=\frac12$ gives 60°, not 30°.'}
+  - {id: d, text: 'Reflects it in the real axis', feedback: 'That is conjugation, which isn''t multiplication by a number.'}
+answer: b
+hint: "Find the modulus and argument of the factor."
+explanation: '$\frac12+\frac{\sqrt3}{2}i=e^{i\pi/3}$: modulus 1, argument 60°.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Compute $i^{2027}\cdot i$.'
+answer: 1
+tolerance: 0.001
+hint: "Powers of $i$ repeat every 4."
+explanation: '$i^{2028}$, and $2028=4\cdot507$, so $i^{2028}=(i^4)^{507}=1$.'
+```
+
+:::mcf-end

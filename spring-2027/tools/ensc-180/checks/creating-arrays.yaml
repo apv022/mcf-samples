@@ -1,0 +1,17 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+questions:
+  count-range: '= numel(3:4:40)'
+  linspace-step: 'x=linspace(2,5,13);disp(x(2)-x(1))'
+  sizes-join: 'A=ones(3,4);u=ones(3,1);w=ones(1,4); assert(isequal(size([A,u;w,0]),[4 5])); e=0; try,[A;u];catch,e=e+1;end; try,[A,w];catch,e=e+1;end; try,[u;w];catch,e=e+1;end; assert(e==3)'
+  numel-zeros: = numel(zeros(50))
+  sum-diag: prompt
+  time-axis: 't=(0:999)/500;assert(numel(t)==1000&&abs(t(2)-.002)<1e-15);assert(numel(0:1/500:2)==1001);u=linspace(0,2,1000);assert(abs(u(2)-.002)>1e-7)'
+  count-negative: '= numel(10:-3:-7)'
+  linspace-choice: 'assert(max(abs(linspace(0,10,21)-(0:0.5:10)))<1e-12)'
+  corner: prompt
+  size-transpose: 'M=zeros(6,2); fprintf(''%d %d'',size([M; ones(3,2)]''))'

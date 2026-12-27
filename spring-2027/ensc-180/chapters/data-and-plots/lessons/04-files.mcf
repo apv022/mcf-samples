@@ -1,0 +1,336 @@
+---
+id: files
+title: 'Reading, cleaning and writing data files'
+description: 'CSV files, headers, missing values, sanity checks, and writing results.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+completion:
+  all:
+  - activity: files-notes
+    requirement: viewed
+  - activity: files-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: files-notes
+title: From a file to a trustworthy array
+:::
+
+# Reading, cleaning and writing data files
+
+Real data arrive in files made by other people's instruments. The first ten minutes with a new file decide whether the analysis can be trusted: does it have a header, which column is what, in which units, and how are missing values marked?
+
+## The example file
+
+The course includes `assets/data/tank_log.csv`. A tank drains while a sensor logs time, level and temperature. If you can't download it, copy this text into a file named `tank_log.csv`:
+
+```text
+time_s,level_cm,temp_C
+0,80.2,18.1
+60,74.9,18.3
+120,69.8,18.2
+180,-999,18.6
+240,59.7,18.9
+300,54.6,19.0
+360,49.8,-999
+420,44.7,19.4
+480,39.9,19.3
+540,34.8,19.7
+```
+
+**CSV** means comma-separated values: plain text, one record per line. Open it in a text editor before you write any code. Here you see a header line, three columns with units in their names, and the code −999 for "no reading".
+
+MATLAB looks for files in the **current folder**. "File not found" almost always means that you are in another folder; `pwd` shows where you are and `ls` what is there.
+
+## Reading numbers
+
+| Call | Works in | Remarks |
+|---|---|---|
+| `D = readmatrix('tank_log.csv');` | MATLAB | Skips the text header by itself; recommended in MATLAB |
+| `T = readtable('tank_log.csv');` | MATLAB | Keeps the column names: `T.level_cm` |
+| `D = dlmread('tank_log.csv', ',', 1, 0);` | both | Skips 1 row and 0 columns; older style |
+| `D = csvread('tank_log.csv', 1, 0);` | both | The same for commas only |
+
+The offsets in `dlmread` count from **zero**: `1, 0` means "start one row down, zero columns across".
+
+```matlab
+D = dlmread('tank_log.csv', ',', 1, 0);
+fprintf('%d rows, %d columns\n', size(D))
+t = D(:,1);  L = D(:,2);  Tc = D(:,3);
+fprintf('level: min %g, max %g\n', min(L), max(L))
+```
+```text
+10 rows, 3 columns
+level: min -999, max 80.2
+```
+
+The minimum shows the problem at once. **Always print the size, minimum and maximum of each column** before you use a new file. A level of −999 cm is not a level.
+
+## Cleaning
+
+Turn the missing-value code into `NaN` and then decide per analysis what to do. `NaN` is better than deleting rows at once, because it keeps the rows aligned with time and it spreads visibly if you forget it.
+
+```matlab
+D(D == -999) = NaN;
+L = D(:,2);
+ok = ~isnan(L);
+fprintf('%d of %d level readings valid\n', sum(ok), numel(L))
+fprintf('mean level %.2f cm\n', mean(L(ok)))
+```
+```text
+9 of 10 level readings valid
+mean level 56.49 cm
+```
+
+Without cleaning, the mean would have been −49.06 cm. Never remove a value just because it disagrees with your expectation. Remove it because there is a stated reason (a sensor code, a known disturbance), and report how many you removed.
+
+## Writing results
+
+`fprintf` with a file identifier writes text files. It is portable, and you control the format:
+
+```matlab
+fid = fopen('clean.csv', 'w');
+if fid < 0
+    error('Cannot open clean.csv for writing.')
+end
+fprintf(fid, 'time_s,level_cm\n');
+fprintf(fid, '%g,%.1f\n', [t(ok)'; L(ok)']);
+fclose(fid);
+C = dlmread('clean.csv', ',', 1, 0);
+disp(isequal(size(C), [9 2]))
+```
+```text
+1
+```
+
+Note the pattern from the output lesson: two **rows** in the matrix, because values are taken down the columns. `'w'` overwrites an existing file; `'a'` appends. Reading the file back and comparing is the test. In MATLAB, `writematrix(M,'clean.csv')` does the simple case in one line.
+
+`save('run1.mat','t','L')` and `load('run1.mat')` store MATLAB variables exactly, with names. Use `.mat` for your own intermediate results and `.csv` for exchange with other people.
+
+## Worked example 1: the drain rate
+
+*State.* From the tank data, estimate the average drain rate between the first and last valid reading, and the fastest one-interval rate, both in cm/min.
+
+*Plan.* Use valid rows only. Divide differences in level by differences in time. After a deleted row the time step is 120 s, not 60, so divide by the *actual* step.
+
+*Solve.*
+
+```matlab
+tv = t(ok);  Lv = L(ok);
+rAvg = (Lv(1) - Lv(end))/(tv(end) - tv(1))*60;
+r = -diff(Lv)./diff(tv)*60;
+fprintf('average %.3f cm/min, fastest %.3f cm/min\n', rAvg, max(r))
+```
+```text
+average 5.044 cm/min, fastest 5.300 cm/min
+```
+
+*Check.* The level falls 45.4 cm in 9 min: 5.04 cm/min. If you had assumed 60 s for every step, the gap around the missing reading would give $10.1$ cm/min, a "sudden leak" that never happened.
+
+## Worked example 2: many files
+
+*State.* Runs are stored as `run_01.csv` to `run_03.csv`, each with a column of measured voltages. Make the files, then compute the mean of each.
+
+*Plan.* Build each name with `sprintf`, loop, and preallocate the results.
+
+*Solve.*
+
+```matlab
+vals = {[1.0 1.2 1.1], [2.0 2.2], [3.1 2.9 3.0 3.0]};
+for k = 1:3
+    fid = fopen(sprintf('run_%02d.csv', k), 'w');
+    fprintf(fid, '%.1f\n', vals{k});
+    fclose(fid);
+end
+m = zeros(1,3);
+for k = 1:3
+    v = dlmread(sprintf('run_%02d.csv', k));
+    m(k) = mean(v);
+end
+fprintf('%.2f ', m), fprintf('\n')
+```
+```text
+1.10 2.10 3.00
+```
+
+*Check.* The means agree with the values typed in. The runs have different lengths, which is why the raw data sit in a cell array and not in a matrix.
+
+## Common mistakes and how to spot them
+
+- **Averages that include −999 or 0 codes.** Look at `min` and `max` first.
+- **Decimal commas.** Some instruments write `3,5`. A comma-separated reader then sees two columns. Check the number of columns.
+- **Dates and text in numeric readers.** Text becomes `NaN` or 0. Use `readtable` or `textscan`.
+- **Absolute paths** such as `C:\Users\me\...`. Your script then runs on no other computer. Keep the data beside the script.
+- **Forgetting `fclose`.** The file may be empty or incomplete when you open it elsewhere.
+
+## Recap
+
+Look at the file, read it, print size, min and max, convert codes to `NaN`, state what was excluded, and keep raw files unchanged. `dlmread(name,',',1,0)` skips a header in both programs; `readmatrix` is the MATLAB choice. Write with `fopen`, `fprintf(fid,...)`, `fclose`, and read back to verify.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: files-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: file-offset
+type: numeric
+prompt: 'A CSV file has 3 lines of text at the top and 40 lines of numbers, with 4 comma-separated columns. The first column is a text label. Which value of the *column* offset `c` in `dlmread(name, '','', 3, c)` starts at the first numeric column?'
+answer: 1
+tolerance:
+  absolute: 0
+hint: Offsets count from 0.
+explanation: 'Row offset 3 skips three lines, and column offset 1 skips the one label column. The result is 40×3.'
+```
+
+```mcf-question
+id: nan-mean
+type: multiple_choice
+prompt: 'After `D(D == -999) = NaN`, a student writes `mean(D(:,2))` and gets `NaN`. What is the right reaction?'
+options:
+- id: a
+  text: Go back to −999 so that the mean is a number
+  feedback: The number would be meaningless.
+- id: b
+  text: Replace NaN by 0
+  feedback: That pulls the mean toward 0.
+- id: c
+  text: 'Average the valid values only: `x = D(:,2); mean(x(~isnan(x)))`'
+  feedback: 'Correct, and say how many were excluded.'
+- id: d
+  text: Delete column 2
+  feedback: One missing reading does not spoil a column.
+answer: c
+hint: 'NaN is doing its job here: it warns you.'
+explanation: '`NaN` in the data makes `NaN` in the mean. The mask removes the missing entries. MATLAB also has the option `mean(x,''omitnan'')`.'
+```
+
+```mcf-question
+id: file-order
+type: ordering
+prompt: Order the steps for writing a file and checking it.
+items:
+- id: a
+  text: '`disp(max(abs(y(:) - x(:))) < 5e-4)`'
+- id: b
+  text: '`y = dlmread(''out.csv'');`'
+- id: c
+  text: '`fid = fopen(''out.csv'',''w'');`'
+- id: d
+  text: '`fprintf(fid, ''%.3f\n'', x);`'
+- id: e
+  text: '`fclose(fid);`'
+answer: [c, d, e, b, a]
+scoring: partial
+hint: 'You can''t read a file reliably until it has been closed.'
+explanation: 'Open, write, close, read back, compare. The tolerance is half of the last printed digit, because three decimals were written.'
+```
+
+```mcf-question
+id: bad-mean
+type: numeric
+prompt: 'Five readings are 21, 22, −999, 20, 21 °C, where −999 is a missing-value code. By how much does the uncleaned mean differ from the correct mean? Give the absolute difference in °C.'
+answer: 204
+unit: °C
+tolerance:
+  absolute: 0.05
+hint: Compute both means.
+explanation: 'Correct: $84/4=21$. Uncleaned: $(84-999)/5=-183$. The difference is 204 °C. One bad value of five destroys the mean; the median, 21, would hardly notice.'
+```
+
+```mcf-question
+id: gap-rate
+type: numeric
+prompt: 'Times are `t = [0 10 20 40 50]` s and positions `x = [0 4 9 18 22]` m (one row was lost). What is the largest value of `diff(x)./diff(t)`, in m/s?'
+answer: 0.5
+unit: m/s
+tolerance:
+  absolute: 0.0001
+hint: The third interval lasts 20 s.
+explanation: 'The speeds are 0.4, 0.5, 0.45, 0.4. The largest is 0.5 m/s. Assuming 10 s everywhere would give 0.9 m/s for the third.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: files-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: first-look
+type: multiple_choice
+prompt: Which set of checks best protects you when you open an unknown data file?
+options:
+- id: a
+  text: Compute the mean of everything
+  feedback: A mean hides codes and unit errors.
+- id: b
+  text: 'Look at the text of the file, then print size, minimum, maximum and the number of NaN for each column'
+  feedback: Correct.
+- id: c
+  text: Check that no error message appears
+  feedback: Reading −999 raises no error.
+- id: d
+  text: Plot only the column you need
+  feedback: You might not notice shifted columns or codes in others.
+answer: b
+hint: Which faults are silent?
+explanation: 'The size catches a wrong separator or header, and the extremes catch codes and unit errors. Both take one line of code.'
+```
+
+````mcf-question
+id: clean-count
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  L = [80 -999 60 0 40 -999 20];
+  bad = L == -999;
+  L(bad) = NaN;
+  disp(sum(~isnan(L)) + mean(L(~bad)))
+  ```
+answer: 45
+tolerance:
+  absolute: 0.001
+hint: The value 0 is a valid reading here.
+explanation: 'Five valid readings with the mean $200/5=40$, so 45. Treating 0 as missing would give $4+50=54$.'
+````
+
+```mcf-question
+id: write-table
+type: multiple_choice
+prompt: '`t` and `v` are row vectors. Which statement writes one `t,v` pair per line?'
+options:
+- id: a
+  text: '`fprintf(fid, ''%g,%g\n'', [t; v]);`'
+  feedback: 'Correct: each column of the matrix is one pair.'
+- id: b
+  text: '`fprintf(''%g,%g\n'', [t; v]);`'
+  feedback: 'Prints to the screen, because `fid` is missing.'
+- id: c
+  text: '`fprintf(fid, ''%g,%g\n'', [t, v]);`'
+  feedback: 'Writes all of `t` before `v`.'
+- id: d
+  text: '`fprintf(fid, ''%g,%g\n'', t, v);`'
+  feedback: 'Uses up `t` first.'
+answer: a
+hint: '`fprintf` reads a matrix down its columns.'
+explanation: 'The matrix must have the pair in one column, hence `[t; v]` for rows. For column vectors it is `[t, v]''`.'
+```
+
+:::mcf-end

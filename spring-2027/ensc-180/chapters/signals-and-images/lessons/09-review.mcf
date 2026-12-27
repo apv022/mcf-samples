@@ -1,0 +1,219 @@
+---
+id: signals-review
+title: 'Chapter review: signals and images'
+description: 'Mixed problems on sampling, filters, spectra and images.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+---
+
+:::mcf-activity
+type: practice
+id: signals-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: gr-alias
+type: numeric
+prompt: A 950 Hz vibration is sampled at 400 Hz. At which frequency does it show up?
+answer: 150
+unit: Hz
+tolerance:
+  absolute: 0.5
+hint: 'Multiples of 400 near 950: 800 and 1200.'
+explanation: '$|950-800|=150$ Hz.'
+```
+
+```mcf-question
+id: gr-bin
+type: numeric
+prompt: '$F_s=48\,000$ Hz and $N=4096$. What is the frequency spacing of `fft` in hertz? Give 3 significant figures.'
+answer: 11.7
+unit: Hz
+tolerance:
+  relative: 0.005
+hint: '$F_s/N$.'
+explanation: '$\frac{48000}{4096}=11.72$ Hz.'
+```
+
+````mcf-question
+id: gr-filter-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  x = [1 1 1 0 0];
+  y = filter([1 -1], 1, x);
+  disp(sum(abs(y)))
+  ```
+answer: 2
+tolerance:
+  absolute: 0
+hint: The filter computes differences with the previous sample.
+explanation: '`y = [1 0 0 -1 0]`. It marks the start and the end of the pulse, so the sum of absolute values is 2.'
+````
+
+```mcf-question
+id: gr-design
+type: multiple_choice
+prompt: 'An ECG signal (0.5 to 40 Hz) is disturbed by 60 Hz hum. $F_s=480$ Hz. Which simple filter removes the hum completely?'
+options:
+- id: a
+  text: A median over 3 samples
+  feedback: 'It doesn''t target a frequency.'
+- id: b
+  text: Doubling the volume
+  feedback: Amplifies both.
+- id: c
+  text: A moving average over 8 samples
+  feedback: 'Correct: 8 samples are exactly one period of 60 Hz.'
+- id: d
+  text: A moving average over 60 samples
+  feedback: '60 samples hold 7.5 periods, so half a period is left over and the hum isn''t cancelled.'
+answer: c
+hint: How many samples is one period of 60 Hz?
+explanation: '$\frac{480}{60}=8$ samples. The sum over one full period of a sinusoid is 0. It also weakens the upper part of the wanted band, so a real design would use a sharper filter.'
+```
+
+```mcf-question
+id: gr-rmsdb
+type: numeric
+prompt: A signal has an RMS of 0.2 V and the noise 5 mV. What is the signal-to-noise ratio in dB?
+answer: 32
+unit: dB
+tolerance:
+  absolute: 0.1
+hint: Amplitude ratio 40.
+explanation: '$20\log_{10}40=32.0$ dB.'
+```
+
+````mcf-question
+id: gr-mask-frac
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  I = uint8([100 200 50; 250 10 180]);
+  J = I + 60;
+  disp(sum(J(:) == 255))
+  ```
+answer: 2
+tolerance:
+  absolute: 0
+hint: Which sums reach the limit?
+explanation: '160, 255 (260), 110, 255 (310), 70, 240. Two pixels are saturated, and their detail is lost for good.'
+````
+
+```mcf-question
+id: gr-sobel-ramp
+type: numeric
+prompt: 'The brightness of an image increases by 6 per pixel to the right and is constant vertically. What value does the Sobel $G_x$ give?'
+answer: 48
+tolerance:
+  absolute: 0
+hint: Right column minus left column spans 2 pixels; the weights add to 4.
+explanation: '$4\cdot(2\cdot6)=48$. So Sobel returns 8 times the slope per pixel; divide by 8 for the true gradient.'
+```
+
+```mcf-question
+id: gr-tools
+type: matching
+prompt: Match each task to the tool.
+premises:
+- id: p1
+  text: Find the pitch of a whistle
+- id: p2
+  text: Remove single wild readings
+- id: p3
+  text: Remove random noise from a slowly changing signal
+- id: p4
+  text: Locate the outline of an object
+responses:
+- id: r1
+  text: Moving average
+- id: r2
+  text: Image gradient
+- id: r3
+  text: Contrast stretching
+- id: r4
+  text: Peak of the spectrum
+- id: r5
+  text: Median filter
+answer:
+  p1: r4
+  p2: r5
+  p3: r1
+  p4: r2
+scoring: partial
+hint: 'Which tools look at frequency, order statistics, sums and differences?'
+explanation: Pitch is a frequency; outliers call for the median; random noise averages out; outlines are fast changes of brightness.
+```
+
+```mcf-question
+id: gr-iir-steps
+type: numeric
+prompt: '$y[n]=0.25x[n]+0.75y[n-1]$, starting from $y=0$, with a constant input of 1. After how many samples does $y$ first exceed 0.9?'
+answer: 9
+tolerance:
+  absolute: 0
+hint: '$y$ after $n$ samples is $1-0.75^n$.'
+explanation: '$0.75^n<0.1$ gives $n>\frac{\ln0.1}{\ln0.75}=8.004$, so 9 samples.'
+```
+
+```mcf-question
+id: gr-resolution
+type: multiple_choice
+prompt: A 0.25 s recording at 44 100 Hz is analysed. Can a spectrum separate tones at 440 Hz and 442 Hz?
+options:
+- id: a
+  text: 'Yes, if more bits are used'
+  feedback: This has no influence on the resolution.
+- id: b
+  text: 'No, because both exceed the Nyquist frequency'
+  feedback: They are far below 22 050 Hz.
+- id: c
+  text: 'No: the resolution is 4 Hz'
+  feedback: 'Correct: $\Delta f=\frac1{0.25}$.'
+- id: d
+  text: 'Yes, because the sampling rate is far above 442 Hz'
+  feedback: 'The rate sets the range, not the resolution.'
+answer: c
+hint: '$1/T$.'
+explanation: 'At least about 0.5 s, better 1 s, would be needed.'
+```
+
+````mcf-question
+id: gr-conv
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  disp(conv([1 0 2], [3 1]))
+  ```
+answer: '3 1 6 2'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Polynomial product: $(x^2+2)(3x+1)$.'
+explanation: '$3x^3+x^2+6x+2$.'
+````
+
+```mcf-question
+id: gr-centroid
+type: numeric
+prompt: 'A mask is true at (row, column) = (2,3), (2,4), (3,3), (3,4), (4,4). What is the column of the centroid?'
+answer: 3.6
+tolerance:
+  absolute: 0.001
+hint: Mean of the column numbers.
+explanation: '$\frac{3+4+3+4+4}{5}=3.6$.'
+```
+
+:::mcf-end

@@ -1,0 +1,306 @@
+---
+id: applying-gauss
+title: 'Finding fields with Gauss''s law'
+description: 'Choosing a Gaussian surface and finding the fields of spheres, long lines and cylinders, sheets and slabs.'
+estimated_duration: PT70M
+learning_outcomes:
+  - id: gauss-choose
+    statement: 'Decide from symmetry whether Gauss''s law gives the field, and choose the surface.'
+  - id: gauss-apply
+    statement: 'Derive the field inside and outside spherical, cylindrical and planar charge.'
+completion:
+  all:
+    - activity: applying-gauss-notes
+      requirement: viewed
+    - activity: applying-gauss-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: applying-gauss-notes
+title: 'Symmetry does the work'
+:::
+
+# Finding fields with Gauss's law
+
+Gauss's law is always true. It is only sometimes *useful* for finding a field. The left side is an integral of the unknown $\vec E$. To solve for $E$ we have to pull it out of the integral, and we can do that only when symmetry tells us beforehand that $E$ is constant over parts of the surface and either perpendicular or parallel to it. Three symmetries work.
+
+| Symmetry of the charge | Direction of $\vec E$ | Gaussian surface | Flux |
+|---|---|---|---|
+| Spherical | radial | concentric sphere | $E\,4\pi r^2$ |
+| Long line or cylinder | radial, away from the axis | coaxial cylinder of length $\ell$ | $E\,2\pi r\ell$ |
+| Large flat sheet or slab | perpendicular to the sheet | pillbox through it | $E\,2A$ |
+
+A finite rod, a disk, a cube or a ring doesn't qualify. For those go back to integration.
+
+## Four steps
+
+1. **Symmetry.** Say what $\vec E$ can depend on and which way it must point.
+2. **Surface.** Choose one through the point where you want $E$.
+3. **Flux.** Write it as $E\times$(area crossed).
+4. **Enclosed charge.** Often the hard part: use the charge density and only the volume *inside your surface*.
+
+## Example 1: a uniformly charged ball
+
+![A ball of radius R with charge Q. One dashed Gaussian sphere is inside the ball and one is outside it.](asset:gauss-sphere)
+
+*An insulating ball of radius $R$ has charge $Q$ spread evenly through its volume. Find $E$ everywhere.*
+
+**Outside, $r>R$.** The surface encloses all of $Q$: $E\,4\pi r^2=Q/\varepsilon_0$, so $E=\dfrac{kQ}{r^2}$. From outside, the ball is indistinguishable from a point charge at its centre.
+
+**Inside, $r<R$.** The surface encloses only the part of the charge within $r$. Uniform density means the fraction is the ratio of volumes, $r^3/R^3$:
+
+$$
+E\,4\pi r^2=\frac{Q}{\varepsilon_0}\frac{r^3}{R^3}\quad\Rightarrow\quad E=\frac{kQ}{R^3}\,r .
+$$
+
+![Graph of E against r. It rises in a straight line to kQ over R squared at the surface, then falls as one over r squared.](asset:ball-field-graph)
+
+**Check.** At $r=R$ both give $kQ/R^2$. At the centre $E=0$ by symmetry. The charge farther out than $r$ contributes nothing: in a uniform spherical shell the pushes from all sides cancel everywhere inside. For numbers: $Q=5.00$ nC, $R=4.00$ cm gives $E=2.81\times10^4$ N/C at the surface and half that at 2.00 cm.
+
+## Example 2: a long charged line, and a coaxial cable
+
+![A Gaussian cylinder of radius r and length l around a charged line. The field crosses only the curved side.](asset:gauss-cylinder)
+
+*Find the field at distance $r$ from a long line with density $\lambda$.*
+
+The field points straight out from the line and depends only on $r$. On a coaxial cylinder of length $\ell$, the end caps have $\vec E$ lying along them, so no flux. The side gives
+
+$$
+E\,(2\pi r\ell)=\frac{\lambda\ell}{\varepsilon_0}\quad\Rightarrow\quad E=\frac{\lambda}{2\pi\varepsilon_0r}=\frac{2k\lambda}{r}.
+$$
+
+The length $\ell$ cancels, as it must, since we invented it. The field falls as $1/r$, slower than a point charge's, because the line keeps going in both directions.
+
+*Now a coaxial cable: a wire with $+\lambda$ inside a metal tube with $-\lambda$.* Between them, the enclosed charge is $\lambda\ell$, so $E=2k\lambda/r$ just as before. Outside the tube, the enclosed charge is zero, so $E=0$. That is why such cables neither radiate nor pick up interference.
+
+With $\lambda=25.0$ nC/m, at $r=3.00$ mm: $E=2(8.99\times10^9)(25.0\times10^{-9})/(3.00\times10^{-3})=1.50\times10^5$ N/C.
+
+## Example 3: a sheet and a slab
+
+![A pillbox passes through a charged sheet. Field leaves through both ends.](asset:gauss-pillbox)
+
+**Sheet.** The pillbox has two end faces of area $A$ and encloses $\sigma A$: $2EA=\sigma A/\varepsilon_0$, so $E=\sigma/2\varepsilon_0$. Two lines instead of a page of integration.
+
+**Slab.** A thick slab from $z=-b$ to $z=+b$ has uniform volume density $\rho$. By symmetry $E=0$ at the middle. A pillbox from $-z$ to $+z$ inside the slab encloses $\rho A(2z)$, so $2EA=2\rho Az/\varepsilon_0$ and $E=\rho z/\varepsilon_0$, growing with distance from the middle. Outside, the enclosed charge is $2\rho Ab$, so $E=\rho b/\varepsilon_0$, constant. **Check:** calling $\sigma=2\rho b$ gives $\sigma/2\varepsilon_0$, the sheet result.
+
+## When density varies
+
+If $\rho$ depends on $r$, the volume ratio no longer works. Integrate shells: $q_\text{enc}=\int_0^r\rho(r')\,4\pi r'^2\,dr'$. For a cylinder the shell is $2\pi r'\ell\,dr'$.
+
+## Common mistakes
+
+- **Using the total charge $Q$ for a point inside.** Ask: what is inside *my* surface?
+- **Mixing up the two radii.** The $r$ on the left side is the Gaussian surface; $R$ belongs to the object.
+- **Applying the line formula near the end of a short rod.** "Long" means $r$ is much smaller than the distance to either end.
+- **Counting one pillbox face.** For a sheet of charge the field leaves both faces.
+
+## Recap
+
+Ball: $kQ/r^2$ outside, $kQr/R^3$ inside. Shell: zero inside. Line: $2k\lambda/r$. Sheet: $\sigma/2\varepsilon_0$. For any of these, start from $E\times\text{area}=q_\text{enc}/\varepsilon_0$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: applying-gauss-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'An insulating ball of radius 5.00 cm has $+6.00$ nC spread evenly through it. Find the field 6.32 cm from its centre, in N/C.'
+answer: 13500
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Outside, treat it as a point charge.'
+explanation: '$E=kQ/r^2=53.94/(0.0632)^2=53.94/0.003994=1.35\times10^4$ N/C.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'For the same ball ($R=5.00$ cm, $Q=+6.00$ nC), find the field 3.00 cm from the centre, in N/C.'
+answer: 12900
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Inside: $E=kQr/R^3$.'
+explanation: '$E=53.94(0.0300)/(0.0500)^3=1.618/(1.25\times10^{-4})=1.29\times10^4$ N/C.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A long thread has $\lambda=+15.0$ nC/m. What is the field 0.150 m from it, in N/C?'
+answer: 1800
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$E=2k\lambda/r$.'
+explanation: '$E=2(8.99\times10^9)(1.50\times10^{-8})/0.150=1.80\times10^3$ N/C.'
+```
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'For which charge distributions can you find the field **near the object** with Gauss''s law and one line of algebra?'
+options:
+  - id: a
+    text: 'A very large uniformly charged sheet'
+  - id: b
+    text: 'The middle region of a very long uniformly charged cylinder'
+  - id: c
+    text: 'A uniformly charged spherical shell'
+  - id: d
+    text: 'A uniformly charged cube'
+  - id: e
+    text: 'A uniformly charged ring'
+answer: [a, b, c]
+scoring: partial
+hint: 'On your surface, is $E$ constant and perpendicular (or parallel)?'
+explanation: 'Spherical, long-cylindrical and planar symmetry work. For a cube or a ring, the field varies over any simple closed surface, so $E$ can''t come out of the integral. Gauss''s law is still true there, but it doesn''t solve the problem.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A thin spherical shell of radius $R$ carries charge $Q$ spread evenly over its surface. The field at $r=R/2$ is'
+options:
+  - id: a
+    text: '$4kQ/R^2$.'
+    feedback: 'This treats the shell as a point charge at its centre, which only works outside.'
+  - id: b
+    text: '$kQ/R^2$.'
+    feedback: 'That''s the value just outside the surface.'
+  - id: c
+    text: '$kQ/(2R^2)$.'
+    feedback: 'That''s the result for a solid ball with charge throughout its volume.'
+  - id: d
+    text: 'zero.'
+    feedback: 'Correct: a Gaussian sphere at $R/2$ encloses no charge.'
+answer: d
+hint: 'How much charge lies inside $r=R/2$?'
+explanation: '$q_\text{enc}=0$, so $E\,4\pi r^2=0$ and, by symmetry, $E=0$ everywhere inside.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A long insulating cylinder of radius 2.00 cm has uniform volume charge density $\rho=48.0\ \mathrm{\mu C/m^3}$. Find the field 2.00 cm from its axis (at its surface), in N/C.'
+answer: 54200
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Enclosed charge is $\rho\pi r^2\ell$.'
+explanation: '$E\,2\pi r\ell=\rho\pi r^2\ell/\varepsilon_0$, so $E=\dfrac{\rho r}{2\varepsilon_0}=\dfrac{(4.80\times10^{-5})(0.0200)}{2(8.85\times10^{-12})}=5.42\times10^4$ N/C.'
+```
+```mcf-question
+id: p7
+type: ordering
+prompt: 'Order the argument that finds the field a distance $r$ from a long charged line.'
+items:
+  - id: s1
+    text: 'The end caps have no flux because $\vec E$ is parallel to them.'
+  - id: s2
+    text: 'The curved side has flux $E(2\pi r\ell)$, since $E$ is constant and perpendicular there.'
+  - id: s3
+    text: 'By symmetry, $\vec E$ points straight away from the line and its size depends only on $r$.'
+  - id: s4
+    text: 'Set the flux equal to $\lambda\ell/\varepsilon_0$ and solve: $E=\lambda/(2\pi\varepsilon_0r)$.'
+  - id: s5
+    text: 'The enclosed charge is $\lambda\ell$.'
+  - id: s6
+    text: 'Choose a closed cylinder of radius $r$ and length $\ell$ centred on the line.'
+answer: [s3, s6, s1, s2, s5, s4]
+scoring: partial
+hint: 'Symmetry comes first: it justifies the choice of surface.'
+explanation: 'The logic is symmetry, surface, flux (caps, then side), enclosed charge, solve. Without the first step the fourth can''t be justified.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: applying-gauss-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Just outside the surface of an insulating ball of radius 3.00 cm, the field is $7.99\times10^4$ N/C, pointing outward. What is the ball''s charge in C?'
+answer: 8.00e-9
+unit: 'C'
+tolerance:
+  relative: 0.02
+hint: '$E=kQ/R^2$.'
+explanation: '$Q=ER^2/k=(7.99\times10^4)(9.00\times10^{-4})/(8.99\times10^9)=8.00\times10^{-9}$ C.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'The field 2.0 cm from a long charged wire is 900 N/C. At 6.0 cm it is'
+options:
+  - id: a
+    text: '300 N/C.'
+    feedback: 'Correct: the field of a line goes as $1/r$.'
+  - id: b
+    text: '2700 N/C.'
+    feedback: 'The field gets weaker with distance.'
+  - id: c
+    text: '900 N/C.'
+    feedback: 'That''s for a large sheet.'
+  - id: d
+    text: '100 N/C.'
+    feedback: 'That''s $1/r^2$, for a point charge.'
+answer: a
+hint: 'How does a line''s field depend on $r$?'
+explanation: '$E\propto1/r$, so tripling the distance gives $900/3=300$ N/C.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Two concentric thin spherical shells have radii 2.00 cm and 5.00 cm and charges $+4.00$ nC (inner) and $-9.00$ nC (outer). What is the size of the field at $r=3.53$ cm, in N/C?'
+answer: 28900
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Which charges are inside $r=3.53$ cm?'
+explanation: 'Only the inner shell counts: $E=(8.99\times10^9)(4.00\times10^{-9})/(0.0353)^2=35.96/(1.246\times10^{-3})=2.89\times10^4$ N/C, outward.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'For the same two shells, what is the size of the field at $r=10.0$ cm, in N/C?'
+answer: 4500
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Now both shells are enclosed.'
+explanation: '$q_\text{enc}=-5.00$ nC. $E=(8.99\times10^9)(5.00\times10^{-9})/(0.100)^2=4.50\times10^3$ N/C, inward.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'A ball of radius $R$ has density $\rho(r)=\alpha r$. What charge is inside radius $r<R$?'
+options:
+  - id: a
+    text: '$\pi\alpha r^4$'
+    feedback: 'Correct: $\int_0^r\alpha r''\,4\pi r''^2dr''$.'
+  - id: b
+    text: '$\frac43\pi\alpha r^3$'
+    feedback: 'The units don''t work: $\alpha r^3$ is C/m.'
+  - id: c
+    text: '$\frac43\pi\alpha r^4$'
+    feedback: 'That multiplies the volume by the density at the edge. The density is smaller inside.'
+  - id: d
+    text: '$4\pi\alpha r^3$'
+    feedback: 'That''s the integrand, not the integral.'
+answer: a
+hint: 'Add up shells of volume $4\pi r''^2dr''$.'
+explanation: '$q=\int_0^r(\alpha r'')(4\pi r''^2)\,dr''=4\pi\alpha\cdot\dfrac{r^4}4=\pi\alpha r^4$. Gauss''s law then gives $E=\alpha r^2/(4\varepsilon_0)$.'
+```
+
+:::mcf-end

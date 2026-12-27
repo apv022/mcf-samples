@@ -1,0 +1,319 @@
+---
+id: hess-formation
+title: "\"Hess's law and enthalpies of formation\""
+estimated_duration: PT65M
+learning_outcomes:
+  - id: hess
+    statement: "Combine thermochemical equations to obtain an unmeasured enthalpy change."
+  - id: formation
+    statement: "Calculate reaction enthalpies from standard enthalpies of formation."
+completion:
+  all:
+    - activity: hess-formation-notes
+      requirement: viewed
+    - activity: hess-formation-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: hess-formation-notes
+title: "Measuring the unmeasurable"
+:::
+
+# Measuring the unmeasurable
+
+How much heat is released when graphite burns to carbon *monoxide*? You cannot measure this directly, because some CO₂ always forms too. Yet the value is in every table, accurate to 0.1 kJ/mol. The trick is that enthalpy is a state function.
+
+## Hess's law
+
+**If a reaction can be written as the sum of several steps, its $\Delta H$ is the sum of the steps' $\Delta H$.** It does not matter whether the steps really happen that way.
+
+![Enthalpy levels. Carbon plus oxygen at the top, carbon monoxide plus half an oxygen 110.5 kJ below, carbon dioxide 393.5 kJ below the top. The lower step is 283.0 kJ](asset:hess-cycle)
+
+Both of these can be measured:
+
+$$
+\begin{aligned}
+\text{C}(s)+\text{O}_2(g)&\rightarrow\text{CO}_2(g) &\Delta H&=-393.5\ \text{kJ}\\
+\text{CO}(g)+\tfrac12\text{O}_2(g)&\rightarrow\text{CO}_2(g) &\Delta H&=-283.0\ \text{kJ}
+\end{aligned}
+$$
+
+Keep the first, reverse the second ($+283.0$) and add. CO₂ and half of the O₂ cancel:
+
+$$
+\text{C}(s)+\tfrac12\text{O}_2(g)\rightarrow\text{CO}(g)\qquad\Delta H = -110.5\ \text{kJ}
+$$
+
+**Strategy.** Look for a substance that appears in only *one* of the given equations. The target tells you on which side it must be and with what coefficient. Fix that equation, then go to the next substance. Substances that appear in several equations take care of themselves and serve as a check.
+
+## Standard enthalpy of formation
+
+Rather than tabulating millions of reactions, tabulate one number per compound. The **standard enthalpy of formation** $\Delta_fH^\circ$ is the enthalpy change when *one mole* of the substance is made from its elements in their most stable forms, all at 1 bar and (usually) 25 °C. For an element in its stable form, such as $\text{O}_2(g)$, $\text{Br}_2(l)$ or C(graphite), it is zero by definition.
+
+Every reaction can be thought of as taking reactants apart into elements and building products from them, so
+
+$$
+\Delta_rH^\circ = \sum\nu\,\Delta_fH^\circ(\text{products})-\sum\nu\,\Delta_fH^\circ(\text{reactants})
+$$
+
+Why products *minus* reactants? Reactants are "un-formed", which reverses their sign.
+
+## Worked example 1: Hess's law with three equations
+
+*Find $\Delta H$ for $\text{C}_2\text{H}_4(g)+\text{H}_2(g)\rightarrow\text{C}_2\text{H}_6(g)$ from the enthalpies of combustion to liquid water: ethene −1411.0, hydrogen −285.8, ethane −1560.4 kJ/mol.*
+
+1. $\text{C}_2\text{H}_4+3\text{O}_2\rightarrow2\text{CO}_2+2\text{H}_2\text{O}$: keep, −1411.0.
+2. $\text{H}_2+\tfrac12\text{O}_2\rightarrow\text{H}_2\text{O}$: keep, −285.8.
+3. $\text{C}_2\text{H}_6+\tfrac72\text{O}_2\rightarrow2\text{CO}_2+3\text{H}_2\text{O}$: reverse, +1560.4.
+
+The oxygen: $3+\tfrac12-\tfrac72 = 0$. CO₂: $2-2 = 0$. Water: $2+1-3 = 0$. Good.
+
+$$\Delta H = -1411.0-285.8+1560.4 = -136.4\ \text{kJ}$$
+
+**Shape to remember:** with *combustion* data the pattern is reactants minus products, the opposite of formation data. Do not memorise it. Derive it by reversing equations.
+
+## Worked example 2: formation enthalpies both ways
+
+*(a) Find $\Delta H^\circ$ for* $4\text{NH}_3(g)+5\text{O}_2(g)\rightarrow4\text{NO}(g)+6\text{H}_2\text{O}(g)$.
+
+$$
+\begin{aligned}
+\Delta H^\circ &= [4(91.3)+6(-241.8)]-[4(-45.9)+5(0)]\\
+&= [365.2-1450.8]-[-183.6] = -902.0\ \text{kJ}
+\end{aligned}
+$$
+
+That is per 4 mol of NH₃, or −225.5 kJ per mole of ammonia.
+
+*(b) Burning one mole of liquid cyclohexane, $\text{C}_6\text{H}_{12}$, to CO₂ and liquid water releases 3919.6 kJ. Find $\Delta_fH^\circ$ of cyclohexane.*
+
+$\text{C}_6\text{H}_{12}+9\text{O}_2\rightarrow6\text{CO}_2+6\text{H}_2\text{O}(l)$:
+
+$$
+-3919.6 = 6(-393.5)+6(-285.8)-\Delta_fH^\circ\ \Rightarrow\ \Delta_fH^\circ = -4075.8+3919.6 = -156.2\ \text{kJ/mol}
+$$
+
+**Check.** Similar hydrocarbons have small negative values, so the size is reasonable. The result is a small difference of two large numbers, so a 0.1% error in the combustion value (4 kJ) is a 2.5% error here.
+
+## Common mistakes
+
+- Using $\text{H}_2\text{O}(g)$ where the product is liquid: 44 kJ/mol off each time.
+- Forgetting the coefficients in the sum.
+- Losing a minus sign when subtracting a negative number. Use brackets.
+- Giving O₃(g) or O(g) a value of zero. Only the *stable* form is zero.
+
+## Recap
+
+$\Delta H$ adds along any path. $\Delta_rH^\circ=\sum\nu\Delta_fH^\circ(\text{prod})-\sum\nu\Delta_fH^\circ(\text{react})$. Elements in their standard state are 0. States matter.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: hess-formation-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+Use the enthalpies of formation in the *Reference* chapter. Those needed here (in kJ/mol): $\text{H}_2\text{O}(l)$ −285.8, $\text{H}_2\text{O}(g)$ −241.8, $\text{CO}_2$ −393.5, CO −110.5, $\text{C}_3\text{H}_8$ −103.8, $\text{Fe}_2\text{O}_3$ −824.2, $\text{Al}_2\text{O}_3$ −1676, $\text{NO}_2$ 33.2, $\text{N}_2\text{O}_4$ 11.1, $\text{C}_2\text{H}_5\text{OH}(l)$ −277.6, $\text{CaCO}_3$ −1220.0, CaO −634.9.
+
+```mcf-question
+id: h1
+type: numeric
+prompt: |-
+  Calculate $\Delta H^\circ$ in kJ for $\text{C}_3\text{H}_8(g)+5\text{O}_2(g)\rightarrow3\text{CO}_2(g)+4\text{H}_2\text{O}(l)$.
+answer: -2219.9
+unit: "kJ"
+tolerance:
+  relative: 0.001
+hint: |-
+  O₂ contributes zero.
+explanation: |-
+  $3(-393.5)+4(-285.8)-(-103.8) = -1180.5-1143.2+103.8 = -2219.9$ kJ.
+```
+
+```mcf-question
+id: h2
+type: numeric
+prompt: |-
+  Calculate $\Delta H^\circ$ in kJ for the thermite reaction $2\text{Al}(s)+\text{Fe}_2\text{O}_3(s)\rightarrow\text{Al}_2\text{O}_3(s)+2\text{Fe}(s)$.
+answer: -851.8
+unit: "kJ"
+tolerance:
+  relative: 0.002
+hint: |-
+  Only the two oxides have nonzero values.
+explanation: |-
+  $-1676-(-824.2) = -851.8$ kJ.
+```
+
+```mcf-question
+id: h3
+type: numeric
+prompt: |-
+  Given (1) $\text{N}_2+2\text{O}_2\rightarrow2\text{NO}_2$, $\Delta H = +66.4$ kJ and (2) $\text{N}_2+2\text{O}_2\rightarrow\text{N}_2\text{O}_4$, $\Delta H = +11.1$ kJ, find $\Delta H$ in kJ for $2\text{NO}_2\rightarrow\text{N}_2\text{O}_4$.
+answer: -55.3
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Reverse (1) and add (2).
+explanation: |-
+  $-66.4+11.1 = -55.3$ kJ. Making a bond releases energy, so the sign is plausible.
+```
+
+```mcf-question
+id: h4
+type: numeric
+prompt: |-
+  Given $\text{S}+\text{O}_2\rightarrow\text{SO}_2$, $\Delta H = -296.8$ kJ, and $2\text{SO}_2+\text{O}_2\rightarrow2\text{SO}_3$, $\Delta H = -197.8$ kJ, find $\Delta H$ in kJ for $\text{SO}_3\rightarrow\text{S}+\tfrac32\text{O}_2$.
+answer: 395.7
+unit: "kJ"
+tolerance:
+  relative: 0.002
+hint: |-
+  Which equations must be reversed? Which one halved?
+explanation: |-
+  Reverse and halve the second: $\text{SO}_3\rightarrow\text{SO}_2+\tfrac12\text{O}_2$, $+98.9$. Reverse the first: $+296.8$. The sum is $+395.7$ kJ, which is $-\Delta_fH^\circ(\text{SO}_3)$.
+```
+
+```mcf-question
+id: h5
+type: multiple_choice
+prompt: |-
+  Which reaction has $\Delta H^\circ$ equal to $\Delta_fH^\circ$ of its product?
+options:
+  - id: a
+    text: |-
+      $\text{Na}(s)+\tfrac12\text{Cl}_2(g)\rightarrow\text{NaCl}(s)$
+    feedback: |-
+      One mole, from elements in their standard states.
+  - id: b
+    text: |-
+      $2\text{Na}(s)+\text{Cl}_2(g)\rightarrow2\text{NaCl}(s)$
+    feedback: |-
+      This is twice $\Delta_fH^\circ$.
+  - id: c
+    text: |-
+      $\text{Na}(g)+\text{Cl}(g)\rightarrow\text{NaCl}(s)$
+    feedback: |-
+      Gaseous atoms are not the standard states.
+  - id: d
+    text: |-
+      $\text{Na}^+(g)+\text{Cl}^-(g)\rightarrow\text{NaCl}(s)$
+    feedback: |-
+      This starts from ions, not elements.
+answer: a
+hint: |-
+  One mole of product, elements in their stable forms.
+explanation: |-
+  The definition fixes both the amount (one mole) and the starting point (stable elements at 1 bar).
+```
+
+```mcf-question
+id: h6
+type: numeric
+prompt: |-
+  How much heat, in kJ, is released per *gram* of liquid ethanol when it burns to CO₂ and *liquid* water? ($M = 46.07$ g/mol; $\text{C}_2\text{H}_5\text{OH}+3\text{O}_2\rightarrow2\text{CO}_2+3\text{H}_2\text{O}$)
+answer: 29.7
+unit: "kJ/g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Find $\Delta H^\circ$ per mole, then divide by $M$.
+explanation: |-
+  $2(-393.5)+3(-285.8)+277.6 = -1366.8$ kJ/mol. $1366.8/46.07 = 29.7$ kJ/g.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: hess-formation-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  Find $\Delta H^\circ$ in kJ for $\text{CaCO}_3(s)\rightarrow\text{CaO}(s)+\text{CO}_2(g)$ with the values listed in the practice section.
+answer: 191.6
+unit: "kJ"
+tolerance:
+  relative: 0.003
+hint: |-
+  Products minus reactants, carefully with signs.
+explanation: |-
+  $(-634.9-393.5)-(-1220.0) = -1028.4+1220.0 = +191.6$ kJ. Endothermic, which is why lime kilns need fuel.
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: |-
+  Find $\Delta H^\circ$ in kJ for $\text{N}_2\text{H}_4(l)+\text{O}_2(g)\rightarrow\text{N}_2(g)+2\text{H}_2\text{O}(l)$, with $\Delta_fH^\circ(\text{N}_2\text{H}_4,l) = +50.6$ kJ/mol.
+answer: -622.2
+unit: "kJ"
+tolerance:
+  relative: 0.003
+hint: |-
+  N₂ and O₂ are elements in their standard states.
+explanation: |-
+  $2(-285.8)-50.6 = -622.2$ kJ. Hydrazine lies above its elements, which makes it a good fuel.
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: |-
+  Burning one mole of liquid benzene, $\text{C}_6\text{H}_6+\tfrac{15}{2}\text{O}_2\rightarrow6\text{CO}_2+3\text{H}_2\text{O}(l)$, has $\Delta H^\circ = -3267.6$ kJ. Find $\Delta_fH^\circ$ of benzene in kJ/mol.
+answer: 49.2
+unit: "kJ/mol"
+tolerance:
+  relative: 0.02
+hint: |-
+  Put the unknown into products minus reactants.
+explanation: |-
+  $-3267.6 = 6(-393.5)+3(-285.8)-x = -3218.4-x$, so $x = +49.2$ kJ/mol.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  Why can $\Delta H$ of a reaction be found with Hess's law even if the steps used never happen in the flask?
+options:
+  - id: a
+    text: |-
+      The steps all release the same heat
+    feedback: |-
+      They usually differ.
+  - id: b
+    text: |-
+      Enthalpy is a state function, so its change depends only on the start and the end
+    feedback: |-
+      Correct.
+  - id: c
+    text: |-
+      Heat is a state function
+    feedback: |-
+      $q$ depends on the path in general. Only at constant pressure does it equal $\Delta H$.
+  - id: d
+    text: |-
+      The steps are always faster than the real reaction
+    feedback: |-
+      Rate has nothing to do with it.
+answer: b
+hint: |-
+  Think of the altitude difference between two places.
+explanation: |-
+  Between two fixed states the enthalpy difference is one number. Any path, real or on paper, gives it.
+```
+
+:::mcf-end

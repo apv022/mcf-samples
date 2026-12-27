@@ -1,0 +1,11 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  points-per-period: '= 60*0.1*40+1'
+  subplot-index: '[c,r]=ind2sub([2 3],4); assert(r==2&&c==2); disp(4)'
+  length-error: 'assert(numel(linspace(0,1,100))==100 && numel(0:0.01:1)==101)'
+  misleading: assert((107-100)/(102-100)==3.5)
+  minimum-time: prompt

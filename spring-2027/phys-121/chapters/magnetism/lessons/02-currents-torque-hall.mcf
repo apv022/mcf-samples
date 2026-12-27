@@ -1,0 +1,299 @@
+---
+id: currents-torque-hall
+title: 'Forces on currents, torque on loops and the Hall effect'
+description: 'Force on a wire, magnetic dipole moment and torque, the DC motor, and the Hall effect as a sensor.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: wire-force
+    statement: 'Find the magnetic force on straight and bent current-carrying wires.'
+  - id: loop-torque
+    statement: 'Calculate the torque on a current loop and explain a simple motor.'
+  - id: hall
+    statement: 'Use the Hall voltage to find a field, carrier density or carrier sign.'
+completion:
+  all:
+    - activity: currents-torque-hall-notes
+      requirement: viewed
+    - activity: currents-torque-hall-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: currents-torque-hall-notes
+title: 'Motors and sensors'
+:::
+
+# Forces on currents, torque on loops and the Hall effect
+
+Every electric motor, from a phone's vibrator to a train's drive, works because a wire carrying current is pushed by a magnetic field. The push on one electron is about $10^{-23}$ N. There are a lot of electrons.
+
+## Force on a wire
+
+In a wire of length $L$ and cross-section $A$ there are $nAL$ moving charges, each with force $ev_dB$. Together that is $(nAL)(ev_dB)$. Since $neAv_d=I$,
+
+$$
+\vec F=I\,\vec L\times\vec B,\qquad F=ILB\sin\phi ,
+$$
+
+with $\vec L$ along the current. Using the current direction takes care of the electron's sign: the double reversal (negative charge, opposite motion) cancels.
+
+![A horizontal wire with current to the right in a field into the page feels an upward force.](asset:wire-force)
+
+For a curved wire, add $I\,d\vec l\times\vec B$. In a *uniform* field the sum of all $d\vec l$ is just the straight vector from start to end. So a bent wire feels the same total force as a straight one between the same ends, and a **closed loop in a uniform field feels no net force**.
+
+## Example 1: levitating a wire
+
+*A horizontal copper wire has mass 46.6 g per metre. What field, in what direction, holds it up against gravity at 28.0 A?*
+
+**Solve.** Per metre, $IB=\lambda g$ with $\lambda=0.0466$ kg/m: $B=(0.0466)(9.81)/28.0=0.0163$ T, horizontal and perpendicular to the wire. **Check the direction:** for current to the right, a field into the page gives an upward force, as in the figure.
+
+That is 300 times the Earth's field, so power lines don't float.
+
+## Torque on a loop
+
+![Side view of a current loop in a field to the right. Forces on its two sides are up and down and turn the loop so that its moment lines up with the field.](asset:loop-torque)
+
+Take a rectangular loop with sides $a$ and $b$, able to turn about an axis perpendicular to $\vec B$. The forces on the two sides of length $a$ are each $IaB$, in opposite directions, and act a distance $b\sin\theta$ apart. So the net force is zero, but the torque is $\tau=(IaB)(b\sin\theta)=I(ab)B\sin\theta$. For $N$ turns and any flat shape of area $A$:
+
+$$
+\vec\tau=\vec\mu\times\vec B,\qquad \mu=NIA,\qquad\tau=\mu B\sin\theta .
+$$
+
+$\vec\mu$ is the **magnetic dipole moment**. Its direction: curl the fingers of your right hand along the current, and the thumb points along $\vec\mu$. The angle $\theta$ is between $\vec\mu$ (the loop's *normal*) and $\vec B$. The potential energy is $U=-\mu B\cos\theta$, the same as for an electric dipole. A compass needle is such a dipole, made of countless atomic loops.
+
+**Motor.** Left alone, the loop swings until $\vec\mu$ is along $\vec B$ and stops there. A motor uses a sliding contact (**commutator**) to reverse the current at that moment, so the torque keeps pushing the same way around.
+
+## Example 2: a small motor
+
+*A coil of 120 turns, 3.00 cm by 4.00 cm, carries 0.800 A in a 0.250 T field. Find its maximum torque, and the torque when the plane of the coil makes $60.0^\circ$ with the field.*
+
+**Solve.** $\mu=NIA=(120)(0.800)(1.20\times10^{-3})=0.1152\ \mathrm{A\,m^2}$. $\tau_{\max}=\mu B=0.0288$ N·m. If the plane is at $60.0^\circ$ to $\vec B$, the normal is at $30.0^\circ$: $\tau=0.0288\sin30.0^\circ=0.0144$ N·m.
+
+**Check.** Maximum torque occurs when the field lies *in the plane* of the coil, when the forces have the longest lever arm.
+
+## The Hall effect
+
+![A strip with current to the right in a field into the page. Electrons drift left and are pushed to the top edge, so the bottom edge becomes positive. A voltmeter reads the voltage across the width.](asset:hall-effect)
+
+Send a current through a flat strip of width $w$ and thickness $t$, with $\vec B$ perpendicular to its face. The moving charges are pushed to one edge and pile up there, until the sideways electric field they create balances the magnetic force: $eE_H=ev_dB$. The voltage across the width is $V_H=E_Hw=v_dBw$. With $I=ne(wt)v_d$,
+
+$$
+V_H=\frac{IB}{net}.
+$$
+
+Two uses:
+
+- **Measure $B$.** $V_H$ is proportional to the field. Your phone's compass and the wheel sensors in a car are Hall sensors. Semiconductors work best, because their small $n$ gives a large voltage.
+- **Find the sign of the carriers.** This is the one experiment in this course in which it matters. For the same current, positive and negative carriers are pushed to the *same* edge, so the sign of $V_H$ is opposite. Most metals show electrons. Some semiconductors behave as if they had positive carriers, called holes.
+
+## Example 3: a Hall probe
+
+*A copper strip 0.100 mm thick ($n=8.5\times10^{28}\ \mathrm{m^{-3}}$) carries 10.0 A in a 1.50 T field. Find $V_H$. What would it be for a semiconductor with $n=1.0\times10^{22}\ \mathrm{m^{-3}}$ carrying 10.0 mA?*
+
+**Solve.** Copper: $V_H=\dfrac{(10.0)(1.50)}{(8.5\times10^{28})(1.60\times10^{-19})(1.00\times10^{-4})}=1.1\times10^{-5}$ V, 11 µV. Semiconductor: $V_H=\dfrac{(0.0100)(1.50)}{(1.0\times10^{22})(1.60\times10^{-19})(1.00\times10^{-4})}=0.094$ V. A thousand times less current gives 8500 times more signal.
+
+## Common mistakes
+
+- **Taking $\theta$ from the plane of the loop.** Use the normal.
+- **Forgetting the number of turns.**
+- **Expecting a net force on a loop in a uniform field.** There's only a torque.
+- **Using the width instead of the thickness in $V_H=IB/(net)$.** The width cancels. $t$ is the dimension *along* $\vec B$.
+
+## Recap
+
+$F=ILB\sin\phi$; closed loop in uniform field: $\sum\vec F=0$. $\mu=NIA$, $\tau=\mu B\sin\theta$, $U=-\mu B\cos\theta$. $V_H=IB/(net)$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: currents-torque-hall-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A 25.0 cm wire carrying 4.00 A is perpendicular to a 0.150 T field. What is the size of the force on it, in N?'
+answer: 0.150
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: '$F=ILB$.'
+explanation: '$F=(4.00)(0.250)(0.150)=0.150$ N.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A wire carries current **north** in a field that points straight **down**. The force on the wire is toward the'
+options:
+  - id: a
+    text: 'south.'
+    feedback: 'The force is perpendicular to the wire.'
+  - id: b
+    text: 'up.'
+    feedback: 'The force is perpendicular to the field.'
+  - id: c
+    text: 'west.'
+    feedback: 'Correct: north × down = west.'
+  - id: d
+    text: 'east.'
+    feedback: 'That''s the reverse order. Fingers go along the current first, then curl toward the field.'
+answer: c
+hint: 'Let north be $+y$, east $+x$, up $+z$.'
+explanation: '$\hat\jmath\times(-\hat k)=-(\hat\jmath\times\hat k)=-\hat\imath$, which is west.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A circular coil with 50 turns of radius 2.00 cm carries 0.750 A. What is its magnetic moment, in A·m²?'
+answer: 0.0471
+unit: 'A·m²'
+tolerance:
+  relative: 0.02
+hint: '$\mu=NIA$.'
+explanation: '$\mu=(50)(0.750)\pi(0.0200)^2=0.0471\ \mathrm{A\,m^2}$.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'That coil is in a 0.500 T field with its axis (normal) at $30.0^\circ$ to the field. What is the torque in N·m?'
+answer: 0.0118
+unit: 'N·m'
+tolerance:
+  relative: 0.02
+hint: '$\tau=\mu B\sin\theta$.'
+explanation: '$\tau=(0.0471)(0.500)\sin30.0^\circ=0.0118$ N·m.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A current loop is in a uniform magnetic field. For which orientation is the torque **zero** and the equilibrium **stable**?'
+options:
+  - id: a
+    text: 'The loop''s plane perpendicular to the field, with $\vec\mu$ along $\vec B$'
+    feedback: 'Correct: lowest energy.'
+  - id: b
+    text: 'The field lying in the plane of the loop'
+    feedback: 'The torque is largest there.'
+  - id: c
+    text: 'The loop''s plane perpendicular to the field, with $\vec\mu$ opposite to $\vec B$'
+    feedback: 'The torque is zero, but the slightest turn grows.'
+  - id: d
+    text: 'Any orientation, because the net force is zero'
+    feedback: 'Zero net force doesn''t mean zero torque.'
+answer: a
+hint: 'Minimize $U=-\mu B\cos\theta$.'
+explanation: '$U$ is lowest at $\theta=0$, where $\vec\mu\parallel\vec B$, and $\tau=\mu B\sin0=0$.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A Hall sensor with $n=2.00\times10^{22}\ \mathrm{m^{-3}}$ and thickness 0.150 mm carries 20.0 mA and gives 17.4 mV. What is the field, in T?'
+answer: 0.418
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Solve $V_H=IB/(net)$ for $B$.'
+explanation: '$B=\dfrac{V_Hnet}{I}=\dfrac{(0.0174)(2.00\times10^{22})(1.60\times10^{-19})(1.50\times10^{-4})}{0.0200}=0.418$ T.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A wire is bent into a semicircle of radius 0.150 m, with its plane perpendicular to a uniform 0.300 T field. It carries 4.00 A. What is the size of the force on the curved part, in N?'
+answer: 0.360
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'In a uniform field only the straight line between the ends matters.'
+explanation: 'The ends are $2R=0.300$ m apart. $F=I(2R)B=(4.00)(0.300)(0.300)=0.360$ N. Integrating $\int_0^\pi IRB\sin\theta\,d\theta=2IRB$ gives the same.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: currents-torque-hall-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A 0.350 kg rod 0.600 m long lies across two horizontal rails in a vertical field of 0.108 T. The coefficient of static friction is 0.500. What current just makes it slide, in A?'
+answer: 26.5
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Magnetic force equals maximum static friction.'
+explanation: '$ILB=\mu_smg$: $I=\dfrac{(0.500)(0.350)(9.81)}{(0.600)(0.108)}=\dfrac{1.717}{0.0648}=26.5$ A.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'In a strip carrying a current to the right, with $\vec B$ into the page, the **top** edge is found to be positive. The charge carriers are'
+options:
+  - id: a
+    text: 'impossible to determine.'
+    feedback: 'This is exactly what the Hall effect tells you.'
+  - id: b
+    text: 'at rest.'
+    feedback: 'Then there would be no current and no Hall voltage.'
+  - id: c
+    text: 'positive.'
+    feedback: 'Correct: both signs are pushed upward here, so a positive top means positive carriers.'
+  - id: d
+    text: 'negative.'
+    feedback: 'Electrons would be pushed to the top as well and make it negative.'
+answer: c
+hint: 'Find the force direction for carriers of either sign with this current.'
+explanation: '$\vec F=I\vec L\times\vec B$: right × into page = up, whatever the sign. Carriers pile up at the top, and the top is positive, so they''re positive.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A magnetic dipole with $\mu=0.800\ \mathrm{A\,m^2}$ in a 0.600 T field is turned from aligned with the field to opposite. How much work is needed, in J?'
+answer: 0.960
+unit: 'J'
+tolerance:
+  relative: 0.015
+hint: '$U=-\mu B\cos\theta$.'
+explanation: '$\Delta U=+\mu B-(-\mu B)=2\mu B=2(0.800)(0.600)=0.960$ J.'
+```
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A rectangular loop carrying current lies in a uniform field. Which statement is always true?'
+options:
+  - id: a
+    text: 'The net magnetic force on it is zero.'
+    feedback: 'Correct: opposite sides feel opposite forces.'
+  - id: b
+    text: 'The force on each side is zero.'
+    feedback: 'Sides not parallel to the field do feel a force.'
+  - id: c
+    text: 'The net torque on it is zero.'
+    feedback: 'Only when $\vec\mu$ is parallel or antiparallel to $\vec B$.'
+  - id: d
+    text: 'It moves toward the stronger field.'
+    feedback: 'The field is uniform.'
+answer: a
+hint: 'The sum of $d\vec l$ around a closed loop is zero.'
+explanation: '$\vec F=I\left(\oint d\vec l\right)\times\vec B=0$ in a uniform field, for any closed loop in any orientation.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A square coil of side 5.00 cm must give a maximum torque of 0.0300 N·m at 1.25 A in a 0.400 T field. How many turns does it need?'
+answer: 24
+tolerance:
+  relative: 0.02
+hint: '$\tau_{\max}=NIAB$.'
+explanation: '$N=\dfrac{0.0300}{(1.25)(2.50\times10^{-3})(0.400)}=24.0$, so 24 turns.'
+```
+
+:::mcf-end

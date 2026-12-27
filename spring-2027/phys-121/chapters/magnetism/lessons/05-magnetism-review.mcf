@@ -1,0 +1,199 @@
+---
+id: magnetism-review
+title: 'Chapter review: magnetic forces and fields'
+description: 'Mixed exam-style problems on forces, torque, the Hall effect and fields of currents.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: practice
+id: magnetism-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'An electron moving at $3.00\times10^6$ m/s follows a circular path of radius 1.50 cm. What is the field, in T (three significant figures)?'
+answer: 1.14e-3
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$B=mv/(er)$.'
+explanation: '$B=\dfrac{(9.11\times10^{-31})(3.00\times10^6)}{(1.60\times10^{-19})(0.0150)}=1.14\times10^{-3}$ T.'
+```
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'A proton moves toward the **east** in a magnetic field that points **north**. The force on it is'
+options:
+  - id: a
+    text: 'down.'
+    feedback: 'That''s for an electron.'
+  - id: b
+    text: 'west.'
+    feedback: 'The force must be perpendicular to the velocity.'
+  - id: c
+    text: 'up.'
+    feedback: 'Correct: east × north = up.'
+  - id: d
+    text: 'south.'
+    feedback: 'The force must be perpendicular to the field.'
+answer: c
+hint: '$\hat\imath\times\hat\jmath$.'
+explanation: 'With east $=\hat\imath$ and north $=\hat\jmath$, $\hat\imath\times\hat\jmath=\hat k$, up.'
+```
+```mcf-question
+id: r3
+type: numeric
+prompt: 'In a cyclotron with a 0.800 T field and a maximum radius of 0.300 m, what is the largest kinetic energy of the protons, in J?'
+answer: 4.41e-13
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$p=qBr$ and $K=p^2/2m$.'
+explanation: '$p=(1.60\times10^{-19})(0.800)(0.300)=3.84\times10^{-20}$ kg·m/s. $K=\dfrac{(3.84\times10^{-20})^2}{2(1.67\times10^{-27})}=4.41\times10^{-13}$ J $=2.76$ MeV.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'A 0.500 m wire of mass 10.0 g hangs horizontally from two springs in a horizontal field perpendicular to it. With 2.45 A flowing, the tension in the springs disappears. What is $B$, in T?'
+answer: 0.0801
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'The magnetic force balances the weight.'
+explanation: '$B=\dfrac{mg}{IL}=\dfrac{(0.0100)(9.81)}{(2.45)(0.500)}=0.0801$ T.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'A circular coil with 25 turns and radius 5.00 cm carries 1.20 A in a 0.160 T field. What is the maximum torque on it, in N·m?'
+answer: 0.0377
+unit: 'N·m'
+tolerance:
+  relative: 0.02
+hint: '$\tau=NIAB$.'
+explanation: '$A=7.854\times10^{-3}\ \mathrm{m^2}$. $\tau=(25)(1.20)(7.854\times10^{-3})(0.160)=0.0377$ N·m.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'A Hall sensor 0.200 mm thick carries 50.0 mA in a 0.500 T field and shows 15.0 mV. What is its carrier density, in $\mathrm{m^{-3}}$?'
+answer: 5.21e+22
+unit: 'm^-3'
+tolerance:
+  relative: 0.02
+hint: '$n=IB/(V_Het)$.'
+explanation: '$n=\dfrac{(0.0500)(0.500)}{(0.0150)(1.60\times10^{-19})(2.00\times10^{-4})}=5.21\times10^{22}\ \mathrm{m^{-3}}$.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'Two parallel wires 0.300 m apart carry 6.00 A and 4.00 A in the **same** direction. What is the size of the field at the point midway between them, in T?'
+answer: 2.67e-6
+unit: 'T'
+tolerance:
+  relative: 0.015
+hint: 'The fields oppose each other there.'
+explanation: '$B=\dfrac{(2\times10^{-7})(6.00-4.00)}{0.150}=2.67\times10^{-6}$ T.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'A wire has a circular loop of radius 3.00 cm in its middle, the straight parts continuing along the tangent line of the loop. With 5.00 A flowing, and the loop''s field and the straight wire''s field pointing the **same** way at the centre, what is $B$ there, in T?'
+answer: 1.38e-4
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Superpose a full loop and a long straight wire at distance $R$.'
+explanation: 'Loop: $\dfrac{\mu_0I}{2R}=1.047\times10^{-4}$ T. Wire: $\dfrac{\mu_0I}{2\pi R}=3.33\times10^{-5}$ T. Total: $1.38\times10^{-4}$ T.'
+```
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: 'A long straight wire carries $I$ spread uniformly over radius $a$. The magnitude of $B$ is the same at $r=a/2$ and at $r=$'
+options:
+  - id: a
+    text: '$\sqrt2a$'
+    feedback: 'There it is 0.71 of the surface value.'
+  - id: b
+    text: '$a$'
+    feedback: 'The surface value is twice as large as the value at $a/2$.'
+  - id: c
+    text: '$2a$'
+    feedback: 'Correct: both equal half the surface value.'
+  - id: d
+    text: '$4a$'
+    feedback: 'There it is 1/4 of the surface value.'
+answer: c
+hint: 'Inside $B\propto r$; outside $B\propto1/r$.'
+explanation: 'At $a/2$: $B=\frac12B_s$. Outside: $B=B_sa/r=\frac12B_s$ gives $r=2a$.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'A solenoid with 1200 turns, 0.500 m long, carries 1.00 A. What is the field inside, in T?'
+answer: 3.02e-3
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$n=N/\ell$.'
+explanation: '$B=(4\pi\times10^{-7})(2400)(1.00)=3.02\times10^{-3}$ T.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A proton moves in a circle inside that solenoid with $B=3.02\times10^{-3}$ T. The solenoid''s inner radius is 4.00 cm. What is the largest speed, in m/s, for a circle that just fits (centred on the axis)?'
+answer: 11600
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$v=qBr/m$.'
+explanation: '$v=\dfrac{(1.60\times10^{-19})(3.02\times10^{-3})(0.0400)}{1.67\times10^{-27}}=1.16\times10^4$ m/s.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A square loop of side 0.100 m carries 6.00 A. It lies in the plane of a long straight wire with 20.0 A, with its nearest side parallel to the wire and 0.0500 m from it. What is the size of the net force on the loop, in N?'
+answer: 3.20e-5
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'The far side is 0.150 m from the wire. The other two sides cancel.'
+explanation: 'Near side: $\dfrac{(2\times10^{-7})(20.0)(6.00)(0.100)}{0.0500}=4.80\times10^{-5}$ N. Far side: a third of that, $1.60\times10^{-5}$ N, the other way. Net: $3.20\times10^{-5}$ N.'
+```
+```mcf-question
+id: r13
+type: matching
+prompt: 'Match each arrangement with its field.'
+premises:
+  - id: p1
+    text: 'Centre of a circular loop of radius $R$'
+  - id: p2
+    text: 'Distance $R$ from a long straight wire'
+  - id: p3
+    text: 'Centre of a semicircular arc of radius $R$'
+  - id: p4
+    text: 'Inside a long solenoid with $n$ turns per metre'
+responses:
+  - id: r1
+    text: '$\mu_0I/(2R)$'
+  - id: r2
+    text: '$\mu_0I/(4R)$'
+  - id: r3
+    text: '$\mu_0nI$'
+  - id: r4
+    text: '$\mu_0I/(2\pi R)$'
+answer:
+  p1: r1
+  p2: r4
+  p3: r2
+  p4: r3
+scoring: partial
+hint: 'Arc formula: $\mu_0I\phi/(4\pi R)$.'
+explanation: 'The arc formula with $\phi=2\pi$ gives the loop and with $\phi=\pi$ the semicircle. Ampère''s law gives the wire and the solenoid.'
+```
+
+:::mcf-end

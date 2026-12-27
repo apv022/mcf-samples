@@ -1,0 +1,281 @@
+---
+id: generalizing-review
+title: 'Chapter review: samples, statistics and analogy'
+description: 'Fourteen mixed problems on sampling, averages, risk, graphs and analogy.'
+estimated_duration: PT65M
+---
+
+:::mcf-activity
+type: practice
+id: generalizing-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: |-
+  A simple random sample of 900 households finds that 36% have solar panels. Using $1/\sqrt n$, what is the **upper** end of the 95% interval, in percent? Give one decimal place.
+answer: 39.3
+unit: '%'
+tolerance:
+  absolute: 0.1
+hint: '$\sqrt{900}=30$.'
+explanation: |-
+  The margin is $1/30\approx 3.3$ points, so the interval runs from about 32.7% to $36+3.3=39.3\%$. (The exact formula gives $1.96\sqrt{0.36\times0.64/900}\approx 3.1$ points, a little less.)
+```
+
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: |-
+  A company surveys its *current* customers and finds that 92% are satisfied. It concludes that 92% of people who have ever bought from it were satisfied. What is the main problem?
+options:
+  - id: a
+    text: 'The sample is too small.'
+    feedback: 'We aren''t told its size, and a larger one would have the same fault.'
+  - id: b
+    text: 'Satisfaction can''t be measured.'
+    feedback: 'It can be measured roughly, and that isn''t the main problem here.'
+  - id: c
+    text: '92% is too high to be true.'
+    feedback: 'It may be accurate for current customers.'
+  - id: d
+    text: 'Unhappy buyers are likely to have stopped being customers.'
+    feedback: 'Right: survivorship.'
+answer: d
+hint: 'Who is missing from "current customers"?'
+explanation: |-
+  The population in the conclusion is everyone who ever bought. The sample leaves out just those who left, and they left partly *because* they were unhappy. The figure for all buyers is very likely lower.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: 'The risk of a complication is 0.8% with surgeon A and 1.2% with surgeon B. How much higher is the risk with B in **relative** terms, in percent?'
+answer: 50
+unit: '%'
+tolerance:
+  absolute: 0.1
+hint: 'Divide the difference by A''s risk.'
+explanation: |-
+  $(1.2-0.8)/0.8 = 0.4/0.8 = 50\%$. In absolute terms it is 0.4 of a percentage point: 4 more in 1000. Before choosing, ask whether B takes the harder cases.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: 'Which of these reports lets you work out how many people in 1000 the treatment helps?'
+options:
+  - id: a
+    text: '"Recovery was 10% more likely with the treatment."'
+    feedback: 'The baseline is missing.'
+  - id: b
+    text: '"Patients on the treatment recovered 1.1 times as often."'
+    feedback: 'A ratio without a baseline.'
+  - id: c
+    text: '"The treatment was a clear improvement."'
+    feedback: 'No figure at all.'
+  - id: d
+    text: '"The recovery rate rose from 60% to 66%."'
+    feedback: 'Right: 6 points, 60 people in 1000.'
+answer: d
+hint: 'You need the absolute difference.'
+explanation: |-
+  $66\%-60\% = 6$ percentage points, so 60 in 1000. The second and third options describe the same change in relative terms, since $66/60 = 1.1$. But without the 60% you couldn't tell that it's 60 people and not 6 or 0.6.
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'A treatment lowers a risk from 5% to 4.5%. How many people must be treated, on average, to prevent one case?'
+answer: 200
+tolerance:
+  absolute: 0.5
+hint: 'One divided by the absolute reduction.'
+explanation: 'The absolute reduction is $0.050-0.045 = 0.005$, and $1/0.005 = 200$.'
+```
+
+```mcf-question
+id: r6
+type: multiple_select
+prompt: |-
+  Which changes would make this argument **stronger**? "A dozen members of my hiking club say that the new trail is well marked. So it probably is." Choose all that apply.
+options:
+  - id: a
+    text: 'The dozen include two people hiking for the first time.'
+  - id: b
+    text: 'The conclusion is changed to "It is perfectly marked for every visitor."'
+  - id: c
+    text: 'The dozen all walked it together behind the guide who marked it.'
+  - id: d
+    text: 'The dozen walked it on different days and in different weather.'
+answer: [a, d]
+scoring: partial
+hint: 'Varied cases and a modest conclusion.'
+explanation: |-
+  Different conditions and different levels of experience make it less likely that something peculiar to one group explains the reports. Walking behind the person who marked the trail is one untypical experience shared twelve times. A more ambitious conclusion is harder to support.
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: |-
+  "Teaching is like gardening: the gardener doesn't make the plant grow but provides good conditions. So teachers shouldn't be blamed at all if a student learns nothing." What is the best criticism?
+options:
+  - id: a
+    text: 'By the same comparison, a gardener who never waters the plants *can* be blamed, so the analogy supports some responsibility.'
+    feedback: 'Right: it uses the analogy''s own terms.'
+  - id: b
+    text: 'Students aren''t plants.'
+    feedback: 'True of every analogy of this kind. It doesn''t say what follows from it.'
+  - id: c
+    text: 'It is a hasty generalization.'
+    feedback: 'No sample is being generalized.'
+  - id: d
+    text: 'Teaching has nothing in common with gardening.'
+    feedback: 'It has something in common, and the arguer has said what.'
+answer: a
+hint: 'Take the source case seriously. Is the gardener never to blame?'
+explanation: |-
+  The basis is "provides conditions and doesn't control the result". That supports *not always* to blame. "Not at all" goes too far, because providing bad conditions is something for which a gardener, and a teacher, can answer.
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: 'A newspaper reports: "Rents fell by an average of 3%." A tenant says, "Nonsense, mine went up." Who is right?'
+options:
+  - id: a
+    text: 'Neither can be right.'
+    feedback: 'There is no conflict between them.'
+  - id: b
+    text: 'The newspaper is wrong, since a single counterexample refutes it.'
+    feedback: 'That would refute "all rents fell".'
+  - id: c
+    text: 'The tenant is wrong, since rents fell.'
+    feedback: '*On average* they fell.'
+  - id: d
+    text: 'Both may be right; an average fall is compatible with some rents rising.'
+    feedback: 'Right.'
+answer: d
+hint: 'Is a claim about an average a claim about every member?'
+explanation: |-
+  An average summarizes. One tenant's rise counts neither against it nor much in favour of anything else. Treating an average as a rule about each case is a form of the fallacy of division.
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: |-
+  Overall, 30 of 100 applicants to Program P were accepted and 45 of 100 applicants to Program Q. Among applicants with experience, P accepted 24 of 40. P's other 60 applicants had no experience. What percentage of P's applicants **without** experience were accepted?
+answer: 10
+unit: '%'
+tolerance:
+  absolute: 0.01
+hint: 'How many acceptances are left?'
+explanation: '$30-24 = 6$ acceptances among the 60 without experience: $6/60 = 10\%$. To compare P fairly with Q you''d need Q''s figures for each group as well.'
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  A line graph shows a patient's body temperature over a week with an axis from 36 °C to 40 °C. Someone objects that the axis should start at 0. What is the best reply?
+options:
+  - id: a
+    text: 'They''re right, since 0 °C is the freezing point.'
+    feedback: 'It has no special meaning for body temperature.'
+  - id: b
+    text: 'Axes make no difference to how a graph looks.'
+    feedback: 'They make a big difference.'
+  - id: c
+    text: 'For temperature the changes within a few degrees are what matter, and a line graph doesn''t use length to show amount, so a marked, cut axis is fair.'
+    feedback: 'Right.'
+  - id: d
+    text: 'They''re right; every graph must start at 0.'
+    feedback: 'That''s a good rule for bar charts.'
+answer: c
+hint: 'What would the graph look like if it began at 0?'
+explanation: |-
+  From 0, a dangerous fever would look like a small bump. The right scale is the one that shows differences of the size that matters, clearly labelled. The rule about zero is for bars, where length stands for quantity.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: '"A poll of 1000 people carries a margin of 3 points. We polled 1000 people who visited our site, so our margin is 3 points." What is wrong?'
+options:
+  - id: a
+    text: 'The margin also depends on what fraction of the population was polled.'
+    feedback: 'Hardly at all.'
+  - id: b
+    text: 'For 1000 people the margin is 10 points.'
+    feedback: '$1/\sqrt{1000}\approx 0.032$.'
+  - id: c
+    text: 'Nothing is wrong.'
+    feedback: 'The method of selection matters.'
+  - id: d
+    text: 'The formula assumes random sampling; for volunteers there''s no telling how far off the result is.'
+    feedback: 'Right.'
+answer: d
+hint: 'Where does $1/\sqrt n$ come from?'
+explanation: |-
+  The rule describes the luck of a random draw. People who visit a site and choose to answer aren't a random draw, so the error comes mostly from *who they are*, and no formula in $n$ measures that.
+```
+
+```mcf-question
+id: r12
+type: true_false
+prompt: |-
+  True or false: it is possible for a treatment to have the higher success rate among men and the higher success rate among women, yet the lower success rate among men and women taken together.
+answer: true
+hint: 'Remember the two clinics.'
+explanation: |-
+  True. That is Simpson's paradox. It happens when the treatment was given mostly to the group that does worse anyway. The comparison within each group is usually the more informative one when, as here, group membership affects both who is treated and how well they do.
+```
+
+```mcf-question
+id: r13
+type: multiple_choice
+prompt: '"Every swan I''ve seen in the park is white. So swans are white." Which statement is the most accurate?'
+options:
+  - id: a
+    text: 'It is a strong argument for all swans, since every case agreed.'
+    feedback: 'All the cases came from one place.'
+  - id: b
+    text: 'The sample is large enough for "the swans in this park are usually white", and says little about swans elsewhere.'
+    feedback: 'Right.'
+  - id: c
+    text: 'It is worthless, because one black swan would refute the conclusion.'
+    feedback: 'That a conclusion *could* be refuted doesn''t make the evidence worthless.'
+  - id: d
+    text: 'It is a proof, provided that enough swans were seen.'
+    feedback: 'No number of white swans proves it.'
+answer: b
+hint: 'What population did the sample come from?'
+explanation: 'Black swans live in Australia, and the park sample could never have included them. Agreement within a narrow sample supports a narrow conclusion.'
+```
+
+```mcf-question
+id: r14
+type: ordering
+prompt: 'Put these questions into the order in which it is most sensible to ask them about a reported survey.'
+items:
+  - id: a
+    text: 'How were the people in the sample chosen, and who is missing?'
+  - id: b
+    text: 'What population is the conclusion about?'
+  - id: c
+    text: 'Is the stated conclusion any stronger than those figures allow?'
+  - id: d
+    text: 'How many replied, and what is the margin of error?'
+answer: [b, a, d, c]
+scoring: partial
+hint: 'The margin means nothing if the selection is hopeless.'
+explanation: |-
+  You need the population before you can say whether the sample fits it. Selection comes before size, because size can't repair it. The strength of the conclusion is judged last, in the light of the other three.
+```
+
+:::mcf-end

@@ -1,0 +1,375 @@
+---
+id: kinetic-theory
+title: "\"Kinetic theory, effusion and real gases\""
+estimated_duration: PT65M
+learning_outcomes:
+  - id: kmt
+    statement: "Explain the gas laws and molecular speeds with the kinetic model."
+  - id: real
+    statement: "Predict when and in which direction a gas deviates from ideal behaviour."
+completion:
+  all:
+    - activity: kinetic-theory-notes
+      requirement: viewed
+    - activity: kinetic-theory-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: kinetic-theory-notes
+title: "Why PV = nRT works, and when it stops"
+:::
+
+# Why PV = nRT works, and when it stops
+
+An equation from experiments tells you *what*. A model tells you *why*, and where the equation must fail.
+
+## The kinetic model
+
+1. A gas is a very large number of tiny particles in constant random motion.
+2. The particles' own volume is negligible compared with the container.
+3. They exert no forces on each other except during collisions.
+4. Collisions are elastic: total kinetic energy is conserved.
+
+Put one particle of mass $m$ with speed component $v_x$ in a box of length $L$. Each hit on one wall reverses its momentum, a change of $2mv_x$, and it returns after a time $2L/v_x$. The average force is $mv_x^2/L$. Sum over $N$ particles, divide by the area $L^2$, and use the fact that all three directions are alike, so that $\overline{v_x^2} = \tfrac13\overline{v^2}$:
+
+$$
+PV = \tfrac13Nm\overline{v^2}
+$$
+
+Compare this with $PV = nRT$. The two agree if the average kinetic energy *per mole* is
+
+$$
+\bar E_k = \tfrac12M\overline{v^2} = \tfrac32RT
+$$
+
+This is the main result: **temperature measures the average kinetic energy of the molecules, and nothing else about them.** At 300 K one mole of any ideal gas has $\tfrac32RT = 3.74$ kJ of it.
+
+## Speeds
+
+Solve for the **root-mean-square speed**:
+
+$$
+v_\text{rms} = \sqrt{\frac{3RT}{M}}
+$$
+
+$M$ must be in **kg/mol**, because 1 J = 1 kg m² s⁻². For N₂ at 25 °C it is 515 m/s.
+
+Molecules do not all have this speed. Collisions spread them into the **Maxwell-Boltzmann distribution**.
+
+![Three speed distributions. Nitrogen at 300 K has a tall peak near 420 metres per second. Nitrogen at 900 K and helium at 300 K are lower, wider and shifted to higher speeds](asset:maxwell-boltzmann)
+
+Heating shifts the curve to the right and flattens it. The area under it stays the same, since every molecule has some speed. A lighter gas at the same $T$ also has a wider curve, but the *same average kinetic energy*.
+
+## Diffusion and effusion
+
+**Diffusion** is the spreading of one gas through another. It is much slower than the molecular speeds because of collisions. **Effusion** is escape through a tiny hole into a vacuum. The rate is proportional to speed, so at equal $T$ and $P$
+
+$$
+\frac{r_1}{r_2} = \sqrt{\frac{M_2}{M_1}}\qquad\text{(Graham's law)}
+$$
+
+*Rate* is an amount per time. The *times* for equal amounts have the inverse ratio.
+
+## Real gases
+
+Two of the assumptions are false.
+
+- **Molecules have volume.** At high pressure the free space is smaller than $V$. This makes $P$ *higher* than ideal.
+- **Molecules attract each other.** A molecule about to hit the wall is pulled back by its neighbours. This makes $P$ *lower* than ideal.
+
+The **compressibility factor** $Z = PV/(nRT)$ shows who wins. It is 1 for an ideal gas.
+
+![Compressibility factor against pressure at 300 K. Methane falls below 1 at moderate pressure and rises above 1 at high pressure. Hydrogen is above 1 throughout](asset:compressibility)
+
+The van der Waals equation repairs both assumptions:
+
+$$
+\left(P+\frac{an^2}{V^2}\right)(V-nb) = nRT
+$$
+
+$a$ measures attraction (large for polar and for large molecules) and $b$ is roughly the volume excluded by one mole of molecules. Gases are most nearly ideal at **low pressure** (molecules far apart) and **high temperature** (kinetic energy far above the attraction).
+
+## Worked example 1: speeds and rates
+
+*Calculate $v_\text{rms}$ of $\text{SF}_6$ at 25 °C. How much longer does a balloon of $\text{SF}_6$ take to lose the same number of moles through a pinhole than one filled with He?*
+
+$$
+v_\text{rms} = \sqrt{\frac{3(8.314)(298.15)}{0.14605}} = 226\ \text{m/s}
+$$
+
+$$
+\frac{t(\text{SF}_6)}{t(\text{He})} = \frac{r(\text{He})}{r(\text{SF}_6)} = \sqrt{\frac{146.05}{4.0026}} = 6.04
+$$
+
+**Check.** Heavier means slower means longer. The ratio of masses is 36, and its root is 6.
+
+## Worked example 2: how wrong is ideal?
+
+*1.000 mol of CO₂ is held in 1.000 L at 300.0 K. For CO₂ $a = 3.64$ L² bar mol⁻² and $b = 0.0427$ L/mol. Compare the ideal and the van der Waals pressures.*
+
+$$
+P_\text{ideal} = \frac{(0.08314)(300.0)}{1.000} = 24.9\ \text{bar}
+$$
+
+$$
+P_\text{vdW} = \frac{nRT}{V-nb}-\frac{an^2}{V^2} = \frac{24.94}{0.9573}-3.64 = 26.05-3.64 = 22.4\ \text{bar}
+$$
+
+**Read it.** The volume term adds 1.1 bar, attraction removes 3.6 bar. Attraction wins and $Z = 0.90$. At 24 L/mol both corrections would be below 1%, which is why $PV = nRT$ served you well until now.
+
+## Common mistakes
+
+- $M$ in g/mol in $v_\text{rms}$: the result is too small by $\sqrt{1000} = 32$.
+- "Heavier molecules have more kinetic energy." At the same $T$ the averages are equal.
+- "Real gases always have a lower pressure than ideal ones." At high pressure volume wins.
+- Inverting Graham's ratio for times.
+
+## Recap
+
+$\bar E_k = \tfrac32RT$, $v_\text{rms} = \sqrt{3RT/M}$, effusion rate $\propto1/\sqrt M$. Ideal behaviour fails at high $P$ and low $T$. Attraction: $Z<1$. Volume: $Z>1$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: kinetic-theory-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: k1
+type: numeric
+prompt: |-
+  Calculate the root-mean-square speed of O₂ at 26.9 °C (300.0 K), in m/s.
+answer: 484
+unit: "m/s"
+tolerance:
+  relative: 0.01
+hint: |-
+  $M = 0.031998$ kg/mol.
+explanation: |-
+  $v = \sqrt{3(8.314)(300.0)/0.031998} = \sqrt{2.339\times10^5} = 484$ m/s.
+```
+
+```mcf-question
+id: k2
+type: numeric
+prompt: |-
+  By what factor does $v_\text{rms}$ of a gas increase when the absolute temperature doubles?
+answer: 1.41
+tolerance:
+  relative: 0.01
+hint: |-
+  $v\propto\sqrt T$.
+explanation: |-
+  $\sqrt2 = 1.41$. The kinetic energy doubles, the speed does not.
+```
+
+```mcf-question
+id: k3
+type: numeric
+prompt: |-
+  Under the same conditions an unknown gas effuses 1.414 times as fast as O₂. Find its molar mass in g/mol.
+answer: 16.0
+unit: "g/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Faster means lighter.
+explanation: |-
+  $M = 31.998/1.414^2 = 31.998/2.000 = 16.0$ g/mol: methane fits.
+```
+
+```mcf-question
+id: k4
+type: multiple_choice
+prompt: |-
+  Samples of H₂ and Xe are at the same temperature. Which statement is true?
+options:
+  - id: a
+    text: |-
+      Their molecules have the same average speed
+    feedback: |-
+      H₂ is faster by $\sqrt{131.3/2.016} = 8.1$.
+  - id: b
+    text: |-
+      H₂ has a higher average kinetic energy because it is faster
+    feedback: |-
+      Its lower mass compensates exactly.
+  - id: c
+    text: |-
+      Xe has a higher average kinetic energy because of its mass
+    feedback: |-
+      Its lower speed compensates exactly.
+  - id: d
+    text: |-
+      Their molecules have the same average kinetic energy
+    feedback: |-
+      Temperature fixes $\bar E_k$.
+answer: d
+hint: |-
+  $\bar E_k = \tfrac32RT$: is there an $M$ in it?
+explanation: |-
+  The average kinetic energy depends only on $T$. Speed depends on $T$ and $M$.
+```
+
+```mcf-question
+id: k5
+type: multiple_select
+prompt: |-
+  Under which conditions does a gas behave most nearly like an ideal gas?
+options:
+  - id: a
+    text: |-
+      Low pressure
+    feedback: |-
+      Molecules are far apart.
+  - id: b
+    text: |-
+      High temperature
+    feedback: |-
+      Attraction is negligible beside the kinetic energy.
+  - id: c
+    text: |-
+      High pressure
+    feedback: |-
+      Molecular volume and attraction both matter.
+  - id: d
+    text: |-
+      Temperature just above the boiling point
+    feedback: |-
+      Attraction is nearly strong enough to form a liquid.
+answer: [a, b]
+scoring: partial
+hint: |-
+  When can attraction and size be ignored?
+explanation: |-
+  At low $P$ the distances are large. At high $T$ the molecules are too energetic to be affected by weak attraction.
+```
+
+```mcf-question
+id: k6
+type: numeric
+prompt: |-
+  Use the van der Waals equation for 2.000 mol of a gas in 1.200 L at 300.0 K with $a = 1.37$ L² bar mol⁻² and $b = 0.0387$ L/mol. Find $P$ in bar.
+answer: 40.6
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  $P = nRT/(V-nb)-an^2/V^2$.
+explanation: |-
+  $nRT = 49.89$ L bar. $V-nb = 1.1226$ L, giving 44.44 bar. $an^2/V^2 = 5.48/1.44 = 3.81$ bar. $P = 40.6$ bar, compared with 41.6 bar for an ideal gas.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: kinetic-theory-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: l1
+type: numeric
+prompt: |-
+  Under the same conditions 20.0 mL of N₂ effuses through a pinhole in 75.0 s. How many seconds does 20.0 mL of CO₂ need?
+answer: 94.0
+unit: "s"
+tolerance:
+  relative: 0.01
+hint: |-
+  The heavier gas needs more time: $t\propto\sqrt M$.
+explanation: |-
+  $t = 75.0\sqrt{44.009/28.014} = 75.0\times1.253 = 94.0$ s. An answer of 59.8 s means that the ratio was inverted.
+```
+
+```mcf-question
+id: l2
+type: multiple_choice
+prompt: |-
+  On a Maxwell-Boltzmann plot, raising the temperature of a gas makes the peak
+options:
+  - id: a
+    text: |-
+      lower and shifted to higher speed
+    feedback: |-
+      The area stays constant while the curve widens.
+  - id: b
+    text: |-
+      lower and shifted to lower speed
+    feedback: |-
+      Molecules get faster, not slower.
+  - id: c
+    text: |-
+      unchanged in height but shifted to higher speed
+    feedback: |-
+      The width increases, so the height must fall.
+  - id: d
+    text: |-
+      higher and shifted to higher speed
+    feedback: |-
+      A wider curve with the same area must be lower.
+answer: a
+hint: |-
+  The area under the curve is the total number of molecules.
+explanation: |-
+  The spread grows with $\sqrt T$. Constant area then requires a lower maximum.
+```
+
+```mcf-question
+id: l3
+type: multiple_choice
+prompt: |-
+  At 300 K and 100 bar a gas has $Z = 0.80$. What does this show?
+options:
+  - id: a
+    text: |-
+      Attractive forces matter more than molecular volume under these conditions
+    feedback: |-
+      The gas occupies less volume than an ideal gas.
+  - id: b
+    text: |-
+      Molecular volume matters more than attraction
+    feedback: |-
+      Then $Z$ would exceed 1.
+  - id: c
+    text: |-
+      The gas is ideal within error
+    feedback: |-
+      An ideal gas has $Z = 1$.
+  - id: d
+    text: |-
+      20% of the molecules have condensed
+    feedback: |-
+      $Z$ is no measure of the amount of liquid.
+answer: a
+hint: |-
+  Which effect lowers $PV$?
+explanation: |-
+  Attraction reduces the pressure at a given volume, so $PV/nRT<1$.
+```
+
+```mcf-question
+id: l4
+type: numeric
+prompt: |-
+  What is the total kinetic energy, in kJ, of the random motion of 1.00 mol of argon at 25 °C?
+answer: 3.72
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\tfrac32RT$.
+explanation: |-
+  $1.5(8.314)(298.15) = 3718$ J $= 3.72$ kJ. The identity of the gas does not matter.
+```
+
+:::mcf-end

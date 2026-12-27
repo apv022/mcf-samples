@@ -1,0 +1,218 @@
+---
+id: polar-coordinates
+title: "Polar coordinates: curves, area and length"
+description: "Describe points by distance and angle, and slice regions into thin sectors."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: polar-measure
+    statement: "Convert between polar and Cartesian form, and compute slopes, areas and lengths of polar curves."
+completion:
+  all:
+    - activity: polar-notes
+      requirement: viewed
+    - activity: polar-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: polar-notes
+title: "Distance and direction"
+:::
+
+*Polar coordinates were in an older public SFU MATH 152 outline but not in the recent lists we found. They return in third-term calculus, physics and engineering, so check whether your section covers them.*
+
+## A better address for round things
+
+A radar station reports "8 km away, 30° north of east". That is a **polar** address $(r,\theta)$: distance from the origin, and angle counterclockwise from the positive $x$-axis. Converting:
+$$x=r\cos\theta,\quad y=r\sin\theta;\qquad r^2=x^2+y^2,\quad\tan\theta=\frac yx .$$
+When you use $\tan\theta=\frac yx$, choose the quadrant yourself. The arctangent only gives angles between $-\frac\pi2$ and $\frac\pi2$.
+
+One point has many addresses: $(r,\theta)=(r,\theta+2\pi)$, and by convention a negative $r$ means "walk backwards", so $(-r,\theta)=(r,\theta+\pi)$.
+
+## Curves $r=f(\theta)$
+
+- $r=a$: a circle about the origin. $\theta=\alpha$: a line through the origin.
+- $r=2a\cos\theta$: multiply by $r$ to get $x^2+y^2=2ax$, that is $(x-a)^2+y^2=a^2$, a circle through the origin with centre $(a,0)$. Similarly $r=2a\sin\theta$ has centre $(0,a)$. Each is traced once for $0\le\theta\le\pi$.
+- $r=a(1+\cos\theta)$: a **cardioid** (heart shape).
+- $r=a\cos n\theta$ or $a\sin n\theta$: a **rose** with $n$ petals if $n$ is odd and $2n$ if $n$ is even.
+
+To sketch, plot $r$ against $\theta$ as an ordinary graph first and read off where $r$ grows, shrinks and vanishes.
+
+**Slope.** A polar curve is a parametric curve with parameter $\theta$: $x=f(\theta)\cos\theta$, $y=f(\theta)\sin\theta$. So
+$$\frac{dy}{dx}=\frac{f'(\theta)\sin\theta+f(\theta)\cos\theta}{f'(\theta)\cos\theta-f(\theta)\sin\theta}.$$
+
+## Area: slice into sectors
+
+Vertical strips don't suit a region described from the origin. Use thin pie slices. A sector of radius $r$ and angle $d\theta$ is the fraction $\frac{d\theta}{2\pi}$ of a disc, so its area is $\frac{d\theta}{2\pi}\pi r^2=\frac12r^2\,d\theta$. Hence
+$$A=\int_\alpha^\beta\frac12r^2\,d\theta,\qquad A_{\text{between}}=\int_\alpha^\beta\frac12\left(r_{\text{out}}^2-r_{\text{in}}^2\right)d\theta .$$
+
+![A cardioid with one thin sector from the origin shaded. The sector has radius r and angle d theta.](asset:polar-sector)
+
+**Length.** From the parametric formula, after the cross terms cancel,
+$$L=\int_\alpha^\beta\sqrt{r^2+\left(\frac{dr}{d\theta}\right)^2}\,d\theta .$$
+
+## Worked example 1: the cardioid
+
+**Problem.** Find the area and the perimeter of $r=1+\cos\theta$.
+
+**Area.**
+$$A=\int_0^{2\pi}\frac12(1+2\cos\theta+\cos^2\theta)\,d\theta=\frac12\left(2\pi+0+\pi\right)=\frac{3\pi}2\approx4.71 .$$
+
+**Perimeter.** $r^2+r'^2=(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta=4\cos^2\frac\theta2$. By symmetry, use the upper half, where $\cos\frac\theta2\ge0$:
+$$L=2\int_0^\pi2\cos\frac\theta2\,d\theta=8 .$$
+
+**Check.** A circle of radius 1.2 has about this area (4.5) and perimeter 7.5. The cardioid is less round, so its perimeter should be longer ✓.
+
+## Worked example 2: one petal
+
+**Problem.** Find the area of one petal of $r=4\sin3\theta$.
+
+**Solve.** A petal runs between consecutive zeros of $r$: $\sin3\theta=0$ at $\theta=0$ and $\frac\pi3$.
+$$A=\frac12\int_0^{\pi/3}16\sin^23\theta\,d\theta=8\cdot\frac12\cdot\frac\pi3=\frac{4\pi}3\approx4.19 .$$
+(The average of $\sin^2$ over a half period is $\frac12$.)
+
+## Worked example 3: between two curves
+
+**Problem.** Find the area inside $r=4\cos\theta$ and outside $r=2$.
+
+**Solve.** They meet where $\cos\theta=\frac12$, $\theta=\pm\frac\pi3$. Between those angles $4\cos\theta>2$. By symmetry,
+$$A=2\cdot\frac12\int_0^{\pi/3}(16\cos^2\theta-4)\,d\theta=\int_0^{\pi/3}(4+8\cos2\theta)\,d\theta=\frac{4\pi}3+2\sqrt3\approx7.65 .$$
+
+**Check.** The circle $r=4\cos\theta$ has radius 2 and area 12.57, so removing its overlap with the other disc leaves less than that ✓.
+
+## Common mistakes
+
+- **$\int r\,d\theta$ or $\int r^2\,d\theta$ for area.** The $\frac12$ and the square come from the sector.
+- **$\frac12(r_{\text{out}}-r_{\text{in}})^2$.** Subtract the squares, as for washers.
+- **Integrating a circle $r=2a\cos\theta$ over $[0,2\pi]$.** It is traced twice, so you get double the area.
+- **Missing the origin as an intersection.** Curves can both pass through the origin at different angles. A sketch shows it. Equations may not.
+
+## Recap
+
+- $x=r\cos\theta$, $y=r\sin\theta$. Area $\frac12\int r^2d\theta$. Length $\int\sqrt{r^2+r'^2}\,d\theta$.
+- Find limits from zeros of $r$, from intersections, or from one full tracing.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: polar-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Write the point $(x,y)=(-2,\,2\sqrt3)$ in polar form with $r>0$ and $0\le\theta<2\pi$. Enter $\theta$ in radians, to 3 decimal places.'
+answer: 2.094
+tolerance: {absolute: 0.003}
+hint: 'The point is in the second quadrant.'
+explanation: '$r=\sqrt{4+12}=4$ and $\cos\theta=-\frac12$, $\sin\theta=\frac{\sqrt3}2$, so $\theta=\frac{2\pi}3\approx2.094$. A calculator''s $\arctan(-\sqrt3)=-1.047$ is in the wrong quadrant.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which curve is $r=6\sin\theta$?'
+options:
+  - {id: a, text: 'The circle of radius 6 about the origin', feedback: 'That is $r=6$.'}
+  - {id: b, text: 'The circle of radius 3 centred at $(3,0)$', feedback: 'That is $r=6\cos\theta$.'}
+  - {id: c, text: 'The line $y=6$', feedback: 'That is $r\sin\theta=6$.'}
+  - {id: d, text: 'The circle of radius 3 centred at $(0,3)$', feedback: 'Correct.'}
+answer: d
+hint: 'Multiply both sides by $r$.'
+explanation: '$r^2=6r\sin\theta$ becomes $x^2+y^2=6y$, or $x^2+(y-3)^2=9$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the area enclosed by $r=3+2\cos\theta$, to 2 decimal places.'
+answer: 34.56
+tolerance: {absolute: 0.08}
+hint: 'Here $r$ is always positive, so integrate over $[0,2\pi]$.'
+explanation: '$\frac12\int_0^{2\pi}(9+12\cos\theta+4\cos^2\theta)\,d\theta=\frac12(18\pi+4\pi)=11\pi\approx34.56$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the area of one petal of $r=2\cos2\theta$, to 3 decimal places.'
+answer: 1.571
+tolerance: {absolute: 0.004}
+hint: 'The petal around $\theta=0$ lies between $\theta=-\frac\pi4$ and $\frac\pi4$.'
+explanation: '$\frac12\int_{-\pi/4}^{\pi/4}4\cos^22\theta\,d\theta=2\cdot\frac12\cdot\frac\pi2=\frac\pi2\approx1.571$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Find the length of the spiral $r=e^{\theta/2}$ for $0\le\theta\le2\pi$, to 1 decimal place.'
+answer: 49.5
+tolerance: {absolute: 0.1}
+hint: '$r''=\frac12r$.'
+explanation: '$\sqrt{r^2+\frac14r^2}=\frac{\sqrt5}2e^{\theta/2}$. $L=\frac{\sqrt5}2\cdot2(e^\pi-1)=\sqrt5(e^\pi-1)\approx49.5$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the slope of the tangent line to $r=1+\sin\theta$ at $\theta=0$.'
+answer: 1
+tolerance: {absolute: 0.005}
+hint: 'Use $\frac{r''\sin\theta+r\cos\theta}{r''\cos\theta-r\sin\theta}$.'
+explanation: 'At $\theta=0$, $r=1$ and $r''=\cos0=1$. The slope is $\frac{0+1}{1-0}=1$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: polar-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the area enclosed by $r=2+\sin\theta$, to 2 decimal places.'
+answer: 14.14
+tolerance: {absolute: 0.03}
+explanation: '$\frac12\int_0^{2\pi}(4+4\sin\theta+\sin^2\theta)\,d\theta=\frac12(8\pi+\pi)=\frac{9\pi}2\approx14.14$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find the area inside $r=6\cos\theta$ and outside $r=3$, to 2 decimal places.'
+answer: 17.22
+tolerance: {absolute: 0.04}
+explanation: 'They meet at $\theta=\pm\frac\pi3$. $A=\int_0^{\pi/3}(36\cos^2\theta-9)\,d\theta=\int_0^{\pi/3}(9+18\cos2\theta)\,d\theta=3\pi+\frac{9\sqrt3}2\approx17.22$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A student finds the area inside $r=4\sin\theta$ as $\frac12\int_0^{2\pi}16\sin^2\theta\,d\theta=8\pi$. What is wrong?'
+options:
+  - {id: a, text: 'The curve is traced twice on $[0,2\pi]$. The area is $4\pi$.', feedback: 'Correct.'}
+  - {id: b, text: 'The factor $\frac12$ should not be there.', feedback: 'It comes from the area of a sector.'}
+  - {id: c, text: 'Negative values of $r$ make part of the integral negative.', feedback: '$r^2$ is never negative.'}
+  - {id: d, text: 'Nothing is wrong.', feedback: 'The curve is a circle of radius 2. What is its area?'}
+answer: a
+explanation: 'For $\pi<\theta<2\pi$, $r$ is negative and the point retraces the same circle. Use $[0,\pi]$: $\frac12\int_0^\pi16\sin^2\theta\,d\theta=4\pi$, the area of a circle of radius 2.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Find the perimeter of the cardioid $r=3(1+\cos\theta)$.'
+answer: 24
+tolerance: {absolute: 0.05}
+explanation: '$\sqrt{r^2+r''^2}=6\left\lvert\cos\frac\theta2\right\rvert$, so $L=2\int_0^\pi6\cos\frac\theta2\,d\theta=24$. It is three times the perimeter of $r=1+\cos\theta$, as scaling requires ✓.'
+```
+
+:::mcf-end

@@ -1,0 +1,327 @@
+---
+id: ideal-gas
+title: "The ideal gas law"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: pvnrt
+    statement: "Use PV = nRT for states, changes, density and molar mass."
+completion:
+  all:
+    - activity: ideal-gas-notes
+      requirement: viewed
+    - activity: ideal-gas-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: ideal-gas-notes
+title: "One equation for all gases"
+:::
+
+# One equation for all gases
+
+A tire gauge reads higher after a long drive on a hot day. A bag of chips swells in an airplane. A diver's bubbles grow on the way up. These are three views of one equation, and the surprising part is that it hardly matters *which* gas is inside.
+
+## Pressure
+
+Gas molecules hit the walls. The force per area is the **pressure**, $P = F/A$, in pascals (1 Pa = 1 N/m²). Units in use:
+
+| 1 bar | 1 atm | 1 atm |
+|---|---|---|
+| $10^5$ Pa = 100 kPa | 101.325 kPa = 1.01325 bar | 760 Torr (mmHg) |
+
+A tire gauge shows the pressure *above* the atmosphere. Gas laws need the total, **absolute** pressure.
+
+## From three proportions to one law
+
+Experiments at low pressure show:
+
+- $V\propto1/P$ at fixed $n, T$ (Boyle)
+- $V\propto T$ at fixed $n, P$, with $T$ in kelvins (Charles)
+- $V\propto n$ at fixed $P, T$ (Avogadro)
+
+Together, $V\propto nT/P$. The constant of proportionality is the same for all gases:
+
+$$
+PV = nRT
+$$
+
+| $R$ | use when |
+|---|---|
+| 8.314 J mol⁻¹ K⁻¹ (= Pa m³) | $P$ in Pa and $V$ in m³, or $P$ in kPa and $V$ in L |
+| 0.08314 L bar mol⁻¹ K⁻¹ | $P$ in bar, $V$ in L |
+| 0.08206 L atm mol⁻¹ K⁻¹ | $P$ in atm, $V$ in L |
+
+The kPa and litre combination is worth remembering: 1 kPa × 1 L = 1 J, so $R = 8.314$ works directly.
+
+Temperature must be in kelvins, because $V\propto T$ is true only on a scale whose zero is the point where the extrapolated volume becomes zero. That is absolute zero, −273.15 °C.
+
+## Molar volume
+
+At 0 °C and 1 atm, $V_m = RT/P = 22.41$ L/mol. At 0 °C and 1 bar it is 22.71 L/mol. At 25 °C and 1 bar it is 24.79 L/mol. "At STP" is ambiguous between old and new definitions, so problems here state the conditions. The number 22.4 is not a universal constant.
+
+## Changing conditions
+
+If a sample goes from state 1 to state 2,
+
+$$
+\frac{P_1V_1}{n_1T_1} = \frac{P_2V_2}{n_2T_2}
+$$
+
+Cancel whatever stays constant. $P$ and $V$ may have any units here, as long as both sides match. $T$ may not: 20 °C to 40 °C is a change of only 7% in kelvins, not a doubling.
+
+## Density and molar mass
+
+Put $n = m/M$ into the law and solve for density $\rho = m/V$:
+
+$$
+\rho = \frac{PM}{RT}\qquad M = \frac{\rho RT}{P} = \frac{mRT}{PV}
+$$
+
+At the same $P$ and $T$, gas densities are proportional to molar masses. This is how you find $M$ of a volatile substance from one mass, one volume, one temperature and one pressure. It is a classic first-year experiment, and one of the exercises in *Laboratory II*.
+
+## Worked example 1: a sealed can
+
+*A 0.500 L spray can holds gas at 310 kPa and 22 °C. How many moles is that? What is the pressure if the can is left at 60 °C in a car?*
+
+$$
+n = \frac{PV}{RT} = \frac{(310\ \text{kPa})(0.500\ \text{L})}{(8.314\ \text{J mol}^{-1}\text{K}^{-1})(295.15\ \text{K})} = 0.0632\ \text{mol}
+$$
+
+With $V$ and $n$ fixed, $P_2 = P_1\,T_2/T_1 = 310\times\dfrac{333.15}{295.15} = 350$ kPa.
+
+**Check.** The kelvin temperature rises 13%, and so does the pressure. Using Celsius would give $310\times60/22 = 845$ kPa, a warning sign that something is wrong.
+
+## Worked example 2: identify a gas
+
+*An unknown gas has a density of 1.725 g/L at 25.0 °C and 97.2 kPa. It contains only carbon and hydrogen. What is it?*
+
+$$
+M = \frac{\rho RT}{P} = \frac{(1.725\ \text{g/L})(8.314)(298.15\ \text{K})}{97.2\ \text{kPa}} = 44.0\ \text{g/mol}
+$$
+
+**Units.** g/L × (kPa L mol⁻¹ K⁻¹) × K / kPa = g/mol.
+
+Three carbons (36) leave 8 hydrogens: propane, $\text{C}_3\text{H}_8$, 44.10 g/mol. Two or four carbons do not fit a possible hydrocarbon of this mass.
+
+**Check.** Air ($M\approx29$) has about 1.14 g/L here. The unknown is $44/29 = 1.5$ times denser: consistent. A leak of propane collects near the floor.
+
+## Common mistakes
+
+- Celsius in any gas formula.
+- $R$ that does not match the pressure unit.
+- Gauge instead of absolute pressure.
+- 22.4 L/mol at room temperature.
+
+## Recap
+
+$PV = nRT$ with $T$ in K. Ratios for changes. $\rho = PM/RT$. kPa × L = J.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ideal-gas-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: g1
+type: numeric
+prompt: |-
+  What volume, in litres, does 0.100 mol of a gas occupy at 25 °C and 1.008 bar?
+answer: 2.46
+unit: "L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Use $R = 0.08314$ L bar mol⁻¹ K⁻¹.
+explanation: |-
+  $V = (0.100)(0.08314)(298.15)/1.008 = 2.46$ L.
+```
+
+```mcf-question
+id: g2
+type: numeric
+prompt: |-
+  A rigid tank at 20 °C holds gas at 215 kPa. It is warmed to 70 °C. What is the pressure in kPa?
+answer: 252
+unit: "kPa"
+tolerance:
+  relative: 0.01
+hint: |-
+  Only $P$ and $T$ change. Convert to kelvins.
+explanation: |-
+  $215\times343.15/293.15 = 252$ kPa.
+```
+
+```mcf-question
+id: g3
+type: numeric
+prompt: |-
+  A diver releases a 2.0 L bubble at 3.10 bar and 8 °C. It rises to the surface at 1.05 bar and 12 °C. What is its volume there, in L?
+answer: 6.0
+unit: "L"
+tolerance:
+  relative: 0.015
+hint: |-
+  $n$ is constant, everything else changes.
+explanation: |-
+  $V_2 = 2.0\times\dfrac{3.10}{1.05}\times\dfrac{285.15}{281.15} = 6.0$ L. The pressure does nearly all of it.
+```
+
+```mcf-question
+id: g4
+type: numeric
+prompt: |-
+  Find the density of CO₂ in g/L at 25 °C and 1.00 bar.
+answer: 1.78
+unit: "g/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\rho = PM/RT$.
+explanation: |-
+  $\rho = (1.00)(44.009)/[(0.08314)(298.15)] = 1.78$ g/L.
+```
+
+```mcf-question
+id: g5
+type: numeric
+prompt: |-
+  0.2563 g of a gas fills a 200.0 mL bulb at 22.0 °C and 98.2 kPa. Find its molar mass in g/mol.
+answer: 32.0
+unit: "g/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  $M = mRT/(PV)$ with kPa and L.
+explanation: |-
+  $M = (0.2563)(8.314)(295.15)/[(98.2)(0.2000)] = 32.0$ g/mol.
+```
+
+```mcf-question
+id: g6
+type: multiple_choice
+prompt: |-
+  Two identical flasks at the same temperature and pressure hold helium and sulfur hexafluoride. Which quantity is the same in both?
+options:
+  - id: a
+    text: |-
+      The average speed of the molecules
+    feedback: |-
+      Lighter molecules move faster at the same temperature.
+  - id: b
+    text: |-
+      The mass of gas
+    feedback: |-
+      $\text{SF}_6$ is 36 times heavier per mole.
+  - id: c
+    text: |-
+      The number of molecules
+    feedback: |-
+      Avogadro: same $P$, $V$, $T$ means same $n$.
+  - id: d
+    text: |-
+      The density
+    feedback: |-
+      It is proportional to $M$.
+answer: c
+hint: |-
+  Which of these appear in $PV = nRT$?
+explanation: |-
+  $n = PV/RT$ contains nothing about the identity of the gas.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: ideal-gas-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: h1
+type: numeric
+prompt: |-
+  A 10.0 L cylinder contains nitrogen at 4.20 bar absolute pressure and 24 °C. What mass of nitrogen is inside, in g?
+answer: 47.6
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Find moles first.
+explanation: |-
+  $n = (4.20)(10.0)/[(0.08314)(297.15)] = 1.700$ mol. $m = 1.700\times28.014 = 47.6$ g.
+```
+
+```mcf-question
+id: h2
+type: numeric
+prompt: |-
+  A gas at 27 °C in a cylinder with a movable piston at constant pressure doubles its volume. What is the final temperature in °C?
+answer: 327
+unit: "°C"
+tolerance:
+  relative: 0.01
+hint: |-
+  Double the *kelvin* temperature.
+explanation: |-
+  $2\times300.15 = 600.3$ K, which is 327 °C. The wrong answer 54 °C comes from doubling Celsius.
+```
+
+```mcf-question
+id: h3
+type: multiple_choice
+prompt: |-
+  Humid air at the same temperature and pressure as dry air is
+options:
+  - id: a
+    text: |-
+      equally dense, because of Avogadro's law
+    feedback: |-
+      Equal numbers of molecules do not have equal mass.
+  - id: b
+    text: |-
+      denser, because it contains extra water
+    feedback: |-
+      At fixed $P$ and $T$ water molecules replace other molecules, they are not added to them.
+  - id: c
+    text: |-
+      less dense, because water molecules (18 g/mol) replace heavier N₂ and O₂
+    feedback: |-
+      $\rho = PM/RT$ with a smaller average $M$.
+  - id: d
+    text: |-
+      denser, because water is a liquid
+    feedback: |-
+      Water vapour is a gas.
+answer: c
+hint: |-
+  Average molar mass of air is about 29 g/mol.
+explanation: |-
+  The number of molecules per litre is fixed by $P$ and $T$. Replacing 28 and 32 g/mol by 18 g/mol lowers the density.
+```
+
+```mcf-question
+id: h4
+type: numeric
+prompt: |-
+  A 3.00 L flask at 120 kPa is connected to a 1.00 L flask at 360 kPa, both at the same constant temperature. What is the final pressure in kPa after the gases mix?
+answer: 180
+unit: "kPa"
+tolerance:
+  relative: 0.01
+hint: |-
+  $PV$ is proportional to the moles in each flask.
+explanation: |-
+  $P = (3.00\times120+1.00\times360)/4.00 = 180$ kPa.
+```
+
+:::mcf-end

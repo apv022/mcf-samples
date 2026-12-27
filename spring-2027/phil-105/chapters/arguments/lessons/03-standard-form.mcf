@@ -1,0 +1,396 @@
+---
+id: standard-form
+title: 'Standard form, hidden premises and charity'
+description: 'Writing an argument as numbered claims, deciding what was left unsaid, and choosing the fairest reading that the words allow.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: standardize
+    statement: 'Put a prose argument into numbered standard form.'
+  - id: supply-premises
+    statement: 'Supply an unstated premise that is needed, plausible and faithful to the arguer.'
+  - id: apply-charity
+    statement: 'Apply the principle of charity and say where its limits are.'
+completion:
+  all:
+    - activity: standard-form-notes
+      requirement: viewed
+    - activity: standard-form-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: standard-form-notes
+title: 'From prose to numbered claims'
+:::
+
+# Why bother rewriting it?
+
+> Look, I'm not saying the new parking fee is evil, but come on. The people it hits hardest are the ones who can't live near campus because rents are insane. That's just not fair, is it?
+
+It is hard to say exactly what is being claimed here, and very easy to argue past it. Rewriting forces you to decide. It also shows you what is *missing*.
+
+**Standard form** (or *standardizing*) lists each premise as a numbered claim, with the conclusion last. Beside every conclusion, write which claims it is drawn from.
+
+> 1. The parking fee falls hardest on people who can't live near campus because rents are high.
+> 2. *(unstated)* A fee that falls hardest on people with little choice is unfair.
+> 3. So, the parking fee is unfair. (from 1, 2)
+
+## How to standardize
+
+1. **Find the main conclusion** and write it at the bottom.
+2. **Find the reasons** and write each as one complete claim.
+3. **Cut** greetings, repetition, jokes, asides and opponents' claims ("I'm not saying it's evil").
+4. **Replace** pronouns, rhetorical questions and slang with plain statements.
+5. **Split** claims joined by "and" if each could be true or false on its own.
+6. **Order** them so that every sub-conclusion comes after what supports it.
+7. **Add** an unstated premise only if the argument needs one, and mark it.
+
+Two warnings about step 5. "And" is safe to split. "Or" and "if" are not. "Either the fuse or the switch is broken" is **one** claim, and so is "If it rains, we'll cancel." Splitting those changes what was said.
+
+Keep the arguer's **strength**. If they wrote "probably" or "most", so must you. Turning "most" into "all" gives them a claim they never made.
+
+## Unstated premises
+
+People leave out what seems obvious: "She's a paramedic, so she knows first aid." The step runs through *paramedics know first aid*. An argument with a premise or conclusion left unsaid is sometimes called an **enthymeme**.
+
+A supplied premise should pass three tests.
+
+- **It is needed.** Without it there is a real gap between the reasons and the conclusion.
+- **It is faithful.** The arguer would plausibly accept it, given what they said.
+- **It is no stronger than necessary.** Choose the most believable claim that closes the gap.
+
+Take "Kim is from Prince Rupert, so Kim owns a raincoat." You *could* add "Everyone from Prince Rupert owns a raincoat." That is almost surely false, and one bare-shouldered resident refutes it. "Most people from Prince Rupert own a raincoat" is believable, and it supports "Kim *probably* owns a raincoat". If the arguer's tone allows "probably", that is the better reading.
+
+But don't rescue everything. If the only premise that would connect the two is absurd, then the honest thing is to write it down and show that the argument depends on it. Finding the absurd hidden premise is often the whole criticism.
+
+## Charity
+
+The **principle of charity** says: when a passage can reasonably be read in more than one way, pick the reading that makes the argument strongest, as long as the words support it.
+
+There are two reasons for this. The first is fairness. The second is self-interest: if you refute a weak version, the strong version is untouched, and you have learned nothing about whether the conclusion is true.
+
+Charity has **limits**. It doesn't let you replace what someone said with something better that they didn't say. If a writer insists that "vaccines never have side effects", you can't quietly change it to "serious side effects are rare" and call the argument good. You can say: *as stated this is false; a weaker claim, which would still support the conclusion, is...* That is both charitable and accurate.
+
+## Worked example 1
+
+> You shouldn't lend Dev your bike. He lost your umbrella, and he still has your calculator from last term.
+
+**Plan.** Conclusion first, then reasons, then ask what connects them.
+
+**Solve.**
+
+> 1. Dev lost your umbrella.
+> 2. Dev still has your calculator from last term.
+> 3. *(unstated)* You shouldn't lend something valuable to a person who has repeatedly failed to return what you lent.
+> 4. So, you shouldn't lend Dev your bike. (from 1, 2, 3)
+
+**Check.** Is 3 *needed*? Yes: 1 and 2 are about the past, and 4 is advice. *Faithful*? Surely. *No stronger than necessary*? "Never lend anything to anyone who has lost something" would also bridge the gap, but it is silly. Ours says *valuable* and *repeatedly*, and that is enough.
+
+## Worked example 2
+
+> It is sometimes said that a four-day week would wreck productivity. That can't be right. In the trials so far, output stayed level, and where output stays level productivity per hour goes up, since the hours went down. If anything, the real worry is that the trial firms volunteered.
+
+**Plan.** Sort out whose claim is whose, then find the steps.
+
+**Solve.** The first sentence is the view under attack. The conclusion is that it is wrong. The middle sentence contains a small chain of its own. The last sentence is a doubt that the writer raises about the evidence, so it is not a premise.
+
+> 1. In the trials so far, output stayed level when the week was cut to four days.
+> 2. In those trials, hours went down.
+> 3. When output stays level and hours go down, productivity per hour goes up.
+> 4. So, in the trials so far, productivity per hour went up. (from 1, 2, 3)
+> 5. *(unstated)* The trials are a fair guide to what would happen generally.
+> 6. So, a four-day week would not wreck productivity. (from 4, 5)
+
+**Check.** The gap that 5 fills is exactly the one the writer's last sentence worries about. That is a good sign that the standardization has found the pressure point: firms that volunteer may be the ones where it was likely to work.
+
+## Common mistakes
+
+- **Copying sentences instead of claims.** "That's just not fair, is it?" is not a premise. "The fee is unfair" is a claim.
+- **Adding a hidden premise that just restates the argument**: "If 1 and 2 then 4." It always fills the gap and tells you nothing. Look for the general idea behind the step.
+- **Strengthening.** "Many" becomes "all", "may" becomes "will". Compare every line with the original.
+- **Including the objection as a premise.** Leave it out, or record it separately.
+
+## Recap
+
+Number the claims, conclusion last, sources noted. Keep the arguer's strength. Add only premises that are needed, faithful and modest. Read generously, within what was said.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: standard-form-practice
+title: 'Standardizing'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  "The road is too narrow for a bus lane, and the shops need their parking. So the bus lane should go on Third Street instead." Which standard form is best?
+options:
+  - id: a
+    text: '1. The road is too narrow for a bus lane. 2. The shops on it need their parking. 3. So, the bus lane should go on Third Street instead. (from 1, 2)'
+    feedback: 'Right: "and" is split, and the conclusion comes last.'
+  - id: b
+    text: '1. The bus lane should go on Third Street instead. 2. So, the road is too narrow and the shops need their parking. (from 1)'
+    feedback: 'Upside down: the reasons have become the conclusion.'
+  - id: c
+    text: '1. No road with shops should ever have a bus lane. 2. So, the bus lane should go on Third Street.'
+    feedback: 'The first line is much stronger than anything the speaker said.'
+  - id: d
+    text: '1. The road is too narrow for a bus lane. 2. So, the shops need their parking. 3. So, the bus lane should go on Third Street.'
+    feedback: 'Narrowness isn''t offered as a reason why the shops need parking.'
+answer: a
+hint: '"And" joins two separate reasons. "So" marks the conclusion.'
+explanation: |-
+  There are two reasons, each true or false by itself, and one conclusion. (There is also an unstated premise, that Third Street doesn't have the same problems. It could be added as a marked line.)
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"Ravi can''t have written this report. It''s full of spelling mistakes." Which unstated premise best fits?'
+options:
+  - id: a
+    text: 'A report written by Ravi would be unlikely to be full of spelling mistakes.'
+    feedback: 'Right: needed, faithful and modest.'
+  - id: b
+    text: 'Nobody ever makes spelling mistakes in reports.'
+    feedback: 'Absurd, and the speaker need not believe it.'
+  - id: c
+    text: 'If the report is full of mistakes, then Ravi didn''t write it.'
+    feedback: 'This only restates the step. It doesn''t show the idea behind it.'
+  - id: d
+    text: 'Reports with spelling mistakes are bad reports.'
+    feedback: 'Perhaps true, but it says nothing about who wrote it.'
+answer: a
+hint: 'What must the speaker think about *Ravi*?'
+explanation: |-
+  To get from "full of mistakes" to "not Ravi" we need something about Ravi's spelling. The modest version says it would be *unlikely*, which makes the argument strong rather than airtight, and it can be checked against Ravi's other work.
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: |-
+  "Most of the seniors I spoke to found the new ticket machines confusing. The city should bring back one staffed booth per station." Which lines distort the argument if they appear in a standardization of it? Choose all that apply.
+options:
+  - id: a
+    text: 'The city should remove the ticket machines.'
+    feedback: 'The speaker asks for a staffed booth as well, not for removal.'
+  - id: b
+    text: '(unstated) If many riders can''t comfortably use the machines, some staffed help should be offered.'
+  - id: c
+    text: 'The city should bring back one staffed booth per station.'
+  - id: d
+    text: 'Most of the seniors the speaker spoke to found the new machines confusing.'
+  - id: e
+    text: 'Seniors find the new ticket machines confusing.'
+    feedback: 'It drops "most" and "I spoke to".'
+answer: [a, e]
+scoring: partial
+hint: 'Compare the strength of each line with the original words.'
+explanation: |-
+  "Seniors find..." reads as a claim about seniors in general, but the evidence was *most of those I spoke to*. "Remove the machines" is a different and stronger demand. The last line is a fair, modest bridge and is marked as unstated.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  An opponent of a bylaw says: "Dogs off leash scare people. Something has to be done." A critic replies: "So you think dogs should be banned from the city? Ridiculous." What went wrong?
+options:
+  - id: a
+    text: 'Nothing, because "something has to be done" might mean a ban.'
+    feedback: 'It might, but there are far milder readings, such as enforcing leash rules. Charity favours those.'
+  - id: b
+    text: 'The critic read in a much stronger conclusion than the words support, which breaks the principle of charity.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The critic failed to notice that the first speaker gave no reason at all.'
+    feedback: 'A reason was given: loose dogs scare people.'
+  - id: d
+    text: 'The critic was too charitable.'
+    feedback: 'The opposite.'
+answer: b
+hint: 'List a few things "something" could be.'
+explanation: |-
+  "Something" could be signs, fines, a fenced area. The critic chose the reading that is easiest to mock. A fair reply would ask what is proposed, or answer the mildest plausible version.
+```
+
+```mcf-question
+id: p5
+type: ordering
+prompt: |-
+  Put these claims into a sensible standard form, from first premise to main conclusion. The passage: "We'd better leave by six. The last ferry goes at seven, and it takes an hour to get to the dock. Miss that one and we're sleeping in the car, because there are no hotels out here."
+items:
+  - id: a
+    text: 'So, if we miss the last ferry, we will have to sleep in the car.'
+  - id: b
+    text: 'The last ferry leaves at seven, and it takes an hour to reach the dock.'
+  - id: c
+    text: 'So, we should leave by six.'
+  - id: d
+    text: 'There are no hotels out here.'
+  - id: e
+    text: 'So, if we leave after six, we will miss the last ferry.'
+answer: [b, e, d, a, c]
+scoring: partial
+hint: 'Each sub-conclusion must come after its own support.'
+explanation: |-
+  The times give the first sub-conclusion: leaving after six means missing the ferry. "No hotels" gives the second: missing it means sleeping in the car. Together, with the unstated premise that we don't want to sleep in the car, they support leaving by six. The pair about hotels could come before the pair about times without any harm to the logic. The order here follows the passage.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  Someone argues: "This herb is natural, so it is safe." You write the unstated premise as "Whatever is natural is safe." A friend objects that this is uncharitable. Which reply is best?
+options:
+  - id: a
+    text: 'Charity never applies to arguments with false conclusions.'
+    feedback: 'It applies to all of them, and we haven''t shown that the conclusion is false.'
+  - id: b
+    text: 'It is fine, because we should always pick the weakest reading and attack that.'
+    feedback: 'That is the reverse of charity.'
+  - id: c
+    text: 'Unstated premises should never be written down.'
+    feedback: 'Writing them down is how we find where an argument is weak.'
+  - id: d
+    text: 'Without something close to it the step doesn''t work, and weaker versions such as "natural things are usually safe" only support "probably safe".'
+    feedback: 'Right: it shows the choices and what each would cost the arguer.'
+answer: d
+hint: 'What could link "natural" to "safe"? How strong must it be?'
+explanation: |-
+  Something has to connect the two. "Whatever is natural is safe" makes the step airtight but is false, since poisonous mushrooms are natural. "Usually safe" is more believable, and then the arguer is entitled only to "probably safe", which matters if you are about to swallow it. A good analysis sets out both.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: standard-form-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"Don''t bother with the museum. It''s Monday." What is the best unstated premise?'
+options:
+  - id: a
+    text: 'Mondays are boring.'
+    feedback: 'It doesn''t bear on the museum in particular.'
+  - id: b
+    text: 'The museum is never worth visiting.'
+    feedback: 'Then why mention Monday?'
+  - id: c
+    text: 'The museum is closed on Mondays.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Every museum in the world is closed on Mondays.'
+    feedback: 'It would close the gap but claims far more than is needed.'
+answer: c
+hint: 'Why would the day matter?'
+explanation: |-
+  The day matters only if something about the museum changes on Mondays. "This museum is closed on Mondays" is needed, faithful and modest. The claim about every museum in the world is an example of an unstated premise that is stronger than necessary.
+```
+
+```mcf-question
+id: c2
+type: multiple_select
+prompt: 'Which statements should be **split** into two premises when standardizing? Choose all that apply.'
+options:
+  - id: a
+    text: 'If the belt is worn, it should be replaced.'
+  - id: b
+    text: 'Either the motor or the belt is making the noise.'
+  - id: c
+    text: 'The motor is old and the belt is worn.'
+  - id: d
+    text: 'The survey was short, and it was sent only to staff.'
+answer: [c, d]
+scoring: partial
+hint: 'Ask whether the speaker commits to each half separately.'
+explanation: |-
+  Someone who says "A and B" asserts A and also asserts B. Someone who says "A or B" asserts neither one alone, and the same goes for "if A then B". Splitting those would put words in the speaker's mouth.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  "Critics say the tutoring centre is a waste, but look: visits doubled this year and pass rates rose. It deserves its funding." Which claim should be left out of the list of premises?
+options:
+  - id: a
+    text: 'Visits doubled this year.'
+    feedback: 'A premise.'
+  - id: b
+    text: 'The tutoring centre is a waste.'
+    feedback: 'Right: that is the critics'' view, which the writer rejects.'
+  - id: c
+    text: 'None of them; all three are premises.'
+    feedback: 'Including the critics'' claim would make the argument contradict itself.'
+  - id: d
+    text: 'Pass rates rose.'
+    feedback: 'A premise.'
+answer: b
+hint: 'Who believes each claim?'
+explanation: |-
+  "Critics say..., but" introduces the view being answered. The writer's reasons are the doubled visits and the higher pass rates, and the conclusion is that the centre deserves its funding.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  A columnist writes, "All teenagers are glued to their phones, so a phone ban in class would help them." Which treatment is both charitable and accurate?
+options:
+  - id: a
+    text: 'Point to one teenager without a phone and reject the conclusion.'
+    feedback: 'It refutes the wording, not the argument that matters, and refuting a premise doesn''t refute the conclusion.'
+  - id: b
+    text: 'Ignore the premise, since exaggeration isn''t argument.'
+    feedback: 'It is a premise, stated carelessly.'
+  - id: c
+    text: 'Rewrite the premise as "many teenagers are distracted by phones" and don''t mention the change.'
+    feedback: 'Charitable, but it misreports what was written.'
+  - id: d
+    text: 'Note that "all" is false as stated, then test whether "many teenagers are distracted by phones in class" would support the conclusion.'
+    feedback: 'Right: it reports the error and still tests the best version.'
+answer: d
+hint: 'You need to be fair to the writer *and* honest with your reader.'
+explanation: |-
+  "All" is plainly an exaggeration, and one exception refutes it. Stopping there wins a cheap point. Changing it silently is inaccurate. Saying what is wrong and then judging the sensible version does both jobs.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  Here is a standardization. "1. The report was written in one night. 2. So, the report is careless. 3. So, we shouldn't rely on the report's figures." Which unstated premise supports the step from 1 to 2?
+options:
+  - id: a
+    text: 'Reports written in one night are usually careless.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The report should have been longer.'
+    feedback: 'Irrelevant to the step.'
+  - id: c
+    text: 'The report''s figures are wrong.'
+    feedback: 'That isn''t a bridge between 1 and 2, and the argument doesn''t claim it.'
+  - id: d
+    text: 'We shouldn''t rely on careless reports.'
+    feedback: 'That bridges 2 to 3, not 1 to 2.'
+answer: a
+hint: 'The bridge must mention both "one night" and "careless".'
+explanation: |-
+  A bridging premise connects what is in the premise with what is new in the conclusion of that step. From 1 to 2 the new idea is *careless*. From 2 to 3 the new idea is *not relying on its figures*, and the second option belongs there.
+```
+
+:::mcf-end

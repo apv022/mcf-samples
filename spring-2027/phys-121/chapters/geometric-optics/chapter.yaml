@@ -1,0 +1,10 @@
+id: geometric-optics
+title: 'Geometric optics'
+description: 'Light as rays: reflection, refraction, mirrors, lenses and the instruments built from them, plus a lens lab.'
+lessons:
+  - lessons/01-reflection-and-refraction.mcf
+  - lessons/02-curved-mirrors.mcf
+  - lessons/03-thin-lenses.mcf
+  - lessons/04-optical-instruments.mcf
+  - lessons/05-lab-focal-length.mcf
+  - lessons/06-geometric-optics-review.mcf

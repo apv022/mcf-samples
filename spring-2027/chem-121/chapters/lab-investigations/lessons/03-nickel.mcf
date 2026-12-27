@@ -1,0 +1,306 @@
+---
+id: investigation-nickel
+title: "\"Investigation 2: water in a nickel salt by spectrophotometry\""
+estimated_duration: PT120M
+learning_outcomes:
+  - id: calibration-analysis
+    statement: "Fit a calibration line, inspect residuals and carry the result through to a formula."
+rubrics:
+  - id: calibration-memo
+    title: "Calibration memo"
+    criteria:
+      - id: graph
+        description: "The calibration graph is correct and readable."
+        levels:
+          - {id: full, description: "Axes with units, points not joined, fitted line with equation, unknown marked, caption.", points: 4}
+          - {id: partial, description: "One or two elements missing.", points: 2}
+          - {id: none, description: "Graph missing or wrong axes.", points: 0}
+      - id: fit
+        description: "Slope, intercept and residuals are calculated and judged."
+        levels:
+          - {id: full, description: "Correct values with units; residuals shown and judged for a pattern.", points: 4}
+          - {id: partial, description: "Correct fit, residuals missing.", points: 2}
+          - {id: none, description: "Fit wrong.", points: 0}
+      - id: result
+        description: "The formula of the hydrate is derived with an uncertainty for x."
+        levels:
+          - {id: full, description: "Correct chain, x with uncertainty, whole number justified.", points: 4}
+          - {id: partial, description: "Whole number stated without uncertainty or with a slip.", points: 2}
+          - {id: none, description: "No valid derivation.", points: 0}
+      - id: advice
+        description: "The memo gives the reader a decision and one tested recommendation."
+        levels:
+          - {id: full, description: "Clear decision, recommendation follows from the largest uncertainty.", points: 3}
+          - {id: partial, description: "Decision without support.", points: 1}
+          - {id: none, description: "No decision.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: investigation-nickel-notes
+title: "Pre-lab and data"
+:::
+
+# Investigation 2: how much water is in the crystals?
+
+**The data in this lesson are synthetic.** They are for analysis only.
+
+## Question
+
+An old bottle carries the label "nickel(II) chloride hydrate". The number of water molecules, $x$ in $\text{NiCl}_2\cdot x\text{H}_2\text{O}$, is no longer readable. The absorbance of the green $\text{Ni}^{2+}(aq)$ ion tells how many moles of nickel are in a weighed sample. The molar mass follows, and from it $x$.
+
+## Principle
+
+$A = \varepsilon bc$ at the absorption maximum near 395 nm in a 1.00 cm cell. $M = m/n$ and
+
+$$
+x = \frac{M-M(\text{NiCl}_2)}{M(\text{H}_2\text{O})},\qquad M(\text{NiCl}_2) = 129.59\ \text{g/mol}
+$$
+
+## Hazards to look up before such a session
+
+Nickel salts carry the *health hazard* and *exclamation mark* pictograms: suspected or known carcinogens as dust, skin sensitisers and toxic to aquatic life. Wear gloves and eyewear, weigh without raising dust, keep all solutions for the heavy-metal waste. Nothing goes into the sink.
+
+## Pre-lab thinking
+
+*Preparing the standards.* From a stock solution of 0.2000 mol/L, 5.00, 10.00, 15.00, 20.00 and 25.00 mL are pipetted into 50.00 mL flasks. Check one: $0.2000\times15.00/50.00 = 0.0600$ mol/L.
+
+*How large a sample?* The unknown should fall in the middle or upper half of the line. For $c\approx0.08$ mol/L in 100.0 mL you need 0.008 mol, or 1 to 2 g for any $x$ from 0 to 6.
+
+## Data (synthetic)
+
+**Table 1.** Standards at 395 nm, 1.00 cm cell, blank = water.
+
+| $c$ / mol L⁻¹ | 0 | 0.0200 | 0.0400 | 0.0600 | 0.0800 | 0.1000 |
+|---|---|---|---|---|---|---|
+| $A$ | 0.003 | 0.104 | 0.208 | 0.306 | 0.413 | 0.512 |
+
+**Table 2.** Unknown: 1.9720 g of the salt in 100.0 mL of solution. Three readings: 0.426, 0.428, 0.425.
+
+## Least squares by hand, once
+
+With $\bar x = 0.0500$ and $\bar y = 0.2577$:
+
+| $x-\bar x$ | $y-\bar y$ | product | square of $x-\bar x$ |
+|---|---|---|---|
+| −0.050 | −0.2547 | 0.012733 | 0.002500 |
+| −0.030 | −0.1537 | 0.004610 | 0.000900 |
+| −0.010 | −0.0497 | 0.000497 | 0.000100 |
+| +0.010 | +0.0483 | 0.000483 | 0.000100 |
+| +0.030 | +0.1553 | 0.004660 | 0.000900 |
+| +0.050 | +0.2543 | 0.012717 | 0.002500 |
+| sum | | 0.035700 | 0.007000 |
+
+Slope $= 0.035700/0.007000 = 5.100$ L/mol. The intercept you find in the practice section. After that let a spreadsheet do it: `=SLOPE(y,x)`, `=INTERCEPT(y,x)`.
+
+## Uncertainty of a concentration read from a line
+
+The scatter of the points around the line, $s_y$, causes an uncertainty in $c$ of roughly $s_y/m$, a little less if the unknown is read several times. With $s_y = 0.0020$ and $m = 5.10$ this gives about 0.0004 mol/L, or 0.5%.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: investigation-nickel-practice
+title: "Data analysis, step by step"
+evaluation: automatic
+:::
+
+```mcf-question
+id: s1
+type: numeric
+prompt: |-
+  Using slope 5.100 L/mol, $\bar x = 0.0500$ mol/L and $\bar y = 0.25767$, find the intercept (no unit) to two significant figures.
+answer: 0.0027
+tolerance:
+  relative: 0.05
+hint: |-
+  The line passes through $(\bar x,\bar y)$.
+explanation: |-
+  $b = \bar y-m\bar x = 0.25767-5.100(0.0500) = 0.00267 \approx 0.0027$. It is close to zero, as Beer's law requires.
+```
+
+```mcf-question
+id: s2
+type: multiple_choice
+prompt: |-
+  The residuals (measured minus fitted) are +0.0003, −0.0007, +0.0013, −0.0027, +0.0023, −0.0007. What do you conclude?
+options:
+  - id: a
+    text: |-
+      They scatter without a pattern, so a straight line is appropriate
+    feedback: |-
+      Signs change irregularly, and the values are about as large as the reading error.
+  - id: b
+    text: |-
+      The response curves
+    feedback: |-
+      Then the signs would come in blocks.
+  - id: c
+    text: |-
+      The point at 0.0600 must be removed
+    feedback: |-
+      Its residual is not unusually large.
+  - id: d
+    text: |-
+      The line is unsuitable because the residuals are not zero
+    feedback: |-
+      They never are.
+answer: a
+hint: |-
+  Look at the signs in sequence.
+explanation: |-
+  Residuals up to about 0.003 are normal for an instrument that reads to 0.001.
+```
+
+```mcf-question
+id: s3
+type: numeric
+prompt: |-
+  Find the concentration of $\text{Ni}^{2+}$ in the solution of the unknown, in mol/L. (Mean $A = 0.4263$, line $A = 5.100c+0.0027$)
+answer: 0.0831
+unit: "mol/L"
+tolerance:
+  relative: 0.005
+hint: |-
+  Subtract the intercept first.
+explanation: |-
+  $c = (0.4263-0.0027)/5.100 = 0.0831$ mol/L. It lies between the last two standards.
+```
+
+```mcf-question
+id: s4
+type: numeric
+prompt: |-
+  Calculate the molar mass of the hydrate in g/mol.
+answer: 237
+unit: "g/mol"
+tolerance:
+  relative: 0.005
+hint: |-
+  The 1.9720 g are in 100.0 mL.
+explanation: |-
+  $n = 0.08307\times0.1000 = 8.307\times10^{-3}$ mol. $M = 1.9720/8.307\times10^{-3} = 237.4$ g/mol, that is 237.
+```
+
+```mcf-question
+id: s5
+type: numeric
+prompt: |-
+  What is $x$ in $\text{NiCl}_2\cdot x\text{H}_2\text{O}$ (a whole number)?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Subtract 129.59 g/mol, then divide by 18.015.
+explanation: |-
+  $(237.4-129.59)/18.015 = 5.98$, so $x = 6$: $\text{NiCl}_2\cdot6\text{H}_2\text{O}$ with $M = 237.68$ g/mol.
+```
+
+```mcf-question
+id: s6
+type: numeric
+prompt: |-
+  The molar mass has an uncertainty of 0.5% (1.2 g/mol). How large is the uncertainty of $x$? One significant figure.
+answer: 0.07
+tolerance:
+  relative: 0.15
+hint: |-
+  Divide by the molar mass of water. The constant 129.59 is subtracted.
+explanation: |-
+  $1.2/18.015 = 0.067 \approx 0.07$. $x = 5.98\pm0.07$ excludes 5 and 7 without doubt.
+```
+
+```mcf-question
+id: s7
+type: multiple_choice
+prompt: |-
+  Part of the water had been lost from the crystals in the open bottle. The value of $x$ found would be
+options:
+  - id: a
+    text: |-
+      negative
+    feedback: |-
+      Only if water played no part in the mass at all.
+  - id: b
+    text: |-
+      unchanged
+    feedback: |-
+      $x$ describes the material that was weighed.
+  - id: c
+    text: |-
+      too small
+    feedback: |-
+      More nickel per gram, a smaller molar mass.
+  - id: d
+    text: |-
+      too large
+    feedback: |-
+      That would happen if the salt had absorbed moisture.
+answer: c
+hint: |-
+  How many moles of nickel are in 1.9720 g of partly dried material?
+explanation: |-
+  $n$ increases, $M = m/n$ decreases, and with it $x$.
+```
+
+```mcf-question
+id: s8
+type: multiple_choice
+prompt: |-
+  Another student finds $A = 0.852$ for a sample twice as large and reads $c = 0.1665$ mol/L from the line. What is the objection?
+options:
+  - id: a
+    text: |-
+      The value lies far outside the standards, so the linearity has not been tested there
+    feedback: |-
+      Dilute 1 : 2 and measure again.
+  - id: b
+    text: |-
+      There is none
+    feedback: |-
+      Extrapolation is an assumption, not a measurement.
+  - id: c
+    text: |-
+      The slope changes with the mass of the sample
+    feedback: |-
+      It depends on the ion and the cell.
+  - id: d
+    text: |-
+      An absorbance above 0.5 is impossible
+    feedback: |-
+      Instruments measure higher values.
+answer: a
+hint: |-
+  Up to which concentration were standards measured?
+explanation: |-
+  The highest standard is 0.1000 mol/L with $A = 0.512$. With a dilution of 25.00 mL to 50.00 mL the reading falls into the tested range.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: investigation-nickel-assignment
+title: "Memo: what is in the old bottle?"
+evaluation: manual
+rubric: calibration-memo
+submission:
+  modes: [text, file]
+:::
+
+Write a one-page memo (300 to 450 words plus one graph and one table) to the person in charge of the chemical store. This person knows chemistry but has not seen your data.
+
+**The memo must contain**
+
+- a first sentence with the answer: the formula, and how sure you are
+- your calibration graph, made from Table 1 with a spreadsheet or on graph paper, with the equation of the line and the unknown marked
+- a table of residuals and one sentence that judges them
+- the chain $A\rightarrow c\rightarrow n\rightarrow M\rightarrow x$, with numbers and units
+- the uncertainty of $x$, and why a whole number is justified
+- one recommendation: a second, *independent* way to test the result (for example heating to constant mass, done in a laboratory) with the mass loss that you would expect for 2.000 g. Calculate it.
+- a note that the data are synthetic.
+
+*Check for the last item:* the expected mass loss follows from the mass percent of water in the formula that you found.
+
+:::mcf-end

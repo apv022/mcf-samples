@@ -1,0 +1,246 @@
+---
+id: partial-fractions
+title: "Partial fractions"
+description: "Split any rational function into pieces you can integrate."
+estimated_duration: PT75M
+learning_outcomes:
+  - id: pf-decompose
+    statement: "Decompose rational functions with distinct, repeated and irreducible quadratic factors, and integrate the pieces."
+completion:
+  all:
+    - activity: pf-notes
+      requirement: viewed
+    - activity: pf-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: pf-notes
+title: "Undoing a common denominator"
+:::
+
+## Addition backwards
+
+You can add $\frac3{x-2}+\frac2{x+1}=\frac{5x-1}{x^2-x-2}$. Integrating the right side looks hard. Integrating the left side is immediate. Partial fractions is the algebra that goes from right to left. In principle it handles *every* quotient of polynomials.
+
+## Step 0: is the fraction proper?
+
+If the degree on top is not smaller than the degree on the bottom, **divide first**. For example, $\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}$. Skipping this step makes the rest impossible.
+
+## Step 1: factor the bottom and write the form
+
+Every real polynomial factors into linear factors and irreducible quadratics (those with $b^2-4ac<0$). Each factor contributes:
+
+| Factor in the denominator | Terms in the decomposition |
+|---|---|
+| $(ax+b)$ | $\dfrac{A}{ax+b}$ |
+| $(ax+b)^2$ | $\dfrac{A}{ax+b}+\dfrac{B}{(ax+b)^2}$ |
+| irreducible $(ax^2+bx+c)$ | $\dfrac{Ax+B}{ax^2+bx+c}$ |
+| irreducible, squared | $\dfrac{Ax+B}{ax^2+bx+c}+\dfrac{Cx+D}{(ax^2+bx+c)^2}$ |
+
+The number of unknowns always equals the degree of the denominator. Use that as a check on your form.
+
+## Step 2: find the constants
+
+Multiply through by the denominator to get an identity between polynomials. It is true for **every** $x$, so you may plug in convenient values, or compare coefficients.
+
+## Worked example 1: distinct linear factors
+
+**Problem.** Find $\displaystyle\int\frac{5x-1}{x^2-x-2}\,dx$.
+
+**Solve.** $x^2-x-2=(x-2)(x+1)$, so $\frac{5x-1}{(x-2)(x+1)}=\frac A{x-2}+\frac B{x+1}$ and
+$$5x-1=A(x+1)+B(x-2).$$
+Put $x=2$: $9=3A$, so $A=3$. Put $x=-1$: $-6=-3B$, so $B=2$. Therefore the integral is $3\ln\lvert x-2\rvert+2\ln\lvert x+1\rvert+C$.
+
+**Shortcut (cover-up).** To find $A$, cover the factor $(x-2)$ in the original fraction and evaluate the rest at $x=2$: $\frac{5(2)-1}{2+1}=3$. It works for distinct linear factors, and for the highest power of a repeated one.
+
+## Worked example 2: a repeated factor
+
+**Problem.** Find $\displaystyle\int\frac{x^2+5x+3}{x(x+1)^2}\,dx$.
+
+**Solve.** Form: $\frac Ax+\frac B{x+1}+\frac C{(x+1)^2}$. Clear denominators:
+$$x^2+5x+3=A(x+1)^2+Bx(x+1)+Cx .$$
+$x=0$ gives $A=3$. $x=-1$ gives $-1=-C$, so $C=1$. No value isolates $B$, so compare the coefficients of $x^2$: $1=A+B$, so $B=-2$. Integrate:
+$$3\ln\lvert x\rvert-2\ln\lvert x+1\rvert-\frac1{x+1}+C .$$
+The squared factor gives a power, not a logarithm.
+
+**Check.** At $x=1$: the original is $\frac94$, and the pieces give $3-1+\frac14=\frac94$ ✓. Always test one value you haven't used.
+
+## Worked example 3: an irreducible quadratic
+
+**Problem.** Find $\displaystyle\int\frac{3x^2+2x+5}{(x-1)(x^2+4)}\,dx$.
+
+**Solve.** Form: $\frac A{x-1}+\frac{Bx+C}{x^2+4}$. So $3x^2+2x+5=A(x^2+4)+(Bx+C)(x-1)$.
+
+- $x=1$: $10=5A$, so $A=2$.
+- Coefficient of $x^2$: $3=A+B$, so $B=1$.
+- Constant term: $5=4A-C$, so $C=3$.
+
+Split the quadratic piece into a logarithm part and an arctangent part:
+$$\int\frac{x+3}{x^2+4}\,dx=\int\frac{x}{x^2+4}\,dx+3\int\frac{dx}{x^2+4}=\frac12\ln(x^2+4)+\frac32\arctan\frac x2 .$$
+The answer is $2\ln\lvert x-1\rvert+\frac12\ln(x^2+4)+\frac32\arctan\frac x2+C$.
+
+**Check.** Coefficient of $x$ (unused so far): $-B+C=-1+3=2$ ✓.
+
+If the quadratic has a middle term, complete the square and shift before splitting.
+
+## Integrals that become rational
+
+Some roots disappear when you name the root itself.
+
+*Example.* $\displaystyle\int\frac{\sqrt{x+4}}x\,dx$. Let $u=\sqrt{x+4}$, so $x=u^2-4$ and $dx=2u\,du$:
+$$\int\frac{2u^2}{u^2-4}\,du=\int\left(2+\frac{8}{u^2-4}\right)du=2u+2\ln\left\lvert\frac{u-2}{u+2}\right\rvert+C,$$
+using $\frac8{(u-2)(u+2)}=\frac2{u-2}-\frac2{u+2}$. Then put $u=\sqrt{x+4}$.
+
+## Common mistakes
+
+- **Skipping the division** for an improper fraction.
+- **Only a constant over a quadratic.** The top must be $Bx+C$.
+- **One term for a repeated factor.** $(x+1)^2$ needs both the first and the second power.
+- **Treating $x^2-4$ as irreducible.** It factors. $x^2+4$ doesn't.
+- **$\int\frac{dx}{3x+1}=\ln\lvert3x+1\rvert$.** The linear inside needs the factor $\frac13$.
+
+## Recap
+
+- Divide if improper, factor, write the form, solve for constants, integrate.
+- Pieces give $\ln\lvert ax+b\rvert$, powers, $\ln(\text{quadratic})$ and arctangents.
+- Test the decomposition at a fresh value of $x$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: pf-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'What is the correct form of the decomposition of $\dfrac{x+7}{x^2(x-3)(x^2+9)}$?'
+options:
+  - {id: a, text: '$\dfrac{A}{x^2}+\dfrac{B}{x-3}+\dfrac{C}{x^2+9}$', feedback: 'Count the unknowns: the denominator has degree 5, so you need 5 constants.'}
+  - {id: b, text: '$\dfrac Ax+\dfrac B{x^2}+\dfrac C{x-3}+\dfrac D{x+3}+\dfrac E{x^2+9}$', feedback: '$x^2+9$ does not factor over the reals, so there is no $x+3$.'}
+  - {id: c, text: '$\dfrac Ax+\dfrac B{x^2}+\dfrac C{x-3}+\dfrac{Dx+E}{x^2+9}$', feedback: 'Correct.'}
+  - {id: d, text: '$\dfrac Ax+\dfrac{B}{x-3}+\dfrac{Cx+D}{x^2+9}$', feedback: 'The repeated factor $x^2$ needs a term with $x^2$ in the denominator as well.'}
+answer: c
+hint: '$x^2$ is the linear factor $x$ repeated twice. Is $x^2+9$ reducible?'
+explanation: 'The factor $x$ repeated twice gives $\frac Ax+\frac B{x^2}$. The factor $x-3$ gives $\frac C{x-3}$. The irreducible quadratic gives $\frac{Dx+E}{x^2+9}$. That is five constants for a denominator of degree five ✓.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'In $\dfrac{7x-4}{x^2+x-6}=\dfrac{A}{x+3}+\dfrac{B}{x-2}$, find $A$.'
+answer: 5
+tolerance: {absolute: 0.01}
+hint: 'Cover the factor $x+3$ and evaluate the rest at $x=-3$.'
+explanation: '$A=\frac{7(-3)-4}{-3-2}=\frac{-25}{-5}=5$. Similarly $B=\frac{10}5=2$. Check at $x=0$: $\frac{-4}{-6}=\frac23$ and $\frac53-1=\frac23$ ✓.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_3^6\frac{4}{x^2-4}\,dx$, to 3 decimal places.'
+answer: 0.916
+tolerance: {absolute: 0.003}
+hint: '$\frac4{(x-2)(x+2)}=\frac1{x-2}-\frac1{x+2}$.'
+explanation: '$\ln\frac{x-2}{x+2}\Big|_3^6=\ln\frac48-\ln\frac15=\ln\frac52\approx0.916$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{x^2+2}{x+1}\,dx$, to 3 decimal places.'
+answer: 1.579
+tolerance: {absolute: 0.004}
+hint: 'The fraction is improper. Divide first.'
+explanation: '$\frac{x^2+2}{x+1}=x-1+\frac3{x+1}$. The integral is $\frac12-1+3\ln2\approx1.579$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^2\frac{3x+2}{x(x+1)^2}\,dx$, to 3 decimal places.'
+answer: 0.742
+tolerance: {absolute: 0.003}
+hint: 'You should find $\frac2x-\frac2{x+1}+\frac1{(x+1)^2}$.'
+explanation: '$x=0$ gives $A=2$, $x=-1$ gives $C=1$, and the $x^2$ coefficient gives $B=-2$. The antiderivative is $2\ln\frac x{x+1}-\frac1{x+1}$. From 1 to 2: $2\ln\frac{2/3}{1/2}-\frac13+\frac12=2\ln\frac43+\frac16\approx0.742$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{2x^2+x+1}{(x+1)(x^2+1)}\,dx$, to 3 decimal places.'
+answer: 1.04
+tolerance: {absolute: 0.004}
+hint: 'Write $\frac A{x+1}+\frac{Bx+C}{x^2+1}$. One of the three constants is zero.'
+explanation: '$x=-1$: $2=2A$, so $A=1$. The $x^2$ coefficient gives $B=1$, and the constant term gives $C=0$. $\int_0^1\left(\frac1{x+1}+\frac x{x^2+1}\right)dx=\ln2+\frac12\ln2=\frac32\ln2\approx1.040$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_5^{12}\frac{\sqrt{x+4}}{x}\,dx$, to 3 decimal places.'
+answer: 3.022
+tolerance: {absolute: 0.006}
+hint: '$u=\sqrt{x+4}$ runs from 3 to 4.'
+explanation: 'From the notes the antiderivative is $2u+2\ln\frac{u-2}{u+2}$. From 3 to 4: $2+2\left(\ln\frac26-\ln\frac15\right)=2+2\ln\frac53\approx3.022$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: pf-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_4^6\frac{x+7}{x^2-x-6}\,dx$, to 3 decimal places.'
+answer: 1.91
+tolerance: {absolute: 0.005}
+explanation: '$\frac{x+7}{(x-3)(x+2)}=\frac2{x-3}-\frac1{x+2}$. The integral is $2\ln\frac31-\ln\frac86=2.1972-0.2877=1.910$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\frac{dx}{x(x^2+1)}$ for $x>0$.'
+options:
+  - {id: a, text: '$\ln x-\dfrac12\ln(x^2+1)+C$', feedback: 'Correct.'}
+  - {id: b, text: '$\ln x-\arctan x+C$', feedback: 'The decomposition is $\frac1x-\frac{x}{x^2+1}$, with an $x$ on top of the second piece.'}
+  - {id: c, text: '$\ln x+\ln(x^2+1)+C$', feedback: 'That is an antiderivative of a sum with the wrong coefficients. Clear denominators and compare.'}
+  - {id: d, text: '$\ln(x^3+x)+C$', feedback: '$\int\frac{du}u$ needs the derivative $3x^2+1$ on top.'}
+answer: a
+explanation: '$1=A(x^2+1)+(Bx+C)x$ gives $A=1$, $B=-1$, $C=0$. So the integral is $\ln x-\frac12\ln(x^2+1)+C$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^2\frac{x^3}{x^2+4}\,dx$, to 3 decimal places.'
+answer: 0.614
+tolerance: {absolute: 0.003}
+explanation: 'Divide: $\frac{x^3}{x^2+4}=x-\frac{4x}{x^2+4}$. The integral is $2-2\ln\frac84=2-2\ln2\approx0.614$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A student writes $\dfrac{x+1}{x^2(x+2)}=\dfrac{A}{x^2}+\dfrac{B}{x+2}$ and tries to solve for $A$ and $B$. What happens?'
+options:
+  - {id: a, text: 'It works, with $A=\frac12$ and $B=-\frac14$.', feedback: 'Test at $x=1$: the left side is $\frac23$ and this gives $\frac12-\frac1{12}=\frac5{12}$.'}
+  - {id: b, text: 'It works, but only for $x\ne0$ and $x\neq-2$.', feedback: 'Those exclusions apply to any decomposition. The trouble here is the form.'}
+  - {id: c, text: 'The fraction is improper, so division is needed first.', feedback: 'Degree 1 over degree 3 is proper.'}
+  - {id: d, text: 'There is no solution, because the term $\frac{C}{x}$ is missing.', feedback: 'Correct.'}
+answer: d
+explanation: 'Clearing denominators gives $x+1=A(x+2)+Bx^2$. The $x^2$ coefficient forces $B=0$, then $A=1$ from the $x$ coefficient, but the constant term needs $2A=1$. That is a contradiction. With $\frac Cx$ included, $C=\frac14$, $A=\frac12$ and $B=-\frac14$.'
+```
+
+:::mcf-end

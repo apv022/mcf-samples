@@ -1,0 +1,171 @@
+---
+id: hydrostatic-force
+title: "Hydrostatic force"
+description: "The total push of water on a vertical plate, layer by layer."
+estimated_duration: PT40M
+learning_outcomes:
+  - id: hydro-setup
+    statement: "Set up and evaluate the force of a fluid on a submerged vertical plate."
+completion:
+  all:
+    - activity: hydro-notes
+      requirement: viewed
+    - activity: hydro-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: hydro-notes
+title: "Pressure times area, one strip at a time"
+:::
+
+*This is a standard engineering application. We didn't find it in the recent SFU MATH 152 lists.*
+
+## Why dams are thick at the bottom
+
+At depth $h$ the pressure in still water is
+$$P=\rho gh=9800\,h\ \ \text{N/m}^2\quad(h\text{ in metres}),$$
+and it pushes equally in all directions. On a *horizontal* plate every point has the same depth, so force = pressure × area. On a *vertical* plate the depth changes from top to bottom, so slice the plate into horizontal strips. Along one strip the pressure is constant.
+
+**One strip** at depth $h$ with width $w(h)$ and height $dh$ feels the force $dF=\rho g\,h\,w(h)\,dh$, so
+$$F=\int_{h_1}^{h_2}\rho g\,h\,w(h)\,dh .$$
+
+Here $h$ is measured **down from the water surface**. The limits are the depths of the top and bottom of the wetted plate. All the geometry is in $w(h)$.
+
+![A triangular plate, point down, in water. A horizontal strip at depth h has width w of h and height dh. Arrows show the pressure growing with depth.](asset:hydro-plate)
+
+## Worked example 1: a rectangular wall
+
+**Problem.** Water 6 m deep stands against a vertical dam 20 m wide. Find the force.
+
+**Solve.** $w=20$: $F=\int_0^69800\cdot20\,h\,dh=9800\cdot20\cdot18=3.53\times10^6$ N.
+
+**Check.** The average pressure is that at half depth, $9800(3)=29\,400$ N/m². Times the area $120$ m² gives $3.53\times10^6$ N ✓. Note that doubling the depth would make the force *four* times as large.
+
+## Worked example 2: a triangular plate below the surface
+
+**Problem.** A triangular gate, point down, is 4 m wide at its top edge and 3 m high. Its top edge is 2 m below the surface. Find the force of the water on one side.
+
+**Setup.** At depth $h$, the distance below the top edge is $h-2$. By similar triangles the width shrinks from 4 to 0 over 3 m:
+$$w(h)=4\left(1-\frac{h-2}3\right)=\frac43(5-h),\qquad2\le h\le5 .$$
+Check the ends: $w(2)=4$ ✓ and $w(5)=0$ ✓.
+
+**Solve.**
+$$F=9800\cdot\frac43\int_2^5h(5-h)\,dh=9800\cdot\frac43\left(\frac{5h^2}2-\frac{h^3}3\right)\Big|_2^5=9800\cdot\frac43(13.5)=1.76\times10^5\ \text{N}.$$
+
+**Check with the centroid.** Since $F=\rho g\int h\,dA$, the definition of the centroid gives a shortcut:
+$$F=\rho g\,(\text{depth of centroid})\,(\text{area}).$$
+The triangle's centroid is one third of its height below the top edge, at depth $2+1=3$ m. $F=9800(3)(6)=1.764\times10^5$ N ✓.
+
+## Common mistakes
+
+- **Measuring $h$ from the top of the plate** when the plate is below the surface. Pressure depends on depth in the water.
+- **Using the total area times the pressure at the bottom.** That overestimates.
+- **Wrong width function.** Always test $w$ at both ends.
+- **Mixing centimetres and metres.**
+
+## Recap
+
+- $dF=\rho g\,h\,w(h)\,dh$, with $h$ measured down from the surface.
+- $F=\rho g\,\bar h\,A$ is a fast check when you know the centroid.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: hydro-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'One glass wall of an aquarium is 2 m wide and the water is 0.8 m deep. Find the force on that wall in newtons, to the nearest 10 N.'
+answer: 6270
+unit: N
+tolerance: {absolute: 10}
+hint: '$\int_0^{0.8}9800\cdot2h\,dh$.'
+explanation: '$9800\cdot2\cdot\frac{0.64}2=6272$ N.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A triangular plate, point down, is 4 m wide at the top and 3 m high. Its top edge lies in the water surface. Find the force on one side in kN, to 1 decimal place.'
+answer: 58.8
+unit: kN
+tolerance: {absolute: 0.3}
+hint: '$w(h)=4\left(1-\frac h3\right)$.'
+explanation: '$F=9800\int_0^34h\left(1-\frac h3\right)dh=9800\cdot4(4.5-3)=58\,800$ N $=58.8$ kN. Centroid check: $9800(1)(6)$ ✓.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A plate is an isosceles triangle, point **up**, with base 6 m and height 3 m. Its top point is 1 m below the surface. Which integral gives the force?'
+options:
+  - {id: a, text: '$\displaystyle\int_1^49800\,h\cdot2(h-1)\,dh$', feedback: 'Correct.'}
+  - {id: b, text: '$\displaystyle\int_0^39800\,h\cdot2h\,dh$', feedback: 'This measures depth from the top of the plate instead of from the surface.'}
+  - {id: c, text: '$\displaystyle\int_1^49800\,h\cdot2(4-h)\,dh$', feedback: 'This plate has its wide side at the top. Test the width at $h=1$.'}
+  - {id: d, text: '$\displaystyle\int_1^49800\,h\cdot6\,dh$', feedback: 'The width is 6 only at the bottom.'}
+answer: a
+hint: 'The width must be 0 at $h=1$ and 6 at $h=4$.'
+explanation: 'The width grows linearly from 0 at depth 1 to 6 at depth 4, so $w=2(h-1)$. Then $dF=9800\,h\,w(h)\,dh$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A semicircular gate of radius 2 m has its straight edge (the diameter) in the water surface. Find the force on it in kN, to 1 decimal place.'
+answer: 52.3
+unit: kN
+tolerance: {absolute: 0.2}
+hint: '$w(h)=2\sqrt{4-h^2}$. Substitute $u=4-h^2$.'
+explanation: '$F=9800\int_0^22h\sqrt{4-h^2}\,dh=9800\cdot\frac23(8)=52\,267$ N $\approx52.3$ kN.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: hydro-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A dam face is a trapezoid, 30 m wide at the top, 20 m wide at the bottom and 10 m high, with water to the top. Find the force in meganewtons, to 1 decimal place.'
+answer: 11.4
+unit: MN
+tolerance: {absolute: 0.1}
+explanation: '$w(h)=30-h$. $F=9800\int_0^{10}h(30-h)\,dh=9800\left(1500-\frac{1000}3\right)=1.143\times10^7$ N $=11.4$ MN.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A round window of radius 0.3 m is set in a vertical wall with its centre 4 m below the surface. Use the centroid to find the force on it in kN, to 1 decimal place.'
+answer: 11.1
+unit: kN
+tolerance: {absolute: 0.06}
+explanation: '$F=\rho g\bar hA=9800(4)(\pi\cdot0.09)=11\,084$ N $\approx11.1$ kN.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'The water behind a rectangular wall rises from 2 m to 6 m deep. By what factor does the force on the wall increase?'
+options:
+  - {id: a, text: '3', feedback: 'The pressure and the wetted area both triple.'}
+  - {id: b, text: '6', feedback: 'Multiply the two factors of 3 instead of adding them.'}
+  - {id: c, text: '27', feedback: 'That would be right for a triangle, point up at the surface, whose width also grows with depth.'}
+  - {id: d, text: '9', feedback: 'Correct.'}
+answer: d
+explanation: '$F=\rho gw\frac{h^2}2$ is proportional to $h^2$, so the factor is $3^2=9$.'
+```
+
+:::mcf-end

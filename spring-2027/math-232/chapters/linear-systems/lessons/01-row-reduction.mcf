@@ -1,0 +1,311 @@
+---
+id: row-reduction
+title: "Row reduction and echelon form"
+estimated_duration: PT70M
+learning_outcomes:
+  - {id: reduce, statement: "Row reduce an augmented matrix to echelon and reduced echelon form."}
+  - {id: read, statement: "Read from an echelon form whether a system has zero, one or infinitely many solutions."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Row reduction"
+:::
+
+# A method that never gets stuck
+
+You can solve two equations by inspection. An engineering model may have two hundred. We need a procedure that always works, that a computer can follow, and that also tells us when there is no solution or more than one. That procedure is **row reduction** (Gaussian elimination). It is the most important algorithm in this course: inverses, determinants, bases, null spaces and eigenvectors all run on it.
+
+## Systems and what can happen
+
+A **linear system** is a set of linear equations in the same unknowns. A **solution** is a list of values that satisfies every equation at once. A system with at least one solution is **consistent**, and otherwise **inconsistent**.
+
+![Two lines that cross once, two parallel lines, and two lines that coincide](asset:system-cases)
+
+In the plane, two lines can cross once, never meet, or coincide. Every linear system, of any size, has the same three outcomes: exactly one solution, none, or infinitely many. We prove this in the next lesson.
+
+## The augmented matrix
+
+The unknowns' names carry no information, so store only the numbers. For
+
+$$
+\begin{aligned}x+2y-z&=-3\\2x+5y+z&=2\\-x+y+3z&=6\end{aligned}
+\qquad\longrightarrow\qquad
+\left[\begin{array}{rrr|r}1&2&-1&-3\\2&5&1&2\\-1&1&3&6\end{array}\right].
+$$
+
+This is the **augmented matrix**: the **coefficient matrix** with the column of constants attached.
+
+## The three row operations
+
+1. **Swap** two rows: $R_i\leftrightarrow R_j$.
+2. **Scale** a row by a *nonzero* number: $R_i\to cR_i$.
+3. **Replace** a row by itself plus a multiple of another: $R_i\to R_i+cR_j$.
+
+**Why they are allowed.** Any solution of the old system satisfies the new one, because we only combined true equations. Each operation can be undone by one of the same kind (swap back, scale by $1/c$, subtract $cR_j$), so any solution of the new system satisfies the old one too. The solution set doesn't change. Scaling by $0$ would destroy an equation and can't be undone, which is why it is forbidden.
+
+Matrices connected by row operations are **row equivalent**.
+
+## Echelon forms
+
+A matrix is in **row echelon form (REF)** when
+
+- any zero rows are at the bottom, and
+- the first nonzero entry of each row (its **leading entry**) is to the right of the leading entry in the row above.
+
+It is in **reduced row echelon form (RREF)** when also
+
+- each leading entry is $1$, and
+- it is the only nonzero entry in its column.
+
+The positions of the leading entries are **pivot positions**, and their columns are **pivot columns**. A matrix has many echelon forms but **only one RREF**. In particular the pivot positions never depend on how you did the reduction.
+
+## The algorithm
+
+1. Find the leftmost column that isn't all zero. Get a nonzero entry to the top of it, by swapping if needed. This is the pivot.
+2. Use row replacement to make zeros below the pivot.
+3. Ignore the pivot row and repeat on the rows beneath.
+4. For RREF, work from the last pivot back to the first: scale each pivot to $1$ and make zeros above it.
+
+Stop after step 3 and solve from the bottom up, and it is called **back-substitution**.
+
+## Example 1: one solution
+
+**Problem.** Solve the system above.
+
+**Forward steps.** $R_2\to R_2-2R_1$ and $R_3\to R_3+R_1$, then $R_3\to R_3-3R_2$:
+
+$$
+\left[\begin{array}{rrr|r}1&2&-1&-3\\0&1&3&8\\0&3&2&3\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrr|r}1&2&-1&-3\\0&1&3&8\\0&0&-7&-21\end{array}\right].
+$$
+
+**Back-substitute.** $-7z=-21$ gives $z=3$. Then $y=8-3(3)=-1$, and $x=-3-2(-1)+3=2$.
+
+**Check** in the *original* equations: $2-2-3=-3$ ✓, $4-5+3=2$ ✓, $-2-1+9=6$ ✓.
+
+## Example 2: infinitely many solutions
+
+**Problem.** Solve the system with augmented matrix
+
+$$
+\left[\begin{array}{rrrr|r}1&2&0&1&4\\2&4&1&4&11\\-1&-2&2&3&2\end{array}\right].
+$$
+
+**Reduce.** $R_2-2R_1$ and $R_3+R_1$ give rows $(0,0,1,2\mid3)$ and $(0,0,2,4\mid6)$. Then $R_3-2R_2$ gives a zero row:
+
+$$
+\left[\begin{array}{rrrr|r}1&2&0&1&4\\0&0&1&2&3\\0&0&0&0&0\end{array}\right].
+$$
+
+This is already the RREF. The pivots are in columns 1 and 3, so $x_1$ and $x_3$ are **basic variables**. Columns 2 and 4 have no pivot, so $x_2$ and $x_4$ are **free variables**: they may take any value.
+
+$$
+x_1=4-2x_2-x_4,\qquad x_3=3-2x_4,\qquad x_2,x_4\ \text{free}.
+$$
+
+**Check** with $x_2=1,x_4=1$: $x_1=1$, $x_3=1$. Second equation: $2+4+1+4=11$ ✓.
+
+## Example 3: no solution
+
+If the reduction ever produces a row
+
+$$
+\left[\begin{array}{rrr|r}0&0&0&5\end{array}\right],
+$$
+
+it says $0=5$. No values of the unknowns can satisfy it, so the system is inconsistent. This is the *only* way a system fails, as the next section says.
+
+## Reading the answer from the pivots
+
+| What the echelon form of the augmented matrix shows | Outcome |
+|---|---|
+| A pivot in the last (constants) column | No solution |
+| No pivot in the last column, a pivot in every variable column | Exactly one solution |
+| No pivot in the last column, some variable column without a pivot | Infinitely many solutions |
+
+A zero row by itself proves nothing. It means one equation was redundant. Count pivots by column.
+
+## Software note
+
+```python
+from sympy import Matrix
+M = Matrix([[1,2,0,1,4],[2,4,1,4,11],[-1,-2,2,3,2]])
+M.rref()      # (RREF matrix, pivot columns (0, 2))
+```
+
+In MATLAB, `rref(M)`. For decimals, `numpy.linalg.solve` and MATLAB's backslash swap rows to use the *largest* available pivot (**partial pivoting**), because dividing by a tiny pivot magnifies rounding error.
+
+## Common mistakes
+
+- **Combining operations that depend on each other.** Doing $R_1\to R_1-R_2$ and $R_2\to R_2-R_1$ "at the same time" isn't legal. Do one, then use the new row.
+- **Forgetting the constants column.** Every operation acts on the whole row.
+- **Writing $R_2\to 2R_2-3R_1$ in a determinant problem.** It is fine for solving systems (a scale and a replace), but it changes a determinant, as you'll see in Chapter 3.
+- **Not checking.** Substituting takes half a minute and finds nearly every slip.
+
+## Recap
+
+- Row operations keep the solution set.
+- REF: staircase of leading entries. RREF: leading ones that are alone in their columns, and unique.
+- Pivot in the constants column: no solution. Otherwise the number of free variables decides between one and infinitely many.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which matrix is in **reduced** row echelon form?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&3&0\\0&1&2\\0&0&0\end{bmatrix}$', feedback: 'The leading 1 in row 2 has a 3 above it. This is REF but not RREF.'}
+  - {id: b, text: '$\begin{bmatrix}1&0&2\\0&0&0\\0&1&1\end{bmatrix}$', feedback: 'The zero row must be at the bottom.'}
+  - {id: c, text: '$\begin{bmatrix}1&4&0\\0&0&1\\0&0&0\end{bmatrix}$', feedback: 'Right. The 4 is in a column without a pivot, which is allowed.'}
+  - {id: d, text: '$\begin{bmatrix}1&0&0\\0&2&0\\0&0&1\end{bmatrix}$', feedback: 'The leading entry in row 2 is 2, not 1.'}
+answer: c
+hint: "Check each leading entry: is it 1, and is it alone in its column?"
+explanation: 'In (c) the leading ones are in columns 1 and 3 and each is alone in its column. Column 2 has no pivot, so its 4 breaks no rule. (a) fails the "alone" test, (b) the zero-row rule and (d) the "leading 1" rule.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  Solve by row reduction and enter $x+10y+100z$:
+
+  $$
+  \begin{aligned}x+y+z&=6\\2x-y+z&=3\\x+2y-z&=2\end{aligned}
+  $$
+answer: 321
+tolerance: 0.001
+hint: "Clear $x$ from rows 2 and 3 first. Then swap to get an easy pivot."
+explanation: |-
+  $R_2-2R_1$: $(0,-3,-1\mid-9)$. $R_3-R_1$: $(0,1,-2\mid-4)$. Swap them, then $R_3+3R_2$: $(0,0,-7\mid-21)$. So $z=3$, $y=-4+6=2$, $x=6-2-3=1$. The number is $1+20+300=321$.
+```
+
+```mcf-question
+id: p3
+type: matching
+prompt: "Each matrix is an echelon form of an **augmented** matrix (last column holds the constants). Match it to the number of solutions."
+premises:
+  - {id: one, text: '$\left[\begin{array}{rr|r}1&2&3\\0&1&4\\0&0&0\end{array}\right]$'}
+  - {id: two, text: '$\left[\begin{array}{rr|r}1&2&3\\0&0&4\end{array}\right]$'}
+  - {id: three, text: '$\left[\begin{array}{rrr|r}1&0&2&3\\0&1&5&4\end{array}\right]$'}
+responses:
+  - {id: none, text: 'No solution'}
+  - {id: unique, text: 'Exactly one solution'}
+  - {id: inf, text: 'Infinitely many solutions'}
+answer: {one: unique, two: none, three: inf}
+scoring: partial
+hint: "Locate the pivot columns."
+explanation: 'First: both variable columns have pivots and the constants column has none, so the solution is unique; the zero row is harmless. Second: the row $(0,0\mid4)$ says $0=4$. Third: $x_3$ is free, so there are infinitely many.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: |-
+  Row reduce to find how many **free variables** the system has:
+
+  $$
+  \left[\begin{array}{rrrr|r}1&3&-2&0&2\\2&6&-5&-2&3\\0&0&5&10&5\end{array}\right]
+  $$
+answer: 2
+tolerance: 0.001
+hint: "After $R_2-2R_1$, compare rows 2 and 3."
+explanation: '$R_2-2R_1=(0,0,-1,-2\mid-1)$, and $R_3+5R_2=(0,0,0,0\mid0)$. Pivots sit in columns 1 and 3, so $x_2$ and $x_4$ are free: 2 free variables. The constants column has no pivot, so the system is consistent.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'A system of 3 equations in 3 unknowns whose echelon form has a zero row must have infinitely many solutions.'
+answer: false
+hint: "What else could be in the other rows?"
+explanation: 'False. The zero row leaves two rows for three unknowns, so there can''t be a *unique* solution, but there may be none. Example: rows $(1,0,0\mid1)$, $(0,0,0\mid1)$, $(0,0,0\mid0)$ include $0=1$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'For which value of $h$ is $\left[\begin{array}{rr|r}2&-6&5\\-4&12&h\end{array}\right]$ the augmented matrix of a **consistent** system?'
+answer: -10
+tolerance: 0.001
+hint: "Add twice row 1 to row 2."
+explanation: '$R_2+2R_1=(0,0\mid h+10)$. This is a contradiction unless $h+10=0$, so $h=-10$. Then the second equation is $-2$ times the first and there are infinitely many solutions.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  Solve the system with this augmented matrix and enter $x_1+x_2+x_3$:
+
+  $$
+  \left[\begin{array}{rrr|r}1&-2&3&-1\\2&-3&5&0\\-1&4&-4&4\end{array}\right]
+  $$
+answer: 4
+tolerance: 0.001
+hint: "Row 1 already has a leading 1."
+explanation: '$R_2-2R_1=(0,1,-1\mid2)$ and $R_3+R_1=(0,2,-1\mid3)$. Then $R_3-2R_2=(0,0,1\mid-1)$. So $x_3=-1$, $x_2=2-1=1$, $x_1=-1+2+3=4$, and the sum is $4$. Check row 3: $-4+4+4=4$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which operation can **change** the solution set of a linear system?'
+options:
+  - {id: a, text: 'Replacing $R_3$ by $R_3-7R_1$', feedback: 'This is undone by adding $7R_1$, so it is safe.'}
+  - {id: b, text: 'Swapping $R_1$ and $R_3$', feedback: 'The order of equations doesn''t matter.'}
+  - {id: c, text: 'Multiplying $R_2$ by $-\frac13$', feedback: 'Scaling by a nonzero number is reversible.'}
+  - {id: d, text: 'Replacing $R_2$ by $R_2-R_2$', feedback: 'Right: this throws the equation away.'}
+answer: d
+hint: "Which one can't be undone?"
+explanation: '$R_2-R_2$ is the zero row. That is scaling by 0: the information in $R_2$ is lost and extra solutions may appear. A row may be replaced by itself plus a multiple of a **different** row.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The RREF of $\left[\begin{array}{rrr|r}1&2&0&3\\1&3&1&5\\2&5&1&8\end{array}\right]$ has $1,2$ as its pivot columns. What number is in row 1 of its last column?'
+answer: -1
+tolerance: 0.001
+hint: "Clear below the first pivot, then above the second."
+explanation: '$R_2-R_1=(0,1,1\mid2)$ and $R_3-2R_1=(0,1,1\mid2)$, so row 3 becomes zero. $R_1-2R_2=(1,0,-2\mid-1)$. The entry is $-1$, and the general solution is $x_1=-1+2x_3$, $x_2=2-x_3$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A system has 5 unknowns. An echelon form of its augmented matrix has pivots in columns 1, 2, 4 and none in the constants column. What is true?'
+options:
+  - {id: a, text: 'It has infinitely many solutions with 2 free variables.', feedback: 'Right: columns 3 and 5 have no pivot.'}
+  - {id: b, text: 'It has exactly one solution.', feedback: 'That needs a pivot in all 5 variable columns.'}
+  - {id: c, text: 'It has infinitely many solutions with 3 free variables.', feedback: 'Three is the number of basic variables.'}
+  - {id: d, text: 'It is inconsistent.', feedback: 'That needs a pivot in the constants column.'}
+answer: a
+hint: "Free variables correspond to variable columns without pivots."
+explanation: 'There are 3 pivots for 5 variables, so $5-3=2$ variables ($x_3$ and $x_5$) are free. With no pivot in the constants column the system is consistent, so it has infinitely many solutions.'
+```
+
+:::mcf-end

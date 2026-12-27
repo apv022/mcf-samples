@@ -1,0 +1,294 @@
+---
+id: amperes-law
+title: 'Ampère''s law and solenoids'
+description: 'The circulation of B, choosing Amperian loops, and the fields of thick wires, solenoids and toroids.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: ampere-apply
+    statement: 'Use Ampère''s law to find fields with cylindrical, solenoidal or toroidal symmetry.'
+completion:
+  all:
+    - activity: amperes-law-notes
+      requirement: viewed
+    - activity: amperes-law-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: amperes-law-notes
+title: 'The shortcut for magnetic fields'
+:::
+
+# Ampère's law and solenoids
+
+Gauss's law turned hard integrals into one-line answers for symmetric charge. There is a matching shortcut for currents. It can't be a flux law: magnetic field lines are closed loops, so the net flux out of any closed surface is always zero,
+
+$$
+\oint\vec B\cdot d\vec A=0 .
+$$
+
+(This is **Gauss's law for magnetism**, and says that there are no isolated magnetic poles.) Instead we walk *along* the field.
+
+## Circulation
+
+Go around a circle of radius $r$ centred on a long wire. The field $\mu_0I/2\pi r$ is along the path all the way, so
+
+$$
+\oint\vec B\cdot d\vec s=\frac{\mu_0I}{2\pi r}\,(2\pi r)=\mu_0I .
+$$
+
+The radius cancels. In fact any closed path around the wire gives the same value, and a path that doesn't go around it gives zero. For any steady currents, **Ampère's law** says
+
+$$
+\oint\vec B\cdot d\vec s=\mu_0I_\text{enc},
+$$
+
+where $I_\text{enc}$ is the net current through any surface bounded by the path. **Sign:** curl the fingers of your right hand along the path; currents along the thumb count as positive.
+
+![A closed path walked counter-clockwise goes around 5.0 A out of the page and 2.0 A into the page. A 4.0 A current is outside.](asset:ampere-loops)
+
+In the figure, the path runs counter-clockwise, so out of the page is positive: $I_\text{enc}=5.0-2.0=3.0$ A. The 4.0 A outside changes the field along the path but not the total circulation.
+
+As with Gauss's law, this is always true but only *useful* with symmetry: you need a path on which $B$ is constant and along the path, or perpendicular to it, or zero.
+
+## Example 1: inside a thick wire
+
+*A long wire of radius $a$ carries current $I$ spread evenly over its cross-section. Find $B$ inside and outside.*
+
+**Outside** ($r>a$): the path encloses all of $I$, so $B=\mu_0I/2\pi r$, as for a thin wire.
+
+**Inside** ($r<a$): the enclosed fraction is the ratio of *areas*, $r^2/a^2$:
+
+$$
+B(2\pi r)=\mu_0I\frac{r^2}{a^2}\quad\Rightarrow\quad B=\frac{\mu_0I}{2\pi a^2}\,r .
+$$
+
+**Check.** Both give $\mu_0I/2\pi a$ at $r=a$. On the axis $B=0$. The shape is just like $E$ in a charged cylinder. With $I=20.0$ A and $a=2.00$ mm, the field at the surface is $2.00\times10^{-3}$ T, and at $r=1.00$ mm it's half that.
+
+## Solenoids
+
+A **solenoid** is a long tight coil. Inside, the fields of all the turns add; outside, they nearly cancel.
+
+![Cross-section of a solenoid. The field inside is uniform along the axis. A dashed rectangle of length l has one long side inside and one outside.](asset:solenoid)
+
+Take the rectangular path of length $\ell$ in the figure. Outside, $B\approx0$. Along the short sides, $\vec B$ is perpendicular to the path or zero. Only the inner side counts: $B\ell$. With $n$ turns per metre, the path encloses $n\ell$ wires, each with current $I$:
+
+$$
+B\ell=\mu_0n\ell I\quad\Rightarrow\quad B=\mu_0nI .
+$$
+
+The field is **uniform** across the inside and doesn't depend on the radius. A solenoid is to magnetism what the parallel-plate capacitor is to electricity.
+
+**Toroid.** Bend the solenoid into a ring with $N$ turns in total. On a circle of radius $r$ inside the windings, $B(2\pi r)=\mu_0NI$, so $B=\mu_0NI/2\pi r$. Outside there's no field at all, which makes toroids useful where stray fields would be a nuisance.
+
+An iron core multiplies the field by hundreds or thousands, because its atomic magnetic moments line up with the field. That turns a solenoid into an electromagnet.
+
+## Example 2: designing a solenoid
+
+*You need 25.0 mT inside a solenoid 30.0 cm long, using at most 4.00 A. How many turns? How much copper wire if the coil's radius is 2.00 cm?*
+
+**Solve.** $n=\dfrac{B}{\mu_0I}=\dfrac{0.0250}{(4\pi\times10^{-7})(4.00)}=4974$ turns/m, so $N=(4974)(0.300)=1492$ turns. Wire length: $1492\cdot2\pi(0.0200)=187$ m.
+
+**Check.** At 1 mm per turn, 300 turns fit in one layer, so you need five layers. And 187 m of thin wire has several ohms and gets hot: that, not the physics of the field, usually sets the limit.
+
+## Which law when?
+
+- Long straight wire, thick wire, coaxial cable, solenoid, toroid: **Ampère**.
+- Short segment, arc, loop, bent wire: **Biot-Savart**.
+- Combinations: find each part by its best method and superpose.
+
+## Common mistakes
+
+- **Using Ampère's law for a loop's centre.** It is true there, but no path has constant $B$.
+- **Ratio of volumes ($r^3/a^3$) for a wire.** For a cylinder it's areas.
+- **Confusing $N$ with $n$.** $B=\mu_0nI$ uses turns per *metre*.
+- **"Zero enclosed current means zero field."** It means zero *circulation*.
+
+## Recap
+
+$\oint\vec B\cdot d\vec s=\mu_0I_\text{enc}$. Thick wire: $\mu_0Ir/2\pi a^2$ inside, $\mu_0I/2\pi r$ outside. Solenoid: $\mu_0nI$. Toroid: $\mu_0NI/2\pi r$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: amperes-law-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A solenoid has 500 turns over a length of 25.0 cm and carries 2.50 A. What is the field near its middle, in T?'
+answer: 6.28e-3
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Find the turns per metre.'
+explanation: '$n=500/0.250=2000\ \mathrm{m^{-1}}$. $B=(4\pi\times10^{-7})(2000)(2.50)=6.28\times10^{-3}$ T.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A closed path goes around three wires: 6.00 A and 2.00 A out of the page, and 5.00 A into the page. What is the size of $\oint\vec B\cdot d\vec s$, in T·m?'
+answer: 3.77e-6
+unit: 'T·m'
+tolerance:
+  relative: 0.02
+hint: 'Net enclosed current.'
+explanation: '$I_\text{enc}=6.00+2.00-5.00=3.00$ A. $\mu_0I_\text{enc}=3.77\times10^{-6}$ T·m.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'The radius of a long solenoid is doubled, while the current and the turns per metre stay the same. The field inside'
+options:
+  - id: a
+    text: 'becomes 1/4.'
+    feedback: 'The area grows by 4, but the field doesn''t depend on it.'
+  - id: b
+    text: 'halves.'
+    feedback: 'That''s what happens at the centre of a single loop.'
+  - id: c
+    text: 'stays the same.'
+    feedback: 'Correct: $B=\mu_0nI$.'
+  - id: d
+    text: 'doubles.'
+    feedback: 'The radius doesn''t appear in the formula.'
+answer: c
+hint: 'Which quantities appear in the formula?'
+explanation: '$B=\mu_0nI$ contains neither the radius nor the total length. The *flux* does grow, by a factor of 4.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A long wire of radius 3.00 mm carries 9.00 A evenly spread over its cross-section. What is the field 2.00 mm from the axis, in T?'
+answer: 4.00e-4
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Only part of the current is enclosed.'
+explanation: '$B=\dfrac{\mu_0Ir}{2\pi a^2}=\dfrac{(2\times10^{-7})(9.00)(2.00\times10^{-3})}{(3.00\times10^{-3})^2}=4.00\times10^{-4}$ T.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A toroid with 600 turns has inner radius 8.00 cm and outer radius 12.0 cm and carries 1.00 A. What is the field at the mean radius, 10.0 cm, in T?'
+answer: 1.20e-3
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$B=\mu_0NI/(2\pi r)$.'
+explanation: '$B=(2\times10^{-7})(600)(1.00)/0.100=1.20\times10^{-3}$ T.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'For which situation is Ampère''s law **not** a practical way to find $B$?'
+options:
+  - id: a
+    text: 'Inside a long solenoid'
+    feedback: 'This is a standard use.'
+  - id: b
+    text: 'Between the conductors of a coaxial cable'
+    feedback: 'A circular path works.'
+  - id: c
+    text: 'The centre of a circular loop'
+    feedback: 'Correct: there''s no path on which $B$ is constant and known in direction.'
+  - id: d
+    text: 'Inside a thick straight wire'
+    feedback: 'A circular path works.'
+answer: c
+hint: 'Where does symmetry not give you a path with constant $B$?'
+explanation: 'A loop has only axial symmetry about a point, and the field varies along any path through its centre. Use Biot-Savart: $\mu_0I/2R$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: amperes-law-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A solenoid 40.0 cm long with 800 turns must produce 5.00 mT. What current does it need, in A?'
+answer: 1.99
+unit: 'A'
+tolerance:
+  relative: 0.015
+hint: '$I=B/(\mu_0n)$.'
+explanation: '$n=2000\ \mathrm{m^{-1}}$, $I=\dfrac{5.00\times10^{-3}}{(4\pi\times10^{-7})(2000)}=1.99$ A.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A coaxial cable carries $I$ in the inner wire and the same current back in the outer tube. Outside the cable, $B$ is'
+options:
+  - id: a
+    text: '$\mu_0I/2\pi r$.'
+    feedback: 'The return current cancels the inner one.'
+  - id: b
+    text: 'zero.'
+    feedback: 'Correct: the net enclosed current is zero, and the symmetry makes $B$ constant on the circle.'
+  - id: c
+    text: '$\mu_0(2I)/2\pi r$.'
+    feedback: 'The currents are opposite, so they subtract.'
+  - id: d
+    text: 'different from zero, since both currents produce fields.'
+    feedback: 'They do, but they cancel exactly outside.'
+answer: b
+hint: 'Apply Ampère''s law to a circle around the whole cable.'
+explanation: '$I_\text{enc}=I-I=0$. By symmetry $B$ is the same all along the circle, so $B\cdot2\pi r=0$ and $B=0$.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A long pipe has inner radius 4.00 cm and outer radius 5.00 cm, and carries 25.0 A evenly in its metal. What is the field 8.00 cm from its axis, in T?'
+answer: 6.25e-5
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Outside, only the total current matters.'
+explanation: '$B=(2\times10^{-7})(25.0)/0.0800=6.25\times10^{-5}$ T.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'For the same pipe, what is the field at 3.00 cm from the axis, inside the hollow part, in T?'
+answer: 0
+unit: 'T'
+tolerance:
+  absolute: 0.001
+hint: 'How much current is enclosed?'
+explanation: 'None: $I_\text{enc}=0$, so $B=0$ T by symmetry.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'You walk **clockwise** around a wire with current **out of** the page. The sign of $\oint\vec B\cdot d\vec s$ is'
+options:
+  - id: a
+    text: 'positive.'
+    feedback: 'The thumb of a hand curled clockwise points into the page, opposite to the current.'
+  - id: b
+    text: 'zero.'
+    feedback: 'The path encloses the current.'
+  - id: c
+    text: 'impossible to tell without the distance.'
+    feedback: 'Only the size of the field depends on distance. The integral doesn''t.'
+  - id: d
+    text: 'negative.'
+    feedback: 'Correct: the field circles counter-clockwise, against your steps.'
+answer: d
+hint: 'Which way does the field circle a current coming toward you?'
+explanation: 'The field is counter-clockwise, so $\vec B\cdot d\vec s<0$ at every step: the result is $-\mu_0I$.'
+```
+
+:::mcf-end

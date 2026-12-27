@@ -1,0 +1,409 @@
+---
+id: debug-verify
+title: 'Debugging, testing and verification'
+description: 'Reading error messages, isolating faults, assertions, tolerances, and a test table.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: debug-verify-notes
+    requirement: viewed
+  - activity: debug-verify-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: debug-verify-notes
+title: Finding and preventing faults
+:::
+
+# Debugging, testing and verification
+
+The official description of this course asks for the *verification* of algorithms. That word has a precise meaning: showing that a program does what its specification says. A program that runs is not yet verified. The dangerous programs are those that run and print a plausible wrong number.
+
+## Three kinds of fault
+
+| Kind | What you see | Example |
+|---|---|---|
+| Syntax | MATLAB refuses to run the line | `y = 3*(x+1` |
+| Run-time | It stops partway with a message | index out of range, sizes don't match |
+| Logic | It finishes; the answer is wrong | `pi*d^2` for an area |
+
+The first two are easy, because the computer tells you. Logic faults show only if you *look for them*.
+
+## Reading an error message
+
+A message has three parts: what went wrong, in which function, on which line. Read the *first* line and go to the *last* function that is yours. Common messages, translated:
+
+| Message (MATLAB) | Usual cause |
+|---|---|
+| Unrecognized function or variable 'x' | Typing error, wrong capital letter, or a value not passed into a function |
+| Arrays have incompatible sizes for this operation | `+` or `.*` on arrays with different lengths |
+| Incorrect dimensions for matrix multiplication | `*` where `.*` was meant |
+| Index exceeds the number of array elements | A loop runs one step too far |
+| Array indices must be positive integers or logical values | Index 0, or an index computed as 2.5 |
+| Not enough input arguments | You pressed Run on a function that needs inputs |
+
+Octave's wording differs, for example `'x' undefined` and `nonconformant arguments (op1 is 1x3, op2 is 1x4)`.
+
+## A method for logic faults
+
+Don't stare at the code and don't change lines at random. Work like this:
+
+1. **Reproduce it** with the smallest input that still fails.
+2. **Predict** the value of each intermediate variable by hand for that input.
+3. **Look** at the actual values: remove a semicolon, set a **breakpoint** (click beside the line number, then step), or type `dbstop if error` so that MATLAB pauses at the crash with all variables visible.
+4. **Halve the search.** Check a value in the middle. If it is right, the fault is after it; if not, before.
+5. **Fix one thing** and rerun *all* the tests, not only the one that failed.
+
+## Assertions and tests
+
+`assert(condition, message)` stops the program if the condition is false. A test is a call with a known answer inside an assertion:
+
+```matlab
+function a = wrap_deg(a)
+%WRAP_DEG  Wrap angles in degrees into [-180, 180).
+a = mod(a + 180, 360) - 180;
+end
+
+assert(wrap_deg(0) == 0)
+assert(wrap_deg(190) == -170)
+assert(wrap_deg(-190) == 170)
+assert(isequal(wrap_deg([360 540]), [0 -180]))
+disp('all tests passed')
+```
+```text
+all tests passed
+```
+
+Where do known answers come from?
+
+- **A hand calculation** for a small case.
+- **A special or limiting case**: zero input, equal inputs, no friction.
+- **A symmetry or conservation law**: energy, total charge, sum of forces.
+- **A second method**: a formula against a simulation, a built-in function against yours.
+- **Inverse operations**: solve, then substitute back; encode, then decode.
+- **Scaling**: double an input and check the known effect.
+
+Choose tests that *could fail*. Testing `x.^2` against `2*x` at $x=2$ proves nothing, because both give 4.
+
+## Comparing decimals
+
+Decimal fractions are not stored exactly (the next chapter explains why), so test with a tolerance:
+
+```matlab
+x = 0.1 + 0.2;
+fprintf('%d %d\n', x == 0.3, abs(x - 0.3) <= 1e-12)
+```
+```text
+0 1
+```
+
+For numbers of any size use a relative tolerance: `abs(x - y) <= 1e-9*max(abs(x),abs(y))`.
+
+## Worked example 1: find the fault
+
+*State.* This function should return the largest *gap* between neighbouring sorted values. For `[7 1 4]` it should give 3. It gives 6.
+
+```matlab
+function g = largest_gap(v)
+v = sort(v);
+g = 0;
+for k = 1:numel(v)-1
+    d = v(k+1) - v(1);
+    if d > g
+        g = d;
+    end
+end
+end
+
+disp(largest_gap([7 1 4]))
+```
+```text
+6
+```
+
+*Plan.* The input is already small. Predict: sorted `[1 4 7]`; `k=1` gives d = 3; `k=2` gives d = 3.
+
+*Look.* Printing `d` in the loop shows 3 and then 6. The first pass is right and the second is wrong, so the fault is something that is correct *only for k = 1*. That is `v(1)`, which should be `v(k)`.
+
+*Check.* After the fix, test more: `[7 1 4]` gives 3, `[5 5 5]` gives 0, `[1 2 10]` gives 8, and a single value gives 0 (the loop runs zero times). The original code passes two of these four tests, which is why one test is never enough.
+
+## Worked example 2: verify by a second method
+
+*State.* A function `annuity(P,r,n)` claims to compute the monthly payment on a loan with $p=\dfrac{Pr}{1-(1+r)^{-n}}$. Verify it without looking up a table.
+
+*Plan.* Independent method: simulate the loan month by month. With the right payment the balance after $n$ months must be 0.
+
+*Solve.*
+
+```matlab
+annuity = @(P,r,n) P*r/(1 - (1+r)^(-n));
+P = 12000;  r = 0.005;  n = 36;
+pay = annuity(P,r,n);
+b = P;
+for k = 1:n
+    b = b*(1 + r) - pay;
+end
+fprintf('payment %.2f, final balance %.2f\n', pay, abs(b))
+assert(abs(b) < 1e-6)
+```
+```text
+payment 365.06, final balance 0.00
+```
+
+*Check.* The payment, times 36, is 13 142: more than 12 000 and less than 12 000 plus three years of full interest (14 160). There is one limiting case where the formula breaks: at $r=0$ it gives 0/0. A robust function needs a separate branch, `p = P/n`.
+
+## Write the tests first
+
+Before you write a function, write three or four calls with the answers you expect. It forces you to decide what the function should do with an empty input, a negative number, or a tie. Keep the tests in a file, `test_largest_gap.m`, and rerun it after every change.
+
+## Common mistakes and how to spot them
+
+- **Testing only the case you had in mind.** Add an edge case: empty, one element, zero, negative, the boundary.
+- **A test that copies the code's own formula.** It repeats the mistake. Use an independent source.
+- **Fixing the symptom.** Adding `-3` because the result is 3 too large makes one test pass.
+- **Printing a test result without judging it.** Use `assert`, which can't be overlooked.
+
+## Recap
+
+Reproduce, predict, look, halve, fix one thing, rerun everything. Known answers come from hand cases, limits, conservation, second methods, inverses and scaling. Compare decimals with a tolerance.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: debug-verify-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: error-causes
+type: matching
+prompt: Match each fault to the message it produces.
+premises:
+- id: p1
+  text: '`x = [1 2 3]; x(4)`'
+- id: p2
+  text: '`[1 2 3] * [4 5 6]`'
+- id: p3
+  text: '`Speed = 3; speed + 1`'
+- id: p4
+  text: '`x = [1 2 3]; x(0)`'
+responses:
+- id: r1
+  text: Incorrect dimensions for matrix multiplication
+- id: r2
+  text: Index exceeds the number of array elements
+- id: r3
+  text: Array indices must be positive integers or logical values
+- id: r4
+  text: Not enough input arguments
+- id: r5
+  text: Unrecognized function or variable
+answer:
+  p1: r2
+  p2: r1
+  p3: r5
+  p4: r3
+scoring: partial
+hint: Which one is about capital letters?
+explanation: 'Position 4 doesn''t exist; two 1×3 rows can''t be matrix-multiplied; names are case-sensitive, so `speed` was never defined; indices start at 1. "Not enough input arguments" appears when a function is called without a needed input.'
+```
+
+````mcf-question
+id: find-fault-mean
+type: multiple_choice
+prompt: |-
+  This should return the mean of the positive elements. For `[2 -4 6]` it returns 2.6667 instead of 4. Which line is at fault?
+
+  ```matlab
+  function m = pos_mean(v)
+  s = 0;                        % line 1
+  for k = 1:numel(v)            % line 2
+      if v(k) > 0               % line 3
+          s = s + v(k);         % line 4
+      end
+  end
+  m = s/numel(v);               % line 5
+  end
+  ```
+options:
+- id: a
+  text: 'Line 5: it divides by the number of all elements, not of the positive ones'
+  feedback: 'Correct: 8/3 = 2.6667, but 8/2 = 4.'
+- id: b
+  text: 'Line 3: it should be `>= 0`'
+  feedback: 'Zero adds nothing to the sum here, and there is no zero in the input.'
+- id: c
+  text: 'Line 2: the loop should stop at `numel(v)-1`'
+  feedback: Then the 6 would be missed.
+- id: d
+  text: 'Line 1: `s` should start at 1'
+  feedback: A sum starts at 0.
+answer: a
+hint: 'Which intermediate value is right and which is wrong? Check `s` first.'
+explanation: '`s` is 8, which is right, so lines 1 to 4 are fine. The fault must be after them: the divisor. `m = mean(v(v>0))` avoids the loop.'
+````
+
+```mcf-question
+id: good-tests
+type: multiple_select
+prompt: 'You wrote `r = quad_roots(a,b,c)` for real roots of $ax^2+bx+c=0$. Which checks are able to reveal a logic fault independently of your formula? Select all that apply.'
+options:
+- id: a
+  text: Recompute with the same formula copied into the test
+  feedback: It repeats any mistake in the formula.
+- id: b
+  text: Check that the program runs without an error message
+  feedback: A logic fault produces no message.
+- id: c
+  text: 'Substitute each returned root back into $ax^2+bx+c$ and check that the result is near 0'
+  feedback: An inverse check.
+- id: d
+  text: 'Compare with `roots([a b c])`'
+  feedback: A second method.
+- id: e
+  text: 'Try `(1,-3,2)`, whose roots are 1 and 2 by factoring'
+  feedback: A hand case.
+answer: [c, d, e]
+scoring: partial
+hint: 'Where does the "known answer" come from in each case?'
+explanation: 'Substitution, a different algorithm and a hand-factored case are all independent of your formula. Running without errors shows only that the syntax and sizes are fine.'
+```
+
+```mcf-question
+id: debug-order
+type: ordering
+prompt: Put the steps of systematic debugging in order.
+items:
+- id: a
+  text: Reproduce the fault with the smallest failing input
+- id: b
+  text: 'Compare the actual values with the prediction, halving the search range'
+- id: c
+  text: Rerun all tests
+- id: d
+  text: Correct the one faulty statement
+- id: e
+  text: Predict intermediate values by hand for that input
+answer: [a, e, b, d, c]
+scoring: partial
+hint: You need a prediction before a comparison can tell you anything.
+explanation: A small input makes the hand prediction possible; the prediction makes the inspection meaningful; and rerunning everything catches damage done by the fix.
+```
+
+````mcf-question
+id: tolerance-test
+type: numeric
+prompt: |-
+  How many of these four comparisons are true?
+
+  ```matlab
+  a = 0.1 + 0.2;
+  c = [a == 0.3, abs(a-0.3) < 1e-12, 0.5+0.25 == 0.75, isequal(1, 1.0)];
+  disp(sum(c))
+  ```
+answer: 3
+tolerance:
+  absolute: 0
+hint: Halves and quarters are stored exactly; tenths are not.
+explanation: 'The first is false because of rounding. The second is true. 0.5, 0.25 and 0.75 are exact in binary, so the third is true. `1` and `1.0` are the same number. Total 3.'
+````
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: debug-verify-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: weak-test
+type: multiple_choice
+prompt: 'A function should compute $x^3$ but contains `y = 3*x`. Which single test would **not** detect this?'
+options:
+- id: a
+  text: '`x = 0`'
+  feedback: 'Correct: both give 0. A weak test.'
+- id: b
+  text: '`x = -1`'
+  feedback: Gives −3 instead of −1.
+- id: c
+  text: '`x = 1`'
+  feedback: Gives 3 instead of 1.
+- id: d
+  text: '`x = 2`'
+  feedback: Gives 6 instead of 8.
+answer: a
+hint: 'Where do $x^3$ and $3x$ agree?'
+explanation: '$x^3=3x$ at $x=0$ and $x=\pm\sqrt3$. Zero is a popular test value and often a weak one.'
+```
+
+```mcf-question
+id: conservation
+type: multiple_choice
+prompt: 'A simulation of a swinging pendulum without friction shows total energy growing 5% per swing. What is the best conclusion?'
+options:
+- id: a
+  text: Friction must have been included
+  feedback: Friction would reduce the energy.
+- id: b
+  text: '5% is acceptable numerical noise'
+  feedback: Growth on every swing is systematic and will become arbitrarily large.
+- id: c
+  text: 'The program or its time step is at fault, because energy should be conserved'
+  feedback: 'Correct: the conservation law acts as a test.'
+- id: d
+  text: The pendulum is gaining energy from gravity
+  feedback: Gravity only exchanges kinetic and potential energy.
+answer: c
+hint: What does physics say about the total energy here?
+explanation: 'A quantity that should be constant is a built-in test. A steady drift suggests either a wrong sign or a method error such as Euler''s method with a large step, a topic of a later chapter.'
+```
+
+```mcf-question
+id: gap-fixed
+type: numeric
+prompt: 'After the fix (`v(k+1) - v(k)`), what does `largest_gap([12 3 4 20 9])` return?'
+answer: 8
+tolerance:
+  absolute: 0
+hint: Sort first.
+explanation: 'Sorted: 3, 4, 9, 12, 20. The gaps are 1, 5, 3, 8. The largest is 8. The faulty version returns 17.'
+```
+
+````mcf-question
+id: bug-char
+type: short_answer
+prompt: |-
+  This prints `Inf` instead of the mean 5. Type the corrected version of line 2.
+
+  ```matlab
+  v = [4 5 6]; n = 0; s = 0;       % line 1
+  for k = 1:numel(v), s = s + v(k); end   % line 2: n is never increased
+  disp(s/n)                         % line 3
+  ```
+
+  Choose the shortest fix: write only the missing statement that must go inside the loop (no semicolon).
+answers:
+- n = n + 1
+- n=n+1
+- n = n+1
+- n=n + 1
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`n` should count the passes.'
+explanation: 'With `n = n + 1` inside the loop, `n` ends at 3 and $15/3=5$. Without it, $15/0$ gives `Inf`: MATLAB does not stop at a division by zero.'
+````
+
+:::mcf-end

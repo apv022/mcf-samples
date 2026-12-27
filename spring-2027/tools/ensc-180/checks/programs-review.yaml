@@ -1,0 +1,13 @@
+samples: []
+questions:
+  pr-func-loop: prompt
+  pr-while: prompt
+  pr-scope: prompt
+  pr-bisect: |-
+    assemble
+    assert(count_above([1 5 9 5],4)==3)
+  pr-nested: prompt
+  pr-handle: prompt
+  pr-fib: prompt
+  pr-fix-bug: 'n=472;s=0;while n>0, s=s+mod(n,10); n=floor(n/10); end, disp(s)'
+  pr-min-track: prompt

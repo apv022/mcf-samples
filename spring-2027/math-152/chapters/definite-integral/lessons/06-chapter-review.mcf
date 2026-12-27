@@ -1,0 +1,177 @@
+---
+id: definite-integral-review
+title: "Chapter review: the definite integral"
+description: "Mixed exam-style problems on sums, the Fundamental Theorem, net change and substitution."
+estimated_duration: PT70M
+completion:
+  all:
+    - activity: ch1-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch1-map
+title: "What to ask yourself"
+:::
+
+These problems are mixed on purpose. Before you calculate, classify:
+
+| The question says... | Start with |
+|---|---|
+| "estimate", a table, $L_n$, $R_n$, $M_n$ | A Riemann sum. Is the function increasing or decreasing? |
+| "limit of a sum" | Find $\Delta x$, then $x_i$, then the interval. |
+| "derivative of an integral" | Part 1 and the chain rule. Don't integrate. |
+| "how much, how far, by how much did it change" | Net change. Check for an initial amount and for sign changes. |
+| A definite integral with a function inside a function | Substitution. Change the limits. |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch1-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: |-
+  A river gauge gives the flow every 2 hours.
+
+  | $t$ (h) | 0 | 2 | 4 | 6 | 8 | 10 | 12 |
+  |---|---|---|---|---|---|---|---|
+  | $Q$ (m³/s) | 40 | 52 | 70 | 86 | 80 | 64 | 50 |
+
+  Use a midpoint sum with $n=3$ to estimate the volume of water that passed in the 12 hours. Give your answer in millions of cubic metres, to 2 decimal places.
+answer: 2.91
+tolerance: {absolute: 0.02}
+hint: 'Three intervals of 4 hours have midpoints 2, 6 and 10 h. Convert hours to seconds.'
+explanation: '$M_3=4\,\text{h}\times(52+86+64)\ \text{m}^3/\text{s}=808\ \text{h}\cdot\text{m}^3/\text{s}$. Multiply by 3600 s/h: $2\,908\,800\ \text{m}^3\approx2.91$ million m³.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Evaluate $\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\frac{1}{n}\sqrt{\frac{i}{n}}$, to 3 decimal places.'
+answer: 0.667
+tolerance: {absolute: 0.002}
+hint: '$\Delta x=\frac1n$ and $x_i=\frac in$.'
+explanation: 'It is a right-endpoint sum for $\int_0^1\sqrt x\,dx=\frac23x^{3/2}\Big|_0^1=\frac23$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Let $F(x)=\displaystyle\int_{\ln x}^{x}\frac{dt}{1+e^{t}}$ for $x>1$. Find $F''(2)$, to 3 decimal places.'
+answer: -0.047
+tolerance: {absolute: 0.001}
+hint: 'Top limit contributes $f(x)\cdot1$. Bottom limit contributes $-f(\ln x)\cdot\frac1x$.'
+explanation: '$F''(x)=\frac1{1+e^x}-\frac{1}{1+x}\cdot\frac1x$. At $x=2$: $\frac1{8.38906}-\frac16=0.11920-0.16667=-0.047$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^4\frac{(1+\sqrt x)^2}{\sqrt x}\,dx$, to 3 decimal places.'
+answer: 12.667
+tolerance: {absolute: 0.02}
+hint: '$u=1+\sqrt x$, or expand.'
+explanation: '$u=1+\sqrt x$ gives $\frac{dx}{\sqrt x}=2du$ with limits 2 to 3: $2\int_2^3u^2du=\frac23(27-8)=\frac{38}3\approx12.667$.'
+```
+
+```mcf-question
+id: q5
+type: multiple_choice
+prompt: 'The function $g(x)=\int_0^x f(t)\,dt$ has a local maximum at $x=4$. What must be true of the continuous function $f$?'
+options:
+  - {id: a, text: '$f$ has a local maximum at 4', feedback: 'Then $g$ would be rising fastest at 4, not peaking.'}
+  - {id: b, text: '$f(4)=0$ and $f$ changes from negative to positive there', feedback: 'That gives $g$ a local minimum.'}
+  - {id: c, text: '$f(4)=0$ and $f$ changes from positive to negative there', feedback: 'Correct.'}
+  - {id: d, text: '$\int_0^4f(t)\,dt=0$', feedback: 'That says $g(4)=0$, which is a statement about the height, not about a peak.'}
+answer: c
+hint: '$g''=f$.'
+explanation: 'By Part 1, $g''(x)=f(x)$. A local maximum of $g$ is where $g''$ changes from positive to negative, so $f$ must cross zero downward at 4. (For exam wording, this assumes that $f$ has a definite sign on each side of 4.)'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'A cyclist rides with velocity $v(t)=t^2-5t+4$ m/s for $0\le t\le6$ s, where positive means east. Find the total distance ridden, in metres, to 2 decimal places.'
+answer: 15
+unit: m
+tolerance: {absolute: 0.05}
+hint: 'The velocity is zero at $t=1$ and $t=4$.'
+explanation: 'With $s(t)=\frac{t^3}3-\frac52t^2+4t$: $s(0)=0$, $s(1)=\frac{11}6$, $s(4)=-\frac83$, $s(6)=6$. The distances are $\frac{11}6$, $\frac{11}6+\frac83=\frac92$ and $6+\frac83=\frac{26}3$. The sum is $\frac{11+27+52}{6}=15.00$ m.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_{-\pi/2}^{\pi/2}\frac{x^2\sin x+\cos x}{1+\sin^2x}\,dx$, to 3 decimal places.'
+answer: 1.571
+tolerance: {absolute: 0.005}
+hint: 'Split into an odd part and a part that suits $u=\sin x$.'
+explanation: '$\frac{x^2\sin x}{1+\sin^2x}$ is odd, so it contributes 0. For the rest, $u=\sin x$ runs from $-1$ to $1$: $\int_{-1}^1\frac{du}{1+u^2}=2\arctan1=\frac\pi2\approx1.571$.'
+```
+
+```mcf-question
+id: q8
+type: multiple_choice
+prompt: 'Which one is *false* for a continuous function $f$ on $[0,2]$?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^2f(x)\,dx=\int_0^2f(2-x)\,dx$', feedback: 'True: substitute $u=2-x$. The graph is reflected and the area is unchanged.'}
+  - {id: b, text: '$\displaystyle\int_0^2f(x)\,dx=2\int_0^1f(2x)\,dx$', feedback: 'True: substitute $u=2x$.'}
+  - {id: c, text: '$\displaystyle\left\lvert\int_0^2f\,dx\right\rvert\le\int_0^2\lvert f\rvert\,dx$', feedback: 'True: signed area is never larger than total area.'}
+  - {id: d, text: '$\displaystyle\int_0^2f(x)^2\,dx=\left(\int_0^2f(x)\,dx\right)^2$', feedback: 'Correct choice. This one is false.'}
+answer: d
+hint: 'Test each with $f(x)=1$.'
+explanation: 'With $f=1$, the left side of (d) is 2 and the right side is 4. The other three follow from substitution or from the comparison property.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{1}\frac{x^3}{1+x^2}\,dx$, to 3 decimal places.'
+answer: 0.153
+tolerance: {absolute: 0.002}
+hint: '$u=1+x^2$ and $x^2=u-1$, or do long division first.'
+explanation: '$\frac12\int_1^2\frac{u-1}{u}\,du=\frac12\Big(u-\ln u\Big)\Big|_1^2=\frac12(1-\ln2)\approx0.153$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'Medication enters the blood at a rate of $r(t)=12e^{-0.4t}$ mg/h. How many hours does it take for 24 mg to have entered, starting from $t=0$? Give 2 decimal places.'
+answer: 4.02
+unit: h
+tolerance: {absolute: 0.02}
+hint: 'Solve $\int_0^T12e^{-0.4t}\,dt=24$ for $T$.'
+explanation: '$30(1-e^{-0.4T})=24$ gives $e^{-0.4T}=0.2$, so $T=\frac{\ln5}{0.4}\approx4.02$ h. In total only 30 mg will ever enter, so 24 mg is reachable ✓.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'Find the number $k>0$ for which $\displaystyle\int_0^k(6x-x^2)\,dx=0$.'
+answer: 9
+tolerance: {absolute: 0.01}
+hint: 'Integrate, then factor out $k^2$.'
+explanation: '$3k^2-\frac{k^3}3=k^2\left(3-\frac k3\right)=0$ gives $k=9$. The positive area on $[0,6]$ is balanced by the negative area on $[6,9]$.'
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\frac{dx}{x\sqrt{1+\ln x}}$ for $x>1$.'
+options:
+  - {id: a, text: '$2\sqrt{1+\ln x}+C$', feedback: 'Correct.'}
+  - {id: b, text: '$\ln\sqrt{1+\ln x}+C$', feedback: 'After $u=1+\ln x$ the integrand is $u^{-1/2}$, not $u^{-1}$.'}
+  - {id: c, text: '$\dfrac12\sqrt{1+\ln x}+C$', feedback: 'Dividing by the new exponent $\frac12$ means multiplying by 2.'}
+  - {id: d, text: '$\ln x\cdot\dfrac{1}{\sqrt{1+\ln x}}+C$', feedback: 'You integrated $\frac1x$ and left the other factor as it was.'}
+answer: a
+hint: 'What is the derivative of $1+\ln x$?'
+explanation: '$u=1+\ln x$, $du=\frac{dx}x$, so $\int u^{-1/2}du=2u^{1/2}+C=2\sqrt{1+\ln x}+C$.'
+```
+
+:::mcf-end

@@ -1,0 +1,342 @@
+---
+id: calorimetry
+title: "Calorimetry"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: calorimeter
+    statement: "Find a molar enthalpy change from constant-pressure or constant-volume calorimeter data."
+completion:
+  all:
+    - activity: calorimetry-notes
+      requirement: viewed
+    - activity: calorimetry-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: calorimetry-notes
+title: "Measuring heat with a thermometer"
+:::
+
+# Measuring heat with a thermometer
+
+There is no heat meter. We measure a temperature, know how much energy it takes to change the temperature of the surroundings, and conclude that the reaction supplied it. All of calorimetry is one sentence: **what the system loses, the surroundings gain**.
+
+$$
+q_\text{reaction} = -q_\text{surroundings}
+$$
+
+## Two bodies at different temperatures
+
+Hot metal in cold water ends at a common temperature $T_f$. If no heat escapes, $q_\text{metal}+q_\text{water} = 0$:
+
+$$
+m_1c_1(T_f-T_1)+m_2c_2(T_f-T_2) = 0
+$$
+
+Write both changes as final minus initial and let the algebra produce the signs.
+
+## Constant pressure: the foam cup
+
+![Two nested foam cups with a lid, thermometer and stirrer. Open to air, so the heat equals the enthalpy change](asset:coffee-cup)
+
+The solution is the surroundings. For dilute solutions we take $c\approx4.18$ J g⁻¹ K⁻¹ and a density near 1.0 g/mL. The mass is that of the *entire* solution, added solid included. If the calorimeter itself absorbs heat, include its heat capacity $C_\text{cal}$:
+
+$$
+q_\text{rxn} = -(m_\text{soln}c+C_\text{cal})\,\Delta T\qquad \Delta H = \frac{q_\text{rxn}}{\xi}
+$$
+
+Dividing by the moles that reacted is not a detail. $q$ is what happened in your cup. $\Delta H$ is the property of the reaction.
+
+## Correcting for slow heat loss
+
+A foam cup loses heat while the reaction is running, so the highest temperature on the thermometer is a little too low. Record the temperature before mixing and for several minutes after it. Fit the cooling line and extend it back to the moment of mixing.
+
+![Temperature against time. Constant at 21.0 degrees until mixing at 4 minutes, then a jump and a slow linear fall. The cooling line extended back to 4 minutes gives the corrected change](asset:calorimeter-extrapolation)
+
+## Constant volume: the bomb
+
+Combustions are done in a steel vessel filled with oxygen and immersed in water. The volume is fixed, so the heat is $\Delta U$, not $\Delta H$:
+
+$$
+q_V = -C_\text{cal}\,\Delta T = \Delta U
+$$
+
+Here $C_\text{cal}$ includes water and steel and is found by burning a standard, usually benzoic acid. Convert with $\Delta H = \Delta U+\Delta n_\text{gas}RT$.
+
+## Worked example 1: a metal in water
+
+*A 62.40 g metal block at 98.6 °C is dropped into 80.00 g of water at 21.30 °C. The final temperature is 25.85 °C. What is the metal's specific heat capacity?*
+
+$$
+\begin{aligned}
+q_\text{water} &= (80.00)(4.184)(25.85-21.30) = 1523\ \text{J}\\
+q_\text{metal} &= -1523\ \text{J} = (62.40)\,c\,(25.85-98.6)\\
+c &= \frac{-1523}{(62.40)(-72.75)} = 0.335\ \text{J g}^{-1}\text{K}^{-1}
+\end{aligned}
+$$
+
+**Check.** The final temperature is much closer to that of water, as expected: the water's heat capacity (335 J/K) is 16 times the metal's (21 J/K).
+
+## Worked example 2: neutralisation
+
+*50.0 mL of 1.00 mol/L HCl and 50.0 mL of 1.05 mol/L NaOH, both at 21.0 °C, are mixed in a foam cup with $C_\text{cal} = 15$ J/K. The extrapolated final temperature is 27.5 °C. Find $\Delta H$ per mole of water formed ($\rho = 1.00$ g/mL, $c = 4.18$).*
+
+**Heat.** $q_\text{surr} = (6.5)\,[(100.0)(4.18)+15] = 2815$ J, so $q_\text{rxn} = -2.81$ kJ.
+
+**Extent.** HCl limits: $0.0500$ mol.
+
+$$
+\Delta H = \frac{-2.81\ \text{kJ}}{0.0500\ \text{mol}} = -56\ \text{kJ/mol}
+$$
+
+**Check.** The accepted value for strong acid and strong base is about −56 kJ/mol, no matter which ones are used, since the net reaction is always $\text{H}^++\text{OH}^-\rightarrow\text{H}_2\text{O}$. If you ignore the cup, you get −54.
+
+**Precision.** $\Delta T = 6.5$ has two significant figures, so the result has two. The thermometer limits the whole experiment.
+
+## Worked example 3: a bomb calorimeter
+
+*Burning 1.012 g of benzoic acid ($\Delta U = -26.43$ kJ/g) raises the temperature by 2.654 K. In the same calorimeter 0.8060 g of a fuel raises it by 3.118 K. Find $\Delta U$ of the fuel in kJ/g.*
+
+$$
+C_\text{cal} = \frac{(1.012)(26.43)}{2.654} = 10.08\ \text{kJ/K}\qquad
+\Delta U = -\frac{(10.08)(3.118)}{0.8060} = -39.0\ \text{kJ/g}
+$$
+
+## Common mistakes
+
+- Sign: water got warmer, so $q_\text{rxn}$ is *negative*.
+- Using the mass of only one of the two mixed solutions.
+- Dividing by the moles of the excess reactant.
+- Calling $q$ from a bomb $\Delta H$ without the gas correction.
+
+## Recap
+
+$q_\text{rxn} = -q_\text{surr}$, with $q_\text{surr} = (mc+C_\text{cal})\Delta T$. Divide by the extent of reaction. Cup: $\Delta H$. Bomb: $\Delta U$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: calorimetry-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  40.0 g of water at 60.0 °C is mixed with 200.0 g of water at 18.0 °C in a perfectly insulated cup. What is the final temperature in °C?
+answer: 25.0
+unit: "°C"
+tolerance:
+  relative: 0.01
+hint: |-
+  The same $c$ on both sides cancels.
+explanation: |-
+  $T_f = (40.0\times60.0+200.0\times18.0)/240.0 = 6000/240.0 = 25.0$ °C.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  25.00 g of metal at 99.0 °C is placed in 60.00 g of water at 20.00 °C. The final temperature is 26.50 °C. Find the specific heat capacity of the metal in J g⁻¹ K⁻¹ ($c_\text{water} = 4.184$).
+answer: 0.900
+unit: "J/(g K)"
+tolerance:
+  relative: 0.01
+hint: |-
+  Heat gained by the water equals heat lost by the metal.
+explanation: |-
+  $q_\text{water} = (60.00)(4.184)(6.50) = 1632$ J. $c = 1632/[(25.00)(72.5)] = 0.900$ J g⁻¹ K⁻¹: aluminium.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  5.00 g of $\text{NH}_4\text{NO}_3$ ($M = 80.043$ g/mol) dissolves in 95.0 g of water. The temperature falls from 22.00 °C to 18.16 °C. Take $c = 4.18$ J g⁻¹ K⁻¹ for the solution and ignore the cup. Find $\Delta H$ of dissolving in kJ/mol.
+answer: 25.7
+unit: "kJ/mol"
+tolerance:
+  relative: 0.015
+hint: |-
+  The solution has mass 100.0 g. It loses heat, so $\Delta H$ is positive.
+explanation: |-
+  $q_\text{soln} = (100.0)(4.18)(-3.84) = -1605$ J, so the salt gained $+1.605$ kJ. $n = 0.06247$ mol. $\Delta H = +25.7$ kJ/mol.
+```
+
+```mcf-question
+id: a4
+type: numeric
+prompt: |-
+  In a bomb calorimeter with $C_\text{cal} = 8.920$ kJ/K, 0.0150 mol of a compound raises the temperature by 1.349 K. Find $\Delta U$ in kJ per mole, with its sign.
+answer: -802
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Heat released is $C_\text{cal}\Delta T$.
+explanation: |-
+  $q = 8.920\times1.349 = 12.03$ kJ released. $\Delta U = -12.03/0.0150 = -802$ kJ/mol.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  In a neutralisation experiment, a student doubles the volumes of both solutions but keeps the concentrations. The temperature rise is
+options:
+  - id: a
+    text: |-
+      half as large
+    feedback: |-
+      The heat has also doubled.
+  - id: b
+    text: |-
+      four times as large
+    feedback: |-
+      Neither quantity grows fourfold.
+  - id: c
+    text: |-
+      the same
+    feedback: |-
+      Twice the heat warms twice the mass.
+  - id: d
+    text: |-
+      twice as large
+    feedback: |-
+      The mass of solution has doubled too.
+answer: c
+hint: |-
+  $\Delta T = q/(mc)$.
+explanation: |-
+  $q$ and $m$ both double, so $\Delta T$ stays the same (apart from the smaller influence of the cup). To get a bigger $\Delta T$ you need higher concentrations.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  A foam cup is used without a lid and much heat escapes. For an exothermic reaction, the calculated $\Delta H$ is
+options:
+  - id: a
+    text: |-
+      positive
+    feedback: |-
+      The solution still becomes warmer.
+  - id: b
+    text: |-
+      more negative than the true value
+    feedback: |-
+      That would need a $\Delta T$ that is too large.
+  - id: c
+    text: |-
+      less negative than the true value
+    feedback: |-
+      The measured $\Delta T$ is too small.
+  - id: d
+    text: |-
+      unaffected, because $\Delta H$ is a state function
+    feedback: |-
+      The true value is unaffected, the measured one is not.
+answer: c
+hint: |-
+  What happens to $\Delta T$?
+explanation: |-
+  Lost heat lowers the measured temperature rise and so the calculated heat. This is a systematic error.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: calorimetry-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  100.0 mL of 0.500 mol/L HNO₃ and 100.0 mL of 0.500 mol/L KOH, both at 20.00 °C, reach 23.35 °C after mixing. Total mass 201 g, $c = 4.18$ J g⁻¹ K⁻¹, $C_\text{cal} = 11$ J/K. Find $\Delta H$ in kJ per mole of water formed, with its sign.
+answer: -57.0
+unit: "kJ/mol"
+tolerance:
+  relative: 0.015
+hint: |-
+  Add the cup's heat capacity to $mc$.
+explanation: |-
+  $C_\text{total} = (201)(4.18)+11 = 851.2$ J/K. $q_\text{surr} = 851.2\times3.35 = 2852$ J. $\Delta H = -2.852/0.0500 = -57.0$ kJ/mol.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  A 150.0 g block of iron ($c = 0.449$ J g⁻¹ K⁻¹) at 100.0 °C is put into 120.0 g of water at 21.0 °C. What is the final temperature in °C?
+answer: 30.3
+unit: "°C"
+tolerance:
+  relative: 0.01
+hint: |-
+  Weight each temperature by its heat capacity $mc$.
+explanation: |-
+  $mc$: iron 67.35 J/K, water 502.1 J/K. $T_f = (67.35\times100.0+502.1\times21.0)/569.4 = 30.3$ °C.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  A 1.500 g sample of a food burns in a calorimeter with $C_\text{cal} = 9.45$ kJ/K and raises the temperature from 21.32 °C to 25.92 °C. How much heat is released per gram, in kJ/g?
+answer: 29.0
+unit: "kJ/g"
+tolerance:
+  relative: 0.01
+hint: |-
+  $C_\text{cal}\Delta T$ divided by the mass.
+explanation: |-
+  $q = 9.45\times4.60 = 43.47$ kJ. Per gram: $43.47/1.500 = 29.0$ kJ/g, between carbohydrate (17) and fat (38).
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Glucose burns in a bomb: $\text{C}_6\text{H}_{12}\text{O}_6(s)+6\text{O}_2(g)\rightarrow6\text{CO}_2(g)+6\text{H}_2\text{O}(l)$. How does $\Delta H$ compare with the measured $\Delta U$?
+options:
+  - id: a
+    text: |-
+      $\Delta H$ is less negative by $6RT$
+    feedback: |-
+      The six CO₂ replace six O₂.
+  - id: b
+    text: |-
+      They cannot be compared
+    feedback: |-
+      $\Delta H = \Delta U+\Delta n_\text{gas}RT$ connects them.
+  - id: c
+    text: |-
+      $\Delta H$ is more negative by $6RT$
+    feedback: |-
+      Only gases that change in number count.
+  - id: d
+    text: |-
+      They are equal
+    feedback: |-
+      $\Delta n_\text{gas} = 6-6 = 0$.
+answer: d
+hint: |-
+  Count moles of gas on each side.
+explanation: |-
+  Six moles of O₂ become six moles of CO₂. Liquid water does not count.
+```
+
+:::mcf-end

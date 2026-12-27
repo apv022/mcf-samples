@@ -1,0 +1,255 @@
+---
+id: refresher
+title: "Prerequisite refresher"
+estimated_duration: PT75M
+learning_outcomes:
+  - id: units
+    statement: "Convert units by multiplying with ratios equal to one."
+  - id: naming
+    statement: "Write names, formulas and charges of common ions and binary compounds."
+  - id: mole
+    statement: "Move between mass, moles, particles and concentration."
+---
+
+:::mcf-activity
+type: notes
+id: refresher-notes
+title: "Prerequisite refresher"
+:::
+
+# Prerequisite refresher
+
+Read only the sections that the diagnostic pointed you to. Each is short, because it is meant to restore something that you once knew.
+
+## Units as algebra
+
+A unit is a factor that can be cancelled. To convert, multiply by a ratio that equals one, arranged so that the unwanted unit cancels.
+
+**Example.** A leaking tap loses 4.0 mL each minute. How many litres is that in a day?
+
+$$
+4.0\ \frac{\text{mL}}{\text{min}}\times\frac{60\ \text{min}}{1\ \text{h}}\times\frac{24\ \text{h}}{1\ \text{d}}\times\frac{1\ \text{L}}{1000\ \text{mL}} = 5.8\ \text{L/d}
+$$
+
+Powers apply to the whole ratio: $1\ \text{m}^3 = (100\ \text{cm})^3 = 10^6\ \text{cm}^3$. Useful equalities: 1 mL = 1 cm³, 1 L = 1 dm³ = $10^{-3}$ m³, 1 nm = $10^{-9}$ m, 1 pm = $10^{-12}$ m, 1 J = 1 kg m² s⁻², 1 Pa = 1 J m⁻³, 1 bar = 100 kPa, 1 atm = 101.325 kPa = 760 Torr.
+
+Temperature: $T/\text{K} = t/^\circ\text{C} + 273.15$. A *difference* of 1 K equals a difference of 1 °C, so never add 273 to a temperature change.
+
+## Powers of ten and logarithms
+
+- $10^a \times 10^b = 10^{a+b}$, $10^a/10^b = 10^{a-b}$ and $(10^a)^n = 10^{an}$.
+- On a calculator, type $6.022\times10^{23}$ with the exponent key (EXP or EE). Typing "× 10 ^" puts the power in the wrong place when the number is in a denominator.
+- $y = \log_{10}x$ means $x = 10^{y}$; $y = \ln x$ means $x = e^{y}$.
+- $\log(ab) = \log a + \log b$, $\log(a/b) = \log a - \log b$, $\log(a^n) = n\log a$. The same rules hold for $\ln$.
+
+## Rearranging formulas
+
+Rearrange with letters first and put numbers in last. You make fewer slips, and the units check the algebra.
+
+**Example.** Solve $\dfrac{1}{\lambda} = R\left(\dfrac{1}{4} - \dfrac{1}{n^2}\right)$ for $n$. Divide by $R$, isolate the unknown fraction, then invert:
+
+$$
+\frac{1}{n^2} = \frac14 - \frac{1}{R\lambda}\quad\Rightarrow\quad n = \left(\frac14-\frac1{R\lambda}\right)^{-1/2}
+$$
+
+You cannot invert term by term: $\left(\tfrac14 - x\right)^{-1}$ is not $4 - \tfrac1x$.
+
+## Straight lines
+
+In $y = mx + b$ the slope $m$ has the units of $y$ divided by the units of $x$, and $b$ has the units of $y$. Many formulas become lines after a change of variables. In $K = h\nu - \Phi$, for instance, a plot of $K$ against $\nu$ has slope $h$ and intercept $-\Phi$.
+
+## Names, formulas and charges
+
+Protons set the element ($Z$). The mass number $A$ is protons plus neutrons. The charge is protons minus electrons.
+
+Ions that you should know without a table:
+
+| Charge | Ions |
+|---|---|
+| 1+ | $\text{NH}_4^+$ ammonium, group 1 metals, $\text{Ag}^+$ |
+| 2+ | group 2 metals, $\text{Zn}^{2+}$, $\text{Fe}^{2+}$, $\text{Cu}^{2+}$, $\text{Ni}^{2+}$, $\text{Pb}^{2+}$ |
+| 3+ | $\text{Al}^{3+}$, $\text{Fe}^{3+}$, $\text{Cr}^{3+}$ |
+| 1− | halides, $\text{OH}^-$ hydroxide, $\text{NO}_3^-$ nitrate, $\text{NO}_2^-$ nitrite, $\text{HCO}_3^-$ hydrogencarbonate, $\text{MnO}_4^-$ permanganate, $\text{ClO}_4^-$ perchlorate, $\text{CH}_3\text{COO}^-$ acetate, $\text{CN}^-$ cyanide |
+| 2− | $\text{O}^{2-}$, $\text{S}^{2-}$, $\text{SO}_4^{2-}$ sulfate, $\text{SO}_3^{2-}$ sulfite, $\text{CO}_3^{2-}$ carbonate, $\text{C}_2\text{O}_4^{2-}$ oxalate, $\text{Cr}_2\text{O}_7^{2-}$ dichromate |
+| 3− | $\text{N}^{3-}$, $\text{PO}_4^{3-}$ phosphate |
+
+*Ionic compounds:* choose the smallest numbers that make the total charge zero. Brackets go around a polyatomic ion that appears more than once: $\text{Ca}(\text{NO}_3)_2$. A Roman numeral gives the charge of a metal that has several: copper(II) chloride is $\text{CuCl}_2$.
+
+*Two nonmetals:* prefixes count atoms, and mono- is dropped on the first element: $\text{P}_4\text{O}_{10}$ is tetraphosphorus decoxide.
+
+*Acids:* $\text{HCl}$ hydrochloric, $\text{HNO}_3$ nitric, $\text{H}_2\text{SO}_4$ sulfuric, $\text{H}_3\text{PO}_4$ phosphoric, $\text{CH}_3\text{COOH}$ acetic. *-ate* ions give *-ic* acids, *-ite* ions give *-ous* acids.
+
+## Balancing
+
+Change coefficients, never subscripts. Balance the elements that appear in only one substance on each side first, leave free elements such as O₂ for last, and clear fractions at the end.
+
+**Example.** $\text{Al} + \text{Fe}_2\text{O}_3 \rightarrow \text{Al}_2\text{O}_3 + \text{Fe}$. The oxygens already match (3 and 3). Then 2 Al and 2 Fe finish it: $2\text{Al} + \text{Fe}_2\text{O}_3 \rightarrow \text{Al}_2\text{O}_3 + 2\text{Fe}$.
+
+## The mole in one page
+
+One mole is exactly $6.02214076\times10^{23}$ entities. Three conversions meet at $n$:
+
+$$
+n = \frac{m}{M}\qquad N = nN_\text{A}\qquad n = cV
+$$
+
+Here $M$ is the molar mass in g/mol, $c$ the concentration in mol/L and $V$ the solution volume in litres. A balanced equation converts moles of one substance to moles of another. It never converts grams to grams directly.
+
+**Example.** What mass of oxygen is needed to burn 5.00 g of methane?
+
+*Plan:* g CH₄ → mol CH₄ → mol O₂ → g O₂, with $\text{CH}_4 + 2\text{O}_2 \rightarrow \text{CO}_2 + 2\text{H}_2\text{O}$.
+
+$$
+5.00\ \text{g}\times\frac{1\ \text{mol}}{16.043\ \text{g}}\times\frac{2\ \text{mol O}_2}{1\ \text{mol CH}_4}\times\frac{31.998\ \text{g}}{1\ \text{mol O}_2} = 19.9\ \text{g}
+$$
+
+*Check:* two O₂ (64 g) for each CH₄ (16 g) is a mass ratio of 4, and $4\times5.0 = 20$ g.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: refresher-practice
+title: "Refresher practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r-unit
+type: numeric
+prompt: |-
+  A gas molecule moves at 24.5 m/s. Express the speed in km/h.
+answer: 88.2
+unit: "km/h"
+tolerance:
+  relative: 0.01
+hint: |-
+  One hour is 3600 s and one kilometre is 1000 m.
+explanation: |-
+  $24.5\ \dfrac{\text{m}}{\text{s}}\times\dfrac{3600\ \text{s}}{1\ \text{h}}\times\dfrac{1\ \text{km}}{1000\ \text{m}} = 88.2$ km/h.
+```
+
+```mcf-question
+id: r-vol
+type: numeric
+prompt: |-
+  A cube has edge 3.84 mm. Give its volume in cm³ to three significant figures (enter a decimal).
+answer: 0.0566
+unit: "cm³"
+tolerance:
+  relative: 0.01
+hint: |-
+  Convert the edge to cm first, then cube.
+explanation: |-
+  Edge $= 0.384$ cm, volume $= (0.384)^3 = 0.0566$ cm³. If you got 5.66, you converted cubic millimetres as if they were millimetres.
+```
+
+```mcf-question
+id: r-exp
+type: numeric
+prompt: |-
+  Find $x$ if $\log_{10} x = -1.50$.
+answer: 0.0316
+tolerance:
+  relative: 0.01
+hint: |-
+  Undo the logarithm with a power of ten.
+explanation: |-
+  $x = 10^{-1.50} = 0.0316$.
+```
+
+```mcf-question
+id: r-name
+type: multiple_choice
+prompt: |-
+  What is the correct name of $\text{Cu}_2\text{O}$?
+options:
+  - id: a
+    text: |-
+      copper(I) oxide
+    feedback: |-
+      Correct: two copper ions share the 2+ needed to balance one oxide.
+  - id: b
+    text: |-
+      copper(II) oxide
+    feedback: |-
+      That is CuO.
+  - id: c
+    text: |-
+      copper(IV) oxide
+    feedback: |-
+      The numeral gives the charge on one copper ion, not a total or a count.
+  - id: d
+    text: |-
+      dicopper monoxide
+    feedback: |-
+      Prefixes are for two nonmetals. Copper is a metal.
+answer: a
+hint: |-
+  Oxide is 2−. What charge must each copper have?
+explanation: |-
+  Two copper ions balance $\text{O}^{2-}$, so each is $\text{Cu}^+$: copper(I) oxide.
+```
+
+```mcf-question
+id: r-formula
+type: short_answer
+prompt: |-
+  Type the formula of ammonium carbonate on one line, with brackets where needed and no subscripts (for example, Ca(OH)2).
+answers:
+  - "(NH4)2CO3"
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: |-
+  Ammonium is 1+ and carbonate is 2−.
+explanation: |-
+  Two $\text{NH}_4^+$ balance one $\text{CO}_3^{2-}$, giving $(\text{NH}_4)_2\text{CO}_3$, typed (NH4)2CO3.
+```
+
+```mcf-question
+id: r-bal
+type: numeric
+prompt: |-
+  Balance $\text{C}_6\text{H}_6 + \text{O}_2 \rightarrow \text{CO}_2 + \text{H}_2\text{O}$ with the smallest whole numbers. What is the coefficient of O₂?
+answer: 15
+tolerance:
+  absolute: 0
+hint: |-
+  Try one benzene first and see what fraction of O₂ you need.
+explanation: |-
+  One benzene gives 6 CO₂ and 3 H₂O: 15 O atoms, $\tfrac{15}{2}$ O₂. Doubling gives $2\text{C}_6\text{H}_6 + 15\text{O}_2 \rightarrow 12\text{CO}_2 + 6\text{H}_2\text{O}$, so the coefficient is 15.
+```
+
+```mcf-question
+id: r-mass
+type: numeric
+prompt: |-
+  What mass of CO₂ forms when 4.00 g of methane burns completely?
+answer: 11.0
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  One CO₂ forms for each CH₄.
+explanation: |-
+  $4.00/16.043 = 0.2493$ mol CH₄ gives 0.2493 mol CO₂. Mass $= 0.2493 \times 44.009 = 10.97$ g, that is 11.0 g.
+```
+
+```mcf-question
+id: r-ions
+type: numeric
+prompt: |-
+  How many moles of chloride ions are in 125 mL of 0.300 mol/L $\text{CaCl}_2$?
+answer: 0.0750
+unit: "mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Each formula unit releases two chloride ions.
+explanation: |-
+  $n(\text{CaCl}_2) = 0.300\times0.125 = 0.0375$ mol. Chloride is twice that, 0.0750 mol.
+```
+
+:::mcf-end

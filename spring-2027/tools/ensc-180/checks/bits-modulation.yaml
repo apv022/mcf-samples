@@ -1,0 +1,15 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  bm-ascii: '= sum(dec2bin(75,8)==''1'')'
+  bm-rate: '= 2400*log2(64)'
+  bm-decode: 'z=[3.1 -.4 2.2 -5 .7 -1.1 -2.3 .2];printf(''%d'',z>0)'
+  bm-samples: '= numel(kron(ones(1,8*numel(''MATLAB 180'')),ones(1,20)))'
+  bm-energy: 'assert(mean([0 2].^2)==2&&mean([-1 1].^2)==1)'
+  bm-time: '= 3e6*8/(5e5*2)'
+  bm-correlate: '= sum(-0.5*ones(1,10))'
+  bm-reshape: 'B=[1 2 3;4 5 6];assert(isequal(reshape(B'',1,[]),1:6)&&isequal(B(:)'',[1 4 2 5 3 6]))'
+  bm-carrier: '= sum(cos(2*pi*3*(0:23)/24).^2)'

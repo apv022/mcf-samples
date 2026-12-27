@@ -1,0 +1,268 @@
+---
+id: integration-strategy
+title: "Strategy for integration"
+description: "How to choose a method, what to do when the first one fails, and integrals with no elementary answer."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: choose-method
+    statement: "Classify an integral by its form and choose a method, combining methods where needed."
+completion:
+  all:
+    - activity: strategy-notes
+      requirement: viewed
+    - activity: strategy-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: strategy-notes
+title: "Choosing on purpose"
+:::
+
+## Why this is a separate lesson
+
+In a lesson on parts, every integral needs parts. On an exam nobody tells you. Differentiation is a procedure: apply the rules and you finish. Integration is a search. A short checklist makes the search fast.
+
+## The checklist
+
+1. **Simplify.** Expand, divide each term, use a trig identity, combine exponents. $\int\frac{x+\sqrt x}{x^2}dx$ is only two power rules.
+2. **Look for an inside function whose derivative is present** (up to a constant). Substitute. This is the most common situation, so test it before anything fancy.
+3. **Classify what is left:**
+
+| The integrand is... | Try |
+|---|---|
+| powers of trig functions | save a factor, or half angles |
+| a rational function | partial fractions (divide first if improper) |
+| polynomial × (exponential, sine, cosine) | parts, $u$ = polynomial |
+| anything × ($\ln$, $\arctan$, $\arcsin$) | parts, $u$ = that function |
+| exponential × sine or cosine | parts twice and solve |
+| $\sqrt{a^2\pm x^2}$ or $\sqrt{x^2-a^2}$ | trig substitution |
+| $\sqrt[n]{ax+b}$, or a function of $\sqrt x$ or $e^x$ | name it: $u=\sqrt[n]{ax+b}$, $u=\sqrt x$, $u=e^x$ |
+
+4. **If that fails, change the form.** Complete the square. Multiply top and bottom by a conjugate or by $e^{-x}$. Split a sum. Then return to step 2.
+5. **Check by differentiating** or with a rough size.
+
+Two methods can both work. Prefer the one with less algebra, and don't be alarmed if your answer looks different from a friend's. Two correct antiderivatives differ by a constant.
+
+## Worked example 1: two methods in a row
+
+**Problem.** Evaluate $\displaystyle\int_0^4e^{\sqrt x}\,dx$.
+
+**Think.** The inside function is $\sqrt x$, but its derivative isn't there. Step 3 says to name it anyway.
+
+**Solve.** $u=\sqrt x$, $x=u^2$, $dx=2u\,du$, with $u$ from 0 to 2: $\int_0^22ue^u\,du$. Now it is polynomial × exponential, so use parts: $2(u-1)e^u\Big|_0^2=2e^2+2\approx16.78$.
+
+**Check.** The integrand rises from 1 to $e^2\approx7.4$ on a length of 4, so the value lies between 4 and 29.6 ✓.
+
+## Worked example 2: change the form
+
+**Problem.** Find $\displaystyle\int\frac{dx}{1+e^x}$.
+
+**Think.** Nothing matches. Multiply top and bottom by $e^{-x}$: $\int\frac{e^{-x}}{e^{-x}+1}dx$. Now the top is minus the derivative of the bottom.
+
+**Solve.** $-\ln(1+e^{-x})+C$. An alternative route, $u=e^x$ and partial fractions, gives $x-\ln(1+e^x)+C$. These agree: $-\ln(1+e^{-x})=-\ln\frac{e^x+1}{e^x}=x-\ln(1+e^x)$ ✓.
+
+## Worked example 3: split before you choose
+
+**Problem.** Find $\displaystyle\int\frac{x+\arctan x}{1+x^2}\,dx$.
+
+**Solve.** The two parts need different thinking, so split:
+$$\int\frac x{1+x^2}\,dx+\int\frac{\arctan x}{1+x^2}\,dx=\frac12\ln(1+x^2)+\frac12(\arctan x)^2+C .$$
+In the second, $\arctan x$ has its derivative beside it, so it's a substitution, not parts.
+
+## Integrals without an elementary answer
+
+Every continuous function has an antiderivative (Fundamental Theorem, Part 1), but it may not be expressible with powers, roots, exponentials, logs, trig functions and their inverses. Famous examples:
+$$\int e^{x^2}dx,\quad\int e^{-x^2}dx,\quad\int\frac{\sin x}x\,dx,\quad\int\frac{e^x}x\,dx,\quad\int\sqrt{1+x^4}\,dx,\quad\int\frac{dx}{\ln x}.$$
+
+Useful ones simply get names:
+$$\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^xe^{-t^2}\,dt,\qquad \operatorname{Si}(x)=\int_0^x\frac{\sin t}t\,dt .$$
+They are ordinary functions. Part 1 gives their derivatives, $\operatorname{erf}'(x)=\frac2{\sqrt\pi}e^{-x^2}$ and $\operatorname{Si}'(x)=\frac{\sin x}x$, and values come from numerical integration or series, both later in this course. Some SFU sections have treated these two functions explicitly.
+
+## Worked example 4: using a special function
+
+**Problem.** Express $\displaystyle\int_0^1e^{-9x^2}\,dx$ with erf.
+
+**Solve.** $t=3x$: $\frac13\int_0^3e^{-t^2}dt=\frac13\cdot\frac{\sqrt\pi}2\operatorname{erf}(3)=\frac{\sqrt\pi}6\operatorname{erf}(3)\approx0.2954$.
+
+**Check.** The integrand is nearly 0 beyond $x=0.8$, so an area of about 0.3 under a curve starting at height 1 is believable ✓.
+
+## Common mistakes
+
+- **Reaching for trig substitution when $u=a^2-x^2$ would do.** Look for the stray $x$.
+- **Starting parts because there is a product,** without testing substitution.
+- **Trying for twenty minutes to integrate $e^{x^2}$.** If it is one of the famous ones, the question must want something else: a derivative, a bound, an approximation or a series.
+
+## Recap
+
+Simplify, then substitute, then classify, then change the form. Finish by differentiating.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: strategy-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each integral to the best first move.'
+premises:
+  - {id: m1, text: '$\int\frac{x}{\sqrt{x^2+9}}\,dx$'}
+  - {id: m2, text: '$\int\frac{dx}{x^2\sqrt{x^2+9}}$'}
+  - {id: m3, text: '$\int\frac{x+5}{x^2+9x+14}\,dx$'}
+  - {id: m4, text: '$\int x^2\arctan x\,dx$'}
+  - {id: m5, text: '$\int\frac{(1+x)^2}{x^3}\,dx$'}
+responses:
+  - {id: r1, text: 'Parts with $dv=x^2dx$'}
+  - {id: r2, text: 'Expand and divide'}
+  - {id: r3, text: '$u=x^2+9$'}
+  - {id: r4, text: '$x=3\tan\theta$'}
+  - {id: r5, text: 'Partial fractions'}
+answer: {m1: r3, m2: r4, m3: r5, m4: r1, m5: r2}
+scoring: partial
+hint: 'Work down the checklist in order for each one.'
+explanation: 'First: $x$ is half the derivative of the inside. Second: no such factor, so use the triangle. Third: $(x+2)(x+7)$ factors. Fourth: the arctangent must be differentiated. Fifth: it is a sum of powers after expanding.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which integral has *no* elementary antiderivative?'
+options:
+  - {id: a, text: '$\displaystyle\int xe^{x^2}dx$', feedback: 'Substitute $u=x^2$.'}
+  - {id: b, text: '$\displaystyle\int x^2e^{x}dx$', feedback: 'Parts twice.'}
+  - {id: c, text: '$\displaystyle\int x^3e^{x^2}dx$', feedback: 'Substitute $u=x^2$, then parts.'}
+  - {id: d, text: '$\displaystyle\int x^2e^{x^2}dx$', feedback: 'Correct.'}
+answer: d
+hint: 'With $u=x^2$, is there a spare $x$ for $du$?'
+explanation: 'An odd power of $x$ beside $e^{x^2}$ supplies the factor $x\,dx$. With $x^2e^{x^2}$, parts ($u=x$, $dv=xe^{x^2}dx$) gives $\frac x2e^{x^2}-\frac12\int e^{x^2}dx$, and the last integral is not elementary.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi^2/4}\sin\sqrt x\,dx$.'
+answer: 2
+tolerance: {absolute: 0.01}
+hint: '$u=\sqrt x$, then parts.'
+explanation: '$\int_0^{\pi/2}2u\sin u\,du=2\left(\sin u-u\cos u\right)\Big|_0^{\pi/2}=2$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\ln2}\frac{dx}{1+e^x}$, to 3 decimal places.'
+answer: 0.288
+tolerance: {absolute: 0.002}
+hint: 'Example 2 gives the antiderivative $x-\ln(1+e^x)$.'
+explanation: '$(\ln2-\ln3)-(0-\ln2)=\ln\frac43\approx0.288$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1x\arctan x\,dx$, to 3 decimal places.'
+answer: 0.285
+tolerance: {absolute: 0.002}
+hint: 'Parts with $u=\arctan x$. A clever choice is $v=\frac{x^2+1}2$.'
+explanation: 'With $v=\frac{x^2+1}2$: $\frac{x^2+1}2\arctan x\Big|_0^1-\int_0^1\frac12dx=\frac\pi4-\frac12\approx0.285$. (With $v=\frac{x^2}2$ you need one division and get the same.)'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_e^{e^2}\frac{dx}{x\ln x}$, to 3 decimal places.'
+answer: 0.693
+tolerance: {absolute: 0.002}
+hint: 'What is the derivative of $\ln x$?'
+explanation: '$u=\ln x$ runs from 1 to 2: $\int_1^2\frac{du}u=\ln2\approx0.693$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Given $\operatorname{erf}(2)=0.99532$, find $\displaystyle\int_0^1e^{-4x^2}\,dx$, to 4 decimal places.'
+answer: 0.441
+tolerance: {absolute: 0.0005}
+hint: 'Substitute $t=2x$, then compare with the definition of erf.'
+explanation: '$\frac12\int_0^2e^{-t^2}dt=\frac12\cdot\frac{\sqrt\pi}2\operatorname{erf}(2)=0.443113(0.99532)=0.4410$.'
+```
+
+```mcf-question
+id: p8
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\frac{\cos x}{4+\sin^2x}\,dx$, to 3 decimal places.'
+answer: 0.232
+tolerance: {absolute: 0.002}
+hint: '$u=\sin x$ leads to an arctangent.'
+explanation: '$\int_0^1\frac{du}{4+u^2}=\frac12\arctan\frac12\approx0.232$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: strategy-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1x^3e^{x^2}\,dx$.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+explanation: '$u=x^2$: $\frac12\int_0^1ue^udu=\frac12(u-1)e^u\Big|_0^1=\frac12(0+1)=\frac12$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'What is $\displaystyle\int\operatorname{Si}(x)\,dx$, where $\operatorname{Si}''(x)=\frac{\sin x}x$?'
+options:
+  - {id: a, text: '$\dfrac{\sin x}{x}+C$', feedback: 'That is the derivative of Si.'}
+  - {id: b, text: '$x\operatorname{Si}(x)+\cos x+C$', feedback: 'Correct.'}
+  - {id: c, text: '$x\operatorname{Si}(x)-\cos x+C$', feedback: '$-\int\sin x\,dx=+\cos x$.'}
+  - {id: d, text: '$\dfrac{1}{2}\operatorname{Si}(x)^2+C$', feedback: 'That needs the factor $\operatorname{Si}''(x)$ in the integrand.'}
+answer: b
+explanation: 'Parts with $u=\operatorname{Si}(x)$ and $dv=dx$: $x\operatorname{Si}(x)-\int x\cdot\frac{\sin x}x\,dx=x\operatorname{Si}(x)+\cos x+C$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^3\frac{x}{x^2+6x+9}\,dx$, to 3 decimal places.'
+answer: 0.193
+tolerance: {absolute: 0.002}
+explanation: 'The denominator is $(x+3)^2$. With $u=x+3$: $\int_3^6\frac{u-3}{u^2}du=\ln2+3\left(\frac16-\frac13\right)=\ln2-\frac12\approx0.193$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'What is the quickest route for $\displaystyle\int\frac{x^2+1}{x^3+3x}\,dx$?'
+options:
+  - {id: a, text: 'Partial fractions with $\frac Ax+\frac{Bx+C}{x^2+3}$', feedback: 'This works, but it takes several lines. Check the derivative of the denominator first.'}
+  - {id: b, text: '$x=\sqrt3\tan\theta$', feedback: 'There is no root to remove here.'}
+  - {id: c, text: '$u=x^3+3x$', feedback: 'Correct.'}
+  - {id: d, text: 'Parts with $u=x^2+1$', feedback: 'You would have to integrate $\frac1{x^3+3x}$, which is harder than the original.'}
+answer: c
+explanation: '$du=3(x^2+1)\,dx$, so the integral is $\frac13\ln\lvert x^3+3x\rvert+C$ in one line. Always test the denominator''s derivative before you decompose.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\frac{\sin x}{1+\cos^2x}\,dx$, to 3 decimal places.'
+answer: 0.785
+tolerance: {absolute: 0.002}
+explanation: '$u=\cos x$: $\int_0^1\frac{du}{1+u^2}=\frac\pi4\approx0.785$.'
+```
+
+:::mcf-end

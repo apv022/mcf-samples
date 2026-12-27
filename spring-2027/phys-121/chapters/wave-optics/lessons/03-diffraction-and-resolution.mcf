@@ -1,0 +1,272 @@
+---
+id: diffraction-and-resolution
+title: 'Single-slit diffraction and resolution'
+description: 'The single-slit pattern, its effect on double-slit fringes, circular openings and the Rayleigh criterion.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: single-slit
+    statement: 'Predict the dark fringes and central width of a single-slit pattern.'
+  - id: resolution
+    statement: 'Use the Rayleigh criterion to find the smallest detail an instrument can separate.'
+completion:
+  all:
+    - activity: diffraction-and-resolution-notes
+      requirement: viewed
+    - activity: diffraction-and-resolution-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: diffraction-and-resolution-notes
+title: 'Light through a small opening'
+:::
+
+# Single-slit diffraction and resolution
+
+No matter how perfect its lenses are, a telescope can't show you a flag on the Moon. The limit isn't glass quality. It is that light spreads when it goes through an opening, and the telescope itself is an opening.
+
+## One slit interferes with itself
+
+Send light of wavelength $\lambda$ through a slit of width $a$. By **Huygens' principle**, every point across the slit acts as a source of small waves. So a single wide slit is really many sources side by side, and they interfere.
+
+![A slit of width a. Parallel rays leave the top, middle and bottom at an angle. The path difference across the full slit is a sin theta. Beside it, the intensity curve has a wide central peak and small side peaks.](asset:single-slit)
+
+Straight ahead, all waves arrive in step: a bright centre. To find the first dark fringe, pair the points. A point at the top and a point $a/2$ below it differ in path by $\tfrac a2\sin\theta$. If that is $\lambda/2$, they cancel. So does the next pair down, and the next, until the whole slit is used up. Hence $a\sin\theta=\lambda$. Dividing the slit into 4, 6, ... parts gives the rest:
+
+$$
+a\sin\theta_p=p\lambda,\qquad p=\pm1,\pm2,\dots\quad\text{(dark)}.
+$$
+
+There is no $p=0$: the centre is bright. On a screen at distance $L$ with small angles, dark fringes are at $y_p=p\lambda L/a$, so the central bright band has full width
+
+$$
+w=\frac{2\lambda L}{a}.
+$$
+
+It is twice as wide as the others and holds about 90% of the light. A narrower slit gives a *wider* pattern. When $a\gg\lambda$ the spreading is negligible, and rays work again. That's the condition we promised at the start of the ray chapter.
+
+**Watch the look-alike.** $d\sin\theta=m\lambda$ gives *bright* spots for two slits. $a\sin\theta=p\lambda$ gives *dark* ones for one slit. The same shape of formula, with opposite meaning, because one compares neighbouring slits and the other the two edges of a single slit.
+
+## Example 1: the width of a hair
+
+*A thin opaque hair gives the same dark-fringe positions as a slit of the same width (Babinet's principle). A 633 nm laser on a hair gives dark fringes with 14.8 mm between the first ones on either side, on a wall 1.00 m away. How thick is the hair?*
+
+**Solve.** $w=2\lambda L/a$, so
+
+$$
+a=\frac{2(633\times10^{-9})(1.00)}{14.8\times10^{-3}}=8.55\times10^{-5}\ \mathrm m=86\ \mathrm{\mu m}.
+$$
+
+**Check.** Human hair is 50 to 100 µm. This works at home with a laser pointer and tape, as long as nobody looks into the beam.
+
+## Real double slits: both patterns at once
+
+Real slits have width. Each slit spreads light into its own wide pattern, and the fine two-slit fringes appear *inside* it. The intensity is the product of the two. Where a two-slit maximum falls on a single-slit zero, that fringe is missing. That happens when $d\sin\theta=m\lambda$ and $a\sin\theta=p\lambda$ together, so
+
+$$
+\frac{m}{p}=\frac da .
+$$
+
+If $d=4a$, orders $m=4,8,\dots$ are missing, and the central band contains $m=-3$ to $+3$: seven bright fringes.
+
+## Circular openings and resolution
+
+For a round opening of diameter $D$ the first dark ring is at
+
+$$
+\sin\theta_1=1.22\,\frac{\lambda}{D}.
+$$
+
+The factor 1.22 comes from the circular shape; the reasoning is the same. So the image of a star is never a point, but a small disk. Two stars close together give overlapping disks.
+
+![Intensity curves of two overlapping images. Well separated: two clear peaks. Just resolved: a small dip between them. Too close: one peak.](asset:rayleigh)
+
+**Rayleigh criterion:** two point sources are *just resolved* when the centre of one image falls on the first dark ring of the other,
+
+$$
+\theta_{\min}=1.22\,\frac{\lambda}{D}\quad(\text{radians}).
+$$
+
+## Example 2: how far away can you still see two headlights?
+
+*Car headlights are 1.30 m apart. Your pupil is 5.0 mm wide at night. Take $\lambda=550$ nm. How far away can you just tell that there are two?*
+
+**Plan.** Find $\theta_{\min}$, then $\theta=s/r$.
+
+**Solve.** $\theta_{\min}=1.22(550\times10^{-9})/(5.0\times10^{-3})=1.34\times10^{-4}$ rad. Then $r=s/\theta_{\min}=1.30/(1.34\times10^{-4})=9.7$ km.
+
+**Check.** Real eyes manage perhaps half of this, because the lens and retina aren't perfect. The diffraction limit is the best possible case, not a promise. And the flag on the Moon? It is about 1 m across at $3.8\times10^8$ m, so you'd need $\theta=2.6\times10^{-9}$ rad, which means $D=1.22\lambda/\theta\approx260$ m.
+
+## Common mistakes
+
+- **Treating $a\sin\theta=p\lambda$ as bright.** See the warning above.
+- **Half-width or full width.** The central band runs from $p=-1$ to $p=+1$.
+- **Using degrees in $\theta=s/r$.** The Rayleigh formula gives radians.
+- **Expecting magnification to beat diffraction.** Enlarging a blurred image gives a larger blur.
+
+## Recap
+
+Single slit dark: $a\sin\theta=p\lambda$, central width $2\lambda L/a$. Missing orders: $m/p=d/a$. Circular opening: $\theta_{\min}=1.22\lambda/D$ in radians.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: diffraction-and-resolution-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A slit 0.0700 mm wide is lit by 633 nm light. The screen is 1.20 m away. How wide, in mm, is the central bright band (first dark to first dark)?'
+answer: 21.7
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: '$w=2\lambda L/a$.'
+explanation: '$w=\dfrac{2(633\times10^{-9})(1.20)}{7.00\times10^{-5}}=0.0217$ m $=21.7$ mm.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'You make a slit narrower while the laser stays the same. The central bright band'
+options:
+  - id: a
+    text: 'keeps its width and gets dimmer.'
+    feedback: 'The width depends on $a$ through $w=2\lambda L/a$.'
+  - id: b
+    text: 'gets wider and dimmer.'
+    feedback: 'Correct: $w\propto1/a$, and less light gets through.'
+  - id: c
+    text: 'gets wider and brighter.'
+    feedback: 'Less light passes through a narrower slit, and it is spread over more area.'
+  - id: d
+    text: 'gets narrower and dimmer.'
+    feedback: 'Rays would suggest this, but diffraction does the opposite once the slit is narrow.'
+answer: b
+hint: '$w=2\lambda L/a$.'
+explanation: '$w\propto1/a$, so the band widens. The power through the slit falls and is spread out more, so it dims.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A slit is 1.30 µm wide and the light has $\lambda=650$ nm. At what angle from the centre is the first dark fringe, in degrees?'
+answer: 30.0
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'The angle is not small.'
+explanation: '$\sin\theta=\lambda/a=650/1300=0.500$, so $\theta=30.0^\circ$. Light from such a narrow slit fills a third of the space in front of it.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Two slits have width $a$ and spacing $d=5a$. How many bright two-slit fringes lie inside the central single-slit band?'
+answer: 9
+tolerance:
+  relative: 0.02
+hint: 'Which order is the first one missing?'
+explanation: '$m/p=d/a=5$, so $m=\pm5$ are missing, sitting on the first zeros of the envelope. Inside are $m=0,\pm1,\pm2,\pm3,\pm4$: 9 fringes.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The Hubble Space Telescope''s mirror is 2.40 m in diameter. What is its diffraction limit, in radians, at 550 nm?'
+answer: 2.80e-7
+unit: 'rad'
+tolerance:
+  relative: 0.02
+hint: '$\theta_{\min}=1.22\lambda/D$.'
+explanation: '$\theta_{\min}=1.22(550\times10^{-9})/2.40=2.80\times10^{-7}$ rad, about 0.06 arcseconds.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A spy satellite at a height of 250 km has a 2.10 m mirror and uses 560 nm light. What is the smallest separation, in cm, of two points on the ground it could resolve at best (two significant figures)?'
+answer: 8.1
+unit: 'cm'
+tolerance:
+  relative: 0.03
+hint: 'Angle times distance.'
+explanation: '$\theta_{\min}=1.22(560\times10^{-9})/2.10=3.25\times10^{-7}$ rad. $s=r\theta=(2.50\times10^5)(3.25\times10^{-7})=0.081$ m $=8.1$ cm. It could see a licence plate, but not read it.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: diffraction-and-resolution-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'On a screen 1.80 m from a single slit, the first and third dark fringes on the **same side** are 25.0 mm apart, with light of 633 nm. How wide is the slit, in mm?'
+answer: 0.0912
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: 'The distance between $p=1$ and $p=3$ is two spacings.'
+explanation: '$y_3-y_1=2\lambda L/a$, so $a=\dfrac{2(633\times10^{-9})(1.80)}{0.0250}=9.12\times10^{-5}$ m $=0.0912$ mm.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which change lets a microscope separate **finer** detail?'
+options:
+  - id: a
+    text: 'Using brighter light'
+    feedback: 'Intensity doesn''t appear in the Rayleigh criterion.'
+  - id: b
+    text: 'Using an eyepiece with more magnification'
+    feedback: 'This enlarges the blur along with the detail.'
+  - id: c
+    text: 'Using a narrower objective lens'
+    feedback: 'Smaller $D$ makes diffraction worse.'
+  - id: d
+    text: 'Using light of shorter wavelength'
+    feedback: 'Correct: $\theta_{\min}\propto\lambda$. Electron microscopes push this very far.'
+answer: d
+hint: 'What is in $1.22\lambda/D$?'
+explanation: 'Resolution improves when $\lambda/D$ decreases: shorter wavelength or a wider opening.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Two slits of width $a$ and spacing $d$ give a pattern in which every third order ($m=\pm3,\pm6,\dots$) is missing and the first zero of the single-slit envelope falls exactly on $m=3$. What is $d/a$?'
+options:
+  - id: a
+    text: '1/3'
+    feedback: 'The spacing of two separate slits can''t be less than their width.'
+  - id: b
+    text: '3'
+    feedback: 'Correct.'
+  - id: c
+    text: '9'
+    feedback: 'You squared the ratio. The two conditions are both linear in $\sin\theta$.'
+  - id: d
+    text: '6'
+    feedback: 'Then $m=\pm6$ would be the first missing order.'
+answer: b
+hint: 'Put $p=1$ in $m/p=d/a$.'
+explanation: 'The first missing order coincides with the first single-slit zero: $m/p=3/1=d/a$.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'At what pupil diameter, in mm, could a perfect eye just separate two lights 0.90 m apart at a distance of 10.0 km, with $\lambda=520$ nm (two significant figures)?'
+answer: 7.0
+unit: 'mm'
+tolerance:
+  relative: 0.03
+hint: 'Set $s/r=1.22\lambda/D$.'
+explanation: '$\theta=0.90/(1.00\times10^4)=9.0\times10^{-5}$ rad. $D=1.22(520\times10^{-9})/(9.0\times10^{-5})=7.0\times10^{-3}$ m $=7.0$ mm.'
+```
+
+:::mcf-end

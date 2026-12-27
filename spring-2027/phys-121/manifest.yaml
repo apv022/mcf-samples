@@ -1,0 +1,583 @@
+mcf: "1.1"
+kind: course
+id: spring-2027-phys-121
+title: "PHYS 121: Optics, Electricity and Magnetism"
+language: en-CA
+version: "1.0.0"
+description: >-
+  A complete calculus-based first course in geometric and wave optics, electric fields and potential, circuits, magnetism,
+  induction and electromagnetic waves, with worked examples, practice, tests and two data-analysis labs. Independent study
+  material for the SFU course of the same name; not produced or endorsed by Simon Fraser University.
+authors: ["Theoria course team"]
+license: CC-BY-4.0
+subjects: [physics, engineering]
+keywords: [optics, electricity, magnetism, circuits, "Gauss's law", induction, electromagnetic waves, PHYS 121]
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT110H
+prerequisites:
+  - statement: "A first university mechanics course (SFU calendar: PHYS 120, 125 or 140, or PHYS 101 with a B): forces, vectors, work and energy."
+  - statement: "Calculus I, with Calculus II (MATH 152 or 155) taken before or at the same time."
+learning_outcomes:
+  - id: co-optics
+    statement: "Predict where light goes and where images form at flat and curved surfaces, lenses and simple instruments, by ray diagram and by calculation."
+  - id: co-waves
+    statement: "Use path difference to predict interference and diffraction patterns, and use the patterns to measure wavelengths and small distances."
+  - id: co-fields
+    statement: "Calculate electric fields of point charges, continuous distributions and symmetric distributions, choosing between superposition and Gauss's law."
+  - id: co-potential
+    statement: "Relate field, potential and energy, and analyse capacitors with and without dielectrics."
+  - id: co-circuits
+    statement: "Analyse resistor networks, multi-loop circuits and RC transients, including the effect of real meters and sources."
+  - id: co-magnetism
+    statement: "Find magnetic forces on charges and currents and the fields currents produce, with directions as well as sizes."
+  - id: co-induction
+    statement: "Use Faraday's and Lenz's laws to analyse induced emfs, generators, inductors, oscillators and AC circuits."
+  - id: co-em-waves
+    statement: "Explain how Maxwell's equations lead to electromagnetic waves and calculate the energy and momentum they carry."
+  - id: co-measurement
+    statement: "Analyse measured data with uncertainties: linearise a model, fit it, propagate uncertainty and judge agreement."
+assets:
+  - id: reflection-law
+    source: assets/images/reflection-law.svg
+    media_type: image/svg+xml
+    title: 'Law of reflection'
+    description: 'A ray strikes a horizontal mirror and leaves at the same angle to the dashed normal on the other side.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: plane-mirror-image
+    source: assets/images/plane-mirror-image.svg
+    media_type: image/svg+xml
+    title: 'Image in a plane mirror'
+    description: 'Two rays from a point object reflect into an eye. Extended backwards they meet the same distance behind the mirror.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: refraction-snell
+    source: assets/images/refraction-snell.svg
+    media_type: image/svg+xml
+    title: 'Refraction at a boundary'
+    description: 'A ray passes from air into glass and bends toward the normal.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: apparent-depth
+    source: assets/images/apparent-depth.svg
+    media_type: image/svg+xml
+    title: 'Apparent depth'
+    description: 'Rays from a coin under water bend away from the normal at the surface, so the coin appears shallower than it is.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: total-internal-reflection
+    source: assets/images/total-internal-reflection.svg
+    media_type: image/svg+xml
+    title: 'Three rays from glass toward air'
+    description: 'Below the critical angle the ray escapes; at the critical angle it grazes the surface; above it, all light reflects.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: optical-fibre
+    source: assets/images/optical-fibre.svg
+    media_type: image/svg+xml
+    title: 'Light guided in an optical fibre'
+    description: 'A ray enters the core and zigzags by total internal reflection at the boundary with the cladding.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: concave-mirror-rays
+    source: assets/images/concave-mirror-rays.svg
+    media_type: image/svg+xml
+    title: 'Concave mirror, object beyond C'
+    description: 'Three principal rays from the object tip meet in front of the mirror and form a real, inverted, smaller image.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: convex-mirror-rays
+    source: assets/images/convex-mirror-rays.svg
+    media_type: image/svg+xml
+    title: 'Convex mirror'
+    description: 'Reflected rays spread out; extended behind the mirror they meet at an upright, smaller, virtual image.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: converging-lens-real
+    source: assets/images/converging-lens-real.svg
+    media_type: image/svg+xml
+    title: 'Converging lens, real image'
+    description: 'Three principal rays from the object tip cross on the far side and form a real, inverted image.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: magnifier-rays
+    source: assets/images/magnifier-rays.svg
+    media_type: image/svg+xml
+    title: 'Converging lens used as a magnifier'
+    description: 'With the object inside the focal length the outgoing rays diverge; traced back they meet at an upright, enlarged, virtual image.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: diverging-lens-rays
+    source: assets/images/diverging-lens-rays.svg
+    media_type: image/svg+xml
+    title: 'Diverging lens'
+    description: 'The parallel ray bends away as if from the near focal point. The image is upright, smaller and virtual, on the object''s side.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: two-lens-system
+    source: assets/images/two-lens-system.svg
+    media_type: image/svg+xml
+    title: 'Two lenses in a row'
+    description: 'The image made by lens 1 is the object for lens 2. Its distance from lens 2 is the separation minus the first image distance.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: eye-correction
+    source: assets/images/eye-correction.svg
+    media_type: image/svg+xml
+    title: 'Short sight and its correction'
+    description: 'Above: parallel rays focus in front of the retina of a short-sighted eye. Below: a diverging lens spreads them so they focus on the retina.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: refracting-telescope
+    source: assets/images/refracting-telescope.svg
+    media_type: image/svg+xml
+    title: 'Refracting telescope'
+    description: 'Parallel rays from a distant star are focused by the objective; the eyepiece, one focal length beyond that point, makes them parallel again at a larger angle.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: lens-bench
+    source: assets/images/lens-bench.svg
+    media_type: image/svg+xml
+    title: 'Lens bench for the lab'
+    description: 'A lit object, a converging lens and a screen on a straight ruler, with object distance and image distance marked.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: superposition
+    source: assets/images/superposition.svg
+    media_type: image/svg+xml
+    title: 'Constructive and destructive interference'
+    description: 'Left: two waves in step add to a wave of double amplitude. Right: two waves half a wavelength apart cancel.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: double-slit-geometry
+    source: assets/images/double-slit-geometry.svg
+    media_type: image/svg+xml
+    title: 'Double-slit geometry'
+    description: 'Two slits a distance d apart send light to a point P at height y on a distant screen. The lower path is longer by d sin θ.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: double-slit-intensity
+    source: assets/images/double-slit-intensity.svg
+    media_type: image/svg+xml
+    title: 'Double-slit pattern'
+    description: 'Equal bright fringes spaced λL/d apart, for slits so narrow that the single-slit envelope can be ignored.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: thin-film
+    source: assets/images/thin-film.svg
+    media_type: image/svg+xml
+    title: 'Reflections from a thin film'
+    description: 'Ray 1 reflects from the top of the film and ray 2 from the bottom. Ray 2 travels an extra 2t inside the film.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: single-slit
+    source: assets/images/single-slit.svg
+    media_type: image/svg+xml
+    title: 'Single-slit diffraction'
+    description: 'A slit of width a. For the first dark fringe, each ray from the top half cancels one from the bottom half a distance a/2 below it.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: rayleigh
+    source: assets/images/rayleigh.svg
+    media_type: image/svg+xml
+    title: 'Two point images and the Rayleigh criterion'
+    description: 'Left: well separated images. Middle: just resolved, the centre of one on the first dark ring of the other. Right: not resolved.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: charging-by-induction
+    source: assets/images/charging-by-induction.svg
+    media_type: image/svg+xml
+    title: 'Charging by induction'
+    description: 'A charged rod pushes electrons to the far side of a metal sphere, a wire lets them leave, and the sphere keeps a net positive charge.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: coulomb-superposition
+    source: assets/images/coulomb-superposition.svg
+    media_type: image/svg+xml
+    title: 'Forces on a charge at a right-angle corner'
+    description: 'Charge q3 sits at the corner of a right triangle. Positive q1 pushes it along +x and negative q2 pulls it up, and the two forces add to the net force.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: field-lines-point
+    source: assets/images/field-lines-point.svg
+    media_type: image/svg+xml
+    title: 'Field lines of single charges'
+    description: 'Field lines point straight out from a positive charge and straight in to a negative charge, and spread apart with distance.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: field-lines-dipole
+    source: assets/images/field-lines-dipole.svg
+    media_type: image/svg+xml
+    title: 'Field lines of a dipole'
+    description: 'Lines leave the positive charge and end on the negative charge. The field at the midpoint points from plus to minus.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: field-lines-equal
+    source: assets/images/field-lines-equal.svg
+    media_type: image/svg+xml
+    title: 'Field lines of two equal positive charges'
+    description: 'Lines from the two charges bend away from each other. The field is zero at the midpoint.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: rod-on-axis
+    source: assets/images/rod-on-axis.svg
+    media_type: image/svg+xml
+    title: 'Field on the axis of a charged rod'
+    description: 'A thin rod from x = 0 to x = L. The slice dx at x is a distance L + a − x from the point P.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: ring-on-axis
+    source: assets/images/ring-on-axis.svg
+    media_type: image/svg+xml
+    title: 'Field on the axis of a charged ring'
+    description: 'Every element dq of the ring is a distance r from P. Sideways parts cancel in opposite pairs, leaving only the part along the axis.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: plates-deflection
+    source: assets/images/plates-deflection.svg
+    media_type: image/svg+xml
+    title: 'Electron between charged plates'
+    description: 'An electron enters a uniform downward field and curves up toward the positive plate, then travels in a straight line.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: dipole-torque
+    source: assets/images/dipole-torque.svg
+    media_type: image/svg+xml
+    title: 'Dipole in a uniform field'
+    description: 'The two forces qE are equal and opposite but act at different points, so they turn the dipole toward the field direction.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: flux-tilt
+    source: assets/images/flux-tilt.svg
+    media_type: image/svg+xml
+    title: 'Flux through a flat surface at three angles'
+    description: 'The flux is largest when the area vector is parallel to the field, smaller when tilted, and zero when the surface lies along the field.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: closed-surface-flux
+    source: assets/images/closed-surface-flux.svg
+    media_type: image/svg+xml
+    title: 'Flux through closed surfaces'
+    description: 'Left: a surface around a charge has only outward lines, so net flux. Right: with the charge outside, every line that enters also leaves.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: gauss-sphere
+    source: assets/images/gauss-sphere.svg
+    media_type: image/svg+xml
+    title: 'Gaussian spheres for a charged ball'
+    description: 'A uniformly charged ball of radius R with one Gaussian sphere inside it and one outside. The field is radial and has the same size everywhere on each sphere.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: ball-field-graph
+    source: assets/images/ball-field-graph.svg
+    media_type: image/svg+xml
+    title: 'Field of a uniformly charged ball'
+    description: 'The field grows in proportion to r inside the ball, peaks at the surface, and falls as 1/r squared outside.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: gauss-cylinder
+    source: assets/images/gauss-cylinder.svg
+    media_type: image/svg+xml
+    title: 'Gaussian cylinder around a charged line'
+    description: 'A cylinder of radius r and length ℓ around a long charged line. Field lines cross only the curved side.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: gauss-pillbox
+    source: assets/images/gauss-pillbox.svg
+    media_type: image/svg+xml
+    title: 'Gaussian pillbox through a charged sheet'
+    description: 'A short box pokes through a large charged sheet. The field leaves through both end faces and none crosses the sides.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: conductor-cavity
+    source: assets/images/conductor-cavity.svg
+    media_type: image/svg+xml
+    title: 'Charge inside a conducting shell'
+    description: 'A charge +q in the cavity draws −q to the inner surface. The neutral shell is left with +q on its outer surface.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: conductor-in-field
+    source: assets/images/conductor-in-field.svg
+    media_type: image/svg+xml
+    title: 'Conducting ball in a uniform field'
+    description: 'Charges move until the field inside is zero. Outside, field lines bend to meet the surface at right angles.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: equipotentials
+    source: assets/images/equipotentials.svg
+    media_type: image/svg+xml
+    title: 'Equipotentials and field lines'
+    description: 'Left: around a point charge the equipotentials are circles, closer together near the charge. Right: in a uniform field they are evenly spaced parallel lines at right angles to the field.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: ball-potential-graph
+    source: assets/images/ball-potential-graph.svg
+    media_type: image/svg+xml
+    title: 'Field and potential of a charged conducting ball'
+    description: 'Inside the ball the field is zero and the potential is constant. Outside, the field falls as 1/r squared and the potential as 1/r.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: potential-slope-graph
+    source: assets/images/potential-slope-graph.svg
+    media_type: image/svg+xml
+    title: 'Potential against position'
+    description: 'Potential rises from 0 to 40 V over 2 m, stays flat to 4 m, then falls to −20 V at 7 m.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: capacitor-dielectric
+    source: assets/images/capacitor-dielectric.svg
+    media_type: image/svg+xml
+    title: 'Capacitor without and with a dielectric'
+    description: 'The dielectric''s surfaces carry bound charge opposite to the plates, which weakens the field between them.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: capacitor-network
+    source: assets/images/capacitor-network.svg
+    media_type: image/svg+xml
+    title: 'Capacitor network'
+    description: 'A 12 V battery across C1 in series with a parallel pair, C2 and C3.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: drift-current
+    source: assets/images/drift-current.svg
+    media_type: image/svg+xml
+    title: 'Drift of electrons in a wire'
+    description: 'Electrons drift slowly opposite to the field while the conventional current points along the field.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: iv-graphs
+    source: assets/images/iv-graphs.svg
+    media_type: image/svg+xml
+    title: 'Current against voltage'
+    description: 'A resistor gives a straight line through the origin. A filament lamp''s curve bends over because its resistance rises as it heats.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: resistor-network
+    source: assets/images/resistor-network.svg
+    media_type: image/svg+xml
+    title: 'Resistor network'
+    description: 'A 12 V battery drives current through 4 ohms in series with 6 ohms and 12 ohms in parallel.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: real-battery
+    source: assets/images/real-battery.svg
+    media_type: image/svg+xml
+    title: 'Real battery with a load'
+    description: 'Inside the dashed box an ideal emf is in series with internal resistance r. The terminals A and B connect to a load R.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: kirchhoff-circuit
+    source: assets/images/kirchhoff-circuit.svg
+    media_type: image/svg+xml
+    title: 'Two-loop circuit'
+    description: 'Two batteries, 10 V on the left and 4 V on the right, with 2 ohms, 3 ohms and 4 ohms. Currents I1 and I2 enter the top node, I3 leaves it through the middle branch.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: meters
+    source: assets/images/meters.svg
+    media_type: image/svg+xml
+    title: 'Connecting meters'
+    description: 'The ammeter is in series with the lamp, so the lamp''s current passes through it. The voltmeter is across the lamp.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: wheatstone
+    source: assets/images/wheatstone.svg
+    media_type: image/svg+xml
+    title: 'Wheatstone bridge'
+    description: 'Four resistors in a diamond with a meter across the middle. The meter reads zero when the two sides divide the voltage in the same ratio.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: rc-circuit
+    source: assets/images/rc-circuit.svg
+    media_type: image/svg+xml
+    title: 'RC charging and discharging circuit'
+    description: 'With the switch at a the battery charges the capacitor through R. At b the capacitor discharges through R.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: rc-curves
+    source: assets/images/rc-curves.svg
+    media_type: image/svg+xml
+    title: 'Charging and discharging curves'
+    description: 'Charging approaches the battery voltage; discharging falls to zero. After one time constant charging has reached 63 percent and discharging has fallen to 37 percent.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: charge-circle
+    source: assets/images/charge-circle.svg
+    media_type: image/svg+xml
+    title: 'Charge circling in a magnetic field'
+    description: 'With the field into the page a positive charge circles counter-clockwise. The force always points to the centre.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: mass-spectrometer
+    source: assets/images/mass-spectrometer.svg
+    media_type: image/svg+xml
+    title: 'Velocity selector and mass spectrometer'
+    description: 'Crossed fields let only one speed through. In the second region the ions turn in half circles whose diameter depends on mass.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: wire-force
+    source: assets/images/wire-force.svg
+    media_type: image/svg+xml
+    title: 'Force on a current-carrying wire'
+    description: 'A wire carrying current to the right in a field into the page is pushed upward.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: loop-torque
+    source: assets/images/loop-torque.svg
+    media_type: image/svg+xml
+    title: 'Torque on a current loop seen from the side'
+    description: 'Current comes out of the page on one side of the loop and goes in on the other. The two forces turn the loop so that its magnetic moment lines up with the field.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: hall-effect
+    source: assets/images/hall-effect.svg
+    media_type: image/svg+xml
+    title: 'Hall effect in a metal strip'
+    description: 'Electrons drifting left in a field into the page are pushed to one edge. The other edge becomes positive, and a voltage appears across the strip.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: wire-field
+    source: assets/images/wire-field.svg
+    media_type: image/svg+xml
+    title: 'Field of a long straight wire'
+    description: 'Seen end-on with the current out of the page, field lines are circles running counter-clockwise, farther apart at larger distance.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: biot-savart-element
+    source: assets/images/biot-savart-element.svg
+    media_type: image/svg+xml
+    title: 'Field of a current element'
+    description: 'A short piece dl of a wire makes a small field at P, perpendicular to both the piece and the line joining it to P.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: loop-field
+    source: assets/images/loop-field.svg
+    media_type: image/svg+xml
+    title: 'Field on the axis of a current loop'
+    description: 'Opposite elements of the loop make field contributions whose sideways parts cancel, leaving a field along the axis.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: parallel-wires
+    source: assets/images/parallel-wires.svg
+    media_type: image/svg+xml
+    title: 'Forces between parallel currents'
+    description: 'Currents in the same direction attract, and opposite currents repel.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: ampere-loops
+    source: assets/images/ampere-loops.svg
+    media_type: image/svg+xml
+    title: 'Amperian loop around currents'
+    description: 'A closed path encircles 5 A out of the page and 2 A into the page. A 4 A current lies outside the path.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: solenoid
+    source: assets/images/solenoid.svg
+    media_type: image/svg+xml
+    title: 'Cross-section of a solenoid'
+    description: 'The field inside a long solenoid is uniform and along the axis; outside it is nearly zero. A rectangular path of length ℓ has one side inside.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: lenz-magnet
+    source: assets/images/lenz-magnet.svg
+    media_type: image/svg+xml
+    title: 'Magnet approaching a ring'
+    description: 'A magnet''s north pole moves toward a ring. The induced current makes a field that points back toward the magnet and pushes it away.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: sliding-rod
+    source: assets/images/sliding-rod.svg
+    media_type: image/svg+xml
+    title: 'Rod sliding on rails'
+    description: 'A rod of length ℓ moves right on rails joined by a resistor, in a field into the page. The induced current runs counter-clockwise and the magnetic force on the rod opposes its motion.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: generator
+    source: assets/images/generator.svg
+    media_type: image/svg+xml
+    title: 'Rotating coil generator'
+    description: 'A coil turning in a uniform field gives a flux that varies as a cosine and an emf that varies as a sine, largest when the flux is zero.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: transformer
+    source: assets/images/transformer.svg
+    media_type: image/svg+xml
+    title: 'Transformer'
+    description: 'Two coils share an iron core, so the same changing flux passes through every turn of both.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: rl-circuit
+    source: assets/images/rl-circuit.svg
+    media_type: image/svg+xml
+    title: 'RL circuit and its current'
+    description: 'After the switch closes the current rises toward ε/R with time constant L/R.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: lc-oscillation
+    source: assets/images/lc-oscillation.svg
+    media_type: image/svg+xml
+    title: 'LC oscillation'
+    description: 'Charge and current vary as cosine and sine. Energy moves back and forth between the capacitor and the inductor.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: phasor-triangle
+    source: assets/images/phasor-triangle.svg
+    media_type: image/svg+xml
+    title: 'Phasors and the impedance triangle'
+    description: 'Resistor voltage lies along the current. Inductor voltage leads by 90 degrees and capacitor voltage lags by 90 degrees. Their sum gives impedance Z at phase angle φ.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: resonance-curve
+    source: assets/images/resonance-curve.svg
+    media_type: image/svg+xml
+    title: 'Resonance curves'
+    description: 'Current amplitude against frequency for a small and a large resistance. Both peak at the resonance frequency, and the small resistance gives a tall narrow peak.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: displacement-current
+    source: assets/images/displacement-current.svg
+    media_type: image/svg+xml
+    title: 'Charging capacitor and Ampère''s law'
+    description: 'A wire charges a capacitor. Between the plates no charge flows, but the growing electric field acts as a displacement current.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: em-wave
+    source: assets/images/em-wave.svg
+    media_type: image/svg+xml
+    title: 'Electromagnetic wave'
+    description: 'Electric field E along y and magnetic field B along z vary in step and at right angles to each other while the wave moves along x.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: polarizers
+    source: assets/images/polarizers.svg
+    media_type: image/svg+xml
+    title: 'Light through two polarizers'
+    description: 'Unpolarized light loses half its intensity at the first polarizer. The second passes the fraction cos squared of the angle between the axes.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: lens-lab-data
+    source: assets/data/lens-lab.csv
+    media_type: text/csv
+    title: 'Lens lab data (synthetic)'
+    description: 'Synthetic object and image distances for a converging lens, with uncertainties, for Lab 1.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: rc-lab-data
+    source: assets/data/rc-lab.csv
+    media_type: text/csv
+    title: 'RC lab data (synthetic)'
+    description: 'Synthetic capacitor voltage against time during a discharge, for Lab 2.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+chapters:
+  - source: chapters/start
+  - source: chapters/geometric-optics
+  - source: chapters/wave-optics
+  - source: chapters/electric-field
+  - source: chapters/gauss-law
+  - source: chapters/electric-potential
+  - source: chapters/circuits
+  - source: chapters/magnetism
+  - source: chapters/induction

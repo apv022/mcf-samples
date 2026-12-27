@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Flux through closed surfaces</title>
+<desc id="d">Left: a surface around a charge has only outward lines, so net flux. Right: with the charge outside, every line that enters also leaves.</desc>
+<rect width="480" height="250" fill="#ffffff"/>
+<path d="M65,125 C58,60 140,45 178,85 C200,130 170,200 120,195 C80,192 68,165 65,125Z" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="134.7" y1="128.0" x2="209.6" y2="143.2" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="216.0,144.5 205.4,147.4 207.4,137.6" fill="#1e7d4f"/>
+<line x1="130.1" y1="136.1" x2="181.8" y2="192.3" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="186.3,197.2 176.0,193.4 183.3,186.6" fill="#1e7d4f"/>
+<line x1="121.7" y1="139.9" x2="130.4" y2="215.8" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="131.2,222.4 125.1,213.2 135.0,212.1" fill="#1e7d4f"/>
+<line x1="112.6" y1="138.1" x2="75.0" y2="204.6" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="71.8,210.3 72.3,199.3 81.0,204.3" fill="#1e7d4f"/>
+<line x1="106.4" y1="131.2" x2="36.9" y2="163.0" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="30.9,165.7 37.7,157.1 41.8,166.2" fill="#1e7d4f"/>
+<line x1="105.3" y1="122.0" x2="30.4" y2="106.8" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="24.0,105.5 34.6,102.6 32.6,112.4" fill="#1e7d4f"/>
+<line x1="109.9" y1="113.9" x2="58.2" y2="57.7" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="53.7,52.8 64.0,56.6 56.7,63.4" fill="#1e7d4f"/>
+<line x1="118.3" y1="110.1" x2="109.6" y2="34.2" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="108.8,27.6 114.9,36.8 105.0,37.9" fill="#1e7d4f"/>
+<line x1="127.4" y1="111.9" x2="165.0" y2="45.4" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="168.2,39.7 167.7,50.7 159.0,45.7" fill="#1e7d4f"/>
+<line x1="133.6" y1="118.8" x2="203.1" y2="87.0" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="209.1,84.3 202.3,92.9 198.2,83.8" fill="#1e7d4f"/>
+<circle cx="120.0" cy="125.0" r="14.0" fill="#fbe3df" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="113.7" y1="125.0" x2="126.3" y2="125.0" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="120.0" y1="118.7" x2="120.0" y2="131.3" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M295,125 C288,60 370,45 408,85 C430,130 400,200 350,195 C310,192 298,165 295,125Z" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="270.7" y1="117.1" x2="420.3" y2="23.6" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="425.9,20.1 420.3,29.5 415.0,21.0" fill="#1e7d4f"/>
+<line x1="272.3" y1="120.4" x2="440.0" y2="65.9" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="446.3,63.8 438.5,71.6 435.4,62.1" fill="#1e7d4f"/>
+<line x1="272.9" y1="123.7" x2="448.7" y2="108.3" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="455.2,107.7 445.9,113.6 445.0,103.6" fill="#1e7d4f"/>
+<line x1="272.8" y1="127.3" x2="447.0" y2="154.9" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="453.6,156.0 443.1,159.4 444.7,149.5" fill="#1e7d4f"/>
+<line x1="271.8" y1="130.9" x2="434.2" y2="199.8" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="440.3,202.4 429.3,203.1 433.2,193.9" fill="#1e7d4f"/>
+<circle cx="258.0" cy="125.0" r="14.0" fill="#fbe3df" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="251.7" y1="125.0" x2="264.3" y2="125.0" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="258.0" y1="118.7" x2="258.0" y2="131.3" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<text x="120.0" y="244.0" font-size="16" fill="#1a1a2e" text-anchor="middle">net flux q/ε<tspan dy="4.5" font-size="12.2">0</tspan></text>
+<text x="350.0" y="244.0" font-size="16" fill="#1a1a2e" text-anchor="middle">net flux zero</text>
+</svg>

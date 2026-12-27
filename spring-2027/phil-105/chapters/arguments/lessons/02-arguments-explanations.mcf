@@ -1,0 +1,333 @@
+---
+id: arguments-explanations
+title: 'Arguments, explanations and look-alikes'
+description: 'Telling an argument apart from an explanation, a conditional, a report, an illustration and a bare opinion.'
+estimated_duration: PT45M
+learning_outcomes:
+  - id: argument-vs-explanation
+    statement: 'Decide whether a passage argues for a claim or explains one already accepted.'
+  - id: spot-non-arguments
+    statement: 'Recognize conditionals, reports of arguments, illustrations and unsupported opinions.'
+completion:
+  all:
+    - activity: arguments-explanations-notes
+      requirement: viewed
+    - activity: arguments-explanations-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: arguments-explanations-notes
+title: 'Proving that, or saying why'
+:::
+
+# "Because" does two jobs
+
+> (a) The mill closed because the river changed course.
+>
+> (b) The mill must have closed before 1900, because the 1900 map shows a field there.
+
+Both say "X because Y". They are doing opposite things. In (a) everyone agrees the mill closed, and the speaker tells us **why** it happened. In (b) the date is in question, and the speaker gives us a reason to **believe** it. The map didn't close the mill.
+
+## The difference
+
+- An **argument** gives reasons to believe *that* something is so. The conclusion is what is in doubt, and the premises are supposed to be less doubtful.
+- An **explanation** says *why* or *how* something is so. The thing explained (the **explanandum**) is taken as already accepted, and the explaining part (the **explanans**) is often the less certain bit.
+
+That gives a working test. Look at the claim on the receiving end and ask: **is the speaker trying to convince the listener of it, or assuming the listener already accepts it?**
+
+- Trying to convince: argument.
+- Already accepted, and being accounted for: explanation.
+
+A second sign is the direction of time. Explanations of events usually point to what came earlier and brought the event about. Evidence can come from any direction: today's footprints are evidence of last night's visitor, though they didn't cause the visit.
+
+### It depends on the audience
+
+"The bridge is closed because the bolts have rusted" is an explanation to someone standing at the barrier. If the listener doubts that the bridge is closed, the same words could be offered as evidence. Without context, some passages can honestly be read either way. When that happens, say so, and say what in the context would settle it. That is a better answer than guessing.
+
+### An explanation can sit inside an argument
+
+> The lawn is brown because the sprinklers have been off for a month. So we should turn them back on.
+
+The first sentence explains why the lawn is brown. The whole passage argues that we should turn the sprinklers on, using that explanation as a premise. There is also a special kind of argument, *inference to the best explanation*, in which we argue that an explanation is true because it explains so well. That gets its own lesson later.
+
+## Other look-alikes
+
+**Conditionals.** "If the fuse blows, the freezer will thaw" makes one claim, about a connection. It doesn't say that the fuse will blow, nor that the freezer will thaw. It is a very common *part* of arguments, but it isn't one by itself.
+
+**Reports of arguments.** "The mayor said taxes must rise because the reserve is empty" tells us about the mayor's argument. The writer may agree, disagree or be neutral. If you analyse it, call it the mayor's argument.
+
+**Illustrations.** "Many metals react with acid. Zinc, for example, gives off hydrogen." The example shows what is meant. It becomes evidence only if the writer uses it to prove the general claim. "For example" is ambiguous between the two, so look at whether the general claim is in doubt.
+
+**Bare opinions and piles of claims.** "City life is exhausting. The noise never stops. Give me a village." This may be close to an argument, but mostly it expresses a feeling. If reasons are hinted at, you can build an argument from it. Then say that you built it.
+
+**Instructions and descriptions.** A recipe or a lab procedure has steps in order, not support between claims.
+
+## Worked example 1
+
+> Bread rises because yeast produces carbon dioxide, which gets trapped in the dough.
+
+**Plan.** Find the claim on the receiving end and ask whether it is in doubt.
+
+**Solve.** The claim is that bread rises. Any reader knows this. The passage tells us the mechanism. It is an explanation.
+
+**Check.** Try reading it as an argument: "Yeast produces gas that gets trapped; therefore, believe me, bread rises." Nobody needed to be told. The explanation reading fits far better.
+
+## Worked example 2
+
+> The company moved its warehouse closer to the port last year. Shipping costs must have been hurting it. Firms don't pay for a move like that without a pressing reason, and rents near the port are twice as high.
+
+**Plan.** There are two layers: something accepted, and something in doubt.
+
+**Solve.** That the company moved is taken as known. "Shipping costs must have been hurting it" is a proposed **explanation** of the move. But the writer isn't simply stating it. The last sentence gives **reasons to believe** the proposed explanation: such moves need a pressing reason, and rents near the port are high, so cheaper rent wasn't the motive. So the passage is an **argument whose conclusion is an explanatory claim**.
+
+- Premise 1: The company moved its warehouse closer to the port last year.
+- Premise 2: Firms don't pay for a move like that without a pressing reason.
+- Premise 3: Rents near the port are twice as high.
+- Conclusion: Shipping costs were hurting the company.
+
+**Check.** Which claim could a reasonable listener doubt? The one about shipping costs. That is the one being supported, as it should be. (Whether it is well supported is another matter. Speed of delivery might have been the pressing reason.)
+
+## Common mistakes
+
+- **Deciding from the word "because".** It appears in both.
+- **Calling an explanation a bad argument.** "The ice melted because the freezer failed" gives little evidence that the ice melted, but it wasn't trying to. Judge it as an explanation: is it true, and does it account for what happened?
+- **Treating "if... then..." as asserting its parts.** "If she resigns, there will be an election" doesn't predict a resignation.
+
+## Recap
+
+| Passage | Claim on the receiving end | Its job |
+|---|---|---|
+| Argument | in doubt | to be shown |
+| Explanation | accepted | to be accounted for |
+| Conditional | neither part asserted | to connect two claims |
+| Report | someone else's | to say what they argued |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: arguments-explanations-practice
+title: 'Sorting passages'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Classify each passage by its most natural reading, with no unusual context.'
+premises:
+  - id: p1
+    text: '"Your tea went cold because you left it by the open window."'
+  - id: p2
+    text: '"Nobody has been here today; there are no footprints in the snow."'
+  - id: p3
+    text: '"If the dam is raised, the lower road will flood."'
+  - id: p4
+    text: '"The union says pay should rise because prices have."'
+responses:
+  - id: r1
+    text: 'Argument'
+  - id: r2
+    text: 'Report of someone else''s argument'
+  - id: r3
+    text: 'Conditional claim only'
+  - id: r4
+    text: 'Explanation'
+answer:
+  p1: r4
+  p2: r1
+  p3: r3
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'For each, ask what is in doubt and who is asserting it.'
+explanation: |-
+  You can feel that the tea is cold, so the window *explains* it. That nobody has been here is in doubt, and the missing prints are *evidence*. The dam sentence only links two possibilities. The last one tells us what the union argues, without endorsing it.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"The dinosaurs died out because an asteroid struck the Earth." A museum guide says this to a group of visitors. What is it most likely to be?'
+options:
+  - id: a
+    text: 'An argument that an asteroid struck the Earth'
+    feedback: 'The strike comes after "because" and no evidence is given for it.'
+  - id: b
+    text: 'An explanation, because the visitors already accept that the dinosaurs died out'
+    feedback: 'Right.'
+  - id: c
+    text: 'An argument that the dinosaurs died out'
+    feedback: 'Nobody in the group doubts that.'
+  - id: d
+    text: 'A conditional claim'
+    feedback: 'There is no "if". Both parts are asserted.'
+answer: b
+hint: 'What do the visitors already believe?'
+explanation: |-
+  The extinction is common ground, so the sentence accounts for it. If the guide went on, "We know this because of a thin layer of iridium in rocks of that age", *that* would be an argument, with the asteroid claim as its conclusion.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"The printer must be out of ink. The pages are coming out blank, and the paper feed is working." Argument or explanation?'
+options:
+  - id: a
+    text: 'An explanation of why the paper feed is working'
+    feedback: 'Nothing here accounts for that.'
+  - id: b
+    text: 'An explanation of why the pages are blank, and not an argument'
+    feedback: 'Low ink *would* explain the blank pages, but the speaker is using the blank pages to support the claim about ink.'
+  - id: c
+    text: 'An argument: blank pages and a working feed are evidence for the claim about ink.'
+    feedback: 'Right. The ink is what''s in doubt.'
+  - id: d
+    text: 'Neither, because no indicator word appears'
+    feedback: '"Must be" often marks a conclusion, and indicators aren''t required anyway.'
+answer: c
+hint: 'Which claim would the listener not already accept?'
+explanation: |-
+  The blank pages can be seen. The ink level can't. The speaker reasons from what is seen to what isn't, so the ink claim is a conclusion. The evidence supports it *because* it would explain the evidence, which is how inference to the best explanation works.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which of these contain an argument given by the writer? Choose all that apply.'
+options:
+  - id: a
+    text: 'The festival lost money because it rained all weekend.'
+  - id: b
+    text: 'The organizer claims the festival will lose money because ticket sales are down.'
+  - id: c
+    text: 'If ticket sales fall by a third, the festival will lose money.'
+  - id: d
+    text: 'Ticket sales are down a third, so the festival will probably lose money.'
+  - id: e
+    text: 'The well can''t be dry. We drew two buckets from it this morning.'
+answer: [d, e]
+scoring: partial
+hint: 'Look for a writer giving *their own* reasons for something in doubt.'
+explanation: |-
+  The well: two buckets drawn is evidence. Ticket sales down, "so" probably a loss: an argument with an uncertain conclusion. The conditional asserts neither part. The organizer's argument is only reported. The last one, on its natural reading, explains a loss that is already known.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: '"Mosses have no true roots. That is why they stay small: they can''t pull water up very far." What role does "they can''t pull water up very far" play?'
+options:
+  - id: a
+    text: 'An illustration of what a moss is'
+    feedback: 'It isn''t an example.'
+  - id: b
+    text: 'The claim being explained'
+    feedback: 'The claim being explained is that mosses stay small.'
+  - id: c
+    text: 'Part of the explanation of why mosses stay small'
+    feedback: 'Right.'
+  - id: d
+    text: 'A conclusion supported by evidence'
+    feedback: 'No evidence is offered for it. It is used to account for size.'
+answer: c
+hint: '"That is why" points back at a cause.'
+explanation: |-
+  What is explained: mosses stay small. What explains it: no true roots, therefore a poor water supply. The whole passage answers "why?", and the small size of mosses is not in doubt.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: arguments-explanations-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which added context would make "The gate is open because the ranger left early" an **argument** that the gate is open?'
+options:
+  - id: a
+    text: 'The speaker is angry with the ranger.'
+    feedback: 'Mood doesn''t change what is being supported.'
+  - id: b
+    text: 'The listener can''t see the gate and doubts that it is open; the speaker knows the ranger leaves it open when leaving early.'
+    feedback: 'Right: now the ranger''s leaving is evidence for something in doubt.'
+  - id: c
+    text: 'The gate has been open every day this month.'
+    feedback: 'That gives a different reason, but it doesn''t tell us how the sentence is being used.'
+  - id: d
+    text: 'The listener is standing at the open gate and asks what happened.'
+    feedback: 'That makes it an explanation.'
+answer: b
+hint: 'The conclusion of an argument has to be in question.'
+explanation: |-
+  The same words can argue or explain. If the listener already sees the open gate, the ranger's early departure accounts for it. If the state of the gate is unknown and the departure is known, the departure serves as a reason to believe that the gate is open.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  "Seabirds are nesting later than they did in the 1980s. Warmer water moves the fish they eat, and birds don't breed until they are well fed." On the natural reading, what is the first sentence?
+options:
+  - id: a
+    text: 'The conclusion of an argument, proved by the second sentence'
+    feedback: 'The second sentence gives a mechanism, not evidence that nesting is later.'
+  - id: b
+    text: 'A conditional'
+    feedback: 'It asserts something outright.'
+  - id: c
+    text: 'A premise supporting a claim about water temperature'
+    feedback: 'The passage doesn''t use the birds to show that the water is warmer.'
+  - id: d
+    text: 'The fact being explained'
+    feedback: 'Right.'
+answer: d
+hint: 'Does the second sentence show *that* they nest later, or *why*?'
+explanation: |-
+  Evidence *that* birds nest later would be dates from nesting records. The second sentence offers a cause: fish move, birds feed later, birds breed later. So the first sentence is the thing explained. If the writer were unsure whether the birds do nest later, we would expect records, not a mechanism.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: "If the reactor overheats, the rods drop automatically" is an argument whose conclusion is that the rods drop automatically.'
+answer: false
+hint: 'Does the speaker say that the rods will drop?'
+explanation: |-
+  False. It is one conditional claim. The speaker asserts only a link between overheating and dropping, and commits to neither one happening. To make an argument, add a premise such as "the reactor is overheating" and draw the conclusion "the rods are dropping".
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  "Why are there so many wasps this year? The winter was mild, and a mild winter lets more queens survive. We should check the eaves before we paint." How is this passage put together?
+options:
+  - id: a
+    text: 'It is only an explanation.'
+    feedback: 'The last sentence recommends something, on the strength of what came before.'
+  - id: b
+    text: 'It is an argument that the winter was mild.'
+    feedback: 'The mild winter is stated, not supported.'
+  - id: c
+    text: 'It is an argument that there are many wasps.'
+    feedback: 'The question takes the many wasps for granted.'
+  - id: d
+    text: 'An explanation of the many wasps is then used to support advice about checking the eaves.'
+    feedback: 'Right.'
+answer: d
+hint: 'Split it after "survive".'
+explanation: |-
+  The first part explains an accepted fact, the many wasps. The last sentence is a "should" claim supported by what came before: many wasps, so check for nests before painting. Explanations often serve as premises in practical arguments.
+```
+
+:::mcf-end

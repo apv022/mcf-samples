@@ -1,0 +1,14 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  ls-elim: 'x=[3 2;6 9]\[16;47]; disp(x(2))'
+  ls-solve3: 'x=[1 2 1;2 -1 3;3 1 -1]\[8;9;2]; disp(x(3))'
+  ls-digits: '= 100*300*1e-5'
+  ls-work: '= 0.02*10^3'
+  ls-rod: 'n=5;K=2*eye(n)-diag(ones(n-1,1),1)-diag(ones(n-1,1),-1);b=zeros(n,1);b(1)=150;b(n)=30;T=K\b;disp(T(2))'
+  ls-singular: 'assert(rank([1 2;2 4])==1&&rank([1 2 3;2 4 6])==1&&rank([1 2 3;2 4 7])==2&&rank([1 2;2 -4])==2)'
+  ls-backsub: 'x=[2 1 -1;0 4 2;0 0 5]\[3;10;15]; disp(x(1))'
+  ls-backslash: 'A=[2 1 0;1 3 1;0 1 4]; e=0; try, A\[1 2 3]; catch, e=1; end; assert(e==1); assert(isequal(size(A\[1 2 3]''),[3 1]))'

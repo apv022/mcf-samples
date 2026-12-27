@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Torque on a current loop seen from the side</title>
+<desc id="d">Current comes out of the page on one side of the loop and goes in on the other. The two forces turn the loop so that its magnetic moment lines up with the field.</desc>
+<rect width="480" height="250" fill="#ffffff"/>
+<line x1="20.0" y1="22.0" x2="453.4" y2="22.0" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="460.0,22.0 450.2,27.0 450.2,17.0" fill="#1e7d4f"/>
+<line x1="20.0" y1="228.0" x2="453.4" y2="228.0" stroke="#1e7d4f" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="460.0,228.0 450.2,233.0 450.2,223.0" fill="#1e7d4f"/>
+<text x="446.0" y="48.0" font-size="19" fill="#1e7d4f" text-anchor="middle" font-weight="700">B</text>
+<line x1="185.3" y1="61.1" x2="274.7" y2="188.9" stroke="#1a1a2e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="185.3" cy="61.1" r="12.0" fill="#fff" stroke="#1a1a2e" stroke-width="2.2"/>
+<circle cx="185.3" cy="61.1" r="3.0" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="274.7" cy="188.9" r="12.0" fill="#fff" stroke="#1a1a2e" stroke-width="2.2"/>
+<line x1="267.5" y1="181.7" x2="281.9" y2="196.1" stroke="#1a1a2e" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="267.5" y1="196.1" x2="281.9" y2="181.7" stroke="#1a1a2e" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="230.0" y1="125.0" x2="296.7" y2="78.3" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="302.1,74.5 296.9,84.2 291.2,76.1" fill="#c0392b"/>
+<text x="311.9" y="60.6" font-size="20" fill="#c0392b" text-anchor="middle" font-weight="700">μ</text>
+<line x1="230.0" y1="125.0" x2="340.0" y2="125.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+<polyline points="274.0,125.0 274.0,124.3 274.0,123.7 274.0,123.0 273.9,122.3 273.9,121.6 273.8,121.0 273.7,120.3 273.7,119.6 273.6,119.0 273.5,118.3 273.4,117.6 273.3,117.0 273.1,116.3 273.0,115.7 272.9,115.0 272.7,114.4 272.5,113.7 272.3,113.1 272.2,112.4 272.0,111.8 271.8,111.1 271.5,110.5 271.3,109.9 271.1,109.2 270.8,108.6 270.6,108.0 270.3,107.4 270.0,106.8 269.8,106.1 269.5,105.5 269.2,104.9 268.8,104.3 268.5,103.8 268.2,103.2 267.9,102.6 267.5,102.0 267.2,101.4 266.8,100.9 266.4,100.3 266.0,99.8" fill="none" stroke="#1a1a2e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="288.0" y="117.0" font-size="18" fill="#1a1a2e" text-anchor="middle">θ</text>
+<line x1="185.3" y1="47.1" x2="185.3" y2="23.7" stroke="#1f5fbf" stroke-width="3" stroke-linecap="round"/>
+<polygon points="185.3,17.1 190.3,26.9 180.3,26.9" fill="#1f5fbf"/>
+<text x="167.3" y="37.1" font-size="18" fill="#1f5fbf" text-anchor="middle">F</text>
+<line x1="274.7" y1="202.9" x2="274.7" y2="224.3" stroke="#1f5fbf" stroke-width="3" stroke-linecap="round"/>
+<polygon points="274.7,230.9 269.7,221.1 279.7,221.1" fill="#1f5fbf"/>
+<text x="292.7" y="224.9" font-size="18" fill="#1f5fbf" text-anchor="middle">F</text>
+</svg>

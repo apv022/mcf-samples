@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Apparent depth</title>
+<desc id="d">Rays from a coin under water bend away from the normal at the surface, so the coin appears shallower than it is.</desc>
+<rect width="480" height="320" fill="#ffffff"/>
+<rect x="30.0" y="120.0" width="420.0" height="180.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<ellipse cx="150.0" cy="290.0" rx="16.0" ry="4.0" fill="#a85500" stroke="#1a1a2e" stroke-width="2"/>
+<polyline points="150.0,287.0 220.0,120.0 278.7,20.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="188.5,195.1 189.2,205.1 180.9,201.6" fill="#c0392b"/>
+<polygon points="252.3,65.0 251.7,75.0 243.9,70.4" fill="#c0392b"/>
+<line x1="220.0" y1="120.0" x2="147.9" y2="242.7" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polyline points="150.0,287.0 234.0,120.0 306.9,20.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="196.2,195.1 196.3,205.1 188.1,201.1" fill="#c0392b"/>
+<polygon points="274.1,65.0 272.5,74.9 265.2,69.5" fill="#c0392b"/>
+<line x1="234.0" y1="120.0" x2="144.5" y2="242.7" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<ellipse cx="142.5" cy="242.7" rx="14.0" ry="4.0" fill="#fff" stroke="#1a1a2e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="60.0" y="105.0" font-size="17" fill="#1a1a2e" text-anchor="middle">air</text>
+<text x="400.0" y="150.0" font-size="17" fill="#1a1a2e" text-anchor="middle">water</text>
+<text x="196.0" y="296.0" font-size="16" fill="#1a1a2e" text-anchor="start">coin</text>
+<text x="60.0" y="232.0" font-size="16" fill="#1a1a2e" text-anchor="middle">apparent</text>
+<text x="60.0" y="252.0" font-size="16" fill="#1a1a2e" text-anchor="middle">position</text>
+</svg>

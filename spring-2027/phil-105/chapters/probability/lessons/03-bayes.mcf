@@ -1,0 +1,297 @@
+---
+id: bayes-updating
+title: 'Updating beliefs with Bayes'' rule'
+description: 'Bayes'' rule in words, in symbols and in odds form; likelihood ratios as a measure of the strength of evidence; and updating in steps.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: use-bayes
+    statement: 'Compute a posterior probability with Bayes'' rule and with odds.'
+  - id: weigh-evidence
+    statement: 'Say when an observation is evidence for a hypothesis, and how strong, using a likelihood ratio.'
+completion:
+  all:
+    - activity: bayes-updating-notes
+      requirement: viewed
+    - activity: bayes-updating-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: bayes-updating-notes
+title: 'How far should this move me?'
+:::
+
+# When is something evidence?
+
+Your friend is late. You wonder whether she forgot. Is her lateness evidence that she forgot?
+
+Yes, but how strong depends on a question that people rarely ask: *how likely would she be to be late if she had **not** forgotten?* If she's always late, being late tells you next to nothing. If she's never late, it tells you a lot.
+
+> **E is evidence for H** when E is more likely if H is true than if H is false.
+
+The strength is measured by the **likelihood ratio**:
+
+$$
+LR = \frac{P(E\mid H)}{P(E\mid \text{not-}H)}.
+$$
+
+LR greater than 1: E favours H. LR less than 1: E counts against H. LR equal to 1: E is irrelevant, *even if H "explains" it nicely*. Always ask both halves. "It fits my theory" is only the top of the fraction.
+
+## Bayes' rule
+
+You start with a **prior** $P(H)$, how likely H was before the evidence. You want the **posterior** $P(H\mid E)$.
+
+$$
+P(H\mid E) = \frac{P(E\mid H)\,P(H)}{P(E\mid H)\,P(H)+P(E\mid \text{not-}H)\,P(\text{not-}H)}.
+$$
+
+This is the frequency tree in symbols. The top is the "true positives". The bottom is *all* the positives.
+
+A picture helps. Say 20% of your mail is spam, and "prize" occurs in 80% of the spam and 10% of the rest.
+
+![A unit square with a left strip 20 percent wide for spam, shaded to 80 percent of its height, area 0.16, and a right part 80 percent wide for other mail, shaded to 10 percent, area 0.08](asset:bayes-square)
+
+The shaded area is all the mail with "prize". The spam's part of it is $0.16/(0.16+0.08) = 2/3$. So the word raises the chance of spam from 20% to 67%.
+
+## The odds form
+
+For quick work, use **odds**: $\text{odds}(H) = P(H)/P(\text{not-}H)$. A probability of 0.2 is odds of $0.2/0.8 = 1/4$, "1 to 4". Then Bayes' rule becomes
+
+$$
+\text{posterior odds} = \text{prior odds}\times LR.
+$$
+
+For the spam: prior odds $1/4$, $LR = 0.80/0.10 = 8$, so the posterior odds are $8/4 = 2$, "2 to 1". To get back to a probability, $\dfrac{\text{odds}}{1+\text{odds}} = \dfrac23$. The same as before.
+
+This form shows two separate things: *what you believed before* and *what the evidence is worth*. People with different priors can agree entirely on the LR.
+
+**Several pieces of evidence**: multiply the LRs one after another, provided that the pieces are independent *given H and given not-H*. Two witnesses who talked it over beforehand don't count twice.
+
+## What this teaches, even without numbers
+
+- **Extraordinary claims need extraordinary evidence.** A tiny prior needs a huge LR.
+- **Don't jump, and don't refuse to move.** Move by as much as the evidence is worth.
+- **Absence of evidence.** If H would very likely produce E, then *not* seeing E counts against H, with $LR = \dfrac{1-P(E\mid H)}{1-P(E\mid\text{not-}H)}$.
+- **Evidence and its opposite can't both support H.** If finding E would raise your confidence, then not finding it must lower it. A "theory" that is confirmed whatever happens isn't being tested.
+- **A prior of 0 or 1 can never change.** Keep those numbers for logical certainties.
+
+## Worked example 1
+
+> You think that there's a 30% chance that a noise in the attic is mice. You put flour on the floor. If there are mice, there's a 60% chance of tracks by morning. If not, a 5% chance of marks that look like tracks. In the morning there are tracks. What now?
+
+**Plan.** Odds form.
+
+**Solve.** Prior odds: $0.3/0.7 = 3/7$. $LR = 0.60/0.05 = 12$. Posterior odds: $36/7\approx 5.14$. Probability: $36/43\approx 0.84$.
+
+**Check with the tree.** Of 1000 such houses, 300 have mice, and 180 of these show tracks. 700 have none, and 35 show marks. $180/215\approx 0.84$. The same.
+
+## Worked example 2
+
+> Now suppose that there had been **no** tracks. And then none on a second night. (Take the nights to be independent, given mice or no mice.)
+
+**Plan.** The LR for no tracks, used twice.
+
+**Solve.** $LR = 0.40/0.95\approx 0.421$. After one night: $\tfrac37\times 0.421\approx 0.180$, a probability of $0.180/1.180\approx 0.15$. After two: $0.180\times0.421\approx 0.076$, a probability of about $0.07$.
+
+**Check.** The chance fell from 30% to 15% to 7%. One quiet night is weak evidence, because mice leave no tracks 40% of the time. A run of quiet nights adds up. "Absence of evidence" is now a number.
+
+## Where do priors come from?
+
+Use a base rate if there is one. If not, make an honest estimate and see how much the answer changes when you vary it. Starting from different priors, reasonable people who see enough shared evidence usually end up close together. The rule can't tell you where to start. It tells you how to move.
+
+## Common mistakes
+
+- Asking only how well H explains E.
+- Multiplying a *probability* by LR. Convert to odds first.
+- Counting the same evidence twice.
+
+## Recap
+
+Evidence is what is more likely if H than if not-H. Posterior odds = prior odds × LR. Rare things need strong evidence. If finding it would persuade you, not finding it should worry you.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bayes-updating-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A probability of 0.75 corresponds to odds of how many to 1?'
+answer: 3
+tolerance:
+  absolute: 0.001
+hint: 'Divide by the probability of the opposite.'
+explanation: '$0.75/0.25 = 3$, so 3 to 1. Check by going back: $3/(1+3) = 0.75$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  You think that there's a 10% chance that a package was lost. The tracking page shows no update for five days. That happens with 70% of lost packages and 7% of packages that aren't lost. What is the probability now that it was lost? Give two decimal places.
+answer: 0.53
+tolerance:
+  absolute: 0.005
+hint: 'Prior odds 1 to 9. What is the LR?'
+explanation: |-
+  $LR = 0.70/0.07 = 10$. The odds are $\tfrac19\times10 = \tfrac{10}{9}$, so the probability is $\tfrac{10}{19}\approx 0.53$. Check with 1000 packages: 100 lost, 70 of them silent; 900 fine, 63 of them silent; $70/133\approx0.53$.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  "My theory is that he's angry with me. He didn't say hello this morning, which is just what you'd expect if he were angry." In fact he says hello on about one morning in ten, whatever his mood. How strong is this evidence?
+options:
+  - id: a
+    text: 'Strong evidence that he isn''t angry.'
+    feedback: 'The LR isn''t below 1 either.'
+  - id: b
+    text: 'Strong, because the theory predicts it.'
+    feedback: 'So does the opposite of the theory.'
+  - id: c
+    text: 'It proves the theory, because it has been confirmed.'
+    feedback: 'A prediction that comes true either way confirms nothing.'
+  - id: d
+    text: 'Hardly any: silence is about as likely if he isn''t angry.'
+    feedback: 'Right: the LR is close to 1.'
+answer: d
+hint: 'Compare P(silent | angry) with P(silent | not angry).'
+explanation: |-
+  Suppose that he's silent 95% of the time when angry and 90% of the time otherwise. The $LR$ is $0.95/0.90\approx 1.06$, which should hardly move you. That a theory "explains" something is only half of the comparison.
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: |-
+  Your odds that a used car has a hidden fault are 1 to 4. A mechanic's inspection finds a warning sign that is 6 times as likely if there's a fault as if there isn't. What is the probability of a fault now? Give a decimal.
+answer: 0.6
+tolerance:
+  absolute: 0.005
+hint: 'Multiply the odds, then convert.'
+explanation: 'Posterior odds: $\tfrac14\times6 = \tfrac64 = 1.5$. Probability: $1.5/2.5 = 0.6$. It started at $1/5 = 0.2$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: |-
+  A psychic says: "If you feel something, that shows my powers. If you feel nothing, that shows you're blocking them." What is wrong, in terms of evidence? Choose all that apply.
+options:
+  - id: a
+    text: 'An observation and its opposite can''t both raise the probability of the same claim.'
+  - id: b
+    text: 'The claim isn''t being tested, since no result would count against it.'
+  - id: c
+    text: 'There''s nothing wrong, since both results fit the claim.'
+  - id: d
+    text: 'The prior probability of psychic powers must be exactly 0.'
+answer: [a, b]
+scoring: partial
+hint: 'If feeling something is evidence for it, what must feeling nothing be?'
+explanation: |-
+  If E raises the probability of H, then not-E must lower it, because your present confidence is an average of the two. Someone who counts both as support has decided in advance. (A prior of exactly 0 would be a mistake of the same kind on the other side, since nothing could ever change it.)
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: bayes-updating-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  25% of the applicants for a job have used a certain software before. Those who have pass a skills test 90% of the time, and those who haven't pass it 30% of the time. An applicant passes. What is the probability that this person has used the software? Give a decimal.
+answer: 0.5
+tolerance:
+  absolute: 0.005
+hint: 'Prior odds are 1 to 3. What is the LR?'
+explanation: '$LR = 0.90/0.30 = 3$. The odds are $\tfrac13\times3 = 1$, so the probability is $0.5$. With 1000 applicants: $225/(225+225)$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  Two people disagree about whether a coin is biased. One starts at 50%, the other at 5%. They see the same tosses, with a likelihood ratio of 20 in favour of bias. Where do they end up?
+options:
+  - id: a
+    text: 'At about 95% and about 51%, as each multiplies their own starting odds by 20.'
+    feedback: 'Right.'
+  - id: b
+    text: 'At 100% and 100%, since a likelihood ratio of 20 is conclusive.'
+    feedback: 'No finite ratio is conclusive.'
+  - id: c
+    text: 'Both at 95%, since the evidence is the same.'
+    feedback: 'The evidence is the same. The starting points aren''t.'
+  - id: d
+    text: 'At 50% and 5%, since evidence doesn''t change opinions.'
+    feedback: 'It should change both.'
+answer: a
+hint: 'Odds of 1 to 1, and odds of 1 to 19. Multiply each by 20.'
+explanation: |-
+  First: $1\times20 = 20$, probability $20/21\approx 95\%$. Second: $\tfrac1{19}\times 20 = \tfrac{20}{19}$, probability $20/39\approx 51\%$. Another batch of evidence like this would bring them to 99.8% and 95%. Shared evidence draws people together.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: if a hypothesis H makes an observation E very likely, then observing E makes H very likely.'
+answer: false
+hint: '"If I''m a millionaire''s secret twin, I''d be breathing."'
+explanation: |-
+  False. $P(E\mid H)$ may be high while $P(H\mid E)$ stays tiny, either because E is just as likely without H, or because H was very improbable to start with.
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: |-
+  A detector for a rare mineral is 8 times as likely to beep when the mineral is there as when it isn't. Two independent detectors both beep. If the prior odds were 1 to 100, what are the posterior odds in favour, to 1? Give two decimal places.
+answer: 0.64
+tolerance:
+  absolute: 0.005
+hint: 'Multiply by 8 twice.'
+explanation: |-
+  $\tfrac{1}{100}\times8\times8 = 0.64$, so 0.64 to 1. The probability is $0.64/1.64\approx 39\%$. Two beeps took a 1% chance to 39%. If the second detector were a copy that repeats the errors of the first, the second factor of 8 wouldn't be justified.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  You strongly believe that a certain restaurant is good. Three friends whose taste you trust each tell you, separately, that they disliked it. What does Bayesian updating recommend?
+options:
+  - id: a
+    text: 'Ignore the reports, since taste is subjective.'
+    feedback: 'You trust their taste, so their reports are evidence about what *you* would like.'
+  - id: b
+    text: 'Lower your confidence, by an amount that depends on how likely three such reports would be if it were good.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Keep your belief, as it was strong.'
+    feedback: 'A strong prior moves slowly, but it moves.'
+  - id: d
+    text: 'Drop the belief completely, since you''ve been outvoted.'
+    feedback: 'Evidence isn''t a vote. Weigh it.'
+answer: b
+hint: 'Three independent reports from reliable sources...'
+explanation: |-
+  Each report is less likely if the place is good than if it isn't, so each has an LR below 1, and three independent ones multiply. How far you move depends on how sure you were and on how reliable your friends are.
+```
+
+:::mcf-end

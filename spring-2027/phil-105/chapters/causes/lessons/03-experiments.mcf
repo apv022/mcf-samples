@@ -1,0 +1,368 @@
+---
+id: designing-experiments
+title: 'Designing experiments'
+description: 'Control, randomization, blinding and sample size, what statistical significance does and does not mean, and how to criticize a study you read about.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: design-experiment
+    statement: 'Design a simple controlled, randomized and blinded experiment for a causal question.'
+  - id: interpret-p
+    statement: 'Say what a p-value means, and explain the problem of multiple comparisons.'
+  - id: critique-study
+    statement: 'Identify the main weakness of a described study and propose a repair.'
+completion:
+  all:
+    - activity: designing-experiments-notes
+      requirement: viewed
+    - activity: designing-experiments-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: designing-experiments-notes
+title: 'Making a fair test'
+:::
+
+# Does the focus drink work?
+
+A company gives its new "focus drink" to 40 students before a test. They average 74. The class average last week was 70. The company celebrates.
+
+By now you can list the trouble: this test may have been easier (no control), the forty may have been keen (selection), they *expected* to do well (placebo), and four points may be luck (chance). A good experiment isn't one with expensive equipment. It is one **set up so that each rival explanation has already been dealt with**.
+
+## The parts
+
+**A control group.** The comparison that shows what would have happened anyway. It should be treated in the same way in every respect but one.
+
+**Random assignment.** Chance decides who gets the treatment. Then keenness, age, sleep, *and the things you haven't thought of* are spread evenly on average. Nothing else can promise that. (Don't confuse random **assignment**, which supports conclusions about *cause*, with random **sampling**, which supports conclusions about a *population*. Many good trials have the first and not the second.)
+
+**Placebo and blinding.** People often feel better, or try harder, because they think they've been treated. So give the control group something that seems the same. In a **single-blind** study the participants don't know which group they're in. In a **double-blind** study the people who deal with them and measure the outcome don't know either, since a hopeful experimenter can nudge results without meaning to.
+
+**A clear outcome, chosen in advance.** Decide what you'll measure and how you'll compare *before* seeing the data.
+
+**Enough participants.** Small groups differ by luck. Bigger ones average the luck away.
+
+![Flow chart: volunteers are randomly assigned to treatment or control, the outcome is measured by a blinded rater in each group, and the groups are compared](asset:experiment-flow)
+
+### When you can't experiment
+
+You can't randomly assign people to smoke for thirty years. **Observational studies** compare people as they are. A **prospective** (cohort) study picks groups now and follows them. A **retrospective** (case-control) study starts from people who have the effect and looks back. They can be excellent, but rivals must be ruled out by argument and measurement, one at a time, instead of by design.
+
+## Was it luck?
+
+Say that a friend claims to be able to tell tap water from bottled by taste. You pour six cups in random order, three of each, and tell her that there are three of each. She sorts all six correctly.
+
+Might she be guessing? There are $\binom{6}{3} = 20$ ways to choose which three cups are "bottled", and just one is right. A pure guesser gets it with probability $1/20 = 0.05$.
+
+That number is a **p-value**: *the probability of a result at least this striking if there were really no effect* (the **null hypothesis**). When it falls below a line fixed in advance, often 0.05, the result is called **statistically significant**.
+
+**What a p-value isn't.**
+
+- Not the probability that the null hypothesis is true. $p=0.05$ does *not* mean "95% sure that she can taste the difference". For that you need to know how likely it was beforehand, as the next chapter explains.
+- Not a measure of size. With a huge sample, a trivial difference is "significant". "Significant" here means *detectable*, not *important*.
+- And a result that is *not* significant doesn't show that there's no effect. The study may have been too small to detect it.
+
+## Many tries
+
+If nothing at all is going on, each test at the 0.05 level still has a 5% chance of a false alarm. Run 20 independent tests, and the chance of *at least one* is
+
+$$
+1-0.95^{20}\approx 0.64.
+$$
+
+So a researcher who measures twenty outcomes and reports the one that "worked" has probably found luck. This is the **multiple comparisons** problem. Its cousin is **publication bias**: twenty teams test a useless pill, one gets $p<0.05$, and only that one is published.
+
+The remedies are to say in advance what you'll test (*pre-registration*), to report everything that you tested, and above all **replication**: do it again with new people.
+
+## Worked example 1
+
+> Design a test of the focus drink.
+
+**Plan.** Take the rivals one at a time.
+
+**Solve.** Recruit 200 student volunteers. Use random numbers to put 100 in each group (*selection*). Everyone drinks a cup of the same colour and taste, one version with the active ingredient and one without (*placebo*). The cups are coded, so neither the students nor the staff know which is which until the marks are in (*bias*). Both groups take the same test in the same room at the same time (*difficulty*). In advance, state that the comparison will be the difference in mean mark (*multiple comparisons*), and what difference would be big enough to care about.
+
+**Check.** Go back to each rival. Easier test? The same for both groups. Keener students? Spread by chance. Expectation? Equal. Luck? Reduced by numbers, and measured by a p-value. What remains is *generalizing*: volunteers at one university, one kind of test, one dose.
+
+## Worked example 2
+
+> A study of a memory app compares 60 people who bought it and used it for three months with 60 who bought it and gave up in the first week. The first group scores higher on a memory test. "Using the app improves memory."
+
+**Plan.** Who decided who was in which group?
+
+**Solve.** The participants did, by persisting or giving up. People who stick at something for three months may be more motivated, healthier or less busy, and may have had better memory to begin with. That's a common cause built into the design. There was also no test at the start, so we don't know that anybody *improved*. **Repair**: test everyone first; assign people at random to the app or to some other daily activity of the same length; test again; and count **everyone** in the group they were assigned to, *including those who give up*.
+
+**Check.** Why count the quitters? If you drop them, those left in the app group are the persistent ones, and the bias comes back through the side door.
+
+## Reading about a study
+
+What was compared with what? Who decided on the groups? Did people know? How many were there, and how big was the effect? Was this the only thing they tested? Has anybody repeated it?
+
+## Common mistakes
+
+- "There was no control group, so the drink doesn't work." It's *untested*, not refuted.
+- Demanding a perfect study. Say how the flaw could have produced *this* result.
+- Treating "significant" as "large", or "not significant" as "no effect".
+
+## Recap
+
+Control, randomize, blind, decide in advance, use enough people, repeat. A p-value is the chance of data this striking *if nothing is going on*. Twenty tries make a false alarm likely.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: designing-experiments-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Which feature of a design deals with each rival explanation?'
+premises:
+  - id: p1
+    text: 'The treated people were healthier to begin with.'
+  - id: p2
+    text: 'People felt better because they expected to.'
+  - id: p3
+    text: 'The nurse, who hoped it would work, scored the treated patients generously.'
+  - id: p4
+    text: 'Everybody would have got better in a week anyway.'
+  - id: p5
+    text: 'The researchers tried forty measures and reported the best one.'
+responses:
+  - id: r1
+    text: 'Blinding whoever measures the outcome'
+  - id: r2
+    text: 'A control group'
+  - id: r3
+    text: 'Stating the outcome in advance'
+  - id: r4
+    text: 'Random assignment'
+  - id: r5
+    text: 'Placebo, with participants blinded'
+answer:
+  p1: r4
+  p2: r5
+  p3: r1
+  p4: r2
+  p5: r3
+scoring: partial
+reuse_responses: false
+hint: 'Ask which feature would make the rival affect *both* groups equally, or not at all.'
+explanation: |-
+  Randomization balances existing differences. A placebo balances expectation. A blinded rater can't favour a group. A control group shows what happens without treatment. An outcome fixed in advance can't be chosen for being lucky.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  A friend claims that she can tell two brands of cola apart. You give her eight cups in random order, four of each, and she is told that there are four of each. What is the probability that a pure guesser sorts all eight correctly? Give three decimal places.
+answer: 0.014
+tolerance:
+  absolute: 0.0006
+hint: 'In how many ways can you choose four cups out of eight?'
+explanation: |-
+  $\binom{8}{4} = 70$, and one of these is right, so the probability is $1/70\approx 0.0143$. With eight cups a perfect score is much harder to get by luck than with six ($1/20$).
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: |-
+  A lab tests 10 useless supplements, one independent test each, at the 0.05 level. What is the probability of at least one "significant" result? Give two decimal places.
+answer: 0.40
+tolerance:
+  absolute: 0.005
+hint: 'Find the probability that none of them comes out significant.'
+explanation: |-
+  Each test avoids a false alarm with probability 0.95. All ten do so with probability $0.95^{10}\approx 0.599$. So at least one false alarm has probability $1-0.599\approx 0.40$.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A trial reports $p = 0.03$ for a difference between a drug and a placebo. What does this mean?'
+options:
+  - id: a
+    text: 'If the drug made no difference, a gap at least this large would turn up in about 3% of such trials.'
+    feedback: 'Right.'
+  - id: b
+    text: 'There is a 3% probability that the drug has no effect.'
+    feedback: 'This turns the condition around. It gives the probability of the hypothesis, not of the data.'
+  - id: c
+    text: 'The drug helps 3% of patients.'
+    feedback: 'A p-value isn''t an effect size.'
+  - id: d
+    text: 'There is a 97% probability that the result will be repeated.'
+    feedback: 'It doesn''t say anything like this.'
+answer: a
+hint: 'The p-value *assumes* something. What?'
+explanation: |-
+  It is worked out on the supposition that nothing is going on, and asks how surprising the data are under it. It is P(data this striking, given no effect), not P(no effect, given the data). The two can be very different, as you'll see with Bayes.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  To test whether music helps plants grow, a student puts ten plants in a sunny room with music and ten in a basement without. The first ten grow taller. What is the best repair?
+options:
+  - id: a
+    text: 'Play louder music.'
+    feedback: 'It doesn''t remove the difference in light.'
+  - id: b
+    text: 'Keep all the plants in the same conditions and assign them at random to music or silence.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Measure the plants more precisely.'
+    feedback: 'The measurement isn''t the trouble.'
+  - id: d
+    text: 'Use 100 plants in each room.'
+    feedback: 'The rooms would still differ in light. Size doesn''t cure bias.'
+answer: b
+hint: 'What differs between the groups besides the music?'
+explanation: |-
+  Light is confounded with music. Hold it constant (say two similar boxes with the same lamps), let chance decide which plants go where, and swap the boxes halfway through to cancel out any difference between them.
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put the steps of a sound randomized experiment in order.'
+items:
+  - id: a
+    text: 'Recruit the participants.'
+  - id: b
+    text: 'Compare the groups as they were assigned, and report the result whatever it is.'
+  - id: c
+    text: 'Treat the groups alike apart from the one factor, with everyone blinded.'
+  - id: d
+    text: 'State the hypothesis and the outcome that will be compared.'
+  - id: e
+    text: 'Measure the outcome in the same way for everyone.'
+  - id: f
+    text: 'Assign each one to treatment or control by chance.'
+answer: [d, a, f, c, e, b]
+scoring: partial
+hint: 'What has to be fixed before anybody sees any data?'
+explanation: |-
+  The hypothesis and the outcome come first, so that they can't be fitted to the results. Assignment comes after recruiting, so that nobody can decide to join because of the group they'd be in. Comparison is by *assigned* group, quitters included.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: designing-experiments-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'A study of 50 000 people finds that a diet leads to an average weight loss of 0.1 kg more than no diet, with $p<0.001$. What is the best summary?'
+options:
+  - id: a
+    text: 'The effect is probably due to chance, since it is so small.'
+    feedback: 'Chance is just what the small p-value counts against.'
+  - id: b
+    text: 'The effect is very probably real and too small to matter to most people.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The study was too small.'
+    feedback: 'It was enormous, which is why it could detect 0.1 kg.'
+  - id: d
+    text: 'The effect is large, since the p-value is tiny.'
+    feedback: 'The p-value reflects the size of the sample as well as that of the effect.'
+answer: b
+hint: 'Separate "is it there?" from "how big is it?".'
+explanation: |-
+  Statistical significance is about whether an effect can be told apart from luck. Practical importance is about its size. Huge samples can detect effects that nobody would notice.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Patients in a trial choose whether they want surgery or physiotherapy. After a year, the surgery group is doing better. What is the main weakness?'
+options:
+  - id: a
+    text: 'Surgery can''t be compared with physiotherapy.'
+    feedback: 'It can, and it often is.'
+  - id: b
+    text: 'The groups may have differed from the start, since patients chose for themselves.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The researchers used two treatments and not one.'
+    feedback: 'Comparing two treatments is fine.'
+  - id: d
+    text: 'A year is too short.'
+    feedback: 'Perhaps, but it wouldn''t account for a difference between the groups.'
+answer: b
+hint: 'Who decided who got what?'
+explanation: |-
+  Fitter patients, or those with a problem that surgery fixes easily, might have chosen surgery. Assigning willing patients at random would balance such differences. (Blinding is hard here, since people know whether they've had surgery. The person rating their progress can be blinded, though.)
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'Which statements are correct? Choose all that apply.'
+options:
+  - id: a
+    text: 'A study with a non-significant result may simply have been too small.'
+  - id: b
+    text: 'A double-blind study needs no control group.'
+  - id: c
+    text: 'Random assignment tends to balance even the factors that nobody has thought of.'
+  - id: d
+    text: 'Random sampling from the population is needed before any causal conclusion can be drawn.'
+answer: [a, c]
+scoring: partial
+hint: 'Keep random *assignment* and random *sampling* apart.'
+explanation: |-
+  Chance doesn't need to know what it is balancing. A small study can miss a real effect. A causal conclusion about the participants needs random assignment, not random sampling. And blinding is about not knowing *which group* you're in, so there must be at least two.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  Of 100 small studies of a useless treatment, about how many will be "significant" at the 0.05 level, and what will the journals look like if they print only significant results?
+options:
+  - id: a
+    text: 'About 5, and every printed study will say that the treatment works.'
+    feedback: 'Right.'
+  - id: b
+    text: 'About 95, and every one will be printed.'
+    feedback: 'This reverses the 5% and the 95%.'
+  - id: c
+    text: 'None, since the treatment is useless.'
+    feedback: 'At the 0.05 level, about 1 in 20 is a false alarm.'
+  - id: d
+    text: 'About 5, and the journals will show that it doesn''t work.'
+    feedback: 'The other 95 aren''t printed.'
+answer: a
+hint: '5% of 100. Then ask which ones get seen.'
+explanation: |-
+  $0.05\times 100 = 5$ false alarms are expected. If the other 95 stay in a drawer, a reader sees five studies in favour and none against. That's why registers of *all* the trials that were started are so valuable.
+```
+
+```mcf-question
+id: c5
+type: open_response
+prompt: |-
+  A company says: "In our 30-day challenge, people who drank our tea every day lost an average of 2 kg!" Describe in a few sentences an experiment that would test whether **the tea** causes weight loss. Say who is compared with whom, how people get into the groups, what is kept hidden from whom, and what is measured.
+minimum_words: 50
+hint: 'People who join a "30-day challenge" are probably also doing other things.'
+explanation: |-
+  A good design: *Recruit 200 people who want to lose weight. Weigh them. Assign each at random to drink the tea daily or to drink a similar-tasting tea without the special ingredients. Label the packets with codes, so that neither the participants nor the people weighing them know who has which. Give both groups the same advice about food and exercise. After 30 days weigh everyone, including people who stopped drinking it, and compare the average change in the two groups. Decide this comparison in advance.* Points to look for: a comparison group who also join a "challenge"; random assignment; blinding of drinkers *and* weighers; a weight at the start; quitters counted.
+```
+
+:::mcf-end

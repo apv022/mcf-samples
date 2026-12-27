@@ -1,0 +1,14 @@
+samples:
+- []
+- []
+- - noout
+questions:
+  sp-freq: '= (111-1)*8192/2048'
+  sp-resolution: = 1/((29.6-29.2)/2)
+  sp-amplitude: '= 2*260/400'
+  sp-dft-hand: 'X=fft([2 1 0 1]);disp(real(X(3)))'
+  sp-mirror: 'x=sin(2*pi*80*(0:999)/1000);X=abs(fft(x)); assert(abs(X(81)-X(921))<1e-6&&X(81)>400)'
+  sp-notch: 'M=2000/50; y=filter(ones(1,M)/M,1,sin(2*pi*50*(0:999)/2000)); assert(max(abs(y(M:end)))<1e-12); disp(M)'
+  sp-index: '[~,k]=max(abs(fft(sin(2*pi*60*(0:999)/500)))(1:500));disp(k)'
+  sp-dc: = 750/250
+  sp-leak: 'x=sin(2*pi*10.5*(0:999)/1000);A=2*abs(fft(x))/1000; assert(abs(A(11)-0.64)<0.05&&abs(A(12)-0.64)<0.05)'

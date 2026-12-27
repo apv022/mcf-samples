@@ -1,0 +1,316 @@
+---
+id: bits-modulation
+title: From bits to signals
+description: 'Text to bits, symbols and pulses, on-off keying and BPSK, energy, and data rate.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+completion:
+  all:
+  - activity: bits-modulation-notes
+    requirement: viewed
+  - activity: bits-modulation-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: bits-modulation-notes
+title: Sending a message with a wave
+:::
+
+# From bits to signals
+
+Your phone sends a photo as a radio wave. The photo is numbers, the numbers are bits, and the wave has an amplitude, a frequency and a phase that can be changed. **Modulation** is the rule that turns bits into wave shapes. In this chapter we build a complete digital link in MATLAB: transmitter, noisy channel, receiver. You will see every part work, and fail.
+
+## The chain
+
+text → bits → symbols → waveform → **channel (adds noise)** → waveform → decisions → bits → text
+
+Because the first half can be inverted, the first test of any link simulation is: *without noise the received message must equal the sent one.*
+
+## Text to bits
+
+A character has a code from 0 to 127 (ASCII), which is 7 or 8 bits. `dec2bin(c,8)` gives the binary digits as text; subtracting `'0'` turns them into numbers.
+
+```matlab
+msg = 'Hi';
+B = dec2bin(double(msg), 8) - '0'     % one row per character
+bits = reshape(B', 1, []);
+fprintf('%d', bits), fprintf('\n')
+```
+```text
+B = 0 1 0 0 1 0 0 0 0 1 1 0 1 0 0 1
+0100100001101001
+```
+
+Notice `B'`: `reshape` reads columns, and we want row after row. The way back: `reshape(bits,8,[])'` and `char(bin2dec(char(M+'0')))'`.
+
+## Symbols and pulses
+
+Give each bit a number that is easy to transmit:
+
+- **On-off keying (OOK):** 0 → 0, 1 → $A$. Simple, used in remote controls and optical fibre.
+- **BPSK** (binary phase shift keying): 0 → $-A$, 1 → $+A$, or in one formula $s=A(2b-1)$.
+
+Each symbol is held for $N_s$ samples. `repelem(s,Ns)` does it (Octave has it too), or `kron(s, ones(1,Ns))`.
+
+On a radio link the symbols multiply a **carrier** $\cos(2\pi f_ct)$. For BPSK, a minus sign flips the wave, a change of phase by 180°; hence the name.
+
+![Bits 1 0 1 1 0 as a stepped baseband signal of plus and minus one, and below it the BPSK carrier, whose phase flips whenever the bit changes.](asset:fig-bpsk)
+
+```matlab
+bits = [1 0 1 1 0];
+Ns = 8;                         % samples per bit
+s = 2*bits - 1;
+base = kron(s, ones(1,Ns));
+n = 0:numel(base)-1;
+tx = base.*cos(2*pi*2*n/Ns);    % 2 carrier periods per bit
+fprintf('%d samples, first of each bit:', numel(tx)), fprintf(' %+d', tx(1:Ns:end)), fprintf('\n')
+```
+```text
+40 samples, first of each bit: +1 -1 +1 +1 -1
+```
+
+## The receiver: multiply and add
+
+To detect a bit, the receiver compares the received wave with its own copy of the carrier: multiply and add over one bit period.
+$$z=\sum_{n\in\text{bit}}r[n]\cos(2\pi f_cn/F_s),\qquad\hat b=\begin{cases}1&z>0\\0&z\le0\end{cases}$$
+This is a **correlation receiver**, the same idea as one line of a DFT. Without noise $z=\pm\frac{N_s}2$, because the mean of $\cos^2$ is $\frac12$. Noise is random and mostly averages out in the sum.
+
+For the simple baseband signal without a carrier it is even easier: add the samples of each bit and look at the sign.
+
+```matlab
+r = tx;                                        % no noise yet
+z = sum(reshape(r.*cos(2*pi*2*n/Ns), Ns, []), 1)
+rxbits = z > 0;
+fprintf('errors: %d\n', sum(rxbits ~= bits))
+```
+```text
+z = 4 -4 4 4 -4
+errors: 0
+```
+
+The trick with `reshape(...,Ns,[])` puts each bit in one column, and `sum(...,1)` then adds within the bits. No loop.
+
+## Rates
+
+If a symbol lasts $T_s$, the **symbol rate** is $R_s=\frac1{T_s}$ (baud). If each symbol can take $M$ different values, it carries $\log_2M$ bits:
+$$R_b=R_s\log_2M .$$
+QPSK uses 4 phases (2 bits per symbol), 16-QAM uses 16 combinations of amplitude and phase (4 bits). More values per symbol give more bits per second in the same bandwidth, but the values lie closer together, and noise confuses them more easily.
+
+## Worked example 1: transmission time
+
+*State.* A 640×480 grey image (8 bits per pixel) is sent with 16-QAM at 250 000 symbols per second. A fifth of the bits are extra bits for error correction. How long does it take?
+
+*Plan.* Useful bits, then total bits, divided by the bit rate.
+
+*Solve.* Useful: $640\cdot480\cdot8=2.4576\times10^6$ bits. If a fifth of the transmitted bits are extra, only 80% carry data: $\frac{2.4576\times10^6}{0.8}=3.072\times10^6$ bits. $R_b=250\,000\cdot4=10^6$ bit/s. The time is 3.07 s.
+
+*Check.* The common mistake is to add 20% to the useful bits: 2.95 s. "A fifth of the transmitted bits" refers to the total.
+
+## Worked example 2: a whole message
+
+*State.* Send the text `ENSC` by BPSK without noise and recover it.
+
+*Plan.* The complete chain in ten lines; compare the texts.
+
+*Solve.*
+
+```matlab
+msg = 'ENSC';  Ns = 16;
+bits = reshape((dec2bin(double(msg), 8) - '0')', 1, []);
+tx = kron(2*bits - 1, ones(1,Ns));
+r = tx;
+rx = sum(reshape(r, Ns, []), 1) > 0;
+out = char(bin2dec(char(reshape(rx, 8, [])' + '0')))';
+fprintf('%s: %d bits, %d samples, match %d\n', out, numel(bits), numel(tx), strcmp(msg,out))
+```
+```text
+ENSC: 32 bits, 512 samples, match 1
+```
+
+*Check.* 4 characters × 8 bits × 16 samples = 512. The text matches. Only now is it worth adding noise.
+
+## Common mistakes and how to spot them
+
+- **`reshape(B,1,[])` without the transpose.** The bits are mixed up column by column. The noise-free test fails.
+- **Mixing bits (0/1) and symbols (±1).** Compare bits with bits.
+- **A window that isn't aligned with the bit.** The receiver must know where each bit starts (*synchronization*); here we assume it.
+- **Confusing baud with bit/s.** They are equal only for $M=2$.
+
+## Recap
+
+Characters → 8 bits → symbols → pulses. BPSK: $s=2b-1$. Receiver: multiply by the carrier, add over the bit, compare with 0. $R_b=R_s\log_2M$. First test: no noise, no errors.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bits-modulation-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: bm-ascii
+type: numeric
+prompt: 'The letter `K` has the code 75. How many ones does its 8-bit binary form have?'
+answer: 4
+tolerance:
+  absolute: 0
+hint: '$75=64+8+2+1$.'
+explanation: '$01001011$: four ones.'
+```
+
+```mcf-question
+id: bm-rate
+type: numeric
+prompt: A modem sends 2400 symbols per second with 64 different symbol values. What is the bit rate in bit/s?
+answer: 14400
+unit: bit/s
+tolerance:
+  absolute: 0
+hint: '$\log_264$.'
+explanation: '$2400\cdot6=14\,400=14400$ bit/s.'
+```
+
+```mcf-question
+id: bm-decode
+type: short_answer
+prompt: 'The received correlator outputs for BPSK (0 → −, 1 → +) are `z = [3.1 -0.4 2.2 -5.0 0.7 -1.1 -2.3 0.2]`. Which bits are decided? Write 8 digits without spaces.'
+answer: '10101001'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Only the signs matter.
+explanation: 'Signs: + − + − + − − +, so `10101001`. The values 0.2 and −0.4 are close to 0, and these bits are the least certain.'
+```
+
+```mcf-question
+id: bm-samples
+type: numeric
+prompt: 'How many samples does a BPSK signal for the text `MATLAB 180` have at 8 bits per character and 20 samples per bit?'
+answer: 1600
+tolerance:
+  absolute: 0
+hint: 'Count the characters, including the space.'
+explanation: '10 characters × 8 × 20 = 1600.'
+```
+
+```mcf-question
+id: bm-chain
+type: ordering
+prompt: Order the parts of a digital link from the sender to the receiver.
+items:
+- id: a
+  text: Repeat each symbol and multiply by the carrier
+- id: b
+  text: Add channel noise
+- id: c
+  text: Compare with zero to decide each bit
+- id: d
+  text: Convert the text to bits
+- id: e
+  text: Multiply by the carrier and add over each bit
+- id: f
+  text: Map the bits to symbols ±1
+- id: g
+  text: Group the bits by 8 and convert them to characters
+answer: [d, f, a, b, e, c, g]
+scoring: partial
+hint: 'The receiver undoes the transmitter''s steps in reverse order.'
+explanation: Without the noise step the output must equal the input exactly. This is the first test.
+```
+
+```mcf-question
+id: bm-energy
+type: multiple_choice
+prompt: 'OOK uses the levels 0 and $A$; BPSK uses $-1$ and $+1$. Both should have the same distance between levels. What is $A$, and which scheme needs less average power for equally likely bits?'
+options:
+- id: a
+  text: '$A=1$; OOK needs less'
+  feedback: Then the levels are only 1 apart.
+- id: b
+  text: '$A=2$; both need the same power'
+  feedback: 'OOK: $\frac{0+4}{2}=2$. BPSK: 1.'
+- id: c
+  text: '$A=2$; BPSK needs half the average power (1 against 2)'
+  feedback: Correct.
+- id: d
+  text: '$A=\sqrt2$; both need the same power'
+  feedback: 'Equal power, but a smaller distance.'
+answer: c
+hint: Average the squares of the levels.
+explanation: 'The distance in BPSK is 2, so $A=2$. The mean of the squares is $\frac{0^2+2^2}2=2$ for OOK and 1 for BPSK: an advantage of 3 dB.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: bits-modulation-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: bm-time
+type: numeric
+prompt: 'A 3 MB file ($3\times10^6$ bytes) is sent with QPSK at 500 000 symbols/s without extra bits. How long does it take?'
+answer: 24
+unit: s
+tolerance:
+  absolute: 0.01
+hint: QPSK carries 2 bits per symbol.
+explanation: '$\frac{3\times10^6\cdot8}{10^6}=24$ s.'
+```
+
+```mcf-question
+id: bm-correlate
+type: numeric
+prompt: 'A bit of BPSK has 10 samples per bit and the amplitude 0.5, without a carrier. The receiver adds the samples of the bit. What is the sum for a 0?'
+answer: -5
+tolerance:
+  absolute: 0.0001
+hint: A 0 is sent as the negative level.
+explanation: '$10\cdot(-0.5)=-5$. The sum is $\pm5$, and the decision threshold is 0.'
+```
+
+```mcf-question
+id: bm-reshape
+type: multiple_choice
+prompt: '`B` has one row of 8 bits per character. Which statement gives the bits in the right order as a row?'
+options:
+- id: a
+  text: '`reshape(B'', 1, [])`'
+  feedback: 'Correct: transposing puts each character in a column.'
+- id: b
+  text: '`reshape(B, 1, [])`'
+  feedback: Takes the first bit of all characters first.
+- id: c
+  text: '`B(1,:)`'
+  feedback: Only the first character.
+- id: d
+  text: '`B(:)''`'
+  feedback: The same mistake.
+answer: a
+hint: MATLAB reads arrays down the columns.
+explanation: 'For `B = [1 2 3; 4 5 6]`, `reshape(B'',1,[])` is 1 2 3 4 5 6, while `B(:)''` is 1 4 2 5 3 6.'
+```
+
+```mcf-question
+id: bm-carrier
+type: numeric
+prompt: 'The carrier has 3 periods in the 24 samples of one bit. What is $\sum\cos^2(2\pi\cdot3n/24)$ over the bit?'
+answer: 12
+tolerance:
+  absolute: 0.0001
+hint: 'The mean of $\cos^2$ over whole periods is $\frac12$.'
+explanation: '$24\cdot\frac12=12$. So the correlator output is $\pm12$ for amplitude 1.'
+```
+
+:::mcf-end

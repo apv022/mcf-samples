@@ -1,0 +1,12 @@
+samples: []
+questions:
+  gr-alias: 'f=950;Fs=400;disp(abs(f-Fs*round(f/Fs)))'
+  gr-bin: = 48000/4096
+  gr-filter-trace: prompt
+  gr-design: 'n=0:479; h=sin(2*pi*60*n/480); y=filter(ones(1,8)/8,1,h); assert(max(abs(y(8:end)))<1e-12); z=filter(ones(1,60)/60,1,h); assert(max(abs(z(60:end)))>1e-3)'
+  gr-rmsdb: '= 20*log10(0.2/0.005)'
+  gr-mask-frac: prompt
+  gr-sobel-ramp: '[X,Y]=meshgrid(0:6:60,1:5);W=X(2:4,4:6);disp(sum(sum(W.*[-1 0 1;-2 0 2;-1 0 1])))'
+  gr-iir-steps: 'y=filter(.25,[1 -.75],ones(1,50));disp(find(y>0.9,1))'
+  gr-conv: prompt
+  gr-centroid: '= mean([3 4 3 4 4])'

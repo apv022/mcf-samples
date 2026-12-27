@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Sufficient inside necessary</title>
+<rect width="480" height="300" fill="#ffffff"/>
+<circle cx="240" cy="150" r="138" fill="#fff" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="240" cy="182" r="80" fill="#eef2f8" stroke="#1f4e9c" stroke-width="2.4"/>
+<text x="240" y="52" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Has four sides</text>
+<text x="240" y="78" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(necessary for being a square)</text>
+<text x="240" y="178" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Is a square</text>
+<text x="240" y="202" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(sufficient for</text>
+<text x="240" y="221" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >four sides)</text>
+</svg>

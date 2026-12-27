@@ -1,0 +1,7 @@
+id: communications
+title: Communications
+description: 'Bits, symbols, noise, bit error rate and error-control codes.'
+lessons:
+- lessons/01-modulation.mcf
+- lessons/02-noise-ber.mcf
+- lessons/03-coding.mcf

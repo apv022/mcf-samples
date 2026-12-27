@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 276" width="480" height="276" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Four ways to get a real correlation</title>
+<rect width="480" height="276" fill="#ffffff"/>
+<ellipse cx="54" cy="40" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="54" y="46" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >A</text>
+<ellipse cx="188" cy="40" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="188" y="46" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >B</text>
+<line x1="98" y1="40" x2="131" y2="40" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="143.0,40.0 131.0,34.0 131.0,46.0" fill="#1a1a1a"/>
+<text x="121" y="86" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >A causes B</text>
+<ellipse cx="292" cy="40" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="292" y="46" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >A</text>
+<ellipse cx="426" cy="40" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="426" y="46" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >B</text>
+<line x1="382" y1="40" x2="349" y2="40" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="337.0,40.0 349.0,46.0 349.0,34.0" fill="#1a1a1a"/>
+<text x="360" y="86" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >B causes A</text>
+<ellipse cx="130" cy="138" rx="44" ry="24" fill="#eef2f8" stroke="#1f4e9c" stroke-width="2.2"/><text x="130" y="144" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >C</text>
+<ellipse cx="70" cy="214" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="70" y="220" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >A</text>
+<ellipse cx="190" cy="214" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="190" y="220" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >B</text>
+<line x1="112" y1="161" x2="93.177" y2="181.217" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="85.0,190.0 97.6,185.3 88.8,177.1" fill="#1a1a1a"/>
+<line x1="148" y1="161" x2="166.823" y2="181.217" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="175.0,190.0 171.2,177.1 162.4,185.3" fill="#1a1a1a"/>
+<text x="130" y="262" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >C causes both</text>
+<ellipse cx="300" cy="138" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="300" y="144" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >A</text>
+<ellipse cx="420" cy="138" rx="44" ry="24" fill="#fff" stroke="#1a1a1a" stroke-width="2.2"/><text x="420" y="144" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >B</text>
+<ellipse cx="360" cy="214" rx="52" ry="24" fill="#eef2f8" stroke="#1f4e9c" stroke-width="2.2"/><text x="360" y="220" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Selected</text>
+<line x1="315" y1="161" x2="333.823" y2="181.217" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="342.0,190.0 338.2,177.1 329.4,185.3" fill="#1a1a1a"/>
+<line x1="405" y1="161" x2="386.177" y2="181.217" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="378.0,190.0 390.6,185.3 381.8,177.1" fill="#1a1a1a"/>
+<text x="360" y="262" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >both affect who is counted</text>
+</svg>

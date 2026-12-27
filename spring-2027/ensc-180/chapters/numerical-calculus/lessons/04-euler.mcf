@@ -1,0 +1,329 @@
+---
+id: euler-method
+title: 'Differential equations: Euler''s method and beyond'
+description: 'Initial value problems, Euler steps, error order, stability, and the idea of RK4.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+completion:
+  all:
+  - activity: euler-method-notes
+    requirement: viewed
+  - activity: euler-method-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: euler-method-notes
+title: Stepping through time
+:::
+
+# Differential equations: Euler's method and beyond
+
+A hot part is dropped into oil. How fast its temperature falls depends on its temperature now: $\frac{dT}{dt}=-k(T-T_{oil})$. Equations of this kind, a rule for the *rate* plus a starting value, describe cooling, motors, orbits, populations and circuits. Few have a neat formula as a solution. All of them can be stepped through on a computer.
+
+## The problem
+
+An **initial value problem** is
+$$\frac{dy}{dt}=f(t,y),\qquad y(t_0)=y_0 .$$
+You know the present state and a rule for the slope. You want $y$ at later times.
+
+## Euler's method
+
+For a short time $h$ pretend that the slope is constant:
+$$y_{k+1}=y_k+h\,f(t_k,y_k).$$
+That is "new = old + step × slope", the difference quotient from two lessons ago turned around.
+
+![Exact decaying curve and Euler's method with two step sizes. Each Euler step follows the tangent at its starting point; with the larger step the polygon falls clearly below the curve, with the smaller one it stays closer.](asset:fig-euler)
+
+```matlab
+function [t, y] = euler(f, tspan, y0, h)
+%EULER  Fixed-step Euler method for dy/dt = f(t,y), scalar y.
+N = round((tspan(2) - tspan(1))/h);
+t = tspan(1) + (0:N)*h;
+y = zeros(1, N+1);
+y(1) = y0;
+for k = 1:N
+    y(k+1) = y(k) + h*f(t(k), y(k));
+end
+end
+
+[t, y] = euler(@(t,y) -0.5*y, [0 2], 10, 0.5);
+fprintf('%.4f ', y), fprintf('\n')
+fprintf('exact at t=2: %.4f\n', 10*exp(-1))
+```
+```text
+10.0000 7.5000 5.6250 4.2188 3.1641
+exact at t=2: 3.6788
+```
+
+By hand: each step multiplies by $1-0.5\cdot0.5=0.75$, and $10\cdot0.75^4=3.164$.
+
+## How the error behaves
+
+One step has the **local** error $\frac{h^2}2y''$. To reach a fixed end time you need $\frac Th$ steps, so the **global** error is proportional to $h$: Euler is a **first-order** method. Halve the step and the error halves, at double the work.
+
+```matlab
+for h = [0.1 0.05 0.025]
+    [~, y] = euler(@(t,y) -0.5*y, [0 2], 10, h);
+    fprintf('h=%.3f  error %.4f\n', h, abs(y(end) - 10*exp(-1)))
+end
+```
+```text
+h=0.100  error 0.0939
+h=0.050  error 0.0465
+h=0.025  error 0.0231
+```
+
+One more correct digit takes ten times as many steps. Use this table as a *test of your program*: if the errors don't halve, there is a fault.
+
+## Stability: when a large step explodes
+
+For $y'=-\lambda y$ with $\lambda>0$ each Euler step multiplies by $1-\lambda h$. The true solution decays. The numerical one decays only if
+$$|1-\lambda h|<1\quad\Longleftrightarrow\quad h<\frac2\lambda .$$
+With $\lambda=50$ and $h=0.05$ the factor is $-1.5$: the values alternate in sign and grow without bound. No physics does that. If a simulation explodes, first halve the step.
+
+## Using better slopes
+
+Euler uses the slope at the beginning only. Look ahead, and average:
+
+**Heun's method** (second order): $k_1=f(t_k,y_k)$, $k_2=f(t_k+h,\ y_k+hk_1)$, then $y_{k+1}=y_k+\frac h2(k_1+k_2)$.
+
+**Classical Runge–Kutta, RK4** (fourth order) uses four slopes: one at the start, two in the middle, one at the end:
+$$\begin{aligned}k_1&=f(t_k,y_k)&k_2&=f(t_k+\tfrac h2,\ y_k+\tfrac h2k_1)\\k_3&=f(t_k+\tfrac h2,\ y_k+\tfrac h2k_2)&k_4&=f(t_k+h,\ y_k+hk_3)\end{aligned}$$
+$$y_{k+1}=y_k+\frac h6(k_1+2k_2+2k_3+k_4).$$
+The weights 1, 2, 2, 1 are Simpson's rule in disguise. Four times the work per step buys an error proportional to $h^4$. For $y'=-0.5y$ and one step of $h=0.5$, RK4 gives the factor 0.778809 against the exact $e^{-0.25}=0.778801$. Euler gives 0.75.
+
+## Worked example 1: cooling in oil
+
+*State.* A part at 800 °C is quenched in oil at 60 °C with $k=0.025\ \text{s}^{-1}$. When does it reach 200 °C? Use Euler with $h=0.5$ s and compare with the exact solution.
+
+*Plan.* Loop until the temperature passes 200. Exact: $t=\frac1k\ln\frac{800-60}{200-60}$.
+
+*Solve.*
+
+```matlab
+k = 0.025;  Toil = 60;  h = 0.5;
+T = 800;  t = 0;
+while T > 200
+    T = T + h*(-k*(T - Toil));
+    t = t + h;
+end
+fprintf('Euler: %.1f s, exact: %.2f s\n', t, log(740/140)/k)
+```
+```text
+Euler: 66.5 s, exact: 66.60 s
+```
+
+*Check.* The time is resolved only to 0.5 s, the step. Euler falls a little too fast, since the curve bends upward and the tangent lies below it.
+
+## Worked example 2: a second-order equation as a system
+
+*State.* A mass on a spring: $m\ddot x=-kx$ with $m=0.5$ kg, $k=8$ N/m, $x(0)=0.1$ m, starting from rest. Simulate it.
+
+*Plan.* Turn one second-order equation into **two first-order equations** by naming the velocity: $\dot x=v$ and $\dot v=-\frac kmx$. Euler steps both together. Monitor the energy $E=\frac12mv^2+\frac12kx^2$, which should stay constant.
+
+*Solve.*
+
+```matlab
+m = 0.5;  ks = 8;  h = 0.01;  N = 500;
+x = 0.1;  v = 0;
+E0 = 0.5*m*v^2 + 0.5*ks*x^2;
+for n = 1:N
+    a = -ks/m*x;
+    xnew = x + h*v;
+    v = v + h*a;
+    x = xnew;
+end
+E = 0.5*m*v^2 + 0.5*ks*x^2;
+fprintf('energy grew by a factor %.2f in %g s\n', E/E0, N*h)
+```
+```text
+energy grew by a factor 2.22 in 5 s
+```
+
+*Check.* The energy should not change at all. Euler steps along the tangent of a circular path in the $x$-$v$ plane and always lands outside it. The factor per step is $1+h^2\frac km=1.0016$, and $1.0016^{500}=2.22$. The remedy is not a small step alone. Use a better method: RK4, or `ode45` in the next lesson.
+
+Note `xnew`: both updates must use the *old* values. If you overwrite `x` first and then compute `a` from it, you get a different method. (By luck that one, called semi-implicit Euler, behaves much better for oscillations.)
+
+## Common mistakes and how to spot them
+
+- **`y(k+1) = h*f(...)`** without `y(k) +`. The solution jumps to near zero.
+- **Updating one variable and using the new value in the next line** of a system by accident.
+- **Believing one step size.** Run again with $h/2$ and compare. That is the minimum.
+- **Too large a step** for a fast process. The sign alternates and the values grow.
+
+## Recap
+
+New = old + $h$ × slope. Global error of Euler $\propto h$, of RK4 $\propto h^4$. For $y'=-\lambda y$ Euler needs $h<2/\lambda$. A second-order equation becomes two first-order ones. Check with a halved step and with a conserved quantity.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: euler-method-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: eu-two-steps
+type: numeric
+prompt: 'Use Euler''s method for $y''=2t-y$, $y(0)=3$, $h=0.5$. What is $y(1)$ after two steps?'
+answer: 1.25
+tolerance:
+  absolute: 0.0005
+hint: 'The slope uses the time and value at the *start* of each step.'
+explanation: 'Step 1: slope $0-3=-3$, $y=1.5$. Step 2 at $t=0.5$: slope $1-1.5=-0.5$, $y=1.5-0.25=1.25$.'
+```
+
+```mcf-question
+id: eu-stability
+type: numeric
+prompt: '$y''=-40y$ is solved with Euler''s method. What is the largest step (limit) for which the numerical solution does not grow?'
+answer: 0.05
+tolerance:
+  absolute: 0.0001
+hint: '$|1-40h|\le1$.'
+explanation: '$h=\frac{2}{40}=0.05$. For a sensible, non-oscillating decay stay below $\frac1{40}=0.025$.'
+```
+
+```mcf-question
+id: eu-halving
+type: numeric
+prompt: 'With $h=0.02$ Euler''s error at the end time is 0.30. What step gives an error of about 0.01?'
+answer: 0.00067
+tolerance:
+  relative: 0.02
+hint: 'The error is proportional to $h$.'
+explanation: 'The error must fall by a factor of 30, so $h=0.02/30=0.00067$. That is 30 times the work, a good reason to use a better method.'
+```
+
+```mcf-question
+id: eu-system
+type: multiple_choice
+prompt: 'Which pair of first-order equations is equivalent to $\ddot\theta+0.4\dot\theta+9\sin\theta=0$ with $\omega=\dot\theta$?'
+options:
+- id: a
+  text: '$\dot\theta=\omega$, $\ \dot\omega=-0.4\omega-9\sin\theta$'
+  feedback: Correct.
+- id: b
+  text: '$\dot\omega=\theta$, $\ \dot\theta=-0.4\omega-9\sin\theta$'
+  feedback: The roles are swapped.
+- id: c
+  text: '$\dot\theta=\omega$, $\ \dot\omega=0.4\omega+9\sin\theta$'
+  feedback: Signs lost when moving the terms across.
+- id: d
+  text: '$\dot\theta=-0.4\omega$, $\ \dot\omega=-9\sin\theta$'
+  feedback: 'The first equation must be the definition of $\omega$.'
+answer: a
+hint: Solve for the highest derivative.
+explanation: '$\ddot\theta=\dot\omega=-0.4\dot\theta-9\sin\theta$, and $\dot\theta$ is $\omega$ by definition.'
+```
+
+```mcf-question
+id: eu-heun
+type: numeric
+prompt: 'Do one step of Heun''s method for $y''=-y$, $y(0)=1$, $h=0.2$. What is $y(0.2)$?'
+answer: 0.82
+tolerance:
+  absolute: 0.0005
+hint: '$k_1=-1$; the predicted value is 0.8.'
+explanation: '$k_1=-1$, $k_2=-(1-0.2)=-0.8$, $y=1+0.1(-1.8)=0.82$. Exact: $e^{-0.2}=0.8187$. Euler: 0.8.'
+```
+
+```mcf-question
+id: eu-code-order
+type: ordering
+prompt: 'Order the lines that simulate $\dot v=g-cv$ with Euler''s method and store all values.'
+items:
+- id: a
+  text: '`fprintf(''%.3f m/s\n'', v(end))`'
+- id: b
+  text: '`end`'
+- id: c
+  text: '`    v(k+1) = v(k) + h*a;`'
+- id: d
+  text: '`    a = g - c*v(k);`'
+- id: e
+  text: '`g = 9.81;  c = 0.5;  h = 0.01;  N = 1000;`'
+- id: f
+  text: '`v = zeros(1, N+1);`'
+- id: g
+  text: '`for k = 1:N`'
+answer: [e, f, g, d, c, b, a]
+scoring: partial
+hint: 'Parameters, storage, loop: first the slope and then the step.'
+explanation: 'After 10 s the speed has nearly reached the terminal value $g/c=19.62$ m/s: that is the check.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: euler-method-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: eu-growth
+type: numeric
+prompt: '$y''=0.1y$, $y(0)=200$. What does Euler''s method give for $y(3)$ with $h=1$? Give 1 decimal.'
+answer: 266.2
+tolerance:
+  absolute: 0.05
+hint: The same factor in every step.
+explanation: '$200\cdot1.1^3=266.2$. The exact value is $200e^{0.3}=270.0$. Compound interest once a year is Euler''s method for continuous growth.'
+```
+
+```mcf-question
+id: eu-explode
+type: multiple_choice
+prompt: 'A simulation of a motor''s current gives 0, 40, −20, 70, −65, 137.5, ... The true current rises smoothly to a constant. What do you try first?'
+options:
+- id: a
+  text: A smaller time step
+  feedback: 'Correct: alternating, growing values are the sign of an unstable step.'
+- id: b
+  text: 'More digits, `format long`'
+  feedback: 'The display doesn''t change the calculation.'
+- id: c
+  text: Averaging neighbouring values
+  feedback: Hides the fault.
+- id: d
+  text: A larger time step to finish faster
+  feedback: This makes it worse.
+answer: a
+hint: Look at the signs of the changes.
+explanation: 'The distance from the final value (16) is multiplied by $1-\lambda h=-1.5$ in every step. Reduce $h$ to well under $1/\lambda$.'
+```
+
+```mcf-question
+id: eu-rk4
+type: numeric
+prompt: 'Do one RK4 step for $y''=t$, $y(0)=0$, $h=1$. What is $y(1)$?'
+answer: 0.5
+tolerance:
+  absolute: 0.0001
+hint: 'The slopes depend on $t$ only: 0, 0.5, 0.5, 1.'
+explanation: '$\frac16(0+2\cdot0.5+2\cdot0.5+1)=\frac36=0.5$, the exact value of $\int_0^1t\,dt$. Euler gives 0.'
+```
+
+```mcf-question
+id: eu-coupled
+type: numeric
+prompt: '$\dot x=v$, $\dot v=-4x$, $x(0)=1$, $v(0)=0$. Do **two** Euler steps with $h=0.5$. What is $x(1)$?'
+answer: 0
+tolerance:
+  absolute: 0.0005
+hint: Update both variables from the old values.
+explanation: 'Step 1: $x=1+0.5\cdot0=1$, $v=0+0.5\cdot(-4)=-2$. Step 2: $x=1+0.5\cdot(-2)=0$, $v=-2+0.5\cdot(-4)=-4$. The exact value is $\cos2=-0.416$; the step is too coarse.'
+```
+
+:::mcf-end

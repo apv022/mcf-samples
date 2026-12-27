@@ -1,0 +1,342 @@
+---
+id: limiting-yield
+title: "Equations, limiting reactants and yield"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: limiting
+    statement: "Identify a limiting reactant and calculate product and leftover amounts."
+  - id: yield
+    statement: "Relate theoretical, actual and percent yield, including over several steps."
+completion:
+  all:
+    - activity: limiting-yield-notes
+      requirement: viewed
+    - activity: limiting-yield-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: limiting-yield-notes
+title: "When one reactant runs out"
+:::
+
+# When one reactant runs out
+
+A bakery needs two eggs and 250 g of flour for one cake. With 10 eggs and 1.0 kg of flour it can make four cakes, not five. Flour runs out first, although there is far more *mass* of flour than of eggs. Chemical reactions work the same way, except that they count molecules.
+
+## What a balanced equation says
+
+$$
+\text{N}_2(g) + 3\,\text{H}_2(g) \rightarrow 2\,\text{NH}_3(g)
+$$
+
+The coefficients are ratios of *amounts* (moles, molecules), never of masses. Define the **extent of reaction** $\xi$ as the number of moles of reaction "as written". Then
+
+| | N₂ | H₂ | NH₃ |
+|---|---|---|---|
+| start | $n_1$ | $n_2$ | 0 |
+| change | $-\xi$ | $-3\xi$ | $+2\xi$ |
+| end | $n_1-\xi$ | $n_2-3\xi$ | $2\xi$ |
+
+No amount can become negative, so the reaction stops at the smallest value of $n_i/\nu_i$, where $\nu_i$ is the coefficient. The reactant with the smallest $n_i/\nu_i$ is the **limiting reactant**. Everything else in the problem follows from it.
+
+![Before: three nitrogen molecules and six hydrogen molecules. After: four ammonia molecules and one nitrogen molecule left over](asset:limiting-particles)
+
+In the picture $3/1 = 3$ for N₂ and $6/3 = 2$ for H₂, so H₂ limits and $\xi = 2$: four NH₃ form and one N₂ remains.
+
+## The procedure
+
+1. Balance the equation.
+2. Convert every given quantity to moles.
+3. Divide each by its coefficient. The smallest is limiting, and it is $\xi$.
+4. Product formed $= \nu\,\xi$. Leftover $= n - \nu\,\xi$.
+5. Convert to the units requested. Check that total mass is conserved.
+
+## Yield
+
+The **theoretical yield** is the product mass if the limiting reactant reacts completely and nothing is lost. The **actual yield** is what you weigh.
+
+$$
+\text{percent yield} = \frac{\text{actual}}{\text{theoretical}}\times100\%
+$$
+
+Less than 100% comes from side reactions, incomplete reaction and losses in transfer. More than 100% means impure product, most often a wet one.
+
+For steps in sequence, fractions multiply: three steps of 80% give $0.80^3 = 51\%$ overall.
+
+**Purity** works the same way: 5.00 g of a sample that is 92% pure contains 4.60 g of the compound.
+
+## Worked example 1: limiting reactant with masses
+
+*10.0 g of aluminium is mixed with 35.0 g of chlorine:* $2\text{Al} + 3\text{Cl}_2\rightarrow2\text{AlCl}_3$. *How much $\text{AlCl}_3$ can form, and what remains?*
+
+**Moles.** Al: $10.0/26.982 = 0.3706$. Cl₂: $35.0/70.90 = 0.4937$.
+
+**Divide by coefficients.** Al: $0.3706/2 = 0.1853$. Cl₂: $0.4937/3 = 0.1646$. Chlorine is limiting, $\xi = 0.1646$ mol, although there was more of it both in grams and in moles.
+
+**Product.** $n = 2\xi = 0.3291$ mol, $m = 0.3291\times133.33 = 43.9$ g.
+
+**Leftover Al.** $0.3706 - 2(0.1646) = 0.0415$ mol, or 1.12 g.
+
+**Check.** Before: 45.0 g. After: $43.9 + 1.1 = 45.0$ g.
+
+## Worked example 2: a two-step synthesis with purity
+
+*Titanium is made in two steps:*
+
+$$
+\begin{aligned}
+\text{TiO}_2 + 2\text{Cl}_2 + 2\text{C} &\rightarrow \text{TiCl}_4 + 2\text{CO}\\
+\text{TiCl}_4 + 2\text{Mg} &\rightarrow \text{Ti} + 2\text{MgCl}_2
+\end{aligned}
+$$
+
+*An ore contains 88.0% $\text{TiO}_2$. The steps have yields of 91.0% and 84.0%. How much ore gives 1.00 kg of titanium?*
+
+**Plan.** Follow titanium: one Ti per $\text{TiO}_2$ in each step. Work backwards and divide by each fraction.
+
+$$
+n(\text{Ti}) = \frac{1000}{47.867} = 20.89\ \text{mol}\qquad
+n(\text{TiO}_2)_\text{needed} = \frac{20.89}{(0.910)(0.840)} = 27.33\ \text{mol}
+$$
+
+$$
+m(\text{TiO}_2) = 27.33\times79.865 = 2183\ \text{g}\qquad m(\text{ore}) = \frac{2183}{0.880} = 2.48\times10^3\ \text{g} = 2.48\ \text{kg}
+$$
+
+**Check.** With perfect yields and pure ore: $79.865/47.867 = 1.67$ kg. The losses must make it larger, so *dividing* by the fractions was right.
+
+## Common mistakes
+
+- Choosing the reactant with the smaller mass, or the fewer moles, without dividing by the coefficient.
+- Calculating leftovers from the reactant's own moles instead of from $\xi$.
+- Multiplying by a yield when working backwards from product to reactant.
+- Balancing by changing a subscript.
+
+## Recap
+
+$\xi = \min(n_i/\nu_i)$. Products $\nu\xi$, leftovers $n-\nu\xi$. Percent yield compares with the theoretical yield from the limiting reactant. Fractions multiply forward and divide backward. Mass is conserved: use it as a check.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: limiting-yield-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  $4\text{NH}_3 + 5\text{O}_2\rightarrow4\text{NO}+6\text{H}_2\text{O}$. You have 3.0 mol of NH₃ and 4.5 mol of O₂. How many moles of NO can form?
+answer: 3.0
+unit: "mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Compare 3.0/4 with 4.5/5.
+explanation: |-
+  NH₃: 0.75. O₂: 0.90. Ammonia limits, $\xi = 0.75$ mol, and NO $= 4\xi = 3.0$ mol.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  For the same mixture (3.0 mol of NH₃ and 4.5 mol of O₂), how many moles of O₂ are left at the end?
+answer: 0.75
+unit: "mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  $n - \nu\xi$ with $\xi = 0.75$ mol.
+explanation: |-
+  $4.5 - 5(0.75) = 0.75$ mol.
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: |-
+  8.00 g of $\text{Fe}_2\text{O}_3$ and 15.0 g of CO react: $\text{Fe}_2\text{O}_3+3\text{CO}\rightarrow2\text{Fe}+3\text{CO}_2$. What mass of iron can form at most, in g?
+answer: 5.60
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Molar masses: 159.69 and 28.010 g/mol.
+explanation: |-
+  $\text{Fe}_2\text{O}_3$: 0.05010 mol, over 1 = 0.0501. CO: 0.5355 mol, over 3 = 0.1785. The oxide limits. Iron: $2(0.05010)(55.845) = 5.60$ g.
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: |-
+  25.0 g of benzoic acid ($M = 122.12$ g/mol) with excess methanol gives 21.85 g of methyl benzoate ($M = 136.15$ g/mol), one mole per mole. What is the percent yield?
+answer: 78.4
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  The theoretical yield is larger than 25.0 g.
+explanation: |-
+  Theoretical: $25.0/122.12\times136.15 = 27.87$ g. Yield: $21.85/27.87 = 78.4\%$.
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  A synthesis has four steps with yields of 90%, 80%, 80% and 100%. What is the overall yield in percent?
+answer: 57.6
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Fractions multiply.
+explanation: |-
+  $0.90\times0.80\times0.80\times1.00 = 0.576$, that is 57.6%.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  2.0 mol of A and 3.0 mol of B react according to $\text{A}+2\text{B}\rightarrow\text{C}$. Which statement is true?
+options:
+  - id: a
+    text: |-
+      B is limiting and 0.50 mol of A remains
+    feedback: |-
+      $3.0/2 = 1.5 < 2.0$.
+  - id: b
+    text: |-
+      3.0 mol of C forms
+    feedback: |-
+      C equals $\xi$, which is 1.5 mol.
+  - id: c
+    text: |-
+      B is limiting and 1.0 mol of A remains
+    feedback: |-
+      $\xi = 1.5$, so A used is 1.5 mol, not 1.0.
+  - id: d
+    text: |-
+      A is limiting because there is less of it
+    feedback: |-
+      Divide by the coefficients first: A gives 2.0, B gives 1.5.
+answer: a
+hint: |-
+  $n/\nu$ for each reactant.
+explanation: |-
+  $\xi = 1.5$ mol. A left: $2.0-1.5 = 0.5$ mol. C formed: 1.5 mol.
+```
+
+```mcf-question
+id: p7
+type: multiple_choice
+prompt: |-
+  A student reports a yield of 108% for a precipitate. What is the most likely reason?
+options:
+  - id: a
+    text: |-
+      The solid was not completely dry
+    feedback: |-
+      Water adds mass.
+  - id: b
+    text: |-
+      Some solid stuck to the filter paper and was not weighed
+    feedback: |-
+      That lowers the yield.
+  - id: c
+    text: |-
+      The wrong reactant was called limiting by nature
+    feedback: |-
+      Matter cannot be created, so the real yield is at most 100%.
+  - id: d
+    text: |-
+      The reaction gave more product than the equation allows
+    feedback: |-
+      The equation fixes an upper limit.
+answer: a
+hint: |-
+  What can add mass without adding product?
+explanation: |-
+  A yield above 100% shows something other than product on the balance: water, or an impurity that was not washed out.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: limiting-yield-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  5.00 g of phosphorus, $\text{P}_4$, burns in 10.0 g of O₂: $\text{P}_4+5\text{O}_2\rightarrow\text{P}_4\text{O}_{10}$. What mass of $\text{P}_4\text{O}_{10}$ forms at most, in g?
+answer: 11.5
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  $M(\text{P}_4) = 123.90$, $M(\text{P}_4\text{O}_{10}) = 283.89$ g/mol.
+explanation: |-
+  $\text{P}_4$: 0.04036 mol. O₂: $0.3125/5 = 0.0625$. Phosphorus limits. $0.04036\times283.89 = 11.5$ g.
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: |-
+  In the previous reaction (5.00 g of $\text{P}_4$ and 10.0 g of O₂), what mass of O₂ is left, in g?
+answer: 3.54
+unit: "g"
+tolerance:
+  relative: 0.015
+hint: |-
+  Use conservation of mass or $n-5\xi$.
+explanation: |-
+  O₂ used: $5(0.04036)(31.998) = 6.46$ g. Left: $10.0-6.46 = 3.54$ g. Check: $15.0 - 11.46 = 3.54$ g.
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: |-
+  You need 45.0 g of a product with $M = 150.0$ g/mol. It forms one to one from a reactant of $M = 180.0$ g/mol with a yield of 78.6%. What mass of reactant must you start with, in g?
+answer: 68.7
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Working backwards, divide by the yield.
+explanation: |-
+  $n = 45.0/150.0 = 0.300$ mol. Needed: $0.300/0.786 = 0.3817$ mol. Mass: $0.3817\times180.0 = 68.7$ g. Multiplying by 0.786 would give 42.4 g, too little.
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: |-
+  1.2500 g of impure limestone gives 0.4490 g of CO₂ when it is decomposed completely, $\text{CaCO}_3\rightarrow\text{CaO}+\text{CO}_2$. What is the mass percent of $\text{CaCO}_3$ in the sample?
+answer: 81.7
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Moles of CO₂ equal moles of $\text{CaCO}_3$ ($M = 100.09$).
+explanation: |-
+  $0.4490/44.009 = 0.010202$ mol, $\times100.09 = 1.0211$ g. $1.0211/1.2500 = 81.7\%$.
+```
+
+:::mcf-end

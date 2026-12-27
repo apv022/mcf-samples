@@ -1,0 +1,14 @@
+samples:
+- []
+- []
+- []
+questions:
+  fr-rotate: 'p=[0 -1;1 0]*[4;3];disp(p(1))'
+  fr-room: 'a=60;p=[cosd(a) -sind(a);sind(a) cosd(a)]*[2;0]+[1;5];disp(p(2))'
+  fr-inverse: 'a=90;q=[cosd(a) -sind(a);sind(a) cosd(a)]''*([1;1]-[3;1]);disp(q(2))'
+  fr-order: 'T1=[0 -1 0;1 0 0;0 0 1];T2=[1 0 5;0 1 0;0 0 1];assert(isequal(T2*T1*[1;0;1],[5;1;1])&&~isequal(T1*T2*[1;0;1],[5;1;1]))'
+  fr-valid: 'a=37;R=[cosd(a) -sind(a);sind(a) cosd(a)];assert(norm(R''*R-eye(2))<1e-12&&abs(det(R)-1)<1e-12&&abs(norm(R*[3;4])-5)<1e-12)'
+  fr-compose: 'a=25;R=[cosd(a) -sind(a);sind(a) cosd(a)];p=R^4*[1;0];disp(p(1))'
+  fr-about-point: 'p=-eye(2)*([6;2]-[4;1])+[4;1];disp(p(1))'
+  fr-code-bug: 'a=90;assert(norm([1 0]*[cosd(a) -sind(a);sind(a) cosd(a)]-[0 -1])<1e-12)'
+  fr-chain: 'T=@(a,x,y)[cosd(a) -sind(a) x;sind(a) cosd(a) y;0 0 1];p=T(90,2,0)*T(0,1,0)*[3;1;1];disp(p(1))'

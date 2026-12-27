@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Charging capacitor and Ampère&#x27;s law</title>
+<desc id="d">A wire charges a capacitor. Between the plates no charge flows, but the growing electric field acts as a displacement current.</desc>
+<rect width="480" height="240" fill="#ffffff"/>
+<line x1="20.0" y1="120.0" x2="180.0" y2="120.0" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<line x1="60.0" y1="120.0" x2="111.0" y2="120.0" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<polygon points="120.0,120.0 106.6,126.8 106.6,113.2" fill="#c0392b"/>
+<line x1="300.0" y1="120.0" x2="460.0" y2="120.0" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<line x1="350.0" y1="120.0" x2="401.0" y2="120.0" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<polygon points="410.0,120.0 396.6,126.8 396.6,113.2" fill="#c0392b"/>
+<rect x="180.0" y="50.0" width="10.0" height="140.0" fill="#fbe3df" stroke="#1a1a2e" stroke-width="2"/>
+<rect x="290.0" y="50.0" width="10.0" height="140.0" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2"/>
+<text x="90.0" y="104.0" font-size="19" fill="#c0392b" text-anchor="middle">I</text>
+<text x="380.0" y="104.0" font-size="19" fill="#c0392b" text-anchor="middle">I</text>
+<line x1="194.0" y1="68.0" x2="279.4" y2="68.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="286.0,68.0 276.2,73.0 276.2,63.0" fill="#1e7d4f"/>
+<line x1="194.0" y1="94.0" x2="279.4" y2="94.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="286.0,94.0 276.2,99.0 276.2,89.0" fill="#1e7d4f"/>
+<line x1="194.0" y1="120.0" x2="279.4" y2="120.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="286.0,120.0 276.2,125.0 276.2,115.0" fill="#1e7d4f"/>
+<line x1="194.0" y1="146.0" x2="279.4" y2="146.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="286.0,146.0 276.2,151.0 276.2,141.0" fill="#1e7d4f"/>
+<line x1="194.0" y1="172.0" x2="279.4" y2="172.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="286.0,172.0 276.2,177.0 276.2,167.0" fill="#1e7d4f"/>
+<text x="240.0" y="40.0" font-size="16" fill="#1e7d4f" text-anchor="middle">E growing</text>
+<ellipse cx="140.0" cy="120.0" rx="12.0" ry="60.0" fill="none" stroke="#1f5fbf" stroke-width="2.4" stroke-dasharray="6 4"/>
+<text x="134.0" y="208.0" font-size="16" fill="#1f5fbf" text-anchor="middle">path in Ampère&#x27;s law</text>
+<text x="240.0" y="232.0" font-size="14" fill="#1a1a2e" text-anchor="middle"></text>
+</svg>

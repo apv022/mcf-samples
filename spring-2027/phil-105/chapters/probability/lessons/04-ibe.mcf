@@ -1,0 +1,321 @@
+---
+id: best-explanation
+title: 'Testing hypotheses and the best explanation'
+description: |-
+  How hypotheses are tested by their predictions, what confirmation and refutation really involve, and how to argue that one explanation is better than its rivals.
+estimated_duration: PT50M
+learning_outcomes:
+  - id: test-hypothesis
+    statement: 'Set out a test of a hypothesis with its auxiliary assumptions and say what each outcome shows.'
+  - id: compare-explanations
+    statement: 'Compare rival explanations by fit, scope, simplicity, coherence and testability.'
+completion:
+  all:
+    - activity: best-explanation-notes
+      requirement: viewed
+    - activity: best-explanation-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: best-explanation-notes
+title: 'What would explain all this?'
+:::
+
+# The empty fridge
+
+You come home. The milk is gone, there's a wet glass by the sink, and your brother's shoes are at the door. You conclude that your brother came by and drank the milk.
+
+You didn't see it. No rule of the form "whenever there's a wet glass..." got you there. You inferred that the story is true **because it explains what you see better than any other story you can think of**. A burglar who stole nothing but milk and left your brother's shoes would "explain" it too.
+
+This is **inference to the best explanation** (also called *abduction*). Doctors, mechanics, detectives and scientists live by it.
+
+> 1. Facts E need an explanation.
+> 2. Hypothesis H, if true, would explain E well.
+> 3. H explains E better than any available rival does, taking everything into account.
+> 4. So, probably, H is true.
+
+It is inductive, and step 3 is where it stands or falls.
+
+## What makes one explanation better?
+
+- **Fit**: it makes the facts likely, all of them, details included.
+- **Scope**: it accounts for more, including facts that it wasn't invented for.
+- **Coherence**: it agrees with what else we have good reason to believe.
+- **Simplicity**: it doesn't assume more things, or stranger things, than it has to. (*Ockham's razor*.) This isn't a law of nature. It says that each added assumption is one more thing that could be false.
+- **Testability**: it leads to further predictions that could turn out wrong.
+
+In terms of the last lesson: *fit* is $P(E\mid H)$, and *coherence* and *simplicity* go into the prior. A good explanation needs both. The burglar story fits well enough and has a tiny prior.
+
+**Two ways for the "best" to be not good enough.** The best of a bad lot may still be poor, so you're allowed to say "none of these is convincing; we don't know yet". And the true explanation may be one that nobody has thought of.
+
+## Testing by prediction
+
+To test H, work out something that should be observed *if H is true and would be unlikely otherwise*. Then look.
+
+**If the prediction fails**, the form is modus tollens. But H hardly ever predicts anything alone. It needs **auxiliary assumptions**: that the instrument works, that the sample is pure, that nothing interfered.
+
+> If H and A1 and A2, then E. Not E. So not (H and A1 and A2).
+
+By De Morgan, *at least one* of them is false. It might be H, or it might be the thermometer. Checking the thermometer is fair. Blaming something new after every failure, with no independent reason, is **ad hoc** rescue. The test for an ad hoc excuse: *does it lead to anything else that can be checked?*
+
+**If the prediction succeeds**, H is supported but not proved. "If H then E; E; so H" is affirming the consequent. How *much* support depends on how surprising E would have been without H. "The Sun will rise tomorrow" confirms no particular theory.
+
+So the most informative test is one on which **rival hypotheses disagree**.
+
+## Worked example 1
+
+> A lamp won't light. Hypotheses: (B) the bulb has burnt out; (F) a fuse has blown; (P) the power is out in the street. Which test tells you the most?
+
+**Plan.** Find an observation about which the rivals disagree.
+
+**Solve.** *Take the bulb to a neighbour's and try it there*? Slow. *Look at the clock on the oven, on the same fuse as the lamp.* If it's lit, F and P are both out, and B is left. If it's dark, B is unlikely to be the whole story, and a look at the neighbours' windows separates F from P. Two cheap observations sort out three hypotheses.
+
+**Check.** Compare a poor test: "is the lamp dark?" All three predict that. It has already happened and it can't tell them apart.
+
+## Worked example 2
+
+> For 30 years people have reported a light moving over a marsh at dusk. Some say that it's a ghost. A visitor proposes car headlights, reflected from a road on the far hill. Which is the better explanation?
+
+**Plan.** Score both on the list, then look for a test on which they disagree.
+
+**Solve.** *Fit*: both allow a light. Headlights also explain why it *moves* in the same direction and shows at *dusk*. The ghost story can be made to fit, and it would have fitted anything else equally well. *Coherence and simplicity*: headlights and reflection exist already. *Testability*: headlights predict that the light will vanish when the road is closed. Suppose that the road is closed for repairs for a week and there's no light. This would be a strange coincidence on the ghost story and is just what the headlight story predicts.
+
+**Check.** If someone says, "the ghost dislikes roadworks", ask what else that predicts. Nothing. It was added to escape the result: ad hoc.
+
+## Common mistakes
+
+- Settling on the first explanation that fits. Always list at least two others.
+- "It can't be explained, so it must be X." Not being able to explain something isn't evidence for one particular story.
+- Treating "just a theory" as "just a guess".
+- Dropping a well-supported theory at the first failed prediction, or never dropping it at all.
+
+## Recap
+
+List the rivals. Compare fit, scope, coherence, simplicity and testability. Look where the rivals disagree. A failed prediction refutes a *bundle*. A successful one supports H to the extent that it would otherwise have been surprising.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: best-explanation-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Every car in a parking lot has a sheet of paper under its wiper. Which is the best explanation?'
+options:
+  - id: a
+    text: 'A strong wind blew the papers there.'
+    feedback: 'It makes the neat pattern wildly unlikely.'
+  - id: b
+    text: 'The drivers have agreed on a secret signal.'
+    feedback: 'It fits, but only by assuming a good deal that we have no reason to believe.'
+  - id: c
+    text: 'Someone is handing out advertisements.'
+    feedback: 'Right: simple, familiar, and explains why *every* car has one.'
+  - id: d
+    text: 'Every car has been given a parking ticket.'
+    feedback: 'Possible, but it would be odd for all of them to be parked illegally.'
+answer: c
+hint: 'Which one makes the pattern likely without assuming much?'
+explanation: |-
+  Advertisers do this all the time, and it predicts just this pattern. The ticket story is testable: read one. The wind fits badly ($P(E\mid H)$ is tiny), and the secret signal has a tiny prior.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A chemist''s hypothesis predicts that a mixture will reach 60 °C. It reaches 41 °C. Which conclusion is justified by logic alone?'
+options:
+  - id: a
+    text: 'The hypothesis or at least one of the assumptions used in the prediction is false.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The thermometer is broken.'
+    feedback: 'That is one possibility among several.'
+  - id: c
+    text: 'Nothing at all.'
+    feedback: 'The whole bundle can''t be true.'
+  - id: d
+    text: 'The hypothesis is false.'
+    feedback: 'The thermometer or the purity of the materials may be to blame.'
+answer: a
+hint: '"If H and A, then E. Not E."'
+explanation: |-
+  Modus tollens gives *not (H and A)*, so H is false or A is false. The next step is to test the assumptions separately, for instance by checking the thermometer in boiling water.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Two hypotheses about a sick houseplant: too much water, or too little light. Which test best tells them apart?'
+options:
+  - id: a
+    text: 'Move the plant to a brighter place and keep watering it as before.'
+    feedback: 'Right: "too little light" predicts recovery and "too much water" doesn''t.'
+  - id: b
+    text: 'Water it less and give it more light at the same time.'
+    feedback: 'If it recovers, you won''t know which one did it.'
+  - id: c
+    text: 'Check whether the leaves are yellow.'
+    feedback: 'Both may predict yellow leaves.'
+  - id: d
+    text: 'Ask whether plants need water.'
+    feedback: 'Both hypotheses agree that they do.'
+answer: a
+hint: 'Look for something on which the two predict different results.'
+explanation: 'Change one factor at a time, so that the rivals make different predictions. This is the method of difference used as a test.'
+```
+
+```mcf-question
+id: p4
+type: matching
+prompt: 'Which virtue or fault does each remark point out?'
+premises:
+  - id: p1
+    text: '"Your theory also explains the noise in the pipes, which we weren''t even asking about."'
+  - id: p2
+    text: '"It works only if three strangers happened to lie in exactly the same way."'
+  - id: p3
+    text: '"Whatever we find, you say that it agrees with your theory."'
+  - id: p4
+    text: '"If you''re right, most of what we know about batteries is wrong."'
+responses:
+  - id: r1
+    text: 'Not testable'
+  - id: r2
+    text: 'Good scope'
+  - id: r3
+    text: 'Poor coherence with what is well established'
+  - id: r4
+    text: 'Poor simplicity: many added assumptions'
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: 'Match the remark with the item on the list.'
+explanation: |-
+  Explaining extra facts is scope. Needing several coincidences is a failure of simplicity. Agreeing with every result means that the theory can't be tested. Conflicting with well-supported knowledge lowers the prior, so more evidence is needed, though it isn't a refutation.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: |-
+  After a failed prediction, a scientist adds an assumption to save the hypothesis. Which additions are **reasonable** and not ad hoc? Choose all that apply.
+options:
+  - id: a
+    text: '"There''s an unseen planet pulling this one off course. It should be visible at this spot on this date."'
+  - id: b
+    text: '"The instrument was right last week and is right now, but it was wrong at just that moment, for no reason that we could ever find."'
+  - id: c
+    text: '"The effect vanishes whenever a sceptic is present, even one that nobody notices."'
+  - id: d
+    text: '"The sample was contaminated. We can check by running a fresh one."'
+answer: [a, d]
+scoring: partial
+hint: 'Does the addition stick its neck out?'
+explanation: |-
+  The first two lead to checks that might fail. In 1846 Neptune was found close to where calculations from the wobbles of Uranus had said that it would be. The last two protect the hypothesis and predict nothing new.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: best-explanation-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"The lights in the sky last night can''t be explained by any aircraft that I know of. So they were visitors from space." What is the main fault?'
+options:
+  - id: a
+    text: 'The speaker ought to have made a prediction first.'
+    feedback: 'That isn''t the main fault.'
+  - id: b
+    text: 'Lights in the sky always have an ordinary explanation.'
+    feedback: 'A bold claim, and it isn''t needed.'
+  - id: c
+    text: 'The argument affirms the consequent.'
+    feedback: 'There is no conditional of that sort.'
+  - id: d
+    text: 'Failing to explain them in one way isn''t evidence for one particular other way.'
+    feedback: 'Right.'
+answer: d
+hint: 'How many other explanations are there?'
+explanation: |-
+  Unknown aircraft, satellites, drones, reflections and meteors are all still there. "I can't explain it" describes the speaker's knowledge. The honest conclusion is "I don't know what they were".
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which successful prediction gives a theory the **most** support?'
+options:
+  - id: a
+    text: 'A vague one, such as "something important will happen this month"'
+    feedback: 'Likely to come true whatever happens.'
+  - id: b
+    text: 'A precise one that every rival makes as well'
+    feedback: 'It can''t tell the rivals apart.'
+  - id: c
+    text: 'A precise and surprising one that rival theories said would fail'
+    feedback: 'Right.'
+  - id: d
+    text: 'One made after the result was already known, with the theory adjusted to fit'
+    feedback: 'The success was built in.'
+answer: c
+hint: 'Think of the likelihood ratio.'
+explanation: |-
+  Support is large when E is likely on the theory and *unlikely otherwise*. A sharp prediction that rivals reject has a low $P(E\mid\text{not-}H)$. Vague or shared predictions have a ratio close to 1.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: the simplest explanation is always the true one.'
+answer: false
+hint: 'What does Ockham''s razor recommend?'
+explanation: |-
+  False. Simplicity is a guide, *other things being equal*. When a simpler story fits the facts less well, the more complex one may be better. "A cold" is simpler than "a cold and a broken toe", but if the toe is broken, it's broken.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  A detective has three suspects. The evidence fits suspect A a little better than B or C, but it fits none of them well. What is the most reasonable conclusion?
+options:
+  - id: a
+    text: 'A is the best of the three, but the evidence is too weak to conclude that A did it.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Any of them could be charged, since the fit is about equal.'
+    feedback: 'It takes more than that.'
+  - id: c
+    text: 'A did it, because A is the best explanation.'
+    feedback: 'The best of a poor lot may still be improbable.'
+  - id: d
+    text: 'None of the three did it.'
+    feedback: 'Poor fit so far doesn''t show that.'
+answer: a
+hint: '"Best available" and "probably true" aren''t the same.'
+explanation: |-
+  Step 3 of the pattern asks for the best explanation *and* a good one. When all the fits are poor, look for more evidence and for a suspect nobody has thought of yet.
+```
+
+:::mcf-end

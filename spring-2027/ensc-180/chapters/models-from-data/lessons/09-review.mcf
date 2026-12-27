@@ -1,0 +1,208 @@
+---
+id: models-review
+title: 'Chapter review: models from data'
+description: 'Mixed problems: choosing between interpolation, fitting and simulation, and doing each by hand on small cases.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+---
+
+:::mcf-activity
+type: practice
+id: models-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: mr-choose
+type: multiple_choice
+prompt: You have a table of the exact values of a special function at 50 points and need values between them. Which method fits the situation?
+options:
+- id: a
+  text: 'Interpolation, for example a spline'
+  feedback: 'Correct: the data are exact, so the curve should pass through them.'
+- id: b
+  text: A Monte Carlo simulation
+  feedback: Nothing here is random.
+- id: c
+  text: A polynomial of degree 49
+  feedback: It can oscillate strongly between the points.
+- id: d
+  text: A straight-line least-squares fit
+  feedback: That would throw away exact information.
+answer: a
+hint: Are the data exact or noisy?
+explanation: 'Exact data call for interpolation, noisy data for fitting. For many points use low-degree pieces.'
+```
+
+```mcf-question
+id: mr-line-origin
+type: numeric
+prompt: 'A flow meter gives voltages 0.52, 0.98, 1.55 V at flows 1, 2, 3 L/s. Fit $V=kQ$ through the origin. What is $k$ in V/(L/s)? Give 3 significant figures.'
+answer: 0.509
+unit: V/(L/s)
+tolerance:
+  relative: 0.004
+hint: '$k=\frac{\sum Q_iV_i}{\sum Q_i^2}$.'
+explanation: '$\frac{0.52+1.96+4.65}{14}=\frac{7.13}{14}=0.509$.'
+```
+
+```mcf-question
+id: mr-line
+type: numeric
+prompt: 'A least-squares line is fitted to $(0,1)$, $(1,1)$, $(2,4)$. What does it predict at $x=3$?'
+answer: 5
+tolerance:
+  absolute: 0.001
+hint: '$\bar x=1$, $\bar y=2$; find the slope.'
+explanation: '$m=\frac{(-1)(-1)+0+(1)(2)}{2}=1.5$, $b=2-1.5=0.5$. At 3: $4.5+0.5=5$.'
+```
+
+````mcf-question
+id: mr-poly
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  p = poly([2 -1]);
+  disp(polyval(p, 4))
+  ```
+answer: 10
+tolerance:
+  absolute: 0
+hint: '`poly` builds the polynomial with the given roots.'
+explanation: '$(x-2)(x+1)=x^2-x-2$, and at 4: $16-4-2=10$.'
+````
+
+```mcf-question
+id: mr-power
+type: numeric
+prompt: 'The model $P=Cv^n$ passes through $(5\text{ m/s},\ 100\text{ W})$ and $(10\text{ m/s},\ 800\text{ W})$. What power does it predict at 8 m/s?'
+answer: 409.6
+unit: W
+tolerance:
+  relative: 0.003
+hint: 'Find $n$ first.'
+explanation: '$n=\frac{\log8}{\log2}=3$, $C=100/125=0.8$. At 8: $0.8\cdot512=409.6$ W. The cube law is typical of wind turbines.'
+```
+
+```mcf-question
+id: mr-logfit
+type: multiple_choice
+prompt: 'Which code fits $y=Cx^p$ to positive data?'
+options:
+- id: a
+  text: '`q = polyfit(log(x), y, 1); p = q(1); C = q(2);`'
+  feedback: 'That fits $y=a\ln x+b$.'
+- id: b
+  text: '`q = polyfit(log(x), log(y), 1); p = q(2); C = exp(q(1));`'
+  feedback: 'The slope comes first in `q`, then the intercept.'
+- id: c
+  text: '`q = polyfit(x, log(y), 1); p = q(1); C = exp(q(2));`'
+  feedback: That is the exponential model.
+- id: d
+  text: '`q = polyfit(log(x), log(y), 1); p = q(1); C = exp(q(2));`'
+  feedback: Correct.
+answer: d
+hint: Take the logarithm of both sides of the model.
+explanation: '$\ln y=\ln C+p\ln x$: slope $p$ in `q(1)` and intercept $\ln C$ in `q(2)`.'
+```
+
+```mcf-question
+id: mr-interp
+type: numeric
+prompt: 'A pump curve gives heads of 32, 30, 25 and 17 m at 0, 10, 20 and 30 L/s. At which flow is the head 21 m, by linear interpolation?'
+answer: 25
+unit: L/s
+tolerance:
+  absolute: 0.01
+hint: Between which two table heads does 21 lie?
+explanation: 'Between 25 (20 L/s) and 17 (30 L/s): $20+\frac{25-21}{8}\cdot10=25$ L/s.'
+```
+
+```mcf-question
+id: mr-mean-se
+type: numeric
+prompt: '25 voltage readings have the mean 4.96 V and the standard deviation 0.10 V. How many standard errors is the mean away from the nominal 5.00 V?'
+answer: 2
+tolerance:
+  absolute: 0.01
+hint: 'First compute $s/\sqrt n$.'
+explanation: '$s_{\bar x}=0.10/5=0.02$ V. The deviation is 0.04 V, which is 2 standard errors: borderline evidence of an offset.'
+```
+
+```mcf-question
+id: mr-mc-order
+type: ordering
+prompt: Order the lines so that they estimate the probability that the sum of two dice is at least 10.
+items:
+- id: a
+  text: '`p = mean(s >= 10);`'
+- id: b
+  text: '`N = 1e5;`'
+- id: c
+  text: '`d = randi(6, N, 2);`'
+- id: d
+  text: '`s = sum(d, 2);`'
+- id: e
+  text: '`rng(1);`'
+- id: f
+  text: '`fprintf(''%.3f +/- %.3f\n'', p, sqrt(p*(1-p)/N))`'
+answer: [e, b, c, d, a, f]
+scoring: partial
+hint: 'Seed, number of trials, throw, add, count, report.'
+explanation: '`sum(d,2)` adds across each row of two dice. The exact value is $6/36=0.167$, and the standard error is about 0.001.'
+```
+
+```mcf-question
+id: mr-divider
+type: numeric
+prompt: '$y=a/b$ with $a=20\pm0.4$ and $b=5\pm0.075$ (independent standard deviations). What is the standard deviation of $y$? Give 2 significant figures.'
+answer: 0.1
+tolerance:
+  absolute: 0.002
+hint: 'Combine relative errors: 2% and 1.5%.'
+explanation: '$\sqrt{2^2+1.5^2}=2.5\%$ of $y=4$ is $0.10$.'
+```
+
+```mcf-question
+id: mr-warning-signs
+type: multiple_select
+prompt: Which observations are good reasons to distrust a fitted model? Select all that apply.
+options:
+- id: a
+  text: The line does not pass exactly through any data point
+  feedback: Normal for noisy data.
+- id: b
+  text: Some residuals are negative
+  feedback: With an intercept in the model there must be both signs.
+- id: c
+  text: 'The residuals show a clear wave against $x$'
+  feedback: The model misses some structure.
+- id: d
+  text: The model has as many coefficients as there are data points
+  feedback: It has fitted the noise.
+- id: e
+  text: The RMSE is ten times the accuracy of the instrument
+  feedback: The misses are not just measurement noise.
+answer: [c, d, e]
+scoring: partial
+hint: Which findings could not come from random measurement errors alone?
+explanation: 'Structure in the residuals, misses far above the known accuracy, and zero degrees of freedom are warnings. Mixed signs and near misses are what noise looks like.'
+```
+
+```mcf-question
+id: mr-runge
+type: numeric
+prompt: A cubic spline and a degree-12 polynomial both pass through the same 13 points. How many coefficients does the polynomial have?
+answer: 13
+tolerance:
+  absolute: 0
+hint: Degree + 1.
+explanation: '13 coefficients for 13 conditions, so it is determined uniquely. The spline has 12 pieces with 4 coefficients each, but each piece is only cubic.'
+```
+
+:::mcf-end

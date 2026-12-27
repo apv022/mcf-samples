@@ -1,0 +1,328 @@
+---
+id: cognitive-biases
+title: 'Heuristics and biases'
+description: |-
+  Quick rules of thumb that usually work and sometimes mislead: availability, representativeness, anchoring, hindsight, overconfidence, and why knowing about them isn't enough.
+estimated_duration: PT55M
+learning_outcomes:
+  - id: identify-biases
+    statement: 'Identify common cognitive biases in a description of someone''s judgement.'
+  - id: distinguish-bias-fallacy
+    statement: 'Distinguish a bias, a tendency in thinking, from a fallacy, a fault in an argument.'
+completion:
+  all:
+    - activity: cognitive-biases-notes
+      requirement: viewed
+    - activity: cognitive-biases-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: cognitive-biases-notes
+title: 'Errors we make without arguing'
+:::
+
+# Quick: which kills more people in Canada in a year, sharks or falls?
+
+Falls, by thousands. Yet a swimmer may think about sharks and never once about the bathroom floor. Nobody argued them into it. No premise was false and no inference invalid. A picture came to mind, and the mind treated *easy to picture* as *likely*.
+
+A **fallacy** is a fault in an argument. A **cognitive bias** is a *systematic tendency* to judge in a way that departs from what the evidence supports. Biases often come before arguments: they decide which evidence we notice, how we read it, and how sure we feel.
+
+Many come from **heuristics**, quick rules of thumb. Heuristics aren't stupid. "If I can recall lots of examples, it's probably common" is right most of the time and takes no effort. The trouble is that it fails in *predictable* ways.
+
+## A working list
+
+**Availability.** Judging how frequent or likely something is by how easily examples come to mind. Vivid, recent, reported events feel common. *After news of a plane crash, people drive instead, though per kilometre driving is much more dangerous.*
+
+**Representativeness.** Judging how likely it is that something belongs to a group by how much it *resembles* the group's typical member, while forgetting how large the group is. It lies behind base-rate neglect and the conjunction fallacy.
+
+**Anchoring.** A starting number pulls the estimate toward it, even when it's plainly irrelevant. *"Was \$900, now \$400!" makes \$400 feel cheap, whatever it's worth.*
+
+**Hindsight bias.** Once we know the outcome, it seems to have been obvious. *"Everyone could see that the bridge project would run late."* Could they? Did anyone say so?
+
+**Outcome bias.** Judging a decision by how it turned out and not by what was known at the time. Someone who drives home drunk and arrives safely made a bad decision.
+
+**Overconfidence.** Being surer than our record justifies. Its relative, the **planning fallacy**, makes us underestimate how long our own projects will take, even when we know that similar ones ran over.
+
+**Loss aversion and the status quo.** A loss hurts more than an equal gain pleases, so we tend to keep what we have, whether or not we'd choose it afresh.
+
+**Halo effect.** One good (or bad) quality colours our view of others. *He speaks so well; he must know his subject.*
+
+**In-group bias.** Kinder readings of what our own side does.
+
+**Fundamental attribution error.** Explaining what others do by their character and what we do by our circumstances. *She's late because she's careless. I'm late because of the traffic.*
+
+**Confirmation bias** is important enough to have the next lesson to itself.
+
+These come from psychological experiments. Not every effect reported in that field has held up when others repeated the study, and the size of an effect varies with the setting. The ones listed here have fairly solid support as *tendencies*. They don't describe everybody all the time.
+
+## Using the names well
+
+Saying "you're biased" does no more than saying "that's a fallacy". Three rules:
+
+1. **A bias explains an error. It doesn't show that there is one.** First show, by evidence, that the judgement is off.
+2. **Biases belong to everybody**, you included. People readily see bias in others and seldom in themselves (the *bias blind spot*).
+3. **Knowing the list doesn't make you immune.** What helps is changing the *procedure*, which is the subject of the next lesson.
+
+## Worked example 1
+
+> A manager remembers three projects that failed after hiring contractors, each a notorious mess. She says, "Contractors usually ruin projects." The records show 40 projects with contractors, of which 5 failed, and 40 without, of which 6 failed.
+
+**Plan.** Compare the judgement with the evidence first. Then ask which tendency would account for it.
+
+**Solve.** Failure rates: $5/40 = 12.5\%$ with contractors, $6/40 = 15\%$ without. So contractors don't "usually" ruin projects, and there's no sign that they raise the rate. The likely source of the error is **availability**: the three disasters are vivid and easy to recall, and the 35 quiet successes aren't.
+
+**Check.** Could another bias do it? If she had disliked contractors to begin with, *confirmation bias* would fit as well. The description says that the vivid memories led to the belief, so availability is the better label. More than one can be at work.
+
+## Worked example 2
+
+> Two investors each put money into a small company after the same careful research, which gave it a 70% chance of doing well. One company fails. A friend says to its investor, "That was a foolish choice."
+
+**Plan.** Separate the quality of the decision from the outcome.
+
+**Solve.** The friend judges by the result: **outcome bias**. With a 70% chance of doing well, about 3 in 10 such choices turn out badly even when they're made well. The other investor made *the same* choice. If one was foolish, so was the other. A better question is, "Given what you knew, was 70% a fair estimate, and could you afford the loss?"
+
+**Check.** If the friend adds, "it was obvious that it would fail", that is hindsight bias as well. Did the friend say so beforehand?
+
+## Common mistakes
+
+- Treating a bias label as a refutation.
+- Assuming that every quick judgement is wrong. An expert's quick judgement in a familiar setting with clear feedback is often very good.
+- Confusing **hindsight** (it was predictable) with **outcome** bias (it was a bad decision).
+
+## Recap
+
+Easy to recall isn't the same as frequent. Similar isn't the same as probable. The first number pulls. Known outcomes look inevitable. Good decisions can end badly. Show the error first, then explain it.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: cognitive-biases-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Which bias does each show best?'
+premises:
+  - id: p1
+    text: 'After a neighbour''s burglary, Omar puts his own yearly risk of burglary at 50%.'
+  - id: p2
+    text: '"I''d pay \$60 for it, seeing that the tag says \$140."'
+  - id: p3
+    text: '"Of course the team lost. Anyone could have seen it coming."'
+  - id: p4
+    text: 'Mina says her thesis will take three months. Her last two "three-month" projects took eight.'
+  - id: p5
+    text: '"She''s such a warm person. I''m sure that her accounting is accurate."'
+responses:
+  - id: r1
+    text: 'Availability'
+  - id: r2
+    text: 'Anchoring'
+  - id: r3
+    text: 'Planning fallacy'
+  - id: r4
+    text: 'Halo effect'
+  - id: r5
+    text: 'Hindsight bias'
+answer:
+  p1: r1
+  p2: r2
+  p3: r5
+  p4: r3
+  p5: r4
+scoring: partial
+reuse_responses: false
+hint: 'What is doing the work: a vivid case, a first number, knowing the end, optimism about oneself, or one good trait?'
+explanation: |-
+  The recent burglary comes easily to mind. The tag price pulls the estimate up. Knowing the result makes it look inevitable. Mina ignores her own record. Warmth has no bearing on arithmetic.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which statement shows **outcome** bias and not hindsight bias?'
+options:
+  - id: a
+    text: '"Nothing went wrong this time."'
+    feedback: 'A plain report.'
+  - id: b
+    text: '"Skipping the safety check was a fine decision, since nothing went wrong."'
+    feedback: 'Right: the decision is judged by its result.'
+  - id: c
+    text: '"I always knew that nothing would go wrong."'
+    feedback: 'This claims that the result was predictable: hindsight.'
+  - id: d
+    text: '"Things usually go wrong when a check is skipped."'
+    feedback: 'A claim about frequency.'
+answer: b
+hint: 'One is about whether the result was predictable, and the other about whether the choice was good.'
+explanation: |-
+  Skipping the check was a gamble, whatever happened. If it created a serious risk for no good reason, it was a bad decision that ended well. The second option is hindsight: "I knew it all along".
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  Tom is shy, tidy, and loves detail. Is he more likely to be a librarian or a salesperson? Suppose that salespeople outnumber librarians by 50 to 1, and that the description fits 40% of librarians and 4% of salespeople. What is the right answer?
+options:
+  - id: a
+    text: 'A librarian, since the description fits librarians ten times as well.'
+    feedback: 'The likelihood ratio is 10, but the prior odds are 1 to 50.'
+  - id: b
+    text: 'They''re equally likely.'
+    feedback: 'Work out the numbers of each who fit.'
+  - id: c
+    text: 'It can''t be answered without meeting Tom.'
+    feedback: 'We can give probabilities on what we have.'
+  - id: d
+    text: 'A salesperson: for every 40 librarians who fit there are 200 salespeople who do.'
+    feedback: 'Right.'
+answer: d
+hint: 'Take 100 librarians and 5000 salespeople.'
+explanation: |-
+  Librarians who fit: $0.40\times100 = 40$. Salespeople who fit: $0.04\times5000 = 200$. So it's 5 to 1 for salesperson. Going by the resemblance alone is the representativeness heuristic, with the base rate forgotten.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which responses use the idea of bias **properly**? Choose all that apply.'
+options:
+  - id: a
+    text: '"I may be anchored on the first quote we got, so let''s look up what others paid."'
+  - id: b
+    text: '"You only believe that because of confirmation bias, so it''s false."'
+  - id: c
+    text: '"I know all about biases, so my own judgement can be trusted here."'
+  - id: d
+    text: '"The records show that the rate is 12%, not ''most''. I suspect that the vivid cases stuck in your mind."'
+answer: [a, d]
+scoring: partial
+hint: 'Is the error shown first? Is it applied to oneself as well?'
+explanation: |-
+  The first shows the mistake and then offers an explanation of it. The second takes a practical step against the speaker's own possible bias. The third uses a label as a refutation, which is a relative of the ad hominem. The fourth is the bias blind spot.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: '"He cut me off, so he''s a selfish driver. When I cut someone off yesterday, I was rushing to the hospital." What does this show?'
+options:
+  - id: a
+    text: 'The fundamental attribution error: character for others, circumstances for oneself'
+    feedback: 'Right.'
+  - id: b
+    text: 'Anchoring'
+    feedback: 'There''s no starting number.'
+  - id: c
+    text: 'The gambler''s fallacy'
+    feedback: 'There are no random trials.'
+  - id: d
+    text: 'Availability'
+    feedback: 'The difference isn''t in how easily cases come to mind.'
+answer: a
+hint: 'How does each act get explained?'
+explanation: |-
+  The same act gets two kinds of explanation. The other driver may have been rushing to the hospital too. A fair approach uses the same standard for both.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: cognitive-biases-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'What is the main difference between a bias and a fallacy?'
+options:
+  - id: a
+    text: 'A bias is always deliberate; a fallacy is always accidental.'
+    feedback: 'Biases are mostly unnoticed, and fallacies may be either.'
+  - id: b
+    text: 'There''s no difference; they''re two names for the same thing.'
+    feedback: 'A person can be biased without giving any argument.'
+  - id: c
+    text: 'A bias gives false conclusions; a fallacy gives true ones.'
+    feedback: 'Either may end in a true or a false belief.'
+  - id: d
+    text: 'A bias is a tendency in how people judge; a fallacy is a defect in an argument.'
+    feedback: 'Right.'
+answer: d
+hint: 'Which one can be written down as premises and a conclusion?'
+explanation: |-
+  You can point to a fallacy on the page. A bias is found by comparing many judgements with the evidence and seeing a pattern. A bias can *lead* a person to accept a fallacious argument.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  A charity's donation page shows amounts starting at \$250. Another version of the same page starts at \$25. Average gifts are larger on the first. What explains this best?
+options:
+  - id: a
+    text: 'Hindsight bias'
+    feedback: 'No outcome is being looked back on.'
+  - id: b
+    text: 'Regression to the mean'
+    feedback: 'No one was selected for being extreme.'
+  - id: c
+    text: 'The conjunction fallacy'
+    feedback: 'No probabilities are compared.'
+  - id: d
+    text: 'Anchoring on the first amount shown'
+    feedback: 'Right.'
+answer: d
+hint: 'What did the donors see first?'
+explanation: |-
+  The first number becomes the point of comparison from which people adjust, and they usually don't adjust enough. If visitors were sent to the two versions at random, it's also good evidence of a causal effect.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: if a decision led to a bad outcome, it was a bad decision.'
+answer: false
+hint: 'Would you turn down a bet with a 90% chance of winning?'
+explanation: |-
+  False. Judge a decision by the information, the reasoning and the values that were available when it was made. Good decisions sometimes end badly, and reckless ones sometimes end well. Over *many* decisions, results do tell you something about how good they are.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  A team has always overrun its deadlines by about 60%. It now plans a project and arrives at an estimate of 10 weeks by adding up the steps. What is the best way to use the team's record?
+options:
+  - id: a
+    text: 'Keep the 10 weeks, since this estimate was made with more care.'
+    feedback: 'The earlier ones probably felt careful too.'
+  - id: b
+    text: 'Give up on estimating.'
+    feedback: 'The record makes a decent estimate possible.'
+  - id: c
+    text: 'Add a week to be safe.'
+    feedback: 'Better than nothing, but far short of what the record suggests.'
+  - id: d
+    text: 'Expect about 16 weeks unless there''s a specific reason to think this one is different.'
+    feedback: 'Right: use the reference class.'
+answer: d
+hint: 'Ask how similar projects have actually gone.'
+explanation: |-
+  $10\times1.6 = 16$ weeks. Looking at a project "from the outside", as one of a class, brings in all the surprises that a step-by-step plan leaves out. That is a base rate, put to use against the planning fallacy.
+```
+
+:::mcf-end

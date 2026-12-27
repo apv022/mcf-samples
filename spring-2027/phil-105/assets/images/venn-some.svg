@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 356" width="460" height="356" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>A valid particular syllogism</title>
+<rect width="460" height="356" fill="#ffffff"/>
+<path d="M142.2 226.5L145.7 223.0M142.1 235.6L152.6 225.1M142.8 243.9L160.0 226.7M144.2 251.5L168.0 227.7M146.1 258.6L176.7 228.0M148.5 265.2L186.4 227.3M151.3 271.4L197.7 225.0M154.5 277.2L211.7 220.0M158.0 282.7L231.1 209.6M161.9 287.8L236.4 213.3M166.1 292.5L241.9 216.7M170.7 297.0L247.9 219.8M175.6 301.1L254.2 222.4M180.8 304.9L261.0 224.7M186.3 308.4L268.3 226.4M192.2 311.5L276.1 227.6M198.5 314.2L284.7 228.0M205.2 316.4L294.2 227.5M212.5 318.2L305.0 225.7M220.2 319.5L317.5 222.2M228.7 320.0L318.0 230.7M238.1 319.6L317.6 240.1M248.7 318.0L316.0 250.7M261.5 314.1L312.1 263.5M280.9 303.8L301.8 282.9" stroke="#666" stroke-width="1.8" fill="none"/>
+<path d="M164.2 173.6L171.6 166.2M148.9 197.9L195.9 150.9M144.5 211.3L198.7 157.1M142.9 221.9L200.4 164.3M149.5 224.2L202.7 171.1M156.7 226.1L205.4 177.4M164.4 227.4L208.4 183.4M172.8 228.0L211.9 188.9M182.1 227.7L215.6 194.1M192.5 226.2L219.7 199.0M205.1 222.7L224.2 203.6M223.1 213.7L228.9 207.8" stroke="#666" stroke-width="1.8" fill="none"/>
+<circle cx="175" cy="140" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="285" cy="140" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="230" cy="232" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M221 161L239 179M221 179L239 161" stroke="#a62b1f" stroke-width="4" stroke-linecap="round"/>
+<text x="70" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Robots</text>
+<text x="392" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Noisy</text>
+<text x="230" y="344" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Drones</text>
+</svg>

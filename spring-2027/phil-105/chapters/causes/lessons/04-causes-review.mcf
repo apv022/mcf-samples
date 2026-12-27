@@ -1,0 +1,325 @@
+---
+id: causes-review
+title: 'Chapter review: causes and experiments'
+description: 'Fourteen mixed problems on correlation, rival explanations, Mill''s methods and experimental design.'
+estimated_duration: PT65M
+---
+
+:::mcf-activity
+type: practice
+id: causes-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  "Schools with more guidance counsellors have more students with anxiety. Counsellors must be making students anxious." Which rival is the most natural?
+options:
+  - id: a
+    text: 'Counsellors are themselves anxious.'
+    feedback: 'It doesn''t explain why the numbers go together.'
+  - id: b
+    text: 'The figures must be wrong.'
+    feedback: 'Nothing suggests this.'
+  - id: c
+    text: 'Schools with more anxious students hire more counsellors.'
+    feedback: 'Right: reverse cause.'
+  - id: d
+    text: 'Anxiety can''t be counted.'
+    feedback: 'Then there''d be no figures to explain.'
+answer: c
+hint: 'Which comes first, the need or the hiring?'
+explanation: |-
+  Counsellors are a *response* to need, as firefighters are to fires. There's also a common cause to consider: large schools have more of both, unless the figures are rates.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  A clinical trial finds that 66 of 120 people in the treatment group improved, and 45 of 100 in the control group. By how many percentage points is the improvement rate higher with treatment?
+answer: 10
+unit: 'percentage points'
+tolerance:
+  absolute: 0.05
+hint: 'Two rates, then subtract.'
+explanation: |-
+  $66/120 = 55\%$ and $45/100 = 45\%$. The difference is **10** points. The 45% who improved without treatment are the reason why a control group is needed.
+```
+
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: |-
+  Four trays of seedlings.
+
+  | Tray | Fertilizer | Heat lamp | Tap water | Grew mould? |
+  |---|---|---|---|---|
+  | 1 | yes | yes | yes | yes |
+  | 2 | no | yes | yes | yes |
+  | 3 | yes | no | yes | no |
+  | 4 | yes | yes | no | yes |
+
+  What does the table best support?
+options:
+  - id: a
+    text: 'Nothing, since four trays can''t show anything.'
+    feedback: 'They narrow the suspects, though more trays would help.'
+  - id: b
+    text: 'The heat lamp is the prime suspect: every mouldy tray had it, and the one clean tray didn''t.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Fertilizer is the prime suspect.'
+    feedback: 'Tray 2 grew mould without it, and tray 3 had it and stayed clean.'
+  - id: d
+    text: 'Tap water is the prime suspect.'
+    feedback: 'Tray 4 grew mould without it, and tray 3 had it and stayed clean.'
+answer: b
+hint: 'Compare tray 1 with tray 3.'
+explanation: |-
+  Heat lamp: yes, yes, no, yes, which matches the mould column. Trays 1 and 3 differ only in the lamp, which is the method of difference. The lamp may work through something that goes with it, such as covering the tray.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: |-
+  The 50 worst-performing salespeople are sent on a course. The next month their sales rise by 15%. What would tell us how much of the rise is due to the course?
+options:
+  - id: a
+    text: 'The change over the same month for equally poor performers who weren''t sent on it'
+    feedback: 'Right.'
+  - id: b
+    text: 'The opinion of the people who gave the course'
+    feedback: 'They have an interest, and they don''t know what would have happened without it.'
+  - id: c
+    text: 'A list of the topics covered'
+    feedback: 'That says what was done, not what it achieved.'
+  - id: d
+    text: 'The change over the same month for the best performers'
+    feedback: 'They will tend to regress the other way.'
+answer: a
+hint: 'They were picked for being at the bottom.'
+explanation: |-
+  Some of the bottom 50 had an unlucky month and would have risen anyway. An equally low group that didn't go shows how much. Best of all, take the bottom 100 and choose at random who goes.
+```
+
+```mcf-question
+id: r5
+type: multiple_select
+prompt: 'Which are differences between a randomized experiment and an observational study? Choose all that apply.'
+options:
+  - id: a
+    text: 'An observational study can never support a causal claim.'
+  - id: b
+    text: 'Only the experiment can use statistics.'
+  - id: c
+    text: 'In the experiment, chance decides who gets the treatment.'
+  - id: d
+    text: 'In the observational study, unmeasured common causes are a constant worry.'
+answer: [c, d]
+scoring: partial
+hint: 'What does randomizing buy you?'
+explanation: |-
+  Randomizing breaks the link between the treatment and everything else about the people. Observational studies use statistics as well, and with enough care, size, and agreement among methods they can support causal claims strongly. The case against smoking was built largely in this way.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: '"People who finish our online course earn 20% more than people who sign up and drop out. The course raises earnings." What is the best repair?'
+options:
+  - id: a
+    text: 'Ask finishers whether they think that the course raised their earnings.'
+    feedback: 'They can''t see what would have happened otherwise.'
+  - id: b
+    text: 'Offer places at random to some of those who apply, and compare everyone offered a place with everyone who wasn''t.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Compare finishers with the general public.'
+    feedback: 'That adds more differences.'
+  - id: d
+    text: 'Survey a larger number of people who finished.'
+    feedback: 'The same bias on a bigger scale.'
+answer: b
+hint: 'What makes someone finish a course?'
+explanation: |-
+  Finishers are likely to be more organized, to have more time or to have better jobs already. Random offers make the two groups alike to begin with, and comparing *everyone* who was offered a place keeps persistence from sneaking back in.
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: |-
+  Six studies test a treatment that does nothing. Each has a 5% chance of a false alarm, independently. What is the probability that **none** gives a false alarm? Give two decimal places.
+answer: 0.74
+tolerance:
+  absolute: 0.005
+hint: '0.95 for each.'
+explanation: '$0.95^6 \approx 0.735$, which rounds to 0.74. (So there''s about a 26% chance that at least one does.)'
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: |-
+  Which conclusion does this support best? "In a blinded trial, 100 people were randomly given either real or sham acupuncture for back pain. Both groups improved by about the same amount."
+options:
+  - id: a
+    text: 'The improvement wasn''t due to whatever the real needles add beyond the sham treatment.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Acupuncture made nobody feel better.'
+    feedback: 'Both groups improved.'
+  - id: c
+    text: 'The patients were pretending.'
+    feedback: 'Nothing suggests that.'
+  - id: d
+    text: 'The trial failed.'
+    feedback: 'It gave an informative result.'
+answer: a
+hint: 'What is the only difference between the two groups?'
+explanation: |-
+  The groups had everything in common, including expectation, attention and time, except the real needling. As they did equally well, the improvement came from something they shared, perhaps expectation or natural recovery. A small trial could still have missed a small difference.
+```
+
+```mcf-question
+id: r9
+type: matching
+prompt: 'Name the flaw that is most serious in each study.'
+premises:
+  - id: p1
+    text: '"We gave our new pillow to 30 people. 24 slept better."'
+  - id: p2
+    text: '"Half the class chose the new textbook; they did better."'
+  - id: p3
+    text: '"The trainer who designed the program scored everyone''s fitness, knowing who had done it."'
+  - id: p4
+    text: '"Of the 25 health measures that we looked at, tooth colour improved significantly."'
+responses:
+  - id: r1
+    text: 'No control group'
+  - id: r2
+    text: 'Participants chose their own group'
+  - id: r3
+    text: 'Outcome judged by someone who isn''t blinded'
+  - id: r4
+    text: 'Many comparisons'
+answer:
+  p1: r1
+  p2: r2
+  p3: r3
+  p4: r4
+scoring: partial
+reuse_responses: false
+hint: 'Compared with what, chosen by whom, judged by whom, one of how many?'
+explanation: |-
+  Without a control group we can't tell what 24 of 30 means. Choosing invites selection. A designer hopes for success. With 25 measures at the 0.05 level, more than one false alarm is expected, since $25\times 0.05 = 1.25$.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: 'A cause that **raises the probability** of its effect without guaranteeing it can best be shown by which finding?'
+options:
+  - id: a
+    text: 'One person was exposed and didn''t develop the effect.'
+    feedback: 'This is compatible with the claim and doesn''t support it.'
+  - id: b
+    text: 'Everyone who developed the effect had been exposed.'
+    feedback: 'We need to know about the exposed who didn''t, and about the unexposed.'
+  - id: c
+    text: 'In a randomized trial, 30% of the exposed and 20% of the unexposed develop the effect.'
+    feedback: 'Right.'
+  - id: d
+    text: 'One person was exposed and developed the effect.'
+    feedback: 'It might have happened anyway.'
+answer: c
+hint: 'You need two rates and a fair comparison.'
+explanation: |-
+  Probabilistic causes show up as differences between rates. Randomizing makes it unlikely that something else accounts for the difference. Single cases, for or against, say very little.
+```
+
+```mcf-question
+id: r11
+type: true_false
+prompt: 'True or false: if A causes B, then A and B must be correlated in every set of data.'
+answer: false
+hint: 'Recall the coffee drinkers who sleep badly.'
+explanation: |-
+  False. A second influence can hide the link. If people who sleep badly give up coffee, coffee may keep people awake and yet show no correlation with bad sleep. A sample may also be too small or too narrow to show it.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  "After the province raised the fine for littering, litter fell by 10%. In the neighbouring province, which didn't change its fine, litter fell by 9% over the same months." What is the best reading?
+options:
+  - id: a
+    text: 'Most of the fall probably had some other cause that affected both provinces.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The fine cut litter by 10%.'
+    feedback: 'The comparison suggests about 1 point.'
+  - id: c
+    text: 'The fine in one province cut litter in the other.'
+    feedback: 'Possible, but nothing suggests it.'
+  - id: d
+    text: 'The fine had no effect at all.'
+    feedback: 'There may be a small one, or the two provinces may differ in ways that hide a larger one.'
+answer: a
+hint: 'What would have happened without the fine?'
+explanation: |-
+  The neighbour works as a rough control group. It suggests that litter would have fallen by about 9% anyway, perhaps because of the weather. That leaves about 1 point for the fine. As the provinces weren't chosen at random, hold this conclusion loosely.
+```
+
+```mcf-question
+id: r13
+type: ordering
+prompt: 'A friend says that a wristband improves balance. Put these steps of a home-made test into order.'
+items:
+  - id: a
+    text: 'Get a real band and a similar-looking plain one, and have a third person label them 1 and 2 in secret.'
+  - id: b
+    text: 'Agree that the outcome will be seconds standing on one leg, and that you''ll compare averages.'
+  - id: c
+    text: 'Time each trial without knowing which band is the real one.'
+  - id: d
+    text: 'Ask the third person which band was real, and compare the averages.'
+  - id: e
+    text: 'For each of 30 trials, toss a coin to decide which band to wear.'
+answer: [b, a, e, c, d]
+scoring: partial
+hint: 'The secret comes out last.'
+explanation: |-
+  The outcome is fixed first, so that nobody can switch to a luckier one. The third person makes it double-blind. The coin randomizes the order, which deals with practice and tiredness. The key is revealed only when all the times are in.
+```
+
+```mcf-question
+id: r14
+type: multiple_choice
+prompt: '"Shark attacks rise in the same months as sales of sunglasses. We should ban sunglasses." What does the mistake show about correlation?'
+options:
+  - id: a
+    text: 'Correlated things always share a mechanism.'
+    feedback: 'Not a direct one.'
+  - id: b
+    text: 'A correlation can be good for predicting and useless for deciding what to change.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Correlations are always due to chance.'
+    feedback: 'This one isn''t. It comes back every summer.'
+  - id: d
+    text: 'Correlations are never useful.'
+    feedback: 'Sales of sunglasses really would help you to predict the season for attacks.'
+answer: b
+hint: 'What would happen to attacks if sunglasses vanished?'
+explanation: |-
+  Sunny weather sends people out to buy sunglasses and into the sea. Knowing sales would help to *predict* attacks. Changing sales would do nothing to them. Predicting needs a stable pattern. Acting needs a cause.
+```
+
+:::mcf-end

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Gaussian pillbox through a charged sheet</title>
+<desc id="d">A short box pokes through a large charged sheet. The field leaves through both end faces and none crosses the sides.</desc>
+<rect width="480" height="250" fill="#ffffff"/>
+<polygon points="215.0,20.0 265.0,50.0 265.0,235.0 215.0,205.0" fill="#fbe3df" stroke="#c0392b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="240.0" y="55.0" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="240.0" y="80.0" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="240.0" y="185.0" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="240.0" y="212.0" font-size="16" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<ellipse cx="140.0" cy="128.0" rx="14.0" ry="34.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<ellipse cx="340.0" cy="128.0" rx="14.0" ry="34.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="140.0" y1="94.0" x2="340.0" y2="94.0" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+<line x1="140.0" y1="162.0" x2="340.0" y2="162.0" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+<line x1="354.0" y1="112.0" x2="423.4" y2="112.0" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="430.0,112.0 420.2,117.0 420.2,107.0" fill="#1e7d4f"/>
+<line x1="126.0" y1="112.0" x2="56.6" y2="112.0" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="50.0,112.0 59.8,107.0 59.8,117.0" fill="#1e7d4f"/>
+<line x1="354.0" y1="128.0" x2="423.4" y2="128.0" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="430.0,128.0 420.2,133.0 420.2,123.0" fill="#1e7d4f"/>
+<line x1="126.0" y1="128.0" x2="56.6" y2="128.0" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="50.0,128.0 59.8,123.0 59.8,133.0" fill="#1e7d4f"/>
+<line x1="354.0" y1="144.0" x2="423.4" y2="144.0" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="430.0,144.0 420.2,149.0 420.2,139.0" fill="#1e7d4f"/>
+<line x1="126.0" y1="144.0" x2="56.6" y2="144.0" stroke="#1e7d4f" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="50.0,144.0 59.8,139.0 59.8,149.0" fill="#1e7d4f"/>
+<text x="440.0" y="100.0" font-size="18" fill="#1e7d4f" text-anchor="middle">E</text>
+<text x="44.0" y="100.0" font-size="18" fill="#1e7d4f" text-anchor="middle">E</text>
+<text x="340.0" y="84.0" font-size="16" fill="#1a1a2e" text-anchor="middle">area A</text>
+<text x="290.0" y="224.0" font-size="18" fill="#c0392b" text-anchor="middle">σ</text>
+</svg>

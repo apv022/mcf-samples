@@ -1,0 +1,172 @@
+---
+id: surface-area
+title: "Area of a surface of revolution"
+description: "Wrap thin bands around an axis: circumference times slant width."
+estimated_duration: PT45M
+learning_outcomes:
+  - id: surface-setup
+    statement: "Set up and evaluate surface areas about either axis."
+completion:
+  all:
+    - activity: surf-notes
+      requirement: viewed
+    - activity: surf-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: surf-notes
+title: "Bands, not discs"
+:::
+
+*Surface area appeared in one of the SFU lecture lists we found (Fall 2022) but not in the later two. Check your syllabus.*
+
+## Painting a vase
+
+Rotate a curve about an axis and ask how much paint covers the surface. Take a tiny piece of the curve with length $ds$ at distance $r$ from the axis. It sweeps out a narrow band. Cut the band and flatten it: a strip about $2\pi r$ long and $ds$ wide. So
+$$S=\int2\pi r\,ds,\qquad r=\text{distance to the axis},\qquad ds=\sqrt{1+(y')^2}\,dx .$$
+
+- About the $x$-axis: $r=y$, so $S=\int_a^b2\pi y\sqrt{1+(y')^2}\,dx$ (for $y\ge0$).
+- About the $y$-axis: $r=x$, so $S=\int_a^b2\pi x\sqrt{1+(y')^2}\,dx$.
+
+**Why $ds$ and not $dx$?** For volume, a disc of thickness $dx$ was fine, because the bit of volume lost at the slanted edge is proportional to $dx^2$. For area, the slant matters at first order. Test it on a cone with radius $R$ and height $H$: the lateral area is $\pi R\sqrt{R^2+H^2}$. Using $dx$ would give $\pi RH$, which is wrong, and for a very flat cone ($H\to0$) it gives 0 instead of the area of a disc.
+
+## Worked example 1: about the $y$-axis
+
+**Problem.** The arc $y=x^2$, $0\le x\le2$, is rotated about the $y$-axis to make a bowl. Find its surface area.
+
+**Solve.** $r=x$ and $ds=\sqrt{1+4x^2}\,dx$:
+$$S=\int_0^22\pi x\sqrt{1+4x^2}\,dx=\frac\pi4\int_1^{17}\sqrt u\,du=\frac\pi6\left(17^{3/2}-1\right)\approx36.2 .$$
+
+**Check.** The bowl covers a disc of radius 2 (area 12.6), and a cone with the same rim and depth 4 has area $\pi(2)\sqrt{4+16}=28.1$. The parabola bulges outside that cone, so 36.2 is believable ✓.
+
+## Worked example 2: slices of a sphere
+
+**Problem.** Find the area of the part of a sphere of radius $R$ between two parallel planes a distance $h$ apart.
+
+**Solve.** Rotate $y=\sqrt{R^2-x^2}$ about the $x$-axis. $y'=\frac{-x}{\sqrt{R^2-x^2}}$, so $1+(y')^2=\frac{R^2}{R^2-x^2}$ and
+$$2\pi y\,ds=2\pi\sqrt{R^2-x^2}\cdot\frac{R}{\sqrt{R^2-x^2}}\,dx=2\pi R\,dx .$$
+The root cancels. Therefore $S=\int_c^{c+h}2\pi R\,dx=2\pi Rh$.
+
+**Interpretation.** The area depends only on the thickness $h$, not on where you cut. Slices of equal thickness from the end and the middle of an orange have the same amount of peel. With $h=2R$ you get the whole sphere, $4\pi R^2$ ✓.
+
+## Worked example 3: finite volume, infinite surface
+
+**Problem.** Rotate $y=\frac1x$, $x\ge1$, about the $x$-axis. We found the volume $\pi$. What is the surface area?
+
+**Solve.** $S=\int_1^\infty\frac{2\pi}x\sqrt{1+\frac1{x^4}}\,dx$. Since the root is greater than 1, the integrand is larger than $\frac{2\pi}x$, whose integral diverges. By comparison $S$ is infinite, although the solid could be filled with $\pi$ cubic units of paint. (There is no contradiction. A mathematical coat of paint has the same thickness everywhere, and the horn soon becomes narrower than any fixed thickness.)
+
+## Common mistakes
+
+- **Using $\pi r^2$.** That is the area of a disc, not of a band.
+- **Using $dx$ instead of $ds$.**
+- **The wrong radius.** For rotation about the $y$-axis the radius is $x$, even though the curve is written as $y=f(x)$.
+- **Treating $2\pi$ and the radius as constants** when the radius varies.
+
+## Recap
+
+- $S=\int2\pi r\,ds$. The radius is the distance to the axis.
+- A zone of a sphere has area $2\pi Rh$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: surf-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The segment $y=3x$, $0\le x\le2$, is rotated about the $x$-axis. Find the area of the cone''s curved surface, to 1 decimal place, and confirm it with $\pi R\sqrt{R^2+H^2}$.'
+answer: 119.2
+tolerance: {absolute: 0.3}
+hint: '$ds=\sqrt{10}\,dx$.'
+explanation: '$S=\int_0^22\pi(3x)\sqrt{10}\,dx=12\pi\sqrt{10}\approx119.2$. The cone has $R=6$, $H=2$: $\pi(6)\sqrt{40}=12\pi\sqrt{10}$ ✓.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'The arc $y=\sqrt x$, $1\le x\le4$, is rotated about the $x$-axis. Find the surface area to 2 decimal places.'
+answer: 30.85
+tolerance: {absolute: 0.06}
+hint: '$\sqrt x\sqrt{1+\frac1{4x}}=\sqrt{x+\frac14}$.'
+explanation: '$S=2\pi\int_1^4\sqrt{x+\frac14}\,dx=\frac{4\pi}3\left(4.25^{3/2}-1.25^{3/2}\right)\approx30.85$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'The arc $y=\ln x$, $1\le x\le3$, is rotated about the $y$-axis. Which integral gives the area?'
+options:
+  - {id: a, text: '$\displaystyle\int_1^32\pi\ln x\sqrt{1+\tfrac1{x^2}}\,dx$', feedback: 'That is rotation about the $x$-axis.'}
+  - {id: b, text: '$\displaystyle\int_1^3\pi x^2\sqrt{1+\tfrac1{x^2}}\,dx$', feedback: 'A band has length $2\pi r$, not $\pi r^2$.'}
+  - {id: c, text: '$\displaystyle\int_0^{\ln3}2\pi x\sqrt{1+\tfrac1{x^2}}\,dx$', feedback: 'The limits are $y$-values, but the integrand is in $x$.'}
+  - {id: d, text: '$\displaystyle\int_1^32\pi x\sqrt{1+\tfrac1{x^2}}\,dx$', feedback: 'Correct.'}
+answer: d
+hint: 'The distance from a point on the curve to the $y$-axis is $x$.'
+explanation: '$r=x$ and $ds=\sqrt{1+\frac1{x^2}}\,dx$. It simplifies to $\int_1^32\pi\sqrt{x^2+1}\,dx$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A parabolic dish has a rim of diameter 2 m and depth 0.25 m, so its profile is $y=\frac{x^2}4$ for $0\le x\le1$. How much sheet metal covers it, in m²? Give 2 decimal places.'
+answer: 3.33
+unit: m²
+tolerance: {absolute: 0.01}
+hint: '$y''=\frac x2$. Substitute $u=1+\frac{x^2}4$.'
+explanation: '$S=\int_0^12\pi x\sqrt{1+\frac{x^2}4}\,dx=\frac{8\pi}3\left(1.25^{3/2}-1\right)\approx3.33$ m². A flat disc of radius 1 m has area $3.14$ m², so a shallow dish should be slightly more ✓.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Two parallel planes cut a sphere of radius 6 cm at distances 1 cm and 4 cm from the centre, on the same side. Find the area of the zone between them in cm², to the nearest whole number.'
+answer: 113
+unit: cm²
+tolerance: {absolute: 0.6}
+hint: 'Use the result of Example 2.'
+explanation: '$S=2\pi Rh=2\pi(6)(3)=36\pi\approx113$ cm².'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: surf-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The arc $y=\frac{x^3}3$, $0\le x\le1$, is rotated about the $x$-axis. Find the surface area to 3 decimal places.'
+answer: 0.638
+tolerance: {absolute: 0.002}
+explanation: '$S=\int_0^1\frac{2\pi x^3}3\sqrt{1+x^4}\,dx$. With $u=1+x^4$: $\frac\pi6\int_1^2\sqrt u\,du=\frac\pi9\left(2\sqrt2-1\right)\approx0.638$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'The arc $y=\frac{x^2}4-\frac{\ln x}2$, $1\le x\le2$, is rotated about the $y$-axis. Find the surface area to 2 decimal places.'
+answer: 10.47
+tolerance: {absolute: 0.02}
+explanation: '$y''=\frac x2-\frac1{2x}$ and $1+(y'')^2=\left(\frac x2+\frac1{2x}\right)^2$. $S=2\pi\int_1^2x\left(\frac x2+\frac1{2x}\right)dx=2\pi\left(\frac76+\frac12\right)=\frac{10\pi}3\approx10.47$.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'Two bands of equal thickness, one cut near the pole of a sphere and one at its equator, have equal curved surface area.'
+answer: true
+explanation: 'The area is $2\pi Rh$ and depends only on the thickness $h$. Near the pole the circles are smaller, but the surface is more slanted, and the two effects cancel exactly.'
+```
+
+:::mcf-end

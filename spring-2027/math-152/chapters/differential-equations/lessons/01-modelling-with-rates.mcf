@@ -1,0 +1,250 @@
+---
+id: modelling-rates
+title: "Modelling with differential equations"
+description: "Translate rate statements into equations, check solutions, and read behaviour from direction fields and Euler's method."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: de-translate
+    statement: "Write a differential equation from a description, verify solutions, and find and classify equilibria."
+  - id: de-euler
+    statement: "Interpret a direction field and carry out Euler's method."
+completion:
+  all:
+    - activity: derates-notes
+      requirement: viewed
+    - activity: derates-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: derates-notes
+title: "When you know the rate but not the function"
+:::
+
+## Laws of nature are about change
+
+Physics, chemistry and biology rarely tell you a quantity directly. They tell you how fast it changes *given its present value*. "A hot object cools faster when it is much hotter than the room." "A population grows in proportion to its size." An equation that contains an unknown function and its derivatives is a **differential equation** (DE).
+
+A **solution** is a function that makes the equation true for all $t$ in an interval. There are usually infinitely many, one for each value of a constant. An **initial condition** such as $y(0)=5$ picks one.
+
+## From words to an equation
+
+Four translations cover most problems:
+
+| Words | Symbols |
+|---|---|
+| "the rate of change of $P$" | $\frac{dP}{dt}$ |
+| "is proportional to $P$" | $=kP$ |
+| "is proportional to the difference between $T$ and 20" | $=k(T-20)$ |
+| "rate in minus rate out" | $\frac{dV}{dt}=(\text{in})-(\text{out})$ |
+
+A routine that doesn't fail:
+
+1. Name the unknown function and its units. Name the time unit.
+2. Write $\frac{d(\ )}{dt}=$ and describe the right side in words first.
+3. Replace the words with symbols. Decide the **sign** by asking "is it increasing or decreasing now?"
+4. Check that both sides have the same units.
+5. Write the initial condition.
+
+**Example.** "A rumour spreads in a school of 800 at a rate proportional to the product of the number who know it and the number who don't." Let $R(t)$ be the number who know it after $t$ days. Then 800 − $R$ don't, and $\frac{dR}{dt}=kR(800-R)$ with $k>0$. Units of $k$: per person per day.
+
+## Checking a solution
+
+Differentiate and substitute. You don't need to know where the solution came from.
+
+**Example.** Is $y=x-1+2e^{-x}$ a solution of $y'=x-y$ with $y(0)=1$? Left side: $y'=1-2e^{-x}$. Right side: $x-(x-1+2e^{-x})=1-2e^{-x}$ ✓. And $y(0)=0-1+2=1$ ✓.
+
+## Equilibria: solutions you get for free
+
+If the right side depends only on $y$, as in $y'=g(y)$, every zero of $g$ gives a **constant** solution, called an equilibrium. Around it, look at the sign of $g$:
+
+- arrows point towards it from both sides: **stable**;
+- arrows point away: **unstable**.
+
+**Example.** $y'=y(3-y)$. The equilibria are $0$ and $3$. For $0<y<3$, $y'>0$. For $y>3$, $y'<0$. For $y<0$, $y'<0$. So 3 is stable and 0 is unstable. Without solving anything we know that every solution starting above 0 approaches 3.
+
+## Direction fields
+
+The equation $y'=F(x,y)$ gives a slope at every point of the plane. Draw a short segment with that slope at many points. A solution curve must follow the segments, as a cork follows a current.
+
+![Direction field of y prime equals x minus y. Short segments slope down above the line y equals x and up below it. A solution curve starting at 0, 1 dips and then rises, approaching the line y equals x minus 1.](asset:direction-field)
+
+For $y'=x-y$ the segments are horizontal along the line $y=x$, slope down above it and slope up below it. All solutions approach the line $y=x-1$, which fits the formula, since $2e^{-x}\to0$.
+
+## Euler's method
+
+Follow the field with small straight steps. From $(x_n,y_n)$ step by $h$ along the slope there:
+$$x_{n+1}=x_n+h,\qquad y_{n+1}=y_n+h\,F(x_n,y_n).$$
+
+## Worked example: four Euler steps
+
+**Problem.** For $y'=x-y$, $y(0)=1$, estimate $y(1)$ with $h=0.25$.
+
+| $n$ | $x_n$ | $y_n$ | slope $x_n-y_n$ | $y_{n+1}=y_n+0.25\cdot$slope |
+|---|---|---|---|---|
+| 0 | 0 | 1 | $-1$ | 0.75 |
+| 1 | 0.25 | 0.75 | $-0.5$ | 0.625 |
+| 2 | 0.5 | 0.625 | $-0.125$ | 0.59375 |
+| 3 | 0.75 | 0.59375 | $0.15625$ | 0.63281 |
+
+So $y(1)\approx0.633$. The exact value is $2e^{-1}=0.736$.
+
+**Check.** The solution is concave up, so tangent lines lie below it and Euler's estimate should be too low ✓. Halving $h$ roughly halves the error.
+
+## Common mistakes
+
+- **Wrong sign for decay or cooling.** Test it: if $T>20$, must $T'$ be negative?
+- **Using the new $x$ with the old $y$** in Euler's method. Slope and point belong together at the *start* of the step.
+- **Forgetting that a constant can be a solution.**
+- **Confusing "proportional to time" with "proportional to the amount".** The first gives $kt$, the second $ky$.
+
+## Recap
+
+- Rate = (words into symbols). Check signs and units.
+- Zeros of $g$ in $y'=g(y)$ are equilibria. The sign of $g$ tells where solutions go.
+- Euler: $y_{n+1}=y_n+hF(x_n,y_n)$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: derates-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each description to its differential equation ($k>0$).'
+premises:
+  - {id: m1, text: 'A tax debt grows at a rate proportional to its size.'}
+  - {id: m2, text: 'A puddle evaporates at a rate proportional to the square root of its volume.'}
+  - {id: m3, text: 'A frozen meal in a room at 21 °C warms at a rate proportional to the temperature difference.'}
+  - {id: m4, text: 'A tank gains 21 L/h and loses water at a rate proportional to its volume.'}
+responses:
+  - {id: r1, text: '$y''=-k\sqrt y$'}
+  - {id: r2, text: '$y''=21-ky$'}
+  - {id: r3, text: '$y''=ky$'}
+  - {id: r4, text: '$y''=k(21-y)$'}
+answer: {m1: r3, m2: r1, m3: r4, m4: r2}
+scoring: partial
+hint: 'Decide the sign of $y''$ for each story first.'
+explanation: 'Debt: growth proportional to the amount. Puddle: decreasing, so a minus sign with $\sqrt y$. Meal: $y<21$ and rising, so $k(21-y)>0$. Tank: rate in minus rate out.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which function is a solution of $y''''+4y=0$?'
+options:
+  - {id: a, text: '$y=e^{-2x}$', feedback: 'Then $y''''=+4e^{-2x}$ and the sum is $8e^{-2x}$.'}
+  - {id: b, text: '$y=\sin4x$', feedback: 'Then $y''''=-16\sin4x$.'}
+  - {id: c, text: '$y=3\sin2x$', feedback: 'Correct.'}
+  - {id: d, text: '$y=4x$', feedback: 'Then $y''''=0$, but $4y\neq0$.'}
+answer: c
+hint: 'Differentiate twice and substitute.'
+explanation: '$y''''=-12\sin2x=-4y$, so $y''''+4y=0$ ✓. The factor 3 makes no difference.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For which positive $k$ is $y=e^{kx}$ a solution of $y''''-y''-6y=0$?'
+answer: 3
+tolerance: {absolute: 0.01}
+hint: 'Substitute and factor out $e^{kx}$.'
+explanation: '$(k^2-k-6)e^{kx}=0$ gives $(k-3)(k+2)=0$, so $k=3$ (or $-2$).'
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'For $y''=y(3-y)(y+1)$, which equilibria are *stable*?'
+options:
+  - {id: a, text: '$y=-1$'}
+  - {id: b, text: '$y=0$'}
+  - {id: c, text: '$y=1$'}
+  - {id: d, text: '$y=3$'}
+answer: [a, d]
+scoring: partial
+hint: 'Find the sign of the right side on each interval between equilibria.'
+explanation: 'The signs of $y''$ are: $y<-1$: $+$. $-1<y<0$: $-$. $0<y<3$: $+$. $y>3$: $-$. Arrows point towards $-1$ and $3$ and away from $0$. The value $y=1$ is not an equilibrium.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Use Euler''s method with $h=0.1$ to estimate $y(0.2)$ for $y''=x+y^2$, $y(0)=1$. Give 3 decimal places.'
+answer: 1.231
+tolerance: {absolute: 0.0015}
+hint: 'Two steps. The first slope is $0+1^2$.'
+explanation: '$y_1=1+0.1(1)=1.1$. The slope at $(0.1,1.1)$ is $0.1+1.21=1.31$, so $y_2=1.1+0.131=1.231$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A parachutist''s speed satisfies $v''=9.8-0.2v$ (m/s, s). What speed do they approach, in m/s?'
+answer: 49
+unit: m/s
+tolerance: {absolute: 0.1}
+hint: 'Find the equilibrium.'
+explanation: '$9.8-0.2v=0$ gives $v=49$ m/s. For $v<49$ the speed increases, and for $v>49$ it decreases, so this equilibrium is stable.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: derates-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Use Euler''s method with $h=0.1$ to estimate $y(1.3)$ for $y''=2xy$, $y(1)=1$. Give 3 decimal places.'
+answer: 1.815
+tolerance: {absolute: 0.003}
+explanation: '$y(1.1)\approx1+0.1(2)=1.2$. $y(1.2)\approx1.2+0.1(2.2)(1.2)=1.464$. $y(1.3)\approx1.464+0.1(2.4)(1.464)=1.815$. The exact value $e^{0.69}=1.994$ is larger, because the solution is concave up.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'The functions $y=x^2+\frac Cx$ solve $xy''+y=3x^2$. For the solution with $y(1)=5$, find $y(2)$.'
+answer: 6
+tolerance: {absolute: 0.01}
+explanation: '$1+C=5$ gives $C=4$, so $y(2)=4+2=6$. Check the family: $x\left(2x-\frac C{x^2}\right)+x^2+\frac Cx=3x^2$ ✓.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Coffee at temperature $T$ stands in a room at 20 °C and cools at a rate proportional to the temperature difference. With $k>0$, which equation is right?'
+options:
+  - {id: a, text: '$T''=k(T-20)$', feedback: 'For hot coffee $T-20>0$, so this says it heats up.'}
+  - {id: b, text: '$T''=-k(T-20)$', feedback: 'Correct.'}
+  - {id: c, text: '$T''=-kT+20$', feedback: 'The equilibrium would be $\frac{20}k$, not 20. The $k$ multiplies the whole difference.'}
+  - {id: d, text: '$T''=-k(20-T)$', feedback: 'This equals $k(T-20)$, which is positive for hot coffee.'}
+answer: b
+explanation: 'The rate must be negative when $T>20$, zero when $T=20$, and proportional to $T-20$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'In the direction field of $y''=y-x^2$, what do the segments look like along the parabola $y=x^2$?'
+options:
+  - {id: a, text: 'Vertical', feedback: 'The slope is $y-x^2$, which is small there, not infinite.'}
+  - {id: b, text: 'They have slope $2x$, along the parabola', feedback: 'That would make $y=x^2$ a solution. It is not: $y''=2x$, but $y-x^2=0$.'}
+  - {id: c, text: 'They all have slope 1', feedback: 'Put $y=x^2$ into the right side.'}
+  - {id: d, text: 'Horizontal', feedback: 'Correct.'}
+answer: d
+explanation: 'On $y=x^2$ the slope $y-x^2$ is 0. Solutions cross this curve with a horizontal tangent, so their local extremes lie on it.'
+```
+
+:::mcf-end

@@ -1,0 +1,268 @@
+---
+id: least-squares
+title: "Least squares"
+estimated_duration: PT70M
+learning_outcomes:
+  - {id: normal, statement: "Derive and solve the normal equations, and find the least squares error."}
+  - {id: fit, statement: "Fit lines, polynomials and other linear models to data."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "The best answer to an unsolvable system"
+:::
+
+# Five measurements, two unknowns
+
+You measure five points that ought to lie on a line, $y=c+mt$. That gives five equations in the two unknowns $c$ and $m$, and because of measurement error no line passes through all five points. The system has no solution, but it still has a **best** answer. Finding it is probably the most used calculation in all of applied linear algebra.
+
+## The problem
+
+Let $A$ be $m\times n$, usually with $m>n$. A **least squares solution** of $A\mathbf x=\mathbf b$ is an $\hat{\mathbf x}$ that makes $\lVert\mathbf b-A\mathbf x\rVert$ as small as possible.
+
+As $\mathbf x$ varies, $A\mathbf x$ runs through $\operatorname{Col}A$. So we want the point of $\operatorname{Col}A$ closest to $\mathbf b$, and that is the projection: $A\hat{\mathbf x}=\operatorname{proj}_{\operatorname{Col}A}\mathbf b$.
+
+## The normal equations
+
+The error $\mathbf b-A\hat{\mathbf x}$ must be orthogonal to $\operatorname{Col}A$, that is to every column of $A$. The columns of $A$ are the rows of $A^{\mathsf T}$, so
+
+$$
+A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf0\quad\Longleftrightarrow\quad A^{\mathsf T}A\,\hat{\mathbf x}=A^{\mathsf T}\mathbf b .
+$$
+
+These are the **normal equations**. They are always consistent.
+
+**Theorem.** The least squares solution is unique exactly when the columns of $A$ are independent, and then $\hat{\mathbf x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf b$.
+
+**Why.** If $A^{\mathsf T}A\mathbf x=\mathbf0$, then $\lVert A\mathbf x\rVert^2=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=0$, so $A\mathbf x=\mathbf0$. Hence $A^{\mathsf T}A$ and $A$ have the same null space, and the square matrix $A^{\mathsf T}A$ is invertible exactly when $A$ has independent columns. ∎
+
+You can't "cancel" $A^{\mathsf T}$ or split $(A^{\mathsf T}A)^{-1}$ into $A^{-1}(A^{\mathsf T})^{-1}$. $A$ isn't square.
+
+## Example 1
+
+**Problem.** Find the least squares solution and the error for $A=\begin{bmatrix}1&1\\1&-1\\0&1\end{bmatrix}$, $\mathbf b=(2,0,7)$.
+
+**Solve.** $A^{\mathsf T}A=\begin{bmatrix}2&0\\0&3\end{bmatrix}$ and $A^{\mathsf T}\mathbf b=(2,\,2-0+7)=(2,9)$. So $\hat{\mathbf x}=(1,3)$.
+
+$A\hat{\mathbf x}=(4,-2,3)$ and $\mathbf b-A\hat{\mathbf x}=(-2,2,4)$. The **least squares error** is $\sqrt{4+4+16}=\sqrt{24}\approx4.90$.
+
+**Check** that the error is orthogonal to both columns: $-2+2=0$ ✓, $-2-2+4=0$ ✓. Always do this.
+
+$A^{\mathsf T}A$ was diagonal because the columns happen to be orthogonal, and then each weight is a one-dimensional projection.
+
+## Fitting a line
+
+For data $(t_i,y_i)$ and the model $y=c+mt$, each point gives a row $(1,t_i)$. We minimize the sum of squared **vertical** errors.
+
+![Five data points and the line y = 0.6 + t with red vertical segments from the points to the line](asset:least-squares-line)
+
+## Example 2: a line
+
+**Problem.** Fit $y=c+mt$ to $(0,1),(1,1),(2,3),(3,3),(4,5)$. Predict $y$ at $t=5$.
+
+**Solve.**
+
+$$
+A=\begin{bmatrix}1&0\\1&1\\1&2\\1&3\\1&4\end{bmatrix},\quad\mathbf b=\begin{bmatrix}1\\1\\3\\3\\5\end{bmatrix},\qquad
+A^{\mathsf T}A=\begin{bmatrix}5&10\\10&30\end{bmatrix},\quad A^{\mathsf T}\mathbf b=\begin{bmatrix}13\\36\end{bmatrix}.
+$$
+
+$R_2-2R_1$: $10m=10$, so $m=1$ and $5c=3$, $c=0.6$. The line is $y=0.6+t$, and the prediction at $t=5$ is $5.6$.
+
+**Check.** The errors are $0.4,-0.6,0.4,-0.6,0.4$. They add to 0, which is orthogonality to the column of ones, and $0-0.6+0.8-1.8+1.6=0$, orthogonality to the $t$ column ✓. The sum of squares is $3(0.16)+2(0.36)=1.2$.
+
+The entries have a pattern worth knowing: $A^{\mathsf T}A=\begin{bmatrix}n&\sum t_i\\\sum t_i&\sum t_i^2\end{bmatrix}$, $A^{\mathsf T}\mathbf b=\begin{bmatrix}\sum y_i\\\sum t_iy_i\end{bmatrix}$. If you shift $t$ so that $\sum t_i=0$, the matrix becomes diagonal.
+
+## Other linear models
+
+The model only has to be linear **in the unknown coefficients**.
+
+| Model | Row for a data point |
+|---|---|
+| $y=c_0+c_1t+c_2t^2$ | $(1,\ t,\ t^2)$ |
+| $y=a\cos t+b\sin t$ | $(\cos t,\ \sin t)$ |
+| $y=c_0+c_1u+c_2w$ (two inputs) | $(1,\ u,\ w)$ |
+| $y=ke^{at}$ | Not linear. Take logs: $\ln y=\ln k+at$, row $(1,\ t)$ |
+
+The last one minimizes errors in $\ln y$, not in $y$, so it gives small values relatively more weight.
+
+## Example 3: a parabola
+
+**Problem.** Fit $y=c_0+c_1t+c_2t^2$ to $(-2,5),(-1,2),(0,1),(1,3),(2,9)$.
+
+**Solve.** The $t$-values are symmetric, so odd sums vanish: $\sum t=\sum t^3=0$, $\sum t^2=10$, $\sum t^4=34$. Also $\sum y=20$, $\sum ty=-10-2+3+18=9$, $\sum t^2y=20+2+3+36=61$:
+
+$$
+\begin{bmatrix}5&0&10\\0&10&0\\10&0&34\end{bmatrix}\begin{bmatrix}c_0\\c_1\\c_2\end{bmatrix}=\begin{bmatrix}20\\9\\61\end{bmatrix}.
+$$
+
+$c_1=0.9$. $R_3-2R_1$: $14c_2=21$, so $c_2=1.5$ and $c_0=\frac{20-15}{5}=1$. So $y=1+0.9t+1.5t^2$. **Check** at $t=2$: $1+1.8+6=8.8$, close to 9 ✓.
+
+## Least squares by QR
+
+If $A=QR$, then $A^{\mathsf T}A=R^{\mathsf T}Q^{\mathsf T}QR=R^{\mathsf T}R$ and the normal equations become $R^{\mathsf T}R\hat{\mathbf x}=R^{\mathsf T}Q^{\mathsf T}\mathbf b$. $R^{\mathsf T}$ is invertible, so
+
+$$
+R\hat{\mathbf x}=Q^{\mathsf T}\mathbf b,
+$$
+
+solved by back-substitution. Software uses this route, because forming $A^{\mathsf T}A$ roughly doubles the number of digits lost to rounding.
+
+```python
+t = np.array([0, 1, 2, 3, 4.]); y = np.array([1, 1, 3, 3, 5.])
+A = np.column_stack([np.ones_like(t), t])
+coef, *_ = np.linalg.lstsq(A, y, rcond=None)     # [0.6 1. ]
+```
+
+In MATLAB, `A\y` returns the least squares solution when $A$ is tall.
+
+## Common mistakes
+
+- Forgetting the column of ones in a line fit. That forces the line through the origin.
+- Reporting $\hat{\mathbf x}$ when asked for the closest vector $A\hat{\mathbf x}$, or the reverse. They live in different spaces.
+- Swapping the roles of $t$ and $y$.
+- Trusting a prediction far outside the range of the data.
+
+## Recap
+
+- Normal equations: $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$. They say the error is orthogonal to $\operatorname{Col}A$.
+- $A\hat{\mathbf x}=\operatorname{proj}_{\operatorname{Col}A}\mathbf b$; error $\lVert\mathbf b-A\hat{\mathbf x}\rVert$.
+- One row per data point, one column per unknown coefficient.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the slope of the least squares line for $(0,1)$, $(1,3)$, $(2,4)$, $(3,4)$.'
+answer: 1
+tolerance: 0.005
+hint: "Normal equations with $n=4$, $\\sum t=6$, $\\sum t^2=14$."
+explanation: '$\begin{bmatrix}4&6\\6&14\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}12\\23\end{bmatrix}$. $R_2-\frac32R_1$: $5m=5$, so $m=1$ and $c=\frac{12-6}{4}=1.5$. The errors $-0.5,0.5,0.5,-0.5$ add to 0.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'For $A=\begin{bmatrix}1&2\\1&0\\0&1\end{bmatrix}$ and $\mathbf b=(3,2,-1)$, find the first entry of the least squares solution.'
+answer: 2.5
+tolerance: 0.01
+hint: "Compute $A^{\\mathsf T}A$ and $A^{\\mathsf T}\\mathbf b$."
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}2&2\\2&5\end{bmatrix}$, $A^{\mathsf T}\mathbf b=(5,5)$. Subtracting: $3x_2=0$, so $x_2=0$ and $x_1=2.5$. The error $(0.5,-0.5,-1)$ is orthogonal to both columns: $0$ and $1-1=0$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'You fit $y=a+b\sin t$ to the data $(0,1)$, $(\frac\pi2,4)$, $(\pi,2)$, $(\frac{3\pi}2,-1)$. Which is the matrix $A$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&0\\1&\frac\pi2\\1&\pi\\1&\frac{3\pi}2\end{bmatrix}$', feedback: 'This is for the line $a+bt$.'}
+  - {id: b, text: '$\begin{bmatrix}1&1\\1&4\\1&2\\1&-1\end{bmatrix}$', feedback: 'The $y$-values belong in $\mathbf b$, not in $A$.'}
+  - {id: c, text: '$\begin{bmatrix}0\\1\\0\\-1\end{bmatrix}$', feedback: 'The column for the constant $a$ is missing.'}
+  - {id: d, text: '$\begin{bmatrix}1&0\\1&1\\1&0\\1&-1\end{bmatrix}$', feedback: 'Right.'}
+answer: d
+hint: "Each row holds what multiplies $a$ and what multiplies $b$."
+explanation: 'The row for time $t$ is $(1,\sin t)$, and $\sin$ takes the values $0,1,0,-1$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'For the data and model $y=a+b\sin t$ of the previous question, with $\mathbf b=(1,4,2,-1)$, find $b$.'
+answer: 2.5
+tolerance: 0.01
+hint: "The two columns are orthogonal."
+explanation: '$b=\frac{\mathbf b\cdot(0,1,0,-1)}{2}=\frac{4+1}{2}=2.5$, and $a=\frac{6}{4}=1.5$. No system is needed because the columns are orthogonal.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A spring obeys $F=kx$ (no constant term). Measured: $(x,F)=(2,4)$, $(3,7)$, $(5,9)$ in cm and N. Find the least squares value of $k$ to 3 significant figures.'
+answer: 1.95
+unit: N/cm
+tolerance: 0.01
+hint: "$A$ has a single column."
+explanation: '$k=\frac{\sum xF}{\sum x^2}=\frac{8+21+45}{4+9+25}=\frac{74}{38}\approx1.95$ N/cm. This is the projection of $(4,7,9)$ onto $(2,3,5)$.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'If $A\mathbf x=\mathbf b$ is consistent, then every solution of it is also a least squares solution.'
+answer: true
+hint: "What is the smallest possible value of a length?"
+explanation: 'True. A solution has $\lVert\mathbf b-A\mathbf x\rVert=0$, and no error can be smaller. Conversely, in the consistent case every least squares solution has error 0, so it solves the system.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Fit a line $y=c+mt$ to $(-1,3)$, $(0,2)$, $(1,2)$, $(2,-1)$. What does it predict at $t=3$?'
+answer: -1.5
+tolerance: 0.01
+hint: "$\\sum t=2$, $\\sum t^2=6$, $\\sum y=6$, $\\sum ty=-3$."
+explanation: '$4c+2m=6$ and $2c+6m=-3$. Twice the second minus the first: $10m=-12$, so $m=-1.2$ and $c=2.1$. At $t=3$: $2.1-3.6=-1.5$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find the least squares error $\lVert\mathbf b-A\hat{\mathbf x}\rVert$ for the line fit to $(1,2)$, $(2,3)$, $(3,7)$. Give 3 significant figures.'
+answer: 1.22
+tolerance: 0.01
+hint: "Find the line first."
+explanation: '$\begin{bmatrix}3&6\\6&14\end{bmatrix}\begin{bmatrix}c\\m\end{bmatrix}=\begin{bmatrix}12\\29\end{bmatrix}$ gives $m=2.5$, $c=-1$. The errors are $0.5,-1,0.5$, so the length is $\sqrt{1.5}\approx1.22$.'
+```
+
+```mcf-question
+id: c3
+type: ordering
+prompt: 'Order the derivation of the normal equations.'
+items:
+  - {id: cols, text: 'So $\mathbf b-A\hat{\mathbf x}$ is orthogonal to each column of $A$.'}
+  - {id: close, text: '$A\hat{\mathbf x}$ is the closest point of $\operatorname{Col}A$ to $\mathbf b$, so it is the orthogonal projection of $\mathbf b$.'}
+  - {id: final, text: 'Rearranged: $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$.'}
+  - {id: trans, text: 'The columns of $A$ are the rows of $A^{\mathsf T}$, so $A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf0$.'}
+answer: [close, cols, trans, final]
+scoring: partial
+hint: "Geometry first, algebra last."
+explanation: 'Closest point means projection; projection means an orthogonal error; orthogonality to all columns is one matrix equation; expand it.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: '$\mathbf b$ is orthogonal to every column of $A$, and the columns of $A$ are independent. What is $\hat{\mathbf x}$?'
+options:
+  - {id: a, text: '$\mathbf b$', feedback: '$\hat{\mathbf x}$ has one entry per column of $A$ and $\mathbf b$ has one per row.'}
+  - {id: b, text: '$\mathbf0$', feedback: 'Right.'}
+  - {id: c, text: 'It does not exist.', feedback: 'A least squares solution always exists.'}
+  - {id: d, text: 'Any vector works.', feedback: 'With independent columns it is unique.'}
+answer: b
+hint: "What is $A^{\\mathsf T}\\mathbf b$?"
+explanation: '$A^{\mathsf T}\mathbf b=\mathbf0$, so $A^{\mathsf T}A\hat{\mathbf x}=\mathbf0$ and $\hat{\mathbf x}=\mathbf0$. The closest point of $\operatorname{Col}A$ to $\mathbf b$ is the origin.'
+```
+
+:::mcf-end

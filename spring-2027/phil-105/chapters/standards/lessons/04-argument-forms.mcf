@@ -1,0 +1,371 @@
+---
+id: argument-forms
+title: 'Common argument forms'
+description: 'Modus ponens, modus tollens and their invalid look-alikes, along with disjunctive syllogism, hypothetical syllogism, dilemma and reductio.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: recognize-forms
+    statement: 'Recognize and name the common valid conditional forms and the two common invalid ones.'
+  - id: repair-forms
+    statement: 'Say what added premise would make an invalid conditional argument valid.'
+completion:
+  all:
+    - activity: argument-forms-notes
+      requirement: viewed
+    - activity: argument-forms-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: argument-forms-notes
+title: 'Shapes worth knowing by sight'
+:::
+
+# Four arguments from one rule
+
+Start from one premise: **If the fuse has blown, the light is off.** Now add one fact at a time and draw a conclusion.
+
+1. The fuse has blown. So the light is off.
+2. The light is on. So the fuse has not blown.
+3. The light is off. So the fuse has blown.
+4. The fuse has not blown. So the light is on.
+
+Two of these are airtight and two aren't. If someone has simply switched the light off, 3 and 4 have true premises and false conclusions. (Light off, fuse fine.) No story can do that to 1 or 2.
+
+## The conditional forms
+
+| Name | Form | Verdict |
+|---|---|---|
+| **Modus ponens** (affirming the antecedent) | If P then Q. P. So Q. | valid |
+| **Modus tollens** (denying the consequent) | If P then Q. Not Q. So not P. | valid |
+| **Affirming the consequent** | If P then Q. Q. So P. | **invalid** |
+| **Denying the antecedent** | If P then Q. Not P. So not Q. | **invalid** |
+
+Modus tollens is the contrapositive at work: "if P then Q" says the same as "if not Q then not P", and we have not-Q. The two invalid forms behave as if the converse had been given. They look valid because in conversation "if" is often heard as "if and only if".
+
+The invalid forms can be **repaired**. Affirming the consequent becomes valid if you add the converse, *if Q then P*: P is the *only* way to get Q. Whether that is true is then an open question that you can investigate.
+
+Also, a word of charity. "The street is wet. If it had rained, the street would be wet. So it probably rained" isn't a botched deduction. It is an inductive argument, an inference to an explanation, and may be strong if other explanations (street cleaning, a burst pipe) are unlikely. Accuse someone of affirming the consequent only when they claim, or need, a guarantee.
+
+## Other valid forms
+
+**Disjunctive syllogism.** *P or Q. Not P. So Q.* "It's either the cable or the port. It isn't the cable. So it's the port." This is valid, and the weak spot is nearly always the first premise: are those the only possibilities?
+
+In logic, "or" is **inclusive** unless we say otherwise: "P or Q" is true if either or both are. So *P or Q. P. So not Q* is **invalid**: it might be both. If "or" is meant exclusively ("the soup or the salad, not both"), say so as an extra premise.
+
+**Hypothetical syllogism** (a chain). *If P then Q. If Q then R. So if P then R.*
+
+**Constructive dilemma.** *P or R. If P then Q. If R then S. So Q or S.* When both roads lead to the same place it reads *P or R. If P then Q. If R then Q. So Q.* Reply to a dilemma by finding a third option, or by denying one of the conditionals.
+
+**Reductio ad absurdum.** *Suppose P. From P something false or contradictory follows. So not P.* It is modus tollens drawn out at length. A classic use: suppose there were a largest whole number, $N$. Then $N+1$ is a whole number, and it is larger. That contradicts the supposition. So there is no largest whole number.
+
+## Worked example 1
+
+> If the vaccine batch had been left out of the fridge, the indicator strip would be purple. The strip is white. So the batch wasn't left out.
+
+**Plan.** Label the parts, then match the shape.
+
+**Solve.** P: the batch was left out. Q: the strip is purple. "The strip is white" amounts to *not Q*. The conclusion is *not P*. *If P then Q; not Q; so not P*: **modus tollens, valid.**
+
+**Check.** Look for a counterexample. Strip white *and* batch left out would make the first premise false. So none exists that keeps both premises true. (Whether the first premise is true, for example whether the strip works, is a question of soundness.)
+
+## Worked example 2
+
+> If the bridge were unsafe, the city would have closed it. The city hasn't left it open out of carelessness, since inspectors check it weekly. It's open. So it is safe. And anyway, if it's safe, the cracks are only on the surface. So the cracks are only on the surface.
+
+**Plan.** Strip out the aside about inspectors, which supports the first conditional. Then find the forms one at a time.
+
+**Solve.** Let U: the bridge is unsafe; C: the city has closed it; S: the cracks are only on the surface.
+
+- If U then C. Not C (it's open). So not U. **Modus tollens**, valid.
+- If not U then S. Not U. So S. **Modus ponens**, valid.
+
+The whole chain is valid, so if you doubt the conclusion you must doubt a premise. The one to look at is "if it's safe, the cracks are only on the surface". A bridge can be safe *now* and have deep cracks being watched.
+
+**Check.** Notice that "it's open" counts as *not C* and "it is safe" as *not U*. Forms often hide behind ordinary opposites.
+
+## Common mistakes
+
+- **Going by the names of the letters.** "If Q then P. P. So Q" is affirming the consequent, though the letters are swapped. Look at which *part* of the conditional the second premise matches.
+- **Missing a negation.** "If you don't water it, it dies. It died. So you didn't water it" is affirming the consequent, not modus ponens. The antecedent is "you don't water it".
+- **"It's an invalid form, so the conclusion is false."** It just isn't guaranteed.
+
+## Recap
+
+Given "if P then Q": you may go forward from P and backward from not-Q. You may not go backward from Q or forward from not-P. For "or": knock one out, keep the other, and check that the list was complete.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: argument-forms-practice
+title: 'Name that form'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Name the form of each argument.'
+premises:
+  - id: p1
+    text: 'If the well is deep, the rope won''t reach. The well is deep. So the rope won''t reach.'
+  - id: p2
+    text: 'If the well is deep, the rope won''t reach. The rope reaches. So the well is not deep.'
+  - id: p3
+    text: 'If the well is deep, the rope won''t reach. The rope doesn''t reach. So the well is deep.'
+  - id: p4
+    text: 'If the well is deep, the rope won''t reach. The well isn''t deep. So the rope will reach.'
+responses:
+  - id: r1
+    text: 'Denying the antecedent'
+  - id: r2
+    text: 'Affirming the consequent'
+  - id: r3
+    text: 'Modus tollens'
+  - id: r4
+    text: 'Modus ponens'
+answer:
+  p1: r4
+  p2: r3
+  p3: r2
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'The consequent is "the rope won''t reach". Does the second premise assert it or deny it?'
+explanation: |-
+  Antecedent P: the well is deep. Consequent Q: the rope won't reach. First, P is given. Second, "the rope reaches" is not-Q. Third, Q is given: invalid, as the rope may be short or snagged. Fourth, not-P is given: invalid, since a shallow well and a very short rope would do it.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: '"If you don''t charge it overnight, it dies by noon. It died by noon. So you didn''t charge it overnight." Valid?'
+options:
+  - id: a
+    text: 'Yes: modus tollens.'
+    feedback: 'Modus tollens would need "it did *not* die by noon".'
+  - id: b
+    text: 'No: it denies the antecedent.'
+    feedback: 'The second premise is about the consequent.'
+  - id: c
+    text: 'Yes: modus ponens.'
+    feedback: 'Modus ponens would need "you didn''t charge it" as the second premise.'
+  - id: d
+    text: 'No: it affirms the consequent; the battery might be worn out.'
+    feedback: 'Right.'
+answer: d
+hint: 'The antecedent already contains a "not".'
+explanation: |-
+  P: you don't charge it overnight. Q: it dies by noon. The argument is *if P then Q; Q; so P*. Counterexample: it was charged, but the battery is old and still died by noon. Both premises are true and the conclusion is false.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  "Either the caterer or the bakery made the mistake. The caterer admits making a mistake. So the bakery didn't." With "or" read inclusively, what is the verdict?
+options:
+  - id: a
+    text: 'Invalid: both may have made a mistake.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Valid: modus tollens.'
+    feedback: 'There is no conditional here.'
+  - id: c
+    text: 'Valid: disjunctive syllogism.'
+    feedback: 'That form needs a premise that *denies* one side.'
+  - id: d
+    text: 'Invalid: the caterer might be lying.'
+    feedback: 'That would make a premise false. It isn''t a reason for invalidity.'
+answer: a
+hint: 'Does "P or Q" rule out both?'
+explanation: |-
+  The inclusive "or" allows both. *P or Q; P; so not Q* leaves that case open. If the speaker meant "exactly one of them", that should be stated as a premise, and the argument would then be valid.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: '"If Theo studied, he passed. If he passed, he''ll be at the party." Together these give which conclusion, by a valid form?'
+options:
+  - id: a
+    text: 'Theo will be at the party.'
+    feedback: 'Nothing says that he studied.'
+  - id: b
+    text: 'If Theo is at the party, he studied.'
+    feedback: 'The converse of the chain.'
+  - id: c
+    text: 'If Theo isn''t at the party, he didn''t study.'
+    feedback: 'Right: chain them, then take the contrapositive.'
+  - id: d
+    text: 'If Theo didn''t study, he won''t be at the party.'
+    feedback: 'The inverse of the chain.'
+answer: c
+hint: 'First chain the two conditionals.'
+explanation: |-
+  The chain gives *if he studied, he'll be at the party*. The contrapositive of that is *if he isn't at the party, he didn't study*, which says the same thing. The other conditionals are its converse and inverse, and neither follows.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  "The noise is coming from the fan. After all, if the fan were failing, there'd be a noise, and there is a noise." The speaker replies to criticism: "I only meant it's *likely* the fan." What is the fairest assessment now?
+options:
+  - id: a
+    text: 'It is now valid.'
+    feedback: 'Adding "likely" to the conclusion doesn''t create a guarantee.'
+  - id: b
+    text: 'It should be judged by strength: how likely are other sources of the noise?'
+    feedback: 'Right.'
+  - id: c
+    text: 'Its premises are now false.'
+    feedback: 'The premises haven''t changed.'
+  - id: d
+    text: 'It is still simply a fallacy, because its form is invalid.'
+    feedback: 'Invalid form is no criticism of an argument that offers only probability.'
+answer: b
+hint: 'Recall the two standards from the last two lessons.'
+explanation: |-
+  Taken as a deduction, it affirms the consequent. As an inference to a likely cause, its strength depends on the alternatives: a loose panel, the hard drive. If those are rare, it can be quite strong. Charity asks which one the speaker meant, and here the speaker has told us.
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put these lines into the order of a *reductio* showing that no whole number is both even and odd.'
+items:
+  - id: a
+    text: 'Then $n = 2a$ for some whole number $a$, and $n = 2b+1$ for some whole number $b$.'
+  - id: b
+    text: 'So $2a = 2b+1$, which gives $2(a-b) = 1$.'
+  - id: c
+    text: 'But twice a whole number can''t equal 1.'
+  - id: d
+    text: 'So the supposition is false: no whole number is both even and odd.'
+  - id: e
+    text: 'Suppose some whole number $n$ is both even and odd.'
+answer: [e, a, b, c, d]
+scoring: partial
+hint: 'Suppose the opposite, unpack the definitions, reach something impossible.'
+explanation: |-
+  The supposition comes first and is rejected last. In between, "even" and "odd" are replaced by their definitions, and the algebra leads to $2(a-b)=1$. That would make $a-b = \tfrac12$, and it is impossible for whole numbers $a$ and $b$.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: argument-forms-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"If the sauce had peanuts in it, Bo would be ill by now. Bo isn''t ill. So the sauce had no peanuts in it." Which form is this?'
+options:
+  - id: a
+    text: 'Affirming the consequent, invalid'
+    feedback: 'The second premise doesn''t affirm that Bo is ill.'
+  - id: b
+    text: 'Denying the antecedent, invalid'
+    feedback: 'The second premise denies the *consequent*.'
+  - id: c
+    text: 'Modus ponens, valid'
+    feedback: 'That would start from "the sauce had peanuts".'
+  - id: d
+    text: 'Modus tollens, valid'
+    feedback: 'Right.'
+answer: d
+hint: 'Is "Bo is ill" the first part of the conditional or the second?'
+explanation: |-
+  P: the sauce had peanuts. Q: Bo would be ill. Second premise: not Q. Conclusion: not P. Modus tollens, valid. Before trusting it with an allergy, check the *truth* of the first premise: did Bo eat enough, and has enough time gone by?
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  "If we raise prices, we lose customers. If we don't raise prices, we lose money. We'll either raise them or not. So we'll lose customers or lose money." Which reply is the most effective criticism of this argument?
+options:
+  - id: a
+    text: '"Losing money is bad."'
+    feedback: 'The arguer agrees.'
+  - id: b
+    text: '"The form is invalid."'
+    feedback: 'The form is a valid constructive dilemma.'
+  - id: c
+    text: '"A small rise need not lose us any customers."'
+    feedback: 'Right: it denies one of the conditionals.'
+  - id: d
+    text: '"There might be a third option besides raising and not raising."'
+    feedback: 'Raising or not raising covers everything. No third option exists here.'
+answer: c
+hint: 'The form is valid, so look at the premises. Which one could be false?'
+explanation: |-
+  *P or not-P* can't be escaped, so "find a third option" doesn't work here. What is left is to deny one of the conditionals. The first is doubtful as stated, because its antecedent includes very small increases.
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'Which of these forms are valid? Choose all that apply.'
+options:
+  - id: a
+    text: 'If P then Q. Not P. So not Q.'
+  - id: b
+    text: 'If P then Q. If Q then R. Not R. So not P.'
+  - id: c
+    text: 'P or Q. Not Q. So P.'
+  - id: d
+    text: 'If P then Q. If R then Q. Q. So P or R.'
+  - id: e
+    text: 'If not P then Q. Not Q. So P.'
+answer: [b, c, e]
+scoring: partial
+hint: 'For each, try to make the premises true and the conclusion false.'
+explanation: |-
+  The first is disjunctive syllogism. The second is a chain and then modus tollens. The third is modus tollens with "not P" as the antecedent, so we get not-not-P, which is P. The fourth fails if Q is true for some other reason, with P and R both false. The fifth is denying the antecedent.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  What single extra premise would make this argument valid? "If a file is corrupted, the checksum is wrong. The checksum is wrong. So the file is corrupted."
+options:
+  - id: a
+    text: 'If the checksum is not wrong, the file is not corrupted.'
+    feedback: 'This is the contrapositive of the premise already given, and adds nothing.'
+  - id: b
+    text: 'The checksum program is widely used.'
+    feedback: 'It gives no link from checksum to corruption.'
+  - id: c
+    text: 'Some corrupted files have wrong checksums.'
+    feedback: 'Weaker than what we already have.'
+  - id: d
+    text: 'The checksum is wrong only if the file is corrupted.'
+    feedback: 'Right: this adds the converse.'
+answer: d
+hint: 'We need to get from "checksum wrong" to "corrupted".'
+explanation: |-
+  "Q only if P" means *if Q then P*: if the checksum is wrong, the file is corrupted. With "the checksum is wrong", modus ponens gives the conclusion. The repair shows what must be checked: could anything else, such as a mistyped checksum, give the same result?
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'True or false: an argument that affirms the consequent always has a false conclusion.'
+answer: false
+hint: '"If it''s a dog, it''s an animal. It''s an animal. So..." Now imagine pointing at a dog.'
+explanation: |-
+  False. Point at a dog and say: "If it's a dog, it's an animal. It's an animal. So it's a dog." The conclusion is true, but the premises didn't guarantee it. An invalid form offers no guarantee. It doesn't offer a guarantee of error either.
+```
+
+:::mcf-end

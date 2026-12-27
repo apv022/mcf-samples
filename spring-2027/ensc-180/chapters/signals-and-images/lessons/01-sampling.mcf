@@ -1,0 +1,280 @@
+---
+id: sampling-sound
+title: 'Signals as arrays: sampling, sound and aliasing'
+description: 'Sample times, sinusoids, sound files, the Nyquist limit, aliasing and quantization.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+completion:
+  all:
+  - activity: sampling-sound-notes
+    requirement: viewed
+  - activity: sampling-sound-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: sampling-sound-notes
+title: From a wave to a vector
+:::
+
+# Signals as arrays: sampling, sound and aliasing
+
+A microphone produces a voltage that changes continuously. A computer stores a list of numbers. The step between them is **sampling**: read the value every $T_s=1/F_s$ seconds. $F_s$ is the **sampling rate** in samples per second (Hz). Music uses 44 100 Hz, telephone speech 8000 Hz. Once sampled, a sound is a MATLAB vector, and everything you know about vectors applies to it.
+
+## Building a sampled signal
+
+Sample number $n=0,1,2,\dots$ is taken at $t=n/F_s$. A sinusoid with amplitude $A$, frequency $f$ and phase $\varphi$ becomes
+$$x[n]=A\sin\!\left(2\pi f\frac n{F_s}+\varphi\right).$$
+
+```matlab
+Fs = 8000;                 % samples per second
+dur = 0.5;                 % s
+t = (0:round(dur*Fs)-1)/Fs;
+x = 0.8*sin(2*pi*440*t);   % the note A
+fprintf('%d samples, %.1f periods\n', numel(x), 440*dur)
+```
+```text
+4000 samples, 220.0 periods
+```
+
+`sound(x, Fs)` plays it. Values must lie between −1 and 1; anything outside is cut off ("clipped") and sounds harsh. `soundsc` scales first. If you play the same vector with twice the $F_s$, it lasts half as long and sounds one octave higher: the numbers don't know their rate, so always keep `Fs` together with `x`.
+
+`[x, Fs] = audioread('file.wav')` reads a file. The result has one column per channel, so a stereo sound is $N\times2$; `mean(x,2)` makes it mono. `audiowrite('out.wav', x, Fs)` writes.
+
+## How fast must you sample?
+
+To represent a sinusoid of frequency $f$ you need more than two samples per period:
+$$F_s>2f .$$
+Half the sampling rate, $F_s/2$, is called the **Nyquist frequency**. It is the highest frequency that a sampled signal can represent.
+
+What happens above it? The samples of a fast sine wave fall on exactly the same points as those of a slower one. No later processing can tell them apart. This is **aliasing**. In films, a wheel that seems to turn backward is the same effect.
+
+![A 9 Hz sine wave sampled at 10 samples per second. The dots also lie exactly on a 1 Hz sine wave, turned upside down, drawn dashed.](asset:fig-aliasing)
+
+**Which frequency appears?** Subtract the nearest multiple of $F_s$ and take the absolute value:
+$$f_{alias}=\left|f-F_s\cdot\operatorname{round}\!\left(\frac f{F_s}\right)\right|.$$
+For $f=9$ Hz and $F_s=10$ Hz it is $|9-10|=1$ Hz. *Why:* $\sin(2\pi(f-F_s)\frac n{F_s})=\sin(2\pi f\frac n{F_s}-2\pi n)$, and shifting by whole turns changes nothing.
+
+```matlab
+Fs = 10;  n = 0:9;
+a = sin(2*pi*9*n/Fs);
+b = -sin(2*pi*1*n/Fs);
+fprintf('largest difference below 1e-12: %d\n', max(abs(a-b)) < 1e-12)
+```
+```text
+largest difference below 1e-12: 1
+```
+
+The defence must act *before* sampling: an analog low-pass filter removes everything above $F_s/2$.
+
+## Level: RMS and decibels
+
+The loudness of a signal is described by its RMS value, $\sqrt{\text{mean}(x^2)}$. For a sine wave it is $A/\sqrt2$. Ratios are given in decibels: for amplitudes $20\log_{10}\frac{A_2}{A_1}$, for powers $10\log_{10}\frac{P_2}{P_1}$. Both give the same number, because power goes with the square of the amplitude. Halving the amplitude is −6 dB.
+
+## Quantization
+
+An analog-to-digital converter also rounds the *values*. With $B$ bits there are $2^B$ levels. For a range from $-V$ to $V$ the step is $q=\frac{2V}{2^B}$, and the rounding error is at most $\frac q2$. Each extra bit halves the error, a gain of about 6 dB. 16-bit audio has 65 536 levels.
+
+## Worked example 1: a chord with an envelope
+
+*State.* Build a 1 s chord of 220, 275 and 330 Hz at 8000 Hz that decays with the time constant 0.3 s and doesn't clip.
+
+*Plan.* Add three sines, multiply by $e^{-t/0.3}$ element by element, then divide by the largest absolute value.
+
+*Solve.*
+
+```matlab
+Fs = 8000;  t = (0:Fs-1)/Fs;
+f = [220 275 330];
+x = sum(sin(2*pi*f'*t), 1).*exp(-t/0.3);
+x = 0.9*x/max(abs(x));
+fprintf('size %d x %d, peak %.2f, rms %.3f\n', size(x), max(abs(x)), sqrt(mean(x.^2)))
+```
+```text
+size 1 x 8000, peak 0.90, rms 0.147
+```
+
+*Check.* `f'*t` is $(3\times1)(1\times8000)=3\times8000$: one row per note. `sum(...,1)` adds the rows. The peak is 0.90, so it doesn't clip. `sound(x,Fs)` is the final test.
+
+## Worked example 2: choosing a data-acquisition system
+
+*State.* A vibration sensor delivers ±5 V. You care about frequencies up to 400 Hz with a resolution of 5 mV. Which $F_s$ and how many bits are needed? How much memory does a 10 min recording take at 2 bytes per sample?
+
+*Plan.* $F_s>2\cdot400$; engineers take a margin of 2.5 to 5 times the highest frequency, since filters aren't perfectly sharp. The step must satisfy $q=\frac{10}{2^B}\le0.005$.
+
+*Solve.* Choose $F_s=2000$ Hz. $2^B\ge2000$ gives $B=11$; the next common converter has 12 bits, with $q=2.44$ mV. Memory: $2000\cdot600\cdot2=2.4\times10^6$ bytes, or 2.4 MB.
+
+*Check.* With $F_s=2000$ Hz a disturbance at 1950 Hz would appear at 50 Hz, right inside the band of interest. An anti-aliasing filter is needed even though "you only care up to 400 Hz".
+
+## Common mistakes and how to spot them
+
+- **`t = 0:1/Fs:dur`** gives one sample too many. Build it from integers.
+- **`sin(440*t)`** without $2\pi$: the note is 70 Hz.
+- **Playing at the wrong rate.** The pitch is off by the ratio of the rates.
+- **"I'll filter out the alias later."** Impossible: it looks like a real low-frequency signal.
+- **Clipping after adding signals.** Check `max(abs(x))`.
+
+## Recap
+
+$t=n/F_s$. Need $F_s>2f_{max}$. Alias: distance of $f$ from the nearest multiple of $F_s$. RMS of a sine $A/\sqrt2$. dB: $20\log_{10}$ for amplitudes, $10\log_{10}$ for power. Quantization step $\frac{2V}{2^B}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: sampling-sound-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: sa-alias
+type: numeric
+prompt: A 700 Hz tone is sampled at 1000 Hz. At which frequency does it appear?
+answer: 300
+unit: Hz
+tolerance:
+  absolute: 0.5
+hint: Which multiple of 1000 is nearest?
+explanation: '$|700-1000|=300$ Hz. The Nyquist frequency is 500 Hz, and 700 lies 200 above it and appears 200 below it.'
+```
+
+```mcf-question
+id: sa-count
+type: numeric
+prompt: How many samples does a stereo recording of 12 s at 44 100 Hz contain in all (both channels)?
+answer: 1058400
+tolerance:
+  absolute: 0
+hint: Samples per channel times 2.
+explanation: '$12\cdot44100\cdot2=1058400$. The matrix is 529 200 × 2.'
+```
+
+```mcf-question
+id: sa-code
+type: multiple_choice
+prompt: Which code makes exactly 2 s of a 50 Hz cosine at 1000 samples per second?
+options:
+- id: a
+  text: '`t = 0:1999; x = cos(2*pi*50*t);`'
+  feedback: 'The time is in samples, not seconds: every value is 1.'
+- id: b
+  text: '`t = (0:1999)/1000; x = cos(50*t);`'
+  feedback: 'The factor $2\pi$ is missing.'
+- id: c
+  text: '`t = 0:1/1000:2; x = cos(2*pi*50*t);`'
+  feedback: '2001 samples.'
+- id: d
+  text: '`t = (0:1999)/1000; x = cos(2*pi*50*t);`'
+  feedback: 'Correct: 2000 samples.'
+answer: d
+hint: 'Check the number of samples, the unit of `t` and the factor $2\pi$.'
+explanation: '$2\cdot1000=2000$ samples at $t=0,0.001,\dots,1.999$.'
+```
+
+```mcf-question
+id: sa-rms
+type: numeric
+prompt: 'What is the RMS value of $3\sin(2\pi\cdot60t)$ over whole periods? Give 3 significant figures.'
+answer: 2.12
+tolerance:
+  relative: 0.004
+hint: 'Amplitude over $\sqrt2$.'
+explanation: '$3/\sqrt2=2.12$. The mean of $\sin^2$ is $\frac12$.'
+```
+
+```mcf-question
+id: sa-db
+type: numeric
+prompt: A filter reduces the amplitude of a tone from 0.50 to 0.02. What is the change in decibels? Give 3 significant figures.
+answer: -28.0
+unit: dB
+tolerance:
+  absolute: 0.05
+hint: 'Amplitudes use $20\log_{10}$.'
+explanation: '$20\log_{10}\frac{0.02}{0.50}=20\cdot(-1.398)=-28.0$ dB. With $10\log_{10}$ you would get −14.0, the usual mistake.'
+```
+
+```mcf-question
+id: sa-bits
+type: numeric
+prompt: A converter covers 0 to 3.3 V with 10 bits. What is the step size in millivolts? Give 3 significant figures.
+answer: 3.22
+unit: mV
+tolerance:
+  relative: 0.004
+hint: Range divided by the number of levels.
+explanation: '$\frac{3300}{1024}=3.22$ mV.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: sampling-sound-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: sa-alias2
+type: numeric
+prompt: 'A 2600 Hz whistle is recorded at $F_s=1000$ Hz without an anti-aliasing filter. At which frequency does it appear?'
+answer: 400
+unit: Hz
+tolerance:
+  absolute: 0.5
+hint: The nearest multiple of 1000 to 2600 is 3000.
+explanation: '$|2600-3000|=400$ Hz.'
+```
+
+```mcf-question
+id: sa-min-rate
+type: multiple_choice
+prompt: A signal contains frequencies up to 3.4 kHz. Which sampling rate is the smallest acceptable one in this list?
+options:
+- id: a
+  text: '44.1 kHz'
+  feedback: 'Works, but isn''t the smallest acceptable rate.'
+- id: b
+  text: '6 kHz'
+  feedback: 'Below $2\cdot3.4=6.8$ kHz.'
+- id: c
+  text: '8 kHz'
+  feedback: 'Correct: more than 6.8 kHz, with room for a real filter. This is the telephone standard.'
+- id: d
+  text: '3.4 kHz'
+  feedback: One sample per period is not enough.
+answer: c
+hint: '$F_s>2f_{max}$.'
+explanation: '$2\cdot3.4=6.8$ kHz is the strict limit, so 8 kHz is the smallest one listed above it.'
+```
+
+```mcf-question
+id: sa-playback
+type: numeric
+prompt: 'A recording was made at 16 000 Hz and is played with `sound(x, 24000)`. A tone of 400 Hz in the original is heard at which frequency?'
+answer: 600
+unit: Hz
+tolerance:
+  absolute: 0.5
+hint: The samples come out 1.5 times faster.
+explanation: '$400\cdot\frac{24000}{16000}=600$ Hz, and the recording lasts only two thirds of its time.'
+```
+
+```mcf-question
+id: sa-quant-bits
+type: numeric
+prompt: How many bits are needed for a step of at most 1 mV over a range of ±2 V?
+answer: 12
+tolerance:
+  absolute: 0
+hint: '$\frac{4000\text{ mV}}{2^B}\le1$.'
+explanation: '$2^B\ge4000$; $2^{11}=2048$ is too small and $2^{12}=4096$ is enough.'
+```
+
+:::mcf-end

@@ -1,0 +1,12 @@
+samples:
+- []
+- []
+- []
+questions:
+  loglog-slope: = log(768/12)/log(8/2)
+  semilog-k: = log(5/50)/4
+  logspace-values: prompt
+  meshgrid-value: prompt
+  order-from-errors: = log(4e-4/2.5e-5)/log(2)
+  grid-size: '[X,Y]=meshgrid(0:0.1:2,0:0.25:1); disp(numel(X))'
+  power-predict: = 9.5^1.5

@@ -1,0 +1,322 @@
+---
+id: kirchhoff-and-meters
+title: 'Kirchhoff''s rules and electrical meters'
+description: 'Junction and loop rules for multi-loop circuits, solving the linear system, and how real meters disturb a circuit.'
+estimated_duration: PT70M
+learning_outcomes:
+  - id: kirchhoff
+    statement: 'Set up and solve Kirchhoff''s equations for circuits with two or more loops.'
+  - id: meters
+    statement: 'Connect ammeters and voltmeters correctly and estimate the error they cause.'
+completion:
+  all:
+    - activity: kirchhoff-and-meters-notes
+      requirement: viewed
+    - activity: kirchhoff-and-meters-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: kirchhoff-and-meters-notes
+title: 'When series and parallel aren''t enough'
+:::
+
+# Kirchhoff's rules and electrical meters
+
+Connect two different batteries to one lamp and no pair of components is in series or parallel any more. The step-by-step reduction of the last lesson stops working. Two rules, both of which you already know under other names, solve any circuit made of batteries and resistors.
+
+## The two rules
+
+**Junction rule** (charge is conserved). At any junction, current in equals current out:
+
+$$
+\sum I_\text{in}=\sum I_\text{out}.
+$$
+
+**Loop rule** (energy is conserved, potential is single-valued). Around any closed loop the changes in potential add up to zero:
+
+$$
+\sum_\text{loop}\Delta V=0 .
+$$
+
+Signs when you walk around the loop:
+
+| You cross | Change |
+|---|---|
+| a resistor, *with* the assumed current | $-IR$ |
+| a resistor, *against* the assumed current | $+IR$ |
+| a battery, from $-$ to $+$ | $+\varepsilon$ |
+| a battery, from $+$ to $-$ | $-\varepsilon$ |
+
+The battery's sign depends only on which way you cross it, not on the current.
+
+## Method
+
+1. Give each **branch** (stretch between junctions) a current with a name and an arrow. Guess directions freely.
+2. Write the junction rule at all junctions but one. (The last adds nothing new.)
+3. Write loop equations until you have as many equations as unknowns. Each new loop must contain a branch not used before.
+4. Solve. A negative current means it flows opposite to your arrow. **Leave the arrow alone**; a negative number is a complete answer.
+5. Check with a loop you haven't used, or with power.
+
+## Example 1: two batteries
+
+![Left loop: 10.0 V battery with 2.0 ohms. Right loop: 4.0 V battery with 3.0 ohms. Both share a middle branch of 4.0 ohms. I1 and I2 flow into node N, I3 flows down the middle.](asset:kirchhoff-circuit)
+
+*Find the three currents.*
+
+**Set up.** Node N: $I_1+I_2=I_3$.
+
+Left loop, clockwise from the bottom left: $+10.0-2.0I_1-4.0I_3=0$.
+
+Right loop, counter-clockwise from the bottom right: $+4.0-3.0I_2-4.0I_3=0$.
+
+**Solve.** From the loops, $I_1=5.0-2.0I_3$ and $I_2=1.333-1.333I_3$. Put these in the junction equation:
+
+$$
+6.333-3.333I_3=I_3\quad\Rightarrow\quad I_3=1.46\ \mathrm A,\quad I_1=2.08\ \mathrm A,\quad I_2=-0.615\ \mathrm A.
+$$
+
+$I_2$ is negative: current actually flows *into* the + terminal of the 4.0 V battery. It's being charged.
+
+**Check with power.** The 10 V battery supplies $20.8$ W. Resistors use $2.0(2.077)^2+3.0(0.615)^2+4.0(1.462)^2=8.63+1.14+8.54=18.3$ W. The 4 V battery absorbs $(4.0)(0.615)=2.46$ W. Total 20.8 W.
+
+## Example 2: potential difference between two points
+
+*In that circuit, what is the potential of node N relative to the bottom wire? Find it two ways.*
+
+Through the middle branch: $V_N=(4.0)(1.462)=5.85$ V. Through the left branch: $V_N=10.0-(2.0)(2.077)=5.85$ V. Every path between two points must give the same answer. This is the idea behind the **node method**: call the unknown potential $V$ and write the junction rule directly,
+
+$$
+\frac{10.0-V}{2.0}+\frac{4.0-V}{3.0}=\frac{V}{4.0},
+$$
+
+one equation instead of three.
+
+## Meters
+
+![A circuit with an ammeter in series and a voltmeter in parallel with resistor R.](asset:meters)
+
+An **ammeter** measures the current *through* itself, so it goes in **series**. It should have a very small resistance. A **voltmeter** measures the potential difference between its terminals, so it goes in **parallel**, and should have a very large resistance. Put an ammeter across a battery by mistake and you've made a short circuit.
+
+Real meters change what they measure. A digital voltmeter has about $10\ \mathrm{M\Omega}$. Across $1\ \mathrm{k\Omega}$ that does nothing noticeable. Across $5\ \mathrm{M\Omega}$ it is a disaster.
+
+**Example 3.** *Two $4.70\ \mathrm{M\Omega}$ resistors are in series across 9.00 V. What does a $10.0\ \mathrm{M\Omega}$ voltmeter read across one of them?* Without the meter the voltage is 4.50 V. With it, that resistor becomes $4.70\parallel10.0=3.20\ \mathrm{M\Omega}$, and the reading is $9.00\times3.20/(3.20+4.70)=3.64$ V, which is 19% low. The meter isn't faulty. It is a part of the circuit.
+
+## The Wheatstone bridge
+
+![Four resistors in a diamond, R1 over R2 on the left and R3 over Rx on the right, with a voltmeter joining the midpoints.](asset:wheatstone)
+
+To avoid that problem, compare instead of measure. Two dividers sit side by side with a meter between their midpoints. When the meter reads zero, no current flows through it, so its resistance doesn't matter, and
+
+$$
+\frac{R_1}{R_2}=\frac{R_3}{R_x}\quad\Rightarrow\quad R_x=R_3\frac{R_2}{R_1}.
+$$
+
+Strain gauges in bathroom scales use this circuit, because it responds to a tiny change against a background of zero.
+
+## Common mistakes
+
+- **Changing an arrow halfway.** Pick directions once.
+- **Giving the battery the sign of the current.** It depends on the direction you walk.
+- **Writing three loop equations for a two-loop circuit.** The third is the sum of the others. You need the junction rule.
+- **Voltmeter in series, or ammeter in parallel.**
+
+## Recap
+
+$\sum I_\text{in}=\sum I_\text{out}$; $\sum\Delta V=0$ around a loop; negative current = opposite to the arrow; check with power. Ammeter: series, small $R$. Voltmeter: parallel, large $R$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: kirchhoff-and-meters-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Currents of 2.0 A and 3.5 A flow into a junction, and 4.0 A flows out through one of two other wires. What is the current in the last wire, in A?'
+answer: 1.5
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Charge can''t pile up.'
+explanation: '$2.0+3.5=4.0+I$, so $I=1.5$ A, flowing out.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'You walk around a loop and cross a resistor **against** the assumed current direction. The change in potential you write is'
+options:
+  - id: a
+    text: '$+IR$ only if the current turns out positive.'
+    feedback: 'Write it from the assumed arrow. The sign of $I$ will take care of itself.'
+  - id: b
+    text: 'zero.'
+    feedback: 'There''s a potential difference whenever current flows.'
+  - id: c
+    text: '$+IR$.'
+    feedback: 'Correct: current flows downhill, so against it you go uphill.'
+  - id: d
+    text: '$-IR$.'
+    feedback: 'That''s for walking with the current.'
+answer: c
+hint: 'Does the potential rise or fall along the current in a resistor?'
+explanation: 'Current goes from high to low potential in a resistor. Going the other way, the potential rises by $IR$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A single loop contains a 12.0 V battery and a 3.00 V battery connected so that they oppose each other, with resistors of $5.00\ \Omega$ and $7.00\ \Omega$. What is the current, in A?'
+answer: 0.750
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'One loop equation.'
+explanation: '$12.0-3.00-I(5.00+7.00)=0$, so $I=9.00/12.0=0.750$ A, in the direction the 12.0 V battery pushes.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Two branches connect a node to a common wire: a 12.0 V battery in series with $2.0\ \Omega$, and a 6.0 V battery in series with $4.0\ \Omega$ (both + terminals toward the node). A $6.0\ \Omega$ resistor joins the node to the wire. What is the node''s potential relative to the wire, in V?'
+answer: 8.18
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Junction rule in terms of $V$: $\dfrac{12.0-V}{2.0}+\dfrac{6.0-V}{4.0}=\dfrac V{6.0}$.'
+explanation: 'Multiply by 12: $72-6V+18-3V=2V$, so $V=90/11=8.18$ V.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'In that circuit, what current does the 6.0 V battery **supply** toward the node, in A (with sign)?'
+answer: -0.545
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$I=(6.0-V)/4.0$.'
+explanation: '$I=(6.0-8.18)/4.0=-0.545$ A. The minus sign means that current flows into this battery: it is charging.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A Wheatstone bridge reads zero with $R_1=100\ \Omega$, $R_2=250\ \Omega$ and $R_3=12.0\ \Omega$ ($R_1$ above $R_2$ on one side, $R_3$ above $R_x$ on the other). What is $R_x$, in Ω?'
+answer: 30.0
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'The two dividers have equal ratios.'
+explanation: '$R_x=R_3R_2/R_1=(12.0)(250)/100=30.0\ \Omega$.'
+```
+```mcf-question
+id: p7
+type: ordering
+prompt: 'Put the steps for solving a multi-loop circuit in a workable order.'
+items:
+  - id: s1
+    text: 'Interpret any negative current as flowing opposite to its arrow.'
+  - id: s2
+    text: 'Write the junction rule for all junctions but one.'
+  - id: s3
+    text: 'Write enough independent loop equations to match the number of unknowns.'
+  - id: s4
+    text: 'Solve the linear system.'
+  - id: s5
+    text: 'Draw and name a current arrow in every branch.'
+  - id: s6
+    text: 'Check with the power balance.'
+answer: [s5, s2, s3, s4, s1, s6]
+scoring: partial
+hint: 'You can''t write any equation before the currents have names.'
+explanation: 'Naming comes first because every $IR$ term depends on it. Interpretation follows the solution, and power is an independent check.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: kirchhoff-and-meters-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'In the circuit of Example 1, the 4.0 V battery is replaced by a plain wire. What is the current through the $2.0\ \Omega$ resistor now, in A?'
+answer: 2.69
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Now it''s a simple network again.'
+explanation: '$3.0\parallel4.0=1.714\ \Omega$. $I=10.0/(2.0+1.714)=2.69$ A.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A voltmeter with resistance $R_V$ is connected across a resistor $R$. The reading is closest to the undisturbed value if'
+options:
+  - id: a
+    text: '$R_V=R$.'
+    feedback: 'This halves the resistance and changes the circuit a lot.'
+  - id: b
+    text: 'the meter is in series with $R$.'
+    feedback: 'That''s how an ammeter is connected.'
+  - id: c
+    text: '$R_V\gg R$.'
+    feedback: 'Correct: then the parallel combination is nearly $R$.'
+  - id: d
+    text: '$R_V\ll R$.'
+    feedback: 'Then most of the current goes through the meter and the reading collapses.'
+answer: c
+hint: 'What does the meter do to the resistance between the two points?'
+explanation: '$R\parallel R_V=\dfrac{R}{1+R/R_V}\approx R$ when $R_V\gg R$.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A 9.00 V ideal source feeds two $2.00\ \mathrm{M\Omega}$ resistors in series. A voltmeter of resistance $2.00\ \mathrm{M\Omega}$ is put across one. What does it read, in V?'
+answer: 3.00
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$2.00\parallel2.00=1.00\ \mathrm{M\Omega}$.'
+explanation: 'The pair of the resistor and the meter is $1.00\ \mathrm{M\Omega}$, so the reading is $9.00(1.00)/(1.00+2.00)=3.00$ V instead of 4.50 V.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Two identical batteries, each with emf 6.00 V and $r=1.00\ \Omega$, are connected in **parallel** (plus to plus) to a $2.50\ \Omega$ load. What is the current through the load, in A?'
+answer: 2.00
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'By symmetry each battery supplies half. Or: the internal resistances are in parallel.'
+explanation: 'The pair acts as 6.00 V with $0.500\ \Omega$. $I=6.00/3.00=2.00$ A. One battery alone would give 1.71 A.'
+```
+```mcf-question
+id: c5
+type: multiple_select
+prompt: 'Which statements about Kirchhoff''s rules are true?'
+options:
+  - id: a
+    text: 'A negative answer for a current means that a mistake was made.'
+  - id: b
+    text: 'The junction rule expresses conservation of charge.'
+  - id: c
+    text: 'You may choose current directions freely at the start.'
+  - id: d
+    text: 'The loop rule holds only for loops that contain a battery.'
+  - id: e
+    text: 'The loop rule expresses conservation of energy.'
+answer: [b, c, e]
+scoring: partial
+hint: 'A loop with no battery still ends where it began.'
+explanation: 'The potential returns to its starting value around any closed path, battery or not. A negative current just means the opposite direction.'
+```
+
+:::mcf-end

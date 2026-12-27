@@ -1,0 +1,422 @@
+---
+id: loops
+title: 'Loops: for and while'
+description: 'Counting loops, accumulation, preallocation, while loops with a stopping rule, break and nested loops.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+completion:
+  all:
+  - activity: loops-notes
+    requirement: viewed
+  - activity: loops-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: loops-notes
+title: Repetition
+:::
+
+# Loops: for and while
+
+A tank drains, and its level in the next second depends on its level now. You can't write that as one array formula, because each value needs the one before it. This is where loops are essential.
+
+## `for`: a known number of passes
+
+```matlab
+total = 0;
+for k = 1:4
+    total = total + k^2;
+end
+disp(total)
+```
+```text
+30
+```
+
+The loop variable takes each **column** of the array after `=` in turn. For a row vector that means each element. `for x = [2 7 1]` runs with `x` equal to 2, 7, 1. For a *column* vector the loop runs once with `x` equal to the whole column, a classic surprise. When you need positions, loop over `k = 1:numel(v)` and use `v(k)`.
+
+Three patterns cover most loops:
+
+| Pattern | Before the loop | Inside |
+|---|---|---|
+| Accumulate a sum | `s = 0` | `s = s + term` |
+| Accumulate a product | `p = 1` | `p = p*factor` |
+| Track a best value | `best = -Inf` | `if v(k) > best, best = v(k); end` |
+
+## Filling an array: preallocate
+
+```matlab
+n = 6;
+h = zeros(1,n);       % make room first
+h(1) = 100;
+for k = 2:n
+    h(k) = 0.8*h(k-1);    % each value from the previous one
+end
+fprintf('%.1f ', h); fprintf('\n')
+```
+```text
+100.0 80.0 64.0 51.2 41.0 32.8
+```
+
+Starting with `h = []` and growing it also works, but MATLAB must find a bigger block of memory again and again. For large loops that is very slow. Preallocation also states the intended size, which catches indexing errors.
+
+## `while`: repeat until something is true
+
+Use `while` when you can't say in advance how many passes are needed. A `while` loop needs three things: a starting value, a condition, and a change inside the loop that will eventually make the condition false.
+
+```matlab
+balance = 1000;  years = 0;
+while balance < 2000
+    balance = 1.07*balance;
+    years = years + 1;
+end
+fprintf('%d years, balance %.2f\n', years, balance)
+```
+```text
+11 years, balance 2104.85
+```
+
+*Check:* $\frac{\ln2}{\ln1.07}=10.24$, so 11 whole years.
+
+If nothing changes the condition, the loop never ends. Press Ctrl+C to stop it. For numerical iterations always include a **limit on the number of passes**.
+
+## `break` and `continue`
+
+`break` leaves the innermost loop at once. `continue` skips to its next pass. Use them sparingly, mainly to stop a search early.
+
+## Worked example 1: Heron's method for a square root
+
+*State.* To find $\sqrt a$, start with a guess $x$ and repeat $x\leftarrow\frac12\left(x+\frac ax\right)$. Stop when two successive values differ by less than a relative tolerance.
+
+*Plan.* A `while` loop with a pass limit. Keep the old value so that you can measure the change. Report whether it converged.
+
+*Solve.*
+
+```matlab
+function [x, n] = heron(a, tol)
+x = a;  n = 0;  change = Inf;
+while change > tol*abs(x) && n < 100
+    xnew = 0.5*(x + a/x);
+    change = abs(xnew - x);
+    x = xnew;
+    n = n + 1;
+end
+if change > tol*abs(x)
+    warning('heron: no convergence after %d steps', n)
+end
+end
+
+[x, n] = heron(10, 1e-10);
+fprintf('x = %.10f after %d steps\n', x, n)
+fprintf('residual x^2 - a = %.1e\n', abs(x^2 - 10) < 1e-12)
+```
+```text
+x = 3.1622776602 after 7 steps
+residual x^2 - a = 1.0e+00
+```
+
+*Check.* Look again at that last line: it prints the *truth value* of a comparison, 1, dressed up as a residual. It is an easy blunder, and the result `1.0e+00` should make you stop. The correct check is
+
+```matlab
+fprintf('residual is small: %d\n', abs(x^2 - 10) < 1e-12)
+```
+```text
+residual is small: 1
+```
+
+The method converges fast: the number of correct digits roughly doubles each pass.
+
+## Worked example 2: a nested loop, and its vector twin
+
+*State.* Six stations have coordinates `x` and `y`. Find the closest pair.
+
+*Plan.* Compare each station `i` with each later station `j > i`, so that no pair is counted twice and no station is compared with itself. Track the best.
+
+*Solve.*
+
+```matlab
+x = [0 4 9 5 1 8];
+y = [0 3 1 4 7 6];
+best = Inf;
+for i = 1:numel(x)-1
+    for j = i+1:numel(x)
+        d = hypot(x(i)-x(j), y(i)-y(j));
+        if d < best
+            best = d;  pair = [i j];
+        end
+    end
+end
+fprintf('stations %d and %d, distance %.3f\n', pair, best)
+```
+```text
+stations 2 and 4, distance 1.414
+```
+
+*Check.* Stations 2 (4,3) and 4 (5,4) are $\sqrt2$ apart. The inner statement runs $5+4+3+2+1=15=\binom62$ times, once per pair. For $n$ stations that is $\frac{n(n-1)}2$: doubling $n$ makes about four times the work.
+
+The same table of distances without loops is `D = hypot(x-x', y-y')`, a 6×6 matrix by implicit expansion. It is shorter but does every pair twice and has zeros on the diagonal, which you must exclude before taking the minimum.
+
+## Loop or vector?
+
+Use array operations when each element is computed independently. Use a loop when each step needs the previous result, when you must stop early, or when the array version would be unreadable. Correct and clear comes first; measure with `tic` and `toc` before worrying about speed.
+
+## Common mistakes and how to spot them
+
+- **Not resetting an accumulator.** In nested loops `s = 0` belongs *inside* the outer loop if each row needs its own sum.
+- **Off-by-one limits.** `h(k-1)` with `k = 1` asks for `h(0)`. Start at 2.
+- **Changing the loop variable inside a `for`.** MATLAB resets it at the next pass, so the change has no effect on the count.
+- **Testing `while x ~= 1` on decimals.** Rounding may step over 1 exactly. Use `<` or a tolerance.
+
+## Recap
+
+`for` for a known count, `while` for a condition, always with a limit. Initialize sums with 0, products with 1, minima with `Inf`. Preallocate. Trace with a table when in doubt.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: loops-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: loop-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  s = 0;
+  for k = 10:-3:1
+      s = s + k;
+  end
+  disp(s)
+  ```
+answer: 22
+tolerance:
+  absolute: 0
+hint: 'List the values of `k`.'
+explanation: '`k` is 10, 7, 4, 1, and the sum is 22.'
+````
+
+````mcf-question
+id: while-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  n = 6; c = 0;
+  while n ~= 1
+      if mod(n,2) == 0
+          n = n/2;
+      else
+          n = 3*n + 1;
+      end
+      c = c + 1;
+  end
+  disp(c)
+  ```
+answer: 8
+tolerance:
+  absolute: 0
+hint: 'Follow `n` until it reaches 1.'
+explanation: '6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 is 8 steps.'
+````
+
+````mcf-question
+id: nested-count
+type: numeric
+prompt: |-
+  How many times is `hit` increased?
+
+  ```matlab
+  hit = 0;
+  for i = 1:5
+      for j = i:5
+          hit = hit + 1;
+      end
+  end
+  disp(hit)
+  ```
+answer: 15
+tolerance:
+  absolute: 0
+hint: 'The inner loop gets shorter as `i` grows.'
+explanation: 'The inner loop runs 5, 4, 3, 2, 1 times. Total 15.'
+````
+
+````mcf-question
+id: row-sums-bug
+type: multiple_choice
+prompt: |-
+  This should store the sum of each row of `A` in `r`. For `A = [1 2; 3 4]` it gives `[3 10]` instead of `[3 7]`. What is wrong?
+
+  ```matlab
+  s = 0;
+  for i = 1:2
+      for j = 1:2
+          s = s + A(i,j);
+      end
+      r(i) = s;
+  end
+  ```
+options:
+- id: a
+  text: '`s = 0` must be inside the outer loop, before the inner loop'
+  feedback: 'Correct: otherwise row 1''s sum carries over.'
+- id: b
+  text: '`r` must be preallocated'
+  feedback: 'Good practice, but it doesn''t change the values.'
+- id: c
+  text: 'The loops over `i` and `j` must be swapped'
+  feedback: 'That would give column sums if `r` were indexed by `j`.'
+- id: d
+  text: '`r(i) = s` must be inside the inner loop'
+  feedback: That stores partial sums; the last one is still 10.
+answer: a
+hint: '$10=3+7$.'
+explanation: The second result is too large by exactly the first. The accumulator is never reset between rows.
+````
+
+````mcf-question
+id: break-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [4 8 -1 6 -3];
+  t = 0;
+  for k = 1:numel(v)
+      if v(k) < 0
+          break
+      end
+      t = t + v(k)*k;
+  end
+  disp(t)
+  ```
+answer: 20
+tolerance:
+  absolute: 0
+hint: '`break` ends the loop at the first negative value.'
+explanation: '$4\cdot1+8\cdot2=20$, and then `v(3)` is negative and the loop ends. With `continue` in place of `break`, the 6 would add 24.'
+````
+
+```mcf-question
+id: while-order
+type: ordering
+prompt: 'Order the lines so that the program finds how many steps it takes for a quantity that halves each step to drop below 1% of its start.'
+items:
+- id: a
+  text: '`q = 1;  n = 0;`'
+- id: b
+  text: '`fprintf(''%d steps\n'', n)`'
+- id: c
+  text: '`    n = n + 1;`'
+- id: d
+  text: '`while q >= 0.01`'
+- id: e
+  text: '`    q = q/2;`'
+- id: f
+  text: '`end`'
+answer: [a, d, e, c, f, b]
+scoring: partial
+hint: 'Initialize, test, change the tested quantity first, count, close, report.'
+explanation: 'Without `q = q/2` inside, the loop would never end. The result is 7, since $2^{-6}=0.0156$ and $2^{-7}=0.0078$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: loops-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: recurrence
+type: numeric
+prompt: |-
+  A tank loses 10% of its water each hour, and then 5 L is added. It starts with 80 L. What does this display?
+
+  ```matlab
+  V = 80;
+  for h = 1:3
+      V = 0.9*V + 5;
+  end
+  fprintf('%.2f\n', V)
+  ```
+answer: 71.87
+unit: L
+tolerance:
+  absolute: 0.01
+hint: '80 → 77 → ...'
+explanation: '$0.9\cdot80+5=77$; $0.9\cdot77+5=74.3$; $0.9\cdot74.3+5=71.87$ L. In the long run it tends to the level where $V=0.9V+5$, or 50 L.'
+````
+
+```mcf-question
+id: column-loop
+type: multiple_choice
+prompt: 'How many times does the body of `for x = [5; 6; 7]` run?'
+options:
+- id: a
+  text: It is an error
+  feedback: It is legal.
+- id: b
+  text: Zero times
+  feedback: The array is not empty.
+- id: c
+  text: 'Once, with `x` equal to the whole column'
+  feedback: 'Correct: a `for` loop steps through columns.'
+- id: d
+  text: Three times
+  feedback: 'That is what happens with the row `[5 6 7]`.'
+answer: c
+hint: 'The loop variable takes each *column*.'
+explanation: 'A 3×1 array has one column. Use `for x = v(:)''` to loop over elements whatever the orientation of `v`.'
+```
+
+```mcf-question
+id: heron-step
+type: numeric
+prompt: 'Heron''s method for $\sqrt{20}$ starts at $x=5$. What is $x$ after **two** steps? Give 5 significant figures.'
+answer: 4.4722
+tolerance:
+  absolute: 0.0002
+hint: '$x\leftarrow\frac12(x+20/x)$.'
+explanation: 'First step: $\frac12(5+4)=4.5$. Second: $\frac12(4.5+4.4444)=4.4722$. The exact value is 4.47214.'
+```
+
+```mcf-question
+id: while-infinite
+type: multiple_choice
+prompt: Which loop never ends?
+options:
+- id: a
+  text: '`x = 1; while x < 100, x = 2*x; end`'
+  feedback: Stops when x = 128.
+- id: b
+  text: '`x = 5; while x < 5, x = 0; end`'
+  feedback: 'The body never runs, because the condition is false at the start.'
+- id: c
+  text: '`x = 9; while x > 0, x = x - 2; end`'
+  feedback: Stops when x = −1.
+- id: d
+  text: '`x = 1; while x > 0, x = x + 1; end`'
+  feedback: 'Correct: `x` only grows, so the condition stays true.'
+answer: d
+hint: 'For each loop: does the change move toward making the condition false?'
+explanation: 'In the first loop the change moves away from the exit. (In practice `x` stops growing near $9\times10^{15}$, but it still stays above 0.)'
+```
+
+:::mcf-end

@@ -1,0 +1,16 @@
+samples:
+- []
+- []
+questions:
+  ni-trap: '= trapz(0:4,1./(1:5))'
+  ni-simpson: 'y=1./(1:5); disp((y(1)+4*y(2)+2*y(3)+4*y(4)+y(5))/3)'
+  ni-uneven: '= trapz([0 2 5 6],[2 2.6 3 1])'
+  ni-richardson: '= (4*2.0175-2.0700)/3'
+  ni-integral-error: 'assert(abs(integral(@(x)x.*exp(-x),0,3)-(1-4*exp(-3)))<1e-9)'
+  ni-order: = 3.2e-6/16
+  ni-cumtrapz: prompt
+  ni-sign: 'assert(trapz(0:.5:2,exp(0:.5:2))>exp(2)-1)'
+  ni-missing-dx: '= 850*0.2'
+  ni-simpson-code: |-
+    assemble
+    assert(abs(simpson(@(x)x.^3,0,2,4)-4)<1e-12)

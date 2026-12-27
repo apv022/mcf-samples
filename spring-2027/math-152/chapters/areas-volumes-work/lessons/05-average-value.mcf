@@ -1,0 +1,192 @@
+---
+id: average-value
+title: "Average value of a function"
+description: "The height of the rectangle with the same area, and the mean value theorem for integrals."
+estimated_duration: PT40M
+learning_outcomes:
+  - id: average-compute
+    statement: "Compute and interpret average values, including averages over combined intervals and root-mean-square values."
+completion:
+  all:
+    - activity: average-notes
+      requirement: viewed
+    - activity: average-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: average-notes
+title: "Averaging infinitely many values"
+:::
+
+## From a list to a function
+
+To average $n$ readings, add them and divide by $n$. Take temperature readings at $n$ equally spaced times in $[a,b]$, so that $\Delta x=\frac{b-a}n$ and therefore $\frac1n=\frac{\Delta x}{b-a}$:
+$$\frac{f(x_1)+\dots+f(x_n)}n=\frac1{b-a}\sum_{i=1}^nf(x_i)\,\Delta x\ \longrightarrow\ \frac1{b-a}\int_a^bf(x)\,dx .$$
+
+**Definition.** The average value of $f$ on $[a,b]$ is
+$$f_{\text{avg}}=\frac1{b-a}\int_a^bf(x)\,dx .$$
+
+It has the same unit as $f$. Geometrically, $f_{\text{avg}}$ is the height of the rectangle on $[a,b]$ whose area equals the area under $f$: flatten the hills into the valleys.
+
+![A curve on the interval a to b with a horizontal line at its average height. The area of the curve above the line equals the area of the gap below the line.](asset:average-height)
+
+**Mean Value Theorem for Integrals.** If $f$ is continuous on $[a,b]$, there is a number $c$ in $[a,b]$ with $f(c)=f_{\text{avg}}$.
+
+*Reason.* The average lies between the minimum and the maximum of $f$, and a continuous function takes every value between them. The theorem can fail for a function with a jump: a function equal to 0 on $[0,1)$ and 1 on $[1,2]$ has average $\frac12$ but never equals it.
+
+## Average velocity is not a new idea
+
+Apply the definition to $v=s'$: $v_{\text{avg}}=\frac1{b-a}\int_a^bs'(t)\,dt=\frac{s(b)-s(a)}{b-a}$. That is displacement over time, as in first-term calculus. Average **speed** uses $\lvert v\rvert$ and is generally larger.
+
+The average of a rate is **not** the average of its endpoint values, unless the function is linear.
+
+## Worked example 1: a day's temperature
+
+**Problem.** The temperature is $T(t)=14+6\sin\left(\frac{\pi t}{12}\right)$ °C, with $t$ in hours after 9 a.m. Find the average temperature from 9 a.m. to 9 p.m., and the times when the temperature equals it.
+
+**Solve.**
+$$T_{\text{avg}}=\frac1{12}\int_0^{12}\left(14+6\sin\frac{\pi t}{12}\right)dt=14+\frac6{12}\cdot\frac{12}\pi\Big(-\cos\frac{\pi t}{12}\Big)\Big|_0^{12}=14+\frac{12}\pi\approx17.8\ ^\circ\text{C}.$$
+For the times: $6\sin\frac{\pi t}{12}=\frac{12}\pi$, so $\sin\frac{\pi t}{12}=\frac2\pi=0.6366$. Then $\frac{\pi t}{12}=0.690$ or $\pi-0.690$, which gives $t=2.64$ h and $t=9.36$ h, about 11:38 a.m. and 6:22 p.m.
+
+**Check.** The temperature runs between 14 and 20 °C, so 17.8 is possible ✓. It is above the midpoint 17 because a sine hump spends more of its time near the top.
+
+## Worked example 2: root-mean-square voltage
+
+**Problem.** Household voltage is $v(t)=170\sin(120\pi t)$ volts. Its average over a cycle is 0, which says nothing about how much it heats a wire. Heating depends on $v^2$. Find the root-mean-square value $V_{\text{rms}}=\sqrt{(v^2)_{\text{avg}}}$ over one period, $\frac1{60}$ s.
+
+**Solve.** Use $\sin^2\theta=\frac{1-\cos2\theta}2$:
+$$(v^2)_{\text{avg}}=60\int_0^{1/60}170^2\,\frac{1-\cos(240\pi t)}2\,dt=\frac{170^2}2,$$
+because the cosine completes two full cycles and integrates to 0. So $V_{\text{rms}}=\frac{170}{\sqrt2}\approx120$ V.
+
+**Check.** This is the familiar 120 V rating ✓.
+
+## Averages over combined intervals
+
+Averages must be weighted by length. If $f$ averages 5 on $[0,4]$ and 2 on $[4,10]$, then
+$$\int_0^{10}f=5\cdot4+2\cdot6=32,\qquad f_{\text{avg}}=3.2,$$
+not $3.5$. Always go back to the integrals.
+
+## Common mistakes
+
+- **Forgetting to divide by $b-a$.**
+- **Averaging the endpoint values:** $\frac{f(a)+f(b)}2$ is right only for straight lines.
+- **Averaging averages** over intervals of different lengths.
+- **Dividing by the upper limit** instead of by the length when $a\neq0$.
+
+## Recap
+
+- $f_{\text{avg}}=\frac1{b-a}\int_a^bf\,dx$, same unit as $f$, always between the minimum and the maximum.
+- For continuous $f$, some $c$ has $f(c)=f_{\text{avg}}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: average-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the average value of $f(x)=\sqrt x$ on $[0,9]$.'
+answer: 2
+tolerance: {absolute: 0.01}
+hint: 'Divide the integral by 9.'
+explanation: '$\frac19\cdot\frac23(27)=2$. The average of the endpoint values would be 1.5, which is too low because the curve rises quickly at first.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'For $f(x)=x^2+1$ on $[0,3]$, find the number $c$ promised by the Mean Value Theorem for Integrals, to 3 decimal places.'
+answer: 1.732
+tolerance: {absolute: 0.003}
+hint: 'Compute the average first, then solve $f(c)=f_{\text{avg}}$.'
+explanation: '$f_{\text{avg}}=\frac13(9+3)=4$. Then $c^2+1=4$ gives $c=\sqrt3\approx1.732$, which lies in $[0,3]$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A function has average 6 on $[1,5]$ and average 9 on $[5,7]$. What is its average on $[1,7]$?'
+answer: 7
+tolerance: {absolute: 0.01}
+hint: 'Convert each average back to an integral.'
+explanation: 'The integrals are $6\cdot4=24$ and $9\cdot2=18$. The average is $\frac{42}6=7$, not 7.5.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The concentration of a drug is $C(t)=8\left(e^{-0.2t}-e^{-t}\right)$ mg/L, with $t$ in hours. Find its average over the first 10 hours, in mg/L, to 2 decimal places.'
+answer: 2.66
+unit: mg/L
+tolerance: {absolute: 0.01}
+hint: '$\int e^{-0.2t}dt=-5e^{-0.2t}$.'
+explanation: '$\frac8{10}\left[5(1-e^{-2})-(1-e^{-10})\right]=0.8(4.3233-1.0000)=2.66$ mg/L.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A car''s velocity on $[0,2]$ hours is continuous with average velocity 80 km/h. Which statement must be true?'
+options:
+  - {id: a, text: 'At some moment the velocity was exactly 80 km/h.', feedback: 'Correct.'}
+  - {id: b, text: 'The velocity was 80 km/h for half of the time.', feedback: 'The theorem promises at least one moment, not a duration.'}
+  - {id: c, text: 'The average of the velocities at $t=0$ and $t=2$ is 80 km/h.', feedback: 'True only for constant acceleration.'}
+  - {id: d, text: 'The velocity at $t=1$ was 80 km/h.', feedback: 'The special moment need not be the midpoint.'}
+answer: a
+hint: 'What does the Mean Value Theorem for Integrals say?'
+explanation: 'A continuous function takes its average value somewhere in the interval. Nothing is said about when, how often, or for how long.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: average-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the average value of $f(x)=xe^{-x^2}$ on $[0,2]$, to 3 decimal places.'
+answer: 0.245
+tolerance: {absolute: 0.002}
+explanation: '$\int_0^2xe^{-x^2}dx=\frac12(1-e^{-4})=0.4908$. Divide by 2 to get $0.245$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find $b>0$ so that the average value of $f(x)=3x^2-4x$ on $[0,b]$ is 3.'
+answer: 3
+tolerance: {absolute: 0.01}
+explanation: '$\frac1b(b^3-2b^2)=b^2-2b=3$ gives $(b-3)(b+1)=0$, so $b=3$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A particle moves with velocity $v(t)=3t^2-12$ m/s for $0\le t\le3$ s. How much greater is its average speed than the size of its average velocity, in m/s? Give 3 decimal places.'
+answer: 4.667
+unit: m/s
+tolerance: {absolute: 0.02}
+explanation: 'Displacement: $\int_0^3(3t^2-12)dt=27-36=-9$ m, so the average velocity is $-3$ m/s. The sign changes at $t=2$: the distances are $\lvert8-24\rvert=16$ m and $-9-(-16)=7$ m, total 23 m. The average speed is $\frac{23}3=7.667$ m/s. The difference is $4.667$ m/s.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $f$ is increasing and concave down on $[a,b]$, then its average value is greater than $\frac{f(a)+f(b)}{2}$.'
+answer: true
+explanation: 'The graph of a concave-down function lies above the straight line joining its endpoints. The average of that line is $\frac{f(a)+f(b)}2$, so the average of $f$ is larger. For example, $\sqrt x$ on $[0,9]$ averages 2, against 1.5 for the line.'
+```
+
+:::mcf-end

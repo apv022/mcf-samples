@@ -1,0 +1,9 @@
+id: condensed
+title: "Liquids, solids and solutions"
+description: "Intermolecular forces, phase changes, crystals and solution properties."
+lessons:
+  - lessons/01-imf.mcf
+  - lessons/02-phase-changes.mcf
+  - lessons/03-solids.mcf
+  - lessons/04-solutions.mcf
+  - lessons/05-review.mcf

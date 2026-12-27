@@ -1,0 +1,283 @@
+---
+id: programs-review
+title: 'Chapter review: programs'
+description: 'Mixed problems on functions, decisions, loops and finding faults.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+---
+
+:::mcf-activity
+type: practice
+id: programs-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+````mcf-question
+id: pr-func-loop
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  t = 0;
+  for k = 1:4
+      t = t + step(k);
+  end
+  disp(t)
+
+  function y = step(k)
+  if mod(k,2) == 0
+      y = k^2;
+  else
+      y = -k;
+  end
+  end
+  ```
+answer: 16
+tolerance:
+  absolute: 0
+hint: 'Evaluate `step` for 1, 2, 3, 4.'
+explanation: 'The values are −1, 4, −3, 16, with sum 16.'
+````
+
+````mcf-question
+id: pr-while
+type: numeric
+prompt: |-
+  A ball is dropped from 2 m and rebounds to 60% of its previous height each time. The code counts bounces until the rebound height is below 0.1 m. What does it display?
+
+  ```matlab
+  h = 2; n = 0;
+  while h >= 0.1
+      h = 0.6*h;
+      n = n + 1;
+  end
+  disp(n)
+  ```
+answer: 6
+tolerance:
+  absolute: 0
+hint: '$2\cdot0.6^n<0.1$.'
+explanation: 'Heights are 1.2, 0.72, 0.432, 0.259, 0.156, 0.0933. The sixth is below 0.1. By logarithms, $n>\frac{\ln0.05}{\ln0.6}=5.86$, so $n=6$.'
+````
+
+````mcf-question
+id: pr-scope
+type: multiple_choice
+prompt: |-
+  What does this display?
+
+  ```matlab
+  n = 5;
+  bump(n);
+  disp(n)
+
+  function n = bump(n)
+  n = n + 1;
+  end
+  ```
+options:
+- id: a
+  text: '`6`'
+  feedback: 'That needs `n = bump(n);`.'
+- id: b
+  text: An error
+  feedback: 'Calling without storing the output is legal; it goes to `ans`.'
+- id: c
+  text: Nothing
+  feedback: '`disp(n)` always runs.'
+- id: d
+  text: '`5`'
+  feedback: 'Correct: the returned value is not stored, and the caller''s `n` is untouched.'
+answer: d
+hint: What happens to an output that nobody stores?
+explanation: 'The function works on its own copy. The result goes to `ans`, not to `n`. This is one of the most common beginner faults.'
+````
+
+```mcf-question
+id: pr-bisect
+type: ordering
+prompt: 'Order the lines of a function that counts how many elements of a vector exceed a limit, using a loop.'
+items:
+- id: a
+  text: '`    if v(k) > lim`'
+- id: b
+  text: '`for k = 1:numel(v)`'
+- id: c
+  text: '`end % function`'
+- id: d
+  text: '`end % for`'
+- id: e
+  text: '`    end % if`'
+- id: f
+  text: '`n = 0;`'
+- id: g
+  text: '`        n = n + 1;`'
+- id: h
+  text: '`function n = count_above(v, lim)`'
+answer: [h, f, b, a, g, e, d, c]
+scoring: partial
+hint: 'Match each block opener with its own `end`.'
+explanation: 'The counter starts before the loop. The test is inside the loop and the increase inside the test. The vectorized twin is `n = sum(v > lim)`.'
+```
+
+````mcf-question
+id: pr-nested
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  A = zeros(3);
+  for i = 1:3
+      for j = 1:3
+          if i >= j
+              A(i,j) = i + j;
+          end
+      end
+  end
+  disp(sum(A(:)))
+  ```
+answer: 24
+tolerance:
+  absolute: 0
+hint: Which positions are filled? The lower triangle including the diagonal.
+explanation: 'Row 1: 2. Row 2: 3, 4. Row 3: 4, 5, 6. The sum is $2+7+15=24$.'
+````
+
+````mcf-question
+id: pr-handle
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  a = 2;
+  p = @(x) a*x;
+  q = @(x) p(x) + a;
+  a = 100;
+  disp(q(3))
+  ```
+answer: 8
+tolerance:
+  absolute: 0
+hint: 'Both handles captured `a` before it changed.'
+explanation: '`p(3) = 6`, and `q` captured `a = 2`, so the result is 8.'
+````
+
+```mcf-question
+id: pr-elseif
+type: multiple_choice
+prompt: 'Flow is laminar for Re < 2300, turbulent for Re > 4000, otherwise transitional. Which chain is correct?'
+options:
+- id: a
+  text: '`if Re < 2300` laminar; `if Re <= 4000` transitional; `else` turbulent'
+  feedback: 'Two separate `if`s: Re = 1000 is overwritten by "transitional".'
+- id: b
+  text: '`if Re > 2300` transitional; `elseif Re > 4000` turbulent; `else` laminar'
+  feedback: 'Re = 9000 gets "transitional", because the first true branch wins.'
+- id: c
+  text: '`if Re < 2300` laminar; `elseif Re <= 4000` transitional; `else` turbulent'
+  feedback: 'Correct, including Re = 4000.'
+- id: d
+  text: '`if Re < 2300` laminar; `elseif Re < 4000` transitional; `else` turbulent'
+  feedback: 'At exactly 4000 this says turbulent, but the rule says "above 4000".'
+answer: c
+hint: 'Test 1000, 2300, 4000 and 9000 in each.'
+explanation: 'Only the first chain gives laminar, transitional, transitional, turbulent for those four values.'
+```
+
+````mcf-question
+id: pr-fib
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  f = ones(1,8);
+  for k = 3:8
+      f(k) = f(k-1) + f(k-2);
+  end
+  disp(f(8))
+  ```
+answer: 21
+tolerance:
+  absolute: 0
+hint: Each value is the sum of the two before it.
+explanation: '1, 1, 2, 3, 5, 8, 13, 21.'
+````
+
+````mcf-question
+id: pr-fix-bug
+type: numeric
+prompt: |-
+  This function should return the sum of the digits of a positive integer. As written, it returns 0 for 472. After correcting the loop condition to `n > 0`, what does it return for 472?
+
+  ```matlab
+  function s = digit_sum(n)
+  s = 0;
+  while n < 0
+      s = s + mod(n,10);
+      n = floor(n/10);
+  end
+  end
+  ```
+answer: 13
+tolerance:
+  absolute: 0
+hint: '`mod(n,10)` takes the last digit, `floor(n/10)` removes it.'
+explanation: 'Passes: 2 (n becomes 47), 7 (n becomes 4), 4 (n becomes 0). The sum is $2+7+4=13$. The faulty condition was false at once, so the loop never ran.'
+````
+
+```mcf-question
+id: pr-converge
+type: multiple_choice
+prompt: 'Which stopping rule is best for an iteration that produces values `xnew` from `xold` of unknown size?'
+options:
+- id: a
+  text: '`xnew == xold`'
+  feedback: Rounding may make the values alternate in the last digit forever.
+- id: b
+  text: '`abs(xnew-xold) <= tol*abs(xnew)` or 100 passes, whichever comes first'
+  feedback: 'Correct: a relative test plus a limit.'
+- id: c
+  text: Always 10 passes
+  feedback: 'May be too few, and you would not know.'
+- id: d
+  text: '`abs(xnew-xold) < 0.001`'
+  feedback: 'Too loose for values near $10^{-6}$ and too strict for values near $10^{20}$.'
+answer: b
+hint: 'Think about a result near $10^{-9}$.'
+explanation: 'A relative tolerance adapts to the size of the answer. The pass limit protects against no convergence, and the program should report when the limit was hit.'
+```
+
+````mcf-question
+id: pr-min-track
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [8 3 6 3 9];
+  best = Inf; where = 0;
+  for k = 1:numel(v)
+      if v(k) <= best
+          best = v(k);
+          where = k;
+      end
+  end
+  disp(10*best + where)
+  ```
+answer: 34
+tolerance:
+  absolute: 0
+hint: 'With `<=`, what happens at a tie?'
+explanation: 'The minimum 3 occurs at positions 2 and 4. `<=` updates on ties, so the *last* one is kept: $30+4=34$. With `<` it would be 32, which is what `min` reports.'
+````
+
+:::mcf-end

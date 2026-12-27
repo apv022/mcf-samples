@@ -1,0 +1,11 @@
+id: differential-equations
+title: "Differential equations"
+description: "Turn a statement about a rate into an equation, solve the separable ones, and read the behaviour of growth, cooling, mixing and logistic models."
+lessons:
+  - lessons/01-modelling-with-rates.mcf
+  - lessons/02-separable-equations.mcf
+  - lessons/03-growth-decay-cooling.mcf
+  - lessons/04-mixing.mcf
+  - lessons/05-logistic-growth.mcf
+  - lessons/06-project-cooling.mcf
+  - lessons/07-chapter-review.mcf

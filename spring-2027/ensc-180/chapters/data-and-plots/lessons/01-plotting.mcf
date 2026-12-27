@@ -1,0 +1,339 @@
+---
+id: plotting
+title: 'Plotting: lines, labels and honest axes'
+description: 'The plot command, styles, labels, legends, several curves, subplots, saving, and choosing the form.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+completion:
+  all:
+  - activity: plotting-notes
+    requirement: viewed
+  - activity: plotting-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: plotting-notes
+title: Making a plot that says something
+:::
+
+# Plotting: lines, labels and honest axes
+
+A table of 1000 voltages tells you nothing at a glance. The same values as a curve show the peak, the decay and the glitch at 0.4 s within a second. An engineering plot has two jobs: to let *you* discover what is in the data, and to let a *reader* check your claim.
+
+## The basic plot
+
+```matlab
+t = linspace(0, 2, 200);            % s
+v = 5*exp(-2*t).*cos(12*t);         % V
+figure
+plot(t, v, 'b-', 'LineWidth', 1.5)
+xlabel('Time (s)')
+ylabel('Voltage (V)')
+title('Damped oscillation after switch-off')
+grid on
+```
+
+`plot(x,y)` joins the points $(x_k,y_k)$ with straight lines. Both vectors must have the same length. A curve looks smooth only because the points are close; with `linspace(0,2,10)` the same function would look like a zigzag. A plot shows *samples*, never the function itself.
+
+![Two plots of the same damped oscillation. With 12 points the line is a jagged zigzag that misses peaks; with 200 points it is a smooth decaying wave.](asset:fig-plot-samples)
+
+## Styles
+
+The third argument combines a colour, a marker and a line style: `'r--'` is a red dashed line, `'ko'` black circles with no line, `'b.-'` blue dots joined by a line.
+
+| Colour | Marker | Line |
+|---|---|---|
+| `b` `r` `g` `k` `m` `c` | `o` `x` `+` `.` `s` `^` | `-` solid, `--` dashed, `:` dotted, `-.` dash-dot |
+
+A convention that readers expect: **measured data as markers, theory or fit as a line**. Joining noisy measurements with a line suggests that you know what happened in between.
+
+## Several curves
+
+`hold on` keeps the current plot while you add to it; `hold off` ends that. A legend names curves in the order they were drawn.
+
+```matlab
+x  = 0:0.5:5;                                   % measured positions, cm
+F  = [0.1 1.1 1.9 3.2 3.9 5.1 6.0 6.8 8.1 9.0 10.2];   % N
+xf = linspace(0,5,50);
+figure
+plot(x, F, 'ko')
+hold on
+plot(xf, 2*xf, 'b-')
+hold off
+xlabel('Extension (cm)'), ylabel('Force (N)')
+legend('Measured', 'F = 2.0x', 'Location', 'northwest')
+```
+
+`subplot(m,n,k)` divides the window into $m$ rows and $n$ columns and selects panel $k$, counted along the rows. Newer MATLAB has `tiledlayout` and `nexttile`, which are more flexible, but Octave does not have them.
+
+## Axes
+
+`axis([xmin xmax ymin ymax])` sets limits; `xlim` and `ylim` set one pair. `axis equal` makes one unit the same length on both axes. You need it for paths, maps and circles: without it a circle looks like an ellipse and a 45° slope doesn't look like 45°.
+
+Choice of limits can mislead. A bar chart whose axis starts at 95 makes 98 look three times as big as 96. Bars need a zero baseline because the eye compares their lengths. A line plot may start elsewhere, but the reader must be able to see that it does.
+
+## Which form?
+
+| Question | Form | Command |
+|---|---|---|
+| How does y change with x (continuous)? | Line | `plot` |
+| Is there a relation between two measured quantities? | Markers | `plot(x,y,'o')`, `scatter` |
+| How do categories compare? | Bars from zero | `bar` |
+| How are values distributed? | Histogram | `histogram` (Octave: `hist`) |
+| Samples of a digital signal | Stems | `stem` |
+| Held values, e.g. a controller output | Stairs | `stairs` |
+| Uncertainty of measurements | Error bars | `errorbar(x,y,e)` |
+
+## Worked example 1: find a peak and mark it
+
+*State.* For $v(t)=5e^{-2t}\cos(12t)$, find and mark the first minimum after $t=0$, using samples.
+
+*Plan.* `min` returns the value and the index. Use the index to get the time, then plot that one point.
+
+*Solve.*
+
+```matlab
+t = linspace(0, 2, 2001);
+v = 5*exp(-2*t).*cos(12*t);
+[vmin, k] = min(v);
+fprintf('minimum %.3f V at t = %.3f s\n', vmin, t(k))
+plot(t, v, 'b-', t(k), vmin, 'ro')
+```
+```text
+minimum -3.003 V at t = 0.248 s
+```
+
+*Check.* Set the derivative to zero: $\tan(12t)=-\frac{2}{12}$ gives $12t=\pi-0.1651$, so $t=0.2480$ s, and $v=5e^{-0.496}\cos(2.976)=-3.00$ V. The step of the grid is 0.001 s, so the time can't be trusted beyond that.
+
+## Worked example 2: does the plot support the claim?
+
+*State.* A report shows efficiency for two pumps as bars, 71% and 73%, on an axis from 70% to 74%. The text says "pump B is far better". The measurement uncertainty is ±2 percentage points. Improve the figure.
+
+*Plan.* Baseline at zero, or a dot plot with error bars. Then compare the difference with the uncertainty.
+
+*Solve.*
+
+```matlab
+eff = [71 73];  u = [2 2];
+figure
+errorbar(1:2, eff, u, 'ko')
+xlim([0.5 2.5]); ylim([60 80])
+set(gca, 'XTick', 1:2, 'XTickLabel', {'Pump A','Pump B'})
+ylabel('Efficiency (%)')
+```
+
+*Check.* The bars [69, 73] and [71, 75] overlap. The honest sentence is "the measured difference, 2 points, is no larger than the uncertainty". In the original figure bar B was three times as long as bar A, for a difference of 2 points.
+
+## Saving
+
+`print('-dpng','-r300','fig1.png')` saves the current figure at 300 dots per inch in both MATLAB and Octave. MATLAB also has `exportgraphics(gcf,'fig1.pdf')`. Vector formats (PDF, SVG) stay sharp at any size, which suits line plots.
+
+## Common mistakes and how to spot them
+
+- **No units on the axes.** "Voltage" is incomplete; "Voltage (V)" is right.
+- **`plot(y,x)` swapped.** The independent variable goes first.
+- **"Vectors must be the same length."** One was made with `linspace(...,100)` and the other with `0:0.01:1` (101 points). Compute `y` from `x`, don't build it separately.
+- **Curve erased.** You forgot `hold on`.
+- **Legend in the wrong order.** It follows drawing order.
+- **A 12-point curve.** If a corner appears where the physics is smooth, add points.
+
+## Recap
+
+`figure`, `plot(x,y,style)`, `xlabel`, `ylabel` with units, `legend`, `hold on/off`. Markers for data, lines for models, bars from zero, `axis equal` for geometry. Enough points for the fastest change in the curve. Every figure supports one sentence; if you can't write the sentence, you don't need the figure.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: plotting-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: style-choice
+type: multiple_choice
+prompt: You have 15 measured points and a fitted curve. Which commands follow the usual convention?
+options:
+- id: a
+  text: '`plot(x,y,''ko''); hold on; plot(xf,yf,''b-'')`'
+  feedback: 'Correct: markers for data, a line for the model.'
+- id: b
+  text: '`bar(x,y); bar(xf,yf)`'
+  feedback: Bars are for categories.
+- id: c
+  text: '`plot(x,y,''b-''); hold on; plot(xf,yf,''ko'')`'
+  feedback: 'Reversed: it hides which points were measured.'
+- id: d
+  text: '`plot(x,y,''b-''); plot(xf,yf,''r-'')`'
+  feedback: 'Without `hold on`, the second plot erases the first.'
+answer: a
+hint: What does a joining line claim about the space between measurements?
+explanation: 'Markers show exactly where you have evidence. The line shows the model, evaluated on a fine grid `xf`.'
+```
+
+```mcf-question
+id: points-per-period
+type: numeric
+prompt: 'You plot $\sin(2\pi\cdot60t)$ from 0 to 0.1 s and want at least 40 points per period. How many points does `linspace` need as a minimum?'
+answer: 241
+tolerance:
+  absolute: 0
+hint: 'Periods × 40 gives the number of *gaps*.'
+explanation: 'There are $60\cdot0.1=6$ periods, so 240 intervals and 241 points.'
+```
+
+```mcf-question
+id: subplot-index
+type: numeric
+prompt: 'In `subplot(3,2,k)`, which `k` selects the panel in the second row, right-hand column?'
+answer: 4
+tolerance:
+  absolute: 0
+hint: Panels are counted along rows (unlike matrix storage).
+explanation: 'Row 1 holds panels 1 and 2, row 2 holds 3 and 4. Second row, right is 4.'
+```
+
+````mcf-question
+id: length-error
+type: multiple_choice
+prompt: |-
+  Why does this fail?
+
+  ```matlab
+  x = linspace(0,1,100);
+  t = 0:0.01:1;
+  y = t.^2;
+  plot(x, y)
+  ```
+options:
+- id: a
+  text: '`plot` needs column vectors'
+  feedback: Rows and columns both work.
+- id: b
+  text: '`t.^2` should be `t^2`'
+  feedback: The dot is needed.
+- id: c
+  text: '`x` has 100 elements and `y` has 101'
+  feedback: Correct.
+- id: d
+  text: 'A `figure` command is missing'
+  feedback: '`plot` opens a figure by itself.'
+answer: c
+hint: Count the elements of each vector.
+explanation: '`0:0.01:1` has 101 points. Fix: define one grid and compute `y` from it.'
+````
+
+```mcf-question
+id: form-match
+type: matching
+prompt: Match each purpose to a plotting command.
+premises:
+- id: p1
+  text: 'Path of a robot in the x-y plane, true shape'
+- id: p2
+  text: Distribution of 500 resistor values
+- id: p3
+  text: Output of 5 machines compared
+- id: p4
+  text: Readings with known uncertainties
+responses:
+- id: r1
+  text: '`bar(out)`'
+- id: r2
+  text: '`errorbar(x,y,u)`'
+- id: r3
+  text: '`plot(x,y); axis equal`'
+- id: r4
+  text: '`stem(R)`'
+- id: r5
+  text: '`histogram(R)`'
+answer:
+  p1: r3
+  p2: r5
+  p3: r1
+  p4: r2
+scoring: partial
+hint: Which one needs equal scales on both axes?
+explanation: Paths need equal scales; distributions need a histogram; categories need bars from zero; uncertainties need error bars.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: plotting-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: misleading
+type: multiple_choice
+prompt: 'A bar chart shows the yearly failures 102, 105 and 107 on an axis that starts at 100. What does the reader''s eye conclude, wrongly?'
+options:
+- id: a
+  text: That the data are normally distributed
+  feedback: Bars of categories say nothing about that.
+- id: b
+  text: That failures are constant
+  feedback: 'The opposite: the change is exaggerated.'
+- id: c
+  text: 'Nothing wrong: any axis is acceptable for bars'
+  feedback: 'For bars the length carries the meaning, so the baseline must be 0.'
+- id: d
+  text: 'That failures more than tripled, since the bars have lengths 2, 5 and 7'
+  feedback: Correct.
+answer: d
+hint: What lengths are drawn?
+explanation: 'The drawn lengths are proportional to 2, 5 and 7, but the real change is $107/102=1.05$, an increase of 5%.'
+```
+
+````mcf-question
+id: minimum-time
+type: numeric
+prompt: |-
+  What does this display? Give 2 decimals.
+
+  ```matlab
+  t = 0:0.5:4;
+  y = (t - 2.2).^2;
+  [~, k] = min(y);
+  fprintf('%.2f\n', t(k))
+  ```
+answer: 2.0
+tolerance:
+  absolute: 0
+hint: The answer must be one of the sampled times.
+explanation: 'The samples nearest to 2.2 are 2.0 and 2.5; $0.2^2<0.3^2$, so the result is 2.00. The true minimum, 2.2, is not on the grid. The spacing of the samples limits the answer.'
+````
+
+```mcf-question
+id: plot-checklist
+type: multiple_select
+prompt: 'Which changes make a figure of a robot''s measured path more honest or more useful? Select all that apply.'
+options:
+- id: a
+  text: 'Write "x (m)" and "y (m)" on the axes'
+- id: b
+  text: Remove outliers from the plot without mentioning it
+  feedback: Hiding data misleads the reader.
+- id: c
+  text: Mark the start and end points
+- id: d
+  text: 'Use a different colour for each point, without a legend'
+  feedback: 'Unexplained colours add confusion, not information.'
+- id: e
+  text: 'Use `axis equal`'
+answer: [a, c, e]
+scoring: partial
+hint: What would a reader need in order to check a claim about the path?
+explanation: 'Units, equal scales and marked end points let the reader measure the figure. Outliers may be excluded only if you say so.'
+```
+
+:::mcf-end

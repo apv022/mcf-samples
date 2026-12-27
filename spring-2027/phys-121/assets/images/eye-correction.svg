@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Short sight and its correction</title>
+<desc id="d">Above: parallel rays focus in front of the retina of a short-sighted eye. Below: a diverging lens spreads them so they focus on the retina.</desc>
+<rect width="480" height="330" fill="#ffffff"/>
+<circle cx="350.0" cy="80.0" r="62.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<path d="M298,56 Q303.76,80 298,104 Q292.24,80 298,56Z" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M408,56 Q416,80 408,104" fill="none" stroke="#a85500" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="40.0,62.0 298.0,62.0 378.0,80.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="181.9,62.0 173.0,66.5 173.0,57.5" fill="#c0392b"/>
+<polygon points="342.0,71.9 332.3,74.4 334.3,65.5" fill="#c0392b"/>
+<line x1="378.0" y1="80.0" x2="408.0" y2="87.0" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<polyline points="40.0,98.0 298.0,98.0 378.0,80.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="181.9,98.0 173.0,102.5 173.0,93.5" fill="#c0392b"/>
+<polygon points="342.0,88.1 334.3,94.5 332.3,85.6" fill="#c0392b"/>
+<line x1="378.0" y1="80.0" x2="408.0" y2="73.0" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<text x="440.0" y="85.0" font-size="15" fill="#a85500" text-anchor="middle">retina</text>
+<circle cx="350.0" cy="240.0" r="62.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<path d="M298,216 Q303.76,240 298,264 Q292.24,240 298,216Z" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M408,216 Q416,240 408,264" fill="none" stroke="#a85500" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="40.0,228.0 180.0,228.0 298.0,222.0 411.0,240.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="117.0,228.0 108.1,232.5 108.1,223.5" fill="#c0392b"/>
+<polygon points="244.9,224.7 236.2,229.7 235.8,220.6" fill="#c0392b"/>
+<polygon points="360.1,231.9 350.6,235.0 352.1,226.0" fill="#c0392b"/>
+<polyline points="40.0,252.0 180.0,252.0 298.0,258.0 411.0,240.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="117.0,252.0 108.1,256.5 108.1,247.5" fill="#c0392b"/>
+<polygon points="244.9,255.3 235.8,259.4 236.2,250.3" fill="#c0392b"/>
+<polygon points="360.1,248.1 352.1,254.0 350.6,245.0" fill="#c0392b"/>
+<text x="440.0" y="245.0" font-size="15" fill="#a85500" text-anchor="middle">retina</text>
+<path d="M174.56,206 L185.44,206 Q180.816,240 185.44,274 L174.56,274 Q179.184,240 174.56,206Z" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20.0" y="28.0" font-size="17" fill="#1a1a2e" text-anchor="start">uncorrected</text>
+<text x="20.0" y="192.0" font-size="17" fill="#1a1a2e" text-anchor="start">with diverging lens</text>
+</svg>

@@ -1,0 +1,279 @@
+---
+id: matrix-operations
+title: "Matrix operations"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: multiply, statement: "Compute sums, products, powers and transposes, and know when they are defined."}
+  - {id: pitfalls, statement: "Identify which rules of ordinary algebra fail for matrices, with counterexamples."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Matrix algebra"
+:::
+
+# Why is matrix multiplication so strange?
+
+Adding matrices works the way you'd guess. Multiplying them doesn't: you combine rows with columns. The reason is simple. If multiplying by $B$ does one thing to a vector and multiplying by $A$ does another, then $AB$ is *defined* to be the single matrix that does both, $B$ first and then $A$:
+
+$$
+(AB)\mathbf x=A(B\mathbf x)\quad\text{for every }\mathbf x .
+$$
+
+Everything about the product follows from that requirement.
+
+## Notation, sums and scalars
+
+An $m\times n$ matrix has $m$ rows and $n$ columns. Entry $a_{ij}$ is in row $i$, column $j$. Matrices of the **same size** are added entry by entry, and $cA$ multiplies every entry by $c$. The **zero matrix** $O$ and the **identity** $I$ (ones on the main diagonal, zeros elsewhere) act like the numbers 0 and 1.
+
+## The product
+
+If $A$ is $m\times n$ and $B$ is $n\times p$ with columns $\mathbf b_1,\dots,\mathbf b_p$, then
+
+$$
+AB=\begin{bmatrix}A\mathbf b_1&A\mathbf b_2&\cdots&A\mathbf b_p\end{bmatrix}.
+$$
+
+**Why this formula.** $B\mathbf x=x_1\mathbf b_1+\dots+x_p\mathbf b_p$, so $A(B\mathbf x)=x_1A\mathbf b_1+\dots+x_pA\mathbf b_p$, which is the matrix with columns $A\mathbf b_j$ times $\mathbf x$.
+
+Entry by entry it is the **row-column rule**: entry $(i,j)$ of $AB$ is row $i$ of $A$ dotted with column $j$ of $B$,
+
+$$
+(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+$$
+
+The inner sizes must agree and the outer sizes give the result: $(m\times n)(n\times p)=m\times p$.
+
+## Example 1: a product both ways
+
+**Problem.** With $A=\begin{bmatrix}1&2\\0&-1\\3&1\end{bmatrix}$ and $B=\begin{bmatrix}4&0&1\\-2&5&2\end{bmatrix}$, find $AB$ and the $(1,1)$ entry of $BA$.
+
+**Solve.** $AB$ is $(3\times2)(2\times3)=3\times3$:
+
+$$
+AB=\begin{bmatrix}4-4&0+10&1+4\\0+2&0-5&0-2\\12-2&0+5&3+2\end{bmatrix}=\begin{bmatrix}0&10&5\\2&-5&-2\\10&5&5\end{bmatrix}.
+$$
+
+$BA$ is $2\times2$, with $(1,1)$ entry $(4,0,1)\cdot(1,0,3)=7$.
+
+**Check** one column: the first column of $AB$ should be $4$ times column 1 of $A$ minus $2$ times column 2: $4(1,0,3)-2(2,-1,1)=(0,2,10)$ ✓.
+
+$AB$ and $BA$ don't even have the same size here.
+
+## What still works and what doesn't
+
+These hold whenever the sizes fit: $A(BC)=(AB)C$, $A(B+C)=AB+AC$, $(A+B)C=AC+BC$, $c(AB)=(cA)B=A(cB)$, $IA=A=AI$.
+
+These **fail** in general:
+
+- **Order matters**: usually $AB\neq BA$.
+- **No cancelling**: $AB=AC$ with $A\neq O$ doesn't give $B=C$.
+- **Zero divisors**: $AB=O$ doesn't force $A=O$ or $B=O$.
+
+One pair of matrices shows all three. Let $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and $E=\begin{bmatrix}1&0\\0&0\end{bmatrix}$. Then
+
+$$
+NE=\begin{bmatrix}0&0\\0&0\end{bmatrix},\qquad EN=\begin{bmatrix}0&1\\0&0\end{bmatrix}.
+$$
+
+So $NE\neq EN$, and $NE=O=N\cdot O$ although $E\neq O$.
+
+Because order matters, familiar identities change. For square matrices
+
+$$
+(A+B)^2=A^2+AB+BA+B^2,
+$$
+
+which is $A^2+2AB+B^2$ only when $AB=BA$.
+
+## Powers
+
+For square $A$, $A^k$ is $k$ copies multiplied, and $A^0=I$. A **diagonal** matrix is easy: raise each diagonal entry to the power. For other matrices powers are real work, and Chapter 6 exists largely to make them easy.
+
+## Transpose
+
+The **transpose** $A^{\mathsf T}$ turns rows into columns: $(A^{\mathsf T})_{ij}=a_{ji}$. A matrix is **symmetric** if $A^{\mathsf T}=A$.
+
+- $(A^{\mathsf T})^{\mathsf T}=A$, $(A+B)^{\mathsf T}=A^{\mathsf T}+B^{\mathsf T}$
+- $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$: **the order reverses**.
+
+Sizes explain the reversal: if $A$ is $2\times3$ and $B$ is $3\times5$, then $A^{\mathsf T}B^{\mathsf T}$ would be $(3\times2)(5\times3)$, which isn't defined.
+
+The transpose moves a matrix across a dot product: $(A\mathbf x)\cdot\mathbf y=(A\mathbf x)^{\mathsf T}\mathbf y=\mathbf x^{\mathsf T}A^{\mathsf T}\mathbf y=\mathbf x\cdot(A^{\mathsf T}\mathbf y)$. Remember this one: it drives the orthogonality chapters.
+
+The **trace** $\operatorname{tr}A$ of a square matrix is the sum of its diagonal entries.
+
+## Example 2: a short proof
+
+**Claim.** For every matrix $A$, the matrix $A^{\mathsf T}A$ is symmetric.
+
+**Proof.** $(A^{\mathsf T}A)^{\mathsf T}=A^{\mathsf T}(A^{\mathsf T})^{\mathsf T}=A^{\mathsf T}A$. ∎ To show a matrix is symmetric, transpose it and simplify until you're back where you started.
+
+## Example 3: matrices that count paths
+
+Three airports have direct flights $1\to2$, $2\to1$, $2\to3$, $3\to1$. Put $a_{ij}=1$ if there is a flight from $i$ to $j$:
+
+$$
+A=\begin{bmatrix}0&1&0\\1&0&1\\1&0&0\end{bmatrix},\qquad
+A^2=\begin{bmatrix}1&0&1\\1&1&0\\0&1&0\end{bmatrix}.
+$$
+
+Entry $(i,j)$ of $A^2$ is $\sum_ka_{ik}a_{kj}$, which adds 1 for each stop $k$ with flights $i\to k\to j$. So $A^2$ counts two-leg trips. For example, $(A^2)_{13}=1$: the trip $1\to2\to3$.
+
+## Software note
+
+In NumPy, `A @ B` is the matrix product and `A * B` multiplies entry by entry. In MATLAB, `A*B` is the matrix product and `A.*B` is entry by entry. Mixing these up gives wrong answers with no error message when the matrices are square.
+
+## Common mistakes
+
+- Writing $(AB)^{\mathsf T}=A^{\mathsf T}B^{\mathsf T}$ or $(AB)^2=A^2B^2$. The second needs $AB=BA$.
+- Factoring $AB+CA$ as $A(B+C)$. You can only pull out a factor from the same side.
+- Writing $A^2-3A=A(A-3)$. The $3$ must become $3I$: $A(A-3I)$.
+
+## Recap
+
+- $(AB)_{ij}$ = row $i$ of $A$ · column $j$ of $B$; columns of $AB$ are $A\mathbf b_j$.
+- $AB\neq BA$ in general, no cancellation, and nonzero matrices can multiply to zero.
+- $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Compute $\begin{bmatrix}1&3\\-2&0\end{bmatrix}\begin{bmatrix}2&1\\4&-1\end{bmatrix}$.'
+options:
+  - {id: a, text: '$\begin{bmatrix}2&3\\-8&0\end{bmatrix}$', feedback: 'This multiplies matching entries. Use rows times columns.'}
+  - {id: b, text: '$\begin{bmatrix}0&6\\6&12\end{bmatrix}$', feedback: 'This is $BA$, the other order.'}
+  - {id: c, text: '$\begin{bmatrix}14&-2\\-4&-2\end{bmatrix}$', feedback: 'Right.'}
+  - {id: d, text: '$\begin{bmatrix}14&4\\-4&-2\end{bmatrix}$', feedback: 'Recheck entry (1,2): $1\cdot1+3\cdot(-1)$.'}
+answer: c
+hint: "Row 1 with column 1 gives the top-left entry."
+explanation: '$(1)(2)+(3)(4)=14$, $(1)(1)+(3)(-1)=-2$, $(-2)(2)+0=-4$, $(-2)(1)+0=-2$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'If $A$ is $3\times4$, $B$ is $4\times2$ and $C$ is $2\times5$, how many entries does $ABC$ have?'
+answer: 15
+tolerance: 0.001
+hint: "Outer sizes survive."
+explanation: '$(3\times4)(4\times2)(2\times5)=3\times5$, which has $15$ entries.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}2&1&0\\-1&3&4\end{bmatrix}$. Find the $(2,2)$ entry of $AA^{\mathsf T}$.'
+answer: 26
+tolerance: 0.001
+hint: "It is row 2 of $A$ dotted with itself."
+explanation: 'Column 2 of $A^{\mathsf T}$ is row 2 of $A$, so the entry is $(-1)^2+3^2+4^2=26$. The diagonal of $AA^{\mathsf T}$ holds the squared lengths of the rows.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$. Find the $(1,2)$ entry of $A^{10}$.'
+answer: 20
+tolerance: 0.001
+hint: "Compute $A^2$ and $A^3$ and look for a pattern."
+explanation: '$A^2=\begin{bmatrix}1&4\\0&1\end{bmatrix}$, $A^3=\begin{bmatrix}1&6\\0&1\end{bmatrix}$. In general $A^k=\begin{bmatrix}1&2k\\0&1\end{bmatrix}$, because multiplying by $A$ adds 2 to the corner. So the entry is $20$, not $2^{10}$: powers don''t act entry by entry.'
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'Which identities hold for **all** $n\times n$ matrices $A,B$?'
+options:
+  - {id: a, text: '$(A+B)^{\mathsf T}=A^{\mathsf T}+B^{\mathsf T}$'}
+  - {id: b, text: '$(A-B)(A+B)=A^2-B^2$', feedback: 'It equals $A^2+AB-BA-B^2$.'}
+  - {id: c, text: '$(ABA)^{\mathsf T}=A^{\mathsf T}B^{\mathsf T}A^{\mathsf T}$'}
+  - {id: d, text: '$(AB)^2=A^2B^2$', feedback: '$(AB)^2=ABAB$, and the middle $BA$ can''t be swapped.'}
+answer: [a, c]
+scoring: partial
+hint: "Expand while keeping the order of the factors."
+explanation: '(a) is entry by entry. (c) reverses the order, and $A,B,A$ reversed is $A,B,A$. (b) and (d) both need $AB=BA$. For a counterexample use $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $B=\begin{bmatrix}0&0\\1&0\end{bmatrix}$: $(AB)^2=AB\neq O$ but $A^2B^2=O$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'For which $k$ do $\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $\begin{bmatrix}2&2\\3&k\end{bmatrix}$ commute?'
+answer: 5
+tolerance: 0.001
+hint: "Compare one entry of $AB$ and $BA$ that contains $k$."
+explanation: 'Entry $(1,2)$: $AB$ gives $2+2k$ and $BA$ gives $4+8=12$. So $k=5$. Then the second matrix is $A+I$, which always commutes with $A$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&0&2\\3&-1&1\end{bmatrix}$ and $B=\begin{bmatrix}2&1\\0&4\\-1&3\end{bmatrix}$. Find the trace of $AB$.'
+answer: 2
+tolerance: 0.001
+hint: "You only need the two diagonal entries."
+explanation: '$(1,1)$: $2+0-2=0$. $(2,2)$: $3-4+3=2$. The trace is $2$.'
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: 'If $A$ and $B$ are symmetric $n\times n$ matrices, then $AB$ is symmetric.'
+answer: false
+hint: "Transpose $AB$."
+explanation: 'False: $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}=BA$, which equals $AB$ only if they commute. Counterexample: $\begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}0&1\\1&0\end{bmatrix}=\begin{bmatrix}0&1\\2&0\end{bmatrix}$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which expression equals $A^2B-3AB$?'
+options:
+  - {id: a, text: '$A(A-3I)B$', feedback: 'Right.'}
+  - {id: b, text: '$A(A-3)B$', feedback: 'A number can''t be subtracted from a matrix. Use $3I$.'}
+  - {id: c, text: '$(A-3I)BA$', feedback: 'This moves $A$ to the other side of $B$, which changes the product.'}
+  - {id: d, text: '$AB(A-3I)$', feedback: 'This gives $ABA-3AB$, not $A^2B-3AB$.'}
+answer: a
+hint: "Pull $A$ out on the left and $B$ out on the right."
+explanation: '$A^2B-3AB=A(AB-3B)=A(A-3I)B$. Expand to check: $A\cdot A\cdot B-3A\cdot I\cdot B$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: |-
+  Four websites link to each other as recorded in the matrix below, where $a_{ij}=1$ means page $i$ links to page $j$. In how many ways can you go from page 1 to page 4 in exactly two clicks?
+
+  $$
+  A=\begin{bmatrix}0&1&1&0\\0&0&1&1\\1&0&0&1\\1&0&0&0\end{bmatrix}
+  $$
+answer: 2
+tolerance: 0.001
+hint: "One entry of $A^2$."
+explanation: '$(A^2)_{14}$ is row 1 dotted with column 4: $(0,1,1,0)\cdot(0,1,1,0)=2$. The routes are $1\to2\to4$ and $1\to3\to4$.'
+```
+
+:::mcf-end

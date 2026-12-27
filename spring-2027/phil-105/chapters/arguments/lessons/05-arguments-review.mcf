@@ -1,0 +1,365 @@
+---
+id: arguments-review
+title: 'Chapter review: arguments'
+description: 'Twelve mixed problems on finding, classifying, standardizing and mapping arguments, and one written standardization with a model answer.'
+estimated_duration: PT70M
+rubrics:
+  - id: standardize-and-map
+    title: "Standardizing and mapping an argument"
+    criteria:
+      - id: conclusions
+        description: "Main conclusion and sub-conclusions"
+        levels:
+          - {id: full, description: "The main conclusion and every sub-conclusion are identified and stated as claims.", points: 4}
+          - {id: main-only, description: "The main conclusion is right, but a sub-conclusion is missing or misplaced.", points: 2}
+          - {id: wrong, description: "The main conclusion is misidentified.", points: 0}
+      - id: premises
+        description: "Premises stated accurately, with the original strength, and unstated premises marked"
+        levels:
+          - {id: full, description: "Accurate, complete, self-standing claims; any added premise is marked, needed and modest.", points: 4}
+          - {id: partial, description: "One or two lines distort the strength, copy a phrase that is not a claim, or add an unneeded premise.", points: 2}
+          - {id: weak, description: "Several premises are missing or distorted.", points: 0}
+      - id: structure
+        description: "Map matches the numbered claims"
+        levels:
+          - {id: full, description: "Linked, independent and serial support are distinguished correctly and match the standard form.", points: 3}
+          - {id: partial, description: "The general shape is right, with one support relation wrong.", points: 1}
+          - {id: weak, description: "The map contradicts the standard form or is absent.", points: 0}
+      - id: pressure
+        description: "Where to press"
+        levels:
+          - {id: full, description: "Names a particular claim or step, says what is missing, and says what follows for the conclusion.", points: 3}
+          - {id: partial, description: "Names a weak point but does not trace its effect.", points: 1}
+          - {id: weak, description: "Only disagrees with the conclusion.", points: 0}
+---
+
+:::mcf-activity
+type: practice
+id: arguments-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  "Honeybees can recognize human faces, at least in photographs. In one kind of experiment they were rewarded with sugar water for flying to one face, and later chose that face without any reward." What is the conclusion?
+options:
+  - id: a
+    text: 'Bees later chose that face without a reward.'
+    feedback: 'Part of the evidence.'
+  - id: b
+    text: 'Bees like sugar water.'
+    feedback: 'Assumed, perhaps, but not argued for.'
+  - id: c
+    text: 'Honeybees can recognize human faces in photographs.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Bees were rewarded with sugar water for flying to one face.'
+    feedback: 'Part of the evidence.'
+answer: c
+hint: 'Which claim do the experimental details support?'
+explanation: |-
+  The surprising general claim comes first, and the experiment is described to back it up. Try "therefore": "they later chose that face without a reward; therefore they can recognize faces" is sensible. The reverse is not.
+```
+
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: |-
+  "The lights went out because a tree fell on the line." An hour after the power failed, a repair worker says this to a resident holding a flashlight. What is it?
+options:
+  - id: a
+    text: 'An explanation'
+    feedback: 'Right.'
+  - id: b
+    text: 'An argument that a tree fell on the line'
+    feedback: 'The tree is mentioned as the cause and nothing is offered in support of it.'
+  - id: c
+    text: 'A conditional'
+    feedback: 'Both parts are asserted.'
+  - id: d
+    text: 'An argument that the lights went out'
+    feedback: 'The resident is holding a flashlight. No convincing is needed.'
+answer: a
+hint: 'What does the resident already know?'
+explanation: |-
+  The power cut is accepted. The worker tells the resident its cause. If the resident replied "how do you know it was a tree?", the answer would be an argument.
+```
+
+```mcf-question
+id: r3
+type: matching
+prompt: 'Match each sentence to what the word **since** or **so** is doing.'
+premises:
+  - id: p1
+    text: '"**Since** the pump failed, the basement has flooded twice." (said of the last two years)'
+  - id: p2
+    text: '"**Since** the pump has failed, we should move the boxes upstairs."'
+  - id: p3
+    text: '"The pump has failed, **so** we should move the boxes upstairs."'
+  - id: p4
+    text: '"**So**, how was your weekend?"'
+responses:
+  - id: r1
+    text: 'Introducing a conclusion'
+  - id: r2
+    text: 'Marking a time'
+  - id: r3
+    text: 'Filling a pause'
+  - id: r4
+    text: 'Introducing a premise'
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: 'Try replacing "since" with "because", and "so" with "therefore".'
+explanation: |-
+  In the first sentence "since" means "from that time on", as the note about two years makes clear. In the second it gives a reason. "So" marks the conclusion in the third and is only a way of starting to speak in the fourth.
+```
+
+```mcf-question
+id: r4
+type: multiple_select
+prompt: |-
+  "If we cancel the picnic, people will be annoyed. If we hold it in the rain, people will be soaked. Either way somebody complains, so we may as well hold it." Which are **premises** the speaker asserts? Choose all that apply.
+options:
+  - id: a
+    text: 'If the picnic is cancelled, people will be annoyed.'
+  - id: b
+    text: 'People will be soaked.'
+  - id: c
+    text: 'If the picnic is held in the rain, people will be soaked.'
+  - id: d
+    text: 'The picnic will be cancelled.'
+  - id: e
+    text: 'We may as well hold the picnic.'
+answer: [a, c]
+scoring: partial
+hint: 'What does someone who says "if A then B" commit themselves to?'
+explanation: |-
+  The speaker asserts the two conditionals whole. Their parts aren't asserted: nobody says that the picnic will be cancelled or that people will be soaked. "We may as well hold it" is the conclusion.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: '"Bats aren''t blind. Many of them hunt by sight at dusk, and fruit bats have large, sharp eyes." Which numbered version is the best standard form?'
+options:
+  - id: a
+    text: '1. Many bats hunt by sight at dusk. 2. Fruit bats have large, sharp eyes. 3. So, bats aren''t blind. (from 1, 2)'
+    feedback: 'Right.'
+  - id: b
+    text: '1. People think bats are blind. 2. So, bats aren''t blind.'
+    feedback: 'The popular belief isn''t a reason for the opposite view.'
+  - id: c
+    text: '1. All bats hunt by sight. 2. So, bats aren''t blind.'
+    feedback: '"Many" has become "all", and a premise has vanished.'
+  - id: d
+    text: '1. Bats aren''t blind. 2. So, many bats hunt by sight at dusk. 3. So, fruit bats have large, sharp eyes.'
+    feedback: 'The conclusion has been put on top as a premise.'
+answer: a
+hint: 'Conclusion last; same strength as the original.'
+explanation: |-
+  "Bats aren't blind" is what the other two claims support. "Many" must stay "many". The two premises are independent, since either alone counts against the claim that bats are blind.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: '"You can park here after six. The sign says two-hour limit, 9 to 6." Which unstated premise closes the gap?'
+options:
+  - id: a
+    text: 'Nobody checks the cars after six.'
+    feedback: 'That would support "you won''t be caught", not "you can".'
+  - id: b
+    text: 'Signs are sometimes wrong.'
+    feedback: 'This would weaken the argument.'
+  - id: c
+    text: 'Outside the hours on the sign, parking isn''t restricted here.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Parking is always free in the evening everywhere.'
+    feedback: 'Stronger than needed.'
+answer: c
+hint: 'How do we get from "limit 9 to 6" to "allowed after 6"?'
+explanation: |-
+  The sign gives the hours of the limit. The speaker assumes that nothing else limits parking outside them. It is a reasonable assumption and also the place where the argument might fail, for instance if another sign says "permit holders only at night".
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: |-
+  1. The culture was contaminated on Monday. 2. Contaminated cultures give unusable data. 3. The data from this culture are unusable. 4. The student's graph uses only those data. 5. The graph should be redone. Which map is best?
+options:
+  - id: a
+    text: '`4 → 3, 1 + 2 → 5`'
+    feedback: 'What the graph uses is no evidence about whether the data are usable.'
+  - id: b
+    text: '`1 → 5, 2 → 5, 3 → 5, 4 → 5`'
+    feedback: 'It treats premises as independent when each needs a partner, and it misses the sub-conclusion.'
+  - id: c
+    text: '`1 + 2 → 3, 3 + 4 → 5`'
+    feedback: 'Right.'
+  - id: d
+    text: '`1 + 2 + 3 + 4 → 5`'
+    feedback: 'It misses that 3 is itself drawn from 1 and 2.'
+answer: c
+hint: 'Which claim follows from two of the others and is then used?'
+explanation: |-
+  Contamination and the general rule give 3. Then 3 and 4 need each other: unusable data matter to the graph only if the graph uses them. Hence `1 + 2 → 3, 3 + 4 → 5`.
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: 'In the map `1 → 3, 2 → 3, 3 + 4 → 6, 5 → 6`, suppose claim 4 is shown to be false. How many lines of support pointing **directly** at claim 6 survive?'
+answer: 1
+tolerance:
+  absolute: 0
+hint: 'Which claim does 4 work with?'
+explanation: |-
+  Two lines point at 6: the linked pair 3 + 4, and 5. Without 4 the pair fails, even though 3 is still well supported by 1 and 2. Only the line from 5 survives, so the answer is **1**.
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: |-
+  A letter says: "The council wants to 'review' the skate park. We all know what that means." Which reading of the second sentence is best for a careful standardization?
+options:
+  - id: a
+    text: 'Leave it out, since hints can''t be claims.'
+    feedback: 'The hint is carrying the letter''s main point.'
+  - id: b
+    text: 'The council is corrupt.'
+    feedback: 'A much stronger accusation than the words carry.'
+  - id: c
+    text: 'The council intends to close or restrict the skate park, marked as your interpretation of a hint.'
+    feedback: 'Right: it states the hint and says that it is one.'
+  - id: d
+    text: 'The council will review the skate park.'
+    feedback: 'That repeats the first sentence and misses the hint.'
+answer: c
+hint: 'What does the writer expect readers to fill in?'
+explanation: |-
+  The scare quotes and "we all know" suggest that "review" is code for closure. Standard form needs a definite claim, so write the most natural one and flag it as an interpretation. The reader can then challenge your reading separately from the argument.
+```
+
+```mcf-question
+id: r10
+type: true_false
+prompt: 'True or false: an argument with a false premise is not really an argument.'
+answer: false
+hint: 'What does "premise" mean?'
+explanation: |-
+  False. A premise is a claim *offered* as a reason. Whether it is true is a further question. If false premises disqualified something from being an argument, nobody could ever give a bad argument with a false premise, and people do so every day.
+```
+
+```mcf-question
+id: r11
+type: ordering
+prompt: |-
+  Arrange these claims into standard form, premises before what they support and the main conclusion last. "Don't store the solvent in the cupboard under the window. Sunlight gets in there all afternoon, and that makes the cupboard hot. Heat builds pressure in the bottle, which could crack it."
+items:
+  - id: a
+    text: 'So, the bottle could crack if it were stored in the cupboard.'
+  - id: b
+    text: 'So, the solvent should not be stored in the cupboard.'
+  - id: c
+    text: 'So, the cupboard gets hot.'
+  - id: d
+    text: 'Sunlight gets into the cupboard all afternoon.'
+  - id: e
+    text: 'Heat builds pressure in the bottle.'
+answer: [d, c, e, a, b]
+scoring: partial
+hint: '"Don''t store..." is the main conclusion, written as a "should" claim.'
+explanation: |-
+  Sunlight supports "hot". "Hot", with "heat builds pressure", supports "could crack". That supports the advice. The advice opens the passage and closes the standard form.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  Two students standardize the same editorial. One writes the hidden premise as "All growth is bad"; the other writes "Growth that outpaces housing makes renters worse off." The editorial's stated reason was that enrolment rose faster than rooms were built. Which is better, and why?
+options:
+  - id: a
+    text: 'The second: it is faithful to the stated reason, and it is enough to support the conclusion.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The first: it makes the argument easier to criticize.'
+    feedback: 'That is the opposite of charity.'
+  - id: c
+    text: 'Neither: hidden premises should never mention housing.'
+    feedback: 'The editorial is about rooms.'
+  - id: d
+    text: 'The first: hidden premises should be as general as possible.'
+    feedback: 'Extra generality makes them easier to refute and less faithful.'
+answer: a
+hint: 'Apply the three tests: needed, faithful, no stronger than necessary.'
+explanation: |-
+  Both would bridge the gap. "All growth is bad" is something the editorial never suggested and is easy to refute, so attacking it would be attacking a straw man. The second is tied to the reason actually given.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: arguments-review-writing
+title: 'Write it out'
+:::
+
+```mcf-question
+id: w1
+type: essay
+prompt: |-
+  Standardize the passage below in numbered form, marking any unstated premise and showing what each conclusion is drawn from. Then give its map in the `1 + 2 → 3` notation, and say in two or three sentences where you would press the argument first and why.
+
+  > Everyone complains that the campus gym is packed at five o'clock, and they're right. But building a second gym is a terrible idea. It would take six years, so nobody who is complaining now would ever use it. What the university should do is open the gym at five in the morning. People who can shift will shift, and the crowd at five in the evening will thin out.
+rubric: standardize-and-map
+evaluation: manual
+hint: 'There are two conclusions, one against a proposal and one for another. Decide which is the main one.'
+explanation: 'A strong answer, with comments, is in the notes that follow. Yours may group things a little differently. Judge it by the rubric.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: arguments-review-model
+title: 'Model answer and comments'
+:::
+
+# Model answer
+
+> 1. The gym is packed at five in the evening.
+> 2. A second gym would take six years to build.
+> 3. So, nobody who is complaining now would ever use a second gym. (from 2)
+> 4. *(unstated)* A remedy that comes too late for the people it is meant for is not a good remedy.
+> 5. So, building a second gym is a bad idea. (from 3, 4)
+> 6. If the gym opened at five in the morning, people who can shift would shift.
+> 7. If people shifted, the evening crowd would thin out.
+> 8. So, opening at five in the morning would reduce the evening crowding. (from 6, 7)
+> 9. So, the university should open the gym at five in the morning. (from 1, 5, 8)
+
+Map: `2 → 3, 3 + 4 → 5, 6 + 7 → 8, 1 + 5 + 8 → 9`.
+
+**Where to press.** I would press claim 6 first. It says only that people who *can* shift will, and gives no reason to think that there are many of them, or that they would like to be there at five in the morning. If few would come, 8 fails, and 9 loses its main support. The step from 2 to 3 is also weak, since some of those complaining may be staff or may stay for more than six years.
+
+# Why this is a good answer
+
+- **The opening is handled correctly.** "Everyone complains... and they're right" gives one premise, that the gym is packed. The fact that people complain isn't needed.
+- **"Terrible" became "bad".** The strong word adds heat, not content. Keeping "terrible" would also be acceptable.
+- **Claim 7 is written as a conditional**, because the passage doesn't say that people *will* shift, only what follows if they do.
+- **The pressure point is specific.** It names a claim, says what is missing, and traces the damage down the map.
+
+A reasonable variation: treat 1 as linked only with 8 and let 5 stand on its own line, `1 + 8 → 9, 5 → 9`. The rejection of one plan gives at least a little independent support for the other. Say why you chose the version you did.
+
+:::mcf-end

@@ -1,0 +1,241 @@
+---
+id: complex-eigenvalues
+title: "Complex eigenvalues of real matrices"
+estimated_duration: PT50M
+learning_outcomes:
+  - {id: findcomplex, statement: "Find complex eigenvalues and eigenvectors of a real 2 by 2 matrix."}
+  - {id: rotationscale, statement: "Interpret a complex pair as a rotation combined with a scaling."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Rotation hiding in a matrix"
+:::
+
+# A matrix with no fixed direction
+
+The characteristic polynomial of $A=\begin{bmatrix}1&-2\\1&3\end{bmatrix}$ is $\lambda^2-4\lambda+5$, whose discriminant is $16-20<0$. No real direction is merely stretched, so every arrow turns. The complex eigenvalues tell you *how much* it turns and *how much* it grows.
+
+## Finding them
+
+The method is unchanged. Solve $\det(A-\lambda I)=0$ and then $(A-\lambda I)\mathbf v=\mathbf0$, with complex numbers allowed.
+
+Since $A$ is real, eigenvalues come in conjugate pairs, and so do eigenvectors: conjugating $A\mathbf v=\lambda\mathbf v$ gives $A\bar{\mathbf v}=\bar\lambda\bar{\mathbf v}$. So **do the work for one eigenvalue and conjugate** for the other.
+
+**A shortcut for $2\times2$.** For a true eigenvalue the two rows of $A-\lambda I$ are multiples of each other, though it's hard to see with complex entries. So use just one row. From a row $(p,\,q)$ take $\mathbf v=(-q,\,p)$, which satisfies $p(-q)+q(p)=0$.
+
+## Example 1
+
+**Problem.** Find the eigenvalues and eigenvectors of $A=\begin{bmatrix}1&-2\\1&3\end{bmatrix}$.
+
+**Solve.** $\lambda=\frac{4\pm\sqrt{-4}}{2}=2\pm i$. For $\lambda=2-i$, the second row of $A-\lambda I$ is $(1,\;3-2+i)=(1,\,1+i)$, so $\mathbf v=(-1-i,\,1)$.
+
+**Check** the first row of $A\mathbf v=\lambda\mathbf v$. Left: $-1-i-2=-3-i$. Right: $(2-i)(-1-i)=-2-2i+i+i^2=-3-i$ ✓.
+
+For $\lambda=2+i$: $\bar{\mathbf v}=(-1+i,\,1)$.
+
+## The rotation-scaling matrix
+
+The simplest real matrices with complex eigenvalues are
+
+$$
+C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}=r\begin{bmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{bmatrix},\qquad r=\sqrt{a^2+b^2}.
+$$
+
+$C$ rotates by $\varphi$ and scales by $r$. Its eigenvalues are $a\pm bi$, with $\lvert\lambda\rvert=r$ and argument $\pm\varphi$. For example $\begin{bmatrix}1&-1\\1&1\end{bmatrix}$ rotates by 45° and scales by $\sqrt2$.
+
+## Every complex pair is a rotation-scaling in disguise
+
+**Theorem.** Let $A$ be a real $2\times2$ matrix with eigenvalue $\lambda=a-bi$, $b\neq0$, and eigenvector $\mathbf v$. Then
+
+$$
+A=PCP^{-1},\qquad P=[\operatorname{Re}\mathbf v\ \ \operatorname{Im}\mathbf v],\qquad C=\begin{bmatrix}a&-b\\b&a\end{bmatrix}.
+$$
+
+**Why.** Write $\mathbf v=\mathbf p+i\mathbf q$. Then $A\mathbf p+iA\mathbf q=(a-bi)(\mathbf p+i\mathbf q)=(a\mathbf p+b\mathbf q)+i(a\mathbf q-b\mathbf p)$. Matching real and imaginary parts, $A\mathbf p=a\mathbf p+b\mathbf q$ and $A\mathbf q=-b\mathbf p+a\mathbf q$, and these are the columns of $AP=PC$. ($P$ is invertible: if $\mathbf p$ and $\mathbf q$ were parallel, $A$ would have a real eigenvector.)
+
+Mind the convention: this form uses the eigenvalue $a-bi$ with the **minus** sign. Using $a+bi$ instead gives the mirror version with $b$ replaced by $-b$. Both are correct as long as $\lambda$ and $\mathbf v$ belong together.
+
+## Example 2: factor
+
+**Problem.** Write the $A$ of Example 1 as $PCP^{-1}$ and describe its action.
+
+**Solve.** $\lambda=2-i$: $a=2$, $b=1$. $\mathbf v=(-1-i,1)=(-1,1)+i(-1,0)$. So
+
+$$
+P=\begin{bmatrix}-1&-1\\1&0\end{bmatrix},\qquad C=\begin{bmatrix}2&-1\\1&2\end{bmatrix}.
+$$
+
+**Check** $AP=PC$: $AP=\begin{bmatrix}-3&-1\\2&-1\end{bmatrix}$ and $PC=\begin{bmatrix}-3&-1\\2&-1\end{bmatrix}$ ✓.
+
+**Action.** In the coordinates of $P$, $A$ rotates by $\arctan\frac12\approx26.6°$ and scales by $\sqrt5$. In standard coordinates the points move along ellipses instead of circles, spiralling outward because $\lvert\lambda\rvert=\sqrt5>1$.
+
+## What repeated multiplication does
+
+If $\mathbf x_{k+1}=A\mathbf x_k$ with eigenvalues $a\pm bi$ and $\lvert\lambda\rvert=\sqrt{a^2+b^2}$:
+
+- $\lvert\lambda\rvert>1$: spirals outward
+- $\lvert\lambda\rvert=1$: goes round an ellipse forever
+- $\lvert\lambda\rvert<1$: spirals in to $\mathbf0$
+
+For $2\times2$ matrices with a complex pair, $\det A=\lambda\bar\lambda=\lvert\lambda\rvert^2$. So you can tell the long-run behaviour from the determinant alone.
+
+## Example 3: a period
+
+**Problem.** $A=\begin{bmatrix}3&-5\\2&-3\end{bmatrix}$. What is $A^{4}$? What is $A^{102}$?
+
+**Solve.** $\lambda^2+1=0$, so $\lambda=\pm i$: rotation-type with angle 90° and no growth. In the coordinates of $P$ it is a quarter turn, so $A^2=-I$ and $A^4=I$. Then $A^{102}=(A^4)^{25}A^2=-I$. **Check**: $A^2$ has $(1,1)$ entry $9-10=-1$ and $(1,2)$ entry $-15+15=0$ ✓.
+
+## In three dimensions
+
+A real cubic always has at least one real root. So a real $3\times3$ matrix always has a real eigenvector. For a rotation in space it's the axis, with $\lambda=1$, and the other two eigenvalues are $\cos\varphi\pm i\sin\varphi$.
+
+## Common mistakes
+
+- Stopping at "no real eigenvalues, so no answer". There are always complex ones.
+- Pairing $\lambda$ with $\bar{\mathbf v}$. Check one row.
+- Taking $\operatorname{Im}\mathbf v$ with the $i$ included. It's a real vector.
+- Using $\operatorname{Re}\lambda$ to judge growth of $A^k$. That is right for differential equations; for powers use $\lvert\lambda\rvert$.
+
+## Recap
+
+- Real matrix: complex eigenvalues and eigenvectors come in conjugate pairs.
+- $a\pm bi$ means rotation by the argument and scaling by $\sqrt{a^2+b^2}=\sqrt{\det A}$.
+- $A=PCP^{-1}$ with $P=[\operatorname{Re}\mathbf v\ \operatorname{Im}\mathbf v]$ for $\lambda=a-bi$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The eigenvalues of $\begin{bmatrix}2&-1\\5&4\end{bmatrix}$ are $a\pm bi$ with $b>0$. Find $b$.'
+answer: 2
+tolerance: 0.001
+hint: "Trace 6, determinant 13."
+explanation: '$\lambda^2-6\lambda+13=0$: $\lambda=\frac{6\pm\sqrt{36-52}}{2}=3\pm2i$, so $b=2$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which is an eigenvector of $\begin{bmatrix}2&-1\\5&4\end{bmatrix}$ for $\lambda=3+2i$?'
+options:
+  - {id: a, text: '$(1,\,-1+2i)$', feedback: 'This belongs to $3-2i$.'}
+  - {id: b, text: '$(1,\,1+2i)$', feedback: 'Check row 1: $2-(1+2i)=1-2i\neq3+2i$.'}
+  - {id: c, text: '$(1,\,-1-2i)$', feedback: 'Right.'}
+  - {id: d, text: '$(1,\,-5)$', feedback: 'A real matrix can''t have a real eigenvector for a non-real eigenvalue.'}
+answer: c
+hint: "Row 1 says $2v_1-v_2=\\lambda v_1$."
+explanation: 'With $v_1=1$: $v_2=2-\lambda=2-3-2i=-1-2i$. Check row 2: $5+4(-1-2i)=1-8i$ and $\lambda v_2=(3+2i)(-1-2i)=-3-6i-2i+4=1-8i$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'By what angle in degrees (between 0 and 180) does $\begin{bmatrix}\sqrt3&-1\\1&\sqrt3\end{bmatrix}$ rotate vectors?'
+answer: 30
+unit: "°"
+tolerance: 0.5
+hint: "Compare with $r\\cos\\varphi$ and $r\\sin\\varphi$."
+explanation: '$r=\sqrt{3+1}=2$, $\cos\varphi=\frac{\sqrt3}{2}$, $\sin\varphi=\frac12$, so $\varphi=30$ degrees. It also doubles lengths.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A real $2\times2$ matrix has eigenvalues $0.6\pm0.8i$. What happens to $A^k\mathbf x_0$ as $k$ grows, for $\mathbf x_0\neq\mathbf0$?'
+options:
+  - {id: a, text: 'It moves around an ellipse without growing or shrinking overall.', feedback: 'Right.'}
+  - {id: b, text: 'It spirals in to $\mathbf0$, since $0.6<1$.', feedback: 'The real part doesn''t decide it. Use the modulus.'}
+  - {id: c, text: 'It spirals outward, since $0.6+0.8>1$.', feedback: 'The modulus is $\sqrt{0.6^2+0.8^2}$, not the sum.'}
+  - {id: d, text: 'It converges to an eigenvector.', feedback: 'There are no real eigenvectors to converge to.'}
+answer: a
+hint: "Compute $\\lvert\\lambda\\rvert$."
+explanation: '$\lvert\lambda\rvert=\sqrt{0.36+0.64}=1$: pure rotation in suitable coordinates, so an ellipse in standard ones.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A real $2\times2$ matrix has a non-real eigenvalue and determinant 0.81. By what factor do the points shrink, on average, at each step of $\mathbf x_{k+1}=A\mathbf x_k$?'
+answer: 0.9
+tolerance: 0.001
+hint: "$\\det A=\\lambda\\bar\\lambda$."
+explanation: '$\lvert\lambda\rvert^2=0.81$, so $\lvert\lambda\rvert=0.9$. The points spiral in, 10% closer per step in the adapted coordinates.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'Every real $3\times3$ matrix has at least one real eigenvalue.'
+answer: true
+hint: "Non-real roots come in pairs."
+explanation: 'True. The characteristic polynomial is a real cubic. Its non-real roots come in conjugate pairs, so there are 0 or 2 of them, leaving at least one real root. (Or: a cubic takes both signs, so its graph crosses the axis.)'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the modulus of the eigenvalues of $\begin{bmatrix}3&-5\\1&-1\end{bmatrix}$ to 3 significant figures.'
+answer: 1.41
+tolerance: 0.01
+hint: "Are they real? If not, use the determinant."
+explanation: '$\lambda^2-2\lambda+2=0$ gives $1\pm i$. The modulus is $\sqrt2\approx1.41=\sqrt{\det A}$, since $\det A=-3+5=2$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'For which **positive** range of $k$ does $\begin{bmatrix}1&-k\\1&3\end{bmatrix}$ have non-real eigenvalues? The range is $k>k_0$. Find $k_0$.'
+answer: 1
+tolerance: 0.001
+hint: "Discriminant: $(\\operatorname{tr}A)^2-4\\det A$."
+explanation: '$16-4(3+k)=4-4k<0$ exactly when $k>1$. So $k_0=1$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: '$A=\begin{bmatrix}1&-2\\1&3\end{bmatrix}$ has eigenvalue $2-i$ with eigenvector $(-1-i,\,1)$. What is the eigenvector for $2+i$?'
+options:
+  - {id: a, text: '$(1+i,\,-1)$', feedback: 'This is $-1$ times the given vector, so it still belongs to $2-i$.'}
+  - {id: b, text: '$(-1+i,\,1)$', feedback: 'Right.'}
+  - {id: c, text: '$(1,\,-1-i)$', feedback: 'Swapping the entries isn''t conjugation.'}
+  - {id: d, text: '$(-1-i,\,-1)$', feedback: 'Take the conjugate of every entry instead.'}
+answer: b
+hint: "Conjugate the equation $A\\mathbf v=\\lambda\\mathbf v$."
+explanation: 'Since $A$ is real, $A\bar{\mathbf v}=\bar\lambda\bar{\mathbf v}$. The conjugate of $(-1-i,1)$ is $(-1+i,1)$. Check row 1: $-1+i-2=-3+i$ and $(2+i)(-1+i)=-2+2i-i-1=-3+i$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A real $2\times2$ matrix $A$ has eigenvalues $e^{\pm i\pi/6}$. What is the smallest positive $k$ with $A^k=I$?'
+answer: 12
+tolerance: 0.001
+hint: "How many turns of 30° make a full circle?"
+explanation: '$A=PCP^{-1}$ with $C$ a rotation by 30°. $A^k=PC^kP^{-1}=I$ exactly when $C^k=I$, that is when $30k$ is a multiple of 360. The smallest is $k=12$.'
+```
+
+:::mcf-end

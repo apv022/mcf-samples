@@ -1,0 +1,253 @@
+---
+id: trig-integrals
+title: "Trigonometric integrals"
+description: "Powers and products of sine, cosine, tangent and secant."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: trig-powers
+    statement: "Integrate powers and products of trigonometric functions by saving a factor or lowering the power."
+completion:
+  all:
+    - activity: trigint-notes
+      requirement: viewed
+    - activity: trigint-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: trigint-notes
+title: "Save one factor, convert the rest"
+:::
+
+## Sine and cosine
+
+Sine and cosine are each other's derivatives, up to sign. So a single spare $\cos x$ can serve as $du$ for $u=\sin x$, and a single spare $\sin x$ as $-du$ for $u=\cos x$. Everything else must then be converted with $\sin^2x+\cos^2x=1$, which works only on **even** powers. That gives the method for $\int\sin^mx\cos^nx\,dx$:
+
+| Case | Do this |
+|---|---|
+| $n$ odd (cosine) | Save one $\cos x$, turn the rest into sines, $u=\sin x$ |
+| $m$ odd (sine) | Save one $\sin x$, turn the rest into cosines, $u=\cos x$ |
+| both even | Lower the powers: $\sin^2x=\frac{1-\cos2x}2$, $\cos^2x=\frac{1+\cos2x}2$ |
+
+If both are odd, either of the first two works.
+
+## Worked example 1: an odd power
+
+**Problem.** Evaluate $\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx$.
+
+**Plan.** Sine has the odd power. Save one $\sin x$ and write $\sin^2x=1-\cos^2x$.
+
+**Solve.** With $u=\cos x$, $\sin x\,dx=-du$, and the limits go from 1 to 0:
+$$\int_0^{\pi/2}(1-\cos^2x)\cos^2x\,\sin x\,dx=\int_0^1(1-u^2)u^2\,du=\frac13-\frac15=\frac2{15}\approx0.133 .$$
+(The minus sign flipped the limits back to 0 and 1.)
+
+**Check.** The integrand is between 0 and 1 and zero at both ends, so a small positive number is right ✓.
+
+## Worked example 2: both powers even
+
+**Problem.** Find $\int\sin^2x\cos^2x\,dx$.
+
+**Plan.** There is nothing to save. A shortcut: $\sin x\cos x=\frac12\sin2x$.
+
+**Solve.**
+$$\int\sin^2x\cos^2x\,dx=\frac14\int\sin^22x\,dx=\frac18\int(1-\cos4x)\,dx=\frac x8-\frac{\sin4x}{32}+C .$$
+Notice that lowering the power of $\sin^2(2x)$ doubles the angle again, to $4x$.
+
+**Check.** Over one full period $[0,\pi]$ the value is $\frac\pi8$, so the average of $\sin^2x\cos^2x$ is $\frac18$. Its maximum is $\frac14$ (at $x=\frac\pi4$), and a squared sine averages half its maximum ✓.
+
+Two results used all the time, for any whole number of quarter periods:
+$$\int_0^{\pi/2}\sin^2x\,dx=\int_0^{\pi/2}\cos^2x\,dx=\frac\pi4 .$$
+
+## Tangent and secant
+
+Now the pairs are $(\tan x)'=\sec^2x$ and $(\sec x)'=\sec x\tan x$, with $\tan^2x+1=\sec^2x$. For $\int\tan^mx\sec^nx\,dx$:
+
+| Case | Do this |
+|---|---|
+| $n$ even, $n\ge2$ | Save $\sec^2x$, turn the rest into tangents, $u=\tan x$ |
+| $m$ odd, $n\ge1$ | Save $\sec x\tan x$, turn the rest into secants, $u=\sec x$ |
+| only tangents | Replace one $\tan^2x$ by $\sec^2x-1$ and split |
+| $m$ even, $n$ odd | Convert to secants and use parts |
+
+Two basic integrals to know:
+$$\int\tan x\,dx=\ln\lvert\sec x\rvert+C,\qquad\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C .$$
+The second looks like magic, but it's one line. Multiply by $\frac{\sec x+\tan x}{\sec x+\tan x}$: the top becomes $\sec^2x+\sec x\tan x$, exactly the derivative of the bottom.
+
+## Worked example 3: saving $\sec^2x$
+
+**Problem.** Evaluate $\displaystyle\int_0^{\pi/4}\tan^2x\sec^4x\,dx$.
+
+**Solve.** Save $\sec^2x$ and convert the other: $\sec^2x=1+\tan^2x$. With $u=\tan x$, limits 0 to 1,
+$$\int_0^1u^2(1+u^2)\,du=\frac13+\frac15=\frac8{15}\approx0.533 .$$
+
+## Worked example 4: secant cubed
+
+**Problem.** Find $J=\int\sec^3x\,dx$. (It appears in arc length.)
+
+**Solve.** By parts with $u=\sec x$, $dv=\sec^2x\,dx$, $v=\tan x$:
+$$J=\sec x\tan x-\int\sec x\tan^2x\,dx=\sec x\tan x-\int\sec^3x\,dx+\int\sec x\,dx .$$
+The original integral returns, as in the loop of the last lesson. Solve for it:
+$$J=\frac12\bigl(\sec x\tan x+\ln\lvert\sec x+\tan x\rvert\bigr)+C .$$
+
+## Products with different angles
+
+For $\int\sin ax\cos bx\,dx$ use
+$$\sin A\cos B=\tfrac12\left[\sin(A-B)+\sin(A+B)\right],\quad \sin A\sin B=\tfrac12\left[\cos(A-B)-\cos(A+B)\right],\quad \cos A\cos B=\tfrac12\left[\cos(A-B)+\cos(A+B)\right].$$
+*Example.* $\int\sin5x\cos3x\,dx=\frac12\int(\sin2x+\sin8x)\,dx=-\frac{\cos2x}4-\frac{\cos8x}{16}+C$.
+
+## Common mistakes
+
+- **$\int\sin^3x\,dx=\frac{\sin^4x}4$.** The power rule needs a $\cos x$ for $du$, and it isn't there.
+- **Saving a factor from an even power.** For $\sin^2x\cos^4x$, saving one $\cos x$ leaves $\cos^3x$, which doesn't convert cleanly.
+- **Wrong half-angle sign.** Test at $x=0$: $\sin^20=0$, so $\sin^2x=\frac{1-\cos2x}2$ has the minus.
+
+## Recap
+
+- Odd power: save one factor and substitute the other function.
+- Both even: half-angle formulas.
+- Tangent and secant: save $\sec^2x$ if the secant power is even, or $\sec x\tan x$ if the tangent power is odd.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: trigint-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\cos^3x\,dx$.'
+options:
+  - {id: a, text: '$\dfrac{\cos^4x}{4}+C$', feedback: 'There is no $-\sin x$ present to act as $du$.'}
+  - {id: b, text: '$\sin x-\dfrac{\sin^3x}3+C$', feedback: 'Correct.'}
+  - {id: c, text: '$\sin x+\dfrac{\sin^3x}3+C$', feedback: '$\cos^2x=1-\sin^2x$, so the second term is subtracted.'}
+  - {id: d, text: '$-\sin x+\dfrac{\sin^3x}3+C$', feedback: 'With $u=\sin x$, $du=+\cos x\,dx$. No minus sign appears.'}
+answer: b
+hint: 'Save one $\cos x$.'
+explanation: '$\int(1-\sin^2x)\cos x\,dx=\int(1-u^2)du=u-\frac{u^3}3+C$ with $u=\sin x$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\sin^2x\cos^3x\,dx$, to 3 decimal places.'
+answer: 0.133
+tolerance: {absolute: 0.001}
+hint: 'Cosine has the odd power, so $u=\sin x$.'
+explanation: '$\int_0^1u^2(1-u^2)du=\frac13-\frac15=\frac2{15}\approx0.133$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/4}\cos^2x\,dx$, to 3 decimal places.'
+answer: 0.643
+tolerance: {absolute: 0.002}
+hint: 'Use $\cos^2x=\frac12(1+\cos2x)$.'
+explanation: '$\left(\frac x2+\frac{\sin2x}4\right)\Big|_0^{\pi/4}=\frac\pi8+\frac14\approx0.643$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/4}\tan^2x\,dx$, to 3 decimal places.'
+answer: 0.215
+tolerance: {absolute: 0.002}
+hint: 'Replace $\tan^2x$ by $\sec^2x-1$.'
+explanation: '$\left(\tan x-x\right)\Big|_0^{\pi/4}=1-\frac\pi4\approx0.215$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/3}\tan^3x\sec x\,dx$, to 3 decimal places.'
+answer: 1.333
+tolerance: {absolute: 0.005}
+hint: 'Save $\sec x\tan x$ and use $u=\sec x$, which runs from 1 to 2.'
+explanation: '$\int_1^2(u^2-1)du=\left(\frac{u^3}3-u\right)\Big|_1^2=\left(\frac83-2\right)-\left(\frac13-1\right)=\frac43\approx1.333$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/6}\sin4x\cos2x\,dx$, to 3 decimal places.'
+answer: 0.292
+tolerance: {absolute: 0.002}
+hint: '$\sin A\cos B=\frac12[\sin(A-B)+\sin(A+B)]$.'
+explanation: '$\frac12\int_0^{\pi/6}(\sin2x+\sin6x)dx=\frac12\left[\frac{1-\cos(\pi/3)}2+\frac{1-\cos\pi}6\right]=\frac12\left(\frac14+\frac13\right)=\frac7{24}\approx0.292$.'
+```
+
+```mcf-question
+id: p7
+type: matching
+prompt: 'Match each integral to the best first move.'
+premises:
+  - {id: m1, text: '$\int\sin^5x\cos^4x\,dx$'}
+  - {id: m2, text: '$\int\sin^4x\cos^2x\,dx$'}
+  - {id: m3, text: '$\int\tan^4x\sec^4x\,dx$'}
+  - {id: m4, text: '$\int\tan^5x\sec^3x\,dx$'}
+responses:
+  - {id: r1, text: 'Save $\sec^2x$, $u=\tan x$'}
+  - {id: r2, text: 'Save $\sec x\tan x$, $u=\sec x$'}
+  - {id: r3, text: 'Save $\sin x$, $u=\cos x$'}
+  - {id: r4, text: 'Half-angle formulas'}
+answer: {m1: r3, m2: r4, m3: r1, m4: r2}
+scoring: partial
+hint: 'Look for odd powers first.'
+explanation: '$\sin^5$ is odd, so save a sine. $\sin^4\cos^2$ is even-even, so use half angles. An even secant power means saving $\sec^2x$. For $\tan^5x\sec^3x$ the secant power is odd and the tangent power is odd, so save $\sec x\tan x$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: trigint-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi}\sin^5x\,dx$, to 3 decimal places.'
+answer: 1.067
+tolerance: {absolute: 0.005}
+explanation: '$u=\cos x$: $\int_{-1}^1(1-u^2)^2du=2\left(1-\frac23+\frac15\right)=\frac{16}{15}\approx1.067$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\sin^4x\,dx$, to 3 decimal places.'
+answer: 0.589
+tolerance: {absolute: 0.002}
+explanation: '$\sin^4x=\left(\frac{1-\cos2x}2\right)^2=\frac14\left(1-2\cos2x+\frac{1+\cos4x}2\right)$. Over $[0,\frac\pi2]$ the cosine terms integrate to 0, leaving $\frac14\cdot\frac32\cdot\frac\pi2=\frac{3\pi}{16}\approx0.589$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\tan x\sec^4x\,dx$.'
+options:
+  - {id: a, text: '$\dfrac{\sec^5x}5+C$', feedback: 'With $u=\sec x$, one secant is used in $du=\sec x\tan x\,dx$, so the integrand is $u^3$.'}
+  - {id: b, text: '$\dfrac{\tan^2x}2+C$', feedback: 'After saving $\sec^2x$, another $\sec^2x=1+\tan^2x$ remains.'}
+  - {id: c, text: '$\dfrac{\sec^4x}4+C$', feedback: 'Correct.'}
+  - {id: d, text: '$\ln\lvert\sec x\rvert\cdot\dfrac{\sec^5x}{5}+C$', feedback: 'The factors were integrated separately.'}
+answer: c
+explanation: 'Save $\sec x\tan x$: $\int u^3du=\frac{\sec^4x}4+C$. With $u=\tan x$ you get $\frac{\tan^2x}2+\frac{\tan^4x}4+C$. The two differ by the constant $\frac14$, so both are right.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'The region under $y=\sin x$ on $[0,\pi]$ is rotated about the $x$-axis. Find the volume to 3 decimal places.'
+answer: 4.935
+tolerance: {absolute: 0.01}
+explanation: '$V=\pi\int_0^\pi\sin^2x\,dx=\pi\cdot\frac\pi2=\frac{\pi^2}2\approx4.935$.'
+```
+
+:::mcf-end

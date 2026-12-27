@@ -1,0 +1,7 @@
+id: start
+title: "Start here"
+description: "What the course covers, how to use it, a diagnostic quiz and the background you need on day one."
+lessons:
+  - lessons/01-scope.mcf
+  - lessons/02-diagnostic.mcf
+  - lessons/03-refresher.mcf

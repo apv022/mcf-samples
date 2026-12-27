@@ -1,0 +1,384 @@
+---
+id: truth-tables
+title: 'Connectives and truth tables'
+description: 'The five connectives of propositional logic, symbolizing English, and computing the truth value of a compound claim.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: symbolize
+    statement: 'Symbolize compound English claims with not, and, or, if-then and if-and-only-if.'
+  - id: compute-table
+    statement: 'Build the truth table of a compound claim and classify it as a tautology, contradiction or contingent claim.'
+completion:
+  all:
+    - activity: truth-tables-notes
+      requirement: viewed
+    - activity: truth-tables-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: truth-tables-notes
+title: 'Building claims from claims'
+:::
+
+# Which statement can't be false?
+
+> (a) If the server is down, then the site is down.
+>
+> (b) The server is down or it isn't.
+>
+> (c) The server is down and it isn't.
+
+To judge (a) you need facts. You need none for (b), which is true whatever the server is doing, or for (c), which is false whatever it is doing. The difference lies wholly in how small words, *or*, *and*, *not*, *if*, are put together. **Propositional logic** studies exactly those words.
+
+## Letters and connectives
+
+Use capital letters for simple claims: $D$ for "the server is down", $S$ for "the site is down". Combine them with **connectives**.
+
+| Name | Symbol | Read as | True when |
+|---|---|---|---|
+| Negation | $\neg P$ | not P | P is false |
+| Conjunction | $P \land Q$ | P and Q | both are true |
+| Disjunction | $P \lor Q$ | P or Q (or both) | at least one is true |
+| Conditional | $P \to Q$ | if P then Q | P is false, or Q is true |
+| Biconditional | $P \leftrightarrow Q$ | P if and only if Q | both have the same truth value |
+
+(Your course may write $\sim P$ for negation, $P\cdot Q$ or $P\,\&\,Q$ for conjunction, $P\supset Q$ for the conditional and $P\equiv Q$ for the biconditional.)
+
+Here they all are in one **truth table**, with one row for every combination of truth values:
+
+| $P$ | $Q$ | $\neg P$ | $P\land Q$ | $P\lor Q$ | $P\to Q$ | $P\leftrightarrow Q$ |
+|---|---|---|---|---|---|---|
+| T | T | F | T | T | T | T |
+| T | F | F | F | T | **F** | F |
+| F | T | T | F | T | T | F |
+| F | F | T | F | F | T | T |
+
+### Why is "if false then..." true?
+
+The last two rows of $P\to Q$ surprise people. How can "if P then Q" be *true* just because P is false?
+
+Go back to the club rule, "if you're drinking beer, you're over 18". Someone drinking juice doesn't break it, at any age. The rule is unbroken by that person, so we count it true for that person. $P\to Q$ says only this much: **we don't have P true with Q false.**
+
+Everyday conditionals often say more, for instance that there is a link between P and Q. "If the moon is cheese, then 2 + 2 = 4" is a peculiar thing to say, yet $P\to Q$ comes out true. The table keeps the part of "if" that matters for validity and lets the rest go. Remember that when an odd example worries you.
+
+## Symbolizing English
+
+- **but, although, yet, while**: all $\land$. "Cheap but noisy" is *cheap and noisy*. The contrast is a tone, not a further claim.
+- **neither P nor Q**: $\neg P \land \neg Q$, or equally $\neg(P\lor Q)$.
+- **not both P and Q**: $\neg(P\land Q)$, or equally $\neg P\lor\neg Q$.
+- **P only if Q**: $P\to Q$. **P if Q**: $Q\to P$. **P unless Q**: $\neg Q\to P$, which has the same table as $P\lor Q$.
+
+The two pairs marked "or equally" are **De Morgan's laws**. When a negation goes into a bracket, *and* becomes *or*, and *or* becomes *and*.
+
+**Brackets matter.** $\neg P\land Q$ is "not P, and Q". $\neg(P\land Q)$ is "not both". Negation applies to the smallest thing after it.
+
+## Building a table
+
+For $n$ letters you need $2^n$ rows: 2, 4, 8, 16... List them in a fixed order. For three letters, the first column is TTTTFFFF, the second TTFFTTFF, the third TFTFTFTF. Then fill in the columns from the innermost bracket outwards. The last connective you apply is the **main connective**, and its column is the answer.
+
+## Worked example 1
+
+> Table for $\neg P \lor Q$, and compare it with $P\to Q$.
+
+| $P$ | $Q$ | $\neg P$ | $\neg P\lor Q$ | $P\to Q$ |
+|---|---|---|---|---|
+| T | T | F | T | T |
+| T | F | F | F | F |
+| F | T | T | T | T |
+| F | F | T | T | T |
+
+The last two columns agree in every row. Two claims like that are **logically equivalent**: they say the same as far as truth goes. "If you park here you'll get a ticket" and "either you don't park here or you'll get a ticket" come to the same.
+
+## Worked example 2
+
+> Is $(P\to Q)\land(P\land\neg Q)$ ever true?
+
+**Plan.** Two letters, four rows. Work out each side, then $\land$.
+
+| $P$ | $Q$ | $P\to Q$ | $\neg Q$ | $P\land\neg Q$ | whole claim |
+|---|---|---|---|---|---|
+| T | T | T | F | F | F |
+| T | F | F | T | T | F |
+| F | T | T | F | F | F |
+| F | F | T | T | F | F |
+
+It is false in every row: a **contradiction**. That makes sense, because $P\land\neg Q$ describes exactly the one case that $P\to Q$ rules out. So $\neg(P\to Q)$ is equivalent to $P\land\neg Q$. In words: *to deny "if P then Q", say "P and not Q"*, not "if P then not Q".
+
+## Three kinds of compound claim
+
+- **Tautology**: true in every row. Example: $P\lor\neg P$.
+- **Contradiction**: false in every row. Example: $P\land\neg P$.
+- **Contingent**: true in some rows and false in others. It takes facts to tell which.
+
+A tautology is certain because it tells you nothing about the world. "It will rain tomorrow or it won't" is a forecast that can't fail and can't help.
+
+## Common mistakes
+
+- Reading $\lor$ as "one but not both". It is inclusive.
+- Putting "neither... nor" as $\neg P\lor\neg Q$. That is "not both".
+- Denying a conditional with another conditional.
+- Marking $P\to Q$ false when P is false.
+
+## Recap
+
+Learn the five columns. The conditional fails only at T, F. De Morgan: negation turns *and* into *or*, and *or* into *and*. $n$ letters need $2^n$ rows.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: truth-tables-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Symbolize each sentence. Let $R$: it rains; $W$: it is windy.'
+premises:
+  - id: p1
+    text: 'It is windy but not raining.'
+  - id: p2
+    text: 'It is neither rainy nor windy.'
+  - id: p3
+    text: 'It isn''t both rainy and windy.'
+  - id: p4
+    text: 'It rains only if it is windy.'
+  - id: p5
+    text: 'It rains if it is windy.'
+responses:
+  - id: r1
+    text: '$W\to R$'
+  - id: r2
+    text: '$\neg(R\land W)$'
+  - id: r3
+    text: '$R\to W$'
+  - id: r4
+    text: '$\neg R\land\neg W$'
+  - id: r5
+    text: '$W\land\neg R$'
+answer:
+  p1: r5
+  p2: r4
+  p3: r2
+  p4: r3
+  p5: r1
+scoring: partial
+reuse_responses: false
+hint: '"But" is "and". "Only if" introduces the consequent.'
+explanation: |-
+  "But" joins two asserted claims. "Neither... nor" denies each: $\neg R\land\neg W$. "Not both" denies the pair and allows one alone: $\neg(R\land W)$. "R only if W" is $R\to W$, and "R if W" is $W\to R$.
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'How many rows does a truth table need for a claim built from the five letters $P, Q, R, S, T$?'
+answer: 32
+tolerance:
+  absolute: 0
+hint: 'Each extra letter doubles the number of rows.'
+explanation: 'Each letter can be true or false, so the number of rows is $2^5 = 32$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'In how many of the four rows is $\neg(P\lor Q)$ true?'
+answer: 1
+tolerance:
+  absolute: 0
+hint: 'By De Morgan, it is the same as $\neg P\land\neg Q$.'
+explanation: '$P\lor Q$ is false only when both are false, so its negation is true in just that **1** row. "Neither P nor Q" is a strong claim.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'Which claim correctly denies "If the test is positive, the patient is ill"?'
+options:
+  - id: a
+    text: 'If the test is negative, the patient is not ill.'
+    feedback: 'The inverse, not the denial.'
+  - id: b
+    text: 'If the test is positive, the patient is not ill.'
+    feedback: 'Both conditionals are true if the test is negative, so this isn''t the denial.'
+  - id: c
+    text: 'The patient is not ill.'
+    feedback: 'This says less. It doesn''t mention the positive test that makes the conditional false.'
+  - id: d
+    text: 'The test is positive and the patient is not ill.'
+    feedback: 'Right: $P\land\neg Q$.'
+answer: d
+hint: 'In which single row is $P\to Q$ false?'
+explanation: |-
+  $P\to Q$ is false exactly when $P$ is true and $Q$ is false, so $\neg(P\to Q)$ is equivalent to $P\land\neg Q$. The tempting $P\to\neg Q$ agrees with the original when $P$ is false: both are true there, so it can't be the denial.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Suppose $A$ is true, $B$ is false and $C$ is false. What is the truth value of $(A\to B)\lor(B\to C)$?'
+options:
+  - id: a
+    text: 'True'
+    feedback: 'Right.'
+  - id: b
+    text: 'It can''t be determined'
+    feedback: 'All three values are given.'
+  - id: c
+    text: 'False'
+    feedback: 'Check $B\to C$: its antecedent is false.'
+answer: a
+hint: 'Work out each bracket first.'
+explanation: '$A\to B$ is T → F, which is false. $B\to C$ is F → F, which is true. A disjunction with one true side is **true**.'
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: 'Which of these are tautologies? Choose all that apply.'
+options:
+  - id: a
+    text: '$P\to(P\land Q)$'
+  - id: b
+    text: '$(P\lor Q)\to P$'
+  - id: c
+    text: '$P\to(Q\to P)$'
+  - id: d
+    text: '$\neg(P\land\neg P)$'
+  - id: e
+    text: '$(P\to Q)\lor(Q\to P)$'
+answer: [c, d, e]
+scoring: partial
+hint: 'Try to make each one false. A conditional is false only if its antecedent is true and its consequent false.'
+explanation: |-
+  $P\to(Q\to P)$: to fail it needs P true and $Q\to P$ false, but $Q\to P$ is true whenever P is. $(P\to Q)\lor(Q\to P)$: the first fails only at P true, Q false, and there the second is true. The third denies a contradiction. $(P\lor Q)\to P$ fails at P false, Q true. $P\to(P\land Q)$ fails at P true, Q false.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: truth-tables-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"The bridge will reopen unless the inspection fails." With $B$: the bridge reopens and $F$: the inspection fails, which is the strict symbolization?'
+options:
+  - id: a
+    text: '$F\to\neg B$'
+    feedback: 'This is often hinted at, but it isn''t what "unless" strictly says.'
+  - id: b
+    text: '$\neg F\to B$'
+    feedback: 'Right: "unless" is "if not".'
+  - id: c
+    text: '$\neg F\land B$'
+    feedback: 'This asserts both parts outright. The sentence is conditional.'
+  - id: d
+    text: '$B\to F$'
+    feedback: 'This would make a failed inspection a requirement for reopening.'
+answer: b
+hint: 'Replace "unless" with "if not".'
+explanation: '"If the inspection does not fail, the bridge will reopen": $\neg F\to B$, which has the same truth table as $F\lor B$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'In how many of the eight rows (letters $P$, $Q$, $R$) is $(P\land Q)\to R$ **false**?'
+answer: 1
+tolerance:
+  absolute: 0
+hint: 'A conditional is false only when its antecedent is true and its consequent is false.'
+explanation: 'That requires $P\land Q$ true, so both true, and $R$ false: the single row T, T, F. So **1**.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which claim is logically equivalent to $\neg(P\land\neg Q)$?'
+options:
+  - id: a
+    text: '$P\to\neg Q$'
+    feedback: 'At P true, Q true this is false, while the original is true.'
+  - id: b
+    text: '$\neg P\to\neg Q$'
+    feedback: 'At P true, Q false this is true, while the original is false.'
+  - id: c
+    text: '$\neg P\land Q$'
+    feedback: 'De Morgan turns *and* into *or*: $\neg P\lor Q$.'
+  - id: d
+    text: '$P\to Q$'
+    feedback: 'Right.'
+answer: d
+hint: 'Use De Morgan, or ask what case the claim rules out.'
+explanation: 'It denies "P and not Q", which is the one case that $P\to Q$ rules out. By De Morgan it becomes $\neg P\lor Q$, which has the same table as $P\to Q$.'
+```
+
+```mcf-question
+id: c4
+type: matching
+prompt: 'Classify each claim.'
+premises:
+  - id: p1
+    text: '$(P\land Q)\to P$'
+  - id: p2
+    text: '$(P\lor Q)\land(\neg P\land\neg Q)$'
+  - id: p3
+    text: '$P\leftrightarrow\neg Q$'
+  - id: p4
+    text: '$\neg P\to P$'
+responses:
+  - id: r1
+    text: 'Tautology'
+  - id: r2
+    text: 'Contingent'
+  - id: r3
+    text: 'Contradiction'
+answer:
+  p1: r1
+  p2: r3
+  p3: r2
+  p4: r2
+scoring: partial
+reuse_responses: true
+hint: 'Look for one row that makes it true and one that makes it false.'
+explanation: |-
+  If $P\land Q$ is true, P is, so the first can't fail. The second says "at least one" and "neither". The third is true when P and Q differ and false when they agree. The last looks like a contradiction, but it is true when P is true (false antecedent) and false when P is false, so it is contingent.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  A sign says "No food or drink". Someone argues, "It says no food *or* drink, so I may have one of them." With $F$: food is allowed and $D$: drink is allowed, what does the sign mean?
+options:
+  - id: a
+    text: '$\neg F\lor\neg D$'
+    feedback: 'This is "at least one of them isn''t allowed", the visitor''s reading.'
+  - id: b
+    text: '$\neg F\lor D$'
+    feedback: 'This says "if food is allowed, so is drink".'
+  - id: c
+    text: '$\neg(F\lor D)$'
+    feedback: 'Right: neither is allowed.'
+  - id: d
+    text: '$\neg(F\land D)$'
+    feedback: '"Not both", the same as the option above, by De Morgan.'
+answer: c
+hint: 'What does the negation cover?'
+explanation: |-
+  The negation covers the whole of "food or drink": $\neg(F\lor D)$, equivalent to $\neg F\land\neg D$. The visitor has read the sign as $\neg F\lor\neg D$. In English, "no A or B" normally means neither.
+```
+
+:::mcf-end

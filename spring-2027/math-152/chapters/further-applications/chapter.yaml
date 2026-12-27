@@ -1,0 +1,10 @@
+id: further-applications
+title: "Further applications of integration"
+description: "Arc length, surface area, centres of mass, water pressure, and probability."
+lessons:
+  - lessons/01-arc-length.mcf
+  - lessons/02-surface-area.mcf
+  - lessons/03-centres-of-mass.mcf
+  - lessons/04-hydrostatic-force.mcf
+  - lessons/05-probability.mcf
+  - lessons/06-chapter-review.mcf

@@ -1,0 +1,257 @@
+---
+id: integration-by-parts
+title: "Integration by parts"
+description: "The product rule in reverse: trade one integral for an easier one."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: parts-use
+    statement: "Choose u and dv, apply parts repeatedly or in a loop, and handle definite integrals."
+completion:
+  all:
+    - activity: parts-notes
+      requirement: viewed
+    - activity: parts-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: parts-notes
+title: "Trading integrals"
+:::
+
+## Where substitution gets stuck
+
+$\int xe^{x}\,dx$ looks harmless, but no inside function has its derivative present. The integrand is a *product* of unrelated factors. Products come from the product rule, so run that backwards.
+
+From $(uv)'=u'v+uv'$, integrate both sides and rearrange:
+$$\boxed{\int u\,dv=uv-\int v\,du}$$
+where $dv=v'(x)\,dx$ and $du=u'(x)\,dx$. For definite integrals,
+$$\int_a^bu\,dv=uv\Big|_a^b-\int_a^bv\,du .$$
+
+The formula doesn't finish the integral. It *trades* $\int u\,dv$ for $\int v\,du$. The trade is good if the new integral is easier. So you want:
+
+- $u$ to get simpler when differentiated;
+- $dv$ to be something you can integrate.
+
+A useful order for choosing $u$ is **LIATE**: **l**ogarithms, **i**nverse trig, **a**lgebraic (powers), **t**rig, **e**xponentials. Take as $u$ whichever type comes first in the list. It is a guide, not a law.
+
+## Worked example 1: the basic trade
+
+**Problem.** Find $\int xe^{3x}\,dx$.
+
+**Plan.** $x$ becomes $1$ when differentiated, so $u=x$ and $dv=e^{3x}dx$. Then $du=dx$ and $v=\frac13e^{3x}$.
+
+**Solve.** $\displaystyle\int xe^{3x}dx=\frac x3e^{3x}-\int\frac13e^{3x}\,dx=\frac x3e^{3x}-\frac19e^{3x}+C .$
+
+**Check.** Differentiate: $\frac13e^{3x}+xe^{3x}-\frac13e^{3x}=xe^{3x}$ ✓. (The other choice, $u=e^{3x}$ and $dv=x\,dx$, gives $\int\frac32x^2e^{3x}dx$, which is worse. That is how you recognize a bad trade.)
+
+## Worked example 2: when there is only one factor
+
+**Problem.** Evaluate $\displaystyle\int_1^e x^2\ln x\,dx$, and find $\int\ln x\,dx$.
+
+**Plan.** We can't integrate $\ln x$ on sight, but we can differentiate it. So $u=\ln x$.
+
+**Solve.** $dv=x^2dx$, $v=\frac{x^3}3$, $du=\frac{dx}x$:
+$$\int_1^ex^2\ln x\,dx=\frac{x^3}3\ln x\Big|_1^e-\int_1^e\frac{x^2}3\,dx=\frac{e^3}3-\frac{e^3-1}9=\frac{2e^3+1}9\approx4.575 .$$
+For $\int\ln x\,dx$, take $dv=dx$, $v=x$: $\ x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C$. The same trick (invent $dv=dx$) handles $\arctan x$ and $\arcsin x$.
+
+**Check.** The integrand rises from 0 to $e^2\approx7.39$ on an interval of length 1.718, and it is concave up, so the answer should be less than $\frac12(1.718)(7.39)=6.35$ ✓.
+
+## Repeating the trade
+
+For $\int x^2\cos x\,dx$, one round lowers $x^2$ to $2x$ and a second lowers it to a constant. Keep the same roles: always differentiate the power.
+$$\int x^2\cos x\,dx=x^2\sin x-\int2x\sin x\,dx=x^2\sin x+2x\cos x-2\sin x+C .$$
+
+A table keeps the signs straight. Differentiate down the left, integrate down the right, and multiply along diagonals with alternating signs.
+
+| sign | derivatives of $u$ | integrals of $dv$ |
+|---|---|---|
+| $+$ | $x^2$ | $\cos x$ |
+| $-$ | $2x$ | $\sin x$ |
+| $+$ | $2$ | $-\cos x$ |
+| | $0$ | $-\sin x$ |
+
+Reading diagonally: $x^2\sin x-2x(-\cos x)+2(-\sin x)$, the same answer.
+
+## Worked example 3: the loop
+
+**Problem.** Find $I=\int e^{2x}\sin x\,dx$.
+
+**Plan.** Neither factor ever simplifies, but after two rounds the original integral returns. Then solve for it. Use the same type of $u$ both times.
+
+**Solve.** Take $u=\sin x$, $dv=e^{2x}dx$:
+$$I=\frac12e^{2x}\sin x-\frac12\int e^{2x}\cos x\,dx .$$
+Now $u=\cos x$, $dv=e^{2x}dx$:
+$$\int e^{2x}\cos x\,dx=\frac12e^{2x}\cos x+\frac12\int e^{2x}\sin x\,dx=\frac12e^{2x}\cos x+\frac12I .$$
+Combine: $I=\frac12e^{2x}\sin x-\frac14e^{2x}\cos x-\frac14I$. So $\frac54I=\frac14e^{2x}(2\sin x-\cos x)$ and
+$$I=\frac{e^{2x}}5(2\sin x-\cos x)+C .$$
+
+**Check.** Derivative: $\frac{e^{2x}}5\left[4\sin x-2\cos x+2\cos x+\sin x\right]=e^{2x}\sin x$ ✓
+
+## Reduction formulas
+
+Parts can lower a power by one step at a time. With $u=(\ln x)^n$ and $dv=dx$,
+$$\int(\ln x)^n\,dx=x(\ln x)^n-n\int(\ln x)^{n-1}\,dx .$$
+Apply it until $n=0$. Such formulas are how tables handle high powers.
+
+## Common mistakes
+
+- **Losing the minus sign** in the second round. Put brackets around the whole new integral.
+- **Forgetting to evaluate $uv$** at the limits in a definite integral.
+- **Switching roles in round two** of a loop. You undo round one and get $I=I$.
+- **Using parts when substitution works.** For $\int xe^{x^2}dx$, the inside function's derivative is present: substitute.
+
+## Recap
+
+- $\int u\,dv=uv-\int v\,du$. Choose $u$ by LIATE, and check that $dv$ can be integrated.
+- $\int\ln x\,dx=x\ln x-x+C$.
+- Power times exponential or trig: repeat. Exponential times trig: loop and solve.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: parts-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Find $\displaystyle\int x\cos4x\,dx$.'
+options:
+  - {id: a, text: '$\dfrac x4\sin4x+\dfrac1{16}\cos4x+C$', feedback: 'Correct.'}
+  - {id: b, text: '$\dfrac x4\sin4x-\dfrac1{16}\cos4x+C$', feedback: 'There are two minus signs: one from the formula and one from $\int\sin4x\,dx=-\frac14\cos4x$.'}
+  - {id: c, text: '$\dfrac{x^2}8\sin4x+C$', feedback: 'You integrated each factor separately.'}
+  - {id: d, text: '$4x\sin4x+16\cos4x+C$', feedback: 'Integrating $\cos4x$ divides by 4. You multiplied.'}
+answer: a
+hint: '$u=x$, $dv=\cos4x\,dx$.'
+explanation: '$v=\frac14\sin4x$, so the integral is $\frac x4\sin4x-\frac14\int\sin4x\,dx=\frac x4\sin4x+\frac1{16}\cos4x+C$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1xe^{-x}\,dx$, to 3 decimal places.'
+answer: 0.264
+tolerance: {absolute: 0.002}
+hint: '$u=x$, $v=-e^{-x}$.'
+explanation: '$-xe^{-x}\Big|_0^1+\int_0^1e^{-x}dx=-e^{-1}+(1-e^{-1})=1-\frac2e\approx0.264$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{1}\arctan x\,dx$, to 3 decimal places.'
+answer: 0.439
+tolerance: {absolute: 0.002}
+hint: '$u=\arctan x$, $dv=dx$. A substitution finishes it.'
+explanation: '$x\arctan x\Big|_0^1-\int_0^1\frac{x}{1+x^2}dx=\frac\pi4-\frac12\ln2\approx0.7854-0.3466=0.439$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\pi x^2\sin x\,dx$, to 3 decimal places.'
+answer: 5.87
+tolerance: {absolute: 0.01}
+hint: 'Two rounds, or the table. Watch the signs.'
+explanation: 'An antiderivative is $-x^2\cos x+2x\sin x+2\cos x$. At $\pi$: $\pi^2-2$. At 0: $2$. The value is $\pi^2-4\approx5.870$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^4\frac{\ln x}{\sqrt x}\,dx$, to 3 decimal places.'
+answer: 1.545
+tolerance: {absolute: 0.005}
+hint: '$dv=x^{-1/2}dx$, so $v=2\sqrt x$.'
+explanation: '$2\sqrt x\ln x\Big|_1^4-\int_1^4\frac{2}{\sqrt x}dx=4\ln4-4\sqrt x\Big|_1^4=4\ln4-4\approx1.545$.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'For which integral is integration by parts the natural *first* step?'
+options:
+  - {id: a, text: '$\displaystyle\int x\,e^{-x^2}\,dx$', feedback: 'Substitute $u=-x^2$: the factor $x$ is part of $du$.'}
+  - {id: b, text: '$\displaystyle\int\frac{\ln x}{x}\,dx$', feedback: 'Substitute $u=\ln x$.'}
+  - {id: c, text: '$\displaystyle\int x\ln x\,dx$', feedback: 'Correct.'}
+  - {id: d, text: '$\displaystyle\int\frac{x}{x^2+1}\,dx$', feedback: 'Substitute $u=x^2+1$.'}
+answer: c
+hint: 'In three of them, one factor is the derivative of an inside function.'
+explanation: 'In $x\ln x$ neither factor is the derivative of anything inside the other. With $u=\ln x$ and $dv=x\,dx$, the result is $\frac{x^2}2\ln x-\frac{x^2}4+C$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}e^{x}\cos x\,dx$, to 3 decimal places.'
+answer: 1.905
+tolerance: {absolute: 0.005}
+hint: 'Two rounds bring back the original integral.'
+explanation: 'The loop gives $\int e^x\cos x\,dx=\frac{e^x}2(\sin x+\cos x)+C$. From 0 to $\frac\pi2$: $\frac12e^{\pi/2}-\frac12=\frac12(4.8105-1)\approx1.905$.'
+```
+
+```mcf-question
+id: p8
+type: numeric
+prompt: 'A function satisfies $f(0)=2$, $f(3)=5$ and $\int_0^3f(x)\,dx=8$. Find $\displaystyle\int_0^3x\,f''(x)\,dx$.'
+answer: 7
+tolerance: {absolute: 0.01}
+hint: '$u=x$ and $dv=f''(x)\,dx$.'
+explanation: '$xf(x)\Big|_0^3-\int_0^3f(x)\,dx=3(5)-0-8=7$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: parts-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^2xe^{x/2}\,dx$.'
+answer: 4
+tolerance: {absolute: 0.01}
+explanation: '$u=x$, $v=2e^{x/2}$: $2xe^{x/2}\Big|_0^2-\int_0^22e^{x/2}dx=4e-4(e-1)=4$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Find $\displaystyle\int x^3\ln x\,dx$.'
+options:
+  - {id: a, text: '$\dfrac{x^4}4\ln x-\dfrac{x^3}{3}+C$', feedback: 'After parts the remaining integrand is $\frac{x^4}4\cdot\frac1x=\frac{x^3}4$. Integrate that.'}
+  - {id: b, text: '$\dfrac{x^4}4\ln x+\dfrac{x^4}{16}+C$', feedback: 'The formula subtracts the second integral.'}
+  - {id: c, text: '$\dfrac{x^4}4\cdot\dfrac1x+C$', feedback: 'You differentiated the logarithm and integrated the power, then multiplied. That is not a rule.'}
+  - {id: d, text: '$\dfrac{x^4}4\ln x-\dfrac{x^4}{16}+C$', feedback: 'Correct.'}
+answer: d
+explanation: '$u=\ln x$, $dv=x^3dx$: $\frac{x^4}4\ln x-\int\frac{x^3}4dx=\frac{x^4}4\ln x-\frac{x^4}{16}+C$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The region under $y=\sin x$, $0\le x\le\pi$, is rotated about the $y$-axis. Find the volume to 2 decimal places.'
+answer: 19.74
+tolerance: {absolute: 0.04}
+explanation: 'Shells: $V=2\pi\int_0^\pi x\sin x\,dx=2\pi\left(-x\cos x+\sin x\right)\Big|_0^\pi=2\pi\cdot\pi=2\pi^2\approx19.74$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Use $\displaystyle\int(\ln x)^n\,dx=x(\ln x)^n-n\int(\ln x)^{n-1}\,dx$ to evaluate $\displaystyle\int_1^e(\ln x)^2\,dx$, to 3 decimal places.'
+answer: 0.718
+tolerance: {absolute: 0.003}
+explanation: 'With $I_n=\int_1^e(\ln x)^ndx$, $I_n=e-nI_{n-1}$. $I_0=e-1$, $I_1=e-(e-1)=1$, $I_2=e-2\approx0.718$.'
+```
+
+:::mcf-end

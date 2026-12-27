@@ -1,0 +1,11 @@
+id: eigenvalues
+title: "Complex numbers, eigenvalues and dynamics"
+description: "Directions a matrix only stretches, how they make powers easy, and what they predict for populations, Markov chains and differential equations."
+lessons:
+  - lessons/01-complex-numbers.mcf
+  - lessons/02-eigenvalues.mcf
+  - lessons/03-diagonalization.mcf
+  - lessons/04-complex-eigenvalues.mcf
+  - lessons/05-discrete-dynamics.mcf
+  - lessons/06-differential-equations.mcf
+  - lessons/07-review.mcf

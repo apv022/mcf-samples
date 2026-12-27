@@ -1,0 +1,243 @@
+---
+id: separable-equations
+title: "Separable differential equations"
+description: "Put each variable on its own side, integrate, and use the initial condition."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: separable-solve
+    statement: "Recognize and solve separable equations and initial value problems, including lost constant solutions."
+completion:
+  all:
+    - activity: separable-notes
+      requirement: viewed
+    - activity: separable-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: separable-notes
+title: "Sort, integrate, solve"
+:::
+
+## The one type you must be able to solve
+
+A first-order equation is **separable** if the right side is a product of a function of $x$ and a function of $y$:
+$$\frac{dy}{dx}=g(x)\,h(y).$$
+Then, where $h(y)\ne0$, divide by $h(y)$ and integrate both sides:
+$$\int\frac{dy}{h(y)}=\int g(x)\,dx .$$
+
+**Why may we treat $dy$ and $dx$ like that?** Suppose $y(x)$ is a solution, so $\frac1{h(y(x))}y'(x)=g(x)$. Integrate both sides in $x$. By the substitution rule with $y=y(x)$, the left side is $\int\frac{dy}{h(y)}$. The shorthand is the substitution rule in disguise.
+
+## The routine
+
+1. Factor the right side as $g(x)h(y)$. If you can't ($y'=x+y$, for example), the equation is not separable.
+2. Note the constant solutions, where $h(y)=0$.
+3. Separate and integrate. **One** constant $C$, added immediately.
+4. Use the initial condition right away to find $C$.
+5. Solve for $y$ if possible, choosing the sign or branch that fits the initial condition.
+6. Check by substitution and state where the solution is valid.
+
+## Worked example 1: a solution that explodes
+
+**Problem.** Solve $\frac{dy}{dx}=xy^2$, $y(0)=\frac12$.
+
+**Solve.** $y=0$ is a constant solution, but it doesn't fit the initial condition. Separate:
+$$\int\frac{dy}{y^2}=\int x\,dx\ \Longrightarrow\ -\frac1y=\frac{x^2}2+C .$$
+At $x=0$: $-2=C$. So $-\frac1y=\frac{x^2-4}2$, and $y=\dfrac2{4-x^2}$.
+
+**Check.** $y(0)=\frac12$ ✓. $y'=\frac{4x}{(4-x^2)^2}=x\left(\frac2{4-x^2}\right)^2=xy^2$ ✓. The solution lives only on $-2<x<2$, where it runs off to infinity at both ends. Nothing in the equation warned us.
+
+## Worked example 2: choosing the branch
+
+**Problem.** Solve $\frac{dy}{dx}=\frac{3x^2+1}{2y}$, $y(0)=-3$.
+
+**Solve.** $\int2y\,dy=\int(3x^2+1)\,dx$ gives $y^2=x^3+x+C$. At $x=0$: $9=C$. So $y=\pm\sqrt{x^3+x+9}$. Since $y(0)=-3<0$, take the minus sign:
+$$y=-\sqrt{x^3+x+9}.$$
+
+**Check.** $y(0)=-3$ ✓. Implicitly, $2yy'=3x^2+1$ ✓.
+
+## Worked example 3: the constant in the exponent
+
+**Problem.** Solve $\frac{dy}{dx}=(y-1)\cos x$.
+
+**Solve.** Constant solution: $y=1$. Otherwise
+$$\ln\lvert y-1\rvert=\sin x+C\ \Longrightarrow\ \lvert y-1\rvert=e^Ce^{\sin x}\ \Longrightarrow\ y=1+Ae^{\sin x},$$
+where $A=\pm e^C$ is any non-zero number. Allowing $A=0$ brings back the constant solution. This step, turning $\pm e^C$ into a single constant $A$, appears in almost every growth problem. Notice that $A$ **multiplies** the exponential. Writing $y=1+e^{\sin x}+C$ is wrong.
+
+## Worked example 4: a draining tank
+
+**Problem.** Water leaves a cylindrical tank through a hole in the bottom. Torricelli's law says that the outflow speed is proportional to the square root of the depth, so $\frac{dh}{dt}=-k\sqrt h$. The depth falls from 4 m to 2.25 m in 10 minutes. When is the tank empty?
+
+**Solve.** $\int h^{-1/2}\,dh=-\int k\,dt$ gives $2\sqrt h=C-kt$. At $t=0$: $C=4$. At $t=10$: $2(1.5)=4-10k$, so $k=0.1$. The tank is empty when $4-0.1t=0$: $t=40$ min.
+
+**Check.** The first 1.75 m took 10 minutes and the last 2.25 m took 30. The flow slows as the pressure drops ✓. For $t>40$ the formula $h=\left(\frac{4-0.1t}2\right)^2$ would grow again. That part is not physical: after 40 minutes $h=0$, the constant solution.
+
+## Common mistakes
+
+- **Adding $C$ at the end,** after solving for $y$: $y=\sqrt{x^3+x}+C$ is wrong.
+- **$e^{\sin x+C}=e^{\sin x}+C$.** It is $e^C\cdot e^{\sin x}$.
+- **Separating a sum:** $y'=x+y$ doesn't become $\frac{dy}y=x\,dx$.
+- **Losing constant solutions** when dividing by $h(y)$.
+- **Keeping both signs** when the initial condition picks one.
+
+## Recap
+
+- $\frac{dy}{dx}=g(x)h(y)$: separate, integrate, one $C$, initial condition, solve, check.
+- $\ln\lvert y-a\rvert=\dots+C$ becomes $y=a+Ae^{\dots}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: separable-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Solve $y''=6x^2y$, $y(0)=2$, and give $y(1)$ to 2 decimal places.'
+answer: 14.78
+tolerance: {absolute: 0.03}
+hint: '$\ln y=2x^3+C$.'
+explanation: '$y=2e^{2x^3}$, so $y(1)=2e^2\approx14.78$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_select
+prompt: 'Which equations are separable?'
+options:
+  - {id: a, text: '$y''=e^{x+y}$'}
+  - {id: b, text: '$y''=x+xy$'}
+  - {id: c, text: '$y''=x-y$'}
+  - {id: d, text: '$y''=\sin(xy)$'}
+  - {id: e, text: '$xy''=y^2+1$'}
+answer: [a, b, e]
+scoring: partial
+hint: 'Try to factor the right side into (only $x$)·(only $y$).'
+explanation: '(a) $e^xe^y$. (b) $x(1+y)$. (e) $\frac1x(y^2+1)$. Neither $x-y$ nor $\sin(xy)$ can be written as such a product.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Solve $y''=e^{x-y}$, $y(0)=\ln2$, and give $y(1)$ to 3 decimal places.'
+answer: 1.313
+tolerance: {absolute: 0.003}
+hint: '$e^{x-y}=e^xe^{-y}$.'
+explanation: '$\int e^ydy=\int e^xdx$ gives $e^y=e^x+C$, with $2=1+C$, so $C=1$. $y(1)=\ln(e+1)\approx1.313$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The solution of $y''=1+y^2$, $y(0)=1$ goes to infinity at some $x>0$. At which $x$? Give 3 decimal places.'
+answer: 0.785
+tolerance: {absolute: 0.002}
+hint: 'Solve it: you get a tangent.'
+explanation: '$\arctan y=x+\frac\pi4$, so $y=\tan\left(x+\frac\pi4\right)$, which is infinite when $x+\frac\pi4=\frac\pi2$: $x=\frac\pi4\approx0.785$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Solve $y''=\frac xy$, $y(0)=-2$, and give $y(3)$ to 3 decimal places.'
+answer: -3.606
+tolerance: {absolute: 0.005}
+hint: 'Watch the sign of the square root.'
+explanation: '$y^2=x^2+4$ and $y(0)<0$, so $y=-\sqrt{x^2+4}$. $y(3)=-\sqrt{13}\approx-3.606$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A tank drains according to $h''=-k\sqrt h$. The depth falls from 9 m to 4 m in 20 minutes. How many minutes after the start is it empty?'
+answer: 60
+unit: min
+tolerance: {absolute: 0.3}
+hint: '$2\sqrt h=C-kt$.'
+explanation: '$C=6$. At $t=20$: $4=6-20k$, so $k=0.1$. Empty when $6=0.1t$: $t=60$ min.'
+```
+
+```mcf-question
+id: p7
+type: ordering
+prompt: 'Order the steps for solving $y''=2x(y-5)$ with $y(0)=8$.'
+items:
+  - {id: s1, text: 'Exponentiate: $y-5=Ae^{x^2}$.'}
+  - {id: s2, text: 'Separate: $\frac{dy}{y-5}=2x\,dx$.'}
+  - {id: s3, text: 'Use $y(0)=8$ to get $A=3$.'}
+  - {id: s4, text: 'Integrate: $\ln\lvert y-5\rvert=x^2+C$.'}
+  - {id: s5, text: 'State and check $y=5+3e^{x^2}$.'}
+answer: [s2, s4, s1, s3, s5]
+scoring: partial
+hint: 'The constant $A$ appears only after exponentiating.'
+explanation: 'Separate, integrate, exponentiate, fix the constant, then check: $y''=6xe^{x^2}=2x(y-5)$ ✓.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: separable-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Solve $y''=y\cos x$, $y(0)=3$, and give $y\!\left(\frac\pi2\right)$ to 2 decimal places.'
+answer: 8.15
+tolerance: {absolute: 0.02}
+explanation: '$y=3e^{\sin x}$, so $y\left(\frac\pi2\right)=3e\approx8.15$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Solve $xy''=y^2$, $y(1)=1$, and give $y(\sqrt e)$.'
+answer: 2
+tolerance: {absolute: 0.01}
+explanation: '$-\frac1y=\ln x+C$ with $C=-1$, so $y=\frac1{1-\ln x}$. At $x=\sqrt e$, $\ln x=\frac12$ and $y=2$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which constant solution is lost when you separate $y''=x(y-2)^2$ by dividing?'
+options:
+  - {id: a, text: '$y=0$', feedback: 'Substitute: the right side is $4x$, which is not 0.'}
+  - {id: b, text: '$x=0$', feedback: 'That is not a function $y(x)$.'}
+  - {id: c, text: '$y=2$', feedback: 'Correct.'}
+  - {id: d, text: 'None', feedback: 'You divided by $(y-2)^2$. When is that not allowed?'}
+answer: c
+explanation: 'Where $h(y)=(y-2)^2=0$, the constant $y=2$ satisfies the equation, since both sides are 0. The separated family $y=2-\frac{2}{x^2+C}$ does not contain it for any $C$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Solve $y''=2x\sqrt y$, $y(0)=9$, and give $y(2)$.'
+answer: 25
+tolerance: {absolute: 0.05}
+explanation: '$2\sqrt y=x^2+C$ with $C=6$. At $x=2$: $2\sqrt y=10$, so $y=25$.'
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'A student solves $y''=3y$, $y(0)=5$ and writes: $\ln y=3x+C$, so $y=e^{3x}+C$, so $C=4$. What is the first error?'
+options:
+  - {id: a, text: '$e^{3x+C}$ is $e^C\cdot e^{3x}$, not $e^{3x}+C$.', feedback: 'Correct.'}
+  - {id: b, text: 'The integral of $\frac1y$ is not $\ln y$.', feedback: 'It is, since $y>0$ here.'}
+  - {id: c, text: 'The initial condition gives $C=5$.', feedback: 'With the wrong formula, $1+C=5$ does give 4. The error came earlier.'}
+  - {id: d, text: 'The equation is not separable.', feedback: '$3y$ is a function of $y$ alone, so it is.'}
+answer: a
+explanation: 'The correct solution is $y=5e^{3x}$. Test the student''s answer: $(e^{3x}+4)''=3e^{3x}\ne3(e^{3x}+4)$.'
+```
+
+:::mcf-end

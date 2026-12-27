@@ -1,0 +1,10 @@
+id: programs
+title: Programs you can trust
+description: 'Functions, decisions, loops, debugging and verification.'
+lessons:
+- lessons/01-functions.mcf
+- lessons/02-decisions.mcf
+- lessons/03-loops.mcf
+- lessons/04-debug-verify.mcf
+- lessons/09-review.mcf
+- lessons/10-assignment-vectors.mcf

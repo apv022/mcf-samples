@@ -1,0 +1,353 @@
+---
+id: sampling
+title: 'Generalizing from a sample'
+description: 'Inductive generalization: population, sample, size, bias and margin of error, and how strong the conclusion may be.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: evaluate-sample
+    statement: 'Judge a generalization by how the sample was chosen, its size and the strength of its conclusion.'
+  - id: estimate-margin
+    statement: 'Estimate a 95% margin of error for a percentage from the sample size.'
+completion:
+  all:
+    - activity: sampling-notes
+      requirement: viewed
+    - activity: sampling-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: sampling-notes
+title: 'One spoonful of soup'
+:::
+
+# How can 1000 people speak for 40 million?
+
+To find out whether a pot of soup is salty you taste one spoonful, not the whole pot. That works on one condition: you **stirred** first. And with a stirred pot, a bigger pot doesn't call for a bigger spoon.
+
+These two points carry most of the theory of sampling. What matters is that the sample is *mixed*, and then how large *the sample* is, not what fraction of the whole it makes up.
+
+## The form of the argument
+
+> 1. In the sample, a proportion $p$ of the F's are G.
+> 2. *(usually unstated)* The sample is representative of all F's.
+> 3. So, about a proportion $p$ of all F's are G.
+
+- The **population** is the whole group the conclusion is about.
+- The **sample** is the part examined.
+- A sample is **representative** when it is like the population in the ways that matter for the question.
+
+There are three things to check: *how was the sample chosen, how large is it, and how strong is the conclusion?*
+
+## 1. How it was chosen
+
+A **biased** sample is one chosen by a method that tends to favour some kinds of members over others. Common sources:
+
+| Source | What happens | Example |
+|---|---|---|
+| **Convenience** | You take whoever is handy | Asking your classmates about the whole country |
+| **Self-selection** | People decide for themselves to take part | A phone-in poll; online reviews |
+| **Undercoverage** | Some members can't be picked | A daytime survey at home misses people at work |
+| **Nonresponse** | Chosen people don't answer, and they differ from those who do | The busiest never fill in the survey on being busy |
+| **Survivorship** | You see only the ones that lasted | "Old buildings were built better": the bad ones fell down |
+
+The cure is a **random sample**, in which chance, not anybody's choice, decides who is in. In a *simple random sample* every member has an equal chance. "Random" doesn't mean "haphazard". Stopping whoever walks past isn't random, since you choose the place, the hour and the friendly faces.
+
+**Size doesn't cure bias.** In 1936 an American magazine, the *Literary Digest*, got over two million replies to its election poll and predicted a comfortable win for Landon. Roosevelt won by a landslide. The names had come largely from lists such as telephone and car owners, and only some of those people replied. A much smaller but better chosen poll got the winner right. Two million spoonfuls off the top of an unstirred pot are still off the top.
+
+**What was asked** matters as well. A leading question ("Do you support *wasting* money on...?"), a question about something embarrassing, or the order of the questions can tilt the answers of a perfect sample.
+
+## 2. How large it is
+
+Even a random sample is off by luck. The **margin of error** says by about how much. For a percentage estimated from a simple random sample of size $n$, a good rule of thumb for 95% confidence is
+
+$$
+\text{margin} \approx \frac{1}{\sqrt n}.
+$$
+
+| $n$ | 100 | 400 | 1000 | 2500 | 10 000 |
+|---|---|---|---|---|---|
+| margin | ±10 points | ±5 | ±3.2 | ±2 | ±1 |
+
+(The exact formula is $1.96\sqrt{p(1-p)/n}$. It is largest at $p=0.5$, where it gives $0.98/\sqrt n$. For percentages near 0 or 100 the margin is smaller. The population's size hardly matters provided that it is much bigger than the sample.)
+
+Two consequences. **To halve the margin you need four times the sample.** And **subgroups have their own, larger margins**: if 100 of the 1000 people are under 25, the figure for the under-25s has a margin of about ±10 points, not ±3.
+
+"95% confidence" means that a method like this gives an interval containing the true value about 95 times in 100. The margin covers *luck only*. It says nothing about bias.
+
+## 3. How strong the conclusion is
+
+The same sample can be plenty for "a good many", thin for "most", and hopeless for "61.4%". And it speaks only for the population it was taken from. A random sample of *this university's* students says little about *young people*.
+
+## Worked example 1
+
+> A random sample of 400 of a union's 30 000 members finds that 54% favour an offer. "So most of the members favour it."
+
+**Plan.** Selection is random, so work out the margin and compare it with the claim.
+
+**Solve.** Margin: $1/\sqrt{400} = 1/20 = 5$ points. The interval is about 49% to 59%. "Most" means over 50%, and part of the interval lies below that. So the sample **leans** towards the conclusion without making it safe. "The members are roughly evenly split, perhaps slightly in favour" is better supported.
+
+**Check.** Does it matter that 400 is only 1.3% of the members? No. Four hundred out of 30 000 or out of 3 million gives nearly the same margin.
+
+## Worked example 2
+
+> A campus app invites its users to vote: "Should the library open later?" 9000 vote, and 88% say yes. "Students overwhelmingly want later hours."
+
+**Plan.** Large sample, so look at how it came about.
+
+**Solve.** The margin of error by the formula is about $1/\sqrt{9000}\approx 1$ point, but the formula **doesn't apply**: this isn't a random sample. Two filters were at work. Only app users could see it (undercoverage), and only those who cared voted (self-selection). People content with present hours had little reason to vote, and people who want late hours had plenty. So 88% is probably too high, by an unknown amount. What is supported: *a large number of students want later hours*. With 9000 votes, 7920 of them "yes", that much is certain.
+
+**Check.** What would do better? Pick 400 names at random from the student list and pursue them until most of them reply.
+
+## Common mistakes
+
+- **"The sample is too small a fraction."** The fraction hardly matters.
+- **"It's huge, so it must be right."** Ask how it was chosen first.
+- **Using the whole sample's margin for a subgroup.**
+- **Rejecting every small sample.** For something uniform, one case can do: melt one sample of pure tin, and you know the melting point of tin.
+
+## Recap
+
+Check selection, then size, then the strength of the conclusion. Margin ≈ $1/\sqrt n$ for a random sample. Four times the sample halves it. Nothing about size repairs a biased method.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: sampling-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  A simple random sample of 1600 adults is asked a yes-or-no question. Using the rule of thumb $1/\sqrt n$, what is the 95% margin of error, in percentage points?
+answer: 2.5
+unit: 'percentage points'
+tolerance:
+  absolute: 0.05
+hint: '$\sqrt{1600} = 40$.'
+explanation: '$1/40 = 0.025$, which is 2.5 percentage points.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A poll of 500 people has a certain margin of error. How many people would a new poll need in order to have **half** that margin?'
+answer: 2000
+tolerance:
+  absolute: 0.5
+hint: 'The margin goes down with the square root of $n$.'
+explanation: 'Halving $1/\sqrt n$ means doubling $\sqrt n$, and so multiplying $n$ by $2^2=4$. That gives $4\times 500 = 2000$. Precision gets expensive.'
+```
+
+```mcf-question
+id: p3
+type: matching
+prompt: 'What is the main threat to each sample?'
+premises:
+  - id: p1
+    text: 'A survey about internet use, sent out by email only'
+  - id: p2
+    text: 'A website asks "Rate our service", and anyone may click'
+  - id: p3
+    text: 'Advice from ten successful founders on "what it takes to succeed"'
+  - id: p4
+    text: 'Of 2000 randomly chosen patients, 180 returned the form'
+responses:
+  - id: r1
+    text: 'Self-selection'
+  - id: r2
+    text: 'Nonresponse'
+  - id: r3
+    text: 'Survivorship'
+  - id: r4
+    text: 'Undercoverage'
+answer:
+  p1: r4
+  p2: r1
+  p3: r3
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'Who can''t be in it, who puts themselves in it, who vanished before it was taken, and who didn''t answer?'
+explanation: |-
+  People without email can't be reached. People with strong feelings click. Failed founders with the same habits were never asked. In the last, the choice was random but 91% didn't answer, and they may differ from those who did.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'In a random sample of 1000 voters, 48% support a measure and 45% oppose it. The margin of error is about 3 points. Which statement is best supported?'
+options:
+  - id: a
+    text: 'The poll is worthless, since the difference is within the margin.'
+    feedback: 'It tells us that the race is close, and that is information.'
+  - id: b
+    text: 'The race is close; the poll doesn''t settle which side is ahead.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The measure will pass.'
+    feedback: 'That''s a claim about the future and about turnout as well.'
+  - id: d
+    text: 'The measure is ahead, since 48 is greater than 45.'
+    feedback: 'The true values could easily be reversed.'
+answer: b
+hint: 'What are the ranges for the two sides?'
+explanation: |-
+  Support is about 45 to 51, and opposition about 42 to 48. The ranges overlap a good deal, so either side may lead among all voters. "Close, with a slight lean to support" says as much as the evidence allows.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'To find out how much students at a college exercise, which sample is the most trustworthy?'
+options:
+  - id: a
+    text: '150 students drawn at random from the registrar''s list, 135 of whom answered'
+    feedback: 'Right: random, with a 90% response.'
+  - id: b
+    text: '900 students leaving the recreation centre'
+    feedback: 'Large, and heavily tilted to people who exercise.'
+  - id: c
+    text: '2000 volunteers who answered a "How fit are you?" quiz online'
+    feedback: 'Self-selected.'
+  - id: d
+    text: 'All 40 students in one kinesiology class'
+    feedback: 'Convenient, and not like the others.'
+answer: a
+hint: 'Method before size.'
+explanation: |-
+  The random sample is the smallest but one and is the only one with nothing pushing it one way. Its margin is about $1/\sqrt{135}\approx 9$ points, which we know and can allow for. The errors in the others can't even be estimated.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  "I've bitten into one grape from this bunch and it was sour, so I expect the others are sour too." Why is one case more convincing here than in most generalizations?
+options:
+  - id: a
+    text: 'The grape was chosen at random.'
+    feedback: 'Nothing says so.'
+  - id: b
+    text: 'It isn''t more convincing; one case never supports anything.'
+    feedback: 'It depends on how much the members vary.'
+  - id: c
+    text: 'One is a large part of a bunch.'
+    feedback: 'It''s a small part, and the fraction isn''t what matters.'
+  - id: d
+    text: 'Grapes in one bunch ripen together, so they vary little in sourness.'
+    feedback: 'Right.'
+answer: d
+hint: 'How different are the grapes in a bunch from one another?'
+explanation: |-
+  How many cases you need depends on how varied the population is *in the respect that matters*. A bunch shares its vine, sun and picking day. "One student I met was rude" is far weaker, because students vary a great deal in politeness.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: sampling-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  A national poll of 2500 randomly chosen adults includes 100 people who live in the territories. Using $1/\sqrt n$, what is the margin of error for the figure about the people **in the territories**, in percentage points?
+answer: 10
+unit: 'percentage points'
+tolerance:
+  absolute: 0.05
+hint: 'Use the size of the subgroup.'
+explanation: |-
+  The relevant sample is the 100 people, so the margin is $1/\sqrt{100} = 0.10$, or 10 points. The 2-point margin of the whole poll ($1/50$) doesn't carry over.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A city of 50 000 and a province of 5 000 000 are each polled with a simple random sample of 1000. How do the margins of error compare?'
+options:
+  - id: a
+    text: 'The province''s is 100 times larger.'
+    feedback: 'The population''s size hardly comes into it.'
+  - id: b
+    text: 'The province''s is 10 times larger.'
+    feedback: 'This applies the square root to the wrong thing.'
+  - id: c
+    text: 'They are nearly the same.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The city''s is much larger.'
+    feedback: 'It is a tiny bit smaller, if anything.'
+answer: c
+hint: 'Think of the pot and the spoon.'
+explanation: |-
+  The margin depends on the sample size, 1000 in both cases, so it is about 3 points for each. (For the city the exact margin is very slightly smaller, because the sample is 2% of the population.)
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: |-
+  "In a survey of our newsletter's readers, 94% said that they read newspapers or newsletters every week. So Canadians are avid readers of news." Which are sound criticisms? Choose all that apply.
+options:
+  - id: a
+    text: 'Even if the readers had been a random sample of Canadians, nothing could follow about Canadians.'
+  - id: b
+    text: 'The survey can''t be right, because 94% is too high.'
+  - id: c
+    text: 'The conclusion is about Canadians, but only this newsletter''s readers were asked.'
+  - id: d
+    text: 'Readers of a newsletter are bound to be readers.'
+answer: [c, d]
+scoring: partial
+hint: 'What does the sample have built in?'
+explanation: |-
+  The sample was chosen by the very feature being measured, so 94% is no surprise, and the population in the conclusion isn't the one that was sampled. The figure itself may be perfectly accurate for readers. A random sample *would* have supported a conclusion about Canadians.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: if a poll''s margin of error is 2 points, its result can''t be off by more than 2 points.'
+answer: false
+hint: 'What does "95%" mean, and what does the margin leave out?'
+explanation: |-
+  False, for two reasons. Even with perfect random sampling, about 1 interval in 20 misses the true value. And the margin covers only the luck of the draw. Biased selection, nonresponse or a leading question can put the result off by much more.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"The furniture that has come down to us from the 1700s is beautifully made. Craftsmen then were better than ours." What is the main problem?'
+options:
+  - id: a
+    text: 'Survivorship: poorly made pieces from the 1700s broke or were thrown away long ago.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It is an appeal to tradition.'
+    feedback: 'It doesn''t say that old is good *because* it''s old. It cites the quality of surviving pieces.'
+  - id: c
+    text: 'The population is badly defined.'
+    feedback: '"Craftsmen then" is a bit loose, but that isn''t the main trouble.'
+  - id: d
+    text: 'The sample is too small.'
+    feedback: 'There is plenty of old furniture. More of it would have the same bias.'
+answer: a
+hint: 'Which pieces are missing from what we can see today?'
+explanation: |-
+  Only the best has lasted, so what has lasted overstates how good the average was. A fair comparison would need the ordinary furniture of the time, or today's best pieces set against theirs.
+```
+
+:::mcf-end

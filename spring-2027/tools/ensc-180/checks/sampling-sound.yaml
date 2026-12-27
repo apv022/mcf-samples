@@ -1,0 +1,14 @@
+samples:
+- []
+- []
+- []
+questions:
+  sa-alias: 'f=700;Fs=1000;disp(abs(f-Fs*round(f/Fs)))'
+  sa-count: '= 12*44100*2'
+  sa-code: 't=(0:1999)/1000; assert(numel(t)==2000); u=0:1999; assert(max(abs(cos(2*pi*50*u)-1))<1e-6)'
+  sa-rms: 'x=3*sin(2*pi*60*(0:999)/60000);disp(sqrt(mean(x.^2)))'
+  sa-db: '= 20*log10(0.02/0.5)'
+  sa-bits: = 3300/2^10
+  sa-alias2: 'f=2600;Fs=1000;disp(abs(f-Fs*round(f/Fs)))'
+  sa-playback: '= 400*24000/16000'
+  sa-quant-bits: = ceil(log2(4000))

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Amperian loop around currents</title>
+<desc id="d">A closed path encircles 5 A out of the page and 2 A into the page. A 4 A current lies outside the path.</desc>
+<rect width="480" height="250" fill="#ffffff"/>
+<path d="M90,130 C80,50 190,20 270,50 C350,80 340,190 250,215 C160,235 100,200 90,130Z" fill="none" stroke="#1e7d4f" stroke-width="2.6" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="180.0,34.0 190.8,26.8 192.2,38.5" fill="#1e7d4f"/>
+<circle cx="170.0" cy="110.0" r="13.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="170.0" cy="110.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<text x="170.0" y="146.0" font-size="17" fill="#1a1a2e" text-anchor="middle">5.0 A</text>
+<circle cx="250.0" cy="150.0" r="13.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<line x1="242.2" y1="142.2" x2="257.8" y2="157.8" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="242.2" y1="157.8" x2="257.8" y2="142.2" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/>
+<text x="250.0" y="186.0" font-size="17" fill="#1a1a2e" text-anchor="middle">2.0 A</text>
+<circle cx="405.0" cy="110.0" r="13.0" fill="#fff" stroke="#c0392b" stroke-width="2.2"/>
+<circle cx="405.0" cy="110.0" r="3.0" fill="#c0392b" stroke="#c0392b" stroke-width="1"/>
+<text x="405.0" y="146.0" font-size="17" fill="#1a1a2e" text-anchor="middle">4.0 A</text>
+<text x="60.0" y="60.0" font-size="16" fill="#1e7d4f" text-anchor="middle">path</text>
+</svg>

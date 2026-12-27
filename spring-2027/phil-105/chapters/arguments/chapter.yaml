@@ -1,0 +1,9 @@
+id: arguments
+title: 'Finding and mapping arguments'
+description: 'What an argument is, how to tell one from an explanation, how to put it in standard form, and how to draw its structure.'
+lessons:
+  - lessons/01-what-is-an-argument.mcf
+  - lessons/02-arguments-explanations.mcf
+  - lessons/03-standard-form.mcf
+  - lessons/04-argument-maps.mcf
+  - lessons/05-arguments-review.mcf

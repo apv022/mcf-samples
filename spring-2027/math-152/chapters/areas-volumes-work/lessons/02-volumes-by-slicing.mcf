@@ -1,0 +1,237 @@
+---
+id: volumes-slicing
+title: "Volumes by slicing: known cross-sections, discs and washers"
+description: "A volume is the integral of cross-sectional area. Solids of revolution are the special case with round slices."
+estimated_duration: PT70M
+learning_outcomes:
+  - id: volume-cross-section
+    statement: "Compute a volume from its cross-sectional area."
+  - id: volume-washer
+    statement: "Set up discs and washers about any horizontal or vertical axis."
+completion:
+  all:
+    - activity: slicing-notes
+      requirement: viewed
+    - activity: slicing-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: slicing-notes
+title: "Volume is accumulated area"
+:::
+
+## Slicing bread
+
+Cut a loaf into thin slices. One slice at position $x$ has face area $A(x)$ and thickness $dx$, so its volume is about $A(x)\,dx$. Add the slices and refine:
+$$V=\int_a^bA(x)\,dx .$$
+If the axis is vertical, use $\int A(y)\,dy$. The whole difficulty is finding $A$. The slice must be **perpendicular** to the axis along which you integrate.
+
+## Worked example 1: a solid with triangular slices
+
+**Problem.** The base of a solid is the disc $x^2+y^2\le9$. Every cross-section perpendicular to the $x$-axis is an equilateral triangle standing on the base. Find the volume.
+
+**Plan.** Find the side of the triangle at position $x$, then its area, then integrate from $-3$ to $3$.
+
+**Solve.** At $x$, the base disc runs from $y=-\sqrt{9-x^2}$ to $y=\sqrt{9-x^2}$, so the side is $s=2\sqrt{9-x^2}$. An equilateral triangle has area $\frac{\sqrt3}4s^2$, so $A(x)=\sqrt3(9-x^2)$ and
+$$V=\int_{-3}^3\sqrt3(9-x^2)\,dx=\sqrt3\,(54-18)=36\sqrt3\approx62.4 .$$
+
+**Check.** The largest triangle has area $9\sqrt3\approx15.6$, and the solid is 6 long, so $V<93.5$ ✓. Notice that we never needed to visualize the whole solid, only one slice.
+
+## Solids of revolution: discs and washers
+
+Rotate a plane region about a line. A slice perpendicular to the axis sweeps out a circle, or a ring if there is a gap between the region and the axis.
+
+- **Disc:** $A=\pi R^2$ when the region touches the axis.
+- **Washer:** $A=\pi(R^2-r^2)$, with outer radius $R$ and inner radius $r$.
+
+$$V=\pi\int_a^b\bigl(R^2-r^2\bigr)\,d(\text{axis variable}).$$
+
+![A region between an outer curve and an inner curve above a horizontal axis of rotation. One vertical slice is marked. Beside it is the washer it sweeps out, with outer radius R and inner radius r.](asset:washer)
+
+**Radii are distances to the axis of rotation.** That single sentence handles every axis:
+
+| Axis | Slice | Radius to a curve |
+|---|---|---|
+| $x$-axis | $dx$ | $y$ |
+| $y=k$ | $dx$ | $\lvert y-k\rvert$ |
+| $y$-axis | $dy$ | $x$ (as a function of $y$) |
+| $x=k$ | $dy$ | $\lvert x-k\rvert$ |
+
+## Worked example 2: discs
+
+**Problem.** The region under $y=\sqrt x$, $0\le x\le4$, is rotated about the $x$-axis. Find the volume.
+
+**Solve.** $R=\sqrt x$, so $V=\pi\int_0^4x\,dx=8\pi\approx25.1$.
+
+**Check.** The solid fits in a cylinder of radius 2 and length 4 with volume $16\pi$. It fills exactly half of that, which is believable for this bowl shape ✓.
+
+## Worked example 3: washers about a shifted axis
+
+**Problem.** The region between $y=x$ and $y=x^2$ is rotated about the line $y=-1$. Find the volume.
+
+**Plan.** The curves meet at $x=0$ and $x=1$, with $y=x$ on top. The axis is one unit *below* the $x$-axis, so every radius is the height plus 1.
+
+**Solve.** $R=x-(-1)=x+1$ and $r=x^2+1$.
+$$V=\pi\int_0^1\left[(x+1)^2-(x^2+1)^2\right]dx=\pi\int_0^1\left(2x-x^2-x^4\right)dx=\pi\left(1-\frac13-\frac15\right)=\frac{7\pi}{15}\approx1.47 .$$
+
+**Check.** The region has area $\frac16$ and its points travel in circles of radius between 1 and 2, so circumference between $2\pi$ and $4\pi$. The volume must be between $1.05$ and $2.09$ ✓. This "area times distance travelled" check works for any solid of revolution.
+
+## Worked example 4: rotating about a vertical line
+
+**Problem.** The same region is rotated about the $y$-axis. Set up and evaluate.
+
+**Solve.** Slices perpendicular to the $y$-axis are horizontal, so we need $x$ in terms of $y$: the curves are $x=y$ and $x=\sqrt y$. For $0<y<1$, $\sqrt y>y$, so $R=\sqrt y$ and $r=y$.
+$$V=\pi\int_0^1(y-y^2)\,dy=\frac\pi6\approx0.524 .$$
+
+**Check.** Points of the region are at distances 0 to 1 from the axis, so $V<\frac16\cdot2\pi\approx1.05$ ✓.
+
+## Common mistakes
+
+- **Squaring the difference:** $\pi(R-r)^2$ is not the area of a ring. Subtract the areas: $\pi R^2-\pi r^2$.
+- **Forgetting to shift the radii** for an axis such as $y=-1$ or $y=5$. Ask "how far is this curve from the axis?" For $y=5$ above the region, the radius is $5-y$, and the *lower* curve gives the outer radius.
+- **Slicing parallel to the axis** and still using washers. If your rectangle is parallel to the axis, you are doing shells (next lesson).
+- **Losing the $\pi$,** or the square.
+
+## Recap
+
+- $V=\int A$, with slices perpendicular to the axis of integration.
+- Revolution: $V=\pi\int(R^2-r^2)$, where radii are distances to the rotation axis.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: slicing-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The region under $y=e^x$ for $0\le x\le1$ is rotated about the $x$-axis. Find the volume to 2 decimal places.'
+answer: 10.04
+tolerance: {absolute: 0.02}
+hint: '$R^2=e^{2x}$.'
+explanation: '$V=\pi\int_0^1e^{2x}dx=\frac\pi2(e^2-1)\approx10.04$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'The region between $y=2x$ and $y=x^2$ is rotated about the line $y=5$. Which integral gives the volume?'
+options:
+  - {id: a, text: '$\displaystyle\pi\int_0^2\left[(5-x^2)^2-(5-2x)^2\right]dx$', feedback: 'Correct.'}
+  - {id: b, text: '$\displaystyle\pi\int_0^2\left[(5-2x)^2-(5-x^2)^2\right]dx$', feedback: 'The axis is above the region, so the lower curve $y=x^2$ is farther from it and gives the outer radius.'}
+  - {id: c, text: '$\displaystyle\pi\int_0^2\left[(2x)^2-(x^2)^2\right]dx$', feedback: 'These radii are measured from the $x$-axis, not from $y=5$.'}
+  - {id: d, text: '$\displaystyle\pi\int_0^2(2x-x^2)^2dx$', feedback: 'This squares the difference. A ring has area $\pi R^2-\pi r^2$, and the radii must be measured from $y=5$.'}
+answer: a
+hint: 'Which curve is farther from $y=5$?'
+explanation: 'The curves meet at $x=0$ and $x=2$. Distances to $y=5$ are $5-x^2$ (outer) and $5-2x$ (inner). The value is $\pi\left[\int_0^2(20x-14x^2+x^4)dx\right]=\frac{136\pi}{15}\approx28.5$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A solid has as its base the region between $y=4-x^2$ and the $x$-axis. Cross-sections perpendicular to the $x$-axis are semicircles whose diameters lie in the base. Find the volume to 2 decimal places.'
+answer: 13.4
+tolerance: {absolute: 0.03}
+hint: 'A semicircle of diameter $d$ has area $\frac{\pi d^2}8$.'
+explanation: '$d=4-x^2$, so $V=\frac\pi8\int_{-2}^2(16-8x^2+x^4)dx=\frac\pi8\cdot\frac{512}{15}=\frac{64\pi}{15}\approx13.40$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The region bounded by $y=x^2$, $y=4$ and the $y$-axis (with $x\ge0$) is rotated about the $y$-axis. Find the volume to 2 decimal places.'
+answer: 25.13
+tolerance: {absolute: 0.05}
+hint: 'Slice horizontally. The radius at height $y$ is $\sqrt y$.'
+explanation: '$V=\pi\int_0^4(\sqrt y)^2dy=\pi\int_0^4y\,dy=8\pi\approx25.13$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A hemispherical bowl of radius 10 cm holds water 4 cm deep at the centre. Find the volume of water in cm³, to the nearest whole number.'
+answer: 436
+unit: cm³
+tolerance: {absolute: 1.5}
+hint: 'Measure $y$ from the centre of the sphere downward. The water occupies depths 6 to 10, and a slice has radius $\sqrt{100-y^2}$.'
+explanation: '$V=\pi\int_6^{10}(100-y^2)dy=\pi\left[400-\frac{1000-216}3\right]=\pi\cdot\frac{416}3\approx435.6$ cm³. A full hemisphere holds 2094 cm³, so about a fifth is sensible for a shallow pool ✓.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A pyramid has a square base of side 5 m and height 12 m. Use slicing, with $y$ measured down from the apex, to find its volume in cubic metres.'
+answer: 100
+unit: m³
+tolerance: {absolute: 0.5}
+hint: 'By similar triangles the side of the slice at distance $y$ from the apex is $\frac{5y}{12}$.'
+explanation: '$V=\int_0^{12}\frac{25y^2}{144}dy=\frac{25}{144}\cdot\frac{1728}3=100$ m³. This is $\frac13$(base area)(height), as it should be.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A cylindrical hole of radius 3 cm is drilled through the centre of a solid ball of radius 5 cm. What volume remains, in cm³? Round to the nearest whole number.'
+answer: 268
+unit: cm³
+tolerance: {absolute: 1.5}
+hint: 'Slice perpendicular to the hole. The ring has outer radius $\sqrt{25-y^2}$ and inner radius 3. Where does the ring disappear?'
+explanation: 'The ring exists while $\sqrt{25-y^2}\ge3$, so $-4\le y\le4$. $V=\pi\int_{-4}^4(25-y^2-9)dy=\pi\left(128-\frac{128}3\right)=\frac{256\pi}3\approx268$ cm³.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: slicing-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The region between $y=\sqrt x$ and $y=\frac x2$ is rotated about the $x$-axis. Find the volume to 2 decimal places.'
+answer: 8.38
+tolerance: {absolute: 0.02}
+explanation: 'The curves meet at $x=0$ and $x=4$. $V=\pi\int_0^4\left(x-\frac{x^2}4\right)dx=\pi\left(8-\frac{16}3\right)=\frac{8\pi}3\approx8.38$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'The region bounded by $y=x^3$, $y=0$ and $x=2$ is rotated about the line $x=2$. Use discs in $y$ to find the volume, to 2 decimal places.'
+answer: 10.05
+tolerance: {absolute: 0.03}
+explanation: 'At height $y$ the region runs from $x=y^{1/3}$ to $x=2$, so the radius is $2-y^{1/3}$. $V=\pi\int_0^8\left(4-4y^{1/3}+y^{2/3}\right)dy=\pi(32-48+19.2)=3.2\pi\approx10.05$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The base of a solid is the triangle with vertices $(0,0)$, $(3,0)$ and $(0,6)$. Cross-sections perpendicular to the $x$-axis are squares. Find the volume.'
+answer: 36
+tolerance: {absolute: 0.1}
+explanation: 'The slanted side is $y=6-2x$, which is the side of the square at $x$. $V=\int_0^3(6-2x)^2dx=\left[-\frac{(6-2x)^3}6\right]_0^3=36$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'For the region between $y=f(x)$ and $y=g(x)$ with $f>g>0$ on $[a,b]$, a student writes $V=\pi\int_a^b(f-g)^2dx$ for rotation about the $x$-axis. What is this student''s answer compared with the true volume?'
+options:
+  - {id: a, text: 'Equal to it', feedback: '$R^2-r^2=(R-r)(R+r)$, which is not $(R-r)^2$ when $r>0$.'}
+  - {id: b, text: 'Always larger', feedback: 'Compare $(R-r)(R-r)$ with $(R-r)(R+r)$.'}
+  - {id: c, text: 'Always smaller', feedback: 'Correct.'}
+  - {id: d, text: 'Larger or smaller, depending on the curves', feedback: 'Both factors can be compared for every $x$: $R-r<R+r$ whenever $r>0$.'}
+answer: c
+explanation: 'The true integrand is $f^2-g^2=(f-g)(f+g)$. Since $g>0$, $f+g>f-g$, so the student''s integrand is smaller at every $x$.'
+```
+
+:::mcf-end

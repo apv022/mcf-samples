@@ -1,0 +1,286 @@
+---
+id: electric-flux
+title: 'Electric flux and Gauss''s law'
+description: 'Flux through flat, curved and closed surfaces, and the statement and meaning of Gauss''s law.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: flux
+    statement: 'Calculate electric flux through flat surfaces and by symmetry through parts of closed ones.'
+  - id: gauss-statement
+    statement: 'State Gauss''s law and use it to connect enclosed charge with net flux.'
+completion:
+  all:
+    - activity: electric-flux-notes
+      requirement: viewed
+    - activity: electric-flux-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: electric-flux-notes
+title: 'Counting field lines properly'
+:::
+
+# Electric flux and Gauss's law
+
+In the last chapter it took an integral over rings to show that the field of a large sheet is $\sigma/2\varepsilon_0$. There is a much shorter way. It begins with a simple observation about field-line drawings: if you draw a closed bag around a charge, the number of lines leaving the bag doesn't depend on the bag's size or shape. This lesson makes that observation precise.
+
+## Flux
+
+Hold a flat loop in a steady wind. The air passing through per second depends on the wind speed, the loop's area, and its tilt. **Electric flux** is the same idea for the field. Describe a flat surface by an **area vector** $\vec A$, with size equal to the area and direction perpendicular to the surface. In a uniform field,
+
+$$
+\Phi=\vec E\cdot\vec A=EA\cos\theta ,
+$$
+
+where $\theta$ is the angle between $\vec E$ and the *normal*, not the surface. Units: N·m²/C.
+
+![Three tilts of a flat surface in a horizontal field. Flux is EA when the area vector is along the field, EA cos theta when tilted, and zero when the surface lies along the field.](asset:flux-tilt)
+
+If the field varies or the surface curves, cut it into tiny flat pieces and add:
+
+$$
+\Phi=\int\vec E\cdot d\vec A .
+$$
+
+For a **closed** surface (one with an inside) we write $\oint$, and $d\vec A$ always points **outward**. Lines leaving count as positive, and lines entering as negative.
+
+## Why the bag doesn't matter
+
+Put a point charge $q$ at the centre of a sphere of radius $r$. The field is perpendicular to the sphere and has the same size everywhere on it, so
+
+$$
+\oint\vec E\cdot d\vec A=E\,(4\pi r^2)=\frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\,(4\pi r^2)=\frac{q}{\varepsilon_0}.
+$$
+
+The radius cancels. This works only because the field falls *exactly* as $1/r^2$ while the area of a sphere grows as $r^2$. Now distort the sphere into any closed shape. A patch that is farther out is larger by the same factor by which the field is weaker, and a tilted patch gains area exactly as much as the cosine takes away. The flux stays $q/\varepsilon_0$.
+
+If the charge is *outside* the closed surface, every line that goes in comes out again, and the net flux is zero.
+
+![Left: a charge inside a closed surface with all lines leaving. Right: a charge outside, where each line enters and leaves, so the net flux is zero.](asset:closed-surface-flux)
+
+## Gauss's law
+
+Adding the effect of many charges:
+
+$$
+\oint\vec E\cdot d\vec A=\frac{q_\text{enc}}{\varepsilon_0}.
+$$
+
+The net electric flux out of **any** closed surface equals the net charge inside divided by $\varepsilon_0$.
+
+Read the two sides carefully:
+
+- $\vec E$ is the *total* field at the surface, from all charges, inside and outside.
+- $q_\text{enc}$ is *only* the charge inside. Charges outside change the field at each point of the surface but contribute nothing to the total flux.
+
+So zero net flux doesn't mean zero field. Place a dipole inside a balloon: the net charge is zero, so the net flux is zero, but the field on the balloon certainly isn't.
+
+## Example 1: a box in a field that changes
+
+*A cube with 0.200 m sides has one corner at the origin and edges along the axes. The field is $\vec E=(300+500x)\,\hat\imath$ N/C with $x$ in metres. Find the net flux and the charge inside.*
+
+**Plan.** The field is along $x$, so only the two faces perpendicular to $x$ have flux. Outward is $-\hat\imath$ on the left face and $+\hat\imath$ on the right.
+
+**Solve.** Left face, $x=0$: $\Phi=-300(0.0400)=-12.0$. Right face, $x=0.200$: $\Phi=+400(0.0400)=+16.0$. Net: $+4.0\ \mathrm{N\,m^2/C}$, so
+
+$$
+q_\text{enc}=\varepsilon_0\Phi=(8.85\times10^{-12})(4.0)=3.5\times10^{-11}\ \mathrm C.
+$$
+
+**Check.** More lines leave than enter, so there must be positive charge inside. If the field were uniform, the two faces would cancel and the box would be empty.
+
+## Example 2: flux without integrating
+
+*A $+7.08$ nC charge is at the centre of a cube. What is the flux through one face? What if the charge sat at a corner of the cube instead?*
+
+**Solve.** Total flux: $q/\varepsilon_0=(7.08\times10^{-9})/(8.85\times10^{-12})=800\ \mathrm{N\,m^2/C}$. By symmetry each of the six faces gets $800/6=133\ \mathrm{N\,m^2/C}$.
+
+At a corner: stack eight such cubes so the charge is at the centre of a larger cube. Our cube gets 1/8 of the flux, $100\ \mathrm{N\,m^2/C}$. The three faces that touch the charge have the field lying *along* them, so no flux. The other three share equally: $33.3\ \mathrm{N\,m^2/C}$ each.
+
+**Check.** The field isn't uniform over a face, so $EA$ would have been wrong. Symmetry did the integral for us.
+
+## Common mistakes
+
+- **Using the angle from the surface.** Flux is largest when the field is *perpendicular* to the surface.
+- **"The flux is zero, so the field is zero."** See the dipole in the balloon.
+- **"The flux is zero, so there's no charge inside."** There is no *net* charge inside.
+- **Including outside charges in $q_\text{enc}$.**
+
+## Recap
+
+$\Phi=EA\cos\theta$ (uniform, flat), $\Phi=\int\vec E\cdot d\vec A$ in general, outward positive. Gauss: $\oint\vec E\cdot d\vec A=q_\text{enc}/\varepsilon_0$, for any closed surface.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: electric-flux-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A flat plate of area $0.0200\ \mathrm{m^2}$ is in a uniform field of 400 N/C. The normal to the plate makes $30.0^\circ$ with the field. What is the flux through it, in N·m²/C?'
+answer: 6.93
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: '$\Phi=EA\cos\theta$, with $\theta$ from the normal.'
+explanation: '$\Phi=(400)(0.0200)\cos30.0^\circ=6.93\ \mathrm{N\,m^2/C}$.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'The same plate is turned so that its **surface** makes $30.0^\circ$ with the field. What is the flux now, in N·m²/C?'
+answer: 4.00
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: 'What angle does the normal make with the field?'
+explanation: 'The normal is at $60.0^\circ$ to the field: $\Phi=(400)(0.0200)\cos60.0^\circ=4.00\ \mathrm{N\,m^2/C}$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A closed surface contains charges of $+8.00$ nC and $-3.00$ nC. A charge of $+20.0$ nC is outside it. What is the net flux through the surface, in N·m²/C?'
+answer: 565
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: 'Only enclosed charge counts.'
+explanation: '$q_\text{enc}=+5.00$ nC. $\Phi=(5.00\times10^{-9})/(8.85\times10^{-12})=565\ \mathrm{N\,m^2/C}$.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A point charge sits at the centre of a sphere. The sphere''s radius is doubled. The net flux through it'
+options:
+  - id: a
+    text: 'stays the same.'
+    feedback: 'Correct: the field is 1/4 as strong over 4 times the area.'
+  - id: b
+    text: 'doubles.'
+    feedback: 'Neither the field nor the area changes by a factor of 2.'
+  - id: c
+    text: 'becomes 1/4 as large.'
+    feedback: 'That happens to the field, but the area grows by 4.'
+  - id: d
+    text: 'becomes 4 times as large.'
+    feedback: 'The area grows by 4, but the field falls by 4.'
+answer: a
+hint: '$\Phi=q_\text{enc}/\varepsilon_0$.'
+explanation: 'The enclosed charge hasn''t changed, so neither has the flux.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'The net flux through a closed surface is zero. Which conclusion is certain?'
+options:
+  - id: a
+    text: 'The net charge inside is zero.'
+    feedback: 'Correct: this is exactly what Gauss''s law says.'
+  - id: b
+    text: 'The field is uniform.'
+    feedback: 'Many non-uniform fields give zero net flux.'
+  - id: c
+    text: 'There are no charges inside.'
+    feedback: 'There may be equal amounts of positive and negative charge.'
+  - id: d
+    text: 'The field is zero everywhere on the surface.'
+    feedback: 'A dipole inside, or a charge outside, gives zero net flux with a nonzero field.'
+answer: a
+hint: 'What exactly appears in $q_\text{enc}$?'
+explanation: '$\oint\vec E\cdot d\vec A=q_\text{enc}/\varepsilon_0=0$ fixes only the algebraic sum of the enclosed charges.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A hemisphere (open at the bottom) of radius 0.0500 m sits in a uniform field of 240 N/C directed straight down, perpendicular to its flat opening. With the outward direction taken away from the hemisphere''s dome (upward), what is the flux through the **dome**, in N·m²/C?'
+answer: -1.88
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: 'Close the bottom with a flat disk. The net flux through the closed surface is zero.'
+explanation: 'No charge is inside, so dome + disk = 0. For the disk, outward is down: $\Phi_\text{disk}=+240\pi(0.0500)^2=+1.88$. So $\Phi_\text{dome}=-1.88\ \mathrm{N\,m^2/C}$. No integral over the curved surface was needed.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: electric-flux-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The net flux out of a closed box is $-2000\ \mathrm{N\,m^2/C}$. What net charge is inside, in C (with sign)?'
+answer: -1.77e-8
+unit: 'C'
+tolerance:
+  relative: 0.02
+hint: '$q_\text{enc}=\varepsilon_0\Phi$.'
+explanation: '$q_\text{enc}=(8.85\times10^{-12})(-2000)=-1.77\times10^{-8}$ C.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A $+Q$ charge is at the centre of a cube. The cube is replaced by a box with a square base that has the same centre and four side faces; each side face gets 15% of the total flux, and the top and bottom share the rest equally. What fraction of the total flux goes through the top and bottom **together**?'
+answer: 0.40
+tolerance:
+  relative: 0.02
+hint: 'All fractions must add up to 1.'
+explanation: 'The four sides take $4(0.15)=0.60$, so top and bottom together get $1-0.60=0.40$, which is 0.20 each.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A charge $+q$ is moved from the centre of a closed surface to a point near its wall but still inside. Which statement is true?'
+options:
+  - id: a
+    text: 'The field at each point of the surface changes, but the net flux doesn''t.'
+    feedback: 'Correct.'
+  - id: b
+    text: 'Both the field and the net flux stay the same.'
+    feedback: 'The field at a point depends on its distance to the charge.'
+  - id: c
+    text: 'The net flux grows, because the charge is nearer the wall.'
+    feedback: 'More lines crowd through the near side and fewer through the far side. The total stays the same.'
+  - id: d
+    text: 'The net flux becomes zero.'
+    feedback: 'The charge is still inside.'
+answer: a
+hint: 'Where in Gauss''s law does the charge''s position appear?'
+explanation: 'It doesn''t: only the amount inside matters for the net flux. The field pattern does change.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'In a region the field is $\vec E=(1.70\times10^4\,x)\hat\imath$ N/C, with $x$ in metres. What charge, in nC, is inside a cube of side 0.200 m with one face at $x=0$?'
+answer: 1.20
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: 'Only the face at $x=0.200$ m has flux.'
+explanation: '$\Phi=(1.70\times10^4)(0.200)(0.0400)=136\ \mathrm{N\,m^2/C}$. $q=\varepsilon_0\Phi=1.20\times10^{-9}$ C $=1.20$ nC.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A $+10.0$ nC charge is at a **corner** of a cube. What is the flux through one of the faces that doesn''t touch the charge, in N·m²/C?'
+answer: 47.1
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: '1/8 of the flux goes through the cube, shared by three faces.'
+explanation: 'Total: $(1.00\times10^{-8})/(8.85\times10^{-12})=1130$. The cube gets 1/8, or 141, and each of three faces gets 1/3 of that: $1130/24=47.1\ \mathrm{N\,m^2/C}$.'
+```
+
+:::mcf-end

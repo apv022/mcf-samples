@@ -1,0 +1,16 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+- []
+questions:
+  if-trace: prompt
+  if-always: 'n=0; for key=''ynQ7'', if (key==''y'')||''Y'', n=n+1; end, end, assert(n==4)'
+  switch-out: prompt
+  if-array: prompt
+  if-guard: 'v=[]; assert(~(numel(v)>=3&&v(3)>10)); e=0; try, if numel(v)>=3||v(3)>10, end; catch, e=1; end; assert(e==1)'
+  tariff: '= 15*(6.4-2)'
+  nested-if: prompt
+  strcmp-choice: 'e=0; try, ''inch''==''mm''; catch, e=1; end; assert(e==1); assert(~strcmp(''inch'',''mm''))'

@@ -1,0 +1,303 @@
+---
+id: dot-product
+title: "Length, angle and projection"
+estimated_duration: PT65M
+learning_outcomes:
+  - {id: measure, statement: "Compute norms, distances and angles with the dot product in R^n."}
+  - {id: project, statement: "Split a vector into a part along a given direction and a part perpendicular to it."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "The dot product"
+:::
+
+# How much of one vector points along another?
+
+A tow rope pulls a cart with force $(30,40)$ N while the cart can only roll along the direction $(4,3)$. Only part of the pull is useful. To find that part you need lengths and angles, and one simple formula gives both.
+
+## Definition and rules
+
+For $\mathbf u,\mathbf v$ in $\mathbb R^n$ the **dot product** is the number
+
+$$
+\mathbf u\cdot\mathbf v=u_1v_1+u_2v_2+\dots+u_nv_n .
+$$
+
+For example $(1,-2,3)\cdot(4,0,5)=4+0+15=19$. Writing vectors as columns, this is also the matrix product $\mathbf u^{\mathsf T}\mathbf v$. For all vectors and scalars:
+
+- $\mathbf u\cdot\mathbf v=\mathbf v\cdot\mathbf u$
+- $\mathbf u\cdot(\mathbf v+\mathbf w)=\mathbf u\cdot\mathbf v+\mathbf u\cdot\mathbf w$
+- $(c\mathbf u)\cdot\mathbf v=c(\mathbf u\cdot\mathbf v)$
+- $\mathbf v\cdot\mathbf v\ge0$, and $\mathbf v\cdot\mathbf v=0$ only when $\mathbf v=\mathbf 0$.
+
+## Length and distance
+
+The **norm** (length) of $\mathbf v$ is
+
+$$
+\lVert\mathbf v\rVert=\sqrt{\mathbf v\cdot\mathbf v}=\sqrt{v_1^2+\dots+v_n^2},
+$$
+
+which is Pythagoras in $n$ dimensions. The **distance** between $\mathbf u$ and $\mathbf v$ is $\lVert\mathbf u-\mathbf v\rVert$. Scaling gives $\lVert c\mathbf v\rVert=\lvert c\rvert\,\lVert\mathbf v\rVert$.
+
+A **unit vector** has length 1. Dividing a nonzero vector by its norm, called **normalizing**, gives the unit vector in the same direction. For $(4,3)$ it is $\frac15(4,3)=(0.8,0.6)$.
+
+## Angle
+
+Expand the squared length of a difference using the rules:
+
+$$
+\lVert\mathbf u-\mathbf v\rVert^2=(\mathbf u-\mathbf v)\cdot(\mathbf u-\mathbf v)=\lVert\mathbf u\rVert^2-2\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2 .
+$$
+
+The triangle with sides $\mathbf u$, $\mathbf v$ and $\mathbf u-\mathbf v$ also obeys the cosine law, $\lVert\mathbf u-\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2-2\lVert\mathbf u\rVert\lVert\mathbf v\rVert\cos\theta$. Comparing the two,
+
+$$
+\mathbf u\cdot\mathbf v=\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert\cos\theta,\qquad 0\le\theta\le\pi .
+$$
+
+In $\mathbb R^n$ this *defines* the angle. The definition makes sense because of the **Cauchy-Schwarz inequality** $\lvert\mathbf u\cdot\mathbf v\rvert\le\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert$, which keeps the cosine between $-1$ and $1$.
+
+The sign alone is informative: positive means an acute angle, negative means obtuse, and zero means a right angle. Vectors with $\mathbf u\cdot\mathbf v=0$ are **orthogonal**. The zero vector is orthogonal to everything.
+
+## Projection onto a vector
+
+![The vector u is split into a green part along a and a dashed red part that meets a at a right angle](asset:projection)
+
+Let $\mathbf a\neq\mathbf 0$. We want to write $\mathbf u=\mathbf p+\mathbf r$ with $\mathbf p$ parallel to $\mathbf a$ and $\mathbf r$ orthogonal to $\mathbf a$. Put $\mathbf p=t\mathbf a$ and use orthogonality to find $t$:
+
+$$
+0=\mathbf a\cdot(\mathbf u-t\mathbf a)=\mathbf a\cdot\mathbf u-t\,\mathbf a\cdot\mathbf a
+\quad\Longrightarrow\quad t=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}.
+$$
+
+So
+
+$$
+\operatorname{proj}_{\mathbf a}\mathbf u=\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\,\mathbf a,
+\qquad
+\mathbf r=\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u .
+$$
+
+Remember the derivation, not only the formula. Chapter 7 repeats this exact argument with a whole subspace in place of a line, and it gives least squares.
+
+## Example 1: the tow rope
+
+**Problem.** Split $\mathbf F=(30,40)$ N into parts along and across $\mathbf d=(4,3)$.
+
+**Solve.** $\mathbf F\cdot\mathbf d=120+120=240$ and $\mathbf d\cdot\mathbf d=25$, so $t=9.6$ and
+
+$$
+\mathbf p=9.6(4,3)=(38.4,\,28.8),\qquad \mathbf r=(30,40)-(38.4,28.8)=(-8.4,\,11.2).
+$$
+
+**Check.** $\mathbf r\cdot\mathbf d=-33.6+33.6=0$ ✓. The useful force has size $\lVert\mathbf p\rVert=9.6\cdot5=48$ N, less than $\lVert\mathbf F\rVert=50$ N, as it must be.
+
+## Example 2: an angle in $\mathbb R^4$
+
+**Problem.** Find the angle between $\mathbf u=(1,1,1,1)$ and $\mathbf v=(1,1,1,-1)$.
+
+**Solve.** $\mathbf u\cdot\mathbf v=2$ and both norms are $2$. So $\cos\theta=\frac{2}{4}=\frac12$ and $\theta=\frac{\pi}{3}$, or 60°. No picture is needed.
+
+## Example 3: a condition with a parameter
+
+**Problem.** For which $k$ are $(k,2,k)$ and $(k,-3,1)$ orthogonal?
+
+**Solve.** $k^2-6+k=0$, so $(k+3)(k-2)=0$ and $k=-3$ or $k=2$. **Check** $k=2$: $(2,2,2)\cdot(2,-3,1)=4-6+2=0$ ✓. Check $k=-3$: $(-3,2,-3)\cdot(-3,-3,1)=9-6-3=0$ ✓.
+
+## Two short proofs
+
+**Pythagoras in $\mathbb R^n$.** If $\mathbf u\cdot\mathbf v=0$, then $\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2$.
+
+*Proof.* Expand: $(\mathbf u+\mathbf v)\cdot(\mathbf u+\mathbf v)=\lVert\mathbf u\rVert^2+2\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2$, and the middle term is zero. ∎
+
+**Cauchy-Schwarz.** If $\mathbf v=\mathbf0$ both sides are 0. Otherwise split $\mathbf u=\mathbf p+\mathbf r$ with $\mathbf p=\operatorname{proj}_{\mathbf v}\mathbf u$. By Pythagoras $\lVert\mathbf u\rVert^2=\lVert\mathbf p\rVert^2+\lVert\mathbf r\rVert^2\ge\lVert\mathbf p\rVert^2=\dfrac{(\mathbf u\cdot\mathbf v)^2}{\lVert\mathbf v\rVert^2}$. Multiply by $\lVert\mathbf v\rVert^2$ and take square roots. ∎
+
+The **triangle inequality** $\lVert\mathbf u+\mathbf v\rVert\le\lVert\mathbf u\rVert+\lVert\mathbf v\rVert$ follows from Cauchy-Schwarz by squaring.
+
+## Software note
+
+```python
+u = np.array([30, 40.]); d = np.array([4, 3.])
+p = (u @ d) / (d @ d) * d            # projection: [38.4 28.8]
+theta = np.arccos(u @ d / (np.linalg.norm(u) * np.linalg.norm(d)))   # radians
+```
+
+In MATLAB use `dot(u,d)` and `norm(u)`. A computed dot product that should be zero often comes out near $10^{-16}$ because of rounding, so test `abs(u @ r) < 1e-10` instead of `== 0`.
+
+## Common mistakes
+
+- **Dividing by $\lVert\mathbf a\rVert$ instead of $\lVert\mathbf a\rVert^2$** in the projection. The remainder then fails the test $\mathbf r\cdot\mathbf a=0$, so always run it.
+- **Projecting onto the wrong vector.** $\operatorname{proj}_{\mathbf a}\mathbf u$ is a multiple of $\mathbf a$, the vector in the subscript.
+- **Cancelling a vector.** From $\mathbf a\cdot\mathbf u=\mathbf a\cdot\mathbf v$ you can't conclude $\mathbf u=\mathbf v$. It only says $\mathbf a\perp(\mathbf u-\mathbf v)$.
+
+## Recap
+
+- $\mathbf u\cdot\mathbf v=\sum u_iv_i=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\cos\theta$, and $\lVert\mathbf v\rVert=\sqrt{\mathbf v\cdot\mathbf v}$.
+- Orthogonal means dot product zero.
+- $\operatorname{proj}_{\mathbf a}\mathbf u=\dfrac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\mathbf a$, and the remainder is orthogonal to $\mathbf a$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the distance between $(3,0,-1,2)$ and $(1,4,1,1)$.'
+answer: 5
+tolerance: 0.01
+hint: "Subtract, then take the norm."
+explanation: 'The difference is $(2,-4,-2,1)$, with squares $4+16+4+1=25$. The distance is $\sqrt{25}=5$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which unit vector points in the direction **opposite** to $(2,-1,2)$?'
+options:
+  - {id: a, text: '$(-2,1,-2)$', feedback: 'The direction is right but the length is 3.'}
+  - {id: b, text: '$\left(-\frac23,\frac13,-\frac23\right)$', feedback: 'Right: opposite direction, length 1.'}
+  - {id: c, text: '$\left(-\frac25,\frac15,-\frac25\right)$', feedback: 'You divided by $2+1+2=5$. The norm is $\sqrt{4+1+4}=3$.'}
+  - {id: d, text: '$\left(\frac23,-\frac13,\frac23\right)$', feedback: 'This points the same way, not opposite.'}
+answer: b
+hint: "Divide by the norm and flip the sign."
+explanation: '$\lVert(2,-1,2)\rVert=\sqrt9=3$. The opposite unit vector is $-\frac13(2,-1,2)=(-\frac23,\frac13,-\frac23)$, whose squares add to $\frac{4+1+4}{9}=1$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the angle between $(1,0,1)$ and $(0,1,1)$ in degrees.'
+answer: 60
+unit: "°"
+tolerance: 0.5
+hint: "Compute $\\cos\\theta$ first."
+explanation: 'The dot product is $1$ and both norms are $\sqrt2$, so $\cos\theta=\frac{1}{2}$ and $\theta=60$ degrees.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Let $\mathbf u=(4,1,-3)$ and $\mathbf a=(1,2,2)$. In $\operatorname{proj}_{\mathbf a}\mathbf u=t\,\mathbf a$, what is $t$?'
+answer: 0
+tolerance: 0.001
+hint: "$t$ is a ratio of two dot products."
+explanation: |-
+  $\mathbf u\cdot\mathbf a=4+2-6=0$, so $t=\frac{0}{9}=0$. The vectors are orthogonal, so $\mathbf u$ has no part along $\mathbf a$ and the projection is the zero vector.
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Find the length of the component of $\mathbf u=(5,2,1)$ that is **orthogonal** to $\mathbf a=(1,1,0)$. Give 3 significant figures.'
+answer: 2.35
+tolerance: 0.01
+hint: "Subtract the projection, then take the norm."
+explanation: |-
+  $t=\frac{7}{2}$, so $\mathbf p=(3.5,3.5,0)$ and $\mathbf r=(1.5,-1.5,1)$. Test: $\mathbf r\cdot\mathbf a=0$. Then $\lVert\mathbf r\rVert=\sqrt{2.25+2.25+1}=\sqrt{5.5}\approx2.35$. Pythagoras agrees: $\lVert\mathbf u\rVert^2-\lVert\mathbf p\rVert^2=30-24.5=5.5$.
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Suppose $\lVert\mathbf u\rVert=3$, $\lVert\mathbf v\rVert=4$ and $\mathbf u\cdot\mathbf v=-2$. Find $\lVert2\mathbf u+\mathbf v\rVert^2$.'
+answer: 44
+tolerance: 0.01
+hint: "Expand $(2\\mathbf u+\\mathbf v)\\cdot(2\\mathbf u+\\mathbf v)$."
+explanation: '$4\lVert\mathbf u\rVert^2+4\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2=36-8+16=44$. You never need the components.'
+```
+
+```mcf-question
+id: p7
+type: ordering
+prompt: |-
+  Order the steps of a proof that if $\lVert\mathbf u+\mathbf v\rVert=\lVert\mathbf u-\mathbf v\rVert$ then $\mathbf u\perp\mathbf v$.
+items:
+  - {id: conclude, text: 'So $4\,\mathbf u\cdot\mathbf v=0$, hence $\mathbf u\cdot\mathbf v=0$ and the vectors are orthogonal.'}
+  - {id: square, text: 'Both norms are nonnegative, so $\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u-\mathbf v\rVert^2$.'}
+  - {id: cancel, text: 'Cancel $\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2$ from both sides to get $2\,\mathbf u\cdot\mathbf v=-2\,\mathbf u\cdot\mathbf v$.'}
+  - {id: expand, text: 'Expand: $\lVert\mathbf u\rVert^2+2\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2=\lVert\mathbf u\rVert^2-2\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2$.'}
+  - {id: assume, text: 'Assume $\lVert\mathbf u+\mathbf v\rVert=\lVert\mathbf u-\mathbf v\rVert$.'}
+answer: [assume, square, expand, cancel, conclude]
+scoring: partial
+hint: "Norms are awkward; squared norms expand."
+explanation: |-
+  Start from the assumption, square to remove the roots, expand with the dot product rules, cancel, conclude. Geometrically: a parallelogram whose diagonals are equal is a rectangle.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the **positive** value of $k$ for which $(k,3,1)$ and $(k,-4,k)$ are orthogonal.'
+answer: 3
+tolerance: 0.001
+hint: "You get a quadratic in $k$."
+explanation: '$k^2-12+k=0$ gives $(k-3)(k+4)=0$, so the positive value is $k=3$. Check: $(3,3,1)\cdot(3,-4,3)=9-12+3=0$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'What is $\operatorname{proj}_{\mathbf a}\mathbf u$ for $\mathbf u=(3,1,2)$ and $\mathbf a=(2,-2,1)$?'
+options:
+  - {id: a, text: '$\left(\frac43,-\frac43,\frac23\right)$', feedback: 'Right: $t=\frac69$.'}
+  - {id: b, text: '$(4,-4,2)$', feedback: 'You divided by $\lVert\mathbf a\rVert=3$. Divide by $\mathbf a\cdot\mathbf a=9$.'}
+  - {id: c, text: '$\left(\frac97,\frac37,\frac67\right)$', feedback: 'This is a multiple of $\mathbf u$: you projected $\mathbf a$ onto $\mathbf u$.'}
+  - {id: d, text: '$\left(\frac53,\frac73,\frac43\right)$', feedback: 'This is the remainder $\mathbf u-\operatorname{proj}_{\mathbf a}\mathbf u$.'}
+answer: a
+hint: "The answer must be a multiple of $\\mathbf a$."
+explanation: '$\mathbf u\cdot\mathbf a=6-2+2=6$ and $\mathbf a\cdot\mathbf a=9$, so the projection is $\frac23(2,-2,1)=(\frac43,-\frac43,\frac23)$. The remainder $(\frac53,\frac73,\frac43)$ dotted with $\mathbf a$ is $\frac{10-14+4}{3}=0$.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'If $\mathbf a\neq\mathbf0$ and $\mathbf a\cdot\mathbf u=\mathbf a\cdot\mathbf v$, then $\mathbf u=\mathbf v$.'
+answer: false
+hint: "Move everything to one side."
+explanation: 'False. The equation says $\mathbf a\cdot(\mathbf u-\mathbf v)=0$, which only makes $\mathbf u-\mathbf v$ orthogonal to $\mathbf a$. Counterexample: $\mathbf a=(1,0)$, $\mathbf u=(2,0)$, $\mathbf v=(2,5)$. Both dot products are 2.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'If $\mathbf u$ and $\mathbf v$ are unit vectors at an angle of 60 degrees, what is $\lVert\mathbf u-3\mathbf v\rVert$? Give 3 significant figures.'
+answer: 2.65
+tolerance: 0.01
+hint: "Square it and expand."
+explanation: '$\lVert\mathbf u-3\mathbf v\rVert^2=1-6\cdot\frac12+9=7$, so the norm is $\sqrt7\approx2.65$.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A 200 N force acts along $(3,4)$ on a block that can only move along $(1,0)$. How large is the component of the force in the direction of motion?'
+answer: 120
+unit: N
+tolerance: 1
+hint: "Turn the direction into a unit vector before you scale it to 200 N."
+explanation: 'The force is $200\cdot\frac15(3,4)=(120,160)$ N. Its projection on $(1,0)$ is $(120,0)$, of size 120 N. Equivalently $200\cos\theta$ with $\cos\theta=\frac35$.'
+```
+
+:::mcf-end

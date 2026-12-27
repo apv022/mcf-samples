@@ -1,0 +1,325 @@
+---
+id: standards-review
+title: 'Chapter review: standards'
+description: 'Fourteen mixed problems on validity, soundness, strength, cogency, conditions and argument forms.'
+estimated_duration: PT65M
+---
+
+:::mcf-activity
+type: practice
+id: standards-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  "No plastic conducts electricity well. This casing conducts electricity well. So this casing isn't plastic." Suppose the casing is in fact made of a special conducting plastic. How should the argument be described?
+options:
+  - id: a
+    text: 'Valid, with a false premise'
+    feedback: 'Right: the special plastic makes the first premise false.'
+  - id: b
+    text: 'Strong but not cogent'
+    feedback: 'It is offered as a guarantee, and it does guarantee.'
+  - id: c
+    text: 'Invalid, because its conclusion is false'
+    feedback: 'A false conclusion doesn''t show invalidity. It shows that the argument is invalid *or* that a premise is false.'
+  - id: d
+    text: 'Sound, because it is valid'
+    feedback: 'Soundness also needs true premises.'
+answer: a
+hint: 'Try to keep both premises true and make the conclusion false.'
+explanation: |-
+  If no plastic conducts well and this conducts well, it can't be plastic: valid. Since the casing *is* plastic and conducts, the first premise is false. A valid argument with a false conclusion must have a false premise, and here it is.
+```
+
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'Which story is a counterexample to: "Everyone on the team can swim. Priya can swim. So Priya is on the team"?'
+options:
+  - id: a
+    text: 'Priya is on the team and can swim.'
+    feedback: 'The conclusion is true in this story.'
+  - id: b
+    text: 'Priya can''t swim.'
+    feedback: 'Makes a premise false.'
+  - id: c
+    text: 'Everyone on the team can swim, and Priya swims well but plays for no team.'
+    feedback: 'Right.'
+  - id: d
+    text: 'One person on the team can''t swim.'
+    feedback: 'Makes a premise false.'
+answer: c
+hint: 'Both premises must stay true.'
+explanation: 'The first story keeps both premises and makes the conclusion false. The form is *All A are B; x is B; so x is A*.'
+```
+
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: |-
+  An astronomer says: "In every one of the 900 nights we've recorded, the star dimmed every 5.4 days. So it will dim about 5.4 days after the last dimming." What is the best description?
+options:
+  - id: a
+    text: 'Valid and sound'
+    feedback: 'A sudden change in the star is possible, so there is no guarantee.'
+  - id: b
+    text: 'Invalid and therefore weak'
+    feedback: '"Invalid" doesn''t imply "weak".'
+  - id: c
+    text: 'Invalid and strong'
+    feedback: 'Right.'
+  - id: d
+    text: 'Valid but unsound'
+    feedback: 'Not valid.'
+answer: c
+hint: 'Is the conclusion guaranteed? Is it probable?'
+explanation: 'It is possible that the pattern breaks, so the argument isn''t valid. But a long unbroken record makes the next dimming very probable, so it is strong.'
+```
+
+```mcf-question
+id: r4
+type: matching
+prompt: 'Match each sentence with the conditional that says the same. Let M: the motor runs; B: the battery is charged.'
+premises:
+  - id: p1
+    text: 'The motor runs if the battery is charged.'
+  - id: p2
+    text: 'The motor runs only if the battery is charged.'
+  - id: p3
+    text: 'The motor runs unless the battery is charged.'
+  - id: p4
+    text: 'The motor doesn''t run if the battery is charged.'
+responses:
+  - id: r1
+    text: 'If not B then M.'
+  - id: r2
+    text: 'If B then M.'
+  - id: r3
+    text: 'If B then not M.'
+  - id: r4
+    text: 'If M then B.'
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: '"Only if" introduces the consequent. "Unless" means "if not".'
+explanation: |-
+  "If" introduces the antecedent: *if B then M*. "Only if" introduces a requirement: *if M then B*. "Unless B" is "if not B": *if not B then M* (an odd motor). In the last, "if" introduces B, and what follows is that the motor doesn't run.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: 'A condition X is necessary for Y, and Y is necessary for Z. What follows?'
+options:
+  - id: a
+    text: 'X is sufficient for Z.'
+    feedback: 'The direction is wrong.'
+  - id: b
+    text: 'X is necessary for Z.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Nothing follows.'
+    feedback: 'The two conditionals chain together.'
+  - id: d
+    text: 'Z is necessary for X.'
+    feedback: 'Reversed.'
+answer: b
+hint: 'Write each as "if..., then...".'
+explanation: |-
+  X necessary for Y: *if Y then X*. Y necessary for Z: *if Z then Y*. Chain: *if Z then X*, so X is necessary for Z. (Equivalently, Z is sufficient for X.)
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: |-
+  "If the experiment had worked, the solution would have turned blue. It turned blue. So the experiment worked." A classmate says the conclusion must therefore be false. Who is right?
+options:
+  - id: a
+    text: 'Both.'
+    feedback: 'They contradict each other.'
+  - id: b
+    text: 'The classmate: invalid arguments have false conclusions.'
+    feedback: 'They may have true ones.'
+  - id: c
+    text: 'Neither: the argument is invalid, and that leaves it open whether the experiment worked.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The arguer: the conclusion follows.'
+    feedback: 'It affirms the consequent. Blue dye would do it too.'
+answer: c
+hint: 'Two mistakes are on show.'
+explanation: |-
+  The arguer takes a match with the prediction as proof. The classmate takes the failure of a proof as a disproof. What the blue colour does is give *some* support, and how much depends on what else could turn the solution blue.
+```
+
+```mcf-question
+id: r7
+type: multiple_select
+prompt: 'Which changes could turn a **strong** inductive argument into a **weak** one? Choose all that apply.'
+options:
+  - id: a
+    text: 'Adding a true premise about a special feature of the case in question'
+  - id: b
+    text: 'Replacing the conclusion by a more cautious one'
+  - id: c
+    text: 'Learning that the conclusion is one that you dislike'
+  - id: d
+    text: 'Making the conclusion much more specific'
+answer: [a, d]
+scoring: partial
+hint: 'Think of the Welsh village, and of "probably 80%" against "exactly 80.3%".'
+explanation: |-
+  New facts can defeat inductive support. A more specific conclusion claims more, and the same evidence supports it less. A more cautious conclusion is *easier* to support, and your feelings about it change nothing.
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: |-
+  "If the parcel had been delivered, there'd be a card in the mailbox or a box on the step. There's no card and no box. So it hasn't been delivered." Which description is right?
+options:
+  - id: a
+    text: 'Denying the antecedent, invalid'
+    feedback: 'The antecedent is about delivery. The premise is about the card and the box.'
+  - id: b
+    text: 'Disjunctive syllogism, valid'
+    feedback: 'The "or" sits inside a conditional, and neither side is being ruled in.'
+  - id: c
+    text: 'Modus tollens, valid: "no card and no box" denies the whole consequent.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Invalid, because only one of the two would be needed'
+    feedback: 'Exactly so, and *both* are missing.'
+answer: c
+hint: 'What does it take to deny "a card or a box"?'
+explanation: |-
+  P: delivered. Q: card or box. To deny an "or" you must deny both sides, and the premise does so: no card *and* no box. So we have not-Q, and not-P follows. If only the card were missing, the argument would be invalid.
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: '"You''ll get the discount if you''re a student or over 65. Marta got the discount. So she''s a student or over 65." What is the problem?'
+options:
+  - id: a
+    text: 'No problem: it is modus ponens.'
+    feedback: 'Modus ponens would start from Marta''s being a student or over 65.'
+  - id: b
+    text: 'Marta can''t be both.'
+    feedback: 'It doesn''t matter: "or" is inclusive, and the argument doesn''t say.'
+  - id: c
+    text: 'It denies the antecedent.'
+    feedback: 'The second premise says that Marta got the discount, which is the consequent.'
+  - id: d
+    text: 'It affirms the consequent: there may be other ways to get the discount.'
+    feedback: 'Right.'
+answer: d
+hint: 'Rewrite the first premise with "if" at the front.'
+explanation: |-
+  *If (student or over 65) then discount. Discount. So (student or over 65).* Perhaps staff or volunteers get it too. With "only if", the argument would be valid.
+```
+
+```mcf-question
+id: r10
+type: true_false
+prompt: 'True or false: if the premises of an argument contradict each other, the argument is valid.'
+answer: true
+hint: 'Can all the premises be true together?'
+explanation: |-
+  True, odd as it seems. Validity rules out *all premises true and conclusion false*. If the premises contradict each other, they can never all be true, so that combination can't happen. Such an argument can never be **sound**, though, so it never gives you a reason to accept its conclusion.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: '"Whenever the river is above 4 metres, the lower trail floods. The lower trail isn''t flooded." What follows validly?'
+options:
+  - id: a
+    text: 'The river is below 3 metres.'
+    feedback: 'Too specific. It could be at 3.9.'
+  - id: b
+    text: 'The lower trail never floods.'
+    feedback: 'It isn''t flooded now. "Never" isn''t supported.'
+  - id: c
+    text: 'The river is not above 4 metres.'
+    feedback: 'Right: modus tollens.'
+  - id: d
+    text: 'Nothing follows.'
+    feedback: 'The contrapositive applies.'
+answer: c
+hint: '"Whenever P, Q" is "if P then Q".'
+explanation: 'If the river is above 4 m then the trail floods. It isn''t flooded. So the river isn''t above 4 m. It may be exactly 4 m or anything lower.'
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  An instructor says, "Attending every class isn't sufficient for an A, and it isn't necessary either." Which pair of students shows that the instructor is right on both counts?
+options:
+  - id: a
+    text: 'Lee missed two classes and got a B; Sam missed two and got an A.'
+    feedback: 'Shows only that it isn''t necessary.'
+  - id: b
+    text: 'Lee attended every class and got an A; Sam missed two and got a B.'
+    feedback: 'This fits "sufficient and necessary" just as well.'
+  - id: c
+    text: 'Lee attended every class and got a B; Sam missed two and got a C.'
+    feedback: 'Shows only that it isn''t sufficient.'
+  - id: d
+    text: 'Lee attended every class and got a B; Sam missed two classes and got an A.'
+    feedback: 'Right.'
+answer: d
+hint: 'You need one exception for each claim.'
+explanation: |-
+  *Not sufficient* needs someone who meets the condition and lacks the result: Lee, full attendance, B. *Not necessary* needs someone who has the result and doesn't meet the condition: Sam, two absences, A.
+```
+
+```mcf-question
+id: r13
+type: multiple_choice
+prompt: |-
+  "Either the suspect took the early train or she is lying. We've now checked: she isn't lying. So she took the early train." A detective notes that she might have come by car. Which part of the argument does this attack?
+options:
+  - id: a
+    text: 'The conclusion only, without touching any premise'
+    feedback: 'If the argument is valid and the conclusion is false, a premise must be false.'
+  - id: b
+    text: 'The first premise: the two options may not be the only ones.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The validity of the argument'
+    feedback: 'The form is disjunctive syllogism, which is valid.'
+  - id: d
+    text: 'The second premise'
+    feedback: 'The car doesn''t bear on whether she is lying unless we know what she said.'
+answer: b
+hint: 'The form is fine. What does an "either... or" premise claim?'
+explanation: |-
+  "P or Q" claims that at least one of the two holds. If she came by car and told no lies, both are false, so the premise is false. This is the usual weak point in arguments by elimination.
+```
+
+```mcf-question
+id: r14
+type: numeric
+prompt: |-
+  Consider: (i) If P then Q. (ii) If Q then R. (iii) Not R. How many of these four claims follow validly from (i), (ii) and (iii) together: "not Q", "not P", "P or not R", "if R then P"?
+answer: 4
+tolerance:
+  absolute: 0
+hint: 'Work back from (iii). Then remember that "or" needs one true side and that "if" is false in only one case.'
+explanation: |-
+  From (ii) and (iii), *not Q*. From (i) and not-Q, *not P*. "P or not R" is true because "not R" is true. "If R then P" is false only when R is true and P is false, and R isn't true, so it holds. All **4** follow.
+```
+
+:::mcf-end

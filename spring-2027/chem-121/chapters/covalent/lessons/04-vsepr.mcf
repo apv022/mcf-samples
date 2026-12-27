@@ -1,0 +1,407 @@
+---
+id: vsepr
+title: "\"Molecular shape: VSEPR\""
+estimated_duration: PT60M
+learning_outcomes:
+  - id: vsepr
+    statement: "Predict electron and molecular geometry and bond angles from a Lewis structure."
+completion:
+  all:
+    - activity: vsepr-notes
+      requirement: viewed
+    - activity: vsepr-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: vsepr-notes
+title: "From flat drawing to shape"
+:::
+
+# From flat drawing to shape
+
+CO₂ and SO₂ have similar formulas. One is straight, the other bent, and because of this difference one dissolves far better in water. The Lewis structure shows no angle, yet it contains the information you need.
+
+## The model
+
+**VSEPR** (valence-shell electron-pair repulsion): regions of high electron density around an atom get as far away from each other as possible.
+
+1. Draw the Lewis structure.
+2. Count the **electron domains** around the central atom. A single, double or triple bond counts as *one*, a lone pair as one. The total is the **steric number** (SN).
+3. SN gives the **electron geometry**.
+4. Look only at the atoms: this is the **molecular geometry**.
+
+| SN | Electron geometry | Ideal angles |
+|---|---|---|
+| 2 | linear | 180° |
+| 3 | trigonal planar | 120° |
+| 4 | tetrahedral | 109.5° |
+| 5 | trigonal bipyramidal | 90°, 120°, 180° |
+| 6 | octahedral | 90°, 180° |
+
+![Shapes by steric number. 2: linear. 3: trigonal planar, bent. 4: tetrahedral, trigonal pyramidal, bent. 5: trigonal bipyramidal, seesaw, T-shaped, linear. 6: octahedral, square pyramidal, square planar](asset:vsepr-shapes)
+
+Why 109.5° and not 90° for four? On paper, a cross with 90° looks like the best solution. In space the corners of a tetrahedron are farther apart.
+
+## Lone pairs press harder
+
+A lone pair is attracted by only one nucleus, so it spreads out near the central atom and repels more strongly than a bonding pair:
+
+$$
+\text{lone–lone} > \text{lone–bond} > \text{bond–bond}
+$$
+
+So angles shrink: CH₄ 109.5°, NH₃ 107°, H₂O 104.5°. Multiple bonds also need more room than single ones: in $\text{H}_2\text{CO}$ the H–C–H angle is 116°, below 120°.
+
+**Where do lone pairs go at SN 5?** The five positions are not equal. An *equatorial* place (in the triangle) has two neighbours at 90°, an *axial* one has three. Lone pairs therefore choose **equatorial** places. This gives seesaw, T-shape and linear in turn.
+
+**At SN 6** all places are equal. The first lone pair goes anywhere, and the second goes *opposite* to it: square planar.
+
+## Larger molecules
+
+Apply the model to each central atom separately. In $\text{CH}_3\text{COOH}$ the first carbon is tetrahedral, the second trigonal planar, and the oxygen of the OH group bent.
+
+## Worked example 1: three with the same formula type
+
+*Predict the shape of $\text{BF}_3$, $\text{NF}_3$ and $\text{ClF}_3$.*
+
+- $\text{BF}_3$: 24 electrons. B has 3 bonds, no lone pair. SN 3, **trigonal planar**, 120°.
+- $\text{NF}_3$: 26 electrons. N has 3 bonds, 1 lone pair. SN 4, **trigonal pyramidal**, below 109.5° (102°).
+- $\text{ClF}_3$: 28 electrons. Cl has 3 bonds, 2 lone pairs. SN 5, both lone pairs equatorial, **T-shaped**, angles slightly below 90° (87.5°).
+
+Two more electrons each time change the shape completely. A formula like $\text{AX}_3$ tells you nothing before you have counted electrons.
+
+## Worked example 2: an ion with an expanded octet
+
+*Predict the shape of $\text{ICl}_4^-$ and of $\text{I}_3^-$.*
+
+$\text{ICl}_4^-$: $7+28+1 = 36$ electrons. Four bonds (8) and 12 lone pairs on Cl (24) leave 4: two lone pairs on I. SN 6, lone pairs opposite: **square planar**, 90°.
+
+$\text{I}_3^-$: $21+1 = 22$ electrons. Two bonds (4), six lone pairs outside (12), 6 left: three lone pairs on the central I. SN 5, all three equatorial: **linear**, 180°.
+
+**Check.** $\text{XeF}_4$ and $\text{XeF}_2$ are isoelectronic with these and have the same shapes.
+
+## Common mistakes
+
+- Giving the electron geometry when the molecular one is asked. Water is bent, not tetrahedral.
+- Counting a double bond as two domains.
+- Leaving lone pairs out because the formula "looks flat".
+- Placing lone pairs axially at SN 5.
+
+## Recap
+
+Lewis → SN → electron geometry → remove lone pairs from the name → adjust angles (lone pairs squeeze).
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: vsepr-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: multiple_choice
+prompt: |-
+  What is the molecular geometry of $\text{PCl}_3$?
+options:
+  - id: a
+    text: |-
+      T-shaped
+    feedback: |-
+      That needs two lone pairs and SN 5.
+  - id: b
+    text: |-
+      trigonal planar
+    feedback: |-
+      This ignores the lone pair.
+  - id: c
+    text: |-
+      tetrahedral
+    feedback: |-
+      That is the electron geometry.
+  - id: d
+    text: |-
+      trigonal pyramidal
+    feedback: |-
+      Three bonds and one lone pair, SN 4.
+answer: d
+hint: |-
+  26 valence electrons.
+explanation: |-
+  Three bonds and complete chlorines use 24 electrons. The last 2 form a lone pair on P. SN 4.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  What is the steric number of sulfur in $\text{SF}_4$?
+answer: 5
+tolerance:
+  absolute: 0
+hint: |-
+  Bonds plus lone pairs.
+explanation: |-
+  34 electrons − 32 = 2: one lone pair. Four bonds and one lone pair give 5, a seesaw.
+```
+
+```mcf-question
+id: a3
+type: matching
+prompt: |-
+  Match each species with its molecular shape.
+premises:
+  - id: p1
+    text: |-
+      $\text{CO}_2$
+  - id: p2
+    text: |-
+      $\text{NO}_2^-$
+  - id: p3
+    text: |-
+      $\text{NH}_4^+$
+  - id: p4
+    text: |-
+      $\text{SO}_3$
+  - id: p5
+    text: |-
+      $\text{H}_3\text{O}^+$
+responses:
+  - id: r1
+    text: |-
+      trigonal planar
+  - id: r2
+    text: |-
+      linear
+  - id: r3
+    text: |-
+      bent
+  - id: r4
+    text: |-
+      tetrahedral
+  - id: r5
+    text: |-
+      trigonal pyramidal
+answer:
+  p1: r2
+  p2: r3
+  p3: r4
+  p4: r1
+  p5: r5
+scoring: partial
+reuse_responses: false
+hint: |-
+  Count the lone pairs on each central atom.
+explanation: |-
+  CO₂: SN 2. Nitrite: SN 3 with one lone pair. Ammonium: SN 4, none. SO₃: SN 3, none. $\text{H}_3\text{O}^+$: SN 4 with one lone pair, like NH₃.
+```
+
+```mcf-question
+id: a4
+type: ordering
+prompt: |-
+  Order the bond angles at the central atom from smallest to largest.
+items:
+  - id: s1
+    text: |-
+      O–C–O in carbon dioxide
+  - id: s2
+    text: |-
+      H–C–H in methane
+  - id: s3
+    text: |-
+      F–B–F in $\text{BF}_3$
+  - id: s4
+    text: |-
+      H–O–H in water
+  - id: s5
+    text: |-
+      H–N–H in ammonia
+  - id: s6
+    text: |-
+      F–S–F between neighbours in $\text{SF}_6$
+answer: [s6, s4, s5, s2, s3, s1]
+scoring: partial
+hint: |-
+  90, then the tetrahedral family with lone pairs, then 120 and 180.
+explanation: |-
+  90°, 104.5°, 107°, 109.5°, 120°, 180°.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Why is $\text{XeF}_2$ linear although xenon has five electron domains?
+options:
+  - id: a
+    text: |-
+      The two lone pairs lie opposite each other
+    feedback: |-
+      Xenon has three lone pairs here.
+  - id: b
+    text: |-
+      The three lone pairs take the equatorial positions, leaving the two F axial
+    feedback: |-
+      180° apart.
+  - id: c
+    text: |-
+      Xenon does not form real bonds
+    feedback: |-
+      It does.
+  - id: d
+    text: |-
+      Two atoms attached to a central atom are always in line
+    feedback: |-
+      Water and SO₂ are bent.
+answer: b
+hint: |-
+  Where do lone pairs go at SN 5?
+explanation: |-
+  22 electrons: two bonds, three lone pairs on Xe. Equatorial places have fewer neighbours at 90°.
+```
+
+```mcf-question
+id: a6
+type: numeric
+prompt: |-
+  What is the ideal F–Br–F angle between neighbouring fluorines in $\text{BrF}_5$, before distortion by the lone pair, in degrees?
+answer: 90
+unit: "°"
+tolerance:
+  absolute: 0.1
+hint: |-
+  Six domains.
+explanation: |-
+  Five bonds and one lone pair: SN 6, octahedral arrangement, 90°. The lone pair makes the real angle slightly smaller (about 85°).
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: vsepr-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  What is the shape of $\text{XeF}_4$?
+options:
+  - id: a
+    text: |-
+      square pyramidal
+    feedback: |-
+      That is SN 6 with one lone pair.
+  - id: b
+    text: |-
+      tetrahedral
+    feedback: |-
+      Xenon has two lone pairs besides the four bonds.
+  - id: c
+    text: |-
+      square planar
+    feedback: |-
+      Two lone pairs opposite each other.
+  - id: d
+    text: |-
+      seesaw
+    feedback: |-
+      That is SN 5 with one lone pair.
+answer: c
+hint: |-
+  36 electrons.
+explanation: |-
+  Four bonds, two lone pairs: SN 6 with the lone pairs at 180°.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  How many lone pairs are on the central atom of the sulfite ion, $\text{SO}_3^{2-}$?
+answer: 1
+tolerance:
+  absolute: 0
+hint: |-
+  Do not forget the two extra electrons.
+explanation: |-
+  26 electrons − 24 = 2: 1 lone pair. The ion is trigonal pyramidal, while $\text{SO}_3$ with 24 electrons is planar.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  In methanol, $\text{CH}_3\text{OH}$, what are the approximate angles H–C–H and C–O–H?
+options:
+  - id: a
+    text: |-
+      120° and 120°
+    feedback: |-
+      No centre has SN 3.
+  - id: b
+    text: |-
+      90° and 180°
+    feedback: |-
+      No centre has these geometries.
+  - id: c
+    text: |-
+      109.5° and 180°
+    feedback: |-
+      Oxygen has two lone pairs, so the group is bent.
+  - id: d
+    text: |-
+      about 109.5° and slightly less than 109.5°
+    feedback: |-
+      Both centres have SN 4, O with two lone pairs.
+answer: d
+hint: |-
+  Steric number of C, then of O.
+explanation: |-
+  Carbon: four bonds. Oxygen: two bonds and two lone pairs, close to water (measured 108.5°).
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Which change makes the bond angle at the central atom *larger*?
+options:
+  - id: a
+    text: |-
+      $\text{CO}_2+\text{O}^{2-}\rightarrow\text{CO}_3^{2-}$
+    feedback: |-
+      180° → 120°.
+  - id: b
+    text: |-
+      $\text{NH}_3+\text{H}^+\rightarrow\text{NH}_4^+$
+    feedback: |-
+      The lone pair becomes a bond: 107° → 109.5°.
+  - id: c
+    text: |-
+      $\text{SO}_3+2e^-\rightarrow\text{SO}_3^{2-}$
+    feedback: |-
+      120° → about 106°.
+  - id: d
+    text: |-
+      $\text{BF}_3+\text{F}^-\rightarrow\text{BF}_4^-$
+    feedback: |-
+      120° → 109.5°.
+answer: b
+hint: |-
+  What happens to the lone pair or the steric number?
+explanation: |-
+  Only in the first case does a strongly repelling lone pair become a weaker repelling bond. In the others the steric number rises.
+```
+
+:::mcf-end

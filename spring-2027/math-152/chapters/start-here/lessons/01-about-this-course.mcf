@@ -1,0 +1,68 @@
+---
+id: about-this-course
+title: "What this course covers and how to use it"
+description: "Scope with sources, the thread that ties the topics together, and a plan for working through them."
+estimated_duration: PT20M
+completion:
+  all:
+    - activity: about-notes
+      requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: about-notes
+title: "Scope, sources and plan"
+:::
+
+## The one idea behind the whole course
+
+First-term calculus breaks a changing quantity into instantaneous rates. This course goes the other way. It rebuilds a total from many small pieces:
+
+- a distance from a speed that keeps changing,
+- a volume from thin slices,
+- the work done emptying a tank from thin layers of water,
+- the value of $\sin 0.1$ from a sum of simple powers.
+
+Every topic is a version of the same three moves: **cut** the total into small pieces, **approximate** each piece by something easy, and **pass to the limit** so the approximation becomes exact. When a problem looks unfamiliar, ask "what is one small piece worth?" That question gets you further than memorizing formulas.
+
+## What this course covers and how we know
+
+This is independent study material. It isn't produced or endorsed by SFU, and your section's own syllabus always wins.
+
+**Confirmed by the SFU calendar** (MATH 152, Spring 2027 entry, linked in the Sources lesson). The official description names these topics:
+
+| Named in the calendar | Where it is here |
+|---|---|
+| Riemann sums; the Fundamental Theorem; definite and indefinite integrals | The definite integral |
+| Applications of integration | Areas, volumes and work; Further applications |
+| Integration techniques | Integration techniques |
+| Approximate integration; improper integrals | Approximate and improper integrals |
+| First-order separable differential equations; growth models | Differential equations |
+| Sequences and series; series tests | Sequences and series |
+| Power series; their convergence and applications | Power series |
+
+The calendar also states that the course is 3 units and that the prerequisite is MATH 150 or 151 with at least a C-, or MATH 154 or 157 with at least a B.
+
+**Supported by public lecture lists from past SFU sections** (the Fall 2022, Spring 2024 and Fall 2025 sections linked in Sources). At least one of those lists also names area between curves, volumes by slicing, average value, trigonometric integrals and substitution, partial fractions, arc length, surface area, centres of mass, parametric curves, the individual convergence tests, and applications of Taylor polynomials.
+
+**Inferred from typical second-term calculus courses.** We didn't find these in the recent SFU lists, and your section may skip some of them: cylindrical shells, work, hydrostatic force, probability densities, polar coordinates, direction fields and Euler's method, mixing problems, the logistic equation, and the root test. Lessons that are mostly inferred say so in their first lines. Shells, work, mixing and logistic growth are worth doing anyway: they are the best practice there is for building an integral or an equation from words.
+
+We state no exam dates, weights, calculator rules or formula-sheet policies, because those come only from your instructor.
+
+## Order of topics
+
+The chapters follow the order of the calendar description. Past SFU sections have sometimes left differential equations until after series. That chapter only needs integration, so you can move it to match your lectures. Two dependencies are strict: *Integration techniques* comes before *Approximate and improper integrals*, and both come before *Sequences and series*, because the integral test is an improper integral.
+
+## How to work through a lesson
+
+1. **Read with a pencil.** At each worked example, stop after the statement and write down your own setup before you read on. Nearly all lost marks in application problems come from the setup, not from the integration.
+2. **Do the practice set.** Use the hint only after you have written something. The explanation is a full solution, so compare it line by line with yours.
+3. **Take the check without notes.** A score under 70 % means the idea hasn't settled yet. Redo the worked examples, not just the questions you missed.
+4. **Do the chapter review a few days later.** It mixes the topics, so you have to choose the method yourself. That choice is what exams test.
+
+## How numerical answers are marked
+
+Numeric questions say how to round. Work with at least four significant figures and round at the end. Angles are always in radians, since the derivative formulas for sine and cosine are only true in radians. Take $g=9.8\ \text{m/s}^2$ and water density $\rho=1000\ \text{kg/m}^3$ unless a question says otherwise.
+
+:::mcf-end

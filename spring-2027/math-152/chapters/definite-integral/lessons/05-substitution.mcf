@@ -1,0 +1,265 @@
+---
+id: substitution
+title: "The substitution rule"
+description: "Run the chain rule backwards, in indefinite and definite integrals."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: choose-u
+    statement: "Choose a substitution, convert the whole integral including the limits, and verify by differentiation."
+completion:
+  all:
+    - activity: substitution-notes
+      requirement: viewed
+    - activity: substitution-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: substitution-notes
+title: "The chain rule in reverse"
+:::
+
+## Spot the pattern
+
+Differentiate $\sin(x^3)$: the chain rule gives $3x^2\cos(x^3)$. So
+$$\int3x^2\cos(x^3)\,dx=\sin(x^3)+C .$$
+The integrand contains an inner function, $x^3$, *and* its derivative, $3x^2$. The substitution rule is a bookkeeping method that lets you see this pattern even when constants are out of place.
+
+**Substitution rule.** If $u=g(x)$ is differentiable and $f$ is continuous on the range of $g$, then
+$$\int f(g(x))\,g'(x)\,dx=\int f(u)\,du,\qquad du=g'(x)\,dx .$$
+
+**Why.** If $F'=f$, the chain rule says $\frac{d}{dx}F(g(x))=f(g(x))g'(x)$. So $F(g(x))$ is an antiderivative of the left side, and $F(u)$ is one of the right side.
+
+## The procedure
+
+1. Pick $u$: usually the inside of a power, root, exponential, trig function or denominator.
+2. Compute $du=g'(x)\,dx$.
+3. Replace **everything**, including $dx$. If an $x$ is left over, solve $u=g(x)$ for it, or pick another $u$.
+4. Integrate in $u$.
+5. Go back to $x$ (indefinite), or change the limits (definite).
+
+Constants may be moved freely: from $du=3x^2\,dx$ you get $x^2\,dx=\frac13du$. Variables may not.
+
+**Definite integrals.** Change the limits with the variable:
+$$\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du .$$
+After that, never return to $x$.
+
+## Worked example 1: adjust a constant
+
+**Problem.** Find $\displaystyle\int\frac{x}{(4x^2+1)^3}\,dx$.
+
+**Plan.** The inside of the power is $4x^2+1$, and its derivative $8x$ is a constant multiple of the $x$ on top. That is the signal.
+
+**Solve.** $u=4x^2+1$, $du=8x\,dx$, so $x\,dx=\frac18du$.
+$$\int\frac{x\,dx}{(4x^2+1)^3}=\frac18\int u^{-3}\,du=\frac18\cdot\frac{u^{-2}}{-2}+C=-\frac1{16(4x^2+1)^2}+C .$$
+
+**Check.** $\frac{d}{dx}\left[-\frac1{16}(4x^2+1)^{-2}\right]=\frac{2}{16}(4x^2+1)^{-3}\cdot8x=\frac{x}{(4x^2+1)^3}$ ✓
+
+## Worked example 2: a leftover variable
+
+**Problem.** Find $\displaystyle\int x^3\sqrt{x^2+4}\,dx$.
+
+**Plan.** With $u=x^2+4$ we get $x\,dx=\frac12du$. That uses one $x$ and leaves $x^2$, which is $u-4$.
+
+**Solve.**
+$$\int x^2\sqrt{x^2+4}\;x\,dx=\frac12\int(u-4)u^{1/2}\,du=\frac12\left(\frac25u^{5/2}-\frac83u^{3/2}\right)+C .$$
+So the integral is $\frac15(x^2+4)^{5/2}-\frac43(x^2+4)^{3/2}+C$.
+
+**Check.** Differentiate: $x(x^2+4)^{3/2}-4x(x^2+4)^{1/2}=x\sqrt{x^2+4}\,(x^2+4-4)=x^3\sqrt{x^2+4}$ ✓
+
+## Worked example 3: a definite integral with new limits
+
+**Problem.** Evaluate $\displaystyle\int_0^{\ln3}\frac{e^{2x}}{1+e^{x}}\,dx$.
+
+**Plan.** Try $u=1+e^x$, so $du=e^x\,dx$ and $e^x=u-1$. Limits: $x=0\Rightarrow u=2$ and $x=\ln3\Rightarrow u=4$.
+
+**Solve.** Write $e^{2x}dx=e^x\cdot e^x\,dx=(u-1)\,du$:
+$$\int_2^4\frac{u-1}{u}\,du=\Big(u-\ln u\Big)\Big|_2^4=(4-\ln4)-(2-\ln2)=2-\ln2\approx1.307 .$$
+
+**Check.** The integrand rises from $\frac12$ to $\frac94$ on an interval of length $1.099$, so the value must be between $0.55$ and $2.47$ ✓.
+
+## Patterns worth recognizing
+
+- $\displaystyle\int\frac{g'(x)}{g(x)}\,dx=\ln\lvert g(x)\rvert+C$. In particular $\int\tan x\,dx=-\ln\lvert\cos x\rvert+C=\ln\lvert\sec x\rvert+C$.
+- **Linear inside:** if $\int f(u)\,du=F(u)+C$, then $\displaystyle\int f(ax+b)\,dx=\frac1aF(ax+b)+C$.
+- $\displaystyle\int\frac{\ln x}{x}\,dx$: the derivative of $\ln x$ is sitting there, so $u=\ln x$ gives $\frac12(\ln x)^2+C$.
+- $\displaystyle\int\frac{dx}{x^2+6x+13}$: complete the square, $(x+3)^2+4$, then $u=x+3$ gives $\frac12\arctan\frac{x+3}2+C$.
+
+## Common mistakes
+
+- **Mixing $x$ and $u$ in one integral.** A line such as $\int x\sqrt u\,du$ means step 3 isn't finished.
+- **Keeping the old limits** after switching to $u$. Write the limits as $u$-values the moment you write $du$.
+- **Moving a variable outside** to repair $du$: $\int e^{x^2}dx\ne\frac1{2x}\int e^u\,du$. In fact $\int e^{x^2}dx$ has no elementary antiderivative at all.
+- **Choosing $u$ to be the whole integrand.** It is allowed, but it rarely helps, because $du$ isn't there.
+
+## Recap
+
+- $\int f(g(x))g'(x)\,dx=\int f(u)\,du$. Look for an inside function whose derivative is present up to a constant.
+- For definite integrals, change the limits and stay in $u$.
+- Differentiate your answer. It takes ten seconds and catches almost everything.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: substitution-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Find $\displaystyle\int x^2e^{-x^3}\,dx$.'
+options:
+  - {id: a, text: '$-3e^{-x^3}+C$', feedback: 'From $du=-3x^2dx$ you get $x^2dx=-\frac13du$. The constant is divided, not multiplied.'}
+  - {id: b, text: '$\dfrac{x^3}{3}e^{-x^3}+C$', feedback: 'You integrated $x^2$ on its own. A product cannot be integrated factor by factor.'}
+  - {id: c, text: '$\dfrac13e^{-x^3}+C$', feedback: 'Check the sign of $du$.'}
+  - {id: d, text: '$-\dfrac13e^{-x^3}+C$', feedback: 'Correct.'}
+answer: d
+hint: 'Let $u=-x^3$.'
+explanation: '$u=-x^3$, $du=-3x^2dx$, so the integral is $-\frac13\int e^udu=-\frac13e^{-x^3}+C$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^2x\sqrt{2x^2+1}\,dx$, to 3 decimal places.'
+answer: 4.333
+tolerance: {absolute: 0.01}
+hint: '$u=2x^2+1$ runs from 1 to 9.'
+explanation: '$x\,dx=\frac14du$, so the integral is $\frac14\int_1^9u^{1/2}du=\frac14\cdot\frac23(27-1)=\frac{13}3\approx4.333$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Which substitution turns $\displaystyle\int\frac{\cos\sqrt x}{\sqrt x}\,dx$ into a basic integral?'
+options:
+  - {id: a, text: '$u=\sqrt x$', feedback: 'Correct: $du=\frac{dx}{2\sqrt x}$ is present up to the constant 2.'}
+  - {id: b, text: '$u=\cos\sqrt x$', feedback: 'Then $du$ contains $\sin\sqrt x$, which is not in the integrand.'}
+  - {id: c, text: '$u=x$', feedback: 'This changes nothing.'}
+  - {id: d, text: '$u=\dfrac1{\sqrt x}$', feedback: 'Then $\cos\sqrt x$ becomes $\cos(1/u)$, which is worse.'}
+answer: a
+hint: 'What is the inside function of the cosine?'
+explanation: 'With $u=\sqrt x$, $\frac{dx}{\sqrt x}=2\,du$, so the integral is $2\int\cos u\,du=2\sin\sqrt x+C$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^{e^2}\frac{(\ln x)^3}{x}\,dx$.'
+answer: 4
+tolerance: {absolute: 0.01}
+hint: '$u=\ln x$. What are the new limits?'
+explanation: '$u$ runs from 0 to 2, so the integral is $\int_0^2u^3du=\frac{16}4=4$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/4}\tan x\,dx$, to 3 decimal places.'
+answer: 0.347
+tolerance: {absolute: 0.002}
+hint: 'Write $\tan x=\frac{\sin x}{\cos x}$ and take $u=\cos x$.'
+explanation: '$-\ln(\cos x)\Big|_0^{\pi/4}=-\ln\frac{1}{\sqrt2}=\frac12\ln2\approx0.347$.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Find $\displaystyle\int x(x+3)^{10}\,dx$.'
+options:
+  - {id: a, text: '$\dfrac{x^2}2\cdot\dfrac{(x+3)^{11}}{11}+C$', feedback: 'A product of antiderivatives is not an antiderivative of the product.'}
+  - {id: b, text: '$\dfrac{(x+3)^{12}}{12}+C$', feedback: 'You replaced $x$ by $u$. But $x=u-3$.'}
+  - {id: c, text: '$\dfrac{(x+3)^{12}}{12}-\dfrac{3(x+3)^{11}}{11}+C$', feedback: 'Correct.'}
+  - {id: d, text: '$\dfrac{x(x+3)^{11}}{11}+C$', feedback: 'The factor $x$ is not a constant and cannot be carried along.'}
+answer: c
+hint: '$u=x+3$ means $x=u-3$.'
+explanation: '$\int(u-3)u^{10}du=\int(u^{11}-3u^{10})du=\frac{u^{12}}{12}-\frac{3u^{11}}{11}+C$ with $u=x+3$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_{-1}^{1}\frac{dx}{x^2+2x+5}$, to 3 decimal places.'
+answer: 0.393
+tolerance: {absolute: 0.002}
+hint: 'Complete the square: $(x+1)^2+4$.'
+explanation: '$u=x+1$ runs from 0 to 2: $\int_0^2\frac{du}{u^2+4}=\frac12\arctan\frac u2\Big|_0^2=\frac12\cdot\frac\pi4=\frac\pi8\approx0.393$.'
+```
+
+```mcf-question
+id: p8
+type: numeric
+prompt: 'If $f$ is continuous and $\displaystyle\int_0^{12}f(x)\,dx=30$, find $\displaystyle\int_0^{2}x\,f(3x^2)\,dx$.'
+answer: 5
+tolerance: {absolute: 0.01}
+hint: 'You do not need to know $f$. Substitute $u=3x^2$.'
+explanation: '$du=6x\,dx$ and $u$ runs from 0 to 12. The integral is $\frac16\int_0^{12}f(u)\,du=\frac{30}6=5$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: substitution-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\frac{x+1}{x^2+2x+7}\,dx$.'
+options:
+  - {id: a, text: '$\ln(x^2+2x+7)+C$', feedback: 'Differentiate: you get $\frac{2x+2}{x^2+2x+7}$, twice too big.'}
+  - {id: b, text: '$\dfrac12\ln(x^2+2x+7)+C$', feedback: 'Correct.'}
+  - {id: c, text: '$\dfrac12\arctan(x^2+2x+7)+C$', feedback: 'After the substitution the integrand is $\frac1u$, not $\frac1{1+u^2}$.'}
+  - {id: d, text: '$-\dfrac{1}{2(x^2+2x+7)^2}+C$', feedback: '$\int u^{-1}du$ is $\ln\lvert u\rvert$. The power rule does not apply to $u^{-1}$.'}
+answer: b
+explanation: '$u=x^2+2x+7$, $du=2(x+1)dx$, so the integral is $\frac12\int\frac{du}u=\frac12\ln(x^2+2x+7)+C$. No absolute value is needed since $x^2+2x+7=(x+1)^2+6>0$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\frac{\cos x}{(1+\sin x)^2}\,dx$.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+explanation: '$u=1+\sin x$ runs from 1 to 2: $\int_1^2u^{-2}du=1-\frac12=\frac12$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{3}\frac{x}{\sqrt{x+1}}\,dx$, to 3 decimal places.'
+answer: 2.667
+tolerance: {absolute: 0.01}
+explanation: '$u=x+1$, $x=u-1$, limits 1 to 4: $\int_1^4(u^{1/2}-u^{-1/2})du=\left(\frac23u^{3/2}-2u^{1/2}\right)\Big|_1^4=\left(\frac{16}3-4\right)-\left(\frac23-2\right)=\frac83\approx2.667$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A student writes $\displaystyle\int_0^1 (2x+1)^3\,dx=\int_0^1\frac{u^3}{2}\,du=\frac18$. What went wrong?'
+options:
+  - {id: a, text: 'The factor $\frac12$ should be 2.', feedback: 'From $du=2\,dx$ we get $dx=\frac12du$, so the $\frac12$ is right.'}
+  - {id: b, text: 'The integral should be expanded, because substitution is not allowed here.', feedback: 'Substitution is fine here, and faster than expanding.'}
+  - {id: c, text: 'The power rule was misapplied.', feedback: '$\int\frac{u^3}2du=\frac{u^4}8$ is right.'}
+  - {id: d, text: 'The limits were not changed to $u$-values.', feedback: 'Correct: they should be 1 and 3.'}
+answer: d
+explanation: 'With $u=2x+1$ the limits become 1 and 3, so the value is $\frac{u^4}8\Big|_1^3=\frac{81-1}8=10$. A size check exposes the error at once: the integrand is at least 1 on $[0,1]$, so the answer cannot be $\frac18$.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\sqrt{\pi}/2}x\sec^2(x^2)\,dx$.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+explanation: '$u=x^2$ runs from 0 to $\frac\pi4$, and $x\,dx=\frac12du$. The integral is $\frac12\tan u\Big|_0^{\pi/4}=\frac12$.'
+```
+
+:::mcf-end

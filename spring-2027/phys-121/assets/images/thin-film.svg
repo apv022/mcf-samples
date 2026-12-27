@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" width="480" height="290" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Reflections from a thin film</title>
+<desc id="d">Ray 1 reflects from the top of the film and ray 2 from the bottom. Ray 2 travels an extra 2t inside the film.</desc>
+<rect width="480" height="290" fill="#ffffff"/>
+<rect x="20.0" y="120.0" width="440.0" height="70.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<rect x="20.0" y="190.0" width="440.0" height="85.0" fill="#f7ecd5" stroke="#6b7280" stroke-width="1.6"/>
+<polyline points="120.0,20.0 185.0,120.0 250.0,20.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="155.8,75.0 147.1,70.0 154.7,65.1" fill="#c0392b"/>
+<polygon points="220.8,65.0 219.7,74.9 212.1,70.0" fill="#c0392b"/>
+<polyline points="185.0,120.0 222.0,190.0 259.0,120.0 324.0,20.0" fill="none" stroke="#1f5fbf" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="205.3,158.5 197.2,152.7 205.2,148.5" fill="#1f5fbf"/>
+<polygon points="242.3,151.5 242.2,161.5 234.2,157.3" fill="#1f5fbf"/>
+<polygon points="294.8,65.0 293.7,74.9 286.1,70.0" fill="#1f5fbf"/>
+<text x="258.0" y="34.0" font-size="18" fill="#c0392b" text-anchor="start">1</text>
+<text x="332.0" y="34.0" font-size="18" fill="#1f5fbf" text-anchor="start">2</text>
+<text x="30.0" y="60.0" font-size="16" fill="#1a1a2e" text-anchor="start">air, n<tspan dy="4.5" font-size="12.2">1</tspan></text>
+<text x="30.0" y="160.0" font-size="16" fill="#1a1a2e" text-anchor="start">film, n<tspan dy="4.5" font-size="12.2">f</tspan></text>
+<text x="30.0" y="236.0" font-size="16" fill="#1a1a2e" text-anchor="start">base, n<tspan dy="4.5" font-size="12.2">s</tspan></text>
+<line x1="430.0" y1="122.0" x2="430.0" y2="188.0" stroke="#1a1a2e" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="430.0,121.0 434.1,129.0 425.9,129.0" fill="#1a1a2e"/>
+<polygon points="430.0,189.0 425.9,181.0 434.1,181.0" fill="#1a1a2e"/>
+<text x="412.0" y="161.0" font-size="18" fill="#1a1a2e" text-anchor="middle">t</text>
+</svg>

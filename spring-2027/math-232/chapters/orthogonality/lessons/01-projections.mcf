@@ -1,0 +1,252 @@
+---
+id: orthogonal-projections
+title: "Orthogonal complements and projections"
+estimated_duration: PT65M
+learning_outcomes:
+  - {id: complement, statement: "Find the orthogonal complement of a subspace."}
+  - {id: projectsub, statement: "Project a vector onto a subspace with an orthogonal basis and find the distance to it."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "The closest point"
+:::
+
+# How close can you get?
+
+You want the vector $\mathbf b$ but can only build vectors in a subspace $W$. Perhaps $\mathbf b$ is a noisy recording and $W$ holds the clean signals. Which vector in $W$ is closest? The answer is geometric: drop a perpendicular. This lesson turns that picture into a formula in any number of dimensions.
+
+## Orthogonal sets
+
+Vectors $\mathbf u_1,\dots,\mathbf u_k$ form an **orthogonal set** if $\mathbf u_i\cdot\mathbf u_j=0$ whenever $i\neq j$. If they all have length 1 as well, the set is **orthonormal**.
+
+**Theorem.** An orthogonal set of *nonzero* vectors is linearly independent, and if $\mathbf y=c_1\mathbf u_1+\dots+c_k\mathbf u_k$, then
+
+$$
+c_j=\frac{\mathbf y\cdot\mathbf u_j}{\mathbf u_j\cdot\mathbf u_j}.
+$$
+
+**Proof.** Dot the equation with $\mathbf u_j$. Every term on the right vanishes except $c_j\,\mathbf u_j\cdot\mathbf u_j$, which gives the formula. With $\mathbf y=\mathbf0$ it says that every $c_j=0$, which is independence. ∎
+
+This is the reward for orthogonality: each weight comes from two dot products. No system to solve.
+
+## The orthogonal complement
+
+The **orthogonal complement** of a subspace $W$ of $\mathbb R^n$ is
+
+$$
+W^\perp=\{\mathbf x:\mathbf x\cdot\mathbf w=0\text{ for all }\mathbf w\in W\}.
+$$
+
+It is a subspace, $(W^\perp)^\perp=W$, and $\dim W+\dim W^\perp=n$. In $\mathbb R^3$, the complement of a plane through the origin is its normal line.
+
+To test $\mathbf x\in W^\perp$ it's enough to check $\mathbf x$ against a spanning set of $W$. If the spanning vectors are the rows of $A$, that says $A\mathbf x=\mathbf0$. Hence
+
+$$
+(\operatorname{Row}A)^\perp=\operatorname{Nul}A,\qquad(\operatorname{Col}A)^\perp=\operatorname{Nul}A^{\mathsf T}.
+$$
+
+**Recipe for $W^\perp$**: put spanning vectors of $W$ in the **rows** of a matrix and find its null space.
+
+## Example 1
+
+**Problem.** Find a basis for $W^\perp$ if $W=\operatorname{span}\{(1,2,0,1),(0,1,1,-1)\}$.
+
+**Solve.** $\begin{bmatrix}1&2&0&1\\0&1&1&-1\end{bmatrix}\to\begin{bmatrix}1&0&-2&3\\0&1&1&-1\end{bmatrix}$. So $x_1=2x_3-3x_4$, $x_2=-x_3+x_4$, with basis $\{(2,-1,1,0),(-3,1,0,1)\}$.
+
+**Check**: $(2,-1,1,0)\cdot(1,2,0,1)=0$ ✓ and $(-3,1,0,1)\cdot(0,1,1,-1)=1-1=0$ ✓. Dimensions $2+2=4$ ✓.
+
+## Projection onto a subspace
+
+**Orthogonal decomposition theorem.** Let $W$ be a subspace of $\mathbb R^n$. Every $\mathbf y$ can be written in exactly one way as
+
+$$
+\mathbf y=\hat{\mathbf y}+\mathbf z,\qquad\hat{\mathbf y}\in W,\quad\mathbf z\in W^\perp .
+$$
+
+If $\{\mathbf u_1,\dots,\mathbf u_k\}$ is an **orthogonal** basis of $W$, then
+
+$$
+\hat{\mathbf y}=\operatorname{proj}_W\mathbf y=\frac{\mathbf y\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1+\dots+\frac{\mathbf y\cdot\mathbf u_k}{\mathbf u_k\cdot\mathbf u_k}\mathbf u_k .
+$$
+
+**Why.** With $\hat{\mathbf y}$ from the formula, $(\mathbf y-\hat{\mathbf y})\cdot\mathbf u_j=\mathbf y\cdot\mathbf u_j-\frac{\mathbf y\cdot\mathbf u_j}{\mathbf u_j\cdot\mathbf u_j}\,\mathbf u_j\cdot\mathbf u_j=0$, because the other terms vanish. So $\mathbf z=\mathbf y-\hat{\mathbf y}$ is orthogonal to a basis of $W$, and hence to all of $W$.
+
+![The vector b above a plane W, its projection p in the plane, and the dashed error b minus p meeting the plane at a right angle](asset:projection-onto-subspace)
+
+**Best approximation theorem.** $\hat{\mathbf y}$ is the point of $W$ closest to $\mathbf y$: $\lVert\mathbf y-\hat{\mathbf y}\rVert<\lVert\mathbf y-\mathbf w\rVert$ for every other $\mathbf w$ in $W$.
+
+**Proof.** Write $\mathbf y-\mathbf w=(\mathbf y-\hat{\mathbf y})+(\hat{\mathbf y}-\mathbf w)$. The first part is in $W^\perp$ and the second in $W$, so by Pythagoras $\lVert\mathbf y-\mathbf w\rVert^2=\lVert\mathbf y-\hat{\mathbf y}\rVert^2+\lVert\hat{\mathbf y}-\mathbf w\rVert^2$. The last term is positive when $\mathbf w\neq\hat{\mathbf y}$. ∎
+
+## Example 2: closest point and distance
+
+**Problem.** Let $W=\operatorname{span}\{\mathbf u_1,\mathbf u_2\}$ with $\mathbf u_1=(1,1,0)$, $\mathbf u_2=(1,-1,2)$. Find the point of $W$ closest to $\mathbf y=(3,1,5)$ and the distance from $\mathbf y$ to $W$.
+
+**First check orthogonality**: $1-1+0=0$ ✓. Without this the formula is wrong.
+
+**Solve.** $\frac{\mathbf y\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}=\frac42=2$ and $\frac{\mathbf y\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}=\frac{12}{6}=2$. So
+
+$$
+\hat{\mathbf y}=2(1,1,0)+2(1,-1,2)=(4,0,4),\qquad\mathbf z=(-1,1,1).
+$$
+
+The distance is $\lVert\mathbf z\rVert=\sqrt3$. **Check**: $\mathbf z\cdot\mathbf u_1=0$ ✓, $\mathbf z\cdot\mathbf u_2=-1-1+2=0$ ✓.
+
+## Example 3: go through the complement
+
+**Problem.** Project $\mathbf y=(4,2,5,1)$ onto the hyperplane $W=\{x_1+x_2+x_3+x_4=0\}$ in $\mathbb R^4$.
+
+$W$ has dimension 3, but $W^\perp$ is just the line along $\mathbf n=(1,1,1,1)$. So project onto the easy one and subtract: $\operatorname{proj}_{\mathbf n}\mathbf y=\frac{12}{4}\mathbf n=(3,3,3,3)$ and $\hat{\mathbf y}=\mathbf y-(3,3,3,3)=(1,-1,2,-2)$. In words: subtracting the mean from data is an orthogonal projection.
+
+## Projection matrices
+
+If the columns of $U$ are an **orthonormal** basis of $W$, the formula becomes $\operatorname{proj}_W\mathbf y=UU^{\mathsf T}\mathbf y$. The matrix $P=UU^{\mathsf T}$ satisfies $P^2=P$ and $P^{\mathsf T}=P$, and conversely every matrix with both properties is an orthogonal projection.
+
+## Common mistakes
+
+- Using the formula with a basis that is **not orthogonal**. This is the most common error of the chapter. Test first; if needed, use Gram-Schmidt (next lesson).
+- Giving $\hat{\mathbf y}$ when the question asks for the distance, $\lVert\mathbf y-\hat{\mathbf y}\rVert$.
+- Putting spanning vectors in columns when looking for $W^\perp$. They must be rows (or use $A^{\mathsf T}$).
+
+## Recap
+
+- $W^\perp=\operatorname{Nul}$ of the matrix with spanning vectors as rows; $\dim W+\dim W^\perp=n$.
+- Orthogonal basis: $\hat{\mathbf y}=\sum\frac{\mathbf y\cdot\mathbf u_j}{\mathbf u_j\cdot\mathbf u_j}\mathbf u_j$.
+- $\hat{\mathbf y}$ is the closest point; distance $\lVert\mathbf y-\hat{\mathbf y}\rVert$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The set $\{(2,1,0),(-1,2,1),(1,-2,5)\}$ is an orthogonal basis of $\mathbb R^3$. If $(1,2,3)=c_1\mathbf u_1+c_2\mathbf u_2+c_3\mathbf u_3$, find $c_3$.'
+answer: 0.4
+tolerance: 0.002
+hint: "One weight, two dot products."
+explanation: '$c_3=\frac{(1,2,3)\cdot(1,-2,5)}{1+4+25}=\frac{1-4+15}{30}=\frac{12}{30}=0.4$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'What is the projection of $\mathbf y=(6,1,-1,3)$ onto $W=\operatorname{span}\{(1,1,1,1),(1,-1,-1,1)\}$?'
+options:
+  - {id: a, text: '$(9,0,0,9)$', feedback: 'You divided by $\lVert\mathbf u\rVert=2$ instead of $\mathbf u\cdot\mathbf u=4$.'}
+  - {id: b, text: '$\left(\frac32,1,-1,-\frac32\right)$', feedback: 'This is the part orthogonal to $W$.'}
+  - {id: c, text: '$\left(\frac92,0,0,\frac92\right)$', feedback: 'Right.'}
+  - {id: d, text: '$\left(\frac94,\frac94,\frac94,\frac94\right)$', feedback: 'This is only the first of the two terms.'}
+answer: c
+hint: "The spanning vectors are orthogonal. Add two one-dimensional projections."
+explanation: '$\mathbf y\cdot\mathbf u_1=9$ and $\mathbf y\cdot\mathbf u_2=6-1+1+3=9$, both over $4$. So $\hat{\mathbf y}=\frac94(1,1,1,1)+\frac94(1,-1,-1,1)=(\frac92,0,0,\frac92)$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the distance from $\mathbf y=(4,3,8)$ to the plane spanned by the orthogonal vectors $(1,0,1)$ and $(1,2,-1)$. Give 3 significant figures.'
+answer: 4.04
+tolerance: 0.03
+hint: "Find $\\mathbf y-\\hat{\\mathbf y}$, or use the normal of the plane."
+explanation: '$\hat{\mathbf y}=\frac{12}{2}(1,0,1)+\frac{2}{6}(1,2,-1)=(\frac{19}{3},\frac23,\frac{17}{3})$ and $\mathbf z=(-\frac73,\frac73,\frac73)$, with length $\frac{7}{\sqrt3}\approx4.04$. With the normal $(1,-1,-1)$: $\frac{\lvert4-3-8\rvert}{\sqrt3}$ agrees.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: '$W$ is the set of solutions of $x_1-2x_2+x_5=0$, $x_3=x_4$ in $\mathbb R^5$. What is $\dim W^\perp$?'
+answer: 2
+tolerance: 0.001
+hint: "$W$ is a null space. What is its complement?"
+explanation: '$W=\operatorname{Nul}A$ with a $2\times5$ matrix of rank 2, so $W^\perp=\operatorname{Row}A$ has dimension $2$ (and $\dim W=3$).'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'If $\mathbf y$ is in $W$, then $\operatorname{proj}_W\mathbf y=\mathbf y$.'
+answer: true
+hint: "Which point of $W$ is closest to $\\mathbf y$?"
+explanation: 'True. $\mathbf y=\mathbf y+\mathbf0$ with $\mathbf y\in W$ and $\mathbf0\in W^\perp$, and the decomposition is unique.'
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Order the proof that $W\cap W^\perp=\{\mathbf0\}$.'
+items:
+  - {id: take, text: 'Let $\mathbf x$ be in both $W$ and $W^\perp$.'}
+  - {id: zero, text: 'So $\lVert\mathbf x\rVert^2=0$, which forces $\mathbf x=\mathbf0$.'}
+  - {id: dot, text: 'Since $\mathbf x\in W^\perp$, it is orthogonal to every vector in $W$, and $\mathbf x$ is one of them: $\mathbf x\cdot\mathbf x=0$.'}
+  - {id: conv, text: '$\mathbf0$ is in both subspaces, so the intersection is exactly $\{\mathbf0\}$.'}
+answer: [take, dot, zero, conv]
+scoring: partial
+hint: "The same vector plays both roles."
+explanation: 'Take a common vector, dot it with itself, conclude it is zero, and note that zero really is common to both.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: '$W^\perp$ for $W=\operatorname{span}\{(1,1,2),(2,3,1)\}$ is spanned by $(a,3,1)$. Find $a$.'
+answer: -5
+tolerance: 0.001
+hint: "Two dot products must be 0."
+explanation: '$a+3+2=0$ gives $a=-5$. Check the other: $-10+9+1=0$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Let $W$ be the plane $x+2y-2z=0$ and $\mathbf y=(5,3,1)$. Find the first entry of $\operatorname{proj}_W\mathbf y$.'
+answer: 4
+tolerance: 0.005
+hint: "Go through $W^\\perp$."
+explanation: '$\mathbf n=(1,2,-2)$, $\mathbf y\cdot\mathbf n=5+6-2=9$, $\mathbf n\cdot\mathbf n=9$. So $\hat{\mathbf y}=\mathbf y-\mathbf n=(4,1,3)$. Check: $4+2-6=0$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'You are asked to project $\mathbf y$ onto $W=\operatorname{span}\{(1,1,0),(0,1,1)\}$. Why is $\frac{\mathbf y\cdot\mathbf u_1}{\mathbf u_1\cdot\mathbf u_1}\mathbf u_1+\frac{\mathbf y\cdot\mathbf u_2}{\mathbf u_2\cdot\mathbf u_2}\mathbf u_2$ wrong here?'
+options:
+  - {id: a, text: 'The vectors are not unit vectors.', feedback: 'The formula divides by $\mathbf u\cdot\mathbf u$, so length doesn''t matter.'}
+  - {id: b, text: 'The vectors are linearly dependent.', feedback: 'They aren''t parallel, so they are independent.'}
+  - {id: c, text: '$W$ is not a subspace.', feedback: 'A span always is.'}
+  - {id: d, text: 'The two vectors are not orthogonal.', feedback: 'Right: their dot product is 1.'}
+answer: d
+hint: "Check the hypothesis of the formula."
+explanation: '$(1,1,0)\cdot(0,1,1)=1\neq0$. The formula needs an orthogonal basis; otherwise the two terms count part of $\mathbf y$ twice. Test with $\mathbf y=(1,1,0)\in W$: the formula gives $(1,1,0)+\frac12(0,1,1)$, not $\mathbf y$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: '$\lVert\mathbf y\rVert=13$ and $\lVert\operatorname{proj}_W\mathbf y\rVert=5$. What is the distance from $\mathbf y$ to $W$?'
+answer: 12
+tolerance: 0.01
+hint: "Right triangle."
+explanation: '$\lVert\mathbf z\rVert^2=\lVert\mathbf y\rVert^2-\lVert\hat{\mathbf y}\rVert^2=169-25=144$, so the distance is $12$.'
+```
+
+:::mcf-end

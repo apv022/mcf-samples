@@ -1,0 +1,257 @@
+---
+id: spectral-theorem
+title: "Symmetric matrices and the spectral theorem"
+estimated_duration: PT55M
+learning_outcomes:
+  - {id: orthdiag, statement: "Orthogonally diagonalize a symmetric matrix, including one with repeated eigenvalues."}
+  - {id: spectralproof, statement: "Prove that eigenvectors of a symmetric matrix for different eigenvalues are orthogonal."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "The best-behaved matrices"
+:::
+
+# Can the eigenvector basis be perpendicular?
+
+For a general matrix, eigenvectors can meet at any angle, there may be too few of them, and the eigenvalues may be complex. One easily recognized class of matrices has none of these problems: the symmetric ones, $A^{\mathsf T}=A$. They come up everywhere: distances, energies, correlations, and $A^{\mathsf T}A$ in least squares.
+
+## The spectral theorem
+
+**Theorem.** Let $A$ be a real $n\times n$ symmetric matrix. Then
+
+1. all eigenvalues of $A$ are real;
+2. eigenvectors for different eigenvalues are orthogonal;
+3. the dimension of each eigenspace equals the multiplicity of its eigenvalue.
+
+So there is an **orthonormal basis of $\mathbb R^n$ made of eigenvectors**, and
+
+$$
+A=QDQ^{\mathsf T}
+$$
+
+with $Q$ orthogonal and $D$ diagonal. This is **orthogonal diagonalization**. Conversely, if $A=QDQ^{\mathsf T}$, then $A^{\mathsf T}=(QDQ^{\mathsf T})^{\mathsf T}=QD^{\mathsf T}Q^{\mathsf T}=A$. So a real matrix can be orthogonally diagonalized **exactly when it is symmetric**.
+
+**Proof of (2).** Let $A\mathbf u=\lambda\mathbf u$ and $A\mathbf v=\mu\mathbf v$ with $\lambda\neq\mu$. Because $A$ is symmetric, $(A\mathbf u)\cdot\mathbf v=\mathbf u\cdot(A\mathbf v)$. The left side is $\lambda\,\mathbf u\cdot\mathbf v$ and the right side is $\mu\,\mathbf u\cdot\mathbf v$. So $(\lambda-\mu)\,\mathbf u\cdot\mathbf v=0$, and since $\lambda\neq\mu$, $\mathbf u\cdot\mathbf v=0$. ∎
+
+**Proof of (1) for $2\times2$.** For $\begin{bmatrix}a&b\\b&d\end{bmatrix}$ the discriminant is $(a+d)^2-4(ad-b^2)=(a-d)^2+4b^2\ge0$, so the roots are real. The general case uses complex conjugates, and part (3) takes a longer argument. We use both without proof.
+
+## Procedure
+
+1. Find the eigenvalues.
+2. Find a basis for each eigenspace.
+3. **If an eigenspace has dimension 2 or more, apply Gram-Schmidt inside it.** Different eigenspaces are already perpendicular.
+4. Normalize. The unit vectors are the columns of $Q$.
+
+## Example 1: 2 by 2
+
+**Problem.** Orthogonally diagonalize $A=\begin{bmatrix}5&2\\2&2\end{bmatrix}$.
+
+**Solve.** $\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)$.
+
+$\lambda=6$: $\begin{bmatrix}-1&2\\2&-4\end{bmatrix}$ gives $(2,1)$. $\lambda=1$: by orthogonality it must be $(-1,2)$. Check: $A(-1,2)=(-5+4,\,-2+4)=(-1,2)$ ✓.
+
+$$
+Q=\frac{1}{\sqrt5}\begin{bmatrix}2&-1\\1&2\end{bmatrix},\qquad D=\begin{bmatrix}6&0\\0&1\end{bmatrix}.
+$$
+
+In the plane, once you have one eigenvector of a symmetric matrix, turn it by 90° for the other.
+
+## Example 2: a repeated eigenvalue
+
+**Problem.** Orthogonally diagonalize $A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$.
+
+**Eigenvalues.** $A-I$ has all entries 1, so rank 1: $\lambda=1$ has a two-dimensional eigenspace. The trace is 6, so the third eigenvalue is $6-1-1=4$, and each row adds to 4, so its eigenvector is $(1,1,1)$ ✓.
+
+**The eigenspace for 1** is $x_1+x_2+x_3=0$, with basis $\mathbf a_1=(-1,1,0)$, $\mathbf a_2=(-1,0,1)$. These aren't orthogonal: $\mathbf a_1\cdot\mathbf a_2=1$. Gram-Schmidt:
+
+$$
+\mathbf v_2=(-1,0,1)-\tfrac12(-1,1,0)=\left(-\tfrac12,-\tfrac12,1\right)\ \to\ (-1,-1,2)\ \text{(scaled by 2)}.
+$$
+
+**Normalize**:
+
+$$
+Q=\begin{bmatrix}\frac1{\sqrt3}&-\frac1{\sqrt2}&-\frac1{\sqrt6}\\\frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\\\frac1{\sqrt3}&0&\frac2{\sqrt6}\end{bmatrix},\qquad D=\begin{bmatrix}4&0&0\\0&1&0\\0&0&1\end{bmatrix}.
+$$
+
+**Check** that $(-1,-1,2)$ is still an eigenvector: $A(-1,-1,2)=(-1,-1,2)$ ✓. Gram-Schmidt stays inside the eigenspace, so it can't spoil this.
+
+## Spectral decomposition
+
+Multiply out $QDQ^{\mathsf T}$ column by row:
+
+$$
+A=\lambda_1\mathbf q_1\mathbf q_1^{\mathsf T}+\dots+\lambda_n\mathbf q_n\mathbf q_n^{\mathsf T}.
+$$
+
+Each $\mathbf q_i\mathbf q_i^{\mathsf T}$ is the projection onto one eigenvector line. So a symmetric matrix acts by splitting a vector into perpendicular parts and scaling each part. For Example 1,
+
+$$
+A=\frac65\begin{bmatrix}4&2\\2&1\end{bmatrix}+\frac15\begin{bmatrix}1&-2\\-2&4\end{bmatrix}=\frac15\begin{bmatrix}25&10\\10&10\end{bmatrix}\ ✓.
+$$
+
+## Example 3: rebuild a matrix
+
+**Problem.** A symmetric $2\times2$ matrix has eigenvalue $4$ with eigenvector $(1,2)$, and eigenvalue $-1$. Find it.
+
+**Solve.** The other eigenvector must be $(-2,1)$. $A=\frac45\begin{bmatrix}1&2\\2&4\end{bmatrix}-\frac15\begin{bmatrix}4&-2\\-2&1\end{bmatrix}=\frac15\begin{bmatrix}0&10\\10&15\end{bmatrix}=\begin{bmatrix}0&2\\2&3\end{bmatrix}$. **Check**: trace $3$ ✓, determinant $-4$ ✓. Symmetry supplied the missing eigenvector.
+
+## Software note
+
+For symmetric matrices use `np.linalg.eigh(A)`, which returns real eigenvalues in increasing order and an orthonormal $Q$. The general `eig` may return eigenvectors that aren't perpendicular when eigenvalues repeat.
+
+## Common mistakes
+
+- Skipping Gram-Schmidt in a repeated eigenspace.
+- Forgetting to normalize. Then $Q^{-1}\neq Q^{\mathsf T}$ and $QDQ^{\mathsf T}\neq A$.
+- Assuming a matrix with orthogonal eigenvectors for *some* pair is symmetric.
+
+## Recap
+
+- Symmetric ⇔ $A=QDQ^{\mathsf T}$ with $Q$ orthogonal. Eigenvalues real, eigenspaces perpendicular.
+- Gram-Schmidt within a repeated eigenspace, then normalize.
+- $A=\sum\lambda_i\mathbf q_i\mathbf q_i^{\mathsf T}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which $Q$ orthogonally diagonalizes $\begin{bmatrix}3&1\\1&3\end{bmatrix}$ with $D=\operatorname{diag}(4,2)$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&-1\\1&1\end{bmatrix}$', feedback: 'The columns are eigenvectors in the right order but not unit vectors.'}
+  - {id: b, text: '$\frac{1}{\sqrt2}\begin{bmatrix}-1&1\\1&1\end{bmatrix}$', feedback: 'The columns are in the wrong order for this $D$.'}
+  - {id: c, text: '$\frac{1}{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}$', feedback: 'Right.'}
+  - {id: d, text: '$\frac12\begin{bmatrix}1&-1\\1&1\end{bmatrix}$', feedback: 'The length of $(1,1)$ is $\sqrt2$, not 2.'}
+answer: c
+hint: "Unit columns, in the order of $D$."
+explanation: '$A(1,1)=(4,4)$ and $A(-1,1)=(-2,2)$. Normalize and put the eigenvector for 4 first.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A symmetric $3\times3$ matrix has eigenvector $(1,2,2)$ for $\lambda=9$ and $(2,k,-1)$ for $\lambda=3$. Find $k$.'
+answer: 0
+tolerance: 0.001
+hint: "Different eigenvalues of a symmetric matrix."
+explanation: 'The eigenvectors must be orthogonal: $2+2k-2=0$, so $k=0$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A symmetric $2\times2$ matrix has eigenvalue 5 with eigenvector $(1,-2)$ and eigenvalue 0. Find its $(1,2)$ entry.'
+answer: -2
+tolerance: 0.001
+hint: "The spectral decomposition has only one nonzero term."
+explanation: '$A=5\cdot\frac15\begin{bmatrix}1&-2\\-2&4\end{bmatrix}=\begin{bmatrix}1&-2\\-2&4\end{bmatrix}$. The entry is $-2$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which statements hold for **every** real symmetric matrix $A$?'
+options:
+  - {id: a, text: '$A$ is diagonalizable.'}
+  - {id: b, text: '$A$ is invertible.', feedback: 'The zero matrix is symmetric.'}
+  - {id: c, text: '$A^2$ has no negative eigenvalues.'}
+  - {id: d, text: 'Any two eigenvectors of $A$ are orthogonal.', feedback: 'Only for different eigenvalues. For $I$, $(1,0)$ and $(1,1)$ are both eigenvectors.'}
+answer: [a, c]
+scoring: partial
+hint: "The identity and zero matrices are good test cases."
+explanation: '(a) is the spectral theorem. For (c), the eigenvalues of $A^2$ are $\lambda^2$ with real $\lambda$, so they are $\ge0$.'
+```
+
+```mcf-question
+id: p5
+type: ordering
+prompt: 'Order the proof that eigenvectors of a symmetric matrix for different eigenvalues are orthogonal.'
+items:
+  - {id: sym, text: 'Since $A^{\mathsf T}=A$, $(A\mathbf u)\cdot\mathbf v=\mathbf u\cdot(A\mathbf v)$.'}
+  - {id: let, text: 'Let $A\mathbf u=\lambda\mathbf u$, $A\mathbf v=\mu\mathbf v$, $\lambda\neq\mu$.'}
+  - {id: sub, text: 'Substituting, $\lambda(\mathbf u\cdot\mathbf v)=\mu(\mathbf u\cdot\mathbf v)$.'}
+  - {id: fin, text: '$\lambda-\mu\neq0$, so $\mathbf u\cdot\mathbf v=0$.'}
+  - {id: col, text: 'So $(\lambda-\mu)(\mathbf u\cdot\mathbf v)=0$.'}
+answer: [let, sym, sub, col, fin]
+scoring: partial
+hint: "Move $A$ across the dot product."
+explanation: 'Set up both eigen-equations, use symmetry once, substitute, collect, and divide by the nonzero difference.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'The matrix $\begin{bmatrix}0&1&1\\1&0&1\\1&1&0\end{bmatrix}$ has a repeated eigenvalue. What is it?'
+answer: -1
+tolerance: 0.001
+hint: "For which $\\lambda$ does $A-\\lambda I$ have rank 1?"
+explanation: '$A+I$ has all entries 1 and rank 1, so $-1$ is an eigenvalue with a 2-dimensional eigenspace. The trace 0 gives $2$ for the third.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the larger eigenvalue of $\begin{bmatrix}8&-2\\-2&5\end{bmatrix}$.'
+answer: 9
+tolerance: 0.001
+hint: "Trace 13, determinant 36."
+explanation: '$\lambda^2-13\lambda+36=(\lambda-4)(\lambda-9)$. The larger is $9$, with eigenvector $(2,-1)$, and $4$ has $(1,2)$.'
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: 'If $A$ is $n\times n$ and $A=PDP^{-1}$ with $D$ a real diagonal matrix, then $A$ is symmetric.'
+answer: false
+hint: "What is special about $Q$ in the spectral theorem?"
+explanation: 'False. $\begin{bmatrix}1&1\\0&2\end{bmatrix}$ has two different eigenvalues, so it is diagonalizable, but it isn''t symmetric. Symmetry needs $P$ to be orthogonal (or to be replaceable by an orthogonal one).'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A symmetric $2\times2$ matrix has eigenvalue 3 with eigenvector $(3,1)$ and eigenvalue $-7$. Find its $(1,1)$ entry.'
+answer: 2
+tolerance: 0.005
+hint: "$3\\mathbf q_1\\mathbf q_1^{\\mathsf T}-7\\mathbf q_2\\mathbf q_2^{\\mathsf T}$ with $\\mathbf q_2$ along $(-1,3)$."
+explanation: '$\frac{3}{10}\cdot9-\frac{7}{10}\cdot1=\frac{20}{10}=2$. The full matrix is $\begin{bmatrix}2&3\\3&-6\end{bmatrix}$, with trace $-4$ and determinant $-21$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'An eigenspace of a symmetric matrix has basis $\{(1,0,1),(0,1,1)\}$. Which pair can be used, after normalizing, as columns of $Q$?'
+options:
+  - {id: a, text: '$(1,0,1)$ and $(0,1,1)$', feedback: 'Their dot product is 1, so they aren''t orthogonal.'}
+  - {id: b, text: '$(1,0,1)$ and $(-1,2,1)$', feedback: 'Right.'}
+  - {id: c, text: '$(1,0,1)$ and $(1,0,-1)$', feedback: 'Orthogonal, but the second isn''t in the eigenspace.'}
+  - {id: d, text: '$(1,0,1)$ and $(1,1,-1)$', feedback: 'This second vector is orthogonal to the whole eigenspace.'}
+answer: b
+hint: "Both vectors must stay inside the eigenspace."
+explanation: '$(0,1,1)-\frac12(1,0,1)=(-\frac12,1,\frac12)$, which scales to $(-1,2,1)$. It is in the span and orthogonal to $(1,0,1)$.'
+```
+
+:::mcf-end

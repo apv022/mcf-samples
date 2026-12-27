@@ -1,0 +1,253 @@
+---
+id: riemann-sums
+title: "Area, distance and Riemann sums"
+description: "Approximate a total by adding small pieces, control the error, and make it exact with a limit."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: riemann-compute
+    statement: "Compute left, right and midpoint sums from a formula or a table and say whether each is an over- or underestimate."
+  - id: riemann-limit
+    statement: "Write a right-endpoint sum in sigma notation and evaluate its limit."
+completion:
+  all:
+    - activity: riemann-notes
+      requirement: viewed
+    - activity: riemann-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: riemann-notes
+title: "Adding up small pieces"
+:::
+
+## A question you can almost answer
+
+A cyclist's speed is read every 10 s:
+
+| $t$ (s) | 0 | 10 | 20 | 30 | 40 |
+|---|---|---|---|---|---|
+| $v$ (m/s) | 0 | 4.0 | 6.5 | 8.0 | 8.5 |
+
+How far did the cyclist go in 40 s? If the speed were constant, distance would be speed times time. It isn't constant, but over each 10 s it doesn't change *much*. So pretend it is constant on each piece and add.
+
+Using the speed at the **start** of each interval gives $(0+4.0+6.5+8.0)\cdot10=185$ m. Using the speed at the **end** gives $(4.0+6.5+8.0+8.5)\cdot10=270$ m. The cyclist never slowed down, so the first number is too small and the second too large. The true distance lies between 185 m and 270 m.
+
+Two things to notice:
+
+- Each product (m/s)·(s) is a rectangle of height $v$ and width $\Delta t$ on the speed graph. *Distance is the area under the speed curve.*
+- The gap is $270-185=85=(8.5-0)\cdot10$. If we read the speed every second instead, the gap would be ten times smaller. Smaller pieces give a better answer.
+
+## Riemann sums
+
+Let $f$ be defined on $[a,b]$. Cut the interval into $n$ equal pieces of width
+$$\Delta x=\frac{b-a}{n},\qquad x_i=a+i\,\Delta x,\quad i=0,1,\dots,n .$$
+In each piece $[x_{i-1},x_i]$ choose a sample point $x_i^*$. The **Riemann sum** is
+$$\sum_{i=1}^{n}f(x_i^*)\,\Delta x=f(x_1^*)\Delta x+\dots+f(x_n^*)\Delta x .$$
+
+Three standard choices have names:
+
+| Sum | Sample points | Sum of heights |
+|---|---|---|
+| left, $L_n$ | $x_{i-1}$ | $f(x_0)+\dots+f(x_{n-1})$ |
+| right, $R_n$ | $x_i$ | $f(x_1)+\dots+f(x_n)$ |
+| midpoint, $M_n$ | $\bar x_i=\frac{x_{i-1}+x_i}2$ | $f(\bar x_1)+\dots+f(\bar x_n)$ |
+
+![The curve y equals square root of x on the interval 0 to 4. Four left-endpoint rectangles fit under the curve and four taller right-endpoint rectangles stick out above it.](asset:riemann-sums)
+
+**Which way is the error?** If $f$ is increasing on $[a,b]$, every left rectangle fits under the curve and every right rectangle covers it, so $L_n\le \text{area}\le R_n$. If $f$ is decreasing, the inequalities reverse. $R_n$ and $L_n$ share all their terms except the first and the last, so
+$$R_n-L_n=\bigl(f(b)-f(a)\bigr)\Delta x .$$
+For a monotone function this difference bounds the error of either sum, and it goes to 0 as $n\to\infty$.
+
+## Sigma notation in one minute
+
+$\sum_{i=1}^n a_i$ means "let $i$ run from 1 to $n$ and add". Constants come out and sums split:
+$$\sum(ca_i+b_i)=c\sum a_i+\sum b_i .$$
+Products do *not* split. Three closed forms are worth knowing:
+$$\sum_{i=1}^n1=n,\qquad \sum_{i=1}^n i=\frac{n(n+1)}2,\qquad \sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}6 .$$
+For the second one, write the sum forwards and backwards and add: you get $n$ pairs, each equal to $n+1$.
+
+## Worked example 1: three estimates
+
+**Problem.** Estimate the area under $y=x^2+1$ on $[0,2]$ with $n=4$ using left, right and midpoint sums.
+
+**Plan.** $\Delta x=\frac{2-0}4=0.5$, so the grid is $0,\ 0.5,\ 1,\ 1.5,\ 2$ and the midpoints are $0.25,\ 0.75,\ 1.25,\ 1.75$.
+
+**Solve.** The heights at the grid points are $1,\ 1.25,\ 2,\ 3.25,\ 5$.
+$$L_4=0.5(1+1.25+2+3.25)=3.75,\qquad R_4=0.5(1.25+2+3.25+5)=5.75 .$$
+The heights at the midpoints are $1.0625,\ 1.5625,\ 2.5625,\ 4.0625$, so $M_4=0.5(9.25)=4.625$.
+
+**Check.** $f$ increases, so the area must lie between 3.75 and 5.75. Also $R_4-L_4=2$ and $(f(2)-f(0))\Delta x=4(0.5)=2$. ✓ The midpoint sum sits between them and turns out to be by far the closest.
+
+## Worked example 2: the exact area
+
+**Problem.** Find the exact area under $y=x^2+1$ on $[0,2]$.
+
+**Plan.** Write $R_n$ for general $n$, use the closed forms, and let $n\to\infty$.
+
+**Solve.** Here $\Delta x=\frac2n$ and $x_i=\frac{2i}n$, so
+$$R_n=\sum_{i=1}^n\left[\left(\frac{2i}n\right)^2+1\right]\frac2n
+=\frac{8}{n^3}\sum_{i=1}^ni^2+\frac2n\sum_{i=1}^n1 .$$
+Only $i$ changes inside the sum, so anything built from $n$ alone comes out in front. Insert the closed forms:
+$$R_n=\frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}6+2=\frac43\left(1+\frac1n\right)\left(2+\frac1n\right)+2 .$$
+As $n\to\infty$ this tends to $\frac43\cdot2+2=\frac{14}3\approx4.667$.
+
+**Check.** At $n=4$ the formula gives $\frac43(1.25)(2.25)+2=5.75$, which matches Example 1. The limit lies between $L_4$ and $R_4$. ✓
+
+## Common mistakes
+
+- **Using $n+1$ heights.** A sum over $n$ rectangles uses $n$ heights. With 5 table entries you have 4 intervals.
+- **Forgetting $\Delta x$.** If your answer has the unit of $f$ instead of (unit of $f$)·(unit of $x$), the width is missing.
+- **Writing $x_i=i\,\Delta x$ when $a\neq0$.** The grid starts at $a$, so $x_i=a+i\Delta x$.
+- **Calling a left sum an underestimate automatically.** That is true only for increasing functions.
+
+## Recap
+
+- $\Delta x=\frac{b-a}n$ and $x_i=a+i\Delta x$. A Riemann sum is $\sum f(x_i^*)\Delta x$.
+- For monotone $f$, the area is trapped between $L_n$ and $R_n$, which differ by $\lvert f(b)-f(a)\rvert\Delta x$.
+- The exact area is $\lim_{n\to\infty}\sum f(x_i^*)\Delta x$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: riemann-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Compute the right-endpoint sum $R_3$ for $f(x)=\frac{12}{x}$ on $[1,4]$.'
+answer: 13
+tolerance: {absolute: 0.01}
+hint: 'The width is 1. The right endpoints are 2, 3 and 4.'
+explanation: '$\Delta x=\frac{4-1}{3}=1$. So $R_3=1\left(\frac{12}2+\frac{12}3+\frac{12}4\right)=6+4+3=13$. Since $f$ is decreasing, this is an underestimate of the area.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Compute the midpoint sum $M_3$ for $f(x)=x^2-2x$ on $[1,7]$.'
+answer: 64
+tolerance: {absolute: 0.05}
+hint: 'The width is 2, so the midpoints are 2, 4 and 6.'
+explanation: '$f(2)=0$, $f(4)=8$ and $f(6)=24$, so $M_3=2(0+8+24)=64$. The exact value of the area is 66, so the midpoint sum is close even with three rectangles.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: |-
+  A pump's flow rate was recorded every 5 minutes. The rate never increased during the 20 minutes.
+
+  | $t$ (min) | 0 | 5 | 10 | 15 | 20 |
+  |---|---|---|---|---|---|
+  | rate (L/min) | 36 | 31 | 24 | 20 | 18 |
+
+  What is the largest volume, in litres, that is guaranteed not to exceed the amount actually pumped? (Give the best lower bound this table allows.)
+answer: 465
+unit: L
+tolerance: {absolute: 0.5}
+hint: 'For a decreasing rate, which endpoint gives the smallest rate in each interval?'
+explanation: 'The rate is decreasing, so its smallest value on each interval is at the right end. The lower bound is $5(31+24+20+18)=5(93)=465$ L. The left sum $5(36+31+24+20)=555$ L is the matching upper bound.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\sum_{i=1}^{20}(3i^2-4i+2)$.'
+answer: 7810
+tolerance: {absolute: 0.5}
+hint: 'Split into three sums. $\sum_{i=1}^{20}i=210$.'
+explanation: '$\sum i^2=\frac{20\cdot21\cdot41}{6}=2870$, $\sum i=210$ and $\sum1=20$. The total is $3(2870)-4(210)+2(20)=8610-840+40=7810$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Which expression is the right-endpoint sum $R_n$ for $f(x)=\sqrt{x}$ on $[2,5]$?'
+options:
+  - {id: a, text: '$\displaystyle\sum_{i=1}^n\sqrt{\frac{3i}{n}}\cdot\frac3n$', feedback: 'This grid starts at 0. The interval starts at 2.'}
+  - {id: b, text: '$\displaystyle\sum_{i=1}^n\sqrt{2+\frac{5i}{n}}\cdot\frac5n$', feedback: 'The width of the interval is $5-2=3$, not 5.'}
+  - {id: c, text: '$\displaystyle\sum_{i=1}^n\sqrt{2+\frac{3i}{n}}$', feedback: 'The rectangles have heights here but no width. Multiply by $\Delta x$.'}
+  - {id: d, text: '$\displaystyle\sum_{i=1}^n\sqrt{2+\frac{3i}{n}}\cdot\frac3n$', feedback: 'Correct.'}
+answer: d
+hint: 'Write $\Delta x$ first, then $x_i=a+i\Delta x$.'
+explanation: '$\Delta x=\frac{5-2}{n}=\frac3n$ and $x_i=2+\frac{3i}n$. Each rectangle contributes $\sqrt{x_i}\,\Delta x$, which gives option (d).'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Use a limit of right-endpoint sums to find the exact area under $y=3x^2+2x$ on $[0,1]$.'
+answer: 2
+tolerance: {absolute: 0.005}
+hint: '$x_i=\frac in$, so $R_n=\frac{3}{n^3}\sum i^2+\frac{2}{n^2}\sum i$.'
+explanation: |-
+  $$R_n=\frac3{n^3}\cdot\frac{n(n+1)(2n+1)}6+\frac2{n^2}\cdot\frac{n(n+1)}2=\frac12\left(1+\frac1n\right)\left(2+\frac1n\right)+\left(1+\frac1n\right).$$
+  As $n\to\infty$ this tends to $\frac12\cdot2+1=2$.
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'You want to approximate the area under $y=e^x$ on $[0,2]$ by $R_n$ with an error guaranteed below $0.01$ by the bound $\lvert f(b)-f(a)\rvert\Delta x$. What is the smallest $n$ that works?'
+answer: 1278
+tolerance: {absolute: 0.5}
+hint: 'Solve $(e^2-1)\cdot\frac2n<0.01$.'
+explanation: '$n>200(e^2-1)=200(6.389056)=1277.8$, so $n=1278$. This slow convergence is why better numerical rules are worth learning later.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: riemann-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Compute the left-endpoint sum $L_4$ for $f(x)=\sqrt{x}$ on $[0,8]$, to 3 decimal places.'
+answer: 11.727
+tolerance: {absolute: 0.01}
+explanation: '$\Delta x=2$ and the left endpoints are $0,2,4,6$. So $L_4=2(0+1.41421+2+2.44949)=2(5.86370)=11.727$. It is below the true value because $\sqrt x$ is increasing.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A function $f$ is positive and decreasing on $[a,b]$. Which statement must be true for every $n$?'
+options:
+  - {id: a, text: '$R_n\le \text{area}\le L_n$', feedback: 'Correct.'}
+  - {id: b, text: '$L_n\le \text{area}\le R_n$', feedback: 'This is the ordering for an increasing function.'}
+  - {id: c, text: '$M_n$ equals the average of $L_n$ and $R_n$', feedback: 'The average of $L_n$ and $R_n$ uses heights at grid points, and $M_n$ uses heights between them. They are generally different.'}
+  - {id: d, text: '$L_n$ and $R_n$ are both overestimates', feedback: 'On each piece the right-end height is the smallest height, so $R_n$ cannot be an overestimate.'}
+answer: a
+explanation: 'On each subinterval the left height is the largest value of $f$ and the right height is the smallest. So the right rectangles fit inside the region and the left rectangles cover it.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'For $f(x)=x^2$ on $[0,3]$ the right-endpoint sum simplifies to $R_n=\frac92\left(1+\frac1n\right)\left(2+\frac1n\right)$. By how much does $R_{10}$ exceed the exact area?'
+answer: 1.395
+tolerance: {absolute: 0.005}
+explanation: 'The exact area is $\lim R_n=\frac92\cdot2=9$. And $R_{10}=4.5(1.1)(2.1)=10.395$. The excess is $1.395$. This is about half of $R_{10}-L_{10}=9(0.3)=2.7$, which is typical for a smooth increasing function.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Evaluate $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\left(1+\frac{2i}{n}\right)\frac2n$ by using the closed forms, or by recognizing an area you can find with geometry.'
+answer: 4
+tolerance: {absolute: 0.01}
+explanation: 'The sum is $\frac2n\cdot n+\frac4{n^2}\cdot\frac{n(n+1)}2=2+2\left(1+\frac1n\right)\to4$. Geometrically it is the area under $y=x$ from $x=1$ to $x=3$, a trapezoid of area $\frac{1+3}2\cdot2=4$.'
+```
+
+:::mcf-end

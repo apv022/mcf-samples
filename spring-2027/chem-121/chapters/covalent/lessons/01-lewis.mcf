@@ -1,0 +1,349 @@
+---
+id: lewis-structures
+title: "\"Covalent bonds, electronegativity and Lewis structures\""
+estimated_duration: PT65M
+learning_outcomes:
+  - id: en
+    statement: "Classify bonds by electronegativity difference."
+  - id: lewis
+    statement: "Draw Lewis structures for molecules and ions with a reliable procedure."
+completion:
+  all:
+    - activity: lewis-structures-notes
+      requirement: viewed
+    - activity: lewis-structures-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: lewis-structures-notes
+title: "Sharing electrons"
+:::
+
+# Sharing electrons
+
+Two hydrogen atoms far apart ignore each other. Bring them together and the energy falls until the nuclei are 74 pm apart, then it rises steeply. That valley is the chemical bond.
+
+![Energy of two hydrogen atoms against their distance. It is zero far apart, reaches a minimum of about minus 436 kJ per mole at 74 pm and rises steeply at shorter distance](asset:bond-energy-curve)
+
+The depth of the valley is the **bond energy**, the position of its minimum the **bond length**. The energy falls because electrons between the nuclei are attracted by *both*. In a **covalent bond** two atoms share one, two or three pairs of electrons.
+
+## Electronegativity: how equal is the sharing?
+
+**Electronegativity** ($\chi$) is the ability of an atom *in a molecule* to attract shared electrons. It increases to the right and upward. Pauling's values:
+
+| H 2.20 | C 2.55 | N 3.04 | O 3.44 | F 3.98 |
+|---|---|---|---|---|
+| Na 0.93 | Si 1.90 | P 2.19 | S 2.58 | Cl 3.16 |
+| K 0.82 | Ca 1.00 | B 2.04 | I 2.66 | Br 2.96 |
+
+The difference $\Delta\chi$ describes a gradual change, not three boxes, but these limits are useful:
+
+- below about 0.4: practically **nonpolar covalent**
+- about 0.4 to 1.8: **polar covalent**, with partial charges $\delta+$ and $\delta-$
+- above about 1.8 between a metal and a nonmetal: mainly **ionic**
+
+HF has $\Delta\chi = 1.78$ and is a molecule. The kinds of atoms matter as well as the number.
+
+## Lewis structures
+
+A **Lewis structure** shows every valence electron: a line is a shared pair, two dots are a **lone pair**. It shows connections, not shape.
+
+**Procedure**
+
+1. **Count** valence electrons. Add one for each negative charge, subtract one for each positive charge.
+2. **Skeleton.** The least electronegative atom goes in the centre (never H, which makes only one bond). Join the atoms by single bonds.
+3. **Complete the outer atoms** with lone pairs (octet; duet for H).
+4. **Put the remaining electrons** on the central atom.
+5. If the central atom has less than an octet, **turn lone pairs of outer atoms into bonds.**
+6. **Check** the total count. It must equal step 1 exactly.
+
+![Lewis structures of water, ammonia, carbon dioxide, the cyanide ion and sulfur tetrafluoride, each with its number of valence electrons](asset:lewis-examples)
+
+Step 1 decides everything. Most wrong structures have the wrong number of electrons.
+
+**Usual numbers of bonds** for neutral atoms: H and halogens 1, O 2, N 3, C 4. They follow from $8-$(valence electrons), and they help you find the skeleton of organic molecules quickly.
+
+## Worked example 1: a molecule with a double bond
+
+*Draw formaldehyde, $\text{CH}_2\text{O}$.*
+
+1. $4+2(1)+6 = 12$ electrons.
+2. C in the centre, bonded to H, H and O: 3 bonds, 6 electrons.
+3. Oxygen gets 3 lone pairs: 6 electrons. Total 12.
+4. None left for carbon, which has only 6.
+5. Move one lone pair of O into a second C–O bond: H₂C=O with 2 lone pairs on oxygen.
+6. Count: bonds 4 × 2 = 8, lone pairs 2 × 2 = 4. Total 12. ✓
+
+Also C has 4 bonds and O has 2.
+
+## Worked example 2: a polyatomic ion
+
+*Draw the ion $\text{NO}_2^-$.*
+
+1. $5+2(6)+1 = 18$ electrons.
+2. O–N–O: 4 electrons.
+3. Three lone pairs on each O: 12. Total 16.
+4. The last 2 go on N, which now has $4+2 = 6$.
+5. Make one N=O double bond from a lone pair of one oxygen.
+6. Count: 3 bonds (6) + N 1 pair (2) + O= 2 pairs (4) + O– 3 pairs (6) = 18 ✓. Brackets with a minus sign: $[\text{O=N–O}]^-$.
+
+Which oxygen gets the double bond? Either would do, and that is a question for the next lesson.
+
+**Compare** $\text{NO}_2^+$: $5+12-1 = 16$ electrons, the same as CO₂, so O=N=O, without a lone pair on N. **Isoelectronic species with the same atom count usually have the same structure.** This saves work: $\text{CN}^-$, CO, N₂ and $\text{NO}^+$ all have 10 electrons and a triple bond.
+
+## Common mistakes
+
+- Adding electrons for a cation. Positive means fewer.
+- Leaving out lone pairs on outer atoms.
+- Putting hydrogen in the centre, or giving it lone pairs.
+- "Fixing" an octet by adding electrons that do not exist.
+
+## Recap
+
+Count, skeleton, outer octets, rest to the centre, multiple bonds, recount. $\Delta\chi$ measures unequal sharing. Same atoms count and same electron count: same structure.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lewis-structures-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  How many valence electrons must a Lewis structure of the phosphate ion, $\text{PO}_4^{3-}$, show?
+answer: 32
+tolerance:
+  absolute: 0
+hint: |-
+  P has 5, each O 6, plus the charge.
+explanation: |-
+  $5+4(6)+3 = 32$.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  How many lone pairs are on the central atom of $\text{NF}_3$?
+answer: 1
+tolerance:
+  absolute: 0
+hint: |-
+  26 electrons in total. Subtract bonds and the outer octets.
+explanation: |-
+  26 − 6 (three bonds) − 18 (nine lone pairs on F) = 2 electrons, 1 lone pair on N.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  Which bond is the most polar?
+options:
+  - id: a
+    text: |-
+      C–Cl
+    feedback: |-
+      0.61.
+  - id: b
+    text: |-
+      H–O
+    feedback: |-
+      $\Delta\chi = 1.24$.
+  - id: c
+    text: |-
+      C–H
+    feedback: |-
+      0.35.
+  - id: d
+    text: |-
+      N–O
+    feedback: |-
+      0.40.
+answer: b
+hint: |-
+  Subtract the Pauling values.
+explanation: |-
+  $3.44-2.20 = 1.24$ is the largest difference.
+```
+
+```mcf-question
+id: a4
+type: numeric
+prompt: |-
+  What is the bond order (number of shared pairs) between the two atoms in carbon monoxide, CO?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  Ten valence electrons for two atoms that both need an octet.
+explanation: |-
+  Two octets separately would need 16 electrons, but there are 10, so 6 are shared: 3 pairs, a triple bond, with one lone pair on each atom.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Which is the correct skeleton for hydrogen cyanide, HCN?
+options:
+  - id: a
+    text: |-
+      H–C=N, with two lone pairs on N
+    feedback: |-
+      Carbon then has only 6 electrons.
+  - id: b
+    text: |-
+      H–N≡C, with a lone pair on N
+    feedback: |-
+      Carbon would be at the end and nitrogen would have four bonds.
+  - id: c
+    text: |-
+      C–H–N
+    feedback: |-
+      Hydrogen makes only one bond.
+  - id: d
+    text: |-
+      H–C≡N, with a lone pair on N
+    feedback: |-
+      10 electrons: 4 bonds and 1 lone pair.
+answer: d
+hint: |-
+  C usually has 4 bonds, N has 3.
+explanation: |-
+  $1+4+5 = 10$. H–C≡N uses 8 for bonds and 2 for the lone pair on N. All octets are complete.
+```
+
+```mcf-question
+id: a6
+type: numeric
+prompt: |-
+  How many lone pairs in total does the Lewis structure of acetic acid, $\text{CH}_3\text{COOH}$, contain?
+answer: 4
+tolerance:
+  absolute: 0
+hint: |-
+  Carbon and hydrogen have none here. How many has each oxygen?
+explanation: |-
+  24 electrons. Bonds: 3 C–H, 1 C–C, C=O (2), C–O, O–H = 8 pairs. $(24-16)/2 = 4$ lone pairs, two on each oxygen.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: lewis-structures-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  How many valence electrons does the ion $\text{ClO}_2^-$ have?
+answer: 20
+tolerance:
+  absolute: 0
+hint: |-
+  Chlorine 7, each oxygen 6.
+explanation: |-
+  $7+12+1 = 20$.
+```
+
+```mcf-question
+id: b2
+type: multiple_choice
+prompt: |-
+  Which species has the same Lewis structure (same numbers of bonds and lone pairs) as $\text{N}_2$?
+options:
+  - id: a
+    text: |-
+      $\text{O}_2$
+    feedback: |-
+      12 electrons.
+  - id: b
+    text: |-
+      $\text{CN}$
+    feedback: |-
+      9 electrons.
+  - id: c
+    text: |-
+      NO
+    feedback: |-
+      11 electrons.
+  - id: d
+    text: |-
+      $\text{NO}^+$
+    feedback: |-
+      $5+6-1 = 10$ electrons.
+answer: d
+hint: |-
+  Two atoms and 10 valence electrons.
+explanation: |-
+  $\text{NO}^+$ is isoelectronic with $\text{N}_2$: a triple bond and one lone pair on each atom.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  How many double bonds does the structure of $\text{CO}_2$ that satisfies all octets contain, if both bonds are equal?
+answer: 2
+tolerance:
+  absolute: 0
+hint: |-
+  16 valence electrons.
+explanation: |-
+  Three octets need 24 electrons, 16 are available: 8 electrons are shared, four pairs, divided equally into two double bonds.
+```
+
+```mcf-question
+id: b4
+type: multiple_select
+prompt: |-
+  Which bonds would you describe as polar covalent?
+options:
+  - id: a
+    text: |-
+      Br–Br
+    feedback: |-
+      0: identical atoms.
+  - id: b
+    text: |-
+      C–F
+    feedback: |-
+      $\Delta\chi = 1.43$.
+  - id: c
+    text: |-
+      K–F
+    feedback: |-
+      3.16, metal with nonmetal: ionic.
+  - id: d
+    text: |-
+      N–H
+    feedback: |-
+      0.84.
+  - id: e
+    text: |-
+      Si–Cl
+    feedback: |-
+      1.26.
+answer: [b, d, e]
+scoring: partial
+hint: |-
+  Between about 0.4 and 1.8, nonmetals only.
+explanation: |-
+  The first three share electrons unequally. Br₂ shares equally. KF consists of ions.
+```
+
+:::mcf-end

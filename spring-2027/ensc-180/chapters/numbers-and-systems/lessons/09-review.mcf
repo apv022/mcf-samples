@@ -1,0 +1,202 @@
+---
+id: systems-review
+title: 'Chapter review: numbers and systems'
+description: 'Mixed problems on rounding, conditioning, elimination and modelling.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+---
+
+:::mcf-activity
+type: practice
+id: systems-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: sr-eps
+type: numeric
+prompt: '`eps(1)` is $2^{-52}$. What is `eps(64)/eps(1)`?'
+answer: 64
+tolerance:
+  absolute: 0
+hint: The gap doubles at each power of 2.
+explanation: '$64=2^6$, so the gap is $2^6=64$ times as large. The *relative* gap is the same.'
+```
+
+```mcf-question
+id: sr-cancel
+type: multiple_choice
+prompt: 'Which computation loses the most digits, relative to its result?'
+options:
+- id: a
+  text: '$\dfrac{3.14159265}{2.71828183}$'
+  feedback: So does division.
+- id: b
+  text: '$1.2345678\times10^{-9}\cdot 8.7\times10^{12}$'
+  feedback: Multiplication keeps relative accuracy.
+- id: c
+  text: '$5.0\times10^{8}+3.0\times10^{8}$'
+  feedback: Adding numbers of the same sign is safe.
+- id: d
+  text: '$1.00000012-1.00000007$'
+  feedback: 'Correct: eight digits agree and cancel.'
+answer: d
+hint: Only one kind of operation destroys significant digits.
+explanation: Subtraction of nearly equal numbers cancels the leading digits. The other operations keep the relative error at about the level of the inputs.
+```
+
+````mcf-question
+id: sr-saturate
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  p = uint8([10 200 90]);
+  q = p*2 - 50;
+  disp(sum(double(q)))
+  ```
+answer: 335
+tolerance:
+  absolute: 0
+hint: 'Multiply first: which element hits 255? Then subtract: does any fall below 0?'
+explanation: '`p*2` is 20, 255 (saturated), 180. Minus 50: 0 (saturated), 205, 130. The sum is $335$.'
+````
+
+```mcf-question
+id: sr-solve
+type: numeric
+prompt: 'Three friends buy fruit: 2 apples + 1 banana + 3 pears cost 7.80; 1 apple + 4 bananas cost 4.80; 5 bananas + 2 pears cost 7.50 (dollars). What does one pear cost?'
+answer: 1.5
+unit: dollars
+tolerance:
+  absolute: 0.005
+hint: 'Unknowns in the order apple, banana, pear; fill in zeros.'
+explanation: '`A = [2 1 3; 1 4 0; 0 5 2]`, `b = [7.80; 4.80; 7.50]`. By hand: $a=4.8-4b$ and $p=3.75-2.5b$. Then $9.6-8b+b+11.25-7.5b=7.8$ gives $14.5b=13.05$, so $b=0.90$, $a=1.20$ and $p=1.50$ dollars.'
+```
+
+```mcf-question
+id: sr-cond
+type: numeric
+prompt: 'The columns of $A$ are nearly parallel, and `cond(A) = 2e4`. If $\mathbf b$ is known to 4 significant digits (relative error $5\times10^{-5}$), what is the bound on the relative error of $\mathbf x$?'
+answer: 1
+tolerance:
+  relative: 0.01
+hint: Multiply.
+explanation: '$2\times10^4\cdot5\times10^{-5}=1$, or 100%. The solution may have no correct digit at all, although the computer did everything right.'
+```
+
+```mcf-question
+id: sr-overdetermined
+type: multiple_choice
+prompt: '`A` is 10×3 and `b` is 10×1. What does `A\b` return?'
+options:
+- id: a
+  text: 'The 3×1 vector that minimizes $\lVert A\mathbf x-\mathbf b\rVert$'
+  feedback: 'Correct: least squares.'
+- id: b
+  text: A 10×1 vector
+  feedback: '$\mathbf x$ has one entry per column of `A`.'
+- id: c
+  text: An exact solution of all 10 equations
+  feedback: Usually none exists.
+- id: d
+  text: 'An error, because `A` is not square'
+  feedback: Backslash handles rectangular matrices.
+answer: a
+hint: 'Three unknowns, ten equations.'
+explanation: For tall matrices the backslash solves the least-squares problem and gives no warning. The residual is then generally not zero.
+```
+
+```mcf-question
+id: sr-mesh
+type: numeric
+prompt: 'Mesh equations: $\begin{bmatrix}12&-4\\-4&10\end{bmatrix}\mathbf I=\begin{bmatrix}24\\0\end{bmatrix}$ (ohms, volts). How much power does the source in mesh 1 deliver? Give 3 significant figures.'
+answer: 55.4
+unit: W
+tolerance:
+  relative: 0.005
+hint: 'Power is source voltage times $I_1$.'
+explanation: '$I_2=0.4I_1$, so $12I_1-1.6I_1=24$ and $I_1=2.308$ A. The power is $24\cdot2.308=55.4$ W.'
+```
+
+```mcf-question
+id: sr-relerr
+type: numeric
+prompt: '$e^{-10}$ is approximated by $4.5\times10^{-5}$. The exact value is $4.53999\times10^{-5}$. What is the relative error in percent? Give 2 significant figures.'
+answer: 0.88
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: Divide the difference by the exact value.
+explanation: '$\frac{0.03999\times10^{-5}}{4.53999\times10^{-5}}=0.0088=0.88\%$.'
+```
+
+```mcf-question
+id: sr-stable-sum
+type: multiple_choice
+prompt: 'You add ten million numbers of very different sizes, all positive. Which order gives the smallest rounding error?'
+options:
+- id: a
+  text: 'In random order, with rounding to 3 digits after each step'
+  feedback: This adds error.
+- id: b
+  text: From the largest to the smallest
+  feedback: Late small terms fall into the gap of the large sum.
+- id: c
+  text: From the smallest to the largest
+  feedback: 'Correct: small terms accumulate before they meet large ones.'
+- id: d
+  text: The order never matters
+  feedback: It does in floating-point arithmetic.
+answer: c
+hint: 'What happened to `1e16 + 1`?'
+explanation: Each addition rounds relative to the size of the running sum. Keeping that sum small for as long as possible keeps the rounding errors small.
+```
+
+```mcf-question
+id: sr-elim-order
+type: ordering
+prompt: 'Order the steps of solving $\left[\begin{array}{cc|c}0&2&6\\4&1&11\end{array}\right]$ by elimination with pivoting.'
+items:
+- id: a
+  text: 'Substitute: $4x_1+3=11$'
+- id: b
+  text: 'Obtain $x_1=2$'
+- id: c
+  text: Notice that the pivot in row 1 is 0
+- id: d
+  text: 'Read $x_2=3$ from the last row'
+- id: e
+  text: Swap the two rows
+answer: [c, e, d, a, b]
+scoring: partial
+hint: What must happen before you can divide by the first pivot?
+explanation: 'After the swap the system is already triangular. Back substitution gives $x_2=3$ and $x_1=2$.'
+```
+
+````mcf-question
+id: sr-class
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  x = int16(100)/int16(3);
+  fprintf('%d %s\n', x, class(x))
+  ```
+answer: '33 int16'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Integer division rounds to the nearest integer.
+explanation: '$100/3=33.33$ rounds to 33 and stays `int16`.'
+````
+
+:::mcf-end

@@ -1,0 +1,9 @@
+id: electric-potential
+title: 'Electric potential and capacitance'
+description: 'Potential energy, potential, the link between field and potential, capacitors and dielectrics.'
+lessons:
+  - lessons/01-potential-energy-and-potential.mcf
+  - lessons/02-potential-and-field.mcf
+  - lessons/03-capacitors.mcf
+  - lessons/04-energy-and-dielectrics.mcf
+  - lessons/05-electric-potential-review.mcf

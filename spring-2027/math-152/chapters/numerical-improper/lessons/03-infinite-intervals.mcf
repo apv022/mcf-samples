@@ -1,0 +1,232 @@
+---
+id: improper-infinite
+title: "Improper integrals over infinite intervals"
+description: "Finite areas under infinitely long curves, defined by a limit."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: improper-evaluate
+    statement: "Evaluate integrals over infinite intervals as limits and state convergence or divergence."
+completion:
+  all:
+    - activity: impinf-notes
+      requirement: viewed
+    - activity: impinf-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: impinf-notes
+title: "Letting the edge run away"
+:::
+
+## Can an endless region have finite area?
+
+Compare $y=\frac1x$ and $y=\frac1{x^2}$ for $x\ge1$. Both fall towards zero, and both regions are infinitely long. Cut them off at $x=t$:
+$$\int_1^t\frac{dx}{x^2}=1-\frac1t,\qquad\int_1^t\frac{dx}x=\ln t .$$
+Now push $t$ to infinity. The first area approaches 1 and never passes it. The second grows without limit, though very slowly: to reach area 10 you must go past $x=22\,000$. The difference isn't whether the curve goes to zero. It's *how fast*.
+
+![Graphs of y equals 1 over x and y equals 1 over x squared for x at least 1. The area under the lower curve is labelled 1. The area under the upper curve is labelled infinite.](asset:improper-compare)
+
+## Definition
+
+$$\int_a^\infty f(x)\,dx=\lim_{t\to\infty}\int_a^tf(x)\,dx,\qquad \int_{-\infty}^bf(x)\,dx=\lim_{t\to-\infty}\int_t^bf(x)\,dx .$$
+If the limit exists and is finite, the integral **converges**. Otherwise it **diverges**.
+
+For both ends infinite, split at any convenient point $c$:
+$$\int_{-\infty}^\infty f\,dx=\int_{-\infty}^cf\,dx+\int_c^\infty f\,dx,$$
+and **both** pieces must converge on their own. You may not let the two ends run off at the same rate and hope they cancel. By this rule $\int_{-\infty}^\infty x\,dx$ diverges, although $\int_{-t}^tx\,dx=0$ for every $t$.
+
+## The benchmark: $p$-integrals
+
+For $p\ne1$, $\int_1^tx^{-p}\,dx=\frac{t^{1-p}-1}{1-p}$. The power $t^{1-p}$ tends to 0 if $p>1$ and to infinity if $p<1$. With the case $p=1$ from above:
+
+$$\int_1^\infty\frac{dx}{x^p}\quad\text{converges to }\frac1{p-1}\text{ if }p>1,\text{ and diverges if }p\le1 .$$
+
+Memorize this. It controls comparison tests here and the $p$-series later.
+
+## Worked example 1: a decaying product
+
+**Problem.** Evaluate $\displaystyle\int_0^\infty xe^{-2x}\,dx$.
+
+**Plan.** Replace $\infty$ by $t$, integrate by parts, then take the limit.
+
+**Solve.** With $u=x$, $v=-\frac12e^{-2x}$:
+$$\int_0^txe^{-2x}\,dx=\left(-\frac x2e^{-2x}-\frac14e^{-2x}\right)\Big|_0^t=\frac14-\frac t2e^{-2t}-\frac14e^{-2t}.$$
+As $t\to\infty$, $e^{-2t}\to0$ and $te^{-2t}=\frac t{e^{2t}}\to0$ by L'Hôpital's rule. So the integral converges to $\frac14$.
+
+**Check.** The curve peaks at $x=\frac12$ with height $\frac1{2e}\approx0.18$ and is nearly gone by $x=3$. An area of $0.25$ fits ✓.
+
+## Worked example 2: two infinite ends
+
+**Problem.** Evaluate $\displaystyle\int_{-\infty}^\infty\frac{dx}{x^2+4x+13}$.
+
+**Solve.** $x^2+4x+13=(x+2)^2+9$, with antiderivative $F(x)=\frac13\arctan\frac{x+2}3$. Split at $x=-2$:
+$$\int_{-2}^\infty=\frac13\left(\frac\pi2-0\right)=\frac\pi6,\qquad\int_{-\infty}^{-2}=\frac13\left(0+\frac\pi2\right)=\frac\pi6 .$$
+Both converge, so the total is $\frac\pi3\approx1.047$.
+
+## Worked example 3: a hidden $\infty-\infty$
+
+**Problem.** Evaluate $\displaystyle\int_1^\infty\frac{dx}{x(x+1)}$.
+
+**Solve.** Partial fractions: $\frac1x-\frac1{x+1}$. If you integrate the pieces separately, each one diverges and you get the meaningless $\infty-\infty$. Keep them together until after the limit:
+$$\int_1^t\left(\frac1x-\frac1{x+1}\right)dx=\ln\frac x{x+1}\Big|_1^t=\ln\frac t{t+1}-\ln\frac12\ \longrightarrow\ 0+\ln2 .$$
+The integral converges to $\ln2\approx0.693$.
+
+**Check.** $\frac1{x(x+1)}<\frac1{x^2}$, whose integral is 1, so the answer must be below 1 ✓.
+
+## An application: escape energy
+
+Gravity on a mass $m$ at distance $r$ from the Earth's centre is $mg\frac{R^2}{r^2}$, where $R$ is the Earth's radius. The work to move it from the surface to "infinitely far" is
+$$W=\int_R^\infty mg\frac{R^2}{r^2}\,dr=mgR^2\cdot\frac1R=mgR,$$
+a finite amount. If gravity fell off like $\frac1r$, no finite energy would be enough.
+
+## Common mistakes
+
+- **Writing $F(\infty)$** as if infinity were a number. Write the limit. Markers look for it.
+- **"The integrand goes to 0, so the integral converges."** $\frac1x$ is the counterexample.
+- **Splitting a convergent integral into divergent pieces.**
+- **Assuming symmetry handles $\int_{-\infty}^\infty$** without checking that one half converges.
+
+## Recap
+
+- Replace the infinite limit by $t$, integrate, take the limit.
+- $\int_1^\infty x^{-p}dx$ converges exactly when $p>1$.
+- Two infinite ends: two separate limits.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: impinf-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_2^\infty\frac{dx}{x^3}$.'
+answer: 0.125
+tolerance: {absolute: 0.0005}
+hint: 'An antiderivative is $-\frac1{2x^2}$.'
+explanation: '$\lim_{t\to\infty}\left(-\frac1{2t^2}+\frac18\right)=\frac18$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_select
+prompt: 'Which of these integrals converge?'
+options:
+  - {id: a, text: '$\displaystyle\int_1^\infty\frac{dx}{x^{1.01}}$'}
+  - {id: b, text: '$\displaystyle\int_1^\infty\frac{dx}{\sqrt[3]{x^2}}$'}
+  - {id: c, text: '$\displaystyle\int_1^\infty\frac{\sqrt x}{x^2}\,dx$'}
+  - {id: d, text: '$\displaystyle\int_0^\infty e^{-x/100}\,dx$'}
+  - {id: e, text: '$\displaystyle\int_0^\infty\cos x\,dx$'}
+answer: [a, c, d]
+scoring: partial
+hint: 'Write each power as $x^{-p}$.'
+explanation: '(a) $p=1.01>1$. (b) $p=\frac23$, diverges. (c) $p=\frac32$. (d) The value is 100. (e) $\sin t$ has no limit, so this diverges even though it stays bounded.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_e^\infty\frac{dx}{x(\ln x)^2}$.'
+answer: 1
+tolerance: {absolute: 0.005}
+hint: '$u=\ln x$ sends $\infty$ to $\infty$.'
+explanation: 'It becomes $\int_1^\infty u^{-2}du=1$, a $p$-integral with $p=2$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_{-\infty}^{0}\frac{e^x}{1+e^{2x}}\,dx$, to 3 decimal places.'
+answer: 0.785
+tolerance: {absolute: 0.002}
+hint: '$u=e^x$. Where does $u$ go as $x\to-\infty$?'
+explanation: '$\int_0^1\frac{du}{1+u^2}=\frac\pi4\approx0.785$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The region under $y=\frac1x$ for $x\ge1$ is rotated about the $x$-axis. Find the volume of the infinitely long solid, to 3 decimal places.'
+answer: 3.142
+tolerance: {absolute: 0.005}
+hint: 'Discs of radius $\frac1x$.'
+explanation: '$V=\pi\int_1^\infty\frac{dx}{x^2}=\pi\approx3.142$. The region itself has infinite area, but the solid has finite volume, because the radii are squared.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the energy per kilogram, in megajoules, needed to move an object from the Earth''s surface to infinitely far away. Use $g=9.8$ m/s² and $R=6.37\times10^6$ m. Give 1 decimal place.'
+answer: 62.4
+unit: MJ
+tolerance: {absolute: 0.2}
+hint: 'The notes derive $W=mgR$.'
+explanation: '$W=gR=9.8(6.37\times10^6)=6.24\times10^7$ J, which is $62.4$ MJ for each kilogram.'
+```
+
+```mcf-question
+id: p7
+type: ordering
+prompt: 'Put the steps for evaluating $\int_0^\infty xe^{-x}\,dx$ in order.'
+items:
+  - {id: s1, text: 'Integrate by parts on $[0,t]$ to get $1-te^{-t}-e^{-t}$.'}
+  - {id: s2, text: 'Conclude that the integral converges to 1.'}
+  - {id: s3, text: 'Write the integral as $\lim_{t\to\infty}\int_0^txe^{-x}\,dx$.'}
+  - {id: s4, text: 'Use L''Hôpital''s rule to show that $te^{-t}\to0$.'}
+answer: [s3, s1, s4, s2]
+scoring: partial
+hint: 'The definition comes first.'
+explanation: 'Define by a limit, integrate over a finite interval, evaluate the limit (the product $te^{-t}$ needs an argument), then state the conclusion.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: impinf-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\infty5xe^{-x^2}\,dx$.'
+answer: 2.5
+tolerance: {absolute: 0.01}
+explanation: '$u=x^2$: $\frac52\int_0^\infty e^{-u}du=\frac52$.'
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: 'Because $\displaystyle\int_{-t}^{t}\frac{2x}{1+x^2}\,dx=0$ for every $t$, the integral $\displaystyle\int_{-\infty}^{\infty}\frac{2x}{1+x^2}\,dx$ converges to 0.'
+answer: false
+explanation: 'Each half must converge by itself. $\int_0^t\frac{2x}{1+x^2}dx=\ln(1+t^2)\to\infty$, so the integral diverges.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_3^\infty\frac{4}{x^2-4}\,dx$, to 3 decimal places.'
+answer: 1.609
+tolerance: {absolute: 0.005}
+explanation: '$\ln\frac{x-2}{x+2}\Big|_3^t\to0-\ln\frac15=\ln5\approx1.609$. Splitting into two logarithms before the limit would give $\infty-\infty$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'For which value of $c$ is $\displaystyle\int_1^\infty\frac{c}{x^{5/2}}\,dx=1$?'
+answer: 1.5
+tolerance: {absolute: 0.005}
+explanation: 'With $p=\frac52$, the integral of $x^{-p}$ is $\frac1{p-1}=\frac23$. So $\frac23c=1$ and $c=\frac32$.'
+```
+
+:::mcf-end

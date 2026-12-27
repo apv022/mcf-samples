@@ -1,0 +1,224 @@
+---
+id: trig-substitution
+title: "Trigonometric substitution"
+description: "Remove square roots of quadratics by reading them as sides of a right triangle."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: trigsub-use
+    statement: "Choose the right trigonometric substitution, convert differentials and limits, and return to x with a triangle."
+completion:
+  all:
+    - activity: trigsub-notes
+      requirement: viewed
+    - activity: trigsub-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: trigsub-notes
+title: "Square roots as triangle sides"
+:::
+
+## Why introduce angles?
+
+You know that the area of a circle is $\pi r^2$, but try to prove it: the area is $4\int_0^r\sqrt{r^2-x^2}\,dx$, and nothing so far handles that root. The way in is to notice that $\sqrt{r^2-x^2}$ is a side of a right triangle with hypotenuse $r$ and one leg $x$. If $\theta$ is the angle opposite $x$, then $x=r\sin\theta$ and the root is simply $r\cos\theta$. The square root is gone.
+
+The Pythagorean theorem gives one substitution for each type of root ($a>0$):
+
+![Three right triangles. In the first, the hypotenuse is a and the legs are x and the square root of a squared minus x squared. In the second, the legs are x and a and the hypotenuse is the square root of a squared plus x squared. In the third, the hypotenuse is x, one leg is a, and the other leg is the square root of x squared minus a squared.](asset:trig-triangles)
+
+| Root | Substitution | $dx$ | Root becomes | Range of $\theta$ |
+|---|---|---|---|---|
+| $\sqrt{a^2-x^2}$ | $x=a\sin\theta$ | $a\cos\theta\,d\theta$ | $a\cos\theta$ | $-\frac\pi2\le\theta\le\frac\pi2$ |
+| $\sqrt{a^2+x^2}$ | $x=a\tan\theta$ | $a\sec^2\theta\,d\theta$ | $a\sec\theta$ | $-\frac\pi2<\theta<\frac\pi2$ |
+| $\sqrt{x^2-a^2}$ | $x=a\sec\theta$ | $a\sec\theta\tan\theta\,d\theta$ | $a\tan\theta$ | $0\le\theta<\frac\pi2$ (for $x\ge a$) |
+
+The ranges make $\cos\theta$, $\sec\theta$ or $\tan\theta$ non-negative, so that $\sqrt{a^2\cos^2\theta}=a\lvert\cos\theta\rvert=a\cos\theta$ without an absolute value.
+
+## The routine
+
+1. Look for something faster first. $\int x\sqrt{4-x^2}\,dx$ is an ordinary substitution, $u=4-x^2$.
+2. Pick the row, write $x$, $dx$ and the root in terms of $\theta$.
+3. Integrate with the methods of the last lesson.
+4. **Definite:** change the limits to $\theta$ and stop there. **Indefinite:** draw the triangle and read off the functions of $x$.
+
+## Worked example 1: a definite integral
+
+**Problem.** Evaluate $\displaystyle\int_0^3\sqrt{9-x^2}\,dx$.
+
+**Solve.** $x=3\sin\theta$, $dx=3\cos\theta\,d\theta$, $\sqrt{9-x^2}=3\cos\theta$. When $x=0$, $\theta=0$. When $x=3$, $\theta=\frac\pi2$.
+$$\int_0^{\pi/2}9\cos^2\theta\,d\theta=9\cdot\frac\pi4=\frac{9\pi}4 .$$
+
+**Check.** That is a quarter of a disc of radius 3 ✓. The same calculation with $r$ proves $A=\pi r^2$.
+
+## Worked example 2: back to $x$ with a triangle
+
+**Problem.** Find $\displaystyle\int\frac{dx}{x^2\sqrt{x^2+4}}$.
+
+**Plan.** Sum of squares, so $x=2\tan\theta$, $dx=2\sec^2\theta\,d\theta$ and $\sqrt{x^2+4}=2\sec\theta$.
+
+**Solve.**
+$$\int\frac{2\sec^2\theta\,d\theta}{4\tan^2\theta\cdot2\sec\theta}=\frac14\int\frac{\sec\theta}{\tan^2\theta}\,d\theta=\frac14\int\frac{\cos\theta}{\sin^2\theta}\,d\theta=-\frac1{4\sin\theta}+C .$$
+Now return to $x$. Since $\tan\theta=\frac x2$, the triangle has opposite side $x$, adjacent side 2 and hypotenuse $\sqrt{x^2+4}$. So $\sin\theta=\frac{x}{\sqrt{x^2+4}}$ and
+$$\int\frac{dx}{x^2\sqrt{x^2+4}}=-\frac{\sqrt{x^2+4}}{4x}+C .$$
+
+**Check.** Differentiate $-\frac{\sqrt{x^2+4}}{4x}$: $\ -\frac14\cdot\frac{\frac{x^2}{\sqrt{x^2+4}}-\sqrt{x^2+4}}{x^2}=-\frac14\cdot\frac{x^2-(x^2+4)}{x^2\sqrt{x^2+4}}=\frac1{x^2\sqrt{x^2+4}}$ ✓
+
+## Worked example 3: complete the square first
+
+**Problem.** Evaluate $\displaystyle\int_1^{2}\frac{dx}{(x^2-2x+2)^{3/2}}$.
+
+**Plan.** $x^2-2x+2=(x-1)^2+1$. Shift with $w=x-1$, then use tangent.
+
+**Solve.** $w$ runs from 0 to 1. With $w=\tan\theta$, $\theta$ runs from 0 to $\frac\pi4$, and $(w^2+1)^{3/2}=\sec^3\theta$:
+$$\int_0^1\frac{dw}{(w^2+1)^{3/2}}=\int_0^{\pi/4}\frac{\sec^2\theta}{\sec^3\theta}\,d\theta=\int_0^{\pi/4}\cos\theta\,d\theta=\frac{\sqrt2}2\approx0.707 .$$
+
+**Check.** The integrand falls from $1$ to $2^{-3/2}\approx0.354$ on an interval of length 1, so $0.707$ is possible ✓. Note that the method works for powers of the root too, not just for a single square root.
+
+## Common mistakes
+
+- **Forgetting $dx$.** Replacing $dx$ by $d\theta$ is the most frequent error on tests.
+- **Leaving $\theta$ in an indefinite answer,** or writing an answer such as $\sin(2\arctan\frac x2)$. Use $\sin2\theta=2\sin\theta\cos\theta$ and the triangle.
+- **Dropping $a$:** for $\sqrt{25-x^2}$ use $x=5\sin\theta$, not $x=\sin\theta$ or $x=25\sin\theta$.
+- **A coefficient on $x^2$.** For $\sqrt{9+4x^2}$ take $2x=3\tan\theta$, so $dx=\frac32\sec^2\theta\,d\theta$.
+
+## Recap
+
+- $a^2-x^2$: sine. $a^2+x^2$: tangent. $x^2-a^2$: secant.
+- Convert $dx$ and the limits, or return with a triangle.
+- Complete the square to reach one of these forms.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: trigsub-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each integral to the most efficient opening substitution.'
+premises:
+  - {id: m1, text: '$\int\frac{dx}{\sqrt{x^2+25}}$'}
+  - {id: m2, text: '$\int\frac{\sqrt{x^2-16}}{x}\,dx$'}
+  - {id: m3, text: '$\int x\sqrt{x^2+25}\,dx$'}
+  - {id: m4, text: '$\int\frac{x^2}{\sqrt{16-x^2}}\,dx$'}
+responses:
+  - {id: r1, text: '$x=4\sin\theta$'}
+  - {id: r2, text: '$x=5\tan\theta$'}
+  - {id: r3, text: '$x=4\sec\theta$'}
+  - {id: r4, text: '$u=x^2+25$'}
+answer: {m1: r2, m2: r3, m3: r4, m4: r1}
+scoring: partial
+hint: 'Before using a triangle, look for the derivative of the inside.'
+explanation: 'In $x\sqrt{x^2+25}$ the factor $x$ is already half the derivative of the inside, so no angles are needed. The other three follow the table: sum of squares, tangent; $x^2-a^2$, secant; $a^2-x^2$, sine.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^2\frac{x^2}{\sqrt{16-x^2}}\,dx$, to 3 decimal places.'
+answer: 0.725
+tolerance: {absolute: 0.003}
+hint: '$x=4\sin\theta$. The upper limit becomes $\frac\pi6$.'
+explanation: '$\int_0^{\pi/6}16\sin^2\theta\,d\theta=8\left(\theta-\frac{\sin2\theta}2\right)\Big|_0^{\pi/6}=\frac{4\pi}3-2\sqrt3\approx4.1888-3.4641=0.725$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\frac{dx}{(9-x^2)^{3/2}}$.'
+options:
+  - {id: a, text: '$\dfrac{x}{9\sqrt{9-x^2}}+C$', feedback: 'Correct.'}
+  - {id: b, text: '$\dfrac{x}{\sqrt{9-x^2}}+C$', feedback: '$dx=3\cos\theta\,d\theta$ and the denominator is $27\cos^3\theta$, so a factor $\frac19$ remains.'}
+  - {id: c, text: '$\dfrac{\sqrt{9-x^2}}{9x}+C$', feedback: 'You read $\cot\theta$ from the triangle instead of $\tan\theta$.'}
+  - {id: d, text: '$-\dfrac{2}{\sqrt{9-x^2}}+C$', feedback: 'The power rule needs the factor $-2x$ from the inside.'}
+answer: a
+hint: 'With $x=3\sin\theta$ the integrand reduces to a multiple of $\sec^2\theta$.'
+explanation: '$\int\frac{3\cos\theta\,d\theta}{27\cos^3\theta}=\frac19\tan\theta+C$. The triangle with opposite $x$ and hypotenuse 3 gives $\tan\theta=\frac{x}{\sqrt{9-x^2}}$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{4}\frac{dx}{\sqrt{x^2+9}}$, to 3 decimal places.'
+answer: 1.099
+tolerance: {absolute: 0.003}
+hint: '$x=3\tan\theta$ leads to $\int\sec\theta\,d\theta$. At $x=4$ the triangle is 3-4-5.'
+explanation: '$\int\sec\theta\,d\theta=\ln\lvert\sec\theta+\tan\theta\rvert$. At $x=4$: $\sec\theta=\frac53$, $\tan\theta=\frac43$, giving $\ln3$. At $x=0$: $\ln1=0$. The value is $\ln3\approx1.099$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_{2}^{4}\frac{\sqrt{x^2-4}}{x}\,dx$, to 3 decimal places.'
+answer: 1.37
+tolerance: {absolute: 0.004}
+hint: '$x=2\sec\theta$ turns it into $2\int\tan^2\theta\,d\theta$, from 0 to $\frac\pi3$.'
+explanation: '$\int_0^{\pi/3}\frac{2\tan\theta}{2\sec\theta}2\sec\theta\tan\theta\,d\theta=2\left(\tan\theta-\theta\right)\Big|_0^{\pi/3}=2\sqrt3-\frac{2\pi}3\approx1.370$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the area enclosed by the ellipse $\frac{x^2}{25}+\frac{y^2}{4}=1$, to 2 decimal places.'
+answer: 31.42
+tolerance: {absolute: 0.05}
+hint: 'The upper half is $y=\frac25\sqrt{25-x^2}$.'
+explanation: '$A=2\int_{-5}^5\frac25\sqrt{25-x^2}\,dx=\frac45\cdot\frac{25\pi}2=10\pi\approx31.42$. In general the area is $\pi ab$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: trigsub-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{1}\frac{dx}{(x^2+1)^2}$, to 3 decimal places.'
+answer: 0.643
+tolerance: {absolute: 0.002}
+explanation: '$x=\tan\theta$ gives $\int_0^{\pi/4}\cos^2\theta\,d\theta=\frac\pi8+\frac14\approx0.643$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'After the substitution $x=6\sin\theta$, the integral $\displaystyle\int_3^6\frac{\sqrt{36-x^2}}{x^2}\,dx$ becomes'
+options:
+  - {id: a, text: '$\displaystyle\int_3^6\cot^2\theta\,d\theta$', feedback: 'The limits must be converted to angles.'}
+  - {id: b, text: '$\displaystyle\int_{\pi/6}^{\pi/2}\cot^2\theta\,d\theta$', feedback: 'Correct.'}
+  - {id: c, text: '$\displaystyle\int_{\pi/6}^{\pi/2}\frac{\cos\theta}{6\sin^2\theta}\,d\theta$', feedback: 'The factor $dx=6\cos\theta\,d\theta$ is missing.'}
+  - {id: d, text: '$\displaystyle\int_{\pi/3}^{\pi/2}\cot^2\theta\,d\theta$', feedback: '$6\sin\theta=3$ means $\sin\theta=\frac12$, so $\theta=\frac\pi6$.'}
+answer: b
+explanation: '$\frac{6\cos\theta}{36\sin^2\theta}\cdot6\cos\theta=\cot^2\theta$, with $\theta$ from $\frac\pi6$ to $\frac\pi2$. The value is $\sqrt3-\frac\pi3\approx0.685$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{3/2}\frac{dx}{\sqrt{9+4x^2}}$, to 3 decimal places.'
+answer: 0.441
+tolerance: {absolute: 0.002}
+explanation: '$2x=3\tan\theta$, $dx=\frac32\sec^2\theta\,d\theta$, and the root is $3\sec\theta$. The integral is $\frac12\int_0^{\pi/4}\sec\theta\,d\theta=\frac12\ln(1+\sqrt2)\approx0.441$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'If $x=5\tan\theta$ with $\theta$ acute, express $\sin2\theta$ in terms of $x$ and evaluate it at $x=10$.'
+answer: 0.8
+tolerance: {absolute: 0.003}
+explanation: 'Triangle: opposite $x$, adjacent 5, hypotenuse $\sqrt{x^2+25}$. $\sin2\theta=2\cdot\frac{x}{\sqrt{x^2+25}}\cdot\frac5{\sqrt{x^2+25}}=\frac{10x}{x^2+25}$. At $x=10$ it is $\frac{100}{125}=0.8$.'
+```
+
+:::mcf-end

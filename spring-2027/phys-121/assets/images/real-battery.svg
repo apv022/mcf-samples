@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Real battery with a load</title>
+<desc id="d">Inside the dashed box an ideal emf is in series with internal resistance r. The terminals A and B connect to a load R.</desc>
+<rect width="480" height="240" fill="#ffffff"/>
+<rect x="40.0" y="30.0" width="160.0" height="180.0" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 4"/>
+<line x1="120.0" y1="125.0" x2="120.0" y2="155.5" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="120.0" y1="164.5" x2="120.0" y2="195.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="103.0" y1="155.5" x2="137.0" y2="155.5" stroke="#1a1a2e" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="112.0" y1="164.5" x2="128.0" y2="164.5" stroke="#1a1a2e" stroke-width="5" stroke-linecap="round"/>
+<text x="106.0" y="150.0" font-size="17" fill="#c0392b" text-anchor="middle">+</text>
+<text x="142.0" y="166.0" font-size="17" fill="#1a1a2e" text-anchor="start">ε</text>
+<polyline points="120.0,45.0 120.0,63.0 112.0,66.7 128.0,74.0 112.0,81.3 128.0,88.7 112.0,96.0 128.0,103.3 120.0,107.0 120.0,125.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="136.0" y="91.0" font-size="17" fill="#1a1a2e" text-anchor="start">r</text>
+<polyline points="120.0,45.0 120.0,40.0 380.0,40.0 380.0,70.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="380.0,70.0 380.0,98.0 372.0,101.7 388.0,109.0 372.0,116.3 388.0,123.7 372.0,131.0 388.0,138.3 380.0,142.0 380.0,170.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="396.0" y="126.0" font-size="17" fill="#1a1a2e" text-anchor="start">R</text>
+<polyline points="380.0,170.0 380.0,202.0 120.0,202.0 120.0,195.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200.0" cy="40.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="30.0" font-size="17" fill="#1a1a2e" text-anchor="middle" font-weight="700">A</text>
+<circle cx="200.0" cy="202.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<text x="210.0" y="226.0" font-size="17" fill="#1a1a2e" text-anchor="middle" font-weight="700">B</text>
+<line x1="260.0" y1="28.0" x2="303.4" y2="28.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="310.0,28.0 300.2,33.0 300.2,23.0" fill="#c0392b"/>
+<text x="285.0" y="20.0" font-size="17" fill="#c0392b" text-anchor="middle">I</text>
+<text x="250.0" y="126.0" font-size="17" fill="#1a1a2e" text-anchor="middle">V<tspan dy="4.8" font-size="12.9">AB</tspan><tspan dy="-4.8"> = ε − Ir</tspan></text>
+</svg>

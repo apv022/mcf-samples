@@ -1,0 +1,372 @@
+---
+id: categorical-venn
+title: 'Categorical claims and Venn diagrams'
+description: 'The four forms A, E, I and O, translating ordinary sentences into them, their diagrams, and which immediate inferences hold.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: translate-categorical
+    statement: 'Put ordinary sentences into one of the four categorical forms.'
+  - id: diagram-claims
+    statement: 'Draw a categorical claim on a Venn diagram and use it to test an immediate inference.'
+completion:
+  all:
+    - activity: categorical-venn-notes
+      requirement: viewed
+    - activity: categorical-venn-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: categorical-venn-notes
+title: 'All, no, some, some not'
+:::
+
+# What exactly does "all" promise?
+
+> All the emails from the admissions office were answered within a day.
+
+You later find out that the admissions office sent no emails at all. Was the sentence false? On the usual modern reading it was **true**: there was no email from the office that went unanswered. "All A are B" is taken to say only that *nothing is an A without being a B*. It doesn't promise that there are any A's.
+
+"Some", on the other hand, does promise it. "Some emails were answered" can't be true if there weren't any.
+
+Holding on to that difference is most of what you need for this lesson.
+
+## The four forms
+
+A **categorical claim** relates two groups: a **subject term** S and a **predicate term** P.
+
+| Letter | Form | Says |
+|---|---|---|
+| A | All S are P. | Nothing is S and not P. |
+| E | No S are P. | Nothing is both S and P. |
+| I | Some S are P. | At least one thing is both S and P. |
+| O | Some S are not P. | At least one thing is S and not P. |
+
+A and E are **universal**, I and O are **particular**. "Some" means *at least one*, and doesn't rule out all.
+
+## On a diagram
+
+Draw two overlapping circles. **Shading** means *empty*: nothing is here. An **X** means *occupied*: at least one thing is here. A blank region means *we don't know*.
+
+![Four Venn diagrams. A, all S are P: S outside P is shaded. E, no S are P: the overlap is shaded. I, some S are P: an X in the overlap. O, some S are not P: an X in S outside P](asset:venn-aeio)
+
+The common mistake is to read shading as "there's something here", as on a map. Here it means the reverse. To draw "all S are P", rub out the part of S that lies outside P.
+
+## Putting ordinary sentences into form
+
+Terms must be **groups of things**. "All dogs bark" becomes "All dogs are *animals that bark*".
+
+| Ordinary | Form |
+|---|---|
+| Every S is P. Any S is P. S's are always P. | All S are P. |
+| **Only** P are S. None but P are S. | All S are P. |
+| **The only** S are P. | All S are P. |
+| Nothing that is S is P. S's are never P. | No S are P. |
+| There are S's that are P. Several S are P. | Some S are P. |
+| **Not all** S are P. Not every S is P. | Some S are not P. |
+
+Watch "only". "**Only** seniors get the discount" tells you about those who get the discount: *All people who get the discount are seniors.* It doesn't promise that every senior gets it.
+
+Watch "**All** S are **not** P". "All the members are not here" could mean *no members are here* or *not all of them are*. English allows both. If the context doesn't settle it, ask, or state both readings.
+
+A claim about **one thing** ("Oslo is a capital") can be treated as "All things identical to Oslo are capitals". Here you may also mark an X for that thing, because we know that it exists.
+
+## Contradictories
+
+**A and O are contradictories**: exactly one of them is true. So are **E and I**. To deny "all S are P", it is enough that *some S are not P*. To deny "no S are P", it is enough that *some S are P*. The diagrams show this. One shades the very region where the other puts an X.
+
+"All S are P" and "No S are P" are **not** contradictories. Both are false when some S are P and some aren't.
+
+## Immediate inferences
+
+An immediate inference has just one premise. Draw the premise, then look: does the diagram already show the conclusion?
+
+**Converting** (swapping S and P):
+
+- *No S are P* → *No P are S.* **Valid.** The overlap is shaded either way.
+- *Some S are P* → *Some P are S.* **Valid.** The X in the overlap is in both.
+- *All S are P* → *All P are S.* **Invalid.** The premise shades S outside P. The conclusion needs P outside S shaded.
+- *Some S are not P* → *Some P are not S.* **Invalid.** Some animals aren't dogs. It doesn't follow that some dogs aren't animals.
+
+**Contraposing** the A form: *All S are P* → *All non-P are non-S.* **Valid.** Both say that nothing is S and non-P. This is the contrapositive again, for groups.
+
+**From all to some:** *All S are P* → *Some S are P.* On the modern reading this is **invalid**, because there may be no S at all: "all trespassers will be fined" can be true with no trespassers. Traditional logic, going back to Aristotle, assumed that every group mentioned has members, and counted this as valid. That assumption is called **existential import**. This course uses the modern reading. If an arguer clearly takes it that there are S's, add "there are some S" as a premise, and the inference is fine.
+
+## Worked example 1
+
+> "Not every flight that was delayed was cancelled." Put it in form and give its contradictory.
+
+**Plan.** "Not every S is P" is an O claim.
+
+**Solve.** S = delayed flights, P = cancelled flights. *Some delayed flights are not cancelled flights.* Contradictory: *All delayed flights are cancelled flights.*
+
+**Check.** One delayed flight that took off makes the first true and the second false. If every delayed flight was cancelled, or there were none, it is the other way round. Exactly one is true each time.
+
+## Worked example 2
+
+> "Only registered voters can sign the petition. So any registered voter can sign it." Valid?
+
+**Plan.** Translate both, then compare diagrams.
+
+**Solve.** S = people who can sign, P = registered voters. Premise: "only P are S", so *All S are P*: shade S outside P. Conclusion: *All P are S*, which needs P outside S shaded. It is blank. **Invalid.**
+
+**Check.** Counterexample: the petition is open only to registered voters *of Ward 3*. Everyone who can sign is a registered voter, but a voter in Ward 5 can't sign.
+
+## Recap
+
+Shade for empty, X for occupied, blank for unknown. "Only P are S" is "All S are P". A contradicts O, E contradicts I. E and I convert; A and O don't. "All" doesn't imply "some" unless you add that there are S's.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: categorical-venn-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Put each sentence into categorical form, with S = robots and P = things that need charging.'
+premises:
+  - id: p1
+    text: 'Robots always need charging.'
+  - id: p2
+    text: 'There are robots that don''t need charging.'
+  - id: p3
+    text: 'Nothing that is a robot needs charging.'
+  - id: p4
+    text: 'Only robots need charging.'
+  - id: p5
+    text: 'At least one robot needs charging.'
+responses:
+  - id: r1
+    text: 'Some S are P.'
+  - id: r2
+    text: 'All P are S.'
+  - id: r3
+    text: 'No S are P.'
+  - id: r4
+    text: 'All S are P.'
+  - id: r5
+    text: 'Some S are not P.'
+answer:
+  p1: r4
+  p2: r5
+  p3: r3
+  p4: r2
+  p5: r1
+scoring: partial
+reuse_responses: false
+hint: '"Only robots need charging" says something about everything that needs charging.'
+explanation: |-
+  "Always" makes the first universal: A. "There are... that don't" is O. "Nothing that is" is E. "Only S are P" means that whatever is P is S: *All P are S*. "At least one" is I.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'What does the shaded region in the diagram for "No S are P" tell you?'
+options:
+  - id: a
+    text: 'There are no S''s at all.'
+    feedback: 'Only the overlap is empty.'
+  - id: b
+    text: 'Nothing is both S and P.'
+    feedback: 'Right: shading means empty.'
+  - id: c
+    text: 'Something is both S and P.'
+    feedback: 'That is what an X would mean.'
+  - id: d
+    text: 'We don''t know whether anything is both S and P.'
+    feedback: 'That is what a blank region means.'
+answer: b
+hint: 'Shading, X and blank have three different meanings.'
+explanation: |-
+  Shading marks a region as empty. For "No S are P" the overlap is shaded. S outside P and P outside S remain blank, so we don't know whether anything is in them.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: '"It is false that all swans are white." Which claim says exactly that?'
+options:
+  - id: a
+    text: 'Some swans are not white.'
+    feedback: 'Right: the contradictory of the A claim.'
+  - id: b
+    text: 'All swans are non-white.'
+    feedback: 'The same as "no swans are white".'
+  - id: c
+    text: 'No swans are white.'
+    feedback: 'More than is needed. One black swan is enough.'
+  - id: d
+    text: 'Some swans are white.'
+    feedback: 'This could be true even if all are white.'
+answer: a
+hint: 'Which form puts an X where "all S are P" shades?'
+explanation: |-
+  "All swans are white" says that no swan is outside the white things. To deny it, say that there is one: *Some swans are not white*. Since "some" means at least one, it doesn't say how many.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which of these inferences are valid on the modern reading? Choose all that apply.'
+options:
+  - id: a
+    text: 'All entries received by email were read. So some entries were received by email.'
+  - id: b
+    text: 'No reptiles are mammals. So no mammals are reptiles.'
+  - id: c
+    text: 'Some poets are nurses. So some nurses are poets.'
+  - id: d
+    text: 'Some machines are not computers. So some computers are not machines.'
+  - id: e
+    text: 'All squares are rectangles. So all non-rectangles are non-squares.'
+  - id: f
+    text: 'All nurses are employees. So all employees are nurses.'
+answer: [b, c, e]
+scoring: partial
+hint: 'Draw the premise only. Is the conclusion already on the page?'
+explanation: |-
+  E and I claims convert, so the first two hold. Contraposing an A claim holds. The A claim doesn't convert: a cook may be an employee. The O claim doesn't convert: all computers may be machines. The last one goes from "all" to "there are some", which fails if nobody used email.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  "All the lights aren't working." The caretaker takes this to mean that the building is dark. The tenant meant that a few bulbs were out. What has happened?
+options:
+  - id: a
+    text: 'The two readings are equivalent, so there is no problem.'
+    feedback: 'E and O claims are quite different.'
+  - id: b
+    text: 'The tenant misspoke; it can only mean that no lights work.'
+    feedback: 'Many speakers use "all... not" for "not all".'
+  - id: c
+    text: 'The caretaker misread it; it can only mean that some lights are out.'
+    feedback: 'In English it can bear both readings.'
+  - id: d
+    text: 'The sentence has two readings, "no lights are working" and "not all the lights are working", and each person took a different one.'
+    feedback: 'Right.'
+answer: d
+hint: 'Which part does the "not" apply to?'
+explanation: '"All S are not P" may deny P of every S (E form) or deny that all S are P (O form). An honest standardization states which reading is used, or asks.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: categorical-venn-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which is the correct form of "None but the brave deserve a medal"?'
+options:
+  - id: a
+    text: 'All people who deserve a medal are brave.'
+    feedback: 'Right.'
+  - id: b
+    text: 'All brave people deserve a medal.'
+    feedback: 'The converse. "None but" shuts out the others without promising the brave anything.'
+  - id: c
+    text: 'Some brave people deserve a medal.'
+    feedback: 'It doesn''t say that anybody does.'
+  - id: d
+    text: 'No brave people deserve a medal.'
+    feedback: '"None but the brave" doesn''t exclude the brave.'
+answer: a
+hint: '"None but P are S" works like "only P are S".'
+explanation: 'It says that whoever deserves a medal is among the brave: *All S are P*, with S = those who deserve a medal and P = brave people.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"All S are P" and "No S are P" are both claimed about a certain group of sensors. Could both be **true** on the modern reading?'
+options:
+  - id: a
+    text: 'No, because every group has members.'
+    feedback: '"Sensors installed after the project was cancelled" may have none.'
+  - id: b
+    text: 'Yes, if there are no S''s.'
+    feedback: 'Right: then nothing breaks either claim.'
+  - id: c
+    text: 'Yes, if some S are P and some are not.'
+    feedback: 'Then both are *false*.'
+  - id: d
+    text: 'No, because they contradict each other.'
+    feedback: 'They aren''t contradictories. Each just says that a region is empty.'
+answer: b
+hint: 'Shade both regions of the S circle. What is left?'
+explanation: |-
+  The A claim shades S outside P and the E claim shades S inside P. Together they empty the whole S circle, which is possible: there are no S's. That is how the modern reading treats empty groups.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: from "Some of the samples are contaminated" it follows that some of the samples are not contaminated.'
+answer: false
+hint: 'What does "some" mean in logic?'
+explanation: |-
+  False. "Some" means at least one, and that is compatible with all. If you've tested three samples so far and all three are contaminated, "some are contaminated" is true, and nothing follows about clean ones. In conversation it may *suggest* that not all are, but a suggestion isn't a consequence.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A premise is drawn by putting an X in the S circle outside the P circle. Which claim was drawn, and what is its contradictory?'
+options:
+  - id: a
+    text: 'Some S are not P; its contradictory is No S are P.'
+    feedback: 'The contradictory has to shade the region where the X is.'
+  - id: b
+    text: 'Some S are P; its contradictory is No S are P.'
+    feedback: 'That X would be in the overlap.'
+  - id: c
+    text: 'Some S are not P; its contradictory is All S are P.'
+    feedback: 'Right.'
+  - id: d
+    text: 'All S are P; its contradictory is Some S are not P.'
+    feedback: 'The A claim is drawn with shading.'
+answer: c
+hint: 'The contradictory shades the very region with the X.'
+explanation: 'An X in S outside P: *Some S are not P* (O). The claim that empties this same region is *All S are P* (A).'
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"Only paid-up members get the newsletter. Ola is a paid-up member. So Ola gets the newsletter." Why isn''t this valid?'
+options:
+  - id: a
+    text: '"Only" should be read as "some".'
+    feedback: '"Only P are S" is a universal claim, "all S are P".'
+  - id: b
+    text: 'The first premise may be false.'
+    feedback: 'That would affect soundness, not validity.'
+  - id: c
+    text: 'It never says that Ola wants the newsletter.'
+    feedback: 'Irrelevant.'
+  - id: d
+    text: 'The first premise says that all who get it are paid-up, not that all paid-up members get it.'
+    feedback: 'Right.'
+answer: d
+hint: 'Translate "only P are S".'
+explanation: |-
+  *All who get the newsletter are paid-up members. Ola is a paid-up member.* Ola is in the bigger circle, and nothing puts Ola in the smaller one. Perhaps members must also sign up for it.
+```
+
+:::mcf-end

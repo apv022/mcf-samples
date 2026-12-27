@@ -1,0 +1,296 @@
+---
+id: interpolation
+title: 'Interpolation: values between the data'
+description: 'Linear interpolation by hand, interp1, splines, exact polynomials and why high degree fails.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+completion:
+  all:
+  - activity: interpolation-notes
+    requirement: viewed
+  - activity: interpolation-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: interpolation-notes
+title: Between the points
+:::
+
+# Interpolation: values between the data
+
+A steam table lists the density at 100 °C and at 120 °C, and you need 108 °C. The table values are considered exact, and you want a sensible value *between* them. That is **interpolation**: the curve passes through every data point. If the data contain noise and you want a trend instead, you need *fitting*, the subject of the next lesson.
+
+## Linear interpolation
+
+Between $(x_1,y_1)$ and $(x_2,y_2)$ go along the straight line:
+$$y=y_1+\frac{x-x_1}{x_2-x_1}\,(y_2-y_1).$$
+The fraction is "how far along you are", from 0 to 1. In MATLAB:
+
+```matlab
+T   = [80 100 120 140];             % deg C
+rho = [971.8 958.4 943.1 926.1];    % kg/m^3
+r = interp1(T, rho, 108);
+fprintf('%.2f kg/m^3\n', r)
+```
+```text
+952.28 kg/m^3
+```
+
+By hand: $958.4+\frac{8}{20}(943.1-958.4)=958.4-6.12=952.28$.
+
+`interp1(x,y,xq,method)` takes a vector of query points `xq`. `x` must be strictly increasing or decreasing.
+
+| Method | Curve | Smooth? | Typical use |
+|---|---|---|---|
+| `'nearest'` | steps | no | labels, categories |
+| `'linear'` (default) | straight pieces | corners at the data | tables, quick and safe |
+| `'pchip'` | cubic pieces, no overshoot | slope continuous | data that must stay monotonic |
+| `'spline'` | cubic pieces | slope and curvature continuous | smooth physical curves |
+
+**Outside the range** of the data, `interp1` returns `NaN` by default. That is a favour. *Extrapolation* is a guess about territory where you have no data. You can force it with `'extrap'`, but then you must justify it.
+
+## How wrong is linear interpolation?
+
+If the true function has second derivative $f''$, and the points are $h$ apart, then
+$$|\text{error}|\le\frac{h^2}{8}\max|f''|.$$
+So halving the spacing divides the error by 4. For $\sin x$, with $|f''|\le1$, a table with $h=0.1$ gives errors up to $0.1^2/8=0.00125$.
+
+## One polynomial through everything?
+
+Through $n$ points with different $x$ there is exactly one polynomial of degree at most $n-1$. For $n=3$: solve three linear equations for three coefficients, or call `polyfit(x,y,n-1)`.
+
+That sounds ideal, and for many points it is a disaster. High-degree polynomials through equally spaced points swing wildly near the ends. This is **Runge's phenomenon**.
+
+![The bell-shaped function 1 over 1 plus 25 x squared with 11 equally spaced points. The degree-10 polynomial through all points swings up to about 1.9 near the ends, while a cubic spline follows the function closely.](asset:fig-runge)
+
+```matlab
+f = @(x) 1./(1 + 25*x.^2);
+x = linspace(-1,1,11);  xq = linspace(-1,1,1001);
+p = polyfit(x, f(x), 10);
+errPoly   = max(abs(polyval(p,xq) - f(xq)));
+errSpline = max(abs(interp1(x, f(x), xq, 'spline') - f(xq)));
+fprintf('degree 10: %.3f   spline: %.3f\n', errPoly, errSpline)
+```
+```text
+degree 10: 1.916   spline: 0.022
+```
+
+The way out is to use *many low-degree pieces* instead of one high-degree polynomial. That is what a **spline** is: a cubic on each interval, joined so that value, slope and curvature match. As a rule, don't interpolate with a single polynomial of degree above about 5.
+
+## Worked example 1: a quadratic by hand
+
+*State.* A cam's lift is 0, 5 and 6 mm at 0, 1 and 2 (units of 10°). Find the parabola through the points and the lift at 1.5.
+
+*Plan.* $y=ax^2+bx+c$. Three points give three equations.
+
+*Solve.* $x=0$: $c=0$. $x=1$: $a+b=5$. $x=2$: $4a+2b=6$, so $2a+b=3$. Subtract: $a=-2$, $b=7$. At 1.5: $-4.5+10.5=6.0$ mm.
+
+```matlab
+p = polyfit([0 1 2], [0 5 6], 2);
+fprintf('%.4f ', p), fprintf('| %.3f %.3f\n', polyval(p,1.5), interp1([0 1 2],[0 5 6],1.5))
+```
+```text
+-2.0000 7.0000 -0.0000 | 6.000 5.500
+```
+
+*Check.* The parabola passes through the three points. Linear interpolation gives 5.5 mm. The two methods differ by 0.5 mm, which tells you that the table is too coarse to trust a third digit. Comparing two methods is a cheap estimate of uncertainty.
+
+## Worked example 2: reading a table backwards
+
+*State.* A thermistor has the resistances 32.65, 19.90, 12.49, 8.06 and 5.33 kΩ at 0, 10, 20, 30 and 40 °C. You measure 10.0 kΩ. What is the temperature?
+
+*Plan.* Swap the roles: resistance is now `x`, temperature is `y`. It is decreasing, which `interp1` accepts. Because resistance falls roughly exponentially with temperature, interpolating in $\ln R$ should be better than in $R$.
+
+*Solve.*
+
+```matlab
+Tc = [0 10 20 30 40];
+R  = [32.65 19.90 12.49 8.06 5.33];
+T1 = interp1(R, Tc, 10.0);
+T2 = interp1(log(R), Tc, log(10.0));
+fprintf('linear in R: %.2f C, linear in ln R: %.2f C\n', T1, T2)
+```
+```text
+linear in R: 25.62 C, linear in ln R: 25.08 C
+```
+
+*Check.* 10.0 lies between 12.49 (20 °C) and 8.06 (30 °C), so the answer must be between 20 and 30. The second value is closer to the truth, because the logarithm nearly straightens the curve. *Transforming the data so that they look straight* is a tool you will use again for fitting.
+
+## Common mistakes and how to spot them
+
+- **Arguments in the wrong order.** It is `interp1(x, y, xq)`.
+- **`NaN` results.** The query lies outside the table. Don't switch on extrapolation as a reflex.
+- **Interpolating noisy data.** The curve follows the noise faithfully. Fit instead.
+- **High-degree polynomials.** MATLAB may warn that the polynomial is badly conditioned. Plot the curve between the points, not only at the points.
+
+## Recap
+
+Interpolation passes through all points; fitting does not. Linear: value + fraction × difference, error $\le\frac{h^2}{8}\max|f''|$. Splines for smooth data, `pchip` if overshoot is unacceptable. Avoid one polynomial through many points. Outside the table there is no data.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: interpolation-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: in-linear
+type: numeric
+prompt: 'At 200 kPa the boiling temperature is 120.2 °C, and at 225 kPa it is 124.0 °C. Estimate it at 210 kPa by linear interpolation. Give 1 decimal.'
+answer: 121.7
+unit: °C
+tolerance:
+  absolute: 0.06
+hint: How far along the interval is 210?
+explanation: 'The fraction is $\frac{10}{25}=0.4$. $120.2+0.4\cdot3.8=121.72\approx121.7$ °C.'
+```
+
+```mcf-question
+id: in-error
+type: numeric
+prompt: 'A table of $f(x)=e^{x}$ on $0\le x\le1$ has the spacing $h=0.05$. What does the bound $\frac{h^2}{8}\max|f''''|$ give for the error of linear interpolation? Give 2 significant figures.'
+answer: 0.00085
+tolerance:
+  relative: 0.01
+hint: '$f''''=e^x$ is largest at $x=1$.'
+explanation: '$\frac{0.0025}{8}\cdot2.718=8.5\times10^{-4}$, which is $0.00085$.'
+```
+
+```mcf-question
+id: in-parabola
+type: numeric
+prompt: 'Find the parabola through $(0,3)$, $(1,2)$ and $(3,6)$. What is its value at $x=2$?'
+answer: 3
+tolerance:
+  absolute: 0.001
+hint: '$c=3$; then two equations for $a$ and $b$.'
+explanation: '$a+b=-1$ and $9a+3b=3$, so $3a+b=1$ and $a=1$, $b=-2$. At 2: $4-4+3=3$.'
+```
+
+```mcf-question
+id: in-method
+type: multiple_choice
+prompt: 'A valve''s flow must never decrease as it opens, and the measured table is increasing. Which method guarantees an increasing curve without corners?'
+options:
+- id: a
+  text: '`''spline''`'
+  feedback: It may overshoot and decrease locally.
+- id: b
+  text: A polynomial through all points
+  feedback: It can swing between the points.
+- id: c
+  text: '`''pchip''`'
+  feedback: 'Correct: it is smooth and does not overshoot the data.'
+- id: d
+  text: '`''linear''`'
+  feedback: 'Increasing, but with corners at the data.'
+answer: c
+hint: Which cubic method is shape-preserving?
+explanation: '`pchip` chooses the slopes so that each piece stays between its end values. A spline trades this for continuous curvature.'
+```
+
+```mcf-question
+id: in-nan
+type: multiple_choice
+prompt: '`interp1([10 20 30],[5 7 8],35)` returns `NaN`. Why?'
+options:
+- id: a
+  text: Three points are too few
+  feedback: Two would be enough.
+- id: b
+  text: The y values are not equally spaced
+  feedback: No such requirement exists.
+- id: c
+  text: The x values must be integers
+  feedback: 'They are, and it doesn''t matter.'
+- id: d
+  text: '35 lies outside the table, and `interp1` does not extrapolate by default'
+  feedback: Correct.
+answer: d
+hint: Compare the query with the range of x.
+explanation: 'The data end at 30. The value at 35 would be a guess, so you must ask for it explicitly with `''extrap''`.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: interpolation-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: in-inverse
+type: numeric
+prompt: 'A tank gauge gives 2.0 V at 0 m, 3.1 V at 1 m, 4.6 V at 2 m and 5.8 V at 3 m. The reading is 4.0 V. What is the depth by linear interpolation? Give 3 significant figures.'
+answer: 1.6
+unit: m
+tolerance:
+  absolute: 0.006
+hint: Voltage is now the x variable.
+explanation: '4.0 V lies between 3.1 and 4.6: $1+\frac{0.9}{1.5}=1.60$ m.'
+```
+
+```mcf-question
+id: in-spacing
+type: numeric
+prompt: 'Linear interpolation in a table with $h=0.2$ has the largest error $0.008$. To what spacing must you go for an error of at most $0.0005$ (error proportional to $h^2$)?'
+answer: 0.05
+tolerance:
+  absolute: 0.0005
+hint: The error must fall by a factor of 16.
+explanation: '$\sqrt{16}=4$, so $h=0.2/4=0.05$.'
+```
+
+```mcf-question
+id: in-runge
+type: multiple_choice
+prompt: 'You have 15 equally spaced, precise measurements of a smooth curve. Which is the best choice for a smooth curve through all of them?'
+options:
+- id: a
+  text: '`polyfit(x,y,14)`'
+  feedback: Passes through all points and swings between them.
+- id: b
+  text: '`polyfit(x,y,1)`'
+  feedback: A line does not pass through the points.
+- id: c
+  text: A cubic spline
+  feedback: Correct.
+- id: d
+  text: '`''nearest''`'
+  feedback: Gives steps.
+answer: c
+hint: '"Smooth" and "through all", without a high degree.'
+explanation: 'The spline uses low-degree pieces, so it stays close to the data between the points.'
+```
+
+````mcf-question
+id: in-table2
+type: numeric
+prompt: |-
+  What does this display? Give 2 decimals.
+
+  ```matlab
+  x = [0 2 5 9];
+  y = [1 5 2 10];
+  fprintf('%.2f\n', sum(interp1(x, y, [1 3 7])))
+  ```
+answer: 13.0
+tolerance:
+  absolute: 0.005
+hint: Interpolate three times.
+explanation: 'At 1: $1+\frac12\cdot4=3$. At 3: $5+\frac13(-3)=4$. At 7: $2+\frac24\cdot8=6$. The sum is 13.'
+````
+
+:::mcf-end

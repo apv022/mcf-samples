@@ -1,0 +1,8 @@
+id: causes
+title: 'Causes and experiments'
+description: 'What a correlation does and does not show, Mill''s methods, and how to design an experiment that can answer its question.'
+lessons:
+  - lessons/01-correlation-cause.mcf
+  - lessons/02-mills-methods.mcf
+  - lessons/03-experiments.mcf
+  - lessons/04-causes-review.mcf

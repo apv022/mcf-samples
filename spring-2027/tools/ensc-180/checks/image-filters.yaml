@@ -1,0 +1,13 @@
+samples:
+- []
+- []
+- - noout
+questions:
+  if-box: '= mean([10 20 30 40 140 40 30 20 30])'
+  if-median: '= median([10 20 30 40 140 40 30 20 30])'
+  if-sobel: 'W=[5 9 15;5 9 15;5 9 15]; disp(sum(sum(W.*[-1 0 1;-2 0 2;-1 0 1])))'
+  if-sharpen: '= 5*120-(100+110+100+90)'
+  if-kernel-sum: 'R=conv2(7*ones(5),[-1 -1 -1;-1 8 -1;-1 -1 -1],''same''); assert(R(3,3)==0)'
+  if-psnr: '= 10*log10(255^2/6.5)'
+  if-conv2-size: '= size(conv2(ones(100,80),ones(5)),1)'
+  if-gradient: '= hypot(-30,40)'

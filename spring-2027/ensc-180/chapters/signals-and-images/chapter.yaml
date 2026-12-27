@@ -1,0 +1,10 @@
+id: signals-and-images
+title: Signal and image processing
+description: 'Sampling, filters, spectra, and images treated as matrices.'
+lessons:
+- lessons/01-sampling.mcf
+- lessons/02-filtering.mcf
+- lessons/03-spectra.mcf
+- lessons/04-images.mcf
+- lessons/05-image-filters.mcf
+- lessons/09-review.mcf

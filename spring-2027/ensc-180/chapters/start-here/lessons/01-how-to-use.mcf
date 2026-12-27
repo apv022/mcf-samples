@@ -1,0 +1,143 @@
+---
+id: how-to-use
+'title': How to use this course and what it covers
+description: 'What is confirmed about ENSC 180, what is inferred, how the lessons work, and a set-up test for MATLAB or GNU Octave.'
+estimated_duration: PT35M
+completion:
+  all:
+  - activity: how-to-use-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+'type': 'notes'
+id: how-to-use-notes
+'title': 'Scope, set-up and method'
+:::
+
+# Start here
+
+This is a complete, independent set of study material for a first course in MATLAB and engineering computation. You read a short explanation, predict what code will do, run it, and then answer questions that are marked for you. Most questions can be answered with a pencil. That is deliberate: a written test asks you to trace code without a computer, and a programmer who can't trace code can't debug it either.
+
+## What this course covers and how we know
+
+**Confirmed by the SFU calendar (Spring 2027).** ENSC 180 is a 3-unit course. Its official description has two parts: an introduction to MATLAB and its use in engineering; and the implementation, verification and analysis of engineering algorithms used in signal and image processing, robotics, and communications engineering. The calendar lists ENSC 151 and MATH 151 (or MATH 150) as prerequisites, and MATH 152 and MATH 232 as corequisites. ENSC 380 (Linear Systems) and ENSC 474 (image processing) name ENSC 180 among their prerequisites, so later courses build on it.
+
+**Inferred.** The calendar does not publish a week-by-week topic list, and no public detailed outline was found. The order and depth of topics here come from what first courses in MATLAB and numerical methods normally contain. The table shows which is which.
+
+| Chapters here | Basis |
+|---|---|
+| MATLAB basics, arrays, programs, data and plots | Confirmed in general ("introduction to MATLAB"); the exact list is inferred |
+| Floating-point error, linear systems, curve fitting, numerical calculus | Inferred: usual engineering-analysis content, and needed to *verify* algorithms |
+| Signals and images, robotics, communications | Confirmed as application areas; the particular algorithms are our choice |
+| Debugging, testing, reporting | "Verification and analysis" is confirmed; the methods are our choice |
+
+Your instructor's outline, handouts and announcements always outrank this course. Test formats, weights and deadlines are theirs to set, so nothing here states any.
+
+## What you need to run code
+
+You need one of these:
+
+- **MATLAB.** Check whether your university account includes a licence; MATLAB can also run in a web browser.
+- **GNU Octave.** Free software that runs nearly all the MATLAB in this course. Every code sample here was run in Octave 8.4. Where Octave and MATLAB differ, the lesson says so, and the Reference chapter collects the differences.
+
+Results shown under a code block are what the program prints. MATLAB and Octave space out displayed variables slightly differently (`x = 5` on one line or on two); the numbers are the same.
+
+## How a lesson works
+
+1. **Read the notes with the program open.** Before running each sample, write down what you expect. A wrong prediction that you then explain teaches more than ten samples you only read.
+2. **Practice.** Each question has a hint and a full solution.
+3. **Check.** A few new questions. Go on when you score 70% or more.
+4. **Chapter review.** Mixed questions, so that you also have to choose the method.
+
+The *Projects* chapter has three larger programs with data, starter code and expected results. The *Cumulative* chapter has four practice tests. Take those on paper first and run the code afterwards.
+
+## Three habits that this course insists on
+
+- **State units in names or comments.** `v_mps` or `v = 12; % m/s` prevents the most common engineering coding error.
+- **Test against a case you can do by hand** before you believe a case you can't.
+- **Report a number with the evidence for it**: a residual, a comparison with a finer step, or a known limit.
+
+## Set-up test
+
+Create a new script, paste the lines below, and run it.
+
+```matlab
+k = 1:10;                 % the integers 1 to 10
+s = sum(k.^2);            % sum of squares
+fprintf('s = %d\n', s);
+fprintf('mean = %.2f\n', s/numel(k));
+```
+```text
+s = 385
+mean = 38.50
+```
+
+If you see those two lines, you are ready. If you see an error, read its first line: it names the problem and usually the line number. The most common causes at this stage are a missing dot in `.^`, and a file name with a space or starting with a digit (`1test.m` is not a legal script name; `test1.m` is).
+
+:::mcf-end
+
+:::mcf-activity
+'type': practice
+id: how-to-use-practice
+'title': Set-up practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: setup-sum
+'type': 'numeric'
+prompt: 'Change the set-up script so that `k = 1:20`. What value of `s` does it print?'
+answer: 2870
+'tolerance':
+  absolute: 0
+hint: 'Only the first line changes. Run it, or use $\sum_{k=1}^{n}k^2 = \frac{n(n+1)(2n+1)}{6}$.'
+explanation: 'With $n=20$: $\frac{20\cdot 21\cdot 41}{6} = 2870$. Checking code against a formula you trust is your first *verification*.'
+```
+
+```mcf-question
+id: setup-name
+'type': multiple_choice
+prompt: 'You save a script and MATLAB refuses to run it by name. Which file name is legal?'
+'options':
+- id: a
+  'text': '`lab1_part2.m`'
+  'feedback': 'Correct: letters, digits and underscores, starting with a letter.'
+- id: b
+  'text': '`1lab_part2.m`'
+  'feedback': 'A name can''t start with a digit.'
+- id: c
+  'text': '`lab1-part2.m`'
+  'feedback': 'The hyphen is read as a minus sign: `lab1 - part2`.'
+- id: d
+  'text': '`lab1 part2.m`'
+  'feedback': A space splits the name into two words.
+answer: a
+hint: A script name follows the same rules as a variable name.
+explanation: 'Script, function and variable names must start with a letter and may contain only letters, digits and underscores. So `lab1_part2.m` is the only legal one.'
+```
+
+```mcf-question
+id: scope-confirmed
+'type': multiple_select
+prompt: 'According to the notes, which statements about ENSC 180 are confirmed by the SFU calendar rather than inferred? Select all that apply.'
+'options':
+- id: a
+  'text': It includes algorithms used in robotics and communications engineering.
+- id: b
+  'text': It includes algorithms used in signal and image processing.
+- id: c
+  'text': Its final exam is open book.
+  'feedback': 'The calendar says nothing about exam format. Check your outline.'
+- id: d
+  'text': It introduces MATLAB and its use in engineering.
+- id: e
+  'text': It spends exactly two weeks on differential equations.
+  'feedback': 'No week-by-week plan is published in the calendar.'
+answer: [a, b, d]
+scoring: partial
+hint: Look at the two-part official description.
+explanation: 'The calendar description names MATLAB, engineering use, and algorithms from signal and image processing, robotics and communications. Topic order, time per topic and exam format are not in it.'
+```
+
+:::mcf-end

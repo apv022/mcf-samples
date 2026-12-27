@@ -1,0 +1,204 @@
+---
+id: eigen-review
+title: "Chapter review: eigenvalues and dynamics"
+estimated_duration: PT85M
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Before you start"
+:::
+
+# Mixed review
+
+Three habits prevent most lost marks here.
+
+1. **Check trace and determinant** as soon as you have the eigenvalues.
+2. **Multiply** to check each eigenvector. It takes one line.
+3. **Ask which kind of time you have.** Steps: compare $\lvert\lambda\rvert$ with 1. Continuous time: compare $\operatorname{Re}\lambda$ with 0.
+
+| Quantity | Discrete, $\mathbf x_{k+1}=A\mathbf x_k$ | Continuous, $\mathbf x'=A\mathbf x$ |
+|---|---|---|
+| Building block | $\lambda^k\mathbf v$ | $e^{\lambda t}\mathbf v$ |
+| Goes to $\mathbf0$ if | all $\lvert\lambda\rvert<1$ | all $\operatorname{Re}\lambda<0$ |
+| Rotation per step or unit time | argument of $\lambda$ | $\operatorname{Im}\lambda$ |
+| Dominant term | largest $\lvert\lambda\rvert$ | largest $\operatorname{Re}\lambda$ |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: review
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Find the smaller eigenvalue of $\begin{bmatrix}6&-1\\2&3\end{bmatrix}$.'
+answer: 4
+tolerance: 0.001
+hint: "Trace 9, determinant 20."
+explanation: '$\lambda^2-9\lambda+20=(\lambda-4)(\lambda-5)$. The smaller is $4$, with eigenvector $(1,2)$.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&1\\-2&4\end{bmatrix}$, with $A(1,1)=2(1,1)$ and $A(1,2)=3(1,2)$. Find the first entry of $A^5(2,3)$.'
+answer: 275
+tolerance: 0.01
+hint: "Write $(2,3)$ in terms of the eigenvectors."
+explanation: '$(2,3)=(1,1)+(1,2)$, so $A^5(2,3)=32(1,1)+243(1,2)=(275,518)$.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: 'Compute $(1-i)^8$.'
+answer: 16
+tolerance: 0.001
+hint: "Square repeatedly, or use polar form."
+explanation: '$(1-i)^2=-2i$, $(1-i)^4=-4$, $(1-i)^8=16$. In polar form: $(\sqrt2)^8e^{-2\pi i}=16$.'
+```
+
+```mcf-question
+id: r4
+type: true_false
+prompt: '$\begin{bmatrix}2&0&1\\0&3&0\\0&0&3\end{bmatrix}$ is diagonalizable.'
+answer: true
+hint: "The repeated eigenvalue is the one to check."
+explanation: 'True. For $\lambda=3$: $A-3I=\begin{bmatrix}-1&0&1\\0&0&0\\0&0&0\end{bmatrix}$ has two free variables, with basis $(0,1,0),(1,0,1)$. Together with $(1,0,0)$ for $\lambda=2$ that is three independent eigenvectors.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'What is the largest number of linearly independent eigenvectors of $\begin{bmatrix}2&0&0\\0&2&1\\1&0&2\end{bmatrix}$?'
+answer: 1
+tolerance: 0.001
+hint: "Find the rank of $A-2I$."
+explanation: 'The characteristic polynomial is $(\lambda-2)^3$ up to sign: expand $\det(A-\lambda I)$ along the first row. $A-2I=\begin{bmatrix}0&0&0\\0&0&1\\1&0&0\end{bmatrix}$ has rank 2, so the only eigenspace has dimension $1$, spanned by $(0,1,0)$.'
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: 'The steady state of $P=\begin{bmatrix}1-p&0.4\\p&0.6\end{bmatrix}$ is $\left(\frac23,\frac13\right)$. Find $p$.'
+answer: 0.2
+tolerance: 0.002
+hint: "Balance the flow out of state 1 with the flow into it."
+explanation: '$p\cdot\frac23=0.4\cdot\frac13$, so $p=0.2$. Check: $0.8\cdot\frac23+0.4\cdot\frac13=\frac{2}{3}$.'
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: "Let $\\mathbf x'=\\begin{bmatrix}1&-3\\\\3&1\\end{bmatrix}\\mathbf x$ with $\\mathbf x(0)=(1,0)$. Find $\\lVert\\mathbf x(1)\\rVert$ to 3 significant figures."
+answer: 2.72
+tolerance: 0.02
+hint: "Which part of the eigenvalue controls the length?"
+explanation: 'The eigenvalues are $1\pm3i$ and $\mathbf x(t)=e^{t}(\cos3t,\sin3t)$. The length is $e^{t}$, so at $t=1$ it is $e\approx2.72$. Check: $\mathbf x''(0)=(1,3)=A(1,0)$.'
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: 'The eigenvalues of a $3\times3$ matrix are the roots of $\lambda^3-4\lambda^2+\lambda+6=0$. Find $\det A$.'
+answer: -6
+tolerance: 0.001
+hint: "You can factor, or relate the constant term to the product of the roots."
+explanation: 'The roots are $-1$, $2$, $3$: $-1-4-1+6=0$ ✓, and $\lambda^2-5\lambda+6$ is left. Their product is $-6$. In general the constant term of a monic cubic is minus the product of its roots.'
+```
+
+```mcf-question
+id: r9
+type: true_false
+prompt: 'If $B=P^{-1}AP$, then $A$ and $B$ have the same eigenvectors.'
+answer: false
+hint: "Follow an eigenvector of $A$ through the change of coordinates."
+explanation: 'False. They have the same eigen**values**. If $A\mathbf v=\lambda\mathbf v$, then $B(P^{-1}\mathbf v)=P^{-1}A\mathbf v=\lambda(P^{-1}\mathbf v)$, so the eigenvectors of $B$ are $P^{-1}\mathbf v$. For instance, a diagonal $D$ has eigenvectors $\mathbf e_i$ while $A=PDP^{-1}$ has the columns of $P$.'
+```
+
+```mcf-question
+id: r10
+type: multiple_select
+prompt: 'A $3\times3$ matrix $A$ has eigenvalues $0,1,2$. Which are true?'
+options:
+  - {id: a, text: '$A$ is diagonalizable.'}
+  - {id: b, text: '$\operatorname{rank}A=2$.'}
+  - {id: c, text: '$\det A=2$.', feedback: 'The product of the eigenvalues includes 0.'}
+  - {id: d, text: '$A+I$ is invertible.'}
+answer: [a, b, d]
+scoring: partial
+hint: "Three different eigenvalues."
+explanation: 'Different eigenvalues give (a). The eigenspace for 0 is one-dimensional, so the rank is $3-1=2$. $A+I$ has eigenvalues $1,2,3$, none of them 0, so it is invertible with determinant 6. $\det A=0$.'
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A sequence satisfies $y_{k+2}=2y_{k+1}+3y_k$, $y_0=1$, $y_1=7$. Find $y_5$.'
+answer: 487
+tolerance: 0.1
+hint: "Roots of $\\lambda^2-2\\lambda-3$."
+explanation: 'The roots are $3,-1$: $y_k=c_13^k+c_2(-1)^k$, $c_1+c_2=1$, $3c_1-c_2=7$, so $c_1=2$, $c_2=-1$. $y_5=486+1=487$. Direct: $1,7,17,55,161,487$.'
+```
+
+```mcf-question
+id: r12
+type: numeric
+prompt: 'If $-1$ is an eigenvalue of $A$, what number must be an eigenvalue of $A^2-3A+2I$?'
+answer: 6
+tolerance: 0.001
+hint: "Apply the expression to an eigenvector."
+explanation: '$(A^2-3A+2I)\mathbf v=((-1)^2-3(-1)+2)\mathbf v=6\mathbf v$.'
+```
+
+```mcf-question
+id: r13
+type: numeric
+prompt: "For $\\mathbf x'=\\begin{bmatrix}-1&3\\\\2&0\\end{bmatrix}\\mathbf x$, the solution starting at $(a,4)$ tends to $\\mathbf0$. Find $a$."
+answer: -6
+tolerance: 0.001
+hint: "The origin is a saddle. Which line leads in?"
+explanation: '$\lambda^2+\lambda-6=(\lambda+3)(\lambda-2)$. Only starts along the eigenvector for $-3$ decay. $(A+3I)\mathbf v=\mathbf0$: $2v_1+3v_2=0$, so $\mathbf v=(3,-2)$. With second entry 4 the multiple is $-2$: $(-6,4)$.'
+```
+
+```mcf-question
+id: r14
+type: multiple_choice
+prompt: 'A real matrix $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$ rotates by 60° counterclockwise and halves lengths. What is $a$?'
+options:
+  - {id: a, text: '$\frac14$', feedback: 'Right.'}
+  - {id: b, text: '$\frac12$', feedback: 'This is $\cos60°$ without the scaling.'}
+  - {id: c, text: '$\frac{\sqrt3}{4}$', feedback: 'This is $b$.'}
+  - {id: d, text: '$1$', feedback: 'This is $2\cos60°$: it doubles instead of halving.'}
+answer: a
+hint: "$a=r\\cos\\varphi$."
+explanation: '$a=\frac12\cos60°=\frac14$ and $b=\frac12\sin60°=\frac{\sqrt3}{4}$. The eigenvalues are $a\pm bi$ with modulus $\frac12$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: proofs
+title: "Write it out"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Prove: if $A^2=A$, then every eigenvalue of $A$ is 0 or 1. Then explain what this says about projections.'
+hint: "Apply $A$ twice to an eigenvector."
+explanation: |-
+  Let $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf0$. Then $A^2\mathbf v=A(\lambda\mathbf v)=\lambda^2\mathbf v$. Since $A^2=A$, also $A^2\mathbf v=\lambda\mathbf v$. So $(\lambda^2-\lambda)\mathbf v=\mathbf0$, and as $\mathbf v\neq\mathbf0$, $\lambda(\lambda-1)=0$. ∎
+
+  A projection keeps vectors in its range ($\lambda=1$) and kills vectors in its kernel ($\lambda=0$). Nothing is ever stretched by any other factor. Note where $\mathbf v\neq\mathbf0$ is used: without it you couldn't conclude that the number is zero.
+```
+
+:::mcf-end

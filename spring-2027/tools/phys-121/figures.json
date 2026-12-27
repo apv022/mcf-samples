@@ -1,0 +1,372 @@
+[
+ {
+  "id": "reflection-law",
+  "title": "Law of reflection",
+  "desc": "A ray strikes a horizontal mirror and leaves at the same angle to the dashed normal on the other side."
+ },
+ {
+  "id": "plane-mirror-image",
+  "title": "Image in a plane mirror",
+  "desc": "Two rays from a point object reflect into an eye. Extended backwards they meet the same distance behind the mirror."
+ },
+ {
+  "id": "refraction-snell",
+  "title": "Refraction at a boundary",
+  "desc": "A ray passes from air into glass and bends toward the normal."
+ },
+ {
+  "id": "apparent-depth",
+  "title": "Apparent depth",
+  "desc": "Rays from a coin under water bend away from the normal at the surface, so the coin appears shallower than it is."
+ },
+ {
+  "id": "total-internal-reflection",
+  "title": "Three rays from glass toward air",
+  "desc": "Below the critical angle the ray escapes; at the critical angle it grazes the surface; above it, all light reflects."
+ },
+ {
+  "id": "optical-fibre",
+  "title": "Light guided in an optical fibre",
+  "desc": "A ray enters the core and zigzags by total internal reflection at the boundary with the cladding."
+ },
+ {
+  "id": "concave-mirror-rays",
+  "title": "Concave mirror, object beyond C",
+  "desc": "Three principal rays from the object tip meet in front of the mirror and form a real, inverted, smaller image."
+ },
+ {
+  "id": "convex-mirror-rays",
+  "title": "Convex mirror",
+  "desc": "Reflected rays spread out; extended behind the mirror they meet at an upright, smaller, virtual image."
+ },
+ {
+  "id": "converging-lens-real",
+  "title": "Converging lens, real image",
+  "desc": "Three principal rays from the object tip cross on the far side and form a real, inverted image."
+ },
+ {
+  "id": "magnifier-rays",
+  "title": "Converging lens used as a magnifier",
+  "desc": "With the object inside the focal length the outgoing rays diverge; traced back they meet at an upright, enlarged, virtual image."
+ },
+ {
+  "id": "diverging-lens-rays",
+  "title": "Diverging lens",
+  "desc": "The parallel ray bends away as if from the near focal point. The image is upright, smaller and virtual, on the object's side."
+ },
+ {
+  "id": "two-lens-system",
+  "title": "Two lenses in a row",
+  "desc": "The image made by lens 1 is the object for lens 2. Its distance from lens 2 is the separation minus the first image distance."
+ },
+ {
+  "id": "eye-correction",
+  "title": "Short sight and its correction",
+  "desc": "Above: parallel rays focus in front of the retina of a short-sighted eye. Below: a diverging lens spreads them so they focus on the retina."
+ },
+ {
+  "id": "refracting-telescope",
+  "title": "Refracting telescope",
+  "desc": "Parallel rays from a distant star are focused by the objective; the eyepiece, one focal length beyond that point, makes them parallel again at a larger angle."
+ },
+ {
+  "id": "lens-bench",
+  "title": "Lens bench for the lab",
+  "desc": "A lit object, a converging lens and a screen on a straight ruler, with object distance and image distance marked."
+ },
+ {
+  "id": "superposition",
+  "title": "Constructive and destructive interference",
+  "desc": "Left: two waves in step add to a wave of double amplitude. Right: two waves half a wavelength apart cancel."
+ },
+ {
+  "id": "double-slit-geometry",
+  "title": "Double-slit geometry",
+  "desc": "Two slits a distance d apart send light to a point P at height y on a distant screen. The lower path is longer by d sin θ."
+ },
+ {
+  "id": "double-slit-intensity",
+  "title": "Double-slit pattern",
+  "desc": "Equal bright fringes spaced λL/d apart, for slits so narrow that the single-slit envelope can be ignored."
+ },
+ {
+  "id": "thin-film",
+  "title": "Reflections from a thin film",
+  "desc": "Ray 1 reflects from the top of the film and ray 2 from the bottom. Ray 2 travels an extra 2t inside the film."
+ },
+ {
+  "id": "single-slit",
+  "title": "Single-slit diffraction",
+  "desc": "A slit of width a. For the first dark fringe, each ray from the top half cancels one from the bottom half a distance a/2 below it."
+ },
+ {
+  "id": "rayleigh",
+  "title": "Two point images and the Rayleigh criterion",
+  "desc": "Left: well separated images. Middle: just resolved, the centre of one on the first dark ring of the other. Right: not resolved."
+ },
+ {
+  "id": "charging-by-induction",
+  "title": "Charging by induction",
+  "desc": "A charged rod pushes electrons to the far side of a metal sphere, a wire lets them leave, and the sphere keeps a net positive charge."
+ },
+ {
+  "id": "coulomb-superposition",
+  "title": "Forces on a charge at a right-angle corner",
+  "desc": "Charge q3 sits at the corner of a right triangle. Positive q1 pushes it along +x and negative q2 pulls it up, and the two forces add to the net force."
+ },
+ {
+  "id": "field-lines-point",
+  "title": "Field lines of single charges",
+  "desc": "Field lines point straight out from a positive charge and straight in to a negative charge, and spread apart with distance."
+ },
+ {
+  "id": "field-lines-dipole",
+  "title": "Field lines of a dipole",
+  "desc": "Lines leave the positive charge and end on the negative charge. The field at the midpoint points from plus to minus."
+ },
+ {
+  "id": "field-lines-equal",
+  "title": "Field lines of two equal positive charges",
+  "desc": "Lines from the two charges bend away from each other. The field is zero at the midpoint."
+ },
+ {
+  "id": "rod-on-axis",
+  "title": "Field on the axis of a charged rod",
+  "desc": "A thin rod from x = 0 to x = L. The slice dx at x is a distance L + a − x from the point P."
+ },
+ {
+  "id": "ring-on-axis",
+  "title": "Field on the axis of a charged ring",
+  "desc": "Every element dq of the ring is a distance r from P. Sideways parts cancel in opposite pairs, leaving only the part along the axis."
+ },
+ {
+  "id": "plates-deflection",
+  "title": "Electron between charged plates",
+  "desc": "An electron enters a uniform downward field and curves up toward the positive plate, then travels in a straight line."
+ },
+ {
+  "id": "dipole-torque",
+  "title": "Dipole in a uniform field",
+  "desc": "The two forces qE are equal and opposite but act at different points, so they turn the dipole toward the field direction."
+ },
+ {
+  "id": "flux-tilt",
+  "title": "Flux through a flat surface at three angles",
+  "desc": "The flux is largest when the area vector is parallel to the field, smaller when tilted, and zero when the surface lies along the field."
+ },
+ {
+  "id": "closed-surface-flux",
+  "title": "Flux through closed surfaces",
+  "desc": "Left: a surface around a charge has only outward lines, so net flux. Right: with the charge outside, every line that enters also leaves."
+ },
+ {
+  "id": "gauss-sphere",
+  "title": "Gaussian spheres for a charged ball",
+  "desc": "A uniformly charged ball of radius R with one Gaussian sphere inside it and one outside. The field is radial and has the same size everywhere on each sphere."
+ },
+ {
+  "id": "ball-field-graph",
+  "title": "Field of a uniformly charged ball",
+  "desc": "The field grows in proportion to r inside the ball, peaks at the surface, and falls as 1/r squared outside."
+ },
+ {
+  "id": "gauss-cylinder",
+  "title": "Gaussian cylinder around a charged line",
+  "desc": "A cylinder of radius r and length ℓ around a long charged line. Field lines cross only the curved side."
+ },
+ {
+  "id": "gauss-pillbox",
+  "title": "Gaussian pillbox through a charged sheet",
+  "desc": "A short box pokes through a large charged sheet. The field leaves through both end faces and none crosses the sides."
+ },
+ {
+  "id": "conductor-cavity",
+  "title": "Charge inside a conducting shell",
+  "desc": "A charge +q in the cavity draws −q to the inner surface. The neutral shell is left with +q on its outer surface."
+ },
+ {
+  "id": "conductor-in-field",
+  "title": "Conducting ball in a uniform field",
+  "desc": "Charges move until the field inside is zero. Outside, field lines bend to meet the surface at right angles."
+ },
+ {
+  "id": "equipotentials",
+  "title": "Equipotentials and field lines",
+  "desc": "Left: around a point charge the equipotentials are circles, closer together near the charge. Right: in a uniform field they are evenly spaced parallel lines at right angles to the field."
+ },
+ {
+  "id": "ball-potential-graph",
+  "title": "Field and potential of a charged conducting ball",
+  "desc": "Inside the ball the field is zero and the potential is constant. Outside, the field falls as 1/r squared and the potential as 1/r."
+ },
+ {
+  "id": "potential-slope-graph",
+  "title": "Potential against position",
+  "desc": "Potential rises from 0 to 40 V over 2 m, stays flat to 4 m, then falls to −20 V at 7 m."
+ },
+ {
+  "id": "capacitor-dielectric",
+  "title": "Capacitor without and with a dielectric",
+  "desc": "The dielectric's surfaces carry bound charge opposite to the plates, which weakens the field between them."
+ },
+ {
+  "id": "capacitor-network",
+  "title": "Capacitor network",
+  "desc": "A 12 V battery across C1 in series with a parallel pair, C2 and C3."
+ },
+ {
+  "id": "drift-current",
+  "title": "Drift of electrons in a wire",
+  "desc": "Electrons drift slowly opposite to the field while the conventional current points along the field."
+ },
+ {
+  "id": "iv-graphs",
+  "title": "Current against voltage",
+  "desc": "A resistor gives a straight line through the origin. A filament lamp's curve bends over because its resistance rises as it heats."
+ },
+ {
+  "id": "resistor-network",
+  "title": "Resistor network",
+  "desc": "A 12 V battery drives current through 4 ohms in series with 6 ohms and 12 ohms in parallel."
+ },
+ {
+  "id": "real-battery",
+  "title": "Real battery with a load",
+  "desc": "Inside the dashed box an ideal emf is in series with internal resistance r. The terminals A and B connect to a load R."
+ },
+ {
+  "id": "kirchhoff-circuit",
+  "title": "Two-loop circuit",
+  "desc": "Two batteries, 10 V on the left and 4 V on the right, with 2 ohms, 3 ohms and 4 ohms. Currents I1 and I2 enter the top node, I3 leaves it through the middle branch."
+ },
+ {
+  "id": "meters",
+  "title": "Connecting meters",
+  "desc": "The ammeter is in series with the lamp, so the lamp's current passes through it. The voltmeter is across the lamp."
+ },
+ {
+  "id": "wheatstone",
+  "title": "Wheatstone bridge",
+  "desc": "Four resistors in a diamond with a meter across the middle. The meter reads zero when the two sides divide the voltage in the same ratio."
+ },
+ {
+  "id": "rc-circuit",
+  "title": "RC charging and discharging circuit",
+  "desc": "With the switch at a the battery charges the capacitor through R. At b the capacitor discharges through R."
+ },
+ {
+  "id": "rc-curves",
+  "title": "Charging and discharging curves",
+  "desc": "Charging approaches the battery voltage; discharging falls to zero. After one time constant charging has reached 63 percent and discharging has fallen to 37 percent."
+ },
+ {
+  "id": "charge-circle",
+  "title": "Charge circling in a magnetic field",
+  "desc": "With the field into the page a positive charge circles counter-clockwise. The force always points to the centre."
+ },
+ {
+  "id": "mass-spectrometer",
+  "title": "Velocity selector and mass spectrometer",
+  "desc": "Crossed fields let only one speed through. In the second region the ions turn in half circles whose diameter depends on mass."
+ },
+ {
+  "id": "wire-force",
+  "title": "Force on a current-carrying wire",
+  "desc": "A wire carrying current to the right in a field into the page is pushed upward."
+ },
+ {
+  "id": "loop-torque",
+  "title": "Torque on a current loop seen from the side",
+  "desc": "Current comes out of the page on one side of the loop and goes in on the other. The two forces turn the loop so that its magnetic moment lines up with the field."
+ },
+ {
+  "id": "hall-effect",
+  "title": "Hall effect in a metal strip",
+  "desc": "Electrons drifting left in a field into the page are pushed to one edge. The other edge becomes positive, and a voltage appears across the strip."
+ },
+ {
+  "id": "wire-field",
+  "title": "Field of a long straight wire",
+  "desc": "Seen end-on with the current out of the page, field lines are circles running counter-clockwise, farther apart at larger distance."
+ },
+ {
+  "id": "biot-savart-element",
+  "title": "Field of a current element",
+  "desc": "A short piece dl of a wire makes a small field at P, perpendicular to both the piece and the line joining it to P."
+ },
+ {
+  "id": "loop-field",
+  "title": "Field on the axis of a current loop",
+  "desc": "Opposite elements of the loop make field contributions whose sideways parts cancel, leaving a field along the axis."
+ },
+ {
+  "id": "parallel-wires",
+  "title": "Forces between parallel currents",
+  "desc": "Currents in the same direction attract, and opposite currents repel."
+ },
+ {
+  "id": "ampere-loops",
+  "title": "Amperian loop around currents",
+  "desc": "A closed path encircles 5 A out of the page and 2 A into the page. A 4 A current lies outside the path."
+ },
+ {
+  "id": "solenoid",
+  "title": "Cross-section of a solenoid",
+  "desc": "The field inside a long solenoid is uniform and along the axis; outside it is nearly zero. A rectangular path of length ℓ has one side inside."
+ },
+ {
+  "id": "lenz-magnet",
+  "title": "Magnet approaching a ring",
+  "desc": "A magnet's north pole moves toward a ring. The induced current makes a field that points back toward the magnet and pushes it away."
+ },
+ {
+  "id": "sliding-rod",
+  "title": "Rod sliding on rails",
+  "desc": "A rod of length ℓ moves right on rails joined by a resistor, in a field into the page. The induced current runs counter-clockwise and the magnetic force on the rod opposes its motion."
+ },
+ {
+  "id": "generator",
+  "title": "Rotating coil generator",
+  "desc": "A coil turning in a uniform field gives a flux that varies as a cosine and an emf that varies as a sine, largest when the flux is zero."
+ },
+ {
+  "id": "transformer",
+  "title": "Transformer",
+  "desc": "Two coils share an iron core, so the same changing flux passes through every turn of both."
+ },
+ {
+  "id": "rl-circuit",
+  "title": "RL circuit and its current",
+  "desc": "After the switch closes the current rises toward ε/R with time constant L/R."
+ },
+ {
+  "id": "lc-oscillation",
+  "title": "LC oscillation",
+  "desc": "Charge and current vary as cosine and sine. Energy moves back and forth between the capacitor and the inductor."
+ },
+ {
+  "id": "phasor-triangle",
+  "title": "Phasors and the impedance triangle",
+  "desc": "Resistor voltage lies along the current. Inductor voltage leads by 90 degrees and capacitor voltage lags by 90 degrees. Their sum gives impedance Z at phase angle φ."
+ },
+ {
+  "id": "resonance-curve",
+  "title": "Resonance curves",
+  "desc": "Current amplitude against frequency for a small and a large resistance. Both peak at the resonance frequency, and the small resistance gives a tall narrow peak."
+ },
+ {
+  "id": "displacement-current",
+  "title": "Charging capacitor and Ampère's law",
+  "desc": "A wire charges a capacitor. Between the plates no charge flows, but the growing electric field acts as a displacement current."
+ },
+ {
+  "id": "em-wave",
+  "title": "Electromagnetic wave",
+  "desc": "Electric field E along y and magnetic field B along z vary in step and at right angles to each other while the wave moves along x."
+ },
+ {
+  "id": "polarizers",
+  "title": "Light through two polarizers",
+  "desc": "Unpolarized light loses half its intensity at the first polarizer. The second passes the fraction cos squared of the angle between the axes."
+ }
+]

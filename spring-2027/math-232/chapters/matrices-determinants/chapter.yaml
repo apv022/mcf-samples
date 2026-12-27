@@ -1,0 +1,10 @@
+id: matrices-determinants
+title: "Matrix algebra and determinants"
+description: "Products, inverses, elementary matrices, LU factorization, and the determinant as a number, a test and an area."
+lessons:
+  - lessons/01-matrix-operations.mcf
+  - lessons/02-inverse.mcf
+  - lessons/03-lu.mcf
+  - lessons/04-determinants.mcf
+  - lessons/05-determinant-uses.mcf
+  - lessons/06-review.mcf

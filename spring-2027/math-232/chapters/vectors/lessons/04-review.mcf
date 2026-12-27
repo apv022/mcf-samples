@@ -1,0 +1,184 @@
+---
+id: vectors-review
+title: "Chapter review: vectors, lines and planes"
+estimated_duration: PT70M
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Before you start"
+:::
+
+# Mixed review
+
+These problems aren't in lesson order and don't name a method. Before each one, say to yourself what is being asked: a **weight**, a **length**, an **angle**, or a **position**. Then choose.
+
+| You see | Think of |
+|---|---|
+| "is a combination of", "reach" | equations in the weights |
+| "orthogonal", "perpendicular" | dot product zero |
+| "component along", "closest" | projection |
+| "normal", "area", "plane through three points" | cross product |
+| "volume", "coplanar" | scalar triple product |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: review
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Let $\mathbf u=(1,2,2)$ and $\mathbf v=(4,0,-3)$. Find $\cos\theta$ for the angle between them, to 3 decimal places.'
+answer: -0.133
+tolerance: 0.002
+hint: "Both norms are whole numbers."
+explanation: '$\mathbf u\cdot\mathbf v=4-6=-2$, $\lVert\mathbf u\rVert=3$, $\lVert\mathbf v\rVert=5$. So $\cos\theta=-\frac{2}{15}\approx-0.133$: slightly more than a right angle.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Two sides of a triangle from the same vertex are $(3,0,4)$ and $(1,2,2)$. What is its area? Give 3 significant figures.'
+answer: 5.1
+tolerance: 0.03
+hint: "Cross product, then half the length."
+explanation: '$(3,0,4)\times(1,2,2)=(0-8,\;4-6,\;6-0)=(-8,-2,6)$, with length $\sqrt{104}$. Half of it is $\sqrt{26}\approx5.10$.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: 'The vectors $(1,2,3)$ and $(2,k,-2)$ are orthogonal. Find $k$.'
+answer: 2
+tolerance: 0.001
+hint: "Set the dot product to zero."
+explanation: '$2+2k-6=0$ gives $k=2$.'
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: 'Which statement about nonzero vectors in $\mathbb R^3$ is always true?'
+options:
+  - {id: a, text: '$\lVert\mathbf u+\mathbf v\rVert=\lVert\mathbf u\rVert+\lVert\mathbf v\rVert$', feedback: 'Only when they point the same way. For $(1,0,0)$ and $(0,1,0)$: $\sqrt2\neq2$.'}
+  - {id: b, text: '$\mathbf u\times\mathbf v=\mathbf v\times\mathbf u$', feedback: 'Swapping the order changes the sign.'}
+  - {id: c, text: '$\mathbf u\cdot(\mathbf u\times\mathbf v)=0$', feedback: 'Right: the cross product is orthogonal to both factors.'}
+  - {id: d, text: 'If $\mathbf u\perp\mathbf v$ and $\mathbf v\perp\mathbf w$, then $\mathbf u\perp\mathbf w$', feedback: 'Take $\mathbf u=\mathbf w=(1,0,0)$ and $\mathbf v=(0,1,0)$.'}
+answer: c
+hint: "Try coordinate vectors as counterexamples."
+explanation: 'By construction $\mathbf u\times\mathbf v$ is orthogonal to $\mathbf u$, so (c) always holds. Each of the others fails for simple coordinate vectors, as the option feedback shows.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'The plane through $(2,1,1)$ parallel to $3x-y+4z=0$ crosses the $z$-axis at $(0,0,z_0)$. Find $z_0$.'
+answer: 2.25
+tolerance: 0.01
+hint: "Parallel planes share a normal."
+explanation: 'The plane is $3x-y+4z=d$ with $d=6-1+4=9$. On the $z$-axis, $4z_0=9$, so $z_0=2.25$.'
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: 'The vector $(7,1,k)$ is in the span of $(1,1,1)$ and $(2,-1,0)$. Find $k$.'
+answer: 3
+tolerance: 0.001
+hint: "Find the weights from the first two components."
+explanation: '$a+2b=7$ and $a-b=1$ give $3b=6$, so $b=2$, $a=3$. The third component is $a=3$, so $k=3$.'
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: 'A drone at $(6,2,7)$ must land on a slanted roof with equation $x+2y+2z=6$. How far is the roof, along the shortest path? Coordinates are in metres.'
+answer: 6
+unit: m
+tolerance: 0.05
+hint: "Point-to-plane distance."
+explanation: '$\lvert6+4+14-6\rvert=18$ and $\lVert(1,2,2)\rVert=3$, so the distance is $\frac{18}{3}=6$ m.'
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: 'Continue with the drone at $(6,2,7)$ and the roof $x+2y+2z=6$. Find the $z$-coordinate of the closest point of the roof.'
+answer: 3
+unit: m
+tolerance: 0.01
+hint: "Walk from the drone along the normal."
+explanation: 'The step is $t=\frac{18}{\mathbf n\cdot\mathbf n}=\frac{18}{9}=2$ normals back: $(6,2,7)-2(1,2,2)=(4,-2,3)$. Check: $4-4+6=6$. So $z=3$ m.'
+```
+
+```mcf-question
+id: r9
+type: multiple_select
+prompt: 'Which of these describe the line through $(1,-1,2)$ and $(3,0,1)$?'
+options:
+  - {id: a, text: '$\mathbf x=(1,-1,2)+t(2,1,-1)$'}
+  - {id: b, text: '$\mathbf x=(3,0,1)+t(-4,-2,2)$'}
+  - {id: c, text: '$\mathbf x=(1,-1,2)+t(3,0,1)$', feedback: 'It uses a point as the direction.'}
+  - {id: d, text: '$\mathbf x=(5,1,0)+t(2,1,-1)$'}
+answer: [a, b, d]
+scoring: partial
+hint: "Any point on the line and any multiple of the direction will do."
+explanation: 'The direction is $(2,1,-1)$. (b) uses $-2$ times that direction from the second point. (d) starts at $(1,-1,2)+2(2,1,-1)=(5,1,0)$, which is on the line. (c) has direction $(3,0,1)$, not parallel to $(2,1,-1)$.'
+```
+
+```mcf-question
+id: r10
+type: numeric
+prompt: 'Find the volume of the parallelepiped with edges $(2,0,1)$, $(1,3,0)$ and $(0,1,4)$.'
+answer: 25
+tolerance: 0.01
+hint: "Scalar triple product."
+explanation: '$(1,3,0)\times(0,1,4)=(12-0,\;0-4,\;1-0)=(12,-4,1)$. Dot with $(2,0,1)$: $24+0+1=25$.'
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: 'If $\lVert\mathbf u\rVert=5$, $\lVert\mathbf v\rVert=2$ and $\lVert\mathbf u-\mathbf v\rVert=6$, find $\mathbf u\cdot\mathbf v$.'
+answer: -3.5
+tolerance: 0.01
+hint: "Expand the squared length of the difference."
+explanation: '$36=25-2\,\mathbf u\cdot\mathbf v+4$, so $\mathbf u\cdot\mathbf v=\frac{29-36}{2}=-3.5$. Cauchy-Schwarz allows it, since $3.5\le10$.'
+```
+
+```mcf-question
+id: r12
+type: true_false
+prompt: 'If $\operatorname{proj}_{\mathbf a}\mathbf u=\operatorname{proj}_{\mathbf a}\mathbf v$, then $\mathbf u-\mathbf v$ is orthogonal to $\mathbf a$.'
+answer: true
+hint: "Compare the multiples of $\\mathbf a$."
+explanation: 'True. Equal projections give $\frac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}=\frac{\mathbf v\cdot\mathbf a}{\mathbf a\cdot\mathbf a}$ because $\mathbf a\neq\mathbf0$. So $\mathbf u\cdot\mathbf a=\mathbf v\cdot\mathbf a$, that is $(\mathbf u-\mathbf v)\cdot\mathbf a=0$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: proofs
+title: "Write it out"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Prove: if $\mathbf w$ is orthogonal to both $\mathbf u$ and $\mathbf v$, then $\mathbf w$ is orthogonal to every linear combination of $\mathbf u$ and $\mathbf v$. Then compare with the model proof.'
+hint: "Take an arbitrary combination and use the dot product rules."
+explanation: |-
+  Let $\mathbf x=a\mathbf u+b\mathbf v$ be any linear combination. Then $\mathbf w\cdot\mathbf x=a(\mathbf w\cdot\mathbf u)+b(\mathbf w\cdot\mathbf v)=a\cdot0+b\cdot0=0$. So $\mathbf w\perp\mathbf x$. ∎
+
+  What a marker looks for: the combination is **arbitrary** (letters, not an example), and the rule used is named or clear. This fact is why a plane's normal only has to be tested against two directions.
+```
+
+:::mcf-end

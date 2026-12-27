@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Field and potential of a charged conducting ball</title>
+<desc id="d">Inside the ball the field is zero and the potential is constant. Outside, the field falls as 1/r squared and the potential as 1/r.</desc>
+<rect width="480" height="280" fill="#ffffff"/>
+<line x1="50.0" y1="230.0" x2="453.4" y2="230.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<polygon points="460.0,230.0 450.2,235.0 450.2,225.0" fill="#1a1a2e"/>
+<line x1="50.0" y1="230.0" x2="50.0" y2="30.6" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<polygon points="50.0,24.0 55.0,33.8 45.0,33.8" fill="#1a1a2e"/>
+<text x="460.0" y="251.0" font-size="16" fill="#1a1a2e" text-anchor="end">r</text>
+<text x="58.0" y="32.0" font-size="16" fill="#1a1a2e" text-anchor="start"></text>
+<polyline points="50.0,90.0 160.0,90.0 160.0,90.0 167.1,98.5 174.3,106.1 181.5,112.8 188.6,118.9 195.8,124.3 202.9,129.3 210.1,133.8 217.2,137.9 224.3,141.7 231.5,145.2 238.7,148.4 245.8,151.3 252.9,154.1 260.1,156.7 267.2,159.1 274.4,161.4 281.6,163.5 288.7,165.5 295.9,167.4 303.0,169.1 310.2,170.8 317.3,172.4 324.4,173.9 331.6,175.3 338.8,176.7 345.9,178.0 353.1,179.2 360.2,180.4 367.3,181.5 374.5,182.5 381.7,183.6 388.8,184.5 395.9,185.5 403.1,186.4 410.2,187.3 417.4,188.1 424.6,188.9 431.7,189.7 438.9,190.4 446.0,191.1" fill="none" stroke="#1f5fbf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="50.0,229.0 160.0,229.0 160.0,60.0 160.0,60.0 167.1,80.1 174.3,96.9 181.5,111.0 188.6,122.9 195.8,133.2 202.9,142.0 210.1,149.7 217.2,156.4 224.3,162.3 231.5,167.6 238.7,172.2 245.8,176.3 252.9,180.1 260.1,183.4 267.2,186.4 274.4,189.2 281.6,191.6 288.7,193.9 295.9,196.0 303.0,197.9 310.2,199.6 317.3,201.2 324.4,202.7 331.6,204.1 338.8,205.3 345.9,206.5 353.1,207.6 360.2,208.6 367.3,209.6 374.5,210.5 381.7,211.3 388.8,212.1 395.9,212.8 403.1,213.5 410.2,214.2 417.4,214.8 424.6,215.3 431.7,215.9 438.9,216.4 446.0,216.9" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="8 5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="160.0" y="252.0" font-size="17" fill="#1a1a2e" text-anchor="middle">R</text>
+<text x="100.0" y="80.0" font-size="16" fill="#1f5fbf" text-anchor="middle">V = kQ/R</text>
+<text x="300.0" y="148.0" font-size="16" fill="#1f5fbf" text-anchor="start">V ∝ 1/r</text>
+<text x="174.0" y="66.0" font-size="16" fill="#c0392b" text-anchor="start">E = kQ/R<tspan dy="-6.1" font-size="12.2">2</tspan></text>
+<text x="240.0" y="218.0" font-size="16" fill="#c0392b" text-anchor="start">E ∝ 1/r<tspan dy="-6.1" font-size="12.2">2</tspan></text>
+</svg>

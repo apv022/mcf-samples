@@ -1,0 +1,211 @@
+---
+id: mixing-problems
+title: "Mixing problems"
+description: "Rate in minus rate out, with units that lead the way."
+estimated_duration: PT50M
+learning_outcomes:
+  - id: mixing-setup
+    statement: "Set up and solve constant-volume mixing problems and interpret the steady state and time constant."
+completion:
+  all:
+    - activity: mixing-notes
+      requirement: viewed
+    - activity: mixing-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: mixing-notes
+title: "Salt in a tank, and everything like it"
+:::
+
+*"Growth models" and separable equations are in the SFU calendar description. Mixing problems are the usual companion application. We didn't find them named in the recent lecture lists.*
+
+## The balance
+
+A tank contains salt water. Brine flows in, the tank is stirred, and the mixture flows out. How much salt is in the tank at time $t$? The salt obeys one simple law:
+$$\frac{dS}{dt}=(\text{rate salt enters})-(\text{rate salt leaves}).$$
+
+Here $S(t)$ must be the **amount** of salt (kg), not the concentration. Each rate is a product, and the units show you which:
+$$\underbrace{\frac{\text{kg}}{\text{min}}}_{\text{salt rate}}=\underbrace{\frac{\text{kg}}{\text L}}_{\text{concentration}}\times\underbrace{\frac{\text L}{\text{min}}}_{\text{flow}} .$$
+
+![A stirred tank of volume V holding S kilograms of salt. An arrow in is labelled concentration in times flow. An arrow out is labelled S over V times flow.](asset:mixing-tank)
+
+- **In:** the incoming concentration and flow are given.
+- **Out:** the outgoing liquid is whatever is in the tank right now. "Well mixed" means its concentration is $\frac{S(t)}V$. This is where the unknown enters the right side.
+
+If inflow and outflow are equal, the volume $V$ stays constant and the equation is separable. (With unequal flows the volume changes, and the equation is linear but usually not separable. That type belongs to a differential equations course.)
+
+## The general solution
+
+With flow $q$ in and out, volume $V$ and incoming concentration $c$:
+$$\frac{dS}{dt}=cq-\frac qVS=-\frac qV\left(S-cV\right).$$
+This is Newton's law of cooling again, with limit $S_\infty=cV$ and rate $k=\frac qV$:
+$$S(t)=cV+(S_0-cV)\,e^{-qt/V}.$$
+The limit makes sense: eventually everything in the tank is incoming brine. The time $\frac Vq$, called the **time constant**, is how long it takes to pump one tank volume through. After one time constant, $e^{-1}\approx37$ % of the initial difference is left.
+
+Don't memorize this formula. Set up the balance each time.
+
+## Worked example 1: filling with brine
+
+**Problem.** A tank holds 200 L of pure water. Brine with 0.3 kg/L flows in at 5 L/min. The mixture flows out at 5 L/min. How much salt is in the tank after 30 min?
+
+**Setup.** Let $S(t)$ be the salt in kg after $t$ min. In: $0.3\cdot5=1.5$ kg/min. Out: $\frac S{200}\cdot5=\frac S{40}$ kg/min. So
+$$\frac{dS}{dt}=1.5-\frac S{40}=\frac{60-S}{40},\qquad S(0)=0 .$$
+
+**Solve.** $\int\frac{dS}{60-S}=\int\frac{dt}{40}$ gives $-\ln\lvert60-S\rvert=\frac t{40}+C$. (Note the minus sign from the inner derivative.) So $60-S=Ae^{-t/40}$, and $S(0)=0$ gives $A=60$:
+$$S(t)=60\left(1-e^{-t/40}\right),\qquad S(30)=60(1-e^{-0.75})=31.7\ \text{kg}.$$
+
+**Check.** The first moments bring 1.5 kg/min, so without outflow there would be 45 kg after 30 min. The answer must be less ✓. The limit is $60=0.3\cdot200$ kg ✓.
+
+## Worked example 2: flushing a tank
+
+**Problem.** 400 L of water contains 8 kg of dissolved salt. Pure water flows in at 10 L/min and the mixture flows out at the same rate. When is only 0.5 kg left?
+
+**Solve.** Nothing enters: $\frac{dS}{dt}=-\frac{10}{400}S$, so $S=8e^{-t/40}$. Then $e^{-t/40}=\frac1{16}$ gives $t=40\ln16=111$ min.
+
+**Interpretation.** That is $\ln16=2.8$ tank volumes of clean water. Flushing never removes the last trace. Each tank volume leaves 37 % of what was there.
+
+## Worked example 3: air in a room
+
+**Problem.** A lecture room of 400 m³ has a CO₂ fraction of 0.0016 after class. Fresh air with 0.0004 is blown in at 20 m³/min, and the same amount leaves. When has the fraction dropped to 0.0008?
+
+**Setup.** The amount of CO₂ is $S=400c$. The balance is $400c'=20(0.0004)-20c$, so $c'=-\frac1{20}(c-0.0004)$.
+
+**Solve.** The *excess* over outside air decays: it starts at $0.0012$ and must reach $0.0004$. So $t=20\ln3=22.0$ min.
+
+**Check.** The time constant is $\frac{400}{20}=20$ min, and falling to a third should take a little longer than one time constant ✓.
+
+## Common mistakes
+
+- **Adding the inflow concentration instead of concentration × flow.** Units catch this.
+- **Outflow $=S\cdot q$** without dividing by the volume.
+- **Letting $S$ be a concentration in one term and an amount in another.**
+- **Losing the minus sign** when integrating $\frac1{60-S}$.
+
+## Recap
+
+- $\frac{dS}{dt}=c_{\text{in}}q-\frac SVq$. The limit is $c_{\text{in}}V$, and the time constant is $\frac Vq$.
+- The difference from the limit decays exponentially.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixing-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A tank holds 300 L of pure water. Brine with 0.25 kg/L enters at 6 L/min, and the mixture leaves at 6 L/min. How much salt is there after 50 min, in kg? Give 1 decimal place.'
+answer: 47.4
+unit: kg
+tolerance: {absolute: 0.1}
+hint: '$S''=1.5-\frac S{50}$.'
+explanation: '$S=75(1-e^{-t/50})$. At $t=50$: $75(1-e^{-1})\approx47.4$ kg.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A 500 L tank contains 20 kg of salt. Brine with 0.1 kg/L enters at 8 L/min, and the mixture leaves at 8 L/min. Which initial value problem is right?'
+options:
+  - {id: a, text: '$S''=0.1-\frac{8S}{500},\ S(0)=20$', feedback: 'The first term has the unit kg/L. Multiply by the flow.'}
+  - {id: b, text: '$S''=0.8-8S,\ S(0)=20$', feedback: 'The outflow needs the concentration $\frac S{500}$, not the amount.'}
+  - {id: c, text: '$S''=0.8-\frac{8S}{500},\ S(0)=0.04$', feedback: '$S$ is the amount in kg, so $S(0)=20$.'}
+  - {id: d, text: '$S''=0.8-\frac{8S}{500},\ S(0)=20$', feedback: 'Correct.'}
+answer: d
+hint: 'Write the unit under each term.'
+explanation: 'In: $0.1\cdot8=0.8$ kg/min. Out: $\frac S{500}\cdot8$ kg/min. The initial amount is 20 kg.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A tank with 250 L of water contains 10 kg of salt. Brine with 0.1 kg/L enters at 5 L/min, and the mixture leaves at 5 L/min. How much salt is there after 60 min, in kg? Give 1 decimal place.'
+answer: 20.5
+unit: kg
+tolerance: {absolute: 0.1}
+hint: 'What is the limit? What is the difference from the limit at the start?'
+explanation: 'The limit is 25 kg and the time constant 50 min. $S=25-15e^{-t/50}$, so $S(60)=25-15e^{-1.2}\approx20.5$ kg.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A drug is infused at 20 mg/h and eliminated at a rate of $0.4S$ mg/h, where $S$ is the amount in the body. Starting from 0, after how many hours does $S$ reach 90 % of its limit? Give 2 decimal places.'
+answer: 5.76
+unit: h
+tolerance: {absolute: 0.02}
+hint: 'The size of the infusion does not matter for this question.'
+explanation: '$S=50(1-e^{-0.4t})$. $1-e^{-0.4t}=0.9$ gives $t=\frac{\ln10}{0.4}\approx5.76$ h.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'For the tank in question 2 ($S''=0.8-0.016S$, $S(0)=20$ kg), when does it contain 30 kg of salt, in minutes? Give 1 decimal place.'
+answer: 25.3
+unit: min
+tolerance: {absolute: 0.1}
+hint: 'The limit is 50 kg.'
+explanation: '$S=50-30e^{-0.016t}$. $30=50-30e^{-0.016t}$ gives $e^{-0.016t}=\frac23$, $t=\frac{\ln1.5}{0.016}\approx25.3$ min.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: mixing-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A lake holds $2\times10^6$ m³ of polluted water. Clean water flows in at $4\times10^4$ m³ per day, and the well-mixed lake flows out at the same rate. After how many days is 5 % of the pollutant left? Give the nearest day.'
+answer: 150
+unit: d
+tolerance: {absolute: 1}
+explanation: 'The time constant is $\frac{2\times10^6}{4\times10^4}=50$ days. $e^{-t/50}=0.05$ gives $t=50\ln20\approx150$ days.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A 500 L tank contains 25 kg of salt. Brine with 0.02 kg/L enters at 10 L/min, and the mixture leaves at 10 L/min. When does the tank contain 12 kg, in minutes? Give the nearest minute.'
+answer: 101
+unit: min
+tolerance: {absolute: 1}
+explanation: 'The limit is $0.02\cdot500=10$ kg. $S=10+15e^{-t/50}$. $12=10+15e^{-t/50}$ gives $t=50\ln7.5\approx101$ min.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A 100 L tank contains 6 kg of salt. Brine with 0.05 kg/L enters at 4 L/min, and the mixture leaves at 4 L/min. At what rate is the amount of salt changing at $t=0$, in kg/min? Include the sign.'
+answer: -0.04
+unit: kg/min
+tolerance: {absolute: 0.001}
+explanation: 'In: $0.05\cdot4=0.20$. Out: $\frac6{100}\cdot4=0.24$. $S''(0)=-0.04$ kg/min. The amount falls towards the limit of 5 kg.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'You double both the inflow and the outflow of a constant-volume tank. The incoming concentration stays the same. What happens?'
+options:
+  - {id: a, text: 'The final amount of salt doubles.', feedback: 'The limit $cV$ does not contain the flow.'}
+  - {id: b, text: 'The final amount stays the same and is approached twice as fast.', feedback: 'Correct.'}
+  - {id: c, text: 'Nothing changes, because the extra inflow and outflow cancel.', feedback: 'They cancel only for the water, not for the salt.'}
+  - {id: d, text: 'The final amount is halved.', feedback: 'Eventually the tank is full of incoming brine, whatever the flow.'}
+answer: b
+explanation: 'The limit is $cV$, and the rate is $k=\frac qV$, which doubles. The time constant $\frac Vq$ is halved.'
+```
+
+:::mcf-end

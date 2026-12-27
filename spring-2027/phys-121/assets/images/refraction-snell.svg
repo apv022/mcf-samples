@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Refraction at a boundary</title>
+<desc id="d">A ray passes from air into glass and bends toward the normal.</desc>
+<rect width="480" height="300" fill="#ffffff"/>
+<rect x="30.0" y="150.0" width="420.0" height="130.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="1.6"/>
+<line x1="240.0" y1="20.0" x2="240.0" y2="280.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polyline points="140.4,66.4 240.0,150.0 305.5,262.3" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="195.2,112.4 185.4,110.2 191.3,103.2" fill="#c0392b"/>
+<polygon points="276.0,211.8 267.6,206.4 275.5,201.8" fill="#c0392b"/>
+<polyline points="240.0,98.0 238.9,98.0 237.7,98.0 236.6,98.1 235.5,98.2 234.3,98.3 233.2,98.4 232.1,98.6 231.0,98.8 229.9,99.0 228.7,99.2 227.6,99.5 226.5,99.8 225.4,100.1 224.4,100.4 223.3,100.8 222.2,101.1 221.2,101.5 220.1,102.0 219.1,102.4 218.0,102.9 217.0,103.4 216.0,103.9 215.0,104.4 214.0,105.0 213.0,105.5 212.1,106.1 211.1,106.8 210.2,107.4 209.3,108.1 208.3,108.7 207.5,109.4 206.6,110.2 205.7,110.9 204.9,111.7 204.0,112.4 203.2,113.2 202.4,114.0 201.7,114.9 200.9,115.7 200.2,116.6" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="240.0,210.0 240.8,210.0 241.6,210.0 242.4,210.0 243.2,209.9 244.0,209.9 244.7,209.8 245.5,209.7 246.3,209.7 247.1,209.6 247.9,209.5 248.7,209.4 249.5,209.2 250.2,209.1 251.0,209.0 251.8,208.8 252.6,208.7 253.4,208.5 254.1,208.3 254.9,208.1 255.7,207.9 256.4,207.7 257.2,207.5 257.9,207.3 258.7,207.0 259.4,206.8 260.2,206.5 260.9,206.2 261.7,205.9 262.4,205.7 263.2,205.4 263.9,205.0 264.6,204.7 265.3,204.4 266.0,204.1 266.8,203.7 267.5,203.3 268.2,203.0 268.9,202.6 269.6,202.2 270.2,201.8" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="207.0" y="88.0" font-size="19" fill="#1f5fbf" text-anchor="middle">θ<tspan dy="5.3" font-size="14.4">1</tspan></text>
+<text x="266.0" y="232.0" font-size="19" fill="#1f5fbf" text-anchor="middle">θ<tspan dy="5.3" font-size="14.4">2</tspan></text>
+<text x="60.0" y="60.0" font-size="17" fill="#1a1a2e" text-anchor="start">air, n<tspan dy="4.8" font-size="12.9">1</tspan></text>
+<text x="60.0" y="262.0" font-size="17" fill="#1a1a2e" text-anchor="start">glass, n<tspan dy="4.8" font-size="12.9">2</tspan><tspan dy="-4.8"> &gt; n</tspan><tspan dy="4.8" font-size="12.9">1</tspan></text>
+<text x="250.0" y="34.0" font-size="16" fill="#6b7280" text-anchor="start">normal</text>
+</svg>

@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Recomputes the keyed answers of CHEM 121 and compares them with the YAML in the .mcf lessons.
+
+checks.py holds one line per question: lesson id, question id, a Python expression built only from the numbers in the
+prompt and the data tables below, and (for non-numeric questions) the number that must appear in the keyed answer.
+Exit status is non-zero on any mismatch, unknown question, or numeric question without a check.
+"""
+import glob, math, os, re, sys
+import numpy as np, yaml
+from checks import CHECKS
+HERE = os.path.dirname(os.path.abspath(__file__))
+COURSE = os.path.join(HERE, '..', '..', 'chem-121')
+
+# CIAAW/IUPAC abridged standard atomic weights
+AW = dict(H=1.0080, He=4.0026, Li=6.94, Be=9.0122, B=10.81, C=12.011, N=14.007, O=15.999, F=18.998, Ne=20.180, Na=22.990, Mg=24.305,
+          Al=26.982, Si=28.085, P=30.974, S=32.06, Cl=35.45, Ar=39.95, K=39.098, Ca=40.078, Ti=47.867, V=50.942, Cr=51.996, Mn=54.938,
+          Fe=55.845, Co=58.933, Ni=58.693, Cu=63.546, Zn=65.38, Br=79.904, Kr=83.798, Sr=87.62, Ag=107.87, Sn=118.71, I=126.90,
+          Xe=131.29, Cs=132.91, Ba=137.33, W=183.84, Pt=195.08, Au=196.97, Pb=207.2)
+SYM = ('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd '
+       'In Sn Sb Te I Xe Cs Ba').split()
+def comp(f):
+    """Element counts of a formula such as Ca(OH)2 or CuSO4.5H2O."""
+    tot = {}
+    for part in f.split('.'):
+        m = re.match(r'(\d*)(.*)', part); k = int(m.group(1) or 1); s = m.group(2)
+        stack = [{}]
+        for t in re.finditer(r'([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)', s):
+            if t.group(3): stack.append({})
+            elif t.group(4):
+                d = stack.pop(); n = int(t.group(5) or 1)
+                for e, c in d.items(): stack[-1][e] = stack[-1].get(e, 0) + c*n
+            else: stack[-1][t.group(1)] = stack[-1].get(t.group(1), 0) + int(t.group(2) or 1)
+        for e, c in stack[0].items(): tot[e] = tot.get(e, 0) + c*k
+    return tot
+def M(f): return sum(AW[e]*n for e, n in comp(f).items())
+def pct(e, f): return 100*AW[e]*comp(f)[e]/M(f)
+def Z(s): return SYM.index(s)+1
+def val(s):
+    z = Z(s)
+    for ng in (54, 36, 18, 10, 2, 0):
+        if z > ng: v = z-ng; break
+    return v if v <= 2 and ng else (v-10 if ng >= 18 and v > 12 else v)
+def ve(f, charge=0): return sum(val(e)*n for e, n in comp(f).items()) - charge
+SUB = ['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p']
+def config(n):
+    out = {}
+    for s in SUB:
+        c = min(n, {'s':2,'p':6,'d':10,'f':14}[s[-1]]); 
+        if c: out[s] = c
+        n -= c
+    return out
+def unpaired(cfg):
+    u = 0
+    for s, c in cfg.items():
+        o = {'s':1,'p':3,'d':5,'f':7}[s[-1]]; u += c if c <= o else 2*o-c
+    return u
+def mo(n, sp_mixing=True):
+    """(bond order, unpaired electrons) for a homonuclear diatomic with n valence electrons in 2s/2p."""
+    lv = [('b',1),('a',1)] + ([('b',2),('b',1)] if sp_mixing else [('b',1),('b',2)]) + [('a',2),('a',1)]
+    b = a = u = 0
+    for k, deg in lv:
+        c = min(n, 2*deg); n -= c; b += c*(k=='b'); a += c*(k=='a'); u += c if c <= deg else 2*deg-c
+    return (b-a)/2, u
+HF = {'H2O(l)':-285.8,'H2O(g)':-241.8,'CO2(g)':-393.5,'CO(g)':-110.5,'CH4(g)':-74.6,'C2H2(g)':227.4,'C2H4(g)':52.4,'C2H6(g)':-84.0,'C3H8(g)':-103.8,
+      'CH3OH(l)':-239.2,'C2H5OH(l)':-277.6,'C6H6(l)':49.1,'CaO(s)':-634.9,'CaCO3(s)':-1220.0,'Ca(OH)2(s)':-985.2,'HCl(g)':-92.3,'HF(g)':-273.3,
+      'Al2O3(s)':-1676.0,'Fe2O3(s)':-824.2,'CuO(s)':-157.3,'Cu2O(s)':-168.6,'NH3(g)':-45.9,'NO(g)':91.3,'NO2(g)':33.2,'N2O4(g)':11.1,'NaCl(s)':-411.2,
+      'SO2(g)':-296.8,'SO3(g)':-395.7,'NH4NO3(s)':-365.6,'N2H4(l)':50.6,'H2O2(l)':-187.8,'H2S(g)':-20.6,'ZnO(s)':-350.5,'O3(g)':142.7}
+def dH(prod, reac): 
+    f = lambda d: sum(n*HF.get(s, 0.0) if s in HF else elem(s) for s, n in d.items())
+    return f(prod)-f(reac)
+def elem(s):
+    if len(comp(s.split('(')[0])) == 1: return 0.0
+    raise KeyError(s)
+BE = {'HH':436,'CH':415,'NH':390,'OH':464,'HF':569,'HCl':432,'HBr':370,'CC':345,'C=C':611,'C#C':837,'CN':290,'C=N':615,'C#N':891,'CO':350,'C=O':741,
+      'CO2':799,'C#O':1080,'CF':439,'CCl':330,'NN':160,'N=N':418,'N#N':946,'OO':140,'O=O':498,'FF':160,'ClCl':243,'BrBr':190,'CBr':275}
+def bonds(d): return sum(BE[k]*n for k, n in d.items())
+PW = {15:1.706,20:2.333,25:3.173,30:4.240,40:7.373,60:19.92,80:47.34,100:101.3}   # water vapour pressure, kPa
+h, c, e, NA, kB, R, me = 6.62607015e-34, 299792458.0, 1.602176634e-19, 6.02214076e23, 1.380649e-23, 8.314462618, 9.1093837e-31
+RL = 0.0831446  # L bar/(mol K)
+RA = 0.082057   # L atm/(mol K)
+RH = 2.17987e-18  # J
+RINF = 1.0973732e7
+def lam(n1, n2, Zz=1): return 1e9/(RINF*Zz**2*abs(1/n1**2-1/n2**2))
+def fit(x, y): return tuple(np.polyfit(np.array(x, float), np.array(y, float), 1))   # slope, intercept
+def sd(x): return float(np.std(x, ddof=1))
+def mean(x): return float(np.mean(x))
+def mix(*ts): 
+    """final temperature: (m*c, T) pairs"""
+    return sum(a*t for a, t in ts)/sum(a for a, _ in ts)
+NS = {k: v for k, v in globals().items() if not k.startswith('__')}
+from math import sqrt, pi, exp, log, log10, sin, cos, radians
+NS.update(sqrt=sqrt, pi=pi, exp=exp, log=log, log10=log10, sin=sin, cos=cos, radians=radians)
+
+def main():
+    Q = {}
+    for f in glob.glob(os.path.join(COURSE, 'chapters/*/lessons/*.mcf')):
+        t = open(f, encoding='utf8').read(); lid = re.search(r'^id: (\S+)', t, re.M).group(1)
+        for m in re.finditer(r'^```mcf-question\n(.*?)^```$', t, re.S | re.M):
+            q = yaml.safe_load(m.group(1)); Q[lid, q['id']] = q
+    bad = 0; seen = set()
+    for lid, qid, ex, want in CHECKS:
+        q = Q.get((lid, qid))
+        if q is None: print('no such question', lid, qid); bad += 1; continue
+        seen.add((lid, qid))
+        try: v = eval(ex, dict(NS))
+        except Exception as err: print(lid, qid, 'ERROR', err, ex); bad += 1; continue
+        if q['type'] == 'numeric':
+            t = q.get('tolerance', 0); t = {'absolute': t} if not isinstance(t, dict) else t
+            # the key must sit well inside its own tolerance: half of it
+            lim = max(0.5*t.get('absolute', 0), 0.5*t.get('relative', 0)*abs(q['answer']), 1e-9)
+            if abs(v-q['answer']) > lim: print(f'{lid}/{qid}: key {q["answer"]} computed {v:.6g}'); bad += 1
+        elif want is None:
+            if not v: print(f'{lid}/{qid}: check is false: {ex}'); bad += 1
+        else:
+            if q['type'] == 'multiple_choice': txt = next(o['text'] for o in q['options'] if o['id'] == q['answer']) + ' ' + q.get('explanation', '')
+            else: txt = q.get('explanation', '')
+            plain = re.sub(r'\\,|[{}\s]', '', txt).replace('−', '-')
+            if want.lstrip('+-') not in plain: print(f'{lid}/{qid}: {want} not in keyed text: {txt[:80]}'); bad += 1
+            if abs(v-float(want)) > max(0.01*abs(v), 1e-9): print(f'{lid}/{qid}: text says {want}, computed {v:.6g}'); bad += 1
+    num = {k for k, q in Q.items() if q['type'] == 'numeric'}
+    for k in sorted(num-seen): print('numeric question without a check', *k); bad += 1
+    print(f'{len(Q)} questions, {len(num)} numeric, {len(CHECKS)} recomputed, {bad} problem(s)')
+    return 1 if bad else 0
+if __name__ == '__main__': sys.exit(main())

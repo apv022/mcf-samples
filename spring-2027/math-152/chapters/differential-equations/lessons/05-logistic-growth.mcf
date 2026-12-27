@@ -1,0 +1,208 @@
+---
+id: logistic-growth
+title: "Logistic growth"
+description: "Growth that slows as it approaches a limit."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: logistic-use
+    statement: "Read, solve and apply the logistic equation, including maximum growth rate and constant harvesting."
+completion:
+  all:
+    - activity: logistic-notes
+      requirement: viewed
+    - activity: logistic-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: logistic-notes
+title: "Nothing grows exponentially forever"
+:::
+
+*Growth models are in the SFU calendar description. The logistic equation is the standard second example of one, but we didn't find it named in the recent lecture lists.*
+
+## Fixing the exponential model
+
+A bacterium that doubles every 20 minutes would outweigh the Earth in two days. Real populations run out of food and space. Let $M$ be the **carrying capacity**, the largest population the environment supports. We want a relative growth rate that is close to $k$ when $P$ is small and drops to 0 when $P=M$. The simplest choice is a straight line:
+$$\frac1P\frac{dP}{dt}=k\left(1-\frac PM\right)\qquad\Longleftrightarrow\qquad\boxed{\frac{dP}{dt}=kP\left(1-\frac PM\right)}$$
+
+## Read it before you solve it
+
+- Equilibria: $P=0$ (unstable) and $P=M$ (stable).
+- $0<P<M$: growing. $P>M$: shrinking towards $M$.
+- For small $P$, $\frac{dP}{dt}\approx kP$: almost exponential.
+- **Fastest growth.** The right side is a downward parabola in $P$ with zeros at $0$ and $M$, so it is largest halfway, at $P=\frac M2$, where $\frac{dP}{dt}=\frac{kM}4$. On the graph of $P(t)$ this is the inflection point.
+
+![Logistic curves approaching the level M. One starts low, rises slowly, then steeply through M over 2, then levels off. Another starts above M and falls towards it.](asset:logistic-curves)
+
+An equation such as $P'=0.08P-0.0004P^2$ is logistic too. Factor: $0.08P\left(1-\frac P{200}\right)$, so $k=0.08$ and $M=200$.
+
+## Solving it
+
+Separate and use partial fractions:
+$$\int\frac{M\,dP}{P(M-P)}=\int k\,dt,\qquad\frac M{P(M-P)}=\frac1P+\frac1{M-P}.$$
+So $\ln\left\lvert\frac P{M-P}\right\rvert=kt+C$, which gives $\frac{M-P}P=Ae^{-kt}$. Solve for $P$:
+$$P(t)=\frac M{1+Ae^{-kt}},\qquad A=\frac{M-P_0}{P_0}.$$
+
+**Check.** $P(0)=\frac M{1+A}=P_0$ ✓, and $P\to M$ as $t\to\infty$ ✓.
+
+## Worked example 1: deer on an island
+
+**Problem.** An island supports 800 deer. 100 are introduced, and $k=0.5$ per year. Find the population after 4 years, the time to reach 600, and the time of fastest growth.
+
+**Solve.** $A=\frac{800-100}{100}=7$, so $P=\frac{800}{1+7e^{-0.5t}}$.
+
+- $P(4)=\frac{800}{1+7e^{-2}}=\frac{800}{1.9473}\approx411$.
+- $600=\frac{800}{1+7e^{-0.5t}}$ gives $7e^{-0.5t}=\frac13$, so $t=2\ln21=6.09$ years.
+- Fastest when $P=400$: $7e^{-0.5t}=1$, $t=2\ln7=3.89$ years. The growth rate is then $\frac{0.5\cdot800}4=100$ deer per year.
+
+**Check.** At $t=4$ we are just past the inflection point, so $P(4)$ should be slightly above 400 ✓.
+
+## Worked example 2: finding $k$ from data
+
+**Problem.** In a residence with 1000 students, 20 have heard a rumour at the start and 100 after 3 days. The spread is logistic. When have half heard it?
+
+**Solve.** $M=1000$ and $A=\frac{980}{20}=49$. At $t=3$: $1+49e^{-3k}=10$, so $e^{-3k}=\frac9{49}$ and $k=\frac13\ln\frac{49}9=0.565$ per day. Half have heard it when $49e^{-kt}=1$: $t=\frac{\ln49}{0.565}=6.89$ days.
+
+**Check.** At first the growth is nearly exponential: a factor 5 in three days, so about 500 after 6 days. The logistic curve is a little slower ✓.
+
+## Harvesting
+
+If a constant number $H$ is removed per year, $P'=kP\left(1-\frac PM\right)-H$. The parabola is lowered by $H$. As long as $H<\frac{kM}4$ there are two equilibria, and the larger one is stable. If $H>\frac{kM}4$, $P'<0$ for every $P$, and the population collapses whatever its size. So $\frac{kM}4$ is the **maximum sustainable harvest**. For the deer it is 100 per year. Harvesting exactly at the limit is dangerous, because one bad year pushes the population below $\frac M2$ and it never recovers.
+
+## Common mistakes
+
+- **Using $k$ as the growth rate at all times.** It is the relative rate only when $P$ is small.
+- **$A=\frac{P_0}{M-P_0}$.** Test $P(0)$.
+- **Taking the inflection at $t=\frac T2$ or $P=\frac{P_0+M}2$.** It is at $P=\frac M2$.
+- **Claiming an inflection point when $P_0>\frac M2$.** The curve then has none for $t>0$.
+
+## Recap
+
+- $P'=kP\left(1-\frac PM\right)$, $P=\frac M{1+Ae^{-kt}}$, $A=\frac{M-P_0}{P_0}$.
+- Maximum growth $\frac{kM}4$ at $P=\frac M2$, at time $\frac{\ln A}k$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: logistic-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the carrying capacity for $P''=0.12P-0.0003P^2$?'
+answer: 400
+tolerance: {absolute: 1}
+hint: 'Find the non-zero equilibrium.'
+explanation: '$0.12P\left(1-\frac{0.0003}{0.12}P\right)=0.12P\left(1-\frac P{400}\right)$, so $M=400$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A logistic population has $M=1200$, $P_0=150$ and $k=0.3$ per year. Find $P(10)$ to the nearest whole number.'
+answer: 890
+tolerance: {absolute: 1.5}
+hint: '$A=\frac{1200-150}{150}$.'
+explanation: '$A=7$ and $P(10)=\frac{1200}{1+7e^{-3}}=\frac{1200}{1.34851}\approx890$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For the same population ($M=1200$, $P_0=150$, $k=0.3$), after how many years is it growing fastest? Give 2 decimal places.'
+answer: 6.49
+unit: yr
+tolerance: {absolute: 0.02}
+hint: 'When is $P=600$?'
+explanation: '$7e^{-0.3t}=1$ gives $t=\frac{\ln7}{0.3}\approx6.49$ years. The rate is then $\frac{0.3\cdot1200}4=90$ per year.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A lake is stocked with *more* fish than its carrying capacity. Under the logistic model, what happens?'
+options:
+  - {id: a, text: 'The population falls to 0.', feedback: 'At $P=M$ the rate is 0, so it stops falling there.'}
+  - {id: b, text: 'It falls below $M$, then rises back to it.', feedback: 'It would have to cross the constant solution $P=M$. Solutions do not cross.'}
+  - {id: c, text: 'It falls towards $M$, quickly at first and then more slowly.', feedback: 'Correct.'}
+  - {id: d, text: 'It stays constant.', feedback: 'Only $P=0$ and $P=M$ are constant.'}
+answer: c
+hint: 'What is the sign of $1-\frac PM$?'
+explanation: 'For $P>M$, $P''<0$, and $\lvert P''\rvert$ shrinks as $P\to M$. The solution approaches $M$ from above without reaching it.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A fish stock follows $P''=0.4P\left(1-\frac P{5000}\right)$ (per year). What is the largest constant yearly harvest it can sustain?'
+answer: 500
+tolerance: {absolute: 2}
+hint: 'Find the maximum of the right side.'
+explanation: '$\frac{kM}4=\frac{0.4\cdot5000}4=500$ fish per year, at $P=2500$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'The deer herd of Example 1 ($k=0.5$, $M=800$) is now harvested at 75 per year. Find the stable equilibrium.'
+answer: 600
+tolerance: {absolute: 2}
+hint: 'Solve $0.5P\left(1-\frac P{800}\right)=75$ and take the larger root.'
+explanation: '$P^2-800P+120\,000=0$ gives $P=200$ or $600$. For $200<P<600$ the herd grows and above 600 it shrinks, so 600 is stable and 200 is unstable.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: logistic-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'What is the greatest growth rate of a population with $P''=0.6P-0.002P^2$?'
+answer: 45
+tolerance: {absolute: 0.2}
+explanation: '$M=\frac{0.6}{0.002}=300$. The maximum is at $P=150$: $0.6(150)-0.002(22\,500)=90-45=45$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A logistic population has $M=300$, $k=0.6$ and $P_0=60$. At what time $t$ is $P=240$? Give 2 decimal places.'
+answer: 4.62
+tolerance: {absolute: 0.02}
+explanation: '$A=4$. $240=\frac{300}{1+4e^{-0.6t}}$ gives $4e^{-0.6t}=\frac14$, so $t=\frac{\ln16}{0.6}\approx4.62$.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'In logistic growth, the time needed to go from $\frac M4$ to $\frac M2$ equals the time needed to go from $\frac M2$ to $\frac{3M}4$.'
+answer: true
+explanation: '$Ae^{-kt}=\frac{M-P}P$ takes the values 3, 1 and $\frac13$ at these levels. Each step divides by 3, so each takes $\frac{\ln3}k$. The curve is symmetric about its inflection point.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'In the early phase of an outbreak ($P$ much smaller than $M$), what does the logistic model look like?'
+options:
+  - {id: a, text: 'Exponential growth with rate $k$', feedback: 'Correct.'}
+  - {id: b, text: 'Linear growth', feedback: 'The rate is proportional to $P$, so it increases as $P$ grows.'}
+  - {id: c, text: 'Exponential growth with rate $\frac{k}{M}$', feedback: '$1-\frac PM\approx1$ when $P$ is small, so the factor is $k$.'}
+  - {id: d, text: 'No growth, since $P=0$ is an equilibrium', feedback: 'The equilibrium at 0 is unstable. Solutions move away from it.'}
+answer: a
+explanation: 'When $\frac PM\approx0$, $P''\approx kP$. That is why early data can''t tell an exponential from a logistic model, and why early estimates of $M$ are unreliable.'
+```
+
+:::mcf-end

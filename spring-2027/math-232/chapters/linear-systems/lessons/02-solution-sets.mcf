@@ -1,0 +1,313 @@
+---
+id: solution-sets
+title: "The matrix equation and the shape of solution sets"
+estimated_duration: PT70M
+learning_outcomes:
+  - {id: views, statement: "Move between a linear system, a vector equation and Ax = b."}
+  - {id: parametric, statement: "Write a solution set in parametric vector form as a particular solution plus the homogeneous solutions."}
+  - {id: parameters, statement: "Analyse a system that contains an unknown parameter."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Solution sets"
+:::
+
+# What does "infinitely many" look like?
+
+"Infinitely many solutions" sounds vague. It isn't. The solution set of a linear system is always a point, a line, a plane, or a higher-dimensional flat object, and every solution set of $A\mathbf x=\mathbf b$ is a shifted copy of the one for $A\mathbf x=\mathbf 0$. This lesson shows why.
+
+## Three views of the same problem
+
+Let $A$ be an $m\times n$ matrix with columns $\mathbf a_1,\dots,\mathbf a_n$. The **matrix-vector product** is the linear combination of the columns of $A$ with weights from $\mathbf x$:
+
+$$
+A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n .
+$$
+
+Equivalently, entry $i$ of $A\mathbf x$ is the dot product of row $i$ with $\mathbf x$. For example,
+
+$$
+\begin{bmatrix}1&2\\3&4\\5&6\end{bmatrix}\begin{bmatrix}10\\1\end{bmatrix}
+=10\begin{bmatrix}1\\3\\5\end{bmatrix}+1\begin{bmatrix}2\\4\\6\end{bmatrix}
+=\begin{bmatrix}12\\34\\56\end{bmatrix}.
+$$
+
+So these are the same problem in different clothes:
+
+1. the linear system with augmented matrix $[A\mid\mathbf b]$ (rows: intersecting planes),
+2. the vector equation $x_1\mathbf a_1+\dots+x_n\mathbf a_n=\mathbf b$ (columns: reaching a target),
+3. the matrix equation $A\mathbf x=\mathbf b$.
+
+The second view gives a fact to memorize: **$A\mathbf x=\mathbf b$ is consistent exactly when $\mathbf b$ is a linear combination of the columns of $A$.**
+
+The product respects addition and scaling, which we will use constantly:
+
+$$
+A(\mathbf x+\mathbf y)=A\mathbf x+A\mathbf y,\qquad A(c\mathbf x)=c\,A\mathbf x .
+$$
+
+## Homogeneous systems
+
+A system $A\mathbf x=\mathbf 0$ is **homogeneous**. It is always consistent, because $\mathbf x=\mathbf 0$ (the **trivial solution**) works. The question is whether there are others. There are exactly when there is a free variable. In particular:
+
+> A homogeneous system with more unknowns than equations always has nontrivial solutions.
+
+*Reason.* There is at most one pivot per row, so at most $m$ pivots. If $n>m$, some variable column has no pivot and that variable is free.
+
+## Parametric vector form
+
+Take the reduced matrix from the last lesson: $x_1=4-2x_2-x_4$, $x_3=3-2x_4$. Write the whole vector, then separate constants, $x_2$ terms and $x_4$ terms, with $x_2=s$ and $x_4=t$:
+
+$$
+\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=
+\underbrace{\begin{bmatrix}4\\0\\3\\0\end{bmatrix}}_{\mathbf p}
++s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}
++t\begin{bmatrix}-1\\0\\-2\\1\end{bmatrix}.
+$$
+
+This is **parametric vector form**: here, a plane in $\mathbb R^4$ through $\mathbf p$. There is one direction vector per free variable. Note the pattern in the free positions: each direction vector has a $1$ in its own free slot and $0$ in the others.
+
+## The structure theorem
+
+**Theorem.** Suppose $A\mathbf p=\mathbf b$. Then the solutions of $A\mathbf x=\mathbf b$ are exactly the vectors $\mathbf p+\mathbf h$ where $A\mathbf h=\mathbf 0$.
+
+**Proof.** If $A\mathbf h=\mathbf 0$, then $A(\mathbf p+\mathbf h)=A\mathbf p+A\mathbf h=\mathbf b+\mathbf 0=\mathbf b$, so $\mathbf p+\mathbf h$ is a solution. Conversely, if $A\mathbf x=\mathbf b$, set $\mathbf h=\mathbf x-\mathbf p$. Then $A\mathbf h=\mathbf b-\mathbf b=\mathbf 0$ and $\mathbf x=\mathbf p+\mathbf h$. ∎
+
+Two consequences:
+
+- **One, none or infinitely many.** If $\mathbf p$ and $\mathbf q$ are different solutions, then $\mathbf h=\mathbf q-\mathbf p\neq\mathbf 0$ solves the homogeneous system, so $\mathbf p+t\mathbf h$ is a solution for *every* real $t$. Two solutions force infinitely many.
+- If $A\mathbf x=\mathbf b$ is consistent, its solution is unique exactly when $A\mathbf x=\mathbf 0$ has only the trivial solution.
+
+## Example 1: general solution
+
+**Problem.** Solve $A\mathbf x=\mathbf b$ and $A\mathbf x=\mathbf 0$ for
+
+$$
+[A\mid\mathbf b]=\left[\begin{array}{rrr|r}1&-2&3&1\\2&-3&5&4\\-1&4&-5&3\end{array}\right].
+$$
+
+**Reduce.** $R_2-2R_1=(0,1,-1\mid2)$, $R_3+R_1=(0,2,-2\mid4)$, then $R_3-2R_2=\mathbf0$. Finally $R_1+2R_2=(1,0,1\mid5)$. So $x_1=5-x_3$, $x_2=2+x_3$, $x_3=t$ free:
+
+$$
+\mathbf x=\begin{bmatrix}5\\2\\0\end{bmatrix}+t\begin{bmatrix}-1\\1\\1\end{bmatrix}.
+$$
+
+The homogeneous solutions are $t(-1,1,1)$: the same line moved to the origin.
+
+**Check.** $A(5,2,0)=(1,4,3)$ ✓ and $A(-1,1,1)=(0,0,0)$ ✓. Checking both pieces checks *every* solution at once.
+
+## Example 2: a parameter
+
+**Problem.** For which $k$ does the system have no solution, one, or infinitely many?
+
+$$
+\left[\begin{array}{rr|r}1&k&2\\k&4&4\end{array}\right]
+$$
+
+**Reduce.** $R_2-kR_1=(0,\;4-k^2\mid 4-2k)$. No division by an expression in $k$ was needed. Now look at the pivot candidate $4-k^2=(2-k)(2+k)$.
+
+- $k\neq\pm2$: a pivot in each variable column, so **one** solution.
+- $k=2$: the row is $(0,0\mid0)$, so **infinitely many**: $x=2-2t$, $y=t$.
+- $k=-2$: the row is $(0,0\mid8)$, so **no** solution.
+
+**Check** $k=0$: $x=2$, $4y=4$: one solution ✓.
+
+## Example 3: which right-hand sides are reachable?
+
+**Problem.** For which $\mathbf b=(b_1,b_2,b_3)$ is $A\mathbf x=\mathbf b$ consistent, with the $A$ of Example 1?
+
+**Solve.** Carry letters through the same steps. $R_2-2R_1$ gives $b_2-2b_1$, $R_3+R_1$ gives $b_3+b_1$, and the last row becomes
+
+$$
+(0,0,0\mid b_3+b_1-2(b_2-2b_1))=(0,0,0\mid 5b_1-2b_2+b_3).
+$$
+
+So the system is consistent exactly when $5b_1-2b_2+b_3=0$: a plane through the origin in $\mathbb R^3$. **Check** with $(1,4,3)$: $5-8+3=0$ ✓.
+
+## When is every right-hand side reachable?
+
+**Theorem.** For an $m\times n$ matrix $A$ these are equivalent: (i) $A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^m$; (ii) the columns of $A$ span $\mathbb R^m$; (iii) $A$ has a pivot in every **row**.
+
+*Why (iii).* If some row of the echelon form of $A$ is zero, choose a right-hand side that makes that row read $0=1$ and reverse the row operations to find a bad $\mathbf b$. If every row has a pivot, a contradiction row can't occur.
+
+Keep the two pivot tests apart: a pivot in every **row** means *existence* for all $\mathbf b$. A pivot in every **column** means *uniqueness*.
+
+## Common mistakes
+
+- **Dropping a coordinate.** The solution vector has as many entries as unknowns. Include the free variables' own rows, such as $x_2=s$.
+- **Dividing by $k$** (or $k-2$) without a case for zero.
+- **Saying "more unknowns than equations means infinitely many solutions".** That needs consistency: $x+y+z=1$, $x+y+z=2$ has none.
+
+## Recap
+
+- $A\mathbf x$ is a combination of columns of $A$.
+- Solutions of $A\mathbf x=\mathbf b$: one particular solution plus all solutions of $A\mathbf x=\mathbf0$.
+- Pivot in every row: solvable for all $\mathbf b$. Pivot in every column: at most one solution.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}2&-1&4\\0&3&1\end{bmatrix}$ and $\mathbf x=(3,-2,1)$. Find the sum of the entries of $A\mathbf x$.'
+answer: 7
+tolerance: 0.001
+hint: "Dot each row with $\\mathbf x$."
+explanation: 'Row 1: $6+2+4=12$. Row 2: $0-6+1=-5$. So $A\mathbf x=(12,-5)$ with sum $7$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'The RREF of $[A\mid\mathbf b]$ is $\left[\begin{array}{rrr|r}1&0&3&2\\0&1&-1&4\end{array}\right]$. What is the solution set?'
+options:
+  - {id: a, text: '$(2,4,0)+t(3,-1,1)$', feedback: 'The signs of the direction must flip when $x_3$ moves to the right-hand side.'}
+  - {id: b, text: '$(2,4,0)+t(-3,1,1)$', feedback: 'Right.'}
+  - {id: c, text: '$(2,4,1)+t(-3,1,0)$', feedback: 'Here $x_3$ would always be 1, but it is free.'}
+  - {id: d, text: '$t(-3,1,1)$', feedback: 'This solves the homogeneous system, not this one.'}
+answer: b
+hint: "Write $x_1$ and $x_2$ in terms of $x_3=t$."
+explanation: '$x_1=2-3t$, $x_2=4+t$, $x_3=t$, so $\mathbf x=(2,4,0)+t(-3,1,1)$. Check the direction in row 1: $-3+0+3=0$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For which value of $k$ does $\begin{bmatrix}1&2\\3&k\end{bmatrix}\mathbf x=\mathbf0$ have nontrivial solutions?'
+answer: 6
+tolerance: 0.001
+hint: "You need a free variable."
+explanation: '$R_2-3R_1=(0,k-6)$. There is a free variable exactly when $k=6$; then the solutions are $t(-2,1)$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  How many solutions does this system have when $a=3$?
+
+  $$
+  \left[\begin{array}{rrr|r}1&1&1&2\\0&1&2&1\\0&0&a-3&a^2-9\end{array}\right]
+  $$
+options:
+  - {id: a, text: 'None', feedback: 'That would need a nonzero constant in the last row. Here $a^2-9=0$ too.'}
+  - {id: b, text: 'Exactly one', feedback: 'That is the case $a\neq3$.'}
+  - {id: c, text: 'Exactly three', feedback: 'A linear system has zero, one or infinitely many solutions, never three.'}
+  - {id: d, text: 'Infinitely many', feedback: 'Right: the last row is all zero.'}
+answer: d
+hint: "Substitute $a=3$ into the last row."
+explanation: 'With $a=3$ the last row is $(0,0,0\mid0)$, so $x_3$ is free and there are infinitely many solutions. For $a\neq3$ the solution is unique, with $x_3=a+3$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  The system $A\mathbf x=(b_1,b_2,b_3)$ with $A=\begin{bmatrix}1&2\\1&3\\2&7\end{bmatrix}$ is consistent exactly when $b_3=pb_1+qb_2$. Find $q$.
+answer: 3
+tolerance: 0.001
+hint: "Carry $b_1,b_2,b_3$ through the reduction."
+explanation: '$R_2-R_1$: $(0,1\mid b_2-b_1)$. $R_3-2R_1$: $(0,3\mid b_3-2b_1)$. $R_3-3R_2$: $(0,0\mid b_3-2b_1-3b_2+3b_1)$. So $b_3=-b_1+3b_2$ and $q=3$. Test with column 1: $2=-1+3$. Column 2: $7=-2+9$.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'If $\mathbf u$ and $\mathbf v$ are both solutions of $A\mathbf x=\mathbf b$, then $\mathbf u+\mathbf v$ is a solution of $A\mathbf x=\mathbf b$.'
+answer: false
+hint: "Compute $A(\\mathbf u+\\mathbf v)$."
+explanation: 'False unless $\mathbf b=\mathbf0$: $A(\mathbf u+\mathbf v)=\mathbf b+\mathbf b=2\mathbf b$. For example $x=1$ solves $[1]x=1$, but $1+1=2$ does not. What is true: $\mathbf u-\mathbf v$ solves $A\mathbf x=\mathbf0$, and $\frac12\mathbf u+\frac12\mathbf v$ solves $A\mathbf x=\mathbf b$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'The vectors $(1,0,2)$ and $(3,1,1)$ both solve $A\mathbf x=\mathbf b$, and $A\mathbf x=\mathbf0$ has a one-dimensional line of solutions. One solution of $A\mathbf x=\mathbf b$ has the form $(9,y,z)$. Find $z$.'
+answer: -2
+tolerance: 0.001
+hint: "The difference of two solutions gives the direction of the line."
+explanation: '$\mathbf h=(3,1,1)-(1,0,2)=(2,1,-1)$. All solutions are $(1,0,2)+t(2,1,-1)$. For first component 9, $t=4$, giving $(9,4,-2)$, so $z=-2$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'For which value of $k$ does $\left[\begin{array}{rr|r}1&k&3\\2&6&10\end{array}\right]$ represent an **inconsistent** system?'
+answer: 3
+tolerance: 0.001
+hint: "Reduce without dividing."
+explanation: '$R_2-2R_1=(0,\;6-2k\mid4)$. The constant is always 4, so the system fails exactly when $6-2k=0$, that is $k=3$. The lines $x+3y=3$ and $x+3y=5$ are parallel.'
+```
+
+```mcf-question
+id: c2
+type: multiple_select
+prompt: '$A$ is a $3\times5$ matrix with a pivot in every row. Which statements must be true?'
+options:
+  - {id: a, text: '$A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^3$.'}
+  - {id: b, text: '$A\mathbf x=\mathbf0$ has exactly 2 free variables.'}
+  - {id: c, text: '$A\mathbf x=\mathbf b$ has a unique solution for every $\mathbf b$.', feedback: 'With 3 pivots and 5 variables there are always free variables.'}
+  - {id: d, text: 'The columns of $A$ span $\mathbb R^5$.', feedback: 'The columns have 3 entries, so they live in $\mathbb R^3$.'}
+answer: [a, b]
+scoring: partial
+hint: "Three pivots, five columns."
+explanation: 'A pivot in every row gives (a). Three pivots leave $5-3=2$ free variables, which is (b), and rules out uniqueness (c). The columns are vectors in $\mathbb R^3$, so they span $\mathbb R^3$, not $\mathbb R^5$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The solutions of $\begin{bmatrix}1&1&2\\1&2&3\end{bmatrix}\mathbf x=\begin{bmatrix}3\\5\end{bmatrix}$ form a line $\mathbf p+t(c,-1,1)$. Find $c$.'
+answer: -1
+tolerance: 0.001
+hint: "The direction solves the homogeneous system."
+explanation: 'RREF: $R_2-R_1=(0,1,1\mid2)$, $R_1-R_2=(1,0,1\mid1)$. So $\mathbf x=(1,2,0)+t(-1,-1,1)$ and $c=-1$. Check: $-1-1+2=0$ and $-1-2+3=0$.'
+```
+
+```mcf-question
+id: c4
+type: ordering
+prompt: 'Order the proof that a consistent system with two different solutions has infinitely many.'
+items:
+  - {id: line, text: 'So for every real $t$, $A(\mathbf p+t\mathbf h)=A\mathbf p+tA\mathbf h=\mathbf b$.'}
+  - {id: start, text: 'Let $\mathbf p\neq\mathbf q$ with $A\mathbf p=\mathbf b$ and $A\mathbf q=\mathbf b$.'}
+  - {id: end, text: 'Since $\mathbf h\neq\mathbf0$, different $t$ give different vectors, so there are infinitely many solutions.'}
+  - {id: diff, text: 'Put $\mathbf h=\mathbf q-\mathbf p$. Then $\mathbf h\neq\mathbf0$ and $A\mathbf h=\mathbf b-\mathbf b=\mathbf0$.'}
+answer: [start, diff, line, end]
+scoring: partial
+hint: "Turn two solutions into a direction."
+explanation: 'Name the two solutions, form their nonzero difference, show the whole line $\mathbf p+t\mathbf h$ consists of solutions, and note that its points are all different.'
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'If $A\mathbf x=\mathbf0$ has only the trivial solution, then $A\mathbf x=\mathbf b$ has exactly one solution for every $\mathbf b$.'
+answer: false
+hint: "Think of a tall matrix."
+explanation: 'False: uniqueness doesn''t give existence. Take $A=\begin{bmatrix}1\\0\end{bmatrix}$. Then $A\mathbf x=\mathbf0$ forces $x=0$, but $A\mathbf x=(0,1)$ has no solution. The statement is true when $A$ is **square**.'
+```
+
+:::mcf-end

@@ -1,0 +1,200 @@
+---
+id: circuits-review
+title: 'Chapter review: current and DC circuits'
+description: 'Mixed exam-style problems on resistance, networks, Kirchhoff''s rules, meters and RC circuits.'
+estimated_duration: PT85M
+---
+
+:::mcf-activity
+type: practice
+id: circuits-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'A copper cable ($\rho=1.70\times10^{-8}\ \Omega$·m) has cross-section $5.00\ \mathrm{mm^2}$ and length 350 m. What is its resistance in Ω?'
+answer: 1.19
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$5.00\ \mathrm{mm^2}=5.00\times10^{-6}\ \mathrm{m^2}$.'
+explanation: '$R=(1.70\times10^{-8})(350)/(5.00\times10^{-6})=1.19\ \Omega$.'
+```
+```mcf-question
+id: r2
+type: numeric
+prompt: 'A 240 V source delivers 23.0 A through that cable (treat $1.19\ \Omega$ as the total cable resistance). What percentage of the source voltage is lost in the cable?'
+answer: 11.4
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: '$\Delta V=IR$ for the cable.'
+explanation: '$\Delta V=(23.0)(1.19)=27.4$ V, and $27.4/240=11.4\%$. That''s too much; you''d use a thicker cable.'
+```
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: 'Two lamps, 40 W and 100 W for 120 V, are connected in **series** to 120 V. Which is brighter?'
+options:
+  - id: a
+    text: 'Both are equally bright'
+    feedback: 'The currents are equal, but the resistances aren''t.'
+  - id: b
+    text: 'Neither lights at all'
+    feedback: 'Current flows, just less than normal.'
+  - id: c
+    text: 'The 100 W lamp'
+    feedback: 'That''s true in parallel, at its rated voltage.'
+  - id: d
+    text: 'The 40 W lamp'
+    feedback: 'Correct: it has the larger resistance, and in series the current is shared.'
+answer: d
+hint: 'In series, use $P=I^2R$.'
+explanation: '$R=V^2/P$: $360\ \Omega$ and $144\ \Omega$. The same current in both means the $360\ \Omega$ lamp uses more power.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'What is the total resistance, in Ω, of $4.00\ \Omega$ in series with the parallel combination of $3.00\ \Omega$ and $6.00\ \Omega$?'
+answer: 6.00
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'The parallel pair first.'
+explanation: '$\dfrac{(3.00)(6.00)}{9.00}=2.00$, plus 4.00 is $6.00\ \Omega$.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'That combination is connected to an 18.0 V battery with internal resistance $3.00\ \Omega$. What current flows through the $3.00\ \Omega$ **network** resistor, in A?'
+answer: 1.33
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Total resistance including $r$; then split the current.'
+explanation: '$I=18.0/(6.00+3.00)=2.00$ A. The $3.00\ \Omega$ branch takes $\dfrac{6.00}{9.00}$ of it: 1.33 A.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'Node X is connected to ground through three branches: 10.0 V (plus toward X) with $5.00\ \Omega$; 5.00 V (plus toward X) with $10.0\ \Omega$; and a plain $2.50\ \Omega$ resistor. What is the current in the $2.50\ \Omega$ resistor, in A?'
+answer: 1.43
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'One node equation for $V_X$.'
+explanation: '$\dfrac{10.0-V}{5.00}+\dfrac{5.00-V}{10.0}=\dfrac V{2.50}$ gives $2.50=0.700V$, so $V=3.571$ V and $I=3.571/2.50=1.43$ A.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'An uncharged $20.0\ \mathrm{\mu F}$ capacitor, a $2.00\ \mathrm{k\Omega}$ resistor and a 25.0 V source are connected in series. What is the current 40.0 ms after closing the switch, in mA?'
+answer: 4.60
+unit: 'mA'
+tolerance:
+  relative: 0.015
+hint: 'How many time constants is that?'
+explanation: '$\tau=(2.00\times10^3)(2.00\times10^{-5})=40.0$ ms. $I=(12.5\ \mathrm{mA})e^{-1}=4.60$ mA.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'For a capacitor charging with $\tau=4.35$ s, when does it reach half of its final voltage, in s?'
+answer: 3.02
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: '$t=\tau\ln2$.'
+explanation: '$t=4.35(0.6931)=3.02$ s.'
+```
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: 'An ammeter is connected by mistake **in parallel** with a lamp. What happens?'
+options:
+  - id: a
+    text: 'The ammeter shows the lamp''s current.'
+    feedback: 'It would have to be in series for that.'
+  - id: b
+    text: 'Nothing changes, because an ammeter has a very large resistance.'
+    feedback: 'That describes a voltmeter.'
+  - id: c
+    text: 'The lamp gets brighter, since the resistance is less.'
+    feedback: 'The extra current bypasses the lamp.'
+  - id: d
+    text: 'A very large current flows through the ammeter, and the lamp goes dim or out.'
+    feedback: 'Correct: this is nearly a short circuit.'
+answer: d
+hint: 'An ammeter''s resistance is almost zero.'
+explanation: 'The low-resistance path takes nearly all the current. A fuse in the ammeter usually blows.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'A $50.0\ \mathrm{\mu F}$ capacitor is charged by a 120 V source through a resistor. How much energy, in J, is turned into heat in the resistor?'
+answer: 0.360
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: 'Half of the energy the source supplies.'
+explanation: 'The source supplies $C\varepsilon^2=(5.00\times10^{-5})(14400)=0.720$ J. Half is stored, and half, 0.360 J, becomes heat, for any $R$.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A battery gives 1.50 A to a $6.00\ \Omega$ load and 2.40 A to a $3.00\ \Omega$ load. What is its internal resistance, in Ω?'
+answer: 2.00
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$\varepsilon=I(R+r)$ for both.'
+explanation: '$1.50(6.00+r)=2.40(3.00+r)$: $9.00+1.50r=7.20+2.40r$, so $r=1.80/0.900=2.00\ \Omega$ and $\varepsilon=12.0$ V.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A 9.00 V ideal battery feeds $R_1=1.00\ \mathrm{k\Omega}$ and $R_2=2.00\ \mathrm{k\Omega}$ in series, with a $10.0\ \mathrm{\mu F}$ capacitor across $R_2$. After a long time the battery is **disconnected**. What is the voltage across the capacitor 20.0 ms later, in V?'
+answer: 2.21
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'It started at $V_2$ and discharges through $R_2$ only.'
+explanation: 'Before: $V_C=9.00(2.00/3.00)=6.00$ V. After: $\tau=(2.00\ \mathrm{k\Omega})(10.0\ \mathrm{\mu F})=20.0$ ms, so $V=6.00e^{-1}=2.21$ V.'
+```
+```mcf-question
+id: r13
+type: multiple_choice
+prompt: 'A wire is stretched to twice its length at constant volume. Its resistance becomes'
+options:
+  - id: a
+    text: 'the same.'
+    feedback: 'The material is the same, but the shape isn''t.'
+  - id: b
+    text: '8 times as large.'
+    feedback: 'The area halves; it doesn''t fall to a quarter.'
+  - id: c
+    text: '2 times as large.'
+    feedback: 'The cross-section also shrinks.'
+  - id: d
+    text: '4 times as large.'
+    feedback: 'Correct: twice the length and half the cross-section.'
+answer: d
+hint: 'Volume $=LA$ is constant.'
+explanation: '$L\to2L$ and $A\to A/2$, so $R=\rho L/A\to4R$.'
+```
+```mcf-question
+id: r14
+type: numeric
+prompt: 'A voltmeter with resistance $100\ \mathrm{k\Omega}$ is placed across a $50.0\ \mathrm{k\Omega}$ resistor in series with another $50.0\ \mathrm{k\Omega}$ across 24.0 V. What does it read, in V?'
+answer: 9.60
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Find the parallel combination of the meter and resistor.'
+explanation: '$50.0\parallel100=33.3\ \mathrm{k\Omega}$. $V=24.0(33.3)/(83.3)=9.60$ V rather than 12.0 V.'
+```
+
+:::mcf-end

@@ -1,0 +1,11 @@
+samples: []
+questions:
+  cr-gradient-check: = (3.0042-2.4596)/0.2
+  cr-energy: '= 0.25/3*(1.2+4*1.8+2*2.4+4*2+0.8)'
+  cr-newton: '= 1-(exp(1)-2)/(2*exp(1))'
+  cr-trap-error: = (0.6970-0.6941)/3
+  cr-bisect: = ceil(log2(0.5/1e-8))
+  cr-euler: 'y=1;for k=1:2,y=y+.1*y^2;end,disp(y)'
+  cr-cumulative: prompt
+  cr-fzero-app: '= fzero(@(q)tan(q)-0.8*cos(q),[0 1.5])'
+  cr-stable-step: = 1000/250

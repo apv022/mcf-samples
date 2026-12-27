@@ -1,0 +1,318 @@
+---
+id: solutions-colligative
+title: "Solutions and colligative properties"
+estimated_duration: PT65M
+learning_outcomes:
+  - id: conc-units
+    statement: "Convert between molarity, molality, mole fraction and mass percent."
+  - id: colligative
+    statement: "Calculate vapour-pressure lowering, freezing-point depression, boiling-point elevation and osmotic pressure."
+completion:
+  all:
+    - activity: solutions-colligative-notes
+      requirement: viewed
+    - activity: solutions-colligative-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: solutions-colligative-notes
+title: "What a dissolved particle changes"
+:::
+
+# What a dissolved particle changes
+
+Salt on an icy road, antifreeze in a radiator, and a cucumber that shrinks in brine: in each case what counts is *how many* particles are dissolved, not which ones. Properties of this kind are called **colligative**.
+
+*Scope note:* this topic appears in archived SFU outlines for CHEM 121 (2009, 2010), both as a lecture chapter and as a lab, but it is not named in the current calendar text. Check your outline.
+
+## Dissolving
+
+A solution forms in three imaginary steps: separate the solute (costs energy), separate the solvent (costs), mix (pays). $\Delta H_\text{soln}$ is the sum and may have either sign. Even slightly endothermic mixing takes place, because mixed states are far more numerous than separated ones. The details belong to CHEM 122.
+
+**Gases** dissolve less when it is warmer (a warm soft drink goes flat), and more at higher pressure: **Henry's law**, $c = k_HP_\text{gas}$. $P$ is the *partial* pressure of that gas above the liquid.
+
+## Concentration units
+
+| Quantity | Definition | Good for |
+|---|---|---|
+| Molarity $c$ | mol solute / L **solution** | titrations; changes slightly with $T$ |
+| Molality $m$ | mol solute / kg **solvent** | temperature effects; independent of $T$ |
+| Mole fraction $x$ | mol / total mol | vapour pressure |
+| Mass percent | g solute / 100 g **solution** | labels |
+
+To convert, assume a convenient amount: 1 L of solution, 1 kg of solvent or 100 g of solution, and list the masses of solute, solvent and solution.
+
+## Vapour pressure lowering
+
+In a solution part of the surface is occupied by solute, so fewer solvent molecules escape. For a nonvolatile solute (**Raoult's law**):
+
+$$
+P_\text{solution} = x_\text{solvent}P^\circ_\text{solvent}
+$$
+
+For two volatile liquids, both contribute: $P = x_AP^\circ_A+x_BP^\circ_B$. The vapour is richer in the more volatile one. This is the basis of distillation.
+
+![Phase diagram of a pure solvent and of a solution. The liquid-gas line of the solution lies lower, so at 1 atmosphere the freezing point is lower and the boiling point higher](asset:colligative-shift)
+
+The lower vapour pressure widens the range of the liquid on both sides:
+
+$$
+\Delta T_b = iK_bm\qquad\Delta T_f = iK_fm
+$$
+
+For water $K_b = 0.51$ and $K_f = 1.86$ °C kg/mol. $\Delta T$ is the *size* of the shift: add it to the boiling point, subtract it from the freezing point.
+
+**The van 't Hoff factor $i$** is the number of particles per formula unit: 1 for sugar, ideally 2 for NaCl and 3 for $\text{CaCl}_2$. Real values are somewhat smaller, since some ions stay close together as pairs (about 1.9 for 0.05 mol/kg NaCl).
+
+## Osmotic pressure
+
+A semipermeable membrane lets the solvent pass but not the solute. Solvent flows into the more concentrated solution until a pressure stops it:
+
+$$
+\Pi = icRT
+$$
+
+This is a large effect: only 0.10 mol/L of particles gives 2.5 bar. So it is suited for the molar masses of large molecules, for which $\Delta T_f$ would be too small to measure. If the applied pressure exceeds $\Pi$, solvent flows backward (**reverse osmosis**), which is how drinking water is made from the sea.
+
+## Worked example 1: converting
+
+*Concentrated hydrochloric acid is 37.0% HCl by mass, density 1.18 g/mL. Find $c$ and $m$.*
+
+Take 1 L: mass of solution 1180 g, HCl $0.370\times1180 = 436.6$ g $= 436.6/36.458 = 11.98$ mol. So $c = 12.0$ mol/L.
+
+Solvent: $1180-436.6 = 743.4$ g. $m = 11.98/0.7434 = 16.1$ mol/kg.
+
+**Check.** At high concentration $m$ is clearly greater than $c$. For dilute water solutions the two are almost equal, because 1 L contains about 1 kg of water.
+
+## Worked example 2: a molar mass from freezing
+
+*1.250 g of an unknown molecular substance is dissolved in 25.00 g of water. The solution freezes at −0.785 °C. Find $M$.*
+
+$$
+m = \frac{\Delta T_f}{iK_f} = \frac{0.785}{(1)(1.86)} = 0.4220\ \text{mol/kg}
+$$
+
+$n = 0.4220\times0.02500 = 0.01055$ mol, and $M = 1.250/0.01055 = 118$ g/mol.
+
+**Think about the error.** If the substance were partly ionic, there would be more particles, and the calculated $M$ would come out *too small*. If the sample contained insoluble dirt, $M$ would come out too *large*.
+
+## Common mistakes
+
+- kg of solution instead of solvent in molality.
+- Forgetting $i$ for salts, or using $i = 2$ for $\text{CaCl}_2$.
+- Reporting a freezing point of $+1.86$ °C.
+- Celsius in $\Pi = icRT$.
+
+## Recap
+
+Colligative = number of particles. $P = xP^\circ$, $\Delta T = iKm$, $\Pi = icRT$. Molality per kg of solvent.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: solutions-colligative-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  20.0 g of NaCl is dissolved in 100.0 g of water. Find the molality in mol/kg.
+answer: 3.42
+unit: "mol/kg"
+tolerance:
+  relative: 0.01
+hint: |-
+  Only the solvent goes into the denominator.
+explanation: |-
+  $n = 20.0/58.44 = 0.3422$ mol. $m = 0.3422/0.1000 = 3.42$ mol/kg.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  What is the freezing point, in °C with sign, of a solution of 45.0 g of glucose ($M = 180.16$ g/mol) in 113.4 g of water? ($K_f = 1.86$ °C kg/mol)
+answer: -4.10
+unit: "°C"
+tolerance:
+  relative: 0.015
+hint: |-
+  Glucose does not split into ions.
+explanation: |-
+  $m = 0.2498/0.1134 = 2.203$ mol/kg. $\Delta T_f = 1.86\times2.203 = 4.10$, so the freezing point is −4.10 °C.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  Which aqueous solution has the lowest freezing point?
+options:
+  - id: a
+    text: |-
+      0.10 mol/kg $\text{CaCl}_2$
+    feedback: |-
+      About 0.30 mol/kg of particles.
+  - id: b
+    text: |-
+      0.20 mol/kg sucrose
+    feedback: |-
+      0.20.
+  - id: c
+    text: |-
+      0.10 mol/kg $\text{CH}_3\text{COOH}$
+    feedback: |-
+      Hardly above 0.10, a weak acid.
+  - id: d
+    text: |-
+      0.12 mol/kg NaCl
+    feedback: |-
+      About 0.24.
+answer: a
+hint: |-
+  Multiply by the number of particles.
+explanation: |-
+  $i\cdot m$: 0.30, 0.24, 0.20, about 0.10.
+```
+
+```mcf-question
+id: a4
+type: numeric
+prompt: |-
+  The vapour pressure of pure water at 20 °C is 2.333 kPa. Find that of a solution of 0.0300 mol of a nonvolatile, molecular solute in 0.970 mol of water, in kPa.
+answer: 2.26
+unit: "kPa"
+tolerance:
+  relative: 0.01
+hint: |-
+  Mole fraction of the *solvent*.
+explanation: |-
+  $x = 0.970/1.000$. $P = 0.970\times2.333 = 2.26$ kPa.
+```
+
+```mcf-question
+id: a5
+type: numeric
+prompt: |-
+  Find the osmotic pressure, in bar, of a solution with 0.150 mol/L NaCl at 37 °C, taking $i = 2$.
+answer: 7.74
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\Pi = icRT$ with $R = 0.08314$ L bar mol⁻¹ K⁻¹.
+explanation: |-
+  $2(0.150)(0.08314)(310.15) = 7.74$ bar.
+```
+
+```mcf-question
+id: a6
+type: numeric
+prompt: |-
+  Henry's constant for O₂ in water at 25 °C is $1.28\times10^{-3}$ mol L⁻¹ bar⁻¹. What concentration, in mol/L, is in equilibrium with pure oxygen at 0.906 bar?
+answer: 0.00116
+unit: "mol/L"
+tolerance:
+  relative: 0.015
+hint: |-
+  $c = k_HP$.
+explanation: |-
+  $1.28\times10^{-3}\times0.906 = 1.16\times10^{-3} = 0.00116$ mol/L. Under air at 1 bar (21% O₂) it would be about 0.00027.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: solutions-colligative-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  A solution is 25.0% ethylene glycol ($\text{C}_2\text{H}_6\text{O}_2$, 62.07 g/mol) by mass. What is its molality in mol/kg?
+answer: 5.37
+unit: "mol/kg"
+tolerance:
+  relative: 0.01
+hint: |-
+  100 g of solution contains 75.0 g of water.
+explanation: |-
+  $25.0/62.07 = 0.4028$ mol. $0.4028/0.0750 = 5.37$ mol/kg.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  0.640 g of a molecular compound in 35.0 g of a solvent with $K_f = 5.12$ °C kg/mol lowers the freezing point by 1.36 °C. Find the molar mass in g/mol.
+answer: 68.8
+unit: "g/mol"
+tolerance:
+  relative: 0.015
+hint: |-
+  Molality → moles → $M$.
+explanation: |-
+  $m = 1.36/5.12 = 0.2656$ mol/kg. $n = 0.2656\times0.0350 = 9.297\times10^{-3}$ mol. $M = 0.640/9.297\times10^{-3} = 68.8$ g/mol.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  Why is molality used for freezing-point depression rather than molarity?
+options:
+  - id: a
+    text: |-
+      It counts the ions automatically
+    feedback: |-
+      That needs the factor $i$.
+  - id: b
+    text: |-
+      Molarity cannot be measured
+    feedback: |-
+      It is routinely.
+  - id: c
+    text: |-
+      It does not change with temperature, since it is based on masses
+    feedback: |-
+      Volumes expand, masses do not.
+  - id: d
+    text: |-
+      It is always the larger number
+    feedback: |-
+      Not the reason.
+answer: c
+hint: |-
+  What changes when a solution cools by many degrees?
+explanation: |-
+  The volume, and so mol/L, changes with $T$. Moles and kilograms remain.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  A solution of 5.00 g of a protein in 250.0 mL has an osmotic pressure of 7.50 mbar at 25 °C. Find the molar mass in g/mol. (1 bar = 1000 mbar)
+answer: 66100
+unit: "g/mol"
+tolerance:
+  relative: 0.02
+hint: |-
+  $c = \Pi/(RT)$ with $\Pi$ in bar.
+explanation: |-
+  $c = 7.50\times10^{-3}/[(0.08314)(298.15)] = 3.026\times10^{-4}$ mol/L. $n = 7.564\times10^{-5}$ mol. $M = 5.00/7.564\times10^{-5} = 6.61\times10^4$ g/mol, or 66 100.
+```
+
+:::mcf-end

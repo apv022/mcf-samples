@@ -1,0 +1,225 @@
+---
+id: centres-of-mass
+title: "Moments and centres of mass"
+description: "Find the balance point of masses, rods and flat plates by weighted averages."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: centroid-compute
+    statement: "Compute centres of mass of point systems, rods and plane regions, and use symmetry, composition and Pappus's theorem."
+completion:
+  all:
+    - activity: com-notes
+      requirement: viewed
+    - activity: com-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: com-notes
+title: "The average position of the mass"
+:::
+
+## Balancing a seesaw
+
+Put masses $m_1,m_2,\dots$ at positions $x_1,x_2,\dots$ on a light rod. A pivot at $\bar x$ balances them if the turning effects cancel: $\sum m_i(x_i-\bar x)=0$. Solve for $\bar x$:
+$$\bar x=\frac{\sum m_ix_i}{\sum m_i}=\frac{\text{moment}}{\text{total mass}} .$$
+It is a weighted average of the positions. For instance, 3 kg at $x=0$ and 1 kg at $x=8$ balance at $\bar x=\frac{0+8}4=2$, close to the heavy side.
+
+## A rod with varying density
+
+A short piece at $x$ has mass $\rho(x)\,dx$. Sums become integrals:
+$$\bar x=\frac{\int_a^bx\,\rho(x)\,dx}{\int_a^b\rho(x)\,dx}.$$
+
+## A flat plate of uniform density
+
+If the density is constant it cancels, and the centre of mass depends only on the shape. It is then called the **centroid**. For the region between $y=f(x)$ (top) and $y=g(x)$ (bottom), use a vertical strip of width $dx$:
+
+- area of the strip: $dA=(f-g)\,dx$;
+- its own balance point is its middle: $\left(x,\ \frac{f+g}2\right)$.
+
+Average these positions with weight $dA$:
+$$\bar x=\frac1A\int_a^bx\,(f-g)\,dx,\qquad \bar y=\frac1A\int_a^b\frac{f+g}2(f-g)\,dx=\frac1A\int_a^b\frac{f^2-g^2}2\,dx .$$
+
+![A region under a curve with a thin vertical strip. A dot marks the middle of the strip, and another dot marks the centroid of the whole region.](asset:centroid)
+
+**Use symmetry first.** If the region has a line of symmetry, the centroid lies on it.
+
+## Worked example 1: a half disc
+
+**Problem.** Find the centroid of the half disc $0\le y\le\sqrt{r^2-x^2}$.
+
+**Solve.** By symmetry $\bar x=0$. The area is $\frac{\pi r^2}2$ and
+$$\bar y=\frac2{\pi r^2}\int_{-r}^r\frac{r^2-x^2}2\,dx=\frac2{\pi r^2}\cdot\frac{2r^3}3=\frac{4r}{3\pi}\approx0.424\,r .$$
+
+**Check.** Below the middle height $0.5r$, because the shape is wider at the bottom ✓. Units: length ✓.
+
+## Worked example 2: between two curves
+
+**Problem.** Find the centroid of the region between $y=x$ and $y=x^2$.
+
+**Solve.** $A=\int_0^1(x-x^2)\,dx=\frac16$.
+$$\bar x=6\int_0^1(x^2-x^3)\,dx=6\cdot\frac1{12}=\frac12,\qquad \bar y=6\int_0^1\frac{x^2-x^4}2\,dx=3\left(\frac13-\frac15\right)=\frac25 .$$
+
+**Check.** At $x=\frac12$ the region runs from $y=0.25$ to $y=0.5$, so $(0.5,0.4)$ is inside ✓.
+
+## Combining simple shapes
+
+A plate made of parts has the centroid you get by treating each part as a point mass at its own centroid. Holes count as negative area.
+
+## Worked example 3: an L-shaped bracket
+
+**Problem.** A bracket consists of the rectangle $0\le x\le6,\ 0\le y\le1$ and, on top of its left end, the rectangle $0\le x\le1,\ 1\le y\le4$ (cm). Find its centroid.
+
+**Solve.**
+
+| Part | Area | Centre |
+|---|---|---|
+| bottom | 6 | $(3,\ 0.5)$ |
+| upright | 3 | $(0.5,\ 2.5)$ |
+
+$$\bar x=\frac{6(3)+3(0.5)}9=2.17\text{ cm},\qquad\bar y=\frac{6(0.5)+3(2.5)}9=1.17\text{ cm}.$$
+
+**Check.** At $x=2.17$ the bracket ends at $y=1$, so the centroid is *outside* the material. That is allowed. Think of a ring.
+
+## Pappus's theorem
+
+If a region of area $A$ is rotated about a line that it doesn't cross, the volume is
+$$V=A\cdot2\pi\bar r,$$
+where $\bar r$ is the distance from the centroid to the axis. *Reason:* by shells, $V=\int2\pi r\,dA=2\pi\bar rA$, straight from the definition of the average distance.
+
+*Example.* A torus: rotate a disc of radius 2 whose centre is 5 from the axis. $V=4\pi\cdot2\pi(5)=40\pi^2\approx395$.
+
+## Common mistakes
+
+- **$\bar y=\frac1A\int y\,dx$.** The strip balances at half its height, which is where the $\frac12$ and the square come from.
+- **$\frac{(f-g)^2}2$ instead of $\frac{f^2-g^2}2$.**
+- **Forgetting to divide by $A$,** or by the mass.
+- **Averaging the centres of parts** without weighting by area.
+
+## Recap
+
+- $\bar x=\frac1A\int x(f-g)\,dx$ and $\bar y=\frac1A\int\frac12(f^2-g^2)\,dx$.
+- Symmetry, then composition, then integration.
+- $V=2\pi\bar rA$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: com-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Masses of 3 kg, 5 kg and 2 kg sit at $x=-2$, $x=1$ and $x=6$ (metres). Find the centre of mass in metres.'
+answer: 1.1
+unit: m
+tolerance: {absolute: 0.01}
+hint: 'Total moment divided by total mass.'
+explanation: '$\frac{3(-2)+5(1)+2(6)}{10}=\frac{11}{10}=1.1$ m.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A region lies under $y=x^2$ for $0\le x\le2$. Find $\bar x$.'
+answer: 1.5
+tolerance: {absolute: 0.005}
+hint: '$A=\frac83$.'
+explanation: '$\bar x=\frac38\int_0^2x^3dx=\frac38\cdot4=1.5$. It is right of the middle because the region is taller there.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For the same region (under $y=x^2$, $0\le x\le2$), find $\bar y$.'
+answer: 1.2
+tolerance: {absolute: 0.005}
+hint: '$\frac1A\int\frac{y^2}2\,dx$.'
+explanation: '$\bar y=\frac38\int_0^2\frac{x^4}2dx=\frac38\cdot\frac{32}{10}=1.2$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A 3 m rod has density $\rho(x)=1+x^2$ kg/m, with $x$ measured from its left end. How far from the left end is its centre of mass, in metres? Give 3 decimal places.'
+answer: 2.063
+unit: m
+tolerance: {absolute: 0.005}
+hint: 'Find the mass and the moment separately.'
+explanation: 'Mass: $\int_0^3(1+x^2)dx=12$ kg. Moment: $\int_0^3(x+x^3)dx=4.5+20.25=24.75$ kg·m. $\bar x=2.0625$ m, which rounds to 2.063 (2.062 is also accepted).'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A triangle has vertices $(0,0)$, $(6,0)$ and $(0,3)$. Where is its centroid?'
+options:
+  - {id: a, text: '$(3,\ 1.5)$', feedback: 'That is the midpoint of the longest side, on the edge of the region.'}
+  - {id: b, text: '$(2,\ 1)$', feedback: 'Correct.'}
+  - {id: c, text: '$(2,\ 1.5)$', feedback: 'Check $\bar y=\frac1A\int\frac{y^2}2dx$ with $y=3-\frac x2$.'}
+  - {id: d, text: '$(1.5,\ 0.75)$', feedback: 'That is halfway to the midpoint of the long side. The centroid is two thirds of the way along a median from its vertex.'}
+answer: b
+hint: 'The area is 9 and the top edge is $y=3-\frac x2$.'
+explanation: '$\bar x=\frac19\int_0^6x\left(3-\frac x2\right)dx=\frac19(54-36)=2$. $\bar y=\frac1{18}\int_0^6\left(3-\frac x2\right)^2dx=\frac{18}{18}=1$. This is the average of the three vertices, true for every triangle.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Use Pappus''s theorem to find the volume obtained by rotating the region between $y=x$ and $y=x^2$ about the line $x=-2$, to 3 decimal places.'
+answer: 2.618
+tolerance: {absolute: 0.006}
+hint: 'The area is $\frac16$ and $\bar x=\frac12$.'
+explanation: 'The centroid is $0.5+2=2.5$ from the axis, so $V=\frac16\cdot2\pi(2.5)=\frac{5\pi}6\approx2.618$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: com-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find $\bar y$ for the region under $y=\sin x$, $0\le x\le\pi$, to 3 decimal places.'
+answer: 0.393
+tolerance: {absolute: 0.002}
+explanation: '$A=2$. $\bar y=\frac12\int_0^\pi\frac{\sin^2x}2dx=\frac14\cdot\frac\pi2=\frac\pi8\approx0.393$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find $\bar x$ for the region under $y=e^x$, $0\le x\le1$, to 3 decimal places.'
+answer: 0.582
+tolerance: {absolute: 0.002}
+explanation: '$A=e-1$ and $\int_0^1xe^xdx=1$. So $\bar x=\frac1{e-1}\approx0.582$, slightly right of the middle ✓.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A square plate $0\le x\le4$, $0\le y\le4$ has a disc of radius 1 centred at $(3,2)$ cut out. Find $\bar x$ of what remains, to 3 decimal places.'
+answer: 1.756
+tolerance: {absolute: 0.004}
+explanation: 'Count the hole as negative area: $\bar x=\frac{16(2)-\pi(3)}{16-\pi}=\frac{22.5752}{12.8584}=1.756$. The balance point moves left, away from the hole ✓.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'The centroid of a plane region always lies inside the region.'
+answer: false
+explanation: 'A ring has its centroid at the empty centre, and the L-shaped bracket in the notes balances outside its material. It is guaranteed to be inside only for convex shapes.'
+```
+
+:::mcf-end

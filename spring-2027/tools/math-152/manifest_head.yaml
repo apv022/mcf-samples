@@ -1,0 +1,35 @@
+mcf: "1.1"
+kind: course
+id: spring-2027-math-152
+title: "MATH 152: Calculus II"
+language: en-CA
+version: "1.0.0"
+description: "A complete first-year course in integral calculus, differential equations, and infinite series, written to accompany the subject matter of MATH 152 at Simon Fraser University. Independent study material: not produced, reviewed, or endorsed by SFU."
+authors: ["Theoria course team"]
+license: CC-BY-4.0
+subjects: [mathematics, calculus]
+keywords: [integration, applications of integration, improper integrals, numerical integration, differential equations, parametric curves, sequences, series, power series, Taylor series]
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT130H
+prerequisites:
+  - statement: "First-term differential calculus: limits, derivatives and the differentiation rules, linear approximation, and curve sketching."
+  - statement: "Algebra and trigonometry: factoring, rational expressions, exponent and logarithm laws, exact values and identities for sine, cosine and tangent."
+learning_outcomes:
+  - id: integral-meaning
+    statement: "Set up Riemann sums, interpret the definite integral as a limit and as net change, and use both parts of the Fundamental Theorem of Calculus."
+  - id: techniques
+    statement: "Choose and carry out substitution, integration by parts, trigonometric methods, and partial fractions."
+  - id: applications
+    statement: "Build integrals for area, volume, work, average value, arc length, centres of mass and related quantities by slicing, and check the units and size of the result."
+  - id: approximate-improper
+    statement: "Approximate integrals with guaranteed error bounds and decide whether improper integrals converge."
+  - id: parametric-polar
+    statement: "Use calculus on parametric and polar curves."
+  - id: differential-equations
+    statement: "Translate a rate statement into a differential equation, solve separable equations, and interpret growth, cooling, mixing, and logistic models."
+  - id: series-convergence
+    statement: "Decide whether sequences and series converge, justify the decision with a named test and its hypotheses, and bound the error of a partial sum."
+  - id: power-series
+    statement: "Find intervals of convergence, build Taylor and Maclaurin series, and use them to approximate functions, integrals and limits with an error bound."

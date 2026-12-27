@@ -1,0 +1,290 @@
+---
+id: language-review
+title: 'Chapter review: language and sources'
+description: 'Twelve mixed problems on ambiguity, vagueness, definition, rhetoric and the use of sources.'
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: practice
+id: language-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: '"The end of a thing is its perfection. Death is the end of life. So death is the perfection of life." What is wrong?'
+options:
+  - id: a
+    text: 'It is circular.'
+    feedback: 'The conclusion isn''t assumed by either premise.'
+  - id: b
+    text: '"Perfection" is vague.'
+    feedback: 'Perhaps, but making it exact doesn''t repair the argument.'
+  - id: c
+    text: 'The conclusion is gloomy.'
+    feedback: 'Not a logical fault.'
+  - id: d
+    text: '"End" means *purpose* in the first premise and *finish* in the second.'
+    feedback: 'Right.'
+answer: d
+hint: 'Try each meaning of "end" all the way through.'
+explanation: |-
+  With *purpose* throughout, the second premise says that death is the purpose of life, which few would grant. With *finish* throughout, the first says that a thing's finish is its perfection, which is false of a rained-out game. Only the switch makes both look right.
+```
+
+```mcf-question
+id: r2
+type: matching
+prompt: 'Ambiguous, vague, or neither? Judge each sentence as it stands.'
+premises:
+  - id: p1
+    text: '"They fed her cat food."'
+  - id: p2
+    text: '"Many people attended."'
+  - id: p3
+    text: '"Exactly 412 people bought tickets."'
+  - id: p4
+    text: '"The professor said on Monday she''d give a test."'
+responses:
+  - id: r1
+    text: 'Vague'
+  - id: r2
+    text: 'Neither'
+  - id: r3
+    text: 'Ambiguous'
+answer:
+  p1: r3
+  p2: r1
+  p3: r2
+  p4: r3
+scoring: partial
+reuse_responses: true
+hint: 'Look for two groupings of the words.'
+explanation: |-
+  The first: they gave cat food to her, or they gave food to her cat. "Many" is vague. "Exactly 412" is precise. The last: she said it on Monday, or the test is on Monday.
+```
+
+```mcf-question
+id: r3
+type: multiple_select
+prompt: '"A sport is an activity that involves physical exertion." Which cases show that the definition is **too broad**? Choose all that apply.'
+options:
+  - id: a
+    text: 'Reading a novel'
+  - id: b
+    text: 'Shovelling snow'
+  - id: c
+    text: 'Moving furniture for a friend'
+  - id: d
+    text: 'Swimming races'
+answer: [b, c]
+scoring: partial
+hint: 'Too broad: it lets in something that shouldn''t be there.'
+explanation: |-
+  Shovelling and moving furniture take exertion but aren't ordinarily sports, so the definition lets in too much. Swimming races fit both the definition and ordinary use. Reading fits neither.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: 'Which statement would **both** sides of a dispute about a new highway most likely accept as a fair description?'
+options:
+  - id: a
+    text: '"The route is a balanced compromise."'
+    feedback: 'A verdict, not a description.'
+  - id: b
+    text: '"The route would rip through farmland so that drivers can save a few minutes."'
+    feedback: '"Rip" and "a few" lean one way.'
+  - id: c
+    text: '"The route would cross 4 km of farmland and is expected to shorten the average trip to the hospital by nine minutes."'
+    feedback: 'Right: checkable facts from both sides.'
+  - id: d
+    text: '"The route would finally unlock a neglected region at the cost of some fields."'
+    feedback: '"Finally unlock", "neglected" and "some fields" lean the other way.'
+answer: c
+hint: 'Which one leaves the weighing to the reader?'
+explanation: |-
+  Neutral wording gives the facts that each side cares about, with amounts, and doesn't deliver the verdict. "A few minutes" and "some fields" are vague in exactly the direction that suits the writer.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  An ad says: "No other pain reliever works faster." A test finds that five brands work equally fast, this one among them. Is the ad's literal claim true?
+options:
+  - id: a
+    text: 'No: if they tie, others do work as fast.'
+    feedback: '"As fast" isn''t "faster".'
+  - id: b
+    text: 'Yes: none is faster, although it suggests that this one is the fastest.'
+    feedback: 'Right.'
+  - id: c
+    text: 'It can''t be judged without knowing the price.'
+    feedback: 'Price has nothing to do with speed.'
+  - id: d
+    text: 'No: it says that this one is faster than all the others.'
+    feedback: 'That''s what it suggests, not what it says.'
+answer: b
+hint: 'Compare "no other is faster than X" with "X is faster than any other".'
+explanation: |-
+  "No other works faster" is true of all five brands in a five-way tie. Readers hear "this is the fastest", which is false. The gap between what is said and what is heard is where the persuasion lies.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: |-
+  "Everyone deserves an equal education. You just admitted that some students get more help than others at this school. So the school is treating students unfairly." A teacher answers: "By *equal* I mean that everyone gets what they need to reach the same standard." What has the teacher's reply done?
+options:
+  - id: a
+    text: 'Shown that the conclusion is false.'
+    feedback: 'Only that this argument for it depends on one meaning.'
+  - id: b
+    text: 'Changed the subject.'
+    feedback: 'The meaning of the key word is the subject.'
+  - id: c
+    text: 'Pointed out that "equal" can mean *the same amount* or *enough to reach the same standard*, and that the conclusion needs the first.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Used a persuasive definition, and therefore has no point.'
+    feedback: 'It identifies a real second meaning. Which one *should* guide a school is a fair further debate.'
+answer: c
+hint: 'How many readings of "equal education" are in play?'
+explanation: |-
+  If *equal* means the same amount of help, extra help for some breaks the rule. If it means enough for each to reach the standard, extra help may be just what the rule demands. The first speaker has to choose a meaning and defend the first premise under it.
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: |-
+  A company's chemist, speaking against her employer's interest, says that its paint contains a harmful solvent. Compared with the same statement from a rival firm, how much weight does it deserve?
+options:
+  - id: a
+    text: 'More: she could know, and she has something to lose by saying it.'
+    feedback: 'Right.'
+  - id: b
+    text: 'None, until the solvent is proved to be there.'
+    feedback: 'Testimony is itself evidence.'
+  - id: c
+    text: 'The same: who says it never matters.'
+    feedback: 'For testimony it matters a great deal.'
+  - id: d
+    text: 'Less: employees can''t be trusted on their employers.'
+    feedback: 'She may have a grudge, and it''s worth asking, but as described she speaks against her interest.'
+answer: a
+hint: 'Go through the first two of the four questions.'
+explanation: |-
+  She has the expertise and the access, and her interest points the other way. The rival has an interest in our believing it. Neither one settles the matter. A lab test would.
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: |-
+  "I don't want to alarm anyone, but have you noticed that the fires started just after the new tenant moved in?" What should a careful listener do first?
+options:
+  - id: a
+    text: 'Ignore it, since no claim was made.'
+    feedback: 'A claim was made by innuendo, and it can hurt someone.'
+  - id: b
+    text: 'Reply that the speaker is alarming people.'
+    feedback: 'That deals with the tone and not with the accusation.'
+  - id: c
+    text: 'State the claim being hinted at, that the tenant is responsible, and ask what evidence supports it.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Accept it, since the timing has been noticed.'
+    feedback: 'Timing alone is weak evidence of a cause.'
+answer: c
+hint: 'Bring the hidden claim into the open.'
+explanation: |-
+  Innuendo works because nobody has to defend what was never said. Putting it into words gives it a burden of proof. "Started just after" is all the evidence offered, and that can easily be coincidence.
+```
+
+```mcf-question
+id: r9
+type: true_false
+prompt: 'True or false: two experts who read the same data and give different recommendations must disagree about the facts.'
+answer: false
+hint: 'What besides facts goes into a recommendation?'
+explanation: |-
+  False. They may agree on every probability and still weigh the outcomes differently, for instance how bad a side effect is compared with a cure. Recommendations combine facts with values.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: 'Which is the best reason to be careful with "Before this policy, 40 people were hurt. After it, only 38 were!"?'
+options:
+  - id: a
+    text: '"Only" dresses up a difference that is small and may be chance.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Policies can''t affect injuries.'
+    feedback: 'They can.'
+  - id: c
+    text: 'The numbers are certainly wrong.'
+    feedback: 'Nothing suggests that.'
+  - id: d
+    text: '38 is greater than 40.'
+    feedback: 'It isn''t.'
+answer: a
+hint: 'Take away the word "only". How impressive are the numbers?'
+explanation: |-
+  A drop from 40 to 38 is 5%, well within what might happen from year to year with no policy at all. "Only" and the exclamation mark tell you how to feel about it. The numbers alone don't.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: |-
+  A club's rule says "No loud music after 10." Two members disagree about whether a guitar at 10:15 broke the rule. Which response deals with the problem best?
+options:
+  - id: a
+    text: 'Look up "loud" in a dictionary to settle the matter.'
+    feedback: 'A dictionary won''t draw the line for this club.'
+  - id: b
+    text: 'Decide that the rule means nothing, since "loud" is vague.'
+    feedback: 'A stadium speaker at midnight would clearly break it.'
+  - id: c
+    text: 'Point out that "loud" is ambiguous and choose one of its two meanings.'
+    feedback: 'It has one meaning here, and a blurry edge.'
+  - id: d
+    text: 'Agree on a precise standard for the future, such as a decibel level at the door, and treat this case leniently as a borderline one.'
+    feedback: 'Right.'
+answer: d
+hint: 'Vagueness is fixed by drawing a line.'
+explanation: |-
+  The guitar is a borderline case of a vague term. The cure is a precising definition that suits the purpose. Until there is one, it is unfair to treat a borderline case as a clear breach.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  A site quotes a scientist: "There is no doubt that the glacier is growing." The full sentence was: "In a cold winter, people say there is no doubt that the glacier is growing, but over the decade it has shrunk." Which condition for a good appeal to an expert has failed?
+options:
+  - id: a
+    text: 'The expert must have no financial interest.'
+    feedback: 'Nothing suggests one.'
+  - id: b
+    text: 'Experts in the field must broadly agree.'
+    feedback: 'We haven''t been told about others.'
+  - id: c
+    text: 'The expert must be reported accurately and in context.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The expert must work in the relevant field.'
+    feedback: 'She may well do.'
+answer: c
+hint: 'Does the quotation say what she said?'
+explanation: |-
+  The words are hers and the claim isn't: she was describing a view that she rejects. That is why tracing a quotation to its origin is worth the minute it takes.
+```
+
+:::mcf-end

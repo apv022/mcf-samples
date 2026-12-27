@@ -1,0 +1,163 @@
+---
+id: project-reservoir
+title: "Project: how much water, and how long to drain it?"
+description: "A modelling memo that uses numerical integration on data and an improper integral."
+estimated_duration: PT3H
+completion:
+  all:
+    - activity: reservoir-checkpoints
+      requirement: attempted
+    - activity: reservoir-memo
+      requirement: submitted
+rubrics:
+  - id: reservoir-rubric
+    title: "Reservoir memo"
+    criteria:
+      - id: setup
+        description: "Integrals for volume and time are derived from a thin layer, with units."
+        levels:
+          - {id: full, description: "Both integrals derived from a clearly described layer, all symbols defined, units checked.", points: 4}
+          - {id: most, description: "Both integrals correct, but one is stated without a derivation or units.", points: 3}
+          - {id: some, description: "Volume integral correct, time integral missing or wrong.", points: 1}
+          - {id: none, description: "No correct integral.", points: 0}
+      - id: numerics
+        description: "Numerical rules are applied correctly and their uncertainty is estimated."
+        levels:
+          - {id: full, description: "Both rules correct, with an uncertainty estimate obtained by comparing step sizes or rules.", points: 4}
+          - {id: most, description: "Rules correct, uncertainty mentioned but not estimated.", points: 3}
+          - {id: some, description: "One rule applied with minor errors.", points: 1}
+          - {id: none, description: "Not attempted or incorrect.", points: 0}
+      - id: improper
+        description: "The final two metres are treated as an improper integral."
+        levels:
+          - {id: full, description: "Explains why the rule fails at h = 0, proves convergence by comparison, and gives an upper bound for the time.", points: 4}
+          - {id: most, description: "Proves convergence but gives no usable bound.", points: 3}
+          - {id: some, description: "Notices the infinite integrand without resolving it.", points: 1}
+          - {id: none, description: "Ignores the problem.", points: 0}
+      - id: communication
+        description: "A non-specialist manager could act on the memo."
+        levels:
+          - {id: full, description: "Leads with the answer, sensible rounding, states assumptions and their effect, no unexplained symbols.", points: 3}
+          - {id: some, description: "Understandable, but the answer is buried or the rounding is unrealistic.", points: 2}
+          - {id: poor, description: "A list of calculations without explanation.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: reservoir-brief
+title: "The situation"
+:::
+
+*The reservoir and its data are invented for this exercise.*
+
+A town wants to drain Tamarack Reservoir for repairs. Surveyors have the water-surface area at each depth $h$, measured up from the lowest point, where the outlet pipe is:
+
+| $h$ (m) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| $A(h)$ (ha) | 0 | 1.8 | 4.1 | 6.9 | 9.6 | 12.8 | 15.5 | 18.9 | 21.6 |
+
+One hectare is $10^4\ \text{m}^2$. The reservoir is now 8 m deep. When the depth is $h$ metres, water leaves through the outlet at
+$$Q(h)=0.9\sqrt h\ \ \text{m}^3/\text{s}.$$
+No other water enters or leaves. The surface area increases with depth.
+
+The manager asks three questions:
+
+1. How much water is in the reservoir?
+2. How long until the depth is 2 m, when machines can enter?
+3. How long until it is empty?
+
+## Building the two integrals
+
+**Volume.** A thin layer at depth $h$ has area $A(h)$ and thickness $dh$, so $V=\int_0^8A(h)\,dh$.
+
+**Time.** Think of the moment when the depth is $h$. To lower it by $dh$, a volume $A(h)\,dh$ must leave. It leaves at the rate $Q(h)$, so this takes the time
+$$dt=\frac{A(h)\,dh}{Q(h)}.$$
+Adding over all depths from $h_1$ up to $h_2$ gives the draining time $\displaystyle\int_{h_1}^{h_2}\frac{A(h)}{0.9\sqrt h}\,dh$.
+
+**Units.** With $A$ in m² this is $\frac{\text{m}^2\cdot\text{m}}{\text{m}^3/\text{s}}=\text{s}$ ✓. If you keep $A$ in hectares, multiply by $10^4$ at the end.
+
+## Where care is needed
+
+- Simpson's rule needs an even number of strips. Count them for each interval.
+- You have no formula for $A$, so you can't use the error bounds with $K$. Compare a coarse step with a fine one, or one rule with another, and use the difference as a rough uncertainty.
+- At $h=0$ the denominator $\sqrt h$ is zero. The table entry $A(0)/Q(0)$ has the form $\frac00$. Question 3 needs an argument about an improper integral, not just a rule.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: reservoir-checkpoints
+title: "Checkpoints before you write"
+:::
+
+```mcf-question
+id: k1
+type: numeric
+prompt: 'Use the trapezoidal rule with all nine data points to estimate the volume, in units of $10^4$ m³. Give 1 decimal place.'
+answer: 80.4
+tolerance: {absolute: 0.06}
+hint: '$\Delta h=1$. The two end values get weight one half.'
+explanation: '$T_8=\frac{0+21.6}2+(1.8+4.1+6.9+9.6+12.8+15.5+18.9)=10.8+69.6=80.4$, so about $8.04\times10^5$ m³.'
+```
+
+```mcf-question
+id: k2
+type: numeric
+prompt: 'Now use Simpson''s rule with all nine data points, in the same units. Give 1 decimal place.'
+answer: 80.5
+tolerance: {absolute: 0.08}
+hint: 'Weights 1, 4, 2, 4, 2, 4, 2, 4, 1.'
+explanation: '$S_8=\frac13\left[0+4(1.8+6.9+12.8+18.9)+2(4.1+9.6+15.5)+21.6\right]=\frac13(161.6+58.4+21.6)=80.5$. The two rules agree to about 0.2 %, so $8.0\times10^5$ to $8.1\times10^5$ m³ is a safe statement.'
+```
+
+```mcf-question
+id: k3
+type: numeric
+prompt: 'Use Simpson''s rule with $\Delta h=1$ to estimate the time to go from 8 m to 2 m, in days (86 400 s). Give 2 decimal places.'
+answer: 4.3
+unit: d
+tolerance: {absolute: 0.02}
+hint: 'Tabulate $\frac{A(h)}{0.9\sqrt h}$ for $h=2,\dots,8$. That is 6 strips. Then multiply by $10^4$ and divide by 86 400.'
+explanation: 'The values are $3.221,\ 4.426,\ 5.333,\ 6.360,\ 7.031,\ 7.937,\ 8.485$. $S_6=\frac13\left[3.221+4(4.426+6.360+7.937)+2(5.333+7.031)+8.485\right]=37.11$. So the time is $37.11\times10^4$ s, which is $4.30$ days.'
+```
+
+```mcf-question
+id: k4
+type: numeric
+prompt: 'For the last two metres use only the fact that $A(h)\le4.1$ ha for $0\le h\le2$. What upper bound does this give for the time to go from 2 m to empty, in days? Give 2 decimal places.'
+answer: 1.49
+unit: d
+tolerance: {absolute: 0.01}
+hint: '$\int_0^2\frac{dh}{\sqrt h}$ is a convergent improper integral.'
+explanation: '$\int_0^2\frac{4.1\times10^4}{0.9\sqrt h}\,dh=\frac{4.1\times10^4}{0.9}\cdot2\sqrt2=1.2885\times10^5$ s, or $1.49$ days. Since $0\le\frac{A(h)}{\sqrt h}\le\frac{4.1}{\sqrt h}$ and the larger integral converges, the time to empty is finite.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: reservoir-memo
+title: "Write the memo"
+evaluation: manual
+submission:
+  modes: [text, file]
+  maximum_files: 3
+  accepted_media_types: [text/plain, text/markdown, application/pdf, image/png, image/jpeg]
+rubric: reservoir-rubric
+:::
+
+Write a memo of one to two pages to the town's works manager, who is practical, busy, and has not taken calculus. Put the calculations in an appendix.
+
+Your memo must contain:
+
+1. **The answers first:** the volume, the time to reach 2 m, and a range for the time to empty, each with an honest uncertainty.
+2. **How you found them,** in words and one labelled sketch of a thin layer. Derive both integrals in your own words.
+3. **How sure you are.** Compare the trapezoidal and Simpson results. For the volume, also compare $\Delta h=1$ with $\Delta h=2$ (every second point).
+4. **The last two metres.** Explain why the numerical rule breaks down at $h=0$, show that the time is still finite, and give the upper bound. Then improve it: the data suggest $A(h)\approx2.05h$ near the bottom. What time does that model give, and is it believable next to your bound?
+5. **One assumption that could change the decision.** Choose from rain or a stream flowing in, silt that partly blocks the outlet, or something you think of yourself. Say which way it moves the time. If water flows in at a steady rate $q$, explain why the depth can't fall below the value where $0.9\sqrt h=q$.
+
+**Check yourself.** With $A=2.05h$ (in ha) the last stage takes about half a day. If your number is above your bound of about 1.5 days, something is wrong.
+
+If nobody is available to mark your memo, wait a day and score it with the rubric, quoting the sentence that earns each level.
+
+:::mcf-end

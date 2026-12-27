@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Refracting telescope</title>
+<desc id="d">Parallel rays from a distant star are focused by the objective; the eyepiece, one focal length beyond that point, makes them parallel again at a larger angle.</desc>
+<rect width="480" height="250" fill="#ffffff"/>
+<line x1="16.0" y1="125.0" x2="466.0" y2="125.0" stroke="#6b7280" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M70,40 Q90.4,125 70,210 Q49.6,125 70,40Z" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400,65 Q414.4,125 400,185 Q385.6,125 400,65Z" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="16.0,73.6 70.0,79.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="45.7,76.6 36.4,80.2 37.3,71.2" fill="#c0392b"/>
+<polyline points="70.0,79.0 330.0,151.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="213.0,118.6 203.2,120.6 205.6,111.8" fill="#c0392b"/>
+<polyline points="330.0,151.0 400.0,170.4" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400.0,170.4 466.0,145.9" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="16.0,119.6 70.0,125.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="45.7,122.6 36.4,126.2 37.3,117.2" fill="#c0392b"/>
+<polyline points="70.0,125.0 330.0,151.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="213.0,139.3 203.7,142.9 204.6,133.9" fill="#c0392b"/>
+<polyline points="330.0,151.0 400.0,158.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400.0,158.0 466.0,133.5" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="16.0,165.6 70.0,171.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="45.7,168.6 36.4,172.2 37.3,163.2" fill="#c0392b"/>
+<polyline points="70.0,171.0 330.0,151.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="213.0,160.0 204.5,165.2 203.8,156.2" fill="#c0392b"/>
+<polyline points="330.0,151.0 400.0,145.6" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400.0,145.6 466.0,121.1" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="330.0" cy="151.0" r="4.0" fill="#a85500" stroke="#a85500" stroke-width="2"/>
+<text x="70.0" y="28.0" font-size="16" fill="#1f5fbf" text-anchor="middle">objective</text>
+<text x="400.0" y="54.0" font-size="16" fill="#1f5fbf" text-anchor="middle">eyepiece</text>
+<line x1="70.0" y1="222.0" x2="330.0" y2="222.0" stroke="#1a1a2e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="330.0" y1="222.0" x2="400.0" y2="222.0" stroke="#1a1a2e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="70.0" y1="216.0" x2="70.0" y2="228.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="330.0" y1="216.0" x2="330.0" y2="228.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="400.0" y1="216.0" x2="400.0" y2="228.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<text x="200.0" y="244.0" font-size="17" fill="#1a1a2e" text-anchor="middle">f<tspan dy="4.8" font-size="12.9">o</tspan></text>
+<text x="365.0" y="244.0" font-size="17" fill="#1a1a2e" text-anchor="middle">f<tspan dy="4.8" font-size="12.9">e</tspan></text>
+</svg>

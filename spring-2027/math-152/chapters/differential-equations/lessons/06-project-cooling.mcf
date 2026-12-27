@@ -1,0 +1,151 @@
+---
+id: project-cooling
+title: "Project: does tea really obey Newton's law of cooling?"
+description: "Fit a differential equation to data, test it honestly, and improve it."
+estimated_duration: PT3H
+completion:
+  all:
+    - activity: cooling-checkpoints
+      requirement: attempted
+    - activity: cooling-report
+      requirement: submitted
+rubrics:
+  - id: cooling-rubric
+    title: "Cooling investigation"
+    criteria:
+      - id: model
+        description: "The differential equation is stated, justified and solved."
+        levels:
+          - {id: full, description: "Assumptions stated, equation derived in words and symbols, solution derived by separation, parameters with units.", points: 4}
+          - {id: most, description: "Correct model and solution, assumptions incomplete.", points: 3}
+          - {id: some, description: "Formula quoted without derivation.", points: 1}
+          - {id: none, description: "Wrong or missing model.", points: 0}
+      - id: evidence
+        description: "The model is tested against data, not only fitted."
+        levels:
+          - {id: full, description: "Straight-line test done with a graph or table, pattern in the residuals described, prediction made and compared.", points: 4}
+          - {id: most, description: "Fit and comparison done, but the pattern in the misfit is not discussed.", points: 3}
+          - {id: some, description: "One value of k computed, no test.", points: 1}
+          - {id: none, description: "No use of data.", points: 0}
+      - id: improvement
+        description: "A changed model is proposed and argued from physics or from the data."
+        levels:
+          - {id: full, description: "A specific changed equation, a reason for it, and a statement of what it predicts differently.", points: 4}
+          - {id: some, description: "A possible cause is named without a changed equation.", points: 2}
+          - {id: none, description: "No improvement discussed.", points: 0}
+      - id: writing
+        description: "The report is clear and complete enough to repeat."
+        levels:
+          - {id: full, description: "Someone else could repeat the experiment and the analysis; graphs labelled with units.", points: 3}
+          - {id: some, description: "Mostly clear, some steps or units missing.", points: 2}
+          - {id: poor, description: "Hard to follow.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: cooling-brief
+title: "The question and the data"
+:::
+
+Textbooks say that a hot drink obeys $T'=-k(T-T_s)$. That is a *claim about the world*, and claims can be tested. In this project you find out how well it holds and where it fails.
+
+## Data
+
+You may collect your own: a mug, hot water, a kitchen thermometer, one reading every 10 minutes for an hour, and the room temperature. Be careful with hot water. If you can't, use this set, **which was generated for this exercise from a model that isn't exactly Newton's law**:
+
+| $t$ (min) | 0 | 10 | 20 | 30 | 40 | 50 | 60 |
+|---|---|---|---|---|---|---|---|
+| $T$ (°C) | 82.0 | 66.2 | 55.4 | 48.1 | 42.5 | 38.3 | 35.2 |
+
+The room was at $T_s=21.0$ °C. Readings are good to about ±0.1 °C.
+
+## The straight-line test
+
+If Newton's law holds, $T-T_s=(T_0-T_s)e^{-kt}$. Take logarithms:
+$$\ln(T-T_s)=\ln(T_0-T_s)-kt .$$
+So a graph of $\ln(T-T_s)$ against $t$ must be a **straight line with slope** $-k$. This is a far better test than looking at the original curve, because our eyes judge straight lines well and decaying curves badly.
+
+Equivalently, the value of $k$ computed from each pair of neighbouring readings,
+$$k_i=\frac1{10}\ln\frac{T(t_i)-T_s}{T(t_{i+1})-T_s},$$
+should be the same number every time, up to measurement noise.
+
+## A model that might do better
+
+Convection carries heat away faster when the surface is much hotter than the air, and evaporation removes extra heat from very hot water. One simple way to include this is a rate "constant" that grows with the difference $D=T-T_s$:
+$$\frac{dD}{dt}=-(a+bD)\,D .$$
+This is separable, with the same algebra as the logistic equation. For small $D$ it becomes Newton's law with $k=a$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: cooling-checkpoints
+title: "Checkpoints with the supplied data"
+:::
+
+```mcf-question
+id: k1
+type: numeric
+prompt: 'Compute $k$ from the first and last readings only, in min⁻¹, to 4 decimal places.'
+answer: 0.0243
+tolerance: {absolute: 0.0001}
+hint: 'Differences from the room: 61.0 and 14.2.'
+explanation: '$k=\frac1{60}\ln\frac{61.0}{14.2}=\frac{1.4576}{60}=0.0243$ per minute.'
+```
+
+```mcf-question
+id: k2
+type: numeric
+prompt: 'With that $k$, what temperature does the model predict at $t=20$ min, in °C? Give 1 decimal place.'
+answer: 58.5
+unit: °C
+tolerance: {absolute: 0.15}
+hint: '$21+61e^{-20k}$.'
+explanation: '$21+61e^{-0.4859}=21+61(0.6152)=58.5$ °C. The reading is 55.4 °C. A misfit of 3 degrees is thirty times the reading error, so it is not noise.'
+```
+
+```mcf-question
+id: k3
+type: numeric
+prompt: 'Compute $k$ from the first two readings ($t=0$ and $t=10$), in min⁻¹, to 4 decimal places.'
+answer: 0.03
+tolerance: {absolute: 0.0002}
+hint: '$\frac1{10}\ln\frac{61.0}{45.2}$.'
+explanation: '$\frac1{10}\ln\frac{61.0}{45.2}=0.0300$ per minute.'
+```
+
+```mcf-question
+id: k4
+type: numeric
+prompt: 'Compute $k$ from the last two readings ($t=50$ and $t=60$), in min⁻¹, to 4 decimal places.'
+answer: 0.0197
+tolerance: {absolute: 0.0002}
+hint: 'The differences are 17.3 and 14.2.'
+explanation: '$\frac1{10}\ln\frac{17.3}{14.2}=0.0197$ per minute, one third less than at the start. A constant $k$ does not describe the whole hour.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: cooling-report
+title: "Write the report"
+evaluation: manual
+submission:
+  modes: [text, file]
+  maximum_files: 4
+  accepted_media_types: [text/plain, text/markdown, application/pdf, image/png, image/jpeg, text/csv]
+rubric: cooling-rubric
+:::
+
+Write two to three pages, with at least one graph (by hand is fine).
+
+1. **Model.** State your assumptions, write the differential equation, and derive its solution by separation of variables. Give the unit of $k$.
+2. **Test.** Tabulate $\ln(T-T_s)$ and the six values $k_i$. Plot $\ln(T-T_s)$ against $t$ with the best straight line you can draw. Is the misfit random, or does it have a pattern? What does the pattern mean?
+3. **Predict.** Choose the $k$ that you think is best for *late* times and predict when the tea reaches 30 °C. Say why you chose it.
+4. **Improve.** Solve $\frac{dD}{dt}=-(a+bD)D$ by partial fractions. Then estimate $a$ and $b$: plot $k_i$ against the average difference $D$ on each interval. The model predicts a straight line with intercept $a$ and slope $b$. Compare the improved model with the reading at $t=20$.
+5. **Conclude.** In one paragraph for a friend: is Newton's law of cooling true? A good answer separates "exactly", "accurately enough for what", and "in which range".
+
+**Check yourself.** Your six $k_i$ should fall steadily from 0.030 to 0.020. For the solution in part 4 you should find $\frac D{a+bD}=Ce^{-at}$. From the graph, $a$ should come out near 0.016 per minute and $b$ near 0.0003 per minute per degree.
+
+:::mcf-end

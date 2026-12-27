@@ -1,0 +1,181 @@
+---
+id: probability-densities
+title: "Probability densities"
+description: "Probabilities as areas, means as integrals, and waiting times."
+estimated_duration: PT45M
+learning_outcomes:
+  - id: pdf-use
+    statement: "Check and normalize a probability density, and compute probabilities, means and medians."
+completion:
+  all:
+    - activity: prob-notes
+      requirement: viewed
+    - activity: prob-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: prob-notes
+title: "Area as chance"
+:::
+
+*This is an optional extension. We didn't find it in the recent SFU MATH 152 lists, but it uses improper integrals in a memorable way and you'll need it in statistics.*
+
+## The chance of an exact value is zero
+
+How likely is it that a bus arrives after *exactly* 7 minutes, not 7.000001? For a quantity that varies continuously, single values have probability 0. Only intervals have positive probability, and we describe them by a curve whose *area* is the probability.
+
+**Definition.** A **probability density function** (pdf) for a random quantity $X$ is a function $f$ with
+$$f(x)\ge0,\qquad\int_{-\infty}^\infty f(x)\,dx=1,\qquad P(a\le X\le b)=\int_a^bf(x)\,dx .$$
+
+The value $f(x)$ is *not* a probability. It is probability per unit of $x$, and it can be larger than 1. The product $f(x)\,dx$ is the probability of landing in a tiny interval of width $dx$.
+
+## Mean and median
+
+Average the values of $X$, weighting each by its probability $f(x)\,dx$:
+$$\mu=\int_{-\infty}^\infty x\,f(x)\,dx .$$
+This is a centre of mass with total mass 1. The **median** $m$ splits the area in half: $\int_{-\infty}^mf\,dx=\frac12$.
+
+## Worked example 1: a density on an interval
+
+**Problem.** The time $X$ (hours) that a battery lasts beyond its rating has density $f(x)=cx(4-x)$ for $0\le x\le4$ and 0 elsewhere. Find $c$, $P(X\le1)$ and the mean.
+
+**Solve.** Normalize: $c\int_0^4(4x-x^2)\,dx=\frac{32}3c=1$, so $c=\frac3{32}$.
+$$P(X\le1)=\frac3{32}\int_0^1(4x-x^2)\,dx=\frac3{32}\cdot\frac53=\frac5{32}\approx0.156 .$$
+The density is symmetric about $x=2$, so $\mu=2$ without calculation.
+
+**Check.** One quarter of the interval holds less than a quarter of the probability, because the density is low near the ends ✓.
+
+## Worked example 2: waiting times
+
+Waiting times for events that happen at random with a steady rate have the **exponential density**
+$$f(t)=\frac1\mu e^{-t/\mu}\quad(t\ge0).$$
+
+**Problem.** Show that this is a density with mean $\mu$. If the mean wait for a call is 5 minutes, what is the probability of waiting more than 10 minutes, and what is the median wait?
+
+**Solve.** $\int_0^\infty\frac1\mu e^{-t/\mu}dt=1$ ✓. By parts, $\int_0^\infty\frac t\mu e^{-t/\mu}dt=\int_0^\infty e^{-t/\mu}dt=\mu$ ✓.
+
+$P(T>10)=\int_{10}^\infty\frac15e^{-t/5}dt=e^{-2}\approx0.135$. For the median, $1-e^{-m/5}=\frac12$ gives $m=5\ln2\approx3.47$ minutes.
+
+**Interpretation.** The median is smaller than the mean, because a few very long waits pull the average up.
+
+In general $P(T>t)=e^{-t/\mu}$, which is worth remembering.
+
+## The bell curve
+
+The normal density $f(x)=\frac1{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$ has no elementary antiderivative. Its probabilities come from tables or from erf (see *Strategy for integration*). For example, the probability of being within one $\sigma$ of the mean is $\operatorname{erf}\left(\frac1{\sqrt2}\right)\approx0.683$. The last chapter of this course shows how to compute such numbers by hand with series.
+
+## Common mistakes
+
+- **Reading $f(a)$ as the probability of $a$.**
+- **Forgetting to normalize** before computing probabilities.
+- **Using the mean as the median.** They agree for symmetric densities only.
+- **Integrating over the whole line without cutting** where the density is 0.
+
+## Recap
+
+- $f\ge0$ and total area 1. $P(a\le X\le b)=\int_a^bf$. $\mu=\int xf$.
+- Exponential: $P(T>t)=e^{-t/\mu}$, median $\mu\ln2$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: prob-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'For which $k$ is $f(x)=kx^2$ on $[0,3]$ (and 0 elsewhere) a probability density? Give 4 decimal places.'
+answer: 0.1111
+tolerance: {absolute: 0.0005}
+hint: 'The total area must be 1.'
+explanation: '$k\cdot\frac{27}3=9k=1$, so $k=\frac19\approx0.1111$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'With the density $f(x)=\frac{x^2}9$ on $[0,3]$, find $P(1\le X\le2)$ to 3 decimal places.'
+answer: 0.259
+tolerance: {absolute: 0.002}
+hint: 'Integrate from 1 to 2.'
+explanation: '$\frac{x^3}{27}\Big|_1^2=\frac7{27}\approx0.259$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the mean of the density $f(x)=\frac{x^2}9$ on $[0,3]$.'
+answer: 2.25
+tolerance: {absolute: 0.01}
+hint: '$\int_0^3x\cdot\frac{x^2}9\,dx$.'
+explanation: '$\frac{x^4}{36}\Big|_0^3=\frac{81}{36}=2.25$, near the right end where the density is high ✓.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Repair times are exponential with mean 4 hours. Find the probability that a repair takes more than 6 hours, to 3 decimal places.'
+answer: 0.223
+tolerance: {absolute: 0.002}
+hint: '$P(T>t)=e^{-t/\mu}$.'
+explanation: '$e^{-6/4}=e^{-1.5}\approx0.223$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Which function is a probability density on the interval given (and 0 elsewhere)?'
+options:
+  - {id: a, text: '$f(x)=\cos x$ on $[0,\pi]$', feedback: 'It is negative on half of the interval.'}
+  - {id: b, text: '$f(x)=\frac1x$ on $[1,\infty)$', feedback: 'Its area is infinite.'}
+  - {id: c, text: '$f(x)=5$ on $[0,0.2]$', feedback: 'Correct.'}
+  - {id: d, text: '$f(x)=x$ on $[0,1]$', feedback: 'Its area is $\frac12$, not 1.'}
+answer: c
+hint: 'A density may be larger than 1. What must equal 1?'
+explanation: 'Option (c) is non-negative with area $5(0.2)=1$. The height 5 is no problem, because a density is not a probability.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: prob-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A quantity has density $f(x)=\frac2{x^3}$ for $x\ge1$. Find its mean.'
+answer: 2
+tolerance: {absolute: 0.01}
+explanation: '$\int_1^\infty x\cdot\frac2{x^3}dx=\int_1^\infty\frac2{x^2}dx=2$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Lamps have exponentially distributed lifetimes with mean 1000 hours. After how many hours have 10 % of them failed? Give the nearest hour.'
+answer: 105
+unit: h
+tolerance: {absolute: 1}
+explanation: '$1-e^{-t/1000}=0.10$ gives $t=-1000\ln0.9\approx105$ h.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'For the density $f(x)=\frac34(1-x^2)$ on $[-1,1]$, find $P\!\left(X>\frac12\right)$ to 3 decimal places.'
+answer: 0.156
+tolerance: {absolute: 0.002}
+explanation: '$\frac34\left(x-\frac{x^3}3\right)\Big|_{1/2}^1=\frac34\left(\frac23-\frac{11}{24}\right)=\frac5{32}\approx0.156$.'
+```
+
+:::mcf-end

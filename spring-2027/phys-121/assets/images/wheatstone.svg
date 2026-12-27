@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Wheatstone bridge</title>
+<desc id="d">Four resistors in a diamond with a meter across the middle. The meter reads zero when the two sides divide the voltage in the same ratio.</desc>
+<rect width="480" height="270" fill="#ffffff"/>
+<polyline points="240.0,30.0 201.3,65.2 193.2,61.7 198.5,78.5 182.3,71.6 187.7,88.4 171.5,81.5 176.8,98.3 168.7,94.8 130.0,130.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155.0" y="72.0" font-size="17" fill="#1a1a2e" text-anchor="middle">R<tspan dy="4.8" font-size="12.9">1</tspan></text>
+<polyline points="130.0,130.0 168.7,165.2 166.1,173.6 182.2,166.7 176.9,183.5 193.1,176.5 187.8,193.3 203.9,186.4 201.3,194.8 240.0,230.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="155.0" y="200.0" font-size="17" fill="#1a1a2e" text-anchor="middle">R<tspan dy="4.8" font-size="12.9">2</tspan></text>
+<polyline points="240.0,30.0 278.7,65.2 276.1,73.6 292.2,66.7 286.9,83.5 303.1,76.5 297.8,93.3 313.9,86.4 311.3,94.8 350.0,130.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="325.0" y="72.0" font-size="17" fill="#1a1a2e" text-anchor="middle">R<tspan dy="4.8" font-size="12.9">3</tspan></text>
+<polyline points="350.0,130.0 311.3,165.2 303.2,161.7 308.5,178.5 292.3,171.6 297.7,188.4 281.5,181.5 286.8,198.3 278.7,194.8 240.0,230.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="325.0" y="200.0" font-size="17" fill="#1a1a2e" text-anchor="middle">R<tspan dy="4.8" font-size="12.9">x</tspan></text>
+<line x1="130.0" y1="130.0" x2="225.0" y2="130.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="255.0" y1="130.0" x2="350.0" y2="130.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="240.0" cy="130.0" r="15.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<text x="240.0" y="136.0" font-size="17" fill="#1a1a2e" text-anchor="middle" font-weight="700">V</text>
+<circle cx="240.0" cy="30.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="240.0" cy="230.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="130.0" cy="130.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="350.0" cy="130.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<polyline points="240.0,30.0 240.0,14.0 40.0,14.0 40.0,80.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="40.0" y1="80.0" x2="40.0" y2="125.5" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="40.0" y1="134.5" x2="40.0" y2="180.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="23.0" y1="125.5" x2="57.0" y2="125.5" stroke="#1a1a2e" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="32.0" y1="134.5" x2="48.0" y2="134.5" stroke="#1a1a2e" stroke-width="5" stroke-linecap="round"/>
+<text x="26.0" y="120.0" font-size="17" fill="#c0392b" text-anchor="middle">+</text>
+<text x="14.0" y="136.0" font-size="17" fill="#1a1a2e" text-anchor="end">ε</text>
+<polyline points="40.0,180.0 40.0,252.0 240.0,252.0 240.0,230.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112.0" y="136.0" font-size="17" fill="#1a1a2e" text-anchor="middle">a</text>
+<text x="368.0" y="136.0" font-size="17" fill="#1a1a2e" text-anchor="middle">b</text>
+</svg>

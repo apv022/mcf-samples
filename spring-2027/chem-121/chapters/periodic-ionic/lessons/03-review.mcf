@@ -1,0 +1,288 @@
+---
+id: periodic-ionic-review
+title: "\"Chapter review: periodic trends and ionic bonding\""
+estimated_duration: PT50M
+---
+
+:::mcf-activity
+type: notes
+id: periodic-ionic-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+In every explanation question, name three things: *which electron* is concerned, *what effective charge* it feels, and *how far away* it is. An answer without these is only a statement of the trend, and earns little credit in an exam.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: periodic-ionic-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  Which atom has the largest radius?
+options:
+  - id: a
+    text: |-
+      Se
+    feedback: |-
+      Period 4, far right.
+  - id: b
+    text: |-
+      Ca
+    feedback: |-
+      One period higher.
+  - id: c
+    text: |-
+      Sr
+    feedback: |-
+      Period 5, group 2.
+  - id: d
+    text: |-
+      Br
+    feedback: |-
+      Period 4, still farther right.
+answer: c
+hint: |-
+  Down increases, right decreases.
+explanation: |-
+  Sr has its outer electrons in $n = 5$ and a low $Z_\text{eff}$.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  Estimate $Z_\text{eff}$ for the 3s electron of sodium with the 0.35/0.85/1.00 rule.
+answer: 2.20
+tolerance:
+  relative: 0.01
+hint: |-
+  No other electron is in shell 3.
+explanation: |-
+  $S = 8(0.85)+2(1.00) = 8.80$, $Z_\text{eff} = 11-8.80 = 2.20$.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  Sodium's first ionization energy is 5.139 eV per atom. Convert it to kJ/mol, to four significant figures.
+answer: 495.8
+unit: "kJ/mol"
+tolerance:
+  relative: 0.002
+hint: |-
+  1 eV per particle is 96.485 kJ/mol.
+explanation: |-
+  $5.139\times96.485 = 495.8$ kJ/mol.
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: |-
+  What is the longest wavelength of light, in nm, that can ionize sodium atoms in the gas ($I_1 = 5.139$ eV)?
+answer: 241
+unit: "nm"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\lambda = 1239.8/E$.
+explanation: |-
+  $1239.8/5.139 = 241.3$ nm, which is 241 nm.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  The first four ionization energies of element X are 801, 2427, 3660 and 25 026 kJ/mol. Which formula for its fluoride is most likely?
+options:
+  - id: a
+    text: |-
+      $\text{XF}$
+    feedback: |-
+      The step from 801 to 2427 is a change of subshell, not of shell.
+  - id: b
+    text: |-
+      $\text{XF}_3$
+    feedback: |-
+      Three valence electrons: boron.
+  - id: c
+    text: |-
+      $\text{XF}_4$
+    feedback: |-
+      The fourth is a core electron.
+  - id: d
+    text: |-
+      $\text{XF}_2$
+    feedback: |-
+      The third electron is still affordable.
+answer: b
+hint: |-
+  Where is the greatest ratio?
+explanation: |-
+  $25026/3660 = 6.8$. Three valence electrons, group 13.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: |-
+  Which oxide reacts with water to give an acidic solution?
+options:
+  - id: a
+    text: |-
+      $\text{SO}_2$
+    feedback: |-
+      A nonmetal oxide gives sulfurous acid.
+  - id: b
+    text: |-
+      CaO
+    feedback: |-
+      Gives $\text{Ca(OH)}_2$, a base.
+  - id: c
+    text: |-
+      MgO
+    feedback: |-
+      Weakly basic, hardly soluble.
+  - id: d
+    text: |-
+      $\text{K}_2\text{O}$
+    feedback: |-
+      Gives KOH, a base.
+answer: a
+hint: |-
+  Metal or nonmetal?
+explanation: |-
+  Oxides of nonmetals are acidic, oxides of metals basic.
+```
+
+```mcf-question
+id: r7
+type: ordering
+prompt: |-
+  Order these from the smallest to the largest first ionization energy.
+items:
+  - id: s1
+    text: |-
+      Ga
+  - id: s2
+    text: |-
+      K
+  - id: s3
+    text: |-
+      Kr
+  - id: s4
+    text: |-
+      Ca
+  - id: s5
+    text: |-
+      Se
+  - id: s6
+    text: |-
+      As
+answer: [s2, s1, s4, s5, s6, s3]
+scoring: partial
+hint: |-
+  Watch the dips at groups 13 and 16.
+explanation: |-
+  From the *Reference* table in eV: K 4.34, Ga 6.00, Ca 6.11, Se 9.75, As 9.79, Kr 14.00. Ga lies slightly below Ca, Se slightly below As.
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: |-
+  Find the lattice energy of CaO in kJ/mol from: $\Delta_fH^\circ = -634.9$, sublimation of Ca 178.2, $I_1 = 589.8$, $I_2 = 1145.4$, $\tfrac12D(\text{O}_2) = 249.2$, and $\text{O}+2e^-\rightarrow\text{O}^{2-}$ $+603$ kJ/mol.
+answer: 3401
+unit: "kJ/mol"
+tolerance:
+  relative: 0.003
+hint: |-
+  The total for two electrons on oxygen is *positive*.
+explanation: |-
+  Steps: $178.2+589.8+1145.4+249.2+603 = 2765.6$. Lattice: $2765.6+634.9 = 3400.5 \approx 3401$ kJ/mol.
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: |-
+  In the previous problem, adding two electrons to an oxygen atom costs energy. Why does $\text{O}^{2-}$ nevertheless occur in so many solids?
+options:
+  - id: a
+    text: |-
+      $\text{O}^{2-}$ has a full shell, so its formation releases energy
+    feedback: |-
+      A full shell does not make the process exothermic: the value is positive.
+  - id: b
+    text: |-
+      Oxygen gas already contains $\text{O}^{2-}$
+    feedback: |-
+      It consists of neutral $\text{O}_2$ molecules.
+  - id: c
+    text: |-
+      The ion exists only in solution
+    feedback: |-
+      In water it reacts at once to $\text{OH}^-$.
+  - id: d
+    text: |-
+      The lattice energy of a crystal with 2− ions is large enough to pay for it
+    feedback: |-
+      The second electron is forced onto a negative ion, but the crystal repays it.
+answer: d
+hint: |-
+  Think of the entire cycle.
+explanation: |-
+  An isolated $\text{O}^{2-}$ ion is not stable in the gas phase. In a crystal the attraction of the surrounding cations stabilises it.
+```
+
+```mcf-question
+id: r10
+type: multiple_select
+prompt: |-
+  Which pairs are ordered correctly by radius?
+options:
+  - id: a
+    text: |-
+      $\text{Cl}<\text{Cl}^-$
+    feedback: |-
+      Anions are larger.
+  - id: b
+    text: |-
+      $\text{K}^+<\text{Ca}^{2+}$
+    feedback: |-
+      Isoelectronic: the higher $Z$ is smaller.
+  - id: c
+    text: |-
+      $\text{Na}^+<\text{Ne}<\text{F}^-$
+    feedback: |-
+      Isoelectronic with $Z$ = 11, 10, 9.
+  - id: d
+    text: |-
+      $\text{Na}<\text{Na}^+$
+    feedback: |-
+      The cation has lost its outer shell.
+  - id: e
+    text: |-
+      $\text{Fe}^{3+}<\text{Fe}^{2+}<\text{Fe}$
+    feedback: |-
+      Fewer electrons, smaller.
+answer: [a, c, e]
+scoring: partial
+hint: |-
+  Same nucleus or same number of electrons?
+explanation: |-
+  Same nucleus: more electrons mean a larger particle. Same electrons: more protons mean a smaller one.
+```
+
+:::mcf-end

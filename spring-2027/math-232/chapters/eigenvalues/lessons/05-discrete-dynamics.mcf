@@ -1,0 +1,270 @@
+---
+id: discrete-dynamics
+title: "Discrete dynamical systems and Markov chains"
+estimated_duration: PT70M
+learning_outcomes:
+  - {id: longrun, statement: "Predict the long-run behaviour of x_{k+1} = A x_k from eigenvalues and eigenvectors."}
+  - {id: markov, statement: "Set up a Markov chain and find its steady-state vector."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Repeating a matrix"
+:::
+
+# What happens in the long run?
+
+Each year some fraction of transit riders switch to bikes and some switch back. Each generation, animals survive and reproduce at certain rates. Each click moves a random surfer from page to page. In all three the state next step is a matrix times the state now:
+
+$$
+\mathbf x_{k+1}=A\mathbf x_k,\qquad\text{so}\qquad\mathbf x_k=A^k\mathbf x_0 .
+$$
+
+Eigenvectors tell you where it ends up without computing the steps between.
+
+## The eigenvector formula
+
+Suppose $A$ has independent eigenvectors $\mathbf v_1,\dots,\mathbf v_n$ with eigenvalues $\lambda_1,\dots,\lambda_n$. Write the starting state in that basis, $\mathbf x_0=c_1\mathbf v_1+\dots+c_n\mathbf v_n$. Each application of $A$ multiplies each term by its own eigenvalue:
+
+$$
+\mathbf x_k=c_1\lambda_1^k\mathbf v_1+c_2\lambda_2^k\mathbf v_2+\dots+c_n\lambda_n^k\mathbf v_n .
+$$
+
+If $\lvert\lambda_1\rvert$ is larger than all the others, $\lambda_1$ is **dominant**. As long as $c_1\neq0$, the first term wins:
+
+$$
+\mathbf x_k\approx c_1\lambda_1^k\mathbf v_1\quad\text{for large }k .
+$$
+
+So the **growth rate** is $\lambda_1$ and the **eventual proportions** are those of $\mathbf v_1$, almost regardless of the start.
+
+For two real eigenvalues with $\mathbf 0$ as the equilibrium: both $\lvert\lambda\rvert<1$, everything shrinks to $\mathbf0$ (**attractor**); both $>1$, everything grows (**repeller**); one of each, a **saddle**.
+
+## Example 1: juveniles and adults
+
+**Problem.** A species has $j_k$ juveniles and $a_k$ adults in year $k$. Each adult produces 6 juveniles that count next year, half the juveniles become adults, and half the adults survive. Start with 4 juveniles and 3 adults (in hundreds). What happens in the long run?
+
+**Model.** $\begin{bmatrix}j_{k+1}\\a_{k+1}\end{bmatrix}=\begin{bmatrix}0&6\\0.5&0.5\end{bmatrix}\begin{bmatrix}j_k\\a_k\end{bmatrix}$.
+
+**Eigenvalues.** $\lambda^2-0.5\lambda-3=(\lambda-2)(\lambda+1.5)$. For $2$: $(3,1)$. For $-1.5$: $(-4,1)$.
+
+**Start.** $c_1(3,1)+c_2(-4,1)=(4,3)$ gives $7c_1=16$, so $c_1=\frac{16}{7}$, $c_2=\frac57$.
+
+$$
+\mathbf x_k=\tfrac{16}{7}\,2^k\begin{bmatrix}3\\1\end{bmatrix}+\tfrac57(-1.5)^k\begin{bmatrix}-4\\1\end{bmatrix}.
+$$
+
+**Interpret.** The population doubles each year in the long run, with 3 juveniles per adult. The second term also grows, but its size *relative* to the first is $(1.5/2)^k\to0$. Its alternating sign means the ratio wobbles around 3 before settling.
+
+**Check** $k=1$: directly, $(18,3.5)$. Formula: $\frac{32}7(3,1)-\frac{7.5}{7}(-4,1)=\left(\frac{96+30}{7},\frac{32-7.5}{7}\right)=(18,3.5)$ ✓.
+
+## Difference equations
+
+A recurrence such as $y_{k+2}=y_{k+1}+6y_k$ becomes a system by storing two values at once. With $\mathbf x_k=(y_k,y_{k+1})$,
+
+$$
+\mathbf x_{k+1}=\begin{bmatrix}0&1\\6&1\end{bmatrix}\mathbf x_k .
+$$
+
+The characteristic equation $\lambda^2-\lambda-6=0$ can be read straight from the recurrence. Its roots are $3$ and $-2$, so $y_k=c_13^k+c_2(-2)^k$. With $y_0=1$, $y_1=8$: $c_1+c_2=1$, $3c_1-2c_2=8$, so $c_1=2$, $c_2=-1$. **Check** $y_2=8+6=14$, and the formula gives $18-4=14$ ✓.
+
+## Markov chains
+
+A **probability vector** has nonnegative entries that add to 1. A **stochastic matrix** is a square matrix whose columns are probability vectors. A **Markov chain** is a sequence $\mathbf x_{k+1}=P\mathbf x_k$ with $P$ stochastic. Entry $p_{ij}$ is the probability of moving **to** state $i$ **from** state $j$.
+
+(Some books, including many in statistics, put "from" in the rows and multiply row vectors on the left. Check which one your course uses.)
+
+![Two states, Bike and Bus. From Bike: 0.8 stay, 0.2 go to Bus. From Bus: 0.7 stay, 0.3 go to Bike](asset:markov-chain)
+
+A **steady-state vector** is a probability vector $\mathbf q$ with $P\mathbf q=\mathbf q$: an eigenvector for $\lambda=1$, scaled so its entries add to 1.
+
+**Why 1 is always an eigenvalue.** The rows of $P^{\mathsf T}$ add to 1, so $P^{\mathsf T}(1,\dots,1)=(1,\dots,1)$. Hence 1 is an eigenvalue of $P^{\mathsf T}$, and $P$ has the same eigenvalues.
+
+**Theorem** (stated without proof). If some power of $P$ has all entries positive ($P$ is **regular**), there is exactly one steady-state vector $\mathbf q$, and $\mathbf x_k\to\mathbf q$ from *every* starting probability vector.
+
+Regularity matters. $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ just swaps two states forever and never settles, though it has a steady state $(0.5,0.5)$.
+
+## Example 2: bike or bus
+
+**Problem.** Find the long-run shares, and how fast they are approached.
+
+**Solve.** $P=\begin{bmatrix}0.8&0.3\\0.2&0.7\end{bmatrix}$. $P-I=\begin{bmatrix}-0.2&0.3\\0.2&-0.3\end{bmatrix}$ gives $2q_1=3q_2$, so an eigenvector is $(3,2)$. Divide by the sum: $\mathbf q=(0.6,0.4)$. In the long run 60% bike.
+
+**Check**: $0.8(0.6)+0.3(0.4)=0.6$ ✓.
+
+**Speed.** The eigenvalues add to the trace, 1.5, so the other one is $0.5$. The distance from the steady state halves every step. Starting from everyone on the bus, $(0,1)\to(0.3,0.7)\to(0.45,0.55)\to(0.525,0.475)$: the bike share is $0.6$ minus $0.6,0.3,0.15,0.075$.
+
+## Example 3: ranking web pages
+
+Page 1 links to 2 and 3, page 2 links to 1 and 3, page 3 links to 1. A surfer clicks a random link each time.
+
+$$
+P=\begin{bmatrix}0&\frac12&1\\\frac12&0&0\\\frac12&\frac12&0\end{bmatrix}
+$$
+
+Solve $(P-I)\mathbf q=\mathbf0$: row 2 gives $q_1=2q_2$, row 3 gives $q_3=\frac12(q_1+q_2)=\frac32q_2$. So $\mathbf q\propto(4,2,3)$ and $\mathbf q=\left(\frac49,\frac29,\frac39\right)$. Page 1 ranks highest. This is the core of the original PageRank idea; the real version adds a small chance of jumping to a random page, which makes the matrix regular.
+
+## The power method
+
+Multiplying a random vector by $A$ over and over, and rescaling each time, lines it up with the dominant eigenvector. That is an algorithm:
+
+```python
+import numpy as np
+P = np.array([[0, .5, 1], [.5, 0, 0], [.5, .5, 0]])
+x = np.array([1, 0, 0.])
+for _ in range(60):
+    x = P @ x
+print(x)        # [0.4444 0.2222 0.3333]
+```
+
+It only needs matrix-vector products, so it works for matrices with billions of rows.
+
+## Common mistakes
+
+- Building $P$ with rows that add to 1 and then using $P\mathbf x$. Check that the **columns** add to 1.
+- Forgetting to scale the eigenvector to sum 1.
+- Comparing eigenvalues by value instead of absolute value: $-3$ dominates $2$.
+
+## Recap
+
+- $\mathbf x_k=\sum c_i\lambda_i^k\mathbf v_i$; the dominant eigenvalue sets the growth and its eigenvector the proportions.
+- Steady state: $(P-I)\mathbf q=\mathbf0$, entries adding to 1.
+- The second-largest $\lvert\lambda\rvert$ sets the speed of convergence.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the first entry of the steady-state vector of $P=\begin{bmatrix}0.9&0.4\\0.1&0.6\end{bmatrix}$.'
+answer: 0.8
+tolerance: 0.005
+hint: "Solve $(P-I)\\mathbf q=\\mathbf0$ and scale."
+explanation: '$-0.1q_1+0.4q_2=0$, so $q_1=4q_2$. Scaling $(4,1)$ by the sum 5 gives $(0.8,0.2)$. Check: $0.9(0.8)+0.4(0.2)=0.8$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  With the bike and bus matrix $P=\begin{bmatrix}0.8&0.3\\0.2&0.7\end{bmatrix}$, someone bikes today. What is the probability that they bike two days from now?
+answer: 0.7
+tolerance: 0.005
+hint: "$P^2\\mathbf x_0$ with $\\mathbf x_0=(1,0)$."
+explanation: '$(1,0)\to(0.8,0.2)\to(0.64+0.06,\,0.16+0.14)=(0.7,0.3)$. So the probability is $0.7$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A sequence satisfies $y_{k+2}=5y_{k+1}-6y_k$ with $y_0=1$, $y_1=4$. Find $y_6$.'
+answer: 1394
+tolerance: 0.5
+hint: "The roots of $\\lambda^2-5\\lambda+6$ are 2 and 3."
+explanation: '$y_k=c_12^k+c_23^k$ with $c_1+c_2=1$ and $2c_1+3c_2=4$, so $c_2=2$, $c_1=-1$. $y_6=2\cdot729-64=1394$. Check $y_2=20-6=14$ and $2\cdot9-4=14$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'The eigenvalues of $A$ are $1.1$ with $(2,3)$ and $0.7$ with $(1,-1)$. Starting from $\mathbf x_0=(5,5)$, what does $\mathbf x_k$ do in the long run?'
+options:
+  - {id: a, text: 'It shrinks to $\mathbf0$.', feedback: 'One eigenvalue exceeds 1, and $\mathbf x_0$ has a part along its eigenvector.'}
+  - {id: b, text: 'It approaches a fixed nonzero vector.', feedback: 'That needs a dominant eigenvalue equal to 1.'}
+  - {id: c, text: 'It grows by 10% per step with entries in the ratio $1:1$.', feedback: 'The starting ratio is forgotten. The dominant eigenvector sets the ratio.'}
+  - {id: d, text: 'It grows by 10% per step with entries in the ratio $2:3$.', feedback: 'Right.'}
+answer: d
+hint: "Write $(5,5)$ in the eigenvector basis."
+explanation: '$(5,5)=2(2,3)+1(1,-1)$, so $\mathbf x_k=2(1.1)^k(2,3)+(0.7)^k(1,-1)$. The second term dies out.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  A rental firm has locations X, Y, Z. The transition matrix (columns: from; rows: to; order X, Y, Z) is below. What long-run fraction of cars is at Y? Give 3 decimal places.
+
+  $$
+  P=\begin{bmatrix}0.6&0.1&0.1\\0.2&0.8&0.3\\0.2&0.1&0.6\end{bmatrix}
+  $$
+answer: 0.56
+tolerance: 0.005
+hint: "Row 1 of $(P-I)\\mathbf q=\\mathbf0$ relates $q_1$ to $q_2+q_3=1-q_1$."
+explanation: 'Row 1: $0.4q_1=0.1(q_2+q_3)=0.1(1-q_1)$, so $q_1=0.2$. Row 3: $0.4q_3=0.2q_1+0.1q_2=0.04+0.1q_2$, with $q_3=0.8-q_2$: $0.32-0.4q_2=0.04+0.1q_2$, so $q_2=0.56$ and $q_3=0.24$. Check row 2: $0.04+0.448+0.072=0.56$.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'If $\mathbf q$ is a steady-state vector of a stochastic matrix $P$, then $P^{50}\mathbf q=\mathbf q$.'
+answer: true
+hint: "Apply $P$ one step at a time."
+explanation: 'True. $P\mathbf q=\mathbf q$, so applying $P$ any number of times changes nothing. In eigenvalue terms, $1^{50}=1$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Each month 5% of the customers of firm A switch to firm B, and 15% of the customers of B switch to A. What fraction of customers does A have in the long run?'
+answer: 0.75
+tolerance: 0.005
+hint: "At steady state the two flows balance."
+explanation: 'Balance: $0.05q_A=0.15q_B$, so $q_A=3q_B$ and $\mathbf q=(0.75,0.25)$. The matrix is $\begin{bmatrix}0.95&0.15\\0.05&0.85\end{bmatrix}$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: '$A=\begin{bmatrix}0.5&0.4\\-0.125&1.1\end{bmatrix}$ has eigenvalues 1 and 0.6 with eigenvectors $(4,5)$ and $(4,1)$. Starting at $\mathbf x_0=(20,17)$, find the first entry of the limit of $\mathbf x_k$.'
+answer: 12
+tolerance: 0.05
+hint: "Only the part along $(4,5)$ survives."
+explanation: '$c_1(4,5)+c_2(4,1)=(20,17)$: $c_1+c_2=5$ and $5c_1+c_2=17$, so $c_1=3$, $c_2=2$. The $0.6^k$ term vanishes and $\mathbf x_k\to3(4,5)=(12,15)$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which is a stochastic matrix in the column convention, but **not** regular?'
+options:
+  - {id: a, text: '$\begin{bmatrix}0.5&0.5\\0.2&0.8\end{bmatrix}$', feedback: 'The columns add to 0.7 and 1.3, so it isn''t column-stochastic.'}
+  - {id: b, text: '$\begin{bmatrix}0&0.5\\1&0.5\end{bmatrix}$', feedback: 'Its square has all entries positive, so it is regular.'}
+  - {id: c, text: '$\begin{bmatrix}1&0.3\\0&0.7\end{bmatrix}$', feedback: 'Right.'}
+  - {id: d, text: '$\begin{bmatrix}0.9&0.1\\0.1&0.9\end{bmatrix}$', feedback: 'All entries are positive, so it is regular.'}
+answer: c
+hint: "Look for an entry that stays 0 in every power."
+explanation: 'In (c) state 1 is never left, so the $(2,1)$ entry is 0 in every power. It still converges, with everything ending in state 1, but the theorem doesn''t cover it.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A regular $2\times2$ stochastic matrix has trace 1.3. By what factor does the distance to the steady state shrink at each step?'
+answer: 0.3
+tolerance: 0.001
+hint: "One eigenvalue is known."
+explanation: 'The eigenvalues are 1 and $1.3-1=0.3$. The part of $\mathbf x_0$ away from the steady state is an eigenvector for $0.3$, so it is multiplied by $0.3$ each step.'
+```
+
+:::mcf-end

@@ -1,0 +1,219 @@
+---
+id: diagnostic
+title: "Diagnostic: are the foundations ready?"
+description: "Sixteen short questions on the algebra, trigonometry and differential calculus this course uses every day."
+estimated_duration: PT40M
+completion:
+  all:
+    - activity: diagnostic-quiz
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: diagnostic-notes
+title: "How to read your result"
+:::
+
+Do these without notes in about 35 minutes. They cover what later lessons assume without comment. The explanation of each question names the section of the refresher to read if you missed it.
+
+- **13 or more correct:** go straight to the first teaching chapter.
+- **9 to 12:** read the named refresher sections, then start.
+- **8 or fewer:** work through the whole refresher and its practice first. It takes an evening and pays for itself many times over, because integration is differentiation run backwards.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: diagnostic-quiz
+title: "Diagnostic quiz"
+passing_score: 0.8
+:::
+
+```mcf-question
+id: chain-rule
+type: multiple_choice
+prompt: 'What is $\dfrac{d}{dx}\, e^{-3x^2}$?'
+options:
+  - {id: a, text: '$e^{-6x}$', feedback: 'The exponential stays unchanged. Its exponent is differentiated and multiplied in front. See Refresher section 1.'}
+  - {id: b, text: '$-6x\,e^{-3x^2}$', feedback: 'Correct: outer derivative times inner derivative.'}
+  - {id: c, text: '$-3x^2e^{-3x^2-1}$', feedback: 'That is the power rule applied to an exponential. The variable is in the exponent, so the power rule does not apply. See Refresher section 1.'}
+  - {id: d, text: '$e^{-3x^2}$', feedback: 'The factor from the inner function $-3x^2$ is missing. See Refresher section 1.'}
+answer: b
+explanation: 'Chain rule: $\frac{d}{dx}e^{u}=e^{u}u''$ with $u=-3x^2$ and $u''=-6x$, so the derivative is $-6x\,e^{-3x^2}$. Review: Refresher section 1. Recognizing this pattern in reverse is the whole of integration by substitution.'
+```
+
+```mcf-question
+id: product-rule
+type: numeric
+prompt: 'Let $f(x)=x^2\ln x$. Find $f''(e)$ to 3 decimal places.'
+answer: 8.155
+tolerance: {absolute: 0.005}
+explanation: |-
+  Product rule: $f'(x)=2x\ln x+x^2\cdot\frac1x=2x\ln x+x$. At $x=e$, $\ln e=1$, so $f'(e)=2e+e=3e\approx 8.155$.
+  Review: Refresher section 1. Integration by parts is this rule run backwards.
+```
+
+```mcf-question
+id: arctan-derivative
+type: multiple_choice
+prompt: 'Which function has derivative $\dfrac{1}{1+x^2}$?'
+options:
+  - {id: a, text: '$\ln(1+x^2)$', feedback: 'Its derivative is $\frac{2x}{1+x^2}$. See Refresher section 1.'}
+  - {id: b, text: '$\arcsin x$', feedback: 'Its derivative is $\frac{1}{\sqrt{1-x^2}}$. See Refresher section 1.'}
+  - {id: c, text: '$-\dfrac{1}{x}+x$', feedback: 'You cannot split a fraction over a sum in its denominator. See Refresher section 2.'}
+  - {id: d, text: '$\arctan x$', feedback: 'Correct.'}
+answer: d
+explanation: 'If $y=\arctan x$ then $\tan y=x$, so $\sec^2y\,y''=1$ and $y''=\frac{1}{1+\tan^2y}=\frac1{1+x^2}$. Review: Refresher section 1. This derivative returns in partial fractions, improper integrals and power series.'
+```
+
+```mcf-question
+id: limit-infinity
+type: numeric
+prompt: 'Evaluate $\displaystyle\lim_{x\to\infty}\frac{6x^2-5x+1}{4x^2+7}$.'
+answer: 1.5
+tolerance: {absolute: 0.001}
+explanation: 'Divide top and bottom by $x^2$: $\frac{6-5/x+1/x^2}{4+7/x^2}\to\frac64=1.5$. Review: Refresher section 4. Every series test ends in a limit like this one.'
+```
+
+```mcf-question
+id: lhopital
+type: numeric
+prompt: 'Evaluate $\displaystyle\lim_{x\to 0}\frac{1-\cos 4x}{x^2}$.'
+answer: 8
+tolerance: {absolute: 0.01}
+explanation: 'The form is $0/0$. By L''Hôpital''s rule the limit equals $\lim\frac{4\sin4x}{2x}$, which is still $0/0$, so apply it again: $\lim\frac{16\cos4x}{2}=8$. Review: Refresher section 4.'
+```
+
+```mcf-question
+id: growth-order
+type: ordering
+prompt: 'For very large $x$, order these from smallest to largest.'
+items:
+  - {id: exp, text: '$e^{x}$'}
+  - {id: log, text: '$\ln x$'}
+  - {id: sq, text: '$x^2$'}
+  - {id: root, text: '$\sqrt{x}$'}
+answer: [log, root, sq, exp]
+scoring: partial
+explanation: 'Logarithms grow more slowly than any positive power of $x$, powers are ordered by exponent, and an exponential with base above 1 beats every power. Review: Refresher section 4. This ordering decides many convergence questions at a glance.'
+```
+
+```mcf-question
+id: log-laws
+type: multiple_choice
+prompt: 'Simplify $\ln(x^2+x)-2\ln x$ for $x>0$.'
+options:
+  - {id: a, text: '$\ln\!\left(1+\dfrac1x\right)$', feedback: 'Correct.'}
+  - {id: b, text: '$\ln x$', feedback: 'This treats $\ln(x^2+x)$ as $\ln x^2+\ln x$. The log of a sum does not split. See Refresher section 2.'}
+  - {id: c, text: '$\dfrac{\ln(x^2+x)}{\ln x^2}$', feedback: 'A difference of logs is the log of a quotient, not a quotient of logs. See Refresher section 2.'}
+  - {id: d, text: '$\ln(x^2-x)$', feedback: 'Subtracting logs divides the arguments. It does not subtract them. See Refresher section 2.'}
+answer: a
+explanation: '$2\ln x=\ln x^2$, and $\ln A-\ln B=\ln(A/B)$, so the expression is $\ln\frac{x^2+x}{x^2}=\ln\left(1+\frac1x\right)$. Review: Refresher section 2.'
+```
+
+```mcf-question
+id: factor-quadratic
+type: numeric
+prompt: 'The quadratic $2x^2-5x-12$ has two real roots. Give the larger one.'
+answer: 4
+tolerance: {absolute: 0.001}
+explanation: '$2x^2-5x-12=(2x+3)(x-4)$, so the roots are $x=-\frac32$ and $x=4$. Check: $2(16)-20-12=0$. Review: Refresher section 2. Factoring is the first step of partial fractions.'
+```
+
+```mcf-question
+id: complete-square
+type: multiple_choice
+prompt: 'Complete the square: $x^2-6x+13=$'
+options:
+  - {id: a, text: '$(x-6)^2-23$', feedback: 'Halve the coefficient of $x$ before you square. See Refresher section 2.'}
+  - {id: b, text: '$(x-3)^2+13$', feedback: 'Squaring $x-3$ creates an extra 9 that must be subtracted. See Refresher section 2.'}
+  - {id: c, text: '$(x-3)^2+4$', feedback: 'Correct.'}
+  - {id: d, text: '$(x+3)^2+4$', feedback: 'The sign inside must reproduce $-6x$. See Refresher section 2.'}
+answer: c
+explanation: 'Half of $-6$ is $-3$ and $(x-3)^2=x^2-6x+9$, so $x^2-6x+13=(x-3)^2+4$. Review: Refresher section 2. This is needed for integrals such as $\int\frac{dx}{x^2-6x+13}$.'
+```
+
+```mcf-question
+id: exact-trig
+type: multiple_choice
+prompt: 'What is the exact value of $\sin\frac{\pi}{3}\cos\frac{\pi}{6}$?'
+options:
+  - {id: a, text: '$\frac14$', feedback: 'That is $\sin\frac{\pi}{6}\cos\frac{\pi}{3}$. See Refresher section 3.'}
+  - {id: b, text: '$\frac34$', feedback: 'Correct.'}
+  - {id: c, text: '$\frac{\sqrt3}{2}$', feedback: 'Each factor equals this, and the question asks for their product. See Refresher section 3.'}
+  - {id: d, text: '$\frac{\sqrt3}{4}$', feedback: 'One of your two factors was taken as $\frac12$. See Refresher section 3.'}
+answer: b
+explanation: '$\sin\frac\pi3=\cos\frac\pi6=\frac{\sqrt3}2$, so the product is $\frac34$. Review: Refresher section 3.'
+```
+
+```mcf-question
+id: trig-identities
+type: matching
+prompt: 'Match each expression to one that is always equal to it.'
+premises:
+  - {id: p1, text: '$\sin^2x$'}
+  - {id: p2, text: '$\cos^2x$'}
+  - {id: p3, text: '$\tan^2x$'}
+  - {id: p4, text: '$\sin 2x$'}
+responses:
+  - {id: r1, text: '$\sec^2x-1$'}
+  - {id: r2, text: '$\frac12(1-\cos2x)$'}
+  - {id: r3, text: '$2\sin x\cos x$'}
+  - {id: r4, text: '$\frac12(1+\cos2x)$'}
+answer: {p1: r2, p2: r4, p3: r1, p4: r3}
+scoring: partial
+explanation: 'Test each pair at $x=0$, where $\sin^2$ gives 0 and $\cos^2$ gives 1. Dividing $\sin^2x+\cos^2x=1$ by $\cos^2x$ gives $\tan^2x+1=\sec^2x$. Review: Refresher section 3. These identities carry the whole of trigonometric integration.'
+```
+
+```mcf-question
+id: triangle
+type: numeric
+prompt: 'If $\sin\theta=\frac{x}{3}$ with $0<\theta<\frac{\pi}{2}$, find $\cos\theta$ when $x=1.8$.'
+answer: 0.8
+tolerance: {absolute: 0.002}
+explanation: 'Draw a right triangle with opposite side $x$ and hypotenuse 3. The adjacent side is $\sqrt{9-x^2}$, so $\cos\theta=\frac{\sqrt{9-x^2}}{3}=\frac{\sqrt{9-3.24}}{3}=\frac{2.4}{3}=0.8$. Review: Refresher section 3. This is the back-substitution step in trigonometric substitution.'
+```
+
+```mcf-question
+id: tangent-line
+type: numeric
+prompt: 'Use the tangent line to $y=\sqrt{x}$ at $x=25$ to estimate $\sqrt{26}$. Give the estimate to 3 decimal places.'
+answer: 5.1
+tolerance: {absolute: 0.0005}
+explanation: '$L(x)=f(25)+f''(25)(x-25)=5+\frac{1}{10}(x-25)$, so $L(26)=5.1$. The true value is 5.0990. Review: Refresher section 1. Taylor polynomials extend this idea to higher degree.'
+```
+
+```mcf-question
+id: max-value
+type: numeric
+prompt: 'Find the maximum value of $f(x)=xe^{-x}$ on $[0,4]$, to 3 decimal places.'
+answer: 0.368
+tolerance: {absolute: 0.002}
+explanation: '$f''(x)=e^{-x}(1-x)$ is zero at $x=1$. Compare $f(0)=0$, $f(1)=e^{-1}\approx0.368$ and $f(4)=4e^{-4}\approx0.073$. The maximum is $0.368$. Review: Refresher section 1. Error bounds in this course ask for the largest value of a derivative in exactly this way.'
+```
+
+```mcf-question
+id: units-rate
+type: multiple_choice
+prompt: 'Water leaves a tank at $r(t)$ litres per minute, with $t$ in minutes. What are the units of $r''(t)$?'
+options:
+  - {id: a, text: 'litres', feedback: 'That is the unit of an amount of water. See Refresher section 5.'}
+  - {id: b, text: 'litres per minute', feedback: 'That is the unit of $r$ itself. A derivative divides by one more unit of time. See Refresher section 5.'}
+  - {id: c, text: 'minutes per litre', feedback: 'That is the unit of the reciprocal of $r$. See Refresher section 5.'}
+  - {id: d, text: 'litres per minute per minute', feedback: 'Correct.'}
+answer: d
+explanation: '$r''(t)$ is a limit of $\frac{\Delta r}{\Delta t}$, so its unit is (L/min)/min. Review: Refresher section 5. In this course you will multiply by a small $\Delta t$ instead, and the units tell you whether your integral makes sense.'
+```
+
+```mcf-question
+id: similar-triangles
+type: numeric
+prompt: 'A conical tank stands with its point down. It is 6 m tall and has radius 2 m at the top. What is the radius of the water surface, in metres, when the water is 4.5 m deep?'
+answer: 1.5
+unit: m
+tolerance: {absolute: 0.005}
+explanation: 'Similar triangles give $\frac{r}{h}=\frac{2}{6}$, so $r=\frac{h}{3}=\frac{4.5}{3}=1.5$ m. Review: Refresher section 5. This relation is needed for the volume and work problems.'
+```
+
+:::mcf-end

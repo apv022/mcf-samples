@@ -1,0 +1,162 @@
+---
+id: further-applications-review
+title: "Chapter review: further applications"
+description: "Mixed problems on length, surface, centroids, water pressure and probability."
+estimated_duration: PT65M
+completion:
+  all:
+    - activity: ch5-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch5-map
+title: "Five quantities, one pattern"
+:::
+
+| Quantity | One small piece | Weight or factor |
+|---|---|---|
+| length | $ds=\sqrt{1+(y')^2}\,dx$ | $1$ |
+| surface area | $ds$ | $2\pi r$ |
+| moment | $dA$ or $\rho\,dx$ | the distance $x$ |
+| force of water | $w(h)\,dh$ | $\rho gh$ |
+| mean value of a density | $f(x)\,dx$ | $x$ |
+
+Every row is "add up (factor) × (small piece)". If you can fill in the row, you have the integral.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch5-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Find the length of $y=\frac{x^2}2-\frac{\ln x}4$ for $1\le x\le e$, to 3 decimal places.'
+answer: 3.445
+tolerance: {absolute: 0.006}
+hint: 'Look for a perfect square.'
+explanation: '$y''=x-\frac1{4x}$ and $1+(y'')^2=\left(x+\frac1{4x}\right)^2$. $L=\left(\frac{x^2}2+\frac{\ln x}4\right)\Big|_1^e=\frac{e^2-1}2+\frac14\approx3.445$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Find $\bar x$ for the region under $y=\frac1x$, $1\le x\le2$, to 3 decimal places.'
+answer: 1.443
+tolerance: {absolute: 0.003}
+hint: '$x\cdot\frac1x=1$.'
+explanation: '$A=\ln2$ and $\int_1^2x\cdot\frac1xdx=1$, so $\bar x=\frac1{\ln2}\approx1.443$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Find $\bar y$ for the same region (under $y=\frac1x$, $1\le x\le2$), to 3 decimal places.'
+answer: 0.361
+tolerance: {absolute: 0.002}
+hint: '$\frac1A\int\frac{y^2}2dx$.'
+explanation: '$\frac1{\ln2}\cdot\frac12\int_1^2\frac{dx}{x^2}=\frac1{4\ln2}\approx0.361$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'A trough is full of water. Its end is a triangle, point down, 2 m wide at the top and 1.5 m high. Find the force of the water on that end in kN, to 2 decimal places.'
+answer: 7.35
+unit: kN
+tolerance: {absolute: 0.03}
+hint: '$w(h)=2\left(1-\frac h{1.5}\right)$, or use the centroid.'
+explanation: 'The centroid is at depth $0.5$ m and the area is $1.5$ m². $F=9800(0.5)(1.5)=7350$ N $=7.35$ kN. The integral $9800\int_0^{1.5}2h\left(1-\frac h{1.5}\right)dh$ gives the same.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'The curve $y=e^{-x}$, $x\ge0$, is rotated about the $x$-axis. Find the area of the infinitely long surface, to 2 decimal places.'
+answer: 7.21
+tolerance: {absolute: 0.02}
+hint: 'Substitute $u=e^{-x}$. Then use $\int\sqrt{1+u^2}\,du=\frac12\left(u\sqrt{1+u^2}+\ln(u+\sqrt{1+u^2})\right)$.'
+explanation: '$S=2\pi\int_0^\infty e^{-x}\sqrt{1+e^{-2x}}\,dx=2\pi\int_0^1\sqrt{1+u^2}\,du=\pi\left(\sqrt2+\ln(1+\sqrt2)\right)\approx7.21$. It is finite, because $e^{-x}$ decays much faster than $\frac1x$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'The triangle with vertices $(1,0)$, $(4,0)$ and $(1,3)$ is rotated about the $y$-axis. Find the volume with Pappus''s theorem, to 2 decimal places.'
+answer: 56.55
+tolerance: {absolute: 0.1}
+hint: 'The centroid of a triangle is the average of its vertices.'
+explanation: '$\bar x=\frac{1+4+1}3=2$ and $A=4.5$. $V=2\pi(2)(4.5)=18\pi\approx56.55$.'
+```
+
+```mcf-question
+id: q7
+type: matching
+prompt: 'For the arc $y=f(x)$, $a\le x\le b$, with $f>0$ and $a>0$, match each quantity to its integral.'
+premises:
+  - {id: m1, text: 'Length of the arc'}
+  - {id: m2, text: 'Surface area, arc rotated about the $x$-axis'}
+  - {id: m3, text: 'Surface area, arc rotated about the $y$-axis'}
+  - {id: m4, text: 'Volume, region under the arc rotated about the $y$-axis'}
+responses:
+  - {id: r1, text: '$\int_a^b2\pi x\,f(x)\,dx$'}
+  - {id: r2, text: '$\int_a^b\sqrt{1+f''(x)^2}\,dx$'}
+  - {id: r3, text: '$\int_a^b2\pi x\sqrt{1+f''(x)^2}\,dx$'}
+  - {id: r4, text: '$\int_a^b2\pi f(x)\sqrt{1+f''(x)^2}\,dx$'}
+answer: {m1: r2, m2: r4, m3: r3, m4: r1}
+scoring: partial
+hint: 'A surface needs $ds$. A volume by shells needs radius × height × $dx$.'
+explanation: 'Length adds $ds$. Surfaces add $2\pi r\,ds$ with $r=f(x)$ or $r=x$. Shells add $2\pi r\,h\,dx$ with $r=x$ and $h=f(x)$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'A 1 m rod has density $\rho(x)=2x$ kg/m. At what $x$ (in metres) can you cut it into two pieces of equal *mass*? Give 3 decimal places.'
+answer: 0.707
+unit: m
+tolerance: {absolute: 0.002}
+hint: 'Solve $\int_0^c2x\,dx=\frac12\int_0^12x\,dx$.'
+explanation: '$c^2=\frac12$ gives $c\approx0.707$ m. This is not the centre of mass, which is at $\frac23$ m. Equal mass on each side and balance are different conditions, like median and mean.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Find the length of the curve $y=\displaystyle\int_0^x\sqrt{t^2+2t}\,dt$ for $0\le x\le3$.'
+answer: 7.5
+tolerance: {absolute: 0.02}
+hint: 'You get $y''$ from the Fundamental Theorem. No integration of the root is needed.'
+explanation: '$y''=\sqrt{x^2+2x}$, so $1+(y'')^2=(x+1)^2$ and $L=\int_0^3(x+1)dx=4.5+3=7.5$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A random quantity has density $f(x)=3e^{-3x}$ for $x\ge0$. Find $P(X\le1)$ to 3 decimal places.'
+answer: 0.95
+tolerance: {absolute: 0.002}
+hint: 'The mean is $\frac13$.'
+explanation: '$1-e^{-3}\approx0.950$.'
+```
+
+```mcf-question
+id: q11
+type: multiple_choice
+prompt: 'A student computes a hydrostatic force as $\int_0^5 9800\,w(h)\,dh$ and gets a number in newtons per metre. What does the unit reveal?'
+options:
+  - {id: a, text: 'The factor $w(h)$ should be squared.', feedback: 'That would add a metre, but force is pressure times area, and the area of a strip is $w\,dh$.'}
+  - {id: b, text: 'Nothing. N/m is a unit of force.', feedback: 'Force is measured in newtons.'}
+  - {id: c, text: 'The depth factor $h$ in the pressure is missing.', feedback: 'Correct.'}
+  - {id: d, text: 'The answer must be divided by the area.', feedback: 'That would give a unit even farther from newtons.'}
+answer: c
+hint: 'Pressure is $\rho gh$.'
+explanation: '$9800$ N/m³ times $w$ (m) times $dh$ (m) gives N/m. The factor $h$ (m) turns $\rho g$ into a pressure and the total into newtons.'
+```
+
+:::mcf-end

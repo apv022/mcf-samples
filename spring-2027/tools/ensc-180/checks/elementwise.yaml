@@ -1,0 +1,17 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+questions:
+  elementwise-sum: prompt
+  which-errors: 'x=1:5; e=0; try, x*x; catch, e=1; end; assert(e==1); assert(isequal(size(x''*x),[5 5]))'
+  formula-dots: 't=1:4; y=5*exp(-t).*sin(2*t)./(t+1); assert(numel(y)==4&&abs(y(1)-5*exp(-1)*sin(2)/2)<1e-12); assert(numel(5*exp(-t).*sin(2*t)/(t+1))==1)'
+  expansion-size: '= numel((1:4)''.*(1:6))'
+  rowmax: prompt
+  center-columns: prompt
+  matrix-vs-dot: prompt
+  accidental-matrix: 'a=1:200;b=(1:200)''; assert(isequal(size(a-b),[200 200])); assert(isequal(size(a(:)-b(:)),[200 1]))'
+  weighted: 'm=[70 85 90];w=[.2 .3 .5];disp(m*w'')'
+  cumsum-find: prompt

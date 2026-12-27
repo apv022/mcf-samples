@@ -1,0 +1,17 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+questions:
+  im-memory: '= 1920*1080*3/1e6'
+  im-grey: '= 0.299*200+0.587*100+0.114*50'
+  im-crop: 'I=zeros(200,300); assert(isequal(size(I(20:60,100:150)),[41 51]))'
+  im-threshold: prompt
+  im-stretch: '= (105-60)/(180-60)*255'
+  im-uint8-bug: assert(uint8(20)-uint8(50)==0)
+  im-area: '= 8400*0.05^2'
+  im-gamma: assert(abs(0.2^0.4-0.525)<1e-3)
+  im-flip: prompt
+  im-iter-threshold: 'v=[20 30 40 150 170 190];T=mean(v);disp((mean(v(v<=T))+mean(v(v>T)))/2)'

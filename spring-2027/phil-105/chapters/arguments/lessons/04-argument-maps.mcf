@@ -1,0 +1,353 @@
+---
+id: argument-maps
+title: 'Argument maps'
+description: 'Drawing how premises support a conclusion: linked, independent and chained support, objections, and what a map tells you about where to press.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: draw-map
+    statement: 'Draw the structure of an argument with linked, independent and serial support.'
+  - id: use-map
+    statement: 'Use a map to predict what happens to an argument when one premise is knocked out.'
+completion:
+  all:
+    - activity: argument-maps-notes
+      requirement: viewed
+    - activity: argument-maps-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: argument-maps-notes
+title: 'Drawing support'
+:::
+
+# What happens if one reason turns out to be false?
+
+> (a) The lab floor is wet, and wet lab floors are slippery. So the lab floor is slippery.
+>
+> (b) The bus is cheaper than parking, and you can read on the bus. So you should take the bus.
+
+Suppose the first premise of (a) is false: the floor is dry. Then the argument has nothing left. That wet floors are slippery tells us nothing about a dry one. Suppose instead that the first premise of (b) is false: the bus costs the same as parking. The argument is weaker but still standing. You can still read on the bus.
+
+A numbered list doesn't show this difference. An **argument map** does.
+
+## Three patterns
+
+**Linked premises** need each other. Join them with a bar and draw **one** arrow from the bar.
+
+![Two premises, the lab floor is wet and wet lab floors are slippery, joined by a bar with one arrow to the conclusion that the lab floor is slippery](asset:map-linked)
+
+**Independent premises** (also called *convergent*) each give some support by themselves. Draw a **separate** arrow from each.
+
+![Two premises, the bus is cheaper than parking and you can read on the bus, each with its own arrow to the conclusion that you should take the bus](asset:map-convergent)
+
+**Serial support** (a chain) runs through a sub-conclusion. The middle box is a conclusion of what is above it and a premise for what is below it.
+
+![A vertical chain: the sensor was left in the rain, so the sensor is probably damaged, so we should not trust today's readings](asset:map-serial)
+
+### The test
+
+To decide whether two premises are linked or independent, **suppose that one is false (or simply delete it) and ask whether the other still gives any support to the conclusion.** If it does, they are independent. If it gives none, they are linked.
+
+This test needs some judgement, and people can reasonably differ about a few cases. Often, a premise that looks independent is quietly linked with an *unstated* one. "The bus is cheaper than parking" supports "take the bus" only given that saving money matters to you. If you show the unstated premise, link it to the one it helps.
+
+## Writing a map in text
+
+You can't always draw. A shorthand works in assignments and in the questions here:
+
+- `1 + 2 → 3` means 1 and 2 are linked and support 3.
+- `1 → 3, 2 → 3` means they support 3 independently.
+- `1 → 2 → 3` is a chain.
+
+## Objections
+
+An **objection** is a reason *against* a claim or against a step. Give it a dashed arrow or a different colour, and aim it at exactly what it attacks. An objection to a premise aims at the premise. An objection that says "true, but that doesn't show it" aims at the arrow.
+
+![A map: premises 1, night buses are often full, and 2, full buses leave riders behind, are linked and support 3, riders are being left behind at night. Premises 3 and 4, taxis cost too much, each support conclusion 5, the city should add night buses. A dashed arrow from an objection, there are no drivers, points at conclusion 5](asset:map-full)
+
+In text, this map is `1 + 2 → 3, 3 → 5, 4 → 5`, with an objection to 5.
+
+## Worked example 1
+
+> The roof must be leaking. There's a stain on the ceiling that wasn't there last week, and it has rained since. Besides, the neighbour's roof is the same age, and hers started leaking this month.
+
+**Plan.** Number the claims, find the conclusion, then group the reasons with the test.
+
+**Solve.**
+
+> 1. There is a stain on the ceiling that wasn't there last week.
+> 2. It has rained since last week.
+> 3. The neighbour's roof is the same age.
+> 4. The neighbour's roof started leaking this month.
+> 5. The roof is leaking.
+
+Take 3 and 4. Delete 4, and the age of the neighbour's roof is no reason at all. Delete 3, and her leak tells us little about ours. **Linked.** Take 1 and 2. Delete 2 (no rain): a new stain would suggest plumbing rather than the roof. The rain is what makes the stain point *upwards*. **Linked** is the better reading, although someone could say that a new stain gives a little support for a leaky roof by itself. The pair 1 + 2 does not need the pair 3 + 4: "Besides" is a sign of a fresh line of support.
+
+Map: `1 + 2 → 5, 3 + 4 → 5`.
+
+**Check.** Knock out 4 (it was her window, not her roof). The second line dies, and the first survives. That matches how we would react in conversation.
+
+## Worked example 2
+
+> The library is over capacity during exams, and over capacity means people get turned away. So students are being turned away at the very time they most need a desk. Longer hours would help them. The library should stay open all night during exams.
+
+**Plan.** There are several "so"-like steps. Look for sub-conclusions, then for what is unstated.
+
+**Solve.** The first two claims give a sub-conclusion, that students are turned away in exams. The next step, to "longer hours would help students", needs the idea that being turned away harms them. This is unstated, so mark it U. Then the main conclusion.
+
+![A map of the library argument: 1 and 2 are linked and support 3, exam-time students are turned away; 3 is linked with an unstated premise U, being turned away harms learning, and supports 4, longer hours would help students; 4 supports 5, the library should open all night in exams](asset:map-library)
+
+In text: `1 + 2 → 3, 3 + U → 4, 4 → 5`.
+
+**Check.** The whole argument hangs on one chain. If any link breaks, 5 loses all its support. And the last step, from "it would help" to "we should do it", is silent about cost, staff and safety. The map shows us the place to press.
+
+## What a map tells you
+
+- **A chain is as weak as its weakest link.** Each step can lose some support, and the losses add up.
+- **Independent lines give safety.** To defeat the argument you must answer all of them. Refuting one and stopping is a common essay mistake.
+- **Linked premises stand or fall together**, so attack the least believable of them.
+
+## Common mistakes
+
+- Drawing separate arrows from premises that need each other, which makes an argument look sturdier than it is.
+- Arrows pointing from the conclusion to the reasons. Arrows mean "supports", so they point *towards* what is supported.
+- Putting the same claim in two boxes because it was said in two ways.
+
+## Recap
+
+One arrow from a bar for linked premises, separate arrows for independent ones, a column for a chain. Test by deleting a premise. Aim objections at the exact box or arrow they attack.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: argument-maps-practice
+title: 'Mapping'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  "Every student in the co-op program has a transit pass, and Ngozi is in the co-op program. So Ngozi has a transit pass." How should the two premises be mapped?
+options:
+  - id: a
+    text: 'Independent, `1 → 3, 2 → 3`'
+    feedback: 'Delete either one and the other says nothing about Ngozi''s pass.'
+  - id: b
+    text: 'A chain, `2 → 1 → 3`'
+    feedback: 'One student''s enrolment doesn''t support the rule about all of them.'
+  - id: c
+    text: 'Linked, `1 + 2 → 3`'
+    feedback: 'Right.'
+  - id: d
+    text: 'A chain, `1 → 2 → 3`'
+    feedback: 'The rule about co-op students is no evidence that Ngozi is one.'
+answer: c
+hint: 'Delete the second premise. What does the first say about Ngozi?'
+explanation: |-
+  "Every co-op student has a pass" is silent on Ngozi until we learn that Ngozi is one of them, and being in the program is silent on passes until we know the rule. Neither supports the conclusion alone, so they are linked.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  "You should learn to touch-type. You'll write faster, you'll make fewer mistakes, and your neck won't ache from looking down." How should the three reasons be mapped?
+options:
+  - id: a
+    text: 'As three independent reasons, each with its own arrow'
+    feedback: 'Right.'
+  - id: b
+    text: 'As a chain, because they are listed in order'
+    feedback: 'No reason in the list is used to support the next.'
+  - id: c
+    text: 'As linked, because they all mention typing'
+    feedback: 'Sharing a topic doesn''t make premises depend on one another.'
+  - id: d
+    text: 'As two linked reasons and one objection'
+    feedback: 'Nothing here argues against learning.'
+answer: a
+hint: 'Suppose touch-typing didn''t make you any faster. Is anything left?'
+explanation: 'If it turned out not to be faster, fewer mistakes and a painless neck would still count. Each reason gives support by itself, so each gets an arrow.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  "The bearings are worn, so the wheel will wobble. A wobbling wheel ruins the tyre. So we'll need a new tyre soon." Number the claims: 1 the bearings are worn; 2 the wheel will wobble; 3 a wobbling wheel ruins the tyre; 4 we'll need a new tyre soon. Which map is best?
+options:
+  - id: a
+    text: '`1 + 2 + 3 → 4`'
+    feedback: 'It hides the first "so": 2 is drawn from 1.'
+  - id: b
+    text: '`1 → 2, 2 + 3 → 4`'
+    feedback: 'Right.'
+  - id: c
+    text: '`1 → 2 → 3 → 4`'
+    feedback: 'That worn bearings make this wheel wobble is no evidence for the general claim 3.'
+  - id: d
+    text: '`1 → 4, 2 → 4, 3 → 4`'
+    feedback: '3 alone gives no support to 4 unless the wheel is wobbling.'
+answer: b
+hint: 'Find both occurrences of "so". Then test 2 and 3 together.'
+explanation: |-
+  The first "so" makes 2 a sub-conclusion from 1. Claims 2 and 3 need each other: a wobble matters only because wobbling ruins tyres, and that fact matters only because this wheel will wobble. Hence `1 → 2, 2 + 3 → 4`.
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'An argument has the map `1 + 2 → 4, 3 → 4, 5 → 4`. You prove that claim 2 is false. How many separate lines of support for claim 4 are left standing?'
+answer: 2
+tolerance:
+  absolute: 0
+hint: 'Which arrows does claim 2 feed?'
+explanation: |-
+  There are three lines: the linked pair 1 + 2, then 3, then 5. Losing claim 2 kills the pair, since 1 needs it. Lines 3 and 5 are untouched, so **2** remain. To defeat the argument you still have to answer both.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  An argument says: "The new alloy is lighter than steel, so the frame will be lighter. So the bike will be faster." A critic says, "I agree that the frame will be lighter, but on flat roads weight hardly affects speed." What does the objection attack?
+options:
+  - id: a
+    text: 'The claim that the alloy is lighter than steel'
+    feedback: 'The critic doesn''t dispute it.'
+  - id: b
+    text: 'The claim that the frame will be lighter'
+    feedback: 'The critic explicitly agrees.'
+  - id: c
+    text: 'Nothing; it is a change of subject'
+    feedback: 'It bears directly on whether the last step works.'
+  - id: d
+    text: 'The step from "the frame will be lighter" to "the bike will be faster"'
+    feedback: 'Right: aim it at the arrow.'
+answer: d
+hint: '"I agree..., but..."'
+explanation: |-
+  The critic grants the sub-conclusion and denies that it supports the conclusion in the ordinary case. This is a support objection, so its arrow points at the inference, not at a box.
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: 'The argument `1 → 2 → 3` is a chain. Which of these are true of it? Choose all that apply.'
+options:
+  - id: a
+    text: 'An objection to the step from 1 to 2 also undermines the support for 3.'
+  - id: b
+    text: 'Claims 1 and 2 are independent reasons for 3.'
+  - id: c
+    text: 'Claim 2 is both a conclusion and a premise.'
+  - id: d
+    text: 'If claim 1 is false, this argument gives no reason to accept 3.'
+  - id: e
+    text: 'If claim 1 is false, claim 3 is false.'
+answer: [a, c, d]
+scoring: partial
+hint: 'Losing support is not the same as being false.'
+explanation: |-
+  In a chain all the support flows from the top, so damage anywhere cuts it off for everything below. But 3 may be true for some reason that isn't in the argument, so a false claim 1 doesn't make 3 false. Claims 1 and 2 aren't independent, because 2 rests on 1.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: argument-maps-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: |-
+  "The witness was fifty metres away, and it was dark. Besides, she has changed her story twice. So we can't rely on her identification." Number them: 1 fifty metres away; 2 it was dark; 3 changed her story twice; 4 we can't rely on it. Which reading does the wording best support?
+options:
+  - id: a
+    text: '3 supports 1 and 2, which support 4'
+    feedback: 'Changing her story isn''t evidence about distance or light.'
+  - id: b
+    text: 'All three linked, so that the argument fails if any one is false'
+    feedback: 'If she had never changed her story, distance and darkness would still count.'
+  - id: c
+    text: 'Three reasons that each count by themselves, with 3 as a clearly separate line'
+    feedback: 'Right: distance alone and darkness alone each make a sighting less reliable, and "besides" starts a new line.'
+  - id: d
+    text: 'A chain, `1 → 2 → 3 → 4`'
+    feedback: 'Distance doesn''t show that it was dark, and darkness doesn''t show that she changed her story.'
+answer: c
+hint: 'Delete each reason in turn. Does anything remain?'
+explanation: |-
+  Remove any one of the three and the others still weigh against the identification, so all three can be drawn independently: `1 → 4, 2 → 4, 3 → 4`. Some would link 1 and 2, on the grounds that distance matters much more in the dark. That is a defensible reading. No reading makes the whole argument depend on every one of the three.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  Which unstated premise should be **linked** with "Teff is gluten-free" to support "Lin can eat this flatbread", given also that the flatbread is made only from teff?
+options:
+  - id: a
+    text: 'Teff is grown in Ethiopia.'
+    feedback: 'True, but it bears on nothing here.'
+  - id: b
+    text: 'Lin likes flatbread.'
+    feedback: 'Liking it isn''t the same as being able to eat it.'
+  - id: c
+    text: 'Lin can eat gluten-free food.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Gluten is found in wheat.'
+    feedback: 'True, but it doesn''t connect teff to Lin.'
+answer: c
+hint: 'What new idea in the conclusion hasn''t yet been connected to anything?'
+explanation: |-
+  The conclusion mentions *Lin* and *can eat*. Neither is in the premises, so the missing premise must connect them to being gluten-free. Take it away and the facts about teff say nothing about Lin. That is why it is linked.
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'An argument has the map `1 + 2 → 3, 3 → 6, 4 + 5 → 6`. How many of the claims 1 to 6 are sub-conclusions?'
+answer: 1
+tolerance:
+  absolute: 0
+hint: 'A sub-conclusion has an arrow coming in and an arrow going out.'
+explanation: |-
+  Only claim 3 has support coming in (from 1 + 2) and gives support to something else (6). Claim 6 has support coming in but nothing going out, so it is the main conclusion. The answer is **1**.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'The main conclusion of an essay rests on three independent reasons. You write 500 words refuting the first. What have you shown?'
+options:
+  - id: a
+    text: 'That the conclusion is false.'
+    feedback: 'Not even refuting all three would show that.'
+  - id: b
+    text: 'Nothing at all.'
+    feedback: 'You have removed one line of support, and that is worth something.'
+  - id: c
+    text: 'That one line of support fails; the conclusion may still be well supported by the other two.'
+    feedback: 'Right.'
+  - id: d
+    text: 'That the whole argument fails, because its premises are linked.'
+    feedback: 'The question says they are independent.'
+answer: c
+hint: 'Picture two arrows still standing.'
+explanation: |-
+  With independent reasons, each arrow has to be answered. A strong critical essay either deals with all three, or says openly that it answers the first and that the other two remain to be considered.
+```
+
+:::mcf-end

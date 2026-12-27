@@ -1,0 +1,275 @@
+---
+id: electronic-structure-review
+title: "\"Chapter review: electronic structure\""
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: notes
+id: electronic-structure-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+The chapter has two kinds of problem. In the first you turn a wavelength into an energy or the reverse. In the second you count: levels, orbitals, nodes, electrons. For counting problems write out the list once instead of trusting a formula you half remember.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: electronic-structure-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: |-
+  Green light has wavelength 552 nm. How much energy, in kJ, does one mole of its photons carry?
+answer: 217
+unit: "kJ/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  $E = hcN_A/\lambda$.
+explanation: |-
+  $E = 0.11963/(552\times10^{-9}) = 2.17\times10^5$ J/mol $= 217$ kJ/mol.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  Light of 250 nm releases electrons with a maximum kinetic energy of 2.60 eV from a metal. What is its work function in eV?
+answer: 2.36
+unit: "eV"
+tolerance:
+  relative: 0.015
+hint: |-
+  $\Phi = h\nu-E_k$.
+explanation: |-
+  Photon: $1239.8/250 = 4.96$ eV. $\Phi = 4.96-2.60 = 2.36$ eV.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  A hydrogen atom falls from $n = 4$ directly to $n = 1$. Find the wavelength emitted, in nm.
+answer: 97.2
+unit: "nm"
+tolerance:
+  relative: 0.005
+hint: |-
+  $1-\tfrac1{16}$.
+explanation: |-
+  $1/\lambda = 1.0974\times10^7\times0.9375 = 1.0288\times10^7$ m⁻¹, $\lambda = 97.2$ nm.
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: |-
+  A sample of hydrogen atoms is excited to $n = 4$. How many different spectral lines can appear as the atoms return to the ground state, by all routes?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Every pair of levels from 1 to 4 can give a line.
+explanation: |-
+  4→3, 4→2, 4→1, 3→2, 3→1, 2→1: 6 lines, or $n(n-1)/2$.
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: |-
+  Find the wavelength, in nm, of the $n = 3\rightarrow2$ transition in $\text{He}^+$.
+answer: 164
+unit: "nm"
+tolerance:
+  relative: 0.005
+hint: |-
+  The energy is $Z^2 = 4$ times that of hydrogen.
+explanation: |-
+  Hydrogen: 656 nm. With $Z^2 = 4$ the energy is four times larger and the wavelength four times shorter: $656.1/4 = 164$ nm.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: |-
+  Which description of the 3d subshell is correct?
+options:
+  - id: a
+    text: |-
+      Five orbitals, each with one angular and one radial node
+    feedback: |-
+      That describes the nodes of 3p.
+  - id: b
+    text: |-
+      Five orbitals, each with two angular and no radial nodes
+    feedback: |-
+      $\ell = 2$, $n-\ell-1 = 0$.
+  - id: c
+    text: |-
+      Three orbitals, each with two radial nodes
+    feedback: |-
+      Three orbitals belong to p.
+  - id: d
+    text: |-
+      Seven orbitals, each with two angular nodes
+    feedback: |-
+      Seven orbitals belong to f.
+answer: b
+hint: |-
+  $2\ell+1$ orbitals, $\ell$ angular nodes.
+explanation: |-
+  $\ell = 2$: $m_\ell = -2,\ldots,+2$, five orbitals. Total nodes $n-1 = 2$, both angular.
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: |-
+  What is the largest number of electrons in one atom that can have $n = 5$ and $\ell = 4$?
+answer: 18
+tolerance:
+  absolute: 0
+hint: |-
+  Is $\ell = 4$ allowed? How many values has $m_\ell$?
+explanation: |-
+  $\ell = 4<5$, so it is allowed (a g subshell). Nine orbitals, 18 electrons. No known atom uses them in its ground state.
+```
+
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: |-
+  Which configuration represents an *excited* state of a neutral atom?
+options:
+  - id: a
+    text: |-
+      $[\text{Ar}]4s^13d^5$
+    feedback: |-
+      The ground state of chromium, a known exception.
+  - id: b
+    text: |-
+      $1s^22s^22p^3$
+    feedback: |-
+      The ground state of nitrogen.
+  - id: c
+    text: |-
+      $1s^22s^22p^53s^1$
+    feedback: |-
+      Neon with one electron promoted from 2p to 3s.
+  - id: d
+    text: |-
+      $1s^22s^22p^63s^1$
+    feedback: |-
+      The ground state of sodium.
+answer: c
+hint: |-
+  Which one leaves a gap in a lower subshell without being a known exception?
+explanation: |-
+  Ten electrons: the ground state would be $1s^22s^22p^6$. This atom can return to it and emit light.
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: |-
+  How many unpaired electrons does a chromium atom have in its ground state?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Chromium is an exception.
+explanation: |-
+  $[\text{Ar}]4s^13d^5$: one in 4s and five in 3d, 6 in total.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  What does a 90% boundary surface of an orbital show?
+options:
+  - id: a
+    text: |-
+      90% of the volume of the atom
+    feedback: |-
+      It refers to probability, not to volume.
+  - id: b
+    text: |-
+      The path on which the electron moves
+    feedback: |-
+      No path exists.
+  - id: c
+    text: |-
+      The distance beyond which the electron cannot go
+    feedback: |-
+      There is still a 10% chance outside.
+  - id: d
+    text: |-
+      The region in which the electron is found with a probability of 90%
+    feedback: |-
+      Correct.
+answer: d
+hint: |-
+  What does $\psi^2$ mean?
+explanation: |-
+  $\psi^2$ is a probability density that never becomes exactly zero at large distance. A surface has to be chosen by convention.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: |-
+  Which ion has the configuration $[\text{Ar}]3d^8$?
+options:
+  - id: a
+    text: |-
+      $\text{Co}^{2+}$
+    feedback: |-
+      $3d^7$.
+  - id: b
+    text: |-
+      $\text{Fe}^{2+}$
+    feedback: |-
+      $3d^6$.
+  - id: c
+    text: |-
+      $\text{Ni}^{2+}$
+    feedback: |-
+      28 − 2 = 26 = 18 + 8.
+  - id: d
+    text: |-
+      $\text{Zn}^{2+}$
+    feedback: |-
+      $3d^{10}$.
+answer: c
+hint: |-
+  The ion has 26 electrons.
+explanation: |-
+  Nickel atom: $4s^23d^8$. The two 4s electrons leave.
+```
+
+```mcf-question
+id: r12
+type: numeric
+prompt: |-
+  An electron microscope uses electrons with a de Broglie wavelength of 100 pm. Their kinetic energy in eV equals the accelerating voltage in volts. Find that voltage. ($m_e = 9.109\times10^{-31}$ kg)
+answer: 150
+unit: "V"
+tolerance:
+  relative: 0.02
+hint: |-
+  $p = h/\lambda$ and $E_k = p^2/2m$.
+explanation: |-
+  $p = 6.626\times10^{-24}$ kg m/s. $E_k = p^2/(2m_e) = 2.41\times10^{-17}$ J $= 150$ eV, so 150 V.
+```
+
+:::mcf-end

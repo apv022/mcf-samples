@@ -1,0 +1,448 @@
+---
+id: decisions
+title: 'Decisions: if, switch and logic'
+description: 'Branches, the order of conditions, short-circuit logic, switch, and input checking.'
+estimated_duration: PT50M
+learning_outcomes:
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+completion:
+  all:
+  - activity: decisions-notes
+    requirement: viewed
+  - activity: decisions-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: decisions-notes
+title: Making decisions
+:::
+
+# Decisions: if, switch and logic
+
+A battery charger behaves differently below 3.0 V, between 3.0 and 4.2 V, and at 4.2 V. A program that models it must choose. This lesson is about choosing correctly, including at the boundaries, where most mistakes live.
+
+## `if`, `elseif`, `else`
+
+```matlab
+V = 3.7;
+if V < 3.0
+    mode = 'pre-charge';
+elseif V < 4.2
+    mode = 'constant current';
+else
+    mode = 'constant voltage';
+end
+disp(mode)
+```
+```text
+constant current
+```
+
+MATLAB tests the conditions **from the top and runs the first true branch only**. When `V < 4.2` is tested we already know that `V >= 3.0`, so there is no need to write it again. The `else` branch catches everything that is left, and it is optional.
+
+Order matters. If the first test were `V < 4.2`, a battery at 2.5 V would get "constant current" and the pre-charge branch would never run. When the tests are ranges, sort them from one end to the other.
+
+## Logic for single values
+
+For one true/false decision use `&&` (and), `||` (or) and `~` (not). `&&` and `||` are **short-circuit** operators: they stop as soon as the answer is known.
+
+```matlab
+v = [];
+if ~isempty(v) && v(1) > 0
+    disp('starts positive')
+else
+    disp('empty or not positive')
+end
+```
+```text
+empty or not positive
+```
+
+With an empty `v`, the first part is false, so `v(1)` is never evaluated and no error occurs. Reversed, `v(1) > 0 && ~isempty(v)`, it would crash. Put the guard first.
+
+Precedence: `~` first, then comparisons, then `&`, `|`, `&&`, `||`. So `a || b && c` means `a || (b && c)`. Write the parentheses anyway.
+
+## What counts as true?
+
+A nonzero number is true. If the condition is an *array*, `if` treats it as true only when **all** elements are nonzero (and the array isn't empty). That is rarely what a reader expects, so say what you mean: `if all(x > 0)` or `if any(x > 0)`.
+
+The classic slip is `if x == 1 || 2`. MATLAB reads it as `(x == 1) || 2`, and 2 is nonzero, so the branch always runs. Write `if x == 1 || x == 2`, or `if ismember(x,[1 2])`.
+
+## `switch`
+
+When one variable is compared with a list of fixed values, `switch` is clearer:
+
+```matlab
+material = 'steel';
+switch lower(material)
+    case {'steel','iron'}
+        E = 200e9;
+    case 'aluminium'
+        E = 69e9;
+    otherwise
+        error('Unknown material: %s', material)
+end
+fprintf('E = %.0f GPa\n', E/1e9)
+```
+```text
+E = 200 GPa
+```
+
+Unlike C, there is no fall-through and no `break`. A cell array in braces lists alternatives. `switch` compares text properly; `if material == 'steel'` compares character by character and fails when the lengths differ, so in an `if` use `strcmp(material,'steel')`.
+
+## Stop on bad input
+
+A function should refuse input that makes no sense, with a message that names the problem.
+
+```matlab
+function t = fall_time(h)
+%FALL_TIME  Time in s to fall h metres from rest (no air).
+if ~isnumeric(h) || any(h(:) < 0)
+    error('fall_time: height must be a nonnegative number.')
+end
+t = sqrt(2*h/9.81);
+end
+```
+
+Without the check, `fall_time(-5)` would return the complex number `0 + 1.0096i`, and the fault would surface much later, somewhere else.
+
+## Worked example 1: classify a triangle
+
+*State.* Given three side lengths, report "impossible", "right", "acute" or "obtuse".
+
+*Plan.* Sort the sides so that `c` is the largest. If $a+b\le c$ there is no triangle. Otherwise compare $a^2+b^2$ with $c^2$, using a tolerance because decimals are not exact.
+
+*Solve.*
+
+```matlab
+function kind = triangle_kind(s)
+s = sort(s);
+a = s(1); b = s(2); c = s(3);
+d = a^2 + b^2 - c^2;
+if a <= 0 || a + b <= c
+    kind = 'impossible';
+elseif abs(d) < 1e-9*c^2
+    kind = 'right';
+elseif d > 0
+    kind = 'acute';
+else
+    kind = 'obtuse';
+end
+end
+
+disp(triangle_kind([5 3 4]))
+disp(triangle_kind([0.3 0.5 0.4]))
+disp(triangle_kind([2 3 4]))
+disp(triangle_kind([1 2 3]))
+```
+```text
+right
+right
+obtuse
+impossible
+```
+
+*Check.* The tests cover each branch, and one of them, `[1 2 3]`, sits exactly on the boundary $a+b=c$. The decimal test matters: with `d == 0`, the triangle (0.3, 0.4, 0.5) may fail to be "right" because of rounding.
+
+## Worked example 2: boundaries of a tariff
+
+*State.* A lab charges nothing for the first 2 hours, 15 dollars per hour for time beyond 2 h up to 8 h, and a flat 100 dollars above 8 h. Write the charge as a function of $h$ and check the boundaries.
+
+*Plan.* Three ranges. The cost between is $15(h-2)$.
+
+*Solve.*
+
+```matlab
+function c = lab_charge(h)
+if h <= 2
+    c = 0;
+elseif h <= 8
+    c = 15*(h - 2);
+else
+    c = 100;
+end
+end
+
+fprintf('%g ', lab_charge(2), lab_charge(2.5), lab_charge(8), lab_charge(8.1)); fprintf('\n')
+```
+```text
+0 7.5 90 100
+```
+
+*Check.* At $h=2$ both formulas give 0. At $h=8$ the charge is 90 and then jumps to 100, as the rules say. Always test *at* each boundary and just beside it: `<` against `<=` errors show nowhere else.
+
+This function handles one value at a time. For a vector of hours, use the logical masks from the last chapter.
+
+## Common mistakes and how to spot them
+
+- **`if x = 3`**: assignment instead of comparison; MATLAB rejects it.
+- **Overlapping ranges in the wrong order.** Test one value in each range.
+- **`if x == 1 || 2`**: always true.
+- **Separate `if` blocks instead of `elseif`.** Several of them can run, and the last one wins.
+- **Comparing text with `==`.** Use `strcmp` or `switch`.
+
+## Recap
+
+The first true branch runs. Guards go first with `&&`. `switch` for fixed values, `strcmp` for text. Reject bad input with `error`. Test every branch and every boundary.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: decisions-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: if-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  x = 7; y = 0;
+  if x > 5
+      y = y + 1;
+  elseif x > 6
+      y = y + 10;
+  end
+  if x > 6
+      y = y + 100;
+  end
+  disp(y)
+  ```
+answer: 101
+tolerance:
+  absolute: 0
+hint: 'Only one branch of an `if`/`elseif` chain runs, but the second `if` is separate.'
+explanation: '`x > 5` is true, so `y` becomes 1 and the `elseif` is skipped even though it is also true. The separate `if` adds 100. Result 101.'
+````
+
+````mcf-question
+id: if-always
+type: multiple_choice
+prompt: |-
+  Which inputs make the message appear?
+
+  ```matlab
+  if key == 'y' || 'Y'
+      disp('confirmed')
+  end
+  ```
+options:
+- id: a
+  text: 'Only `''y''` and `''Y''`'
+  feedback: That was the intention.
+- id: b
+  text: 'None: it is a syntax error'
+  feedback: The syntax is legal.
+- id: c
+  text: 'Only `''y''`'
+  feedback: The second part is always true.
+- id: d
+  text: Any single character
+  feedback: 'Correct: `''Y''` is a nonzero value and counts as true.'
+answer: d
+hint: How does MATLAB group this condition?
+explanation: 'It reads as `(key == ''y'') || ''Y''`. The character `''Y''` has code 89, which is nonzero, so the condition is always true. Write `key == ''y'' || key == ''Y''`, or `strcmpi(key,''y'')`.'
+````
+
+```mcf-question
+id: if-grade
+type: multiple_choice
+prompt: 'Marks of 80 and above are "A", 70 to 79 "B", others "C". Which chain is wrong?'
+options:
+- id: a
+  text: '`if m >= 80`, "A"; `elseif m >= 70 && m < 80`, "B"; `else`, "C"'
+  feedback: This is right; the second test just repeats a known fact.
+- id: b
+  text: '`if m < 70`, "C"; `elseif m < 80`, "B"; `else`, "A"'
+  feedback: 'This is right: from the bottom up.'
+- id: c
+  text: '`if m >= 80`, "A"; `elseif m >= 70`, "B"; `else`, "C"'
+  feedback: 'This is right: from the top range down.'
+- id: d
+  text: '`if m >= 70`, "B"; `elseif m >= 80`, "A"; `else`, "C"'
+  feedback: 'Correct: this one is wrong, since 85 gets "B".'
+answer: d
+hint: Try m = 85 in each.
+explanation: 'The first true branch wins. With the wider range `m >= 70` first, the "A" branch can never run.'
+```
+
+````mcf-question
+id: switch-out
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  n = 14;
+  switch mod(n,4)
+      case 0
+          disp('divisible')
+      case {1,3}
+          disp('odd')
+      otherwise
+          disp('other')
+  end
+  ```
+answer: other
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Compute the remainder.
+explanation: '`mod(14,4)` is 2, which matches neither case, so `otherwise` runs.'
+````
+
+````mcf-question
+id: if-array
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [3 0 5]; r = 0;
+  if v
+      r = r + 1;
+  end
+  if any(v)
+      r = r + 2;
+  end
+  if all(v >= 0)
+      r = r + 4;
+  end
+  disp(r)
+  ```
+answer: 6
+tolerance:
+  absolute: 0
+hint: An array condition is true only if every element is nonzero.
+explanation: '`if v` fails because of the 0. `any(v)` is true (+2). All elements are at least 0 (+4). Total 6.'
+````
+
+```mcf-question
+id: if-guard
+type: multiple_choice
+prompt: '`v` may be empty. Which condition is safe?'
+options:
+- id: a
+  text: '`if v(3) > 10 && numel(v) >= 3`'
+  feedback: '`v(3)` is evaluated first and fails.'
+- id: b
+  text: '`if numel(v) >= 3 && v(3) > 10`'
+  feedback: 'Correct: the guard is tested first and stops the evaluation.'
+- id: c
+  text: '`if numel(v) >= 3 || v(3) > 10`'
+  feedback: 'With `||`, a false first part *forces* evaluation of `v(3)`.'
+- id: d
+  text: '`if v(3) > 10`'
+  feedback: No guard at all.
+answer: b
+hint: '`&&` stops at the first false.'
+explanation: 'If `v` has fewer than 3 elements, `numel(v) >= 3` is false and `&&` never looks at `v(3)`.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: decisions-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: tariff
+type: numeric
+prompt: 'With `lab_charge` from the notes, what is the charge for 6.4 hours, in dollars?'
+answer: 66
+tolerance:
+  absolute: 0.001
+hint: Which branch?
+explanation: '$2<6.4\le8$, so $15\cdot4.4=66$.'
+```
+
+````mcf-question
+id: nested-if
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  s = 0;
+  for k = [2 9 -4 6]
+      if k > 0
+          if mod(k,3) == 0
+              s = s + k;
+          else
+              s = s - 1;
+          end
+      end
+  end
+  disp(s)
+  ```
+answer: 14
+tolerance:
+  absolute: 0
+hint: 'Take each `k` in turn; negative values do nothing.'
+explanation: '2: positive, not divisible by 3, −1. 9: +9. −4: skipped. 6: +6. Total 14.'
+````
+
+```mcf-question
+id: strcmp-choice
+type: multiple_choice
+prompt: '`unit` holds text entered by a user. Which test is reliable for checking that it is `mm`?'
+options:
+- id: a
+  text: '`if isequal(unit, mm)`'
+  feedback: '`mm` without quotes is a variable name.'
+- id: b
+  text: '`if strcmp(unit, ''mm'')`'
+  feedback: 'Correct: works for any length.'
+- id: c
+  text: '`if unit == ''mm''`'
+  feedback: 'Fails with an error if `unit` has, for example, 3 characters.'
+- id: d
+  text: '`if unit = ''mm''`'
+  feedback: 'Assignment, not comparison.'
+answer: b
+hint: 'What does `==` do with arrays of different length?'
+explanation: 'Text in single quotes is an array of characters, and `==` compares element by element, so unequal lengths cause an error. `strcmp` returns one true/false.'
+```
+
+```mcf-question
+id: boundary-tests
+type: multiple_select
+prompt: 'A function returns 0 for $x<10$ and $x-10$ for $x\ge10$, up to a limit: 40 for $x>50$. Which test values together check every branch and both boundaries? Select the smallest sufficient set from this list.'
+options:
+- id: a
+  text: '`x = 60`'
+  feedback: Inside the last range.
+- id: b
+  text: '`x = 5.1`'
+  feedback: 'Adds nothing to `x = 5`.'
+- id: c
+  text: '`x = 5`'
+  feedback: Inside the first range.
+- id: d
+  text: '`x = 10`'
+  feedback: Exactly at the first boundary.
+- id: e
+  text: '`x = 50`'
+  feedback: Exactly at the second boundary.
+- id: f
+  text: '`x = 70`'
+  feedback: 'Adds nothing to `x = 60`.'
+answer: [a, c, d, e]
+scoring: partial
+hint: 'One value per outer range, plus each boundary. The boundaries can also serve as points of the middle range.'
+explanation: '5 checks the first branch and 60 the last. 10 and 50 belong to the middle range and sit on its boundaries, so they check both the middle formula and the `<` against `<=` choices.'
+```
+
+:::mcf-end

@@ -1,0 +1,311 @@
+---
+id: oscillations-and-ac
+title: 'LC oscillations and AC circuits'
+description: 'Electrical oscillation, damping, rms values, reactance, impedance, phase, power and resonance.'
+estimated_duration: PT75M
+learning_outcomes:
+  - id: lc
+    statement: 'Find the frequency and energy flow of an LC oscillation.'
+  - id: ac-impedance
+    statement: 'Calculate currents, phase and power in a series RLC circuit and find its resonance.'
+completion:
+  all:
+    - activity: oscillations-and-ac-notes
+      requirement: viewed
+    - activity: oscillations-and-ac-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: oscillations-and-ac-notes
+title: 'Circuits that swing'
+:::
+
+# LC oscillations and AC circuits
+
+Turn the dial of an old radio, and one station out of dozens becomes clear. All the stations' signals reach the antenna together. A coil and a capacitor pick out one. This lesson explains how. (It's the part of the subject that courses shorten most often. Check your outline to see how much of the AC material is examined.)
+
+## LC: the electrical pendulum
+
+Connect a charged capacitor to an inductor, with no resistance. The loop rule $Q/C+L\,dI/dt=0$ with $I=dQ/dt$ gives
+
+$$
+\frac{d^2Q}{dt^2}=-\frac{1}{LC}\,Q .
+$$
+
+This is the equation of a mass on a spring, with $L$ in the role of mass and $1/C$ in that of the spring constant. The solution:
+
+$$
+Q=Q_0\cos\omega_0t,\qquad I=-\omega_0Q_0\sin\omega_0t,\qquad\omega_0=\frac1{\sqrt{LC}} .
+$$
+
+![Top: charge as a cosine and current as minus a sine. Bottom: capacitor energy and inductor energy exchange, each peaking when the other is zero.](asset:lc-oscillation)
+
+Energy swings between the capacitor's electric field and the inductor's magnetic field: $\frac{Q^2}{2C}+\frac12LI^2=$ constant. The current is largest when the capacitor is empty: $\frac12LI_{\max}^2=\frac{Q_0^2}{2C}$.
+
+**With resistance**, energy leaks away and the oscillation dies out inside an envelope $e^{-Rt/2L}$. If $R$ is larger than $2\sqrt{L/C}$, it doesn't oscillate at all.
+
+**Example 1.** *A 2.00 µF capacitor charged to 100 V is connected to a 50.0 mH coil. Find the frequency and largest current.* $\omega_0=1/\sqrt{(0.0500)(2.00\times10^{-6})}=3162$ rad/s, $f=503$ Hz. $I_{\max}=\omega_0Q_0=(3162)(2.00\times10^{-4})=0.632$ A. **Check:** $\frac12CV^2=0.0100$ J and $\frac12LI^2=\frac12(0.0500)(0.632)^2=0.0100$ J.
+
+## Alternating voltage and rms values
+
+A generator gives $v=V_0\cos\omega t$. The average voltage is zero, but the average *power* in a resistor isn't: the average of $\cos^2$ is $\frac12$, so $P=\frac12V_0^2/R$. We define
+
+$$
+V_\text{rms}=\frac{V_0}{\sqrt2},\qquad I_\text{rms}=\frac{I_0}{\sqrt2},
+$$
+
+so that $P=I_\text{rms}V_\text{rms}=I_\text{rms}^2R$ looks like the DC formula. "120 V" at the wall is rms. The peak is 170 V.
+
+## Reactance
+
+| Component | Ratio of peak voltage to peak current | Phase |
+|---|---|---|
+| Resistor | $R$ | in step |
+| Capacitor | $X_C=\dfrac1{\omega C}$ | voltage lags current by $90^\circ$ |
+| Inductor | $X_L=\omega L$ | voltage leads current by $90^\circ$ |
+
+These follow from $i=C\,dv/dt$ and $v=L\,di/dt$: differentiating a cosine brings down a factor $\omega$ and shifts it by a quarter period. **Reactance** is measured in ohms, but wastes no energy: over a cycle a capacitor or an inductor gives back all it takes.
+
+Capacitors block low frequencies and pass high ones. Inductors do the reverse. That's how a loudspeaker box sends bass to one cone and treble to the other.
+
+## The series RLC circuit
+
+All three components have the same current. Their voltages are out of step, so we can't add peak values directly. Draw them as arrows (**phasors**): $R$ along the current, $X_L$ at $+90^\circ$, $X_C$ at $-90^\circ$.
+
+![Phasors for R, X_L and X_C, and the resulting right triangle with sides R and X_L minus X_C and hypotenuse Z at angle phi.](asset:phasor-triangle)
+
+By Pythagoras, the **impedance** and phase angle are
+
+$$
+Z=\sqrt{R^2+(X_L-X_C)^2},\qquad I=\frac VZ,\qquad\tan\varphi=\frac{X_L-X_C}{R}.
+$$
+
+Only the resistor uses power:
+
+$$
+P=I_\text{rms}^2R=V_\text{rms}I_\text{rms}\cos\varphi .
+$$
+
+$\cos\varphi$ is the **power factor**.
+
+## Resonance
+
+![Current against angular frequency. A small resistance gives a tall narrow peak and a large resistance a low broad one, both at 1 over the square root of LC.](asset:resonance-curve)
+
+At the frequency where $X_L=X_C$, the two reactances cancel, $Z=R$ is a minimum, and the current is largest:
+
+$$
+\omega_0=\frac1{\sqrt{LC}},
+$$
+
+the circuit's own oscillation frequency. That's the radio dial: turning it changes $C$ until $\omega_0$ matches one station.
+
+## Example 2: a full RLC problem
+
+*$R=40.0\ \Omega$, $L=0.150$ H and $C=25.0\ \mathrm{\mu F}$ are in series with a 120 V (rms), 60.0 Hz supply. Find the current, phase, power and resonance frequency.*
+
+**Solve.** $\omega=377.0$ rad/s. $X_L=56.5\ \Omega$, $X_C=106.1\ \Omega$, so $X_L-X_C=-49.6\ \Omega$.
+
+$Z=\sqrt{40.0^2+49.6^2}=63.7\ \Omega$, $I_\text{rms}=120/63.7=1.88$ A, $\varphi=-51.1^\circ$ (negative: the current leads, so the circuit is capacitive).
+
+$P=I_\text{rms}^2R=(1.884)^2(40.0)=142$ W. $f_0=\dfrac1{2\pi\sqrt{LC}}=82.2$ Hz.
+
+**Check.** $VI\cos\varphi=(120)(1.884)(0.628)=142$ W. The supply frequency is below resonance, where the capacitor dominates, so a negative phase is right. The voltages: $V_R=75.4$, $V_L=107$, $V_C=200$ V rms. The capacitor has more than the source gives! No contradiction: $V_L$ and $V_C$ are opposite in phase at every instant.
+
+## Common mistakes
+
+- **Adding $R+X_L+X_C$.** They're at right angles or opposed.
+- **Using $f$ where $\omega$ belongs.** $X_L=\omega L=2\pi fL$.
+- **Mixing peak and rms values** in one equation.
+- **Computing power as $V_\text{rms}I_\text{rms}$** and leaving out $\cos\varphi$.
+
+## Recap
+
+$\omega_0=1/\sqrt{LC}$; $V_\text{rms}=V_0/\sqrt2$; $X_L=\omega L$, $X_C=1/\omega C$; $Z=\sqrt{R^2+(X_L-X_C)^2}$; $P=I_\text{rms}^2R$; resonance at $X_L=X_C$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: oscillations-and-ac-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the natural frequency, in Hz, of a 10.0 mH inductor and a 0.100 µF capacitor?'
+answer: 5030
+unit: 'Hz'
+tolerance:
+  relative: 0.02
+hint: '$f_0=1/(2\pi\sqrt{LC})$.'
+explanation: '$\sqrt{LC}=\sqrt{1.00\times10^{-9}}=3.162\times10^{-5}$ s, so $f_0=5.03\times10^3$ Hz.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'At the moment when an oscillating LC circuit''s capacitor is completely discharged, the current is'
+options:
+  - id: a
+    text: 'at its maximum.'
+    feedback: 'Correct: all the energy is in the inductor.'
+  - id: b
+    text: 'changing direction.'
+    feedback: 'That happens when the capacitor is fully charged.'
+  - id: c
+    text: 'half its maximum.'
+    feedback: 'Then only a quarter of the energy would be accounted for.'
+  - id: d
+    text: 'zero.'
+    feedback: 'The energy must be somewhere.'
+answer: a
+hint: 'Where is the energy at that moment?'
+explanation: '$\frac{Q^2}{2C}=0$, so $\frac12LI^2$ is the total energy: the current is at its peak.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the reactance of a $50.0\ \mathrm{\mu F}$ capacitor at 60.0 Hz, in Ω?'
+answer: 53.1
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$X_C=1/(2\pi fC)$.'
+explanation: '$X_C=\dfrac1{(377)(5.00\times10^{-5})}=53.1\ \Omega$.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'In much of the world, mains voltage is 230 V rms. What is the peak voltage, in V?'
+answer: 325
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$V_0=\sqrt2V_\text{rms}$.'
+explanation: '$V_0=230\sqrt2=325$ V.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A series circuit has $R=30.0\ \Omega$, $X_L=70.0\ \Omega$ and $X_C=30.0\ \Omega$. What is its impedance, in Ω?'
+answer: 50.0
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'Pythagoras with $X_L-X_C$.'
+explanation: '$Z=\sqrt{30.0^2+40.0^2}=50.0\ \Omega$.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'That circuit is connected to 100 V rms. What average power does it use, in W?'
+answer: 120
+unit: 'W'
+tolerance:
+  relative: 0.02
+hint: 'Only the resistor uses power.'
+explanation: '$I_\text{rms}=100/50.0=2.00$ A and $P=(2.00)^2(30.0)=120$ W. (Not $VI=200$ W: the power factor is 0.600.)'
+```
+```mcf-question
+id: p7
+type: multiple_choice
+prompt: 'A series RLC circuit is driven **above** its resonance frequency. Then'
+options:
+  - id: a
+    text: '$X_L>X_C$, and the voltage leads the current.'
+    feedback: 'Correct.'
+  - id: b
+    text: '$X_L=X_C$, and they''re in step.'
+    feedback: 'That''s exactly at resonance.'
+  - id: c
+    text: '$X_L<X_C$, and the current leads the voltage.'
+    feedback: 'That''s below resonance.'
+  - id: d
+    text: '$Z<R$.'
+    feedback: '$Z$ can never be less than $R$.'
+answer: a
+hint: 'How do $\omega L$ and $1/\omega C$ change when $\omega$ increases?'
+explanation: '$X_L=\omega L$ grows and $X_C=1/\omega C$ falls, so above resonance the circuit is inductive, and the voltage leads.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: oscillations-and-ac-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A radio has a $250\ \mathrm{\mu H}$ coil. What capacitance, in pF, tunes it to 1.00 MHz?'
+answer: 101
+unit: 'pF'
+tolerance:
+  relative: 0.02
+hint: '$C=1/(\omega_0^2L)$.'
+explanation: '$\omega_0=6.283\times10^6$ rad/s. $C=\dfrac1{(3.948\times10^{13})(2.50\times10^{-4})}=1.01\times10^{-10}$ F $=101$ pF.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A 0.120 H ideal inductor is connected to 120 V rms at 60.0 Hz. What is the rms current, in A?'
+answer: 2.65
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$I=V/X_L$.'
+explanation: '$X_L=(377)(0.120)=45.2\ \Omega$. $I=120/45.2=2.65$ A.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'At resonance a series RLC circuit with $R=10\ \Omega$ is driven by 5.0 V rms. What is the rms current?'
+options:
+  - id: a
+    text: '0.50 A'
+    feedback: 'Correct: $Z=R$ at resonance.'
+  - id: b
+    text: 'It can''t be found without $L$ and $C$'
+    feedback: 'At resonance their reactances cancel.'
+  - id: c
+    text: '0 A'
+    feedback: 'That would be for an infinite impedance.'
+  - id: d
+    text: '0.71 A'
+    feedback: 'You divided by $\sqrt2$ once too often. The given value is already rms.'
+answer: a
+hint: 'What is $Z$ when $X_L=X_C$?'
+explanation: '$Z=\sqrt{R^2+0}=R$, so $I=5.0/10=0.50$ A.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'An LC circuit has $L=20.0$ mH and $C=5.00\ \mathrm{\mu F}$. The capacitor''s peak voltage is 2.53 V. What is the peak current, in A?'
+answer: 0.0400
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Energy: $\frac12LI^2=\frac12CV^2$.'
+explanation: '$I=V\sqrt{C/L}=2.53\sqrt{2.50\times10^{-4}}=0.0400$ A.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A series circuit has $R=60.0\ \Omega$, $X_L=95.0\ \Omega$ and $X_C=35.0\ \Omega$. By what angle, in degrees, does the voltage lead the current?'
+answer: 45.0
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$\tan\varphi=(X_L-X_C)/R$.'
+explanation: '$\tan\varphi=60.0/60.0=1.00$, so $\varphi=45.0^\circ$.'
+```
+
+:::mcf-end

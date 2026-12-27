@@ -1,0 +1,230 @@
+---
+id: data-review
+title: 'Chapter review: data and plots'
+description: 'Mixed problems on plots, logarithmic axes, text, containers and files.'
+estimated_duration: PT50M
+learning_outcomes:
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+---
+
+:::mcf-activity
+type: practice
+id: data-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: dr-exponent
+type: numeric
+prompt: 'A loglog plot of the settling speed against particle diameter is a straight line through $(0.1\text{ mm},\ 9\text{ mm/s})$ and $(0.05\text{ mm},\ 2.25\text{ mm/s})$. What is the exponent?'
+answer: 2
+tolerance:
+  absolute: 0.001
+hint: The ratio of speeds against the ratio of diameters.
+explanation: '$\frac{\log(9/2.25)}{\log(0.1/0.05)}=\frac{\log4}{\log2}=2$. This is Stokes'' law.'
+```
+
+```mcf-question
+id: dr-halflife
+type: numeric
+prompt: On semilogy axes a decay falls by one decade (factor 10) every 6 s. What is its half-life in seconds? Give 3 significant figures.
+answer: 1.81
+unit: s
+tolerance:
+  relative: 0.005
+hint: '$10^{-t/6}=\frac12$.'
+explanation: '$t=6\log_{10}2=6\cdot0.3010=1.81$ s.'
+```
+
+````mcf-question
+id: dr-text
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  f = 'data_2027_03.csv';
+  p = strsplit(f(1:end-4), '_');
+  disp([p{3}, '/', p{2}])
+  ```
+answer: '03/2027'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Remove the last 4 characters, then split at the underscores.'
+explanation: '`f(1:end-4)` is `data_2027_03`; its parts are `data`, `2027`, `03`.'
+````
+
+````mcf-question
+id: dr-plot-fix
+type: multiple_choice
+prompt: |-
+  Both curves should appear with a legend, but only the red one is visible. Which change fixes it?
+
+  ```matlab
+  plot(t, y1, 'b-')
+  plot(t, y2, 'r-')
+  legend('model', 'data')
+  ```
+options:
+- id: a
+  text: 'Put `figure` between the two `plot` lines'
+  feedback: That puts them in two separate windows.
+- id: b
+  text: 'Use `plot(t, y1, y2)`'
+  feedback: 'That treats `y2` as an x vector.'
+- id: c
+  text: 'Insert `hold on` between the two `plot` lines'
+  feedback: Correct.
+- id: d
+  text: 'Move `legend` to the first line'
+  feedback: The first curve is still erased.
+answer: c
+hint: 'What does a second `plot` do to the axes?'
+explanation: 'By default each `plot` replaces the content of the axes. `hold on`, or a single call `plot(t,y1,''b-'',t,y2,''r-'')`, keeps both.'
+````
+
+````mcf-question
+id: dr-struct
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  p = struct('m', {2, 3, 5}, 'x', {1, 4, -1});
+  M = [p.m]; X = [p.x];
+  disp(sum(M.*X)/sum(M))
+  ```
+answer: 0.9
+tolerance:
+  absolute: 0.0001
+hint: This is a centre of mass.
+explanation: '$\frac{2\cdot1+3\cdot4+5\cdot(-1)}{10}=\frac{9}{10}=0.9$.'
+````
+
+````mcf-question
+id: dr-meshmin
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  [X, Y] = meshgrid(-2:2, 0:3);
+  Z = (X-1).^2 + (Y-2).^2 + 7;
+  [z, k] = min(Z(:));
+  disp(X(k) + 10*Y(k) + z)
+  ```
+answer: 28
+tolerance:
+  absolute: 0
+hint: The minimum lies exactly on a grid point.
+explanation: 'At $(1,2)$ the value is 7, so $1+20+7=28$.'
+````
+
+```mcf-question
+id: dr-histogram
+type: multiple_choice
+prompt: 'You measured the diameters of 400 bearings and want to see whether they cluster around one or two values. Which plot, with roughly how many bins?'
+options:
+- id: a
+  text: A histogram with about 20 bins
+  feedback: 'Correct: about $\sqrt{400}$, then try a few other values.'
+- id: b
+  text: A histogram with 3 bins
+  feedback: Too coarse to show two clusters reliably.
+- id: c
+  text: A line plot of diameter against serial number
+  feedback: It hides the distribution.
+- id: d
+  text: A histogram with 400 bins
+  feedback: Nearly every bin has 0 or 1 entries.
+answer: a
+hint: 'Bins need enough entries to be meaningful, and enough resolution to show shape.'
+explanation: The square-root rule gives 20 bins with 20 entries each on average. Two clusters would show as two humps.
+```
+
+```mcf-question
+id: dr-nan
+type: multiple_select
+prompt: 'Which statements about `NaN` are true? Select all that apply.'
+options:
+- id: a
+  text: '`NaN == NaN` is false'
+  feedback: 'Use `isnan`.'
+- id: b
+  text: '`[1 NaN 2] > 0` has a `NaN` in position 2'
+  feedback: Comparisons with NaN are false (0).
+- id: c
+  text: '`sum([1 NaN 2])` is `NaN`'
+  feedback: NaN spreads through arithmetic.
+- id: d
+  text: '`plot` leaves a gap where the data are `NaN`'
+  feedback: Useful for showing missing readings.
+- id: e
+  text: '`max([1 NaN 2])` is `NaN`'
+  feedback: '`max` ignores NaN; the result is 2.'
+answer: [a, c, d]
+scoring: partial
+hint: 'Arithmetic, comparison and `max` treat NaN in three different ways.'
+explanation: 'Arithmetic spreads it, comparisons give false, and `max`/`min` skip it. That last behaviour surprises people, so count the NaNs yourself.'
+```
+
+```mcf-question
+id: dr-pipeline
+type: ordering
+prompt: Order the steps of a trustworthy analysis of a logged data file.
+items:
+- id: a
+  text: Replace the missing-value codes with NaN and count them
+- id: b
+  text: Report the result with units and the number of excluded readings
+- id: c
+  text: 'Open the file in a text editor and note header, columns, units and missing-value codes'
+- id: d
+  text: 'Read the numbers, skipping the header'
+- id: e
+  text: 'Print size, minimum and maximum of each column'
+- id: f
+  text: Compute the results from valid rows only
+answer: [c, d, e, a, f, b]
+scoring: partial
+hint: Look before you compute; report what you left out.
+explanation: 'Each step protects the next: without knowing the codes you can''t clean, and without cleaning the results are meaningless.'
+```
+
+````mcf-question
+id: dr-cell
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  c = {1:3, 'ab', 7};
+  n = 0;
+  for k = 1:numel(c)
+      n = n + numel(c{k});
+  end
+  disp(n)
+  ```
+answer: 6
+tolerance:
+  absolute: 0
+hint: Add the number of elements inside each cell.
+explanation: '$3+2+1=6$. With `c(k)` each `numel` would be 1 and the result 3.'
+````
+
+```mcf-question
+id: dr-samples
+type: numeric
+prompt: 'A chirp''s fastest part oscillates at 250 Hz. To draw at least 20 points per period over 0.4 s, what is the smallest number of samples (including both ends)?'
+answer: 2001
+tolerance:
+  absolute: 0
+hint: Total intervals = 250 × 0.4 × 20.
+explanation: 'There are 100 periods at the fastest rate, 2000 intervals, so 2001 points.'
+```
+
+:::mcf-end

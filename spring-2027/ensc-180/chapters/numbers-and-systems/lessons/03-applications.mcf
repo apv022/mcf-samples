@@ -1,0 +1,280 @@
+---
+id: systems-applications
+title: Building systems from circuits and structures
+description: 'Mesh and node equations, a pin-jointed frame, parameter studies, and physical checks.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: systems-applications-notes
+    requirement: viewed
+  - activity: systems-applications-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: systems-applications-notes
+title: From a drawing to a matrix
+:::
+
+# Building systems from circuits and structures
+
+MATLAB solves $A\mathbf x=\mathbf b$ in microseconds. Getting from a drawing to $A$ and $\mathbf b$ is the engineer's part, and it is where marks and bridges are lost. The routine is always the same:
+
+1. Name the unknowns and fix their order and sign convention.
+2. Write one independent law per unknown.
+3. Collect terms so that the unknowns stand in the same order on the left and the known values on the right.
+4. Solve. Check with a law that you did *not* use.
+
+## Circuits by mesh currents
+
+Kirchhoff's voltage law: around a closed loop the voltage rises equal the drops. Assign one clockwise current to each window ("mesh") of the circuit. A resistor shared by two meshes carries the *difference* of the two currents.
+
+![A circuit with two meshes. The left mesh has a 12 V source and a 4 ohm resistor on top; the right mesh has a 2 ohm resistor on top and a 5 V source on the right. A 6 ohm resistor in the middle is shared. Mesh currents I1 and I2 run clockwise.](asset:fig-mesh-circuit)
+
+## Worked example 1: a two-mesh circuit
+
+*State.* In the figure, $V_a=12$ V drives the left mesh, $V_b=5$ V stands on the right with its + terminal at the top, $R_1=4\ \Omega$, $R_2=2\ \Omega$, and the shared $R_3=6\ \Omega$. Find the mesh currents and the current down through $R_3$.
+
+*Plan.* Left mesh: $12=4I_1+6(I_1-I_2)$. Right mesh, clockwise: $0=2I_2+5+6(I_2-I_1)$. Collect:
+$$\begin{bmatrix}10&-6\\-6&8\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}12\\-5\end{bmatrix}.$$
+A pattern worth knowing: each diagonal entry is the total resistance around its mesh, and each off-diagonal entry is minus the shared resistance. So the matrix is symmetric. If yours isn't (with resistors and independent sources only), look for a sign error.
+
+*Solve.*
+
+```matlab
+R1 = 4; R2 = 2; R3 = 6; Va = 12; Vb = 5;
+R = [R1+R3, -R3; -R3, R2+R3];
+V = [Va; -Vb];
+I = R\V;
+fprintf('I1 = %.4f A, I2 = %.4f A, middle %.4f A\n', I, I(1)-I(2))
+```
+```text
+I1 = 1.5000 A, I2 = 0.5000 A, middle 1.0000 A
+```
+
+*Check with power,* which we did not use: the sources deliver $V_aI_1-V_bI_2$; the resistors absorb $\sum I^2R$.
+
+```matlab
+Psrc = Va*I(1) - Vb*I(2);
+Pres = I(1)^2*R1 + I(2)^2*R2 + (I(1)-I(2))^2*R3;
+fprintf('%.4f W delivered, %.4f W absorbed\n', Psrc, Pres)
+```
+```text
+15.5000 W delivered, 15.5000 W absorbed
+```
+
+## Worked example 2: a two-bar bracket
+
+*State.* A load $W=500$ N hangs from a joint. Two pin-ended bars hold it: bar 1 goes up and to the left at 35° above the horizontal, bar 2 up and to the right at 60°. Find the force in each bar (tension positive).
+
+*Plan.* Unknowns $T_1,T_2$. At rest the horizontal forces and the vertical forces each add to zero.
+$$-T_1\cos35^\circ+T_2\cos60^\circ=0,\qquad T_1\sin35^\circ+T_2\sin60^\circ=W.$$
+
+*Solve.*
+
+```matlab
+a = 35;  b = 60;  W = 500;
+A = [-cosd(a) cosd(b); sind(a) sind(b)];
+T = A\[0; W];
+fprintf('T1 = %.1f N, T2 = %.1f N\n', T)
+```
+```text
+T1 = 251.0 N, T2 = 411.1 N
+```
+
+*Check.* Both are positive, as expected for a load hanging below its supports. The steeper bar carries more. The vertical parts add up: $251.0\cdot0.5736+411.1\cdot0.8660=144+356=500$ N. A limiting case: with $a=b=90°$ the matrix is singular, because both bars are vertical and nothing holds the joint sideways.
+
+## Studying a parameter
+
+A reason to compute rather than calculate by hand: you can vary the design. How do the forces change when bar 1 gets flatter?
+
+```matlab
+ang = [50 35 20 10 5];
+F = zeros(2, numel(ang));
+for k = 1:numel(ang)
+    A = [-cosd(ang(k)) cosd(b); sind(ang(k)) sind(b)];
+    F(:,k) = A\[0; W];
+end
+fprintf('%3d deg: %6.1f %6.1f\n', [ang; F])
+```
+```text
+ 50 deg:  266.0  342.0
+ 35 deg:  251.0  411.1
+ 20 deg:  253.9  477.1
+ 10 deg:  266.0  524.0
+  5 deg:  275.8  549.5
+```
+
+Several right-hand sides with the *same* matrix can be solved at once: `A\[b1 b2 b3]` returns one solution per column, and elimination is done only once.
+
+## Node equations in one paragraph
+
+The other common method takes node *voltages* as unknowns and uses Kirchhoff's current law: the currents leaving each node add to zero, each written as (voltage difference)/(resistance). For a node at $V_1$ joined to a 10 V source through 2 Ω, to ground through 5 Ω and to node $V_2$ through 1 Ω:
+$$\frac{V_1-10}{2}+\frac{V_1}{5}+\frac{V_1-V_2}{1}=0\ \Rightarrow\ 1.7V_1-V_2=5 .$$
+Multiply out, collect, and you have one row of the matrix.
+
+## Common mistakes and how to spot them
+
+- **Dependent equations.** The current law at *every* node of a circuit, including ground, gives one equation too many. The symptom is a singular matrix.
+- **Mixed sign conventions.** Decide "tension positive, right and up positive" once and write it in a comment. A negative result then has a meaning: the bar is in compression.
+- **Unknown on the right side.** Every unknown belongs in $A$.
+- **Checking with the same equations.** The residual tests the solver. Power balance, or a sum of moments, tests your model.
+
+## Recap
+
+Name, order, write, collect, solve, check. Mesh matrix: diagonal = total resistance, off-diagonal = −shared. Joint equilibrium: one horizontal and one vertical equation. Use an unused law as the check. Vary parameters in a loop; use many right-hand sides at once when $A$ is fixed.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: systems-applications-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: mesh-current
+type: numeric
+prompt: 'Two meshes: a 10 V source drives mesh 1 through 3 Ω; mesh 2 has a 4 Ω resistor and no source; the shared resistor is 2 Ω. Both currents are clockwise. What is $I_1$ in amperes? Give 3 significant figures.'
+answer: 2.31
+unit: A
+tolerance:
+  relative: 0.005
+hint: '$\begin{bmatrix}5&-2\\-2&6\end{bmatrix}\mathbf I=\begin{bmatrix}10\\0\end{bmatrix}$.'
+explanation: 'From the second row, $I_2=I_1/3$. Then $5I_1-\frac23I_1=10$ gives $I_1=\frac{30}{13}=2.31$ A. Check: 3 Ω in series with 2∥4 = 1.333 Ω is 4.333 Ω, and $10/4.333=2.31$ A.'
+```
+
+```mcf-question
+id: node-voltage
+type: numeric
+prompt: 'Node $V_1$ is joined to a 12 V source through 3 Ω, to ground through 6 Ω, and to node $V_2$ through 2 Ω. Node $V_2$ is joined to ground through 4 Ω. What is $V_1$ in volts? Give 3 significant figures.'
+answer: 6
+unit: V
+tolerance:
+  relative: 0.005
+hint: Multiply the first node equation by 6 and the second by 4.
+explanation: 'Node 1: $\frac{V_1-12}{3}+\frac{V_1}{6}+\frac{V_1-V_2}{2}=0$ gives $6V_1-3V_2=24$. Node 2: $\frac{V_2-V_1}{2}+\frac{V_2}{4}=0$ gives $V_2=\frac23V_1$. So $4V_1=24$ and $V_1=6.00$ V. Check by series and parallel: 6∥(2+4) = 3 Ω, and $12\cdot\frac{3}{3+3}=6$ V.'
+```
+
+```mcf-question
+id: bracket-symmetric
+type: numeric
+prompt: 'In the two-bar bracket, both bars are at 30° above the horizontal and $W=800$ N. What is the force in each bar?'
+answer: 800
+unit: 'N'
+tolerance:
+  absolute: 0.5
+hint: 'By symmetry, $2T\sin30^\circ=W$.'
+explanation: '$T=\frac{800}{2\cdot0.5}=800$ N. Each bar carries as much as the whole load; flat bars are expensive.'
+```
+
+```mcf-question
+id: sym-check
+type: multiple_choice
+prompt: 'A student''s mesh matrix for a circuit with only resistors and voltage sources is `[9 -4 0; -4 11 -5; 0 5 8]`. What is the most likely mistake?'
+options:
+- id: a
+  text: The zeros are not allowed
+  feedback: Meshes 1 and 3 may share no resistor.
+- id: b
+  text: The matrix must have equal diagonal entries
+  feedback: They are the total resistances of different meshes.
+- id: c
+  text: The diagonal should be negative
+  feedback: With the usual convention it is positive.
+- id: d
+  text: 'A sign error in row 3: the entry 5 should be −5'
+  feedback: 'Correct: the matrix must be symmetric.'
+answer: d
+hint: 'Compare entry (2,3) with entry (3,2).'
+explanation: 'Meshes 2 and 3 share one resistor, so both entries must be $-5$.'
+```
+
+```mcf-question
+id: model-steps
+type: ordering
+prompt: Order the steps for solving an equilibrium or circuit problem with a matrix.
+items:
+- id: a
+  text: Draw the system and choose the unknowns with a sign convention
+- id: b
+  text: 'Test the result with a law that was not used, such as power balance'
+- id: c
+  text: Write one independent physical law per unknown
+- id: d
+  text: Collect terms so that every row lists the unknowns in the same order
+- id: e
+  text: 'Enter `A` and `b` and compute `x = A\b`'
+answer: [a, c, d, e, b]
+scoring: partial
+hint: 'You can''t write laws for unknowns that have no name.'
+explanation: The check comes last and must be independent. Substituting into the same equations would only test the arithmetic.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: systems-applications-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: mesh-three
+type: numeric
+prompt: |-
+  The mesh equations of a circuit are
+  $$\begin{bmatrix}7&-2&0\\-2&9&-3\\0&-3&5\end{bmatrix}\mathbf I=\begin{bmatrix}10\\0\\-4\end{bmatrix}\ \text{(V)}.$$
+  What is $I_1$? Give 3 significant figures.
+answer: 1.45
+unit: A
+tolerance:
+  relative: 0.01
+hint: 'Use `A\b`, or express $I_1$ and $I_3$ through $I_2$.'
+explanation: '$I_1=\frac{10+2I_2}{7}$ and $I_3=\frac{3I_2-4}{5}$. In row 2: $-2I_1+9I_2-3I_3=0$ gives $I_2\left(9-\frac47-\frac95\right)=\frac{20}{7}-\frac{12}{5}$, so $I_2=\frac{0.45714}{6.62857}=0.0690$ A and $I_1=\frac{10.138}{7}=1.45$ A.'
+```
+
+```mcf-question
+id: bar-force
+type: numeric
+prompt: 'A joint is held by bar 1 to the left at 45° above the horizontal and bar 2 to the right, **horizontal**. A load of 300 N hangs from it. What is the force in bar 2 (tension positive)?'
+answer: 300
+unit: 'N'
+tolerance:
+  absolute: 0.5
+hint: Vertical balance gives bar 1 first.
+explanation: '$T_1\sin45^\circ=300$ gives $T_1=424.3$ N. Horizontal: $T_2=T_1\cos45^\circ=300$ N, in tension: it pulls the joint to the right.'
+```
+
+```mcf-question
+id: multi-rhs
+type: multiple_choice
+prompt: 'The same frame must be analysed for 50 load cases, stored as the columns of the 6×50 matrix `B`. What is the best way?'
+options:
+- id: a
+  text: '`X = B\A;`'
+  feedback: This solves another problem.
+- id: b
+  text: 'A loop with `X(:,k) = inv(A)*B(:,k)`'
+  feedback: Inverts the matrix 50 times.
+- id: c
+  text: '`X = A.\B;`'
+  feedback: 'Element-wise division; the sizes don''t even fit.'
+- id: d
+  text: '`X = A\B;`'
+  feedback: 'Correct: all cases with one elimination.'
+answer: d
+hint: The matrix is the same in every case.
+explanation: '`A\B` factors `A` once and then does the cheap back substitution for each column.'
+```
+
+:::mcf-end

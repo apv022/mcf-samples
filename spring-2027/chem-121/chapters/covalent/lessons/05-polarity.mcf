@@ -1,0 +1,321 @@
+---
+id: molecular-polarity
+title: "Molecular polarity"
+estimated_duration: PT40M
+learning_outcomes:
+  - id: dipole
+    statement: "Decide from shape and bond polarity whether a molecule has a dipole moment."
+completion:
+  all:
+    - activity: molecular-polarity-notes
+      requirement: viewed
+    - activity: molecular-polarity-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: molecular-polarity-notes
+title: "Do the bond dipoles cancel?"
+:::
+
+# Do the bond dipoles cancel?
+
+A microwave oven heats water but not an empty glass. The rapidly changing field turns molecules that have a positive and a negative end. Whether a molecule has such ends depends on two things: polar bonds *and* their arrangement in space.
+
+## The dipole moment
+
+Two charges $+q$ and $-q$ at a distance $r$ have a **dipole moment** $\mu = qr$. The unit is the debye, 1 D = $3.336\times10^{-30}$ C m. Chemists draw the arrow from the positive to the negative end. The dipole moment of a molecule is the **vector sum** of its bond dipoles (lone pairs contribute as well).
+
+![Carbon dioxide: two opposite arrows cancel, dipole moment zero. Water: two arrows at an angle add to a resultant of 1.85 debye](asset:polarity)
+
+## A quick test
+
+1. Are any bonds polar, or is there a lone pair on the central atom? If neither, the molecule is nonpolar.
+2. Draw the *shape*. Are all outer atoms the same, and is the shape one of these: linear (SN 2 or XeF₂ type), trigonal planar, tetrahedral, trigonal bipyramidal, octahedral, square planar? Then the dipoles cancel: **nonpolar**.
+3. Otherwise the molecule is almost always **polar**. This includes bent, trigonal pyramidal, seesaw, T-shaped and square pyramidal, and symmetrical shapes with *different* outer atoms ($\text{CHCl}_3$).
+
+Hydrocarbons are practically nonpolar, since $\Delta\chi(\text{C–H})$ is only 0.35.
+
+## Percent ionic character
+
+If one full electron charge had moved over the bond length, $\mu$ would be $er$. The ratio of the measured value to this shows how ionic the bond is:
+
+$$
+\%\ \text{ionic} = \frac{\mu_\text{measured}}{e\,r}\times100
+$$
+
+Useful: a charge $e$ at 100 pm gives 4.80 D.
+
+## Worked example 1: isomers
+
+*Dichloroethene, $\text{C}_2\text{H}_2\text{Cl}_2$, exists as* cis *(both Cl on the same side of C=C) and* trans *(on opposite sides). Which one is polar?*
+
+All four atoms and both carbons lie in one plane (SN 3 at each carbon). **trans:** the two C–Cl dipoles point in opposite directions and cancel: $\mu = 0$. **cis:** both have a component in the same direction: polar, 1.9 D.
+
+The same formula and the same bonds, but only one feels an electric field. As expected, the polar cis isomer boils higher (60 °C against 48 °C).
+
+## Worked example 2: how ionic is HCl?
+
+*HCl has $\mu = 1.08$ D and a bond length of 127 pm.*
+
+Full transfer: $4.80\times1.27 = 6.10$ D. Ratio: $1.08/6.10 = 0.18$. The bond is about 18% ionic.
+
+**Check.** $\Delta\chi = 0.96$, moderately polar. HF (1.83 D, 92 pm) gives 41%: more polar, as expected from $\Delta\chi = 1.78$.
+
+## Common mistakes
+
+- "It has polar bonds, so it is polar." $\text{CCl}_4$ has four polar bonds and $\mu = 0$.
+- Judging from a flat drawing: $\text{CH}_2\text{Cl}_2$ drawn as a cross with the Cl opposite looks nonpolar. In a tetrahedron, no arrangement of two Cl and two H cancels.
+- Overlooking lone pairs: $\text{NF}_3$ is polar, $\text{BF}_3$ is not.
+
+## Recap
+
+Polar bonds + unsymmetrical arrangement = polar molecule. Decide on the shape first. This result is the starting point for intermolecular forces.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: molecular-polarity-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: multiple_select
+prompt: |-
+  Which molecules are polar?
+options:
+  - id: a
+    text: |-
+      $\text{CH}_3\text{Cl}$
+    feedback: |-
+      Tetrahedral with different outer atoms.
+  - id: b
+    text: |-
+      $\text{SO}_2$
+    feedback: |-
+      Bent.
+  - id: c
+    text: |-
+      $\text{SF}_6$
+    feedback: |-
+      Octahedral with equal atoms.
+  - id: d
+    text: |-
+      $\text{CS}_2$
+    feedback: |-
+      Linear and symmetrical.
+  - id: e
+    text: |-
+      $\text{NH}_3$
+    feedback: |-
+      Pyramidal.
+  - id: f
+    text: |-
+      $\text{BCl}_3$
+    feedback: |-
+      Trigonal planar with equal atoms.
+answer: [a, b, e]
+scoring: partial
+hint: |-
+  First the shape, then symmetry.
+explanation: |-
+  The first three shapes leave a resultant dipole. In the others equal bond dipoles cancel.
+```
+
+```mcf-question
+id: a2
+type: multiple_choice
+prompt: |-
+  $\text{PCl}_5$ is nonpolar. What does that mean for its three equatorial and two axial bonds?
+options:
+  - id: a
+    text: |-
+      The axial dipoles cancel the equatorial ones
+    feedback: |-
+      They are perpendicular and cannot.
+  - id: b
+    text: |-
+      The dipoles cancel within the equatorial triangle and within the axial pair
+    feedback: |-
+      Both sets are symmetrical.
+  - id: c
+    text: |-
+      The lone pair on P balances the bonds
+    feedback: |-
+      There is none.
+  - id: d
+    text: |-
+      The P–Cl bonds are nonpolar
+    feedback: |-
+      $\Delta\chi = 0.97$.
+answer: b
+hint: |-
+  Look at each set separately.
+explanation: |-
+  Three equal vectors at 120° add up to zero, and so do two at 180°.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  A bond has a length of 160 pm and a dipole moment of 3.30 D. Find its ionic character in percent. (A charge $e$ at 100 pm gives 4.80 D.)
+answer: 43
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  Find the moment for complete transfer first.
+explanation: |-
+  $4.80\times1.60 = 7.68$ D. $3.30/7.68 = 43\%$.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  $\text{CO}_2$ is nonpolar and OCS is polar, although both are linear with 16 electrons. Why?
+options:
+  - id: a
+    text: |-
+      OCS has a lone pair on carbon
+    feedback: |-
+      It has none.
+  - id: b
+    text: |-
+      OCS is actually bent
+    feedback: |-
+      SN 2: linear.
+  - id: c
+    text: |-
+      C–S and C–O dipoles have the same size
+    feedback: |-
+      Then they would cancel.
+  - id: d
+    text: |-
+      In OCS the two bond dipoles are different and do not cancel
+    feedback: |-
+      Different outer atoms.
+answer: d
+hint: |-
+  Symmetrical shape, but are the ends the same?
+explanation: |-
+  The C=O bond is much more polar than C=S. A resultant of 0.7 D remains.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: molecular-polarity-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  Which molecule has polar bonds but no dipole moment?
+options:
+  - id: a
+    text: |-
+      $\text{SiF}_4$
+    feedback: |-
+      Tetrahedral with four equal bonds.
+  - id: b
+    text: |-
+      $\text{H}_2\text{S}$
+    feedback: |-
+      Bent.
+  - id: c
+    text: |-
+      $\text{CHF}_3$
+    feedback: |-
+      Different outer atoms.
+  - id: d
+    text: |-
+      $\text{Cl}_2$
+    feedback: |-
+      Its bond is nonpolar.
+answer: a
+hint: |-
+  Polar bonds *and* symmetry.
+explanation: |-
+  $\Delta\chi(\text{Si–F}) = 2.08$: very polar bonds that cancel exactly in the tetrahedron.
+```
+
+```mcf-question
+id: b2
+type: multiple_choice
+prompt: |-
+  A molecule $\text{AX}_3$ has a dipole moment of zero. A is a main-group atom, and A–X is polar. What follows?
+options:
+  - id: a
+    text: |-
+      It is trigonal planar, without a lone pair on A
+    feedback: |-
+      The three dipoles cancel.
+  - id: b
+    text: |-
+      It is trigonal pyramidal
+    feedback: |-
+      The three dipoles would add to a resultant.
+  - id: c
+    text: |-
+      Nothing follows
+    feedback: |-
+      The dipole moment excludes the other two shapes.
+  - id: d
+    text: |-
+      It is T-shaped
+    feedback: |-
+      Not symmetrical.
+answer: a
+hint: |-
+  Which $\text{AX}_3$ shape is symmetrical?
+explanation: |-
+  This is how experiment shows the shape: $\text{BF}_3$ has $\mu = 0$, $\text{NF}_3$ has 0.23 D.
+```
+
+```mcf-question
+id: b3
+type: multiple_select
+prompt: |-
+  Which molecules would be turned by an electric field?
+options:
+  - id: a
+    text: |-
+      cis-$\text{C}_2\text{H}_2\text{F}_2$
+    feedback: |-
+      Both C–F on one side.
+  - id: b
+    text: |-
+      $\text{ClF}_3$
+    feedback: |-
+      T-shaped.
+  - id: c
+    text: |-
+      $\text{XeF}_4$
+    feedback: |-
+      Square planar.
+  - id: d
+    text: |-
+      $\text{C}_2\text{H}_6$
+    feedback: |-
+      Practically nonpolar.
+answer: [a, b]
+scoring: partial
+hint: |-
+  Which have a resultant dipole?
+explanation: |-
+  Only molecules with $\mu\ne0$ are turned. The first two have no symmetry that would cancel their dipoles.
+```
+
+:::mcf-end

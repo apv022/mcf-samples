@@ -1,0 +1,9 @@
+id: electric-field
+title: 'Electric charge and field'
+description: 'Coulomb''s law, the electric field of point charges and continuous charge, and how charges move in fields.'
+lessons:
+  - lessons/01-charge-and-coulombs-law.mcf
+  - lessons/02-electric-field.mcf
+  - lessons/03-continuous-charge.mcf
+  - lessons/04-charges-in-fields.mcf
+  - lessons/05-electric-field-review.mcf

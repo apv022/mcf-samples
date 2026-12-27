@@ -1,0 +1,390 @@
+---
+id: lab-uncertainty
+title: "Uncertainty and statistics of repeated measurements"
+estimated_duration: PT75M
+learning_outcomes:
+  - id: propagate
+    statement: "Propagate independent uncertainties through sums, products and powers."
+  - id: replicate
+    statement: "Summarise replicates with a mean, standard deviation and confidence interval."
+  - id: error-type
+    statement: "Tell random from systematic error and name a test for each."
+completion:
+  all:
+    - activity: lab-uncertainty-notes
+      requirement: viewed
+    - activity: lab-uncertainty-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: lab-uncertainty-notes
+title: "How sure are you?"
+:::
+
+# How sure are you?
+
+You find that a vinegar contains 4.92% acetic acid. The label says 5.0%. Is the label wrong? Without an uncertainty the question has no answer. With ±0.03% the two disagree, with ±0.2% they agree. A result without an uncertainty is only half a result.
+
+## Two kinds of error
+
+**Random error** scatters repeated results on both sides of the true value. It sets the **precision**. Averaging more measurements reduces its effect.
+
+**Systematic error** shifts every result the same way: a balance that reads 0.01 g high, a mislabelled standard, an end point that is always overshot. It limits the **accuracy**. Averaging does nothing to it. You find it by changing the method, calibrating, or measuring something whose value is known.
+
+![Three targets: a tight central cluster labelled accurate and precise, a tight cluster off centre labelled precise only, and a wide scatter around the centre labelled accurate on average](asset:accuracy-precision)
+
+Neither word covers a *mistake*, such as reading the wrong scale. Mistakes are found and the measurement is repeated. "Human error" in a report says nothing. Name the action and say which way it pushes the result.
+
+## Uncertainty of one instrument reading
+
+Write a measurement as $x \pm u$ with a unit. The **absolute uncertainty** $u$ has the unit of $x$. The **relative uncertainty** is $u/x$, often given in percent. Give $u$ to one significant figure (two if the first digit is 1) and round $x$ to the same decimal place: $0.10684 \pm 0.00023$ is written $0.1068 \pm 0.0002$.
+
+## Propagating uncertainties
+
+If a result depends on several measured numbers, each with its own independent uncertainty, the effects partly cancel, so they add as squares. For $y = f(a, b, \ldots)$, a small change in $a$ changes $y$ by $\frac{\partial f}{\partial a}\,\delta a$, and adding independent contributions in quadrature gives
+
+$$
+u_y^2 = \left(\frac{\partial f}{\partial a}\right)^2u_a^2 + \left(\frac{\partial f}{\partial b}\right)^2u_b^2+\cdots
+$$
+
+You rarely need the derivatives, because two cases cover most laboratory work.
+
+**Sum or difference,** $y = a \pm b$: absolute uncertainties combine.
+
+$$u_y = \sqrt{u_a^2 + u_b^2}$$
+
+**Product or quotient,** $y = ab$ or $a/b$: relative uncertainties combine.
+
+$$\frac{u_y}{y} = \sqrt{\left(\frac{u_a}{a}\right)^2+\left(\frac{u_b}{b}\right)^2}$$
+
+Two extras: multiplying by an exact number $k$ multiplies the absolute uncertainty by $k$, and for $y = a^n$ the relative uncertainty is $\lvert n\rvert\,u_a/a$. For a logarithm, $y = \log_{10}a$ gives $u_y = 0.434\,u_a/a$.
+
+Some lab manuals use the simpler **worst-case** rule, which adds uncertainties directly instead of in quadrature. It gives a larger value. Use the rule that your manual prescribes, and say which one you used.
+
+## Worked example 1: volume and concentration
+
+*A buret is read as $1.24\pm0.02$ mL and $26.38\pm0.02$ mL. The delivered base, $c = 0.1024\pm0.0003$ mol/L, neutralises a one-to-one acid. How many moles of acid were there?*
+
+**Volume.** $V = 25.14$ mL with $u_V = \sqrt{0.02^2+0.02^2} = 0.028$ mL.
+
+**Moles.** $n = cV = (0.1024)(0.02514) = 2.5743\times10^{-3}$ mol.
+
+**Relative uncertainties.** $u_c/c = 0.0003/0.1024 = 0.0029$ and $u_V/V = 0.028/25.14 = 0.0011$.
+
+$$\frac{u_n}{n} = \sqrt{0.0029^2 + 0.0011^2} = 0.0031 \quad\Rightarrow\quad u_n = 0.0031\times2.5743\times10^{-3} = 8\times10^{-6}\ \text{mol}$$
+
+**Report.** $n = (2.574\pm0.008)\times10^{-3}$ mol.
+
+**Learn from it.** The concentration contributes about seven times as much to the *square* as the volume. A better buret would not help. Better standardisation would. Finding the largest term is the practical use of propagation.
+
+## Replicates: mean, standard deviation, confidence interval
+
+For $N$ repeated results $x_i$:
+
+$$\bar x = \frac1N\sum x_i\qquad s = \sqrt{\frac{\sum(x_i-\bar x)^2}{N-1}}$$
+
+The **standard deviation** $s$ describes the scatter of *single* results and does not shrink when you take more. The **standard error** $s/\sqrt N$ describes the uncertainty of the *mean* and does. The division by $N-1$ is there because the mean was calculated from the same data, which uses up one independent piece of information.
+
+With few results, $s$ itself is poorly known. The 95% **confidence interval** allows for that with Student's $t$:
+
+$$\bar x \pm t\,\frac{s}{\sqrt N}$$
+
+| $N$ | 2 | 3 | 4 | 5 | 6 | 10 |
+|---|---|---|---|---|---|---|
+| $t$ (95%) | 12.71 | 4.303 | 3.182 | 2.776 | 2.571 | 2.262 |
+
+Two replicates give an enormous interval. That is why procedures ask for at least three.
+
+## Worked example 2: is the label right?
+
+*Four analyses of a vinegar give 4.89, 4.95, 4.92 and 4.96% acetic acid. The label says 5.00%. Compare.*
+
+**Mean.** $\bar x = 19.72/4 = 4.930$.
+
+**Deviations** are −0.040, +0.020, −0.010 and +0.030. Their squares add up to $0.0016+0.0004+0.0001+0.0009 = 0.0030$, so $s = \sqrt{0.0030/3} = 0.0316$.
+
+**Interval.** $t\,s/\sqrt N = 3.182\times0.0316/2 = 0.050$.
+
+**Report.** $4.93\pm0.05$% (95% confidence, $N = 4$).
+
+**Conclude.** The interval runs from 4.88 to 4.98 and does not contain 5.00. The data disagree with the label at this confidence. Either the label is rounded, or a systematic error of about −1.4% remains. Repeating the same procedure cannot say which.
+
+## Percent difference and percent error
+
+Percent error $= \dfrac{\text{experimental}-\text{accepted}}{\text{accepted}}\times100\%$. Keep the sign, because it tells you the direction to explain. If you have an uncertainty, comparing the interval with the accepted value says more than any percent error.
+
+## Rejecting a result
+
+Discard a value only if you know a cause (you overshot the end point and wrote it down) or a stated statistical test allows it. "It looked wrong" is not a reason. Report that you left it out.
+
+## Common mistakes
+
+- Adding relative uncertainties for a difference. For $a - b$, use absolute ones.
+- Believing that five repeats remove a calibration error.
+- Quoting $s$ where the confidence interval of the mean is asked for, or the other way round.
+- Writing $4.930\pm0.05023$. Round the uncertainty first, then match the value.
+
+## Recap
+
+Random error: scatter, improved by averaging. Systematic error: shift, found by a different method. Sums combine absolute, products combine relative uncertainties, both in quadrature. Mean ± $ts/\sqrt N$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-uncertainty-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p-sub
+type: numeric
+prompt: |-
+  Each buret reading has an uncertainty of ±0.02 mL. What is the uncertainty of the delivered volume (final minus initial), combined in quadrature? Give two significant figures.
+answer: 0.028
+unit: "mL"
+tolerance:
+  relative: 0.04
+hint: |-
+  Combine two equal absolute uncertainties.
+explanation: |-
+  $\sqrt{0.02^2+0.02^2} = 0.02\sqrt2 = 0.028$ mL. A difference has a larger uncertainty than either reading.
+```
+
+```mcf-question
+id: p-prod
+type: numeric
+prompt: |-
+  $n = cV$ with $c = 0.2050\pm0.0006$ mol/L and $V = 25.00\pm0.07$ mL. Find the relative uncertainty of $n$ in percent, to two significant figures.
+answer: 0.405
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  For a product, combine relative uncertainties in quadrature.
+explanation: |-
+  $0.0006/0.2050 = 0.293\%$ and $0.07/25.00 = 0.280\%$. $\sqrt{0.293^2+0.280^2} = 0.405\%$, which rounds to 0.40% or 0.41%. Adding directly would give 0.57%.
+```
+
+```mcf-question
+id: p-sd
+type: numeric
+prompt: |-
+  Three analyses give 12.41%, 12.46% and 12.42% nickel. Find the sample standard deviation $s$ in percent nickel, to three significant figures.
+answer: 0.0265
+unit: "%"
+tolerance:
+  relative: 0.02
+hint: |-
+  Mean first, then squared deviations, and divide by $N-1 = 2$.
+explanation: |-
+  Mean 12.430. Deviations −0.020, +0.030, −0.010. Sum of squares 0.0014. $s = \sqrt{0.0014/2} = 0.0265$. Dividing by 3 would give 0.0216, the wrong formula for a sample.
+```
+
+```mcf-question
+id: p-ci
+type: numeric
+prompt: |-
+  For the same three results ($s = 0.0265$%, $N = 3$, $t = 4.303$), find the half-width of the 95% confidence interval of the mean, in percent nickel, to two significant figures.
+answer: 0.066
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  $t\,s/\sqrt N$.
+explanation: |-
+  $4.303\times0.0265/\sqrt3 = 0.066$. The result is reported as $12.43\pm0.07$%.
+```
+
+```mcf-question
+id: p-type
+type: multiple_choice
+prompt: |-
+  Every student who uses balance 3 gets a molar mass about 2% too high, and their replicates agree closely. What kind of error is this, and what would reveal its source?
+options:
+  - id: a
+    text: |-
+      Systematic error; average the results of all students who used balance 3
+    feedback: |-
+      All share the same offset, so averaging keeps it.
+  - id: b
+    text: |-
+      Random error; take more replicates
+    feedback: |-
+      The replicates already agree. More would confirm the wrong value.
+  - id: c
+    text: |-
+      Random error; use a more sensitive balance display
+    feedback: |-
+      More digits do not remove an offset.
+  - id: d
+    text: |-
+      Systematic error; weigh a certified mass on the balance
+    feedback: |-
+      Correct: a shift in one direction, tested against a known value.
+answer: d
+hint: |-
+  Close agreement but a common shift.
+explanation: |-
+  Good precision with a consistent bias is systematic. Only comparison with a reference (a calibrated mass) or another balance shows it.
+```
+
+```mcf-question
+id: p-dominant
+type: multiple_choice
+prompt: |-
+  A density is calculated from $m = 5.2310\pm0.0002$ g and $V = 4.8\pm0.1$ mL. Which change improves the result most?
+options:
+  - id: a
+    text: |-
+      Measuring a larger sample volume with a more precise device
+    feedback: |-
+      The volume contributes 2%, the mass 0.004%.
+  - id: b
+    text: |-
+      Reporting more digits of the density
+    feedback: |-
+      Digits do not create precision.
+  - id: c
+    text: |-
+      Weighing the sample five times
+    feedback: |-
+      This improves a contribution that is already negligible.
+  - id: d
+    text: |-
+      Using a balance that reads to 0.00001 g
+    feedback: |-
+      The mass is already 500 times better than needed.
+answer: a
+hint: |-
+  Compare the two relative uncertainties.
+explanation: |-
+  $u_V/V = 0.1/4.8 = 2.1\%$, $u_m/m = 0.004\%$. The volume term decides the result almost completely.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: lab-uncertainty-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c-quot
+type: numeric
+prompt: |-
+  $m = 20.44\pm0.01$ g and $V = 7.6\pm0.3$ mL. Find the absolute uncertainty of $\rho = m/V$ in g/mL, to two significant figures.
+answer: 0.106
+unit: "g/mL"
+tolerance:
+  relative: 0.05
+hint: |-
+  Get the relative uncertainty of the quotient, then multiply by the density.
+explanation: |-
+  $\rho = 2.689$ g/mL. The relative uncertainty is $\sqrt{0.0005^2+0.0395^2} = 0.0395$, so $u = 0.0395\times2.689 = 0.106 \approx 0.11$ g/mL. Report $2.7\pm0.1$ g/mL.
+```
+
+```mcf-question
+id: c-mean-u
+type: numeric
+prompt: |-
+  A standard deviation of a single titration result is 0.0100 mol/L. What is the standard error of the mean of 4 titrations, in mol/L?
+answer: 0.0050
+unit: "mol/L"
+tolerance:
+  relative: 0.02
+hint: |-
+  Divide by the square root of the number of results.
+explanation: |-
+  $0.0100/\sqrt4 = 0.0050$ mol/L. To halve it again you would need 16 titrations.
+```
+
+```mcf-question
+id: c-agree
+type: multiple_choice
+prompt: |-
+  A lab reports a molar mass of $58.9\pm0.9$ g/mol (95%). Which substance is consistent with the result?
+options:
+  - id: a
+    text: |-
+      $\text{NH}_4\text{Cl}$, 53.49 g/mol
+    feedback: |-
+      Below the lower limit of 58.0.
+  - id: b
+    text: |-
+      $\text{MgCl}_2$, 95.2 g/mol
+    feedback: |-
+      Far outside.
+  - id: c
+    text: |-
+      $\text{C}_3\text{H}_7\text{OH}$, 60.10 g/mol
+    feedback: |-
+      Just outside the upper limit of 59.8.
+  - id: d
+    text: |-
+      NaCl, 58.44 g/mol
+    feedback: |-
+      Inside the interval 58.0 to 59.8.
+answer: d
+hint: |-
+  Write down the interval's two ends.
+explanation: |-
+  The interval is 58.0 to 59.8 g/mol. Only 58.44 lies inside it.
+```
+
+```mcf-question
+id: c-human
+type: multiple_choice
+prompt: |-
+  Which sentence is the most useful error statement for a report?
+options:
+  - id: a
+    text: |-
+      "Titrant that stayed as a drop on the buret tip was counted as delivered, which makes the calculated acid concentration slightly high."
+    feedback: |-
+      It names a cause and a direction.
+  - id: b
+    text: |-
+      "There was human error and the equipment was not perfect."
+    feedback: |-
+      Nothing here can be checked or improved.
+  - id: c
+    text: |-
+      "Our percent error was 3.1%, so the experiment was accurate."
+    feedback: |-
+      A number is not an explanation, and "accurate" needs a comparison with the uncertainty.
+  - id: d
+    text: |-
+      "The result would be better if we repeated it."
+    feedback: |-
+      Only true for random error, and no cause is named.
+answer: a
+hint: |-
+  Look for a cause, a direction and something that could be tested.
+explanation: |-
+  A useful statement names the mechanism and predicts its sign. The drop was read as delivered but never reached the flask, so the volume, and with it the acid concentration, is overestimated.
+```
+
+```mcf-question
+id: c-tol
+type: numeric
+prompt: |-
+  The radius of a drop is measured with a relative uncertainty of 0.27%. What is the relative uncertainty of its volume, $V = \frac43\pi r^3$, in percent? Give two significant figures.
+answer: 0.81
+unit: "%"
+tolerance:
+  relative: 0.02
+hint: |-
+  For a power, multiply by the exponent.
+explanation: |-
+  $3\times0.27\% = 0.81\%$. The factor $\tfrac43\pi$ is exact and has no effect.
+```
+
+:::mcf-end

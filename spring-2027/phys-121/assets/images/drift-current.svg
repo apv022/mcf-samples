@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" width="480" height="210" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Drift of electrons in a wire</title>
+<desc id="d">Electrons drift slowly opposite to the field while the conventional current points along the field.</desc>
+<rect width="480" height="210" fill="#ffffff"/>
+<rect x="50.0" y="60.0" width="370.0" height="80.0" fill="#f3f4f6" stroke="#1a1a2e" stroke-width="2"/>
+<ellipse cx="420.0" cy="100.0" rx="14.0" ry="40.0" fill="#e5e7eb" stroke="#1a1a2e" stroke-width="2"/>
+<ellipse cx="50.0" cy="100.0" rx="14.0" ry="40.0" fill="#e5e7eb" stroke="#1a1a2e" stroke-width="2"/>
+<circle cx="110.0" cy="80.0" r="8.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="106.0" y1="80.0" x2="114.0" y2="80.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="100.0" y1="80.0" x2="79.4" y2="80.0" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="74.0,80.0 82.0,75.9 82.0,84.1" fill="#1f5fbf"/>
+<circle cx="170.0" cy="118.0" r="8.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="166.0" y1="118.0" x2="174.0" y2="118.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="160.0" y1="118.0" x2="139.4" y2="118.0" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="134.0,118.0 142.0,113.9 142.0,122.1" fill="#1f5fbf"/>
+<circle cx="230.0" cy="82.0" r="8.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="226.0" y1="82.0" x2="234.0" y2="82.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="220.0" y1="82.0" x2="199.4" y2="82.0" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="194.0,82.0 202.0,77.9 202.0,86.1" fill="#1f5fbf"/>
+<circle cx="290.0" cy="116.0" r="8.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="286.0" y1="116.0" x2="294.0" y2="116.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="280.0" y1="116.0" x2="259.4" y2="116.0" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="254.0,116.0 262.0,111.9 262.0,120.1" fill="#1f5fbf"/>
+<circle cx="350.0" cy="84.0" r="8.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="346.0" y1="84.0" x2="354.0" y2="84.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="340.0" y1="84.0" x2="319.4" y2="84.0" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="314.0,84.0 322.0,79.9 322.0,88.1" fill="#1f5fbf"/>
+<circle cx="385.0" cy="120.0" r="8.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2"/>
+<line x1="381.0" y1="120.0" x2="389.0" y2="120.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="375.0" y1="120.0" x2="354.4" y2="120.0" stroke="#1f5fbf" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="349.0,120.0 357.0,115.9 357.0,124.1" fill="#1f5fbf"/>
+<line x1="150.0" y1="34.0" x2="323.4" y2="34.0" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="330.0,34.0 320.2,39.0 320.2,29.0" fill="#c0392b"/>
+<text x="345.0" y="40.0" font-size="16" fill="#c0392b" text-anchor="start">current I, field E</text>
+<text x="120.0" y="40.0" font-size="16" fill="#1a1a2e" text-anchor="middle"></text>
+<text x="235.0" y="170.0" font-size="16" fill="#1f5fbf" text-anchor="middle">electron drift v<tspan dy="4.5" font-size="12.2">d</tspan></text>
+<text x="452.0" y="106.0" font-size="18" fill="#1a1a2e" text-anchor="middle">A</text>
+</svg>

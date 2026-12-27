@@ -1,0 +1,341 @@
+---
+id: strength-cogency
+title: 'Strength and cogency'
+description: 'Inductive support, which comes in degrees and can be weakened by new information, and how to judge an argument by the standard it aims at.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: define-strength
+    statement: 'Define strength and cogency and contrast them with validity and soundness.'
+  - id: total-evidence
+    statement: 'Explain how added information can weaken or strengthen an inductive argument, and use the requirement of total evidence.'
+completion:
+  all:
+    - activity: strength-cogency-notes
+      requirement: viewed
+    - activity: strength-cogency-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: strength-cogency-notes
+title: 'Support without a guarantee'
+:::
+
+# An invalid argument you should accept
+
+> Every one of the 4000 bolts tested from this batch held at the rated load. So the next bolt tested from this batch will hold at the rated load.
+
+By the last lesson's test this is **invalid**. It is possible, without contradiction, that 4000 held and the next one snaps. Yet if you had to bet, you would be foolish to bet on the snap. If "invalid" meant "bad", nearly everything we know about the world outside mathematics would rest on bad arguments.
+
+So we need a second standard, for arguments that aim to make their conclusions **probable** and not certain.
+
+## Two kinds of support
+
+- An argument is offered as **deductive** when the arguer means the premises to *guarantee* the conclusion. Judge it by validity.
+- An argument is offered as **inductive** when the arguer means the premises to make the conclusion *likely*. Judge it by strength.
+
+Books draw this line in slightly different ways. The practical point is the same: **ask what the argument is trying to do, and judge it by that**. Words such as "must", "proves" and "it follows necessarily" suggest the first. "Probably", "likely", "most" and "in my experience" suggest the second. When there is no signal, use charity and apply the standard on which the argument does best.
+
+## Strength
+
+An inductive argument is **strong** when, supposing that its premises are true, its conclusion is probably true. It is **weak** when they don't make the conclusion probable.
+
+Two differences from validity matter.
+
+**Strength comes in degrees.** An argument is valid or it isn't. But 4000 bolts give stronger support than 40, and 40 stronger than 4. There is no sharp line where weak becomes strong. What counts as strong enough depends on what is at stake: a bolt in a bookshelf and a bolt in an aircraft don't call for the same evidence.
+
+**Strength can be undone by new premises.** If an argument is valid, adding premises can't make it invalid: if the old premises already guarantee the conclusion, they still do in company. Inductive support is different.
+
+> Ninety-five percent of the residents of this village speak Welsh. Huw is a resident. So Huw probably speaks Welsh.
+
+This is strong. Now add: *Huw moved here from Peru last week.* The old premises are all still true, and the conclusion is no longer probable. (Inductive support is called *defeasible* or *non-monotonic* for this reason.)
+
+That gives a rule for honest inductive reasoning, the **requirement of total evidence**: base your conclusion on *all* the relevant evidence you have, not on a convenient part of it. An argument may be strong as stated and still mislead, because the speaker knew something and left it out.
+
+## Cogency
+
+An inductive argument is **cogent** when it is **strong, all its premises are true, and no important relevant evidence has been left out**.
+
+| | Support is good | ... and the premises are true |
+|---|---|---|
+| Deductive | valid | sound |
+| Inductive | strong | cogent |
+
+There is one large difference. A sound argument *must* have a true conclusion. A cogent argument may have a **false** one. Well-supported conclusions sometimes turn out false, and that isn't a mistake in the reasoning. It is what "probably" means. The weather office that gives a 90% chance of rain, again and again, *should* be followed by dry days about one time in ten.
+
+(Some books define cogency without the clause about omitted evidence. The point it makes is accepted everywhere, whatever it is called.)
+
+## Worked example 1
+
+> I've eaten at that noodle shop twice and both times the soup was cold. So the soup there is usually cold.
+
+**Plan.** The word "usually" shows it aims at probability. Suppose the premise is true and ask how probable the conclusion is.
+
+**Solve.** Two visits is a very small sample, and they may have been alike in some way (both just before closing, perhaps). The premise gives *some* support, since cold soup is what we'd expect if the soup is usually cold, but it falls well short of making "usually" probable. **Weak**, though not worthless.
+
+**Check.** What would strengthen it? More visits, at different hours, by different people. What weaker conclusion does it already support? "That shop sometimes serves cold soup" is certain, and "I'd rather not risk a third visit" is perfectly sensible, because deciding where to eat doesn't need strong evidence.
+
+## Worked example 2
+
+> In a survey of 1200 randomly chosen households in the city, 78% had working smoke alarms. The house on the corner is in the city. So it probably has a working smoke alarm.
+
+**Plan.** Judge the strength as stated, then ask about evidence left out.
+
+**Solve.** As stated, it is reasonably **strong**. A random survey of that size gives a close estimate, so somewhere near 78% of the city's households have one, and we know nothing special about this house.
+
+Now suppose the speaker knows that the house has been empty for three years. The support collapses, since batteries die. The argument as stated was still strong. The *speaker* failed the requirement of total evidence, and the argument is not cogent.
+
+**Check.** Which premise did the new fact make false? None. That is the mark of inductive support being defeated rather than refuted.
+
+## Common mistakes
+
+- **"It's invalid, so it's bad."** Only if it was claiming to guarantee its conclusion.
+- **"The conclusion turned out false, so the argument was weak."** Judge an argument by what its premises supported at the time. A sensible bet can lose.
+- **Calling a claim "strong".** Arguments are strong. Claims are true, probable, bold or modest.
+- **Forgetting that a more modest conclusion is easier to support.** "Some", "often" and "probably" all lower the bar.
+
+## Recap
+
+Judge a deductive argument by validity and an inductive one by strength. Strength has degrees, and new information can undo it. Cogent = strong + true premises + nothing important left out, and even then the conclusion can be false.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: strength-cogency-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Which standard does each argument aim at, judging by its wording?'
+premises:
+  - id: p1
+    text: '"Every whole number that ends in 5 is divisible by 5. 2035 ends in 5. So 2035 is divisible by 5."'
+  - id: p2
+    text: '"The last six ferries left on time, so this one probably will."'
+  - id: p3
+    text: '"She must be over 18, since only people over 18 may buy a ticket here, and she bought one here."'
+  - id: p4
+    text: '"Most lawns on this street are watered at night, so I expect that one is too."'
+responses:
+  - id: r1
+    text: 'A guarantee (deductive)'
+  - id: r2
+    text: 'Probability (inductive)'
+answer:
+  p1: r1
+  p2: r2
+  p3: r1
+  p4: r2
+scoring: partial
+reuse_responses: true
+hint: 'Look for "must", "only" and "every" as against "probably", "most" and "I expect".'
+explanation: |-
+  The first and third use rules meant to have no exceptions and draw a conclusion that "must" hold. The second and fourth signal likelihood outright. (The third can still fail if someone broke the rule. Then its premise is false, which is a matter of soundness.)
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  "Of the 300 phones returned last month, 290 had a faulty charger port. This phone was returned last month. So its charger port is probably faulty." Which added fact would **weaken** the argument most while leaving both premises true?
+options:
+  - id: a
+    text: 'Another store also had many faulty ports.'
+    feedback: 'If anything it helps a little.'
+  - id: b
+    text: 'This phone was returned with a note saying "wrong colour, never opened".'
+    feedback: 'Right.'
+  - id: c
+    text: 'The 300 phones were all counted carefully.'
+    feedback: 'This supports a premise.'
+  - id: d
+    text: 'Only 280 of them had a faulty port.'
+    feedback: 'This contradicts a premise. You were asked to leave the premises true.'
+answer: b
+hint: 'Find something special about *this* phone.'
+explanation: |-
+  The premises give about a 97% rate ($290/300$) for returned phones. The note places this phone in a very different group, unopened returns, where a faulty port wouldn't be the reason. The premises stay true and the support vanishes.
+```
+
+```mcf-question
+id: p3
+type: true_false
+prompt: 'True or false: if you add a new premise to a **valid** argument, the result can be invalid.'
+answer: false
+hint: 'The original premises are still there.'
+explanation: |-
+  False. If the original premises can't all be true with the conclusion false, then the larger set can't either, because any case that makes the whole larger set true makes the original set true. This is where deductive support differs from inductive support.
+```
+
+```mcf-question
+id: p4
+type: ordering
+prompt: 'Order these premises from the one giving the **strongest** support to the one giving the **weakest** support for "The next train will be late".'
+items:
+  - id: a
+    text: 'About three-quarters of the trains on this line are late.'
+  - id: b
+    text: 'Every one of the last 200 trains on this line was late, and nothing has changed today.'
+  - id: c
+    text: 'The one train I took on this line last year was late.'
+  - id: d
+    text: 'My brother''s flight was late yesterday.'
+answer: [b, a, c, d]
+scoring: partial
+hint: 'Think about how many cases there are, and how much they are like this one.'
+explanation: |-
+  200 out of 200 with the same conditions makes lateness very probable. Three-quarters makes it more likely than not. One train a year ago is relevant but barely informative. A flight has almost no bearing on a train.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  A doctor says, "In patients like you this pain is nearly always muscular, so it is probably muscular." Tests later show a rare fracture. What should we say about the doctor's argument?
+options:
+  - id: a
+    text: 'It was weak, because the conclusion was false.'
+    feedback: 'Strength is judged by what the premises made likely, not by how things turned out.'
+  - id: b
+    text: 'It was strong, so the tests must be wrong.'
+    feedback: 'Strong support for something doesn''t outrank a clear test.'
+  - id: c
+    text: 'It was valid but unsound.'
+    feedback: 'It didn''t guarantee the conclusion, so it wasn''t valid.'
+  - id: d
+    text: 'It may well have been strong; strong arguments can have false conclusions.'
+    feedback: 'Right.'
+answer: d
+hint: 'What does "probably" allow?'
+explanation: |-
+  If the pain is nearly always muscular in such patients, the premise makes the conclusion likely, and "nearly always" leaves room for this patient. The reasonable response is to update on the test, not to call the first inference foolish. (If the doctor had ignored a sign of fracture, that would be a failure of total evidence.)
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: |-
+  "Of 50 students who emailed me about the new schedule, 46 dislike it. So most students dislike it." Which facts, if true, would **strengthen** the argument? Choose all that apply.
+options:
+  - id: a
+    text: 'The 50 were chosen at random from the class list and asked by email to reply, and all did.'
+  - id: b
+    text: 'The 46 wrote very long emails.'
+  - id: c
+    text: 'A separate poll by the student paper found a similar result.'
+  - id: d
+    text: 'The emails came in after I wrote, "Email me if you have a complaint."'
+answer: [a, c]
+scoring: partial
+hint: 'How did these 50 come to be counted?'
+explanation: |-
+  Random choice with full response removes the worry that only annoyed students wrote, and an independent poll adds evidence. Asking for complaints makes it certain that complainers are over-represented, which weakens the argument badly. Long emails show how strongly those 46 feel, not how many others agree.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: strength-cogency-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which statement about a **cogent** argument is correct?'
+options:
+  - id: a
+    text: 'It has at least one false premise.'
+    feedback: 'A cogent argument has true premises.'
+  - id: b
+    text: 'Its conclusion is probably true but could be false.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Its conclusion must be true.'
+    feedback: 'That is so for sound arguments.'
+  - id: d
+    text: 'It is always valid too.'
+    feedback: 'Its support may fall short of a guarantee.'
+answer: b
+hint: 'Compare the word that goes with "strong".'
+explanation: 'Cogent arguments are strong with true premises and nothing important left out. Strong support makes a conclusion probable, not certain.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  "Nine of the ten people in the waiting room had a cough. So nine-tenths of the town has a cough." The waiting room is in a chest clinic. How should the argument be judged?
+options:
+  - id: a
+    text: 'Cogent, because the count was accurate.'
+    feedback: 'True premises aren''t enough.'
+  - id: b
+    text: 'Strong, because nine out of ten is a high proportion.'
+    feedback: 'A high proportion of the wrong group tells you little about the town.'
+  - id: c
+    text: 'Invalid, and for that reason alone to be rejected.'
+    feedback: 'It is invalid, but so is every inductive argument, good or bad.'
+  - id: d
+    text: 'Weak, and it leaves out the fact that matters most: where the sample came from.'
+    feedback: 'Right.'
+answer: d
+hint: 'Who goes to a chest clinic?'
+explanation: |-
+  People at a chest clinic have coughs far more often than the town as a whole, so the group isn't a fair stand-in for the town. Leaving out that fact breaks the requirement of total evidence. "Invalid" is true but no use as a criticism here.
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'Which claims are true? Choose all that apply.'
+options:
+  - id: a
+    text: 'Every invalid argument is a bad argument.'
+  - id: b
+    text: 'Strength comes in degrees; validity does not.'
+  - id: c
+    text: 'New information can turn a strong argument into a weak one without making any premise false.'
+  - id: d
+    text: 'If a strong argument has a false conclusion, it must have had a false premise.'
+answer: [b, c]
+scoring: partial
+hint: 'Think of the 4000 bolts and of Huw.'
+explanation: |-
+  The first two are the central contrasts of this lesson. The third fails because strong inductive arguments are invalid and can be excellent. The fourth is true of *valid* arguments but not of strong ones: "probably" allows for exceptions.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  A town engineer argues: "No bridge of this design has failed in 60 years of use at 200 sites. So this one won't fail this year." The same record is offered for a garden footbridge and for a crowded highway bridge. What should differ between the two cases?
+options:
+  - id: a
+    text: 'Whether the premise is true.'
+    feedback: 'It is the same premise.'
+  - id: b
+    text: 'Whether the argument is valid.'
+    feedback: 'It is invalid in both cases.'
+  - id: c
+    text: 'How strongly the record supports the conclusion.'
+    feedback: 'The record is the same, and so is the support it gives, so long as both bridges resemble the 200.'
+  - id: d
+    text: 'How strong the support needs to be before we rely on the conclusion.'
+    feedback: 'Right.'
+answer: d
+hint: 'Separate the evidence from what we do with it.'
+explanation: |-
+  Evidence supports a conclusion to some degree whatever we care about. How much support is *enough* depends on the cost of being wrong. That cost is far higher for the highway bridge, so more checking is reasonable there.
+```
+
+:::mcf-end

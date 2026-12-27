@@ -1,0 +1,332 @@
+---
+id: arm-kinematics
+title: 'Robot arms: forward and inverse kinematics'
+description: 'Tip position from joint angles, joint angles from tip position, reach, the Jacobian and singularities.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+completion:
+  all:
+  - activity: arm-kinematics-notes
+    requirement: viewed
+  - activity: arm-kinematics-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: arm-kinematics-notes
+title: Angles to positions and back
+:::
+
+# Robot arms: forward and inverse kinematics
+
+A robot controls its joints, but you care about its hand. **Forward kinematics** computes the hand's position from the joint angles: easy, always one answer. **Inverse kinematics** finds the angles for a wanted position: harder, with two answers, one, or none.
+
+## The two-link planar arm
+
+The upper arm has the length $L_1$ and the forearm $L_2$. $\theta_1$ is the shoulder angle from the $x$ axis. $\theta_2$ is the elbow angle, measured **relative to the upper arm**.
+
+![Two-link arm from the origin. The first link of length L1 rises at angle theta 1; the second link of length L2 turns by a further angle theta 2. The elbow-down alternative that reaches the same tip is drawn dashed.](asset:fig-arm)
+
+The forearm points in the direction $\theta_1+\theta_2$, so
+$$x=L_1\cos\theta_1+L_2\cos(\theta_1+\theta_2),\qquad y=L_1\sin\theta_1+L_2\sin(\theta_1+\theta_2).$$
+
+```matlab
+function [x, y] = fk2(L, q)
+%FK2  Tip of a two-link arm. L = [L1 L2] in m, q = [q1 q2] in rad.
+x = L(1)*cos(q(1)) + L(2)*cos(q(1)+q(2));
+y = L(1)*sin(q(1)) + L(2)*sin(q(1)+q(2));
+end
+
+[x, y] = fk2([0.4 0.3], [30 45]*pi/180);
+fprintf('(%.4f, %.4f) m\n', x, y)
+```
+```text
+(0.4241, 0.4898) m
+```
+
+## Inverse kinematics with the cosine rule
+
+Let $r^2=x^2+y^2$. Squaring and adding the two equations eliminates $\theta_1$:
+$$r^2=L_1^2+L_2^2+2L_1L_2\cos\theta_2\quad\Rightarrow\quad\cos\theta_2=\frac{r^2-L_1^2-L_2^2}{2L_1L_2}.$$
+Then
+$$\theta_2=\pm\cos^{-1}(\dots),\qquad \theta_1=\operatorname{atan2}(y,x)-\operatorname{atan2}(L_2\sin\theta_2,\ L_1+L_2\cos\theta_2).$$
+
+- If $|\cos\theta_2|>1$, there is **no solution**: the point is out of reach. The arm reaches $|L_1-L_2|\le r\le L_1+L_2$.
+- Otherwise the two signs give the two elbow positions ("elbow up" and "elbow down").
+- At the limits of reach, both coincide.
+
+Use `atan2`, never `atan(y/x)`: otherwise all targets with $x<0$ are wrong.
+
+```matlab
+function q = ik2(L, x, y, elbow)
+%IK2  Joint angles (rad) of a two-link arm; elbow is +1 or -1.
+c2 = (x^2 + y^2 - L(1)^2 - L(2)^2)/(2*L(1)*L(2));
+if abs(c2) > 1
+    error('ik2: target (%.3f, %.3f) is out of reach', x, y)
+end
+q2 = elbow*acos(c2);
+q1 = atan2(y, x) - atan2(L(2)*sin(q2), L(1) + L(2)*cos(q2));
+q = [q1 q2];
+end
+```
+
+## Worked example 1: solve and verify
+
+*State.* $L_1=0.4$ m, $L_2=0.3$ m. Find both joint solutions for the target (0.2, 0.5) m.
+
+*Plan.* Call `ik2` with both signs. Verify with forward kinematics, an *inverse check*.
+
+*Solve.*
+
+```matlab
+L = [0.4 0.3];
+for e = [1 -1]
+    q = ik2(L, 0.2, 0.5, e);
+    [x, y] = fk2(L, q);
+    fprintf('elbow %+d: q = (%6.2f, %6.2f) deg -> (%.3f, %.3f)\n', e, q*180/pi, x, y)
+end
+```
+```text
+elbow +1: q = ( 34.88,  80.41) deg -> (0.200, 0.500)
+elbow -1: q = (101.52, -80.41) deg -> (0.200, 0.500)
+```
+
+*Check.* Both return to the target. By hand: $\cos\theta_2=\frac{0.29-0.16-0.09}{0.24}=0.1667$, so $\theta_2=80.4^\circ$. The two solutions lie symmetrically on either side of the line to the target, whose direction is $\operatorname{atan2}(0.5,0.2)=68.2^\circ$: the mean of 34.9 and 101.5.
+
+## How joint speeds become hand speeds: the Jacobian
+
+Differentiate the forward kinematics with respect to time. With $s_1=\sin\theta_1$, $s_{12}=\sin(\theta_1+\theta_2)$ and so on:
+$$\begin{bmatrix}\dot x\\\dot y\end{bmatrix}=\underbrace{\begin{bmatrix}-L_1s_1-L_2s_{12}&-L_2s_{12}\\L_1c_1+L_2c_{12}&L_2c_{12}\end{bmatrix}}_{J}\begin{bmatrix}\dot\theta_1\\\dot\theta_2\end{bmatrix}.$$
+Given a wanted hand velocity, the joint speeds are `qd = J\v`, a 2×2 linear system.
+
+The determinant is $\det J=L_1L_2\sin\theta_2$. It is zero when the arm is straight ($\theta_2=0$) or folded: a **singularity**. The hand can't move further outward, and near this position `J\v` demands enormous joint speeds. That is conditioning again: `cond(J)` measures how close you are.
+
+## Arms without a formula
+
+For arms with many joints there may be no closed formula. Then solve $\mathbf f(\mathbf q)=\mathbf p_{target}$ with Newton's method for systems:
+$$\mathbf q\leftarrow\mathbf q+J(\mathbf q)^{-1}\left(\mathbf p_{target}-\mathbf f(\mathbf q)\right).$$
+It is the formula you know, with a matrix in place of the derivative.
+
+## Worked example 2: numerical inverse kinematics
+
+*State.* Solve worked example 1 with Newton's method, starting at $\mathbf q=(0.5,\,1.0)$ rad.
+
+*Plan.* Loop: position error, Jacobian, backslash, update; stop when the error is below $10^{-10}$ m.
+
+*Solve.*
+
+```matlab
+L = [0.4 0.3];  target = [0.2; 0.5];
+q = [0.5; 1.0];
+for n = 1:20
+    [x, y] = fk2(L, q);
+    e = target - [x; y];
+    if norm(e) < 1e-10, break, end
+    s1 = sin(q(1)); c1 = cos(q(1)); s12 = sin(q(1)+q(2)); c12 = cos(q(1)+q(2));
+    J = [-L(1)*s1-L(2)*s12, -L(2)*s12; L(1)*c1+L(2)*c12, L(2)*c12];
+    q = q + J\e;
+end
+fprintf('q = (%.2f, %.2f) deg after %d updates\n', q*180/pi, n-1)
+```
+```text
+q = (34.88, 80.41) deg after 5 updates
+```
+
+*Check.* It is the elbow +1 solution of the formula. The starting point decided which one was found, as always with Newton. From $\mathbf q=(1.5,-1)$ it finds the other.
+
+## Common mistakes and how to spot them
+
+- **$\theta_2$ measured from the $x$ axis.** Some books do. Then $\theta_2$ stands alone in the forearm terms. Test: $\theta_1=90°,\theta_2=0$ must give $(0,\,L_1+L_2)$.
+- **`acos` of a number slightly above 1** at full reach, because of rounding: a complex result. Clip with `min(max(c2,-1),1)` after the reach test.
+- **Checking only one solution.** The elbow may hit an obstacle; compare both.
+- **Ignoring joint limits.** A mathematical solution may be mechanically impossible.
+
+## Recap
+
+$x=L_1c_1+L_2c_{12}$, $y=L_1s_1+L_2s_{12}$. $\cos\theta_2=\frac{r^2-L_1^2-L_2^2}{2L_1L_2}$, two signs. Reach from $|L_1-L_2|$ to $L_1+L_2$. $\mathbf v=J\dot{\mathbf q}$, singular when $\sin\theta_2=0$. Always verify with forward kinematics.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: arm-kinematics-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: ar-fk
+type: numeric
+prompt: '$L_1=1.0$ m, $L_2=0.5$ m, $\theta_1=90^\circ$, $\theta_2=-90^\circ$. What is $x$ at the tip?'
+answer: 0.5
+unit: m
+tolerance:
+  absolute: 0.0005
+hint: 'The forearm points in the direction $\theta_1+\theta_2$.'
+explanation: '$x=1.0\cos90°+0.5\cos0°=0.5$ m, $y=1.0$ m: upper arm vertical, forearm horizontal.'
+```
+
+```mcf-question
+id: ar-elbow
+type: numeric
+prompt: '$L_1=L_2=0.5$ m and the target is (0.5, 0.5). What is the size of the elbow angle $|\theta_2|$ in degrees?'
+answer: 90
+unit: deg
+tolerance:
+  absolute: 0.05
+hint: '$\cos\theta_2=\frac{r^2-L_1^2-L_2^2}{2L_1L_2}$.'
+explanation: '$\frac{0.5-0.25-0.25}{0.5}=0$, so $90°$. The arm forms two sides of a square.'
+```
+
+```mcf-question
+id: ar-reach
+type: multiple_select
+prompt: 'An arm has $L_1=0.7$ m and $L_2=0.4$ m. Which targets can it reach? Select all that apply.'
+options:
+- id: a
+  text: '(−0.5, 0) m'
+  feedback: '$r=0.5$ m.'
+- id: b
+  text: '(0.1, 0.2) m'
+  feedback: '$r=0.22$ m, less than 0.3 m.'
+- id: c
+  text: '(0.9, 0.7) m'
+  feedback: '$r=1.14$ m, more than 1.1 m.'
+- id: d
+  text: '(0.8, 0.6) m'
+  feedback: '$r=1.0$ m.'
+answer: [a, d]
+scoring: partial
+hint: '$0.3\le r\le1.1$.'
+explanation: 'The arm reaches a ring. Its hole has the radius $|0.7-0.4|=0.3$ m.'
+```
+
+```mcf-question
+id: ar-jac
+type: numeric
+prompt: '$L_1=0.4$, $L_2=0.3$ m, $\theta_1=0$, $\theta_2=90^\circ$. The shoulder turns at 2 rad/s and the elbow is locked. What is the hand''s $\dot y$?'
+answer: 0.8
+unit: m/s
+tolerance:
+  absolute: 0.0005
+hint: 'First column of $J$, second row: $L_1c_1+L_2c_{12}$.'
+explanation: '$0.4\cdot1+0.3\cdot0=0.4$, times 2 is $0.8$ m/s. Check: the hand is at $(0.4,0.3)$, and rotating about the origin gives $\dot y=\omega x$.'
+```
+
+```mcf-question
+id: ar-singular
+type: multiple_choice
+prompt: 'Near which position does `J\v` give extremely large joint speeds?'
+options:
+- id: a
+  text: When the elbow is at 90°
+  feedback: There the determinant is largest.
+- id: b
+  text: When the shoulder angle is 0
+  feedback: '$\theta_1$ doesn''t appear in the determinant.'
+- id: c
+  text: When the arm is almost straight
+  feedback: 'Correct: $\sin\theta_2\to0$ and $\det J\to0$.'
+- id: d
+  text: When the hand is at rest
+  feedback: Then all joint speeds are 0.
+answer: c
+hint: '$\det J=L_1L_2\sin\theta_2$.'
+explanation: 'A straight arm can''t move the hand further out at any joint speed. Close to it, small outward motions need large angles.'
+```
+
+```mcf-question
+id: ar-ik-code
+type: ordering
+prompt: Order the lines that compute one inverse-kinematics solution and test it.
+items:
+- id: a
+  text: '`if abs(c2) > 1, error(''out of reach''), end`'
+- id: b
+  text: '`q2 = acos(c2);`'
+- id: c
+  text: '`q1 = atan2(y,x) - atan2(L2*sin(q2), L1+L2*cos(q2));`'
+- id: d
+  text: '`c2 = (x^2 + y^2 - L1^2 - L2^2)/(2*L1*L2);`'
+- id: e
+  text: '`err = hypot(L1*cos(q1)+L2*cos(q1+q2)-x, L1*sin(q1)+L2*sin(q1+q2)-y);`'
+answer: [d, a, b, c, e]
+scoring: partial
+hint: 'The elbow comes first, because $\theta_1$ depends on it.'
+explanation: 'The reach test must stand before `acos`. The last line is the check by forward kinematics.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: arm-kinematics-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: ar-fk2
+type: numeric
+prompt: '$L_1=0.6$ m, $L_2=0.4$ m, $\theta_1=20^\circ$, $\theta_2=35^\circ$. What is $y$ at the tip? Give 3 significant figures.'
+answer: 0.533
+unit: m
+tolerance:
+  relative: 0.004
+hint: '$0.6\sin20°+0.4\sin55°$.'
+explanation: '$0.2052+0.3277=0.533$ m. Using $\sin35°$ for the forearm gives 0.435, the usual mistake.'
+```
+
+```mcf-question
+id: ar-ik-q1
+type: numeric
+prompt: '$L_1=L_2=1$ m and the target is (0, 1.2) m. What is $\theta_1$ in degrees for the solution with $\theta_2>0$? Give 3 significant figures.'
+answer: 36.9
+unit: deg
+tolerance:
+  absolute: 0.1
+hint: 'The target direction is 90°; half of the elbow angle is subtracted, because the links are equal.'
+explanation: '$\cos\theta_2=\frac{1.44-2}{2}=-0.28$, $\theta_2=106.26°$. $\theta_1=90°-53.13°=36.9°$.'
+```
+
+```mcf-question
+id: ar-atan
+type: multiple_choice
+prompt: 'A target is at (−0.3, 0.4). `atan(y/x)` gives −53.1°. What is the right direction, and why does `atan` fail?'
+options:
+- id: a
+  text: '126.9°, because `atan` can''t tell $(-0.3,0.4)$ from $(0.3,-0.4)$'
+  feedback: 'Correct: the quotient is the same.'
+- id: b
+  text: −53.1° is right
+  feedback: That points to the lower right.
+- id: c
+  text: '233.1°, because $x$ is negative'
+  feedback: That is the third quadrant.
+- id: d
+  text: '53.1°, because the sign must be ignored'
+  feedback: That is the first quadrant.
+answer: a
+hint: Sketch the point.
+explanation: 'The point lies in the second quadrant: $180°-53.1°=126.9°$, and `atan2(0.4,-0.3)` returns exactly this.'
+```
+
+```mcf-question
+id: ar-qd
+type: numeric
+prompt: 'At some position $J=\begin{bmatrix}-0.5&-0.3\\0.4&0\end{bmatrix}$ m. The hand must move with $\mathbf v=(0,\ 0.2)$ m/s. What is $\dot\theta_2$ in rad/s? Give 3 significant figures.'
+answer: -0.833
+unit: rad/s
+tolerance:
+  relative: 0.005
+hint: 'The second row gives $\dot\theta_1$ directly.'
+explanation: '$0.4\dot\theta_1=0.2$ gives $\dot\theta_1=0.5$. Then $-0.25-0.3\dot\theta_2=0$ gives $\dot\theta_2=-0.833$ rad/s.'
+```
+
+:::mcf-end

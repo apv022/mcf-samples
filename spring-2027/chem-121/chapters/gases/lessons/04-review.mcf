@@ -1,0 +1,278 @@
+---
+id: gases-review
+title: "\"Chapter review: gases\""
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: notes
+id: gases-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+Before each problem decide which of three questions it asks: *a state* ($PV = nRT$), *a change* (ratios), or *a count* (stoichiometry through $n$). Then check that every temperature is in kelvins.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: gases-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: |-
+  What is the density of nitrogen at 80.0 °C and 1.029 bar, in g/L?
+answer: 0.982
+unit: "g/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\rho = PM/RT$.
+explanation: |-
+  $\rho = (1.029)(28.014)/[(0.08314)(353.15)] = 0.982$ g/L.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  The vapour of a volatile liquid fills a 151.2 mL flask at 99.5 °C and 100.6 kPa. The vapour has mass 0.3638 g. Find the molar mass in g/mol.
+answer: 74.1
+unit: "g/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  $M = mRT/(PV)$.
+explanation: |-
+  $M = (0.3638)(8.314)(372.65)/[(100.6)(0.1512)] = 74.1$ g/mol, which fits butanol or diethyl ether, $\text{C}_4\text{H}_{10}\text{O}$.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  How many litres of oxygen at 25 °C and 0.985 bar are produced by decomposing 110.0 g of $\text{KClO}_3$? $2\text{KClO}_3\rightarrow2\text{KCl}+3\text{O}_2$, $M(\text{KClO}_3) = 122.55$ g/mol.
+answer: 33.9
+unit: "L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Three O₂ for two $\text{KClO}_3$.
+explanation: |-
+  $n(\text{O}_2) = \tfrac32(110.0/122.55) = 1.346$ mol. $V = (1.346)(0.08314)(298.15)/0.985 = 33.9$ L.
+```
+
+```mcf-question
+id: r4
+type: multiple_choice
+prompt: |-
+  A gas in a rigid container is heated from 200 K to 400 K. Which quantity doubles?
+options:
+  - id: a
+    text: |-
+      The average kinetic energy of the molecules
+    feedback: |-
+      $\tfrac32RT$ doubles.
+  - id: b
+    text: |-
+      The density
+    feedback: |-
+      Mass and volume are fixed.
+  - id: c
+    text: |-
+      The number of molecules
+    feedback: |-
+      The container is closed.
+  - id: d
+    text: |-
+      The root-mean-square speed
+    feedback: |-
+      It rises by $\sqrt2$.
+answer: a
+hint: |-
+  Which quantity is proportional to $T$?
+explanation: |-
+  $\bar E_k\propto T$ and $P\propto T$ double. The speed grows only by 1.41.
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: |-
+  A mixture of 1.40 g of N₂ and 0.400 g of He is in a 7.50 L flask at 20 °C. What is the partial pressure of N₂ in bar?
+answer: 0.162
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  Helium does not matter for the partial pressure of N₂.
+explanation: |-
+  $n(\text{N}_2) = 1.40/28.014 = 0.04997$ mol. $P = (0.04997)(0.08314)(293.15)/7.50 = 0.162$ bar.
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: |-
+  Aluminium reacts with excess acid: $2\text{Al}+6\text{H}^+\rightarrow2\text{Al}^{3+}+3\text{H}_2$. 355 mL of hydrogen is collected over water at 25 °C with a total pressure of 101.9 kPa. What mass of aluminium reacted, in g?
+answer: 0.254
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Subtract 3.17 kPa, then use the ratio 2 : 3.
+explanation: |-
+  $n(\text{H}_2) = (98.73)(0.355)/[(8.314)(298.15)] = 0.01414$ mol. Al: $\tfrac23$ of that, $9.426\times10^{-3}$ mol. Mass: $0.254$ g.
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: |-
+  Equal masses of O₂ and CH₄ are in one container. The partial pressure of CH₄ is
+options:
+  - id: a
+    text: |-
+      four times that of O₂
+    feedback: |-
+      The ratio of molar masses is 2, not 4.
+  - id: b
+    text: |-
+      half that of O₂
+    feedback: |-
+      The lighter gas has more molecules.
+  - id: c
+    text: |-
+      twice that of O₂
+    feedback: |-
+      It has twice as many moles, since 32.0/16.0 = 2.
+  - id: d
+    text: |-
+      the same as that of O₂
+    feedback: |-
+      Equal mass is not equal moles.
+answer: c
+hint: |-
+  Partial pressure goes with moles.
+explanation: |-
+  $n = m/M$, so at equal mass $n$ is inversely proportional to $M$: $32.0/16.0 = 2.0$.
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: |-
+  A rigid vessel at 400 K contains 1.00 bar of NO and 1.40 bar of O₂. They react completely, $2\text{NO}+\text{O}_2\rightarrow2\text{NO}_2$. What is the total pressure at 400 K afterwards, in bar?
+answer: 1.90
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  At fixed $V$ and $T$ you can use pressures like moles.
+explanation: |-
+  NO: $1.00/2 = 0.50$, O₂: 1.40. NO limits. Left: O₂ 0.90 bar, NO₂ 1.00 bar. Total 1.90 bar.
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: |-
+  Uranium enrichment used $^{235}\text{UF}_6$ and $^{238}\text{UF}_6$. If $^{235}\text{UF}_6$ has $M = 349.0$ g/mol and effuses 1.0043 times as fast as $^{238}\text{UF}_6$, what is the molar mass of $^{238}\text{UF}_6$ in g/mol?
+answer: 352
+unit: "g/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Square the ratio of rates.
+explanation: |-
+  $M = 349.0\times1.0043^2 = 349.0\times1.00862 = 352.0$ g/mol. The effect is so small that thousands of stages were needed.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  Which gas has the largest van der Waals constant $a$?
+options:
+  - id: a
+    text: |-
+      He
+    feedback: |-
+      Very weak attraction.
+  - id: b
+    text: |-
+      $\text{NH}_3$
+    feedback: |-
+      Polar, with hydrogen bonds, so the attraction is strongest here.
+  - id: c
+    text: |-
+      H₂
+    feedback: |-
+      Small and nonpolar.
+  - id: d
+    text: |-
+      Ne
+    feedback: |-
+      A small noble-gas atom.
+answer: b
+hint: |-
+  $a$ measures attraction.
+explanation: |-
+  Ammonia's molecules attract one another much more strongly than the small nonpolar species do. Its high boiling point (−33 °C) shows the same.
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: |-
+  1.500 g of a mixture of $\text{CaCO}_3$ and sand is treated with excess acid. The CO₂ fills 295 mL at 24 °C and 99.6 kPa (dry). What is the mass percent of $\text{CaCO}_3$ ($M = 100.09$ g/mol)?
+answer: 79.4
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  One CO₂ for each $\text{CaCO}_3$.
+explanation: |-
+  $n = (99.6)(0.295)/[(8.314)(297.15)] = 0.01189$ mol. Mass: 1.190 g. $1.190/1.500 = 79.4\%$.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: |-
+  A balloon filled at 25 °C and 1.00 bar rises to a height where it is −50 °C and 0.200 bar. The bag stretches freely. Its volume becomes about
+options:
+  - id: a
+    text: |-
+      3.7 times as large
+    feedback: |-
+      $5.00\times223.15/298.15$.
+  - id: b
+    text: |-
+      6.7 times as large
+    feedback: |-
+      The temperature ratio was inverted.
+  - id: c
+    text: |-
+      0.75 times as large
+    feedback: |-
+      The pressure was ignored.
+  - id: d
+    text: |-
+      5.0 times as large
+    feedback: |-
+      The temperature was ignored.
+answer: a
+hint: |-
+  Use both ratios, in kelvins.
+explanation: |-
+  $V_2/V_1 = (1.00/0.200)(223.15/298.15) = 5.00\times0.748 = 3.74$. The low pressure wins over the cold.
+```
+
+:::mcf-end

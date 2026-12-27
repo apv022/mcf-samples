@@ -1,0 +1,119 @@
+---
+id: welcome
+title: "What MATH 232 covers and how to use this course"
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: welcome-notes
+title: "Scope and plan"
+:::
+
+# One idea, many uses
+
+Linear algebra studies one kind of question: given quantities that combine by adding and scaling, what can you reach, and in how many ways? A circuit, a traffic grid, a curve fitted to noisy data and the long-run behaviour of a population all reduce to that question. The course gives you a small set of tools (row reduction, determinants, bases, eigenvectors, projections) and the judgement to pick the right one.
+
+You will do three kinds of work, and the practice here mixes them on purpose:
+
+1. **Computation**: row reduce this, find these eigenvectors.
+2. **Geometry**: say what a matrix does to the plane, or how far a point is from a subspace.
+3. **Reasoning**: prove a short statement, or break a false one with a counterexample.
+
+## What this course covers and how we know
+
+**Confirmed by the SFU calendar (Spring 2027 entry for MATH 232).** The calendar lists linear equations, matrices and determinants; an introduction to vector spaces, linear transformations and bases; complex numbers; eigenvalues, eigenvectors and diagonalization; and inner products, orthogonality and least squares, with weight on applications that use matrix and vector calculations. It is a 3-unit course, and students with credit for MATH 240 can't take it for further credit.
+
+**Inferred from older public material.** First-day handouts from past offerings (2011 and 2017) name the textbook *Contemporary Linear Algebra* by Anton and Busby, and say that most of its first four chapters and parts of chapters 5 to 8 are covered. They describe two midterms and a final, with no calculators or notes. That was those years. Your own outline decides this term's textbook, exams, weights and rules.
+
+| Topic here | Status |
+|---|---|
+| Linear systems, matrices, determinants | Confirmed (calendar) |
+| Subspaces, bases, dimension, linear transformations | Confirmed (calendar) |
+| Complex numbers, eigenvalues, diagonalization | Confirmed (calendar) |
+| Projections, orthogonality, least squares | Confirmed (calendar) |
+| Vectors, dot and cross products, lines and planes | Inferred: standard opening for the subject |
+| LU factorization, Cramer's rule, change of basis | Inferred: usual in this course and textbook family |
+| Markov chains, discrete dynamical systems, linear ODE systems | Inferred: usual applications; coverage varies |
+| Gram-Schmidt and QR, spectral theorem | Inferred: usual, depth varies |
+| Quadratic forms, singular value decomposition | Inferred: may be brief or omitted |
+
+When your outline arrives, compare it with this table. If a topic in the lower half isn't on it, do that lesson last.
+
+## How each lesson works
+
+- **Notes** develop the idea and work examples in full. Keep paper beside you, cover each solution, and try it before you read it.
+- **Practice** has hints and complete solutions. Get things wrong here.
+- **Check** is a short set at a 70% pass mark. Treat it as a closed-book quiz.
+- Each chapter ends with a **mixed review** that doesn't tell you which method to use. That is the skill exams test.
+
+Near the end you'll find two midterm-style tests, two final-style tests, a mixed problem bank, three longer projects, and a reference chapter with formulas and a "which method" guide.
+
+**Entering answers.** Fractions go in as decimals (enter $\tfrac{7}{3}$ as 2.33) unless a question says otherwise. The questions can't take a whole matrix, so they ask for chosen entries, a sum of entries, or a choice between matrices. On paper, always find the whole matrix.
+
+## Hand work and software
+
+Do the course by hand first. Almost every number has been chosen so that you don't need a calculator. Then check yourself with software, which is how the subject is used in engineering. The lessons show short snippets in Python (NumPy) and MATLAB. Here is the pair you will use most:
+
+```python
+import numpy as np
+A = np.array([[2, 1], [1, 3]], dtype=float)
+b = np.array([5, 10], dtype=float)
+print(np.linalg.solve(A, b))   # [1. 3.]
+```
+
+```matlab
+A = [2 1; 1 3];
+b = [5; 10];
+A \ b          % ans = [1; 3]
+```
+
+## A working order for the term
+
+If your lectures follow a different order, use the chapters as a menu, but respect these links: row reduction comes before everything; bases come before eigenvectors make sense; the dot product comes before projections and least squares.
+
+1. Vectors, then linear systems.
+2. Matrices and determinants.
+3. Vector spaces, then linear transformations.
+4. Eigenvalues.
+5. Orthogonality and least squares, then symmetric matrices.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: welcome-practice
+title: "A first look at linear thinking"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  A smoothie bar mixes juice A (3 g sugar per 100 mL) and juice B (9 g sugar per 100 mL) to make 600 mL containing 36 g of sugar. How many millilitres of juice A does it use?
+answer: 300
+unit: mL
+tolerance: 0.5
+hint: "Let $a$ and $b$ be the amounts in units of 100 mL. One equation counts volume and one counts sugar."
+explanation: |-
+  In units of 100 mL: $a+b=6$ and $3a+9b=36$. The second divides to $a+3b=12$. Subtract the first: $2b=6$, so $b=3$ and $a=3$, which is 300 mL. Check: $3\cdot3+9\cdot3=36$ g.
+```
+
+```mcf-question
+id: p2
+type: multiple_select
+prompt: "Which of these equations are linear in the unknowns $x,y,z$?"
+options:
+  - {id: a, text: '$2x-\sqrt{3}\,y+z=7$', feedback: 'Linear: only the coefficients are unusual.'}
+  - {id: b, text: '$xy+z=1$', feedback: 'The product $xy$ multiplies two unknowns, so this is not linear.'}
+  - {id: c, text: '$x=5y-(\sin 1)z$', feedback: 'Linear: $\sin 1$ is a fixed number.'}
+  - {id: d, text: '$x+2\sqrt{y}=3$', feedback: 'The unknown is under a root, so this is not linear.'}
+answer: [a, c]
+scoring: partial
+hint: "Each unknown may only be multiplied by a constant and added."
+explanation: |-
+  A linear equation has the form $a_1x+a_2y+a_3z=b$ with constant $a_i,b$. In (a) and (c) the odd-looking numbers $\sqrt3$ and $\sin 1$ are constants, so both are linear. (b) has a product of unknowns and (d) a square root of an unknown.
+```
+
+:::mcf-end

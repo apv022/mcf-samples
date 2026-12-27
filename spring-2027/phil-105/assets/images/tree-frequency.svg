@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" width="480" height="290" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Natural frequency tree</title>
+<rect width="480" height="290" fill="#ffffff"/>
+<rect x="150" y="8" width="180" height="40" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="34" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >1000 parts</text>
+<line x1="200" y1="48" x2="125.858" y2="82.8904" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="115.0,88.0 128.4,88.3 123.3,77.5" fill="#1a1a1a"/>
+<line x1="280" y1="48" x2="354.142" y2="82.8904" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="365.0,88.0 356.7,77.5 351.6,88.3" fill="#1a1a1a"/>
+<rect x="20" y="90" width="190" height="40" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="115" y="116" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >20 cracked</text>
+<rect x="270" y="90" width="190" height="40" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="365" y="116" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >980 fine</text>
+<rect x="11" y="178" width="98" height="60" rx="8" fill="#f6dcd8" stroke="#1a1a1a" stroke-width="2" /><text x="60" y="202" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >18</text>
+<text x="60" y="225" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >alarm</text>
+<rect x="121" y="178" width="98" height="60" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="170" y="202" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >2</text>
+<text x="170" y="225" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >no alarm</text>
+<rect x="261" y="178" width="98" height="60" rx="8" fill="#f6dcd8" stroke="#1a1a1a" stroke-width="2" /><text x="310" y="202" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >49</text>
+<text x="310" y="225" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >alarm</text>
+<rect x="371" y="178" width="98" height="60" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="420" y="202" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >931</text>
+<text x="420" y="225" font-size="18" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >no alarm</text>
+<line x1="95" y1="130" x2="71.5552" y2="165.949" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="65.0,176.0 76.6,169.2 66.5,162.7" fill="#1a1a1a"/>
+<line x1="135" y1="130" x2="158.445" y2="165.949" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="165.0,176.0 163.5,162.7 153.4,169.2" fill="#1a1a1a"/>
+<line x1="345" y1="130" x2="321.555" y2="165.949" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="315.0,176.0 326.6,169.2 316.5,162.7" fill="#1a1a1a"/>
+<line x1="385" y1="130" x2="408.445" y2="165.949" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="415.0,176.0 413.5,162.7 403.4,169.2" fill="#1a1a1a"/>
+<text x="240" y="274" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Alarms: 18 + 49 = 67. Cracked among them: 18.</text>
+</svg>

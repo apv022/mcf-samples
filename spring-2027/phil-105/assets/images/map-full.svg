@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 414" width="480" height="414" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>A map with every feature</title>
+<rect width="480" height="414" fill="#ffffff"/>
+<rect x="15" y="12" width="220" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="125" y="36" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(1) Night buses are</text>
+<text x="125" y="57" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >often full.</text>
+<rect x="245" y="12" width="220" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="355" y="36" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(2) Full buses leave</text>
+<text x="355" y="57" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >riders behind.</text>
+<rect x="15" y="140" width="270" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="150" y="164" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(3) Riders are being left</text>
+<text x="150" y="185" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >behind at night.</text>
+<rect x="310" y="140" width="160" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="390" y="164" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(4) Taxis cost</text>
+<text x="390" y="185" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >too much.</text>
+<rect x="60" y="268" width="360" height="41" rx="8" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="292" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(5) The city should add night buses.</text>
+<rect x="330" y="342" width="146" height="62" rx="8" fill="#fff" stroke="#a62b1f" stroke-width="2" stroke-dasharray="6 5"/><text x="403" y="366" font-size="16" text-anchor="middle" font-weight="normal" fill="#a62b1f" >Objection: there</text>
+<text x="403" y="387" font-size="16" text-anchor="middle" font-weight="normal" fill="#a62b1f" >are no drivers.</text>
+<line x1="30" y1="84" x2="450" y2="84" stroke="#1a1a1a" stroke-width="2.2" />
+<line x1="150" y1="84" x2="150" y2="126" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="150.0,138.0 156.0,126.0 144.0,126.0" fill="#1a1a1a"/>
+<line x1="150" y1="202" x2="192.612" y2="256.544" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="200.0,266.0 197.3,252.8 187.9,260.2" fill="#1a1a1a"/>
+<line x1="385" y1="202" x2="309.586" y2="258.782" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="300.0,266.0 313.2,263.6 306.0,254.0" fill="#1a1a1a"/>
+<line x1="360" y1="342" x2="338.773" y2="322.188" stroke="#a62b1f" stroke-width="2.4" stroke-dasharray="6 5"/><polygon points="330.0,314.0 334.7,326.6 342.9,317.8" fill="#a62b1f"/>
+</svg>

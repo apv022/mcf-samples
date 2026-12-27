@@ -1,0 +1,296 @@
+---
+id: investigation-molar-mass
+title: "\"Investigation 3: molar mass of a volatile liquid\""
+estimated_duration: PT75M
+learning_outcomes:
+  - id: vapour-density
+    statement: "Determine a molar mass from vapour data and trace errors through the calculation."
+---
+
+:::mcf-activity
+type: notes
+id: investigation-molar-mass-notes
+title: "Pre-lab and data"
+:::
+
+# Investigation 3: weighing a vapour
+
+**The data in this lesson are synthetic.** They are for analysis only.
+
+## Question
+
+Can you identify a liquid with only a flask, a hot water bath, a balance, a thermometer and a barometer?
+
+## Principle
+
+A few millilitres of the liquid are put into a flask that is closed with foil with a pinhole. In boiling water all the liquid evaporates, the vapour drives out the air, and the excess escapes. At that moment the flask is full of vapour at the temperature of the bath and at atmospheric pressure. On cooling, the vapour condenses. Its mass is the mass of the vapour that filled the flask:
+
+$$
+M = \frac{mRT}{PV}
+$$
+
+Notice what you do *not* need: the amount of liquid put in at first. It only has to be enough.
+
+## Hazards to look up before such a session
+
+Volatile organic liquids are usually **flammable**: hot-plate instead of flame, fume hood, small quantities. A closed flask must never be heated. The pinhole is a safety device. Hot glass looks like cold glass.
+
+## Data (synthetic)
+
+**Table 1.** Same flask in all runs. Volume, found by filling it to the brim with water: 152.4 mL. Barometer: 100.9 kPa.
+
+| Run | $m$(empty flask + foil) / g | $m$(flask + foil + condensate) / g | bath $t$ / °C |
+|---|---|---|---|
+| 1 | 78.4163 | 78.7037 | 99.2 |
+| 2 | 78.4160 | 78.7071 | 99.4 |
+| 3 | 78.4165 | 78.7058 | 99.3 |
+
+## Worked analysis of run 1
+
+$m = 78.7037-78.4163 = 0.2874$ g, $T = 372.35$ K, $V = 0.1524$ L.
+
+$$
+M = \frac{(0.2874)(8.314)(372.35)}{(100.9)(0.1524)} = 57.9\ \text{g/mol}
+$$
+
+## Where the uncertainty comes from
+
+| Quantity | Uncertainty | Relative |
+|---|---|---|
+| $m$ | ±0.0003 g in 0.29 g | 0.1% |
+| $T$ | ±0.5 K in 372 K | 0.13% |
+| $P$ | ±0.1 kPa | 0.1% |
+| $V$ | ±0.5 mL | 0.3% |
+
+Together about 0.4%, or 0.2 g/mol. But the runs scatter by almost 1.5%. So the scatter does not come from the instruments. It comes from the *procedure*: a drop of water left under the foil, a flask not completely filled with vapour, a little liquid not evaporated. **Comparing the calculated uncertainty with the observed scatter** is one of the most useful checks in laboratory work.
+
+## Systematic errors
+
+- **Water on the outside or under the foil:** $m$ too large, $M$ too large.
+- **Flask removed before all liquid had evaporated:** $m$ too large.
+- **Vapour not at the temperature of the bath, but cooler:** the flask contains *more* vapour than you calculate for the bath temperature: $M$ too large.
+- **Real-gas behaviour:** near its boiling point a vapour is denser than ideal: $M$ too large by 1 to 3%.
+- **Air displaced after cooling:** some vapour remains uncondensed and displaces a little air during the weighing: $m$ too small, $M$ too small.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: investigation-molar-mass-practice
+title: "Data analysis, step by step"
+evaluation: automatic
+:::
+
+```mcf-question
+id: s1
+type: numeric
+prompt: |-
+  Calculate $M$ in g/mol from run 2 (0.2911 g, 99.4 °C, 100.9 kPa, 152.4 mL).
+answer: 58.6
+unit: "g/mol"
+tolerance:
+  relative: 0.005
+hint: |-
+  kPa and litres go with $R = 8.314$.
+explanation: |-
+  $M = (0.2911)(8.314)(372.55)/[(100.9)(0.1524)] = 58.6$ g/mol.
+```
+
+```mcf-question
+id: s2
+type: numeric
+prompt: |-
+  The three runs give 57.86, 58.64 and 58.26 g/mol. What is the mean, in g/mol, to three significant figures?
+answer: 58.3
+unit: "g/mol"
+tolerance:
+  relative: 0.004
+hint: |-
+  Add and divide by three.
+explanation: |-
+  $174.76/3 = 58.25 \approx 58.3$ g/mol.
+```
+
+```mcf-question
+id: s3
+type: numeric
+prompt: |-
+  Find the half-width of the 95% confidence interval of this mean, in g/mol ($t = 4.303$), to two significant figures.
+answer: 0.97
+unit: "g/mol"
+tolerance:
+  relative: 0.03
+hint: |-
+  $s$ is about 0.39 g/mol.
+explanation: |-
+  $s = 0.390$ g/mol. $4.303\times0.390/\sqrt3 = 0.97$ g/mol. The result is $58.3\pm1.0$ g/mol.
+```
+
+```mcf-question
+id: s4
+type: multiple_choice
+prompt: |-
+  The liquid is one of the following. Which one fits $58.3\pm1.0$ g/mol?
+options:
+  - id: a
+    text: |-
+      acetone, $\text{C}_3\text{H}_6\text{O}$, 58.08 g/mol
+    feedback: |-
+      Inside the interval, and it boils at 56 °C, so it evaporates completely in boiling water.
+  - id: b
+    text: |-
+      ethanol, $\text{C}_2\text{H}_6\text{O}$, 46.07 g/mol
+    feedback: |-
+      Far outside.
+  - id: c
+    text: |-
+      propan-2-ol, $\text{C}_3\text{H}_8\text{O}$, 60.10 g/mol
+    feedback: |-
+      Outside 57.3 to 59.3.
+  - id: d
+    text: |-
+      hexane, $\text{C}_6\text{H}_{14}$, 86.18 g/mol
+    feedback: |-
+      Far outside.
+answer: a
+hint: |-
+  Compare with the interval from 57.3 to 59.3.
+explanation: |-
+  Only 58.08 g/mol lies inside. A second property, such as the boiling point, should confirm it: a molar mass alone does not identify a substance.
+```
+
+```mcf-question
+id: s5
+type: multiple_choice
+prompt: |-
+  A student uses the *room* temperature of 22 °C in the formula instead of the temperature of the bath. The calculated $M$ is then
+options:
+  - id: a
+    text: |-
+      too small by about 78%
+    feedback: |-
+      Celsius was used for the ratio.
+  - id: b
+    text: |-
+      too large by about 26%
+    feedback: |-
+      The factor was inverted.
+  - id: c
+    text: |-
+      too small by about 21%
+    feedback: |-
+      $295/372 = 0.79$.
+  - id: d
+    text: |-
+      unchanged
+    feedback: |-
+      $T$ is a factor in the formula.
+answer: c
+hint: |-
+  $M\propto T$.
+explanation: |-
+  At the moment that counts, when the flask is full of vapour, the vapour has the temperature of the bath.
+```
+
+```mcf-question
+id: s6
+type: multiple_choice
+prompt: |-
+  Why does it not matter exactly how much liquid is put in at the beginning?
+options:
+  - id: a
+    text: |-
+      Because the mass of the liquid is weighed at the beginning
+    feedback: |-
+      It is not weighed.
+  - id: b
+    text: |-
+      Because the liquid does not evaporate
+    feedback: |-
+      All of it must evaporate.
+  - id: c
+    text: |-
+      The excess leaves through the pinhole, and what remains is fixed by $P$, $V$ and $T$
+    feedback: |-
+      As long as there was enough to drive out all the air.
+  - id: d
+    text: |-
+      Because $M$ does not depend on mass
+    feedback: |-
+      $m$ is in the formula, but it is the mass of the vapour that stayed.
+answer: c
+hint: |-
+  What is in the flask at the moment when it is taken out of the bath?
+explanation: |-
+  $n = PV/RT$. With *too little* liquid, air would remain, and $m$ would be too small.
+```
+
+```mcf-question
+id: s7
+type: numeric
+prompt: |-
+  The volume of the flask was measured as 152.4 mL, but the vapour in fact fills only 151.9 mL because of the foil. By what percentage is $M$ affected? Give the size to one significant figure.
+answer: 0.3
+unit: "%"
+tolerance:
+  relative: 0.05
+hint: |-
+  $M\propto1/V$.
+explanation: |-
+  $0.5/152 = 0.33\% \approx 0.3\%$. $V$ too large makes $M$ slightly too *small*. That is negligible against the scatter of 1.7%.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: investigation-molar-mass-practice-2
+title: "Error detective"
+evaluation: automatic
+:::
+
+```mcf-question
+id: e1
+type: matching
+prompt: |-
+  Match each slip with its effect on the calculated molar mass.
+premises:
+  - id: p1
+    text: |-
+      A drop of water is trapped under the foil at the second weighing
+  - id: p2
+    text: |-
+      Twice as much liquid is put in as the instructions say, and all of it evaporates
+  - id: p3
+    text: |-
+      Not enough liquid, so some air stays in the flask
+  - id: p4
+    text: |-
+      The flask is assumed to hold 125 mL because of its label
+responses:
+  - id: r1
+    text: |-
+      Too high, because the mass is too large
+  - id: r2
+    text: |-
+      No effect, because the excess escapes
+  - id: r3
+    text: |-
+      Too high, because the volume is too small
+  - id: r4
+    text: |-
+      Too low, because air weighs less than this vapour
+answer:
+  p1: r1
+  p2: r2
+  p3: r4
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: |-
+  $M = mRT/(PV)$: which letter is wrong and in which direction?
+explanation: |-
+  Mass in the numerator: too large → $M$ too large. Volume in the denominator: too small → $M$ too large. Air (29 g/mol) in place of vapour (58 g/mol) makes $m$ too small. Extra liquid leaves through the pinhole.
+```
+
+:::mcf-end

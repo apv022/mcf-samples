@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 312" width="490" height="312" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Validity and truth together give soundness</title>
+<rect width="490" height="312" fill="#ffffff"/>
+<text x="240" y="24" font-size="17" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Is the argument valid?</text>
+<text x="164" y="58" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Valid</text>
+<text x="380" y="58" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >Invalid</text>
+<rect x="64" y="72" width="200" height="110" rx="0" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" />
+<text x="164" y="106" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >SOUND</text>
+<text x="164" y="134" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >The conclusion</text>
+<text x="164" y="155" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >must be true.</text>
+<rect x="280" y="72" width="200" height="110" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2" />
+<text x="380" y="106" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >UNSOUND</text>
+<text x="380" y="134" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >The conclusion</text>
+<text x="380" y="155" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >may be true or false.</text>
+<rect x="64" y="192" width="200" height="110" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2" />
+<text x="164" y="226" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >UNSOUND</text>
+<text x="164" y="254" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >The conclusion</text>
+<text x="164" y="275" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >may be true or false.</text>
+<rect x="280" y="192" width="200" height="110" rx="0" fill="#fff" stroke="#1a1a1a" stroke-width="2" />
+<text x="380" y="226" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >UNSOUND</text>
+<text x="380" y="254" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >The conclusion</text>
+<text x="380" y="275" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >may be true or false.</text>
+<text x="0" y="0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" transform="translate(46 127) rotate(-90)">Premises all true</text>
+<text x="0" y="0" font-size="15" text-anchor="middle" font-weight="normal" fill="#1a1a1a" transform="translate(46 247) rotate(-90)">A premise is false</text>
+</svg>

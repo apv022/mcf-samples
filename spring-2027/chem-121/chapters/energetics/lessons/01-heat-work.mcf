@@ -1,0 +1,336 @@
+---
+id: heat-work-enthalpy
+title: "Energy, heat, work and enthalpy"
+estimated_duration: PT65M
+learning_outcomes:
+  - id: first-law
+    statement: "Apply the first law with correct signs for heat and work."
+  - id: enthalpy
+    statement: "Use thermochemical equations to scale and reverse enthalpy changes."
+completion:
+  all:
+    - activity: heat-work-enthalpy-notes
+      requirement: viewed
+    - activity: heat-work-enthalpy-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: heat-work-enthalpy-notes
+title: "Where the energy goes"
+:::
+
+# Where the energy goes
+
+A hand warmer gets hot without a flame. A chemical cold pack freezes your fingers without a refrigerator. In both, bonds or ion arrangements change and energy moves between the chemicals and your hand. Thermochemistry keeps the accounts.
+
+## System, surroundings and sign
+
+The **system** is the part we study, usually the reacting chemicals. Everything else is the **surroundings**, including the water in which they react. Signs are always written *from the system's point of view*:
+
+- energy entering the system is positive
+- energy leaving it is negative.
+
+The **internal energy** $U$ is all the kinetic and potential energy of the particles. It can change in two ways, as **heat** $q$ (transfer because of a temperature difference) and as **work** $w$ (transfer by an organised push):
+
+$$
+\Delta U = q+w\qquad\text{(first law of thermodynamics)}
+$$
+
+$U$ is a **state function**: it depends only on the present state, not on the history. $q$ and $w$ are not. Climbing a hill by the road or by the cliff gives the same change of altitude but different walking distances.
+
+## Expansion work
+
+A gas that expands against a constant external pressure pushes the surroundings back and loses energy:
+
+$$
+w = -P_\text{ext}\,\Delta V
+$$
+
+Units: 1 L bar = 100 J (1 L atm = 101.3 J). In a rigid container $\Delta V = 0$, so $w = 0$ and $\Delta U = q_V$.
+
+## Enthalpy
+
+Most chemistry happens in open flasks at constant pressure. Part of the energy change then goes into pushing the atmosphere. To avoid calculating this each time, define the **enthalpy**
+
+$$
+H = U+PV
+$$
+
+At constant pressure, with only expansion work,
+
+$$
+\Delta H = \Delta U+P\Delta V = (q_P-P\Delta V)+P\Delta V = q_P
+$$
+
+**The enthalpy change is the heat at constant pressure.** That is why it is the number in all the tables. $\Delta H<0$: **exothermic**, heat goes to the surroundings, which get warmer. $\Delta H>0$: **endothermic**.
+
+For reactions that involve ideal gases, $\Delta H = \Delta U+\Delta n_\text{gas}RT$, with $\Delta n_\text{gas}$ = moles of gaseous products minus reactants. The difference is usually a few kJ/mol out of hundreds.
+
+## Thermochemical equations
+
+$$
+\text{CH}_4(g)+2\text{O}_2(g)\rightarrow\text{CO}_2(g)+2\text{H}_2\text{O}(l)\qquad\Delta H = -890.5\ \text{kJ}
+$$
+
+Read this as: when the reaction takes place *once as written, in moles*, 890.5 kJ is released. Three rules follow because $H$ is a state function that is proportional to amount:
+
+1. Multiply the equation by a factor and $\Delta H$ is multiplied too.
+2. Reverse the equation and the sign of $\Delta H$ changes.
+3. The states matter. With $\text{H}_2\text{O}(g)$ as product, only 802.5 kJ is released, since 88 kJ stays in the vapour.
+
+## Heat capacity
+
+To warm a mass $m$ by $\Delta T$ takes
+
+$$
+q = mc\,\Delta T
+$$
+
+where $c$ is the **specific heat capacity**. For water it is 4.184 J g⁻¹ K⁻¹, unusually large, and for metals below 1. The **heat capacity** $C = mc$ describes an entire object. The **molar heat capacity** is $C_m = Mc$. $\Delta T$ is $T_\text{final}-T_\text{initial}$, and it has the same value in K and °C.
+
+## Worked example 1: heat and work together
+
+*A gas absorbs 1.20 kJ of heat and expands from 2.00 L to 8.50 L against a constant 1.05 bar. Find $\Delta U$.*
+
+$$
+w = -(1.05\ \text{bar})(6.50\ \text{L})\times\frac{100\ \text{J}}{1\ \text{L bar}} = -683\ \text{J}
+$$
+
+$$
+\Delta U = q+w = 1200-683 = +517\ \text{J}
+$$
+
+**Check.** The gas received 1200 J and spent 683 J on pushing. It keeps the rest.
+
+## Worked example 2: heat from a fuel
+
+*How much methane must burn to heat 1.50 L of water from 15.0 °C to 100.0 °C if 40.0% of the heat reaches the water? The product water is liquid.*
+
+**Heat needed:** $q = (1500\ \text{g})(4.184)(85.0) = 5.335\times10^5$ J $= 533.5$ kJ.
+
+**Heat released by the flame:** $533.5/0.400 = 1334$ kJ.
+
+**Moles:** $1334/890.5 = 1.498$ mol. **Mass:** $1.498\times16.043 = 24.0$ g.
+
+**Check.** At 100% it would be 9.6 g. A poor pot on a camping stove uses much more, so the direction is right.
+
+## Common mistakes
+
+- Reporting $\Delta H$ positive because the surroundings became warm. Warm surroundings mean an exothermic reaction, with negative $\Delta H$.
+- Leaving L bar in a sum with joules.
+- Forgetting that $\Delta H$ belongs to the equation *as written*: $-890.5$ kJ is per mole of CH₄, but only per *two* moles of O₂.
+- Using 273 in $\Delta T$.
+
+## Recap
+
+$\Delta U = q+w$, $w = -P\Delta V$, $\Delta H = q_P$. $q = mc\Delta T$. Scale and reverse equations together with their $\Delta H$, and check the states.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: heat-work-enthalpy-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  A system releases 520 J of heat while 180 J of work is done on it. Find $\Delta U$ in J, with its sign.
+answer: -340
+unit: "J"
+tolerance:
+  relative: 0.01
+hint: |-
+  Released heat is negative, work done *on* the system is positive.
+explanation: |-
+  $\Delta U = -520+180 = -340$ J.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  A gas expands from 1.50 L to 4.00 L against a constant pressure of 1.01 bar. Find $w$ in J, with its sign.
+answer: -253
+unit: "J"
+tolerance:
+  relative: 0.01
+hint: |-
+  1 L bar = 100 J.
+explanation: |-
+  $w = -(1.01)(2.50)(100) = -253$ J. Expansion costs the gas energy, so the sign is negative.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  Burning one mole of ethyne, $\text{C}_2\text{H}_2+\tfrac52\text{O}_2\rightarrow2\text{CO}_2+\text{H}_2\text{O}(l)$, has $\Delta H = -1300$ kJ. What is $\Delta H$, in kJ, for $\text{CO}_2+\tfrac12\text{H}_2\text{O}(l)\rightarrow\tfrac12\text{C}_2\text{H}_2+\tfrac54\text{O}_2$?
+answer: 650
+unit: "kJ"
+tolerance:
+  relative: 0.005
+hint: |-
+  The new equation is the old one reversed and halved.
+explanation: |-
+  Reversing changes the sign, halving halves the value: $+1300/2 = +650$ kJ.
+```
+
+```mcf-question
+id: a4
+type: numeric
+prompt: |-
+  How much heat, in kJ, is needed to warm 250.0 g of water from 22.4 °C to 40.0 °C?
+answer: 18.4
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  $q = mc\Delta T$.
+explanation: |-
+  $q = (250.0)(4.184)(17.6) = 1.841\times10^4$ J $= 18.4$ kJ.
+```
+
+```mcf-question
+id: a5
+type: numeric
+prompt: |-
+  $\Delta H = -890.5$ kJ for burning one mole of CH₄ to liquid water. How much heat, in kJ, is released when 0.500 g of CH₄ burns?
+answer: 27.8
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Moles times 890.5.
+explanation: |-
+  $0.500/16.043 = 0.03117$ mol. $\times890.5 = 27.8$ kJ.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  Ammonium nitrate dissolves in water in a foam cup, and the solution becomes cold. For the dissolving process
+options:
+  - id: a
+    text: |-
+      $\Delta H<0$, because the temperature falls
+    feedback: |-
+      The sign follows the system (the salt), not the thermometer.
+  - id: b
+    text: |-
+      $\Delta H>0$, because the process takes heat from the water
+    feedback: |-
+      Endothermic.
+  - id: c
+    text: |-
+      the sign depends on how much salt is used
+    feedback: |-
+      The size does, the sign does not.
+  - id: d
+    text: |-
+      $\Delta H = 0$, because no flame is needed
+    feedback: |-
+      Heat is transferred.
+answer: b
+hint: |-
+  Is the system gaining or losing energy?
+explanation: |-
+  The water is the surroundings. It loses energy, which the dissolving salt gains.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: heat-work-enthalpy-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  Given $2\text{SO}_2+\text{O}_2\rightarrow2\text{SO}_3$, $\Delta H = -197.8$ kJ. How much is $\Delta H$, in kJ when 5.00 mol of $\text{SO}_3$ *decomposes* to $\text{SO}_2$ and O₂?
+answer: 495
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Reverse the equation, then scale.
+explanation: |-
+  Reversed: $+197.8$ kJ for 2 mol of $\text{SO}_3$. For 5.00 mol: $2.50\times197.8 = +494.5$, about 495 kJ.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  A 75.0 g piece of metal needs 1.010 kJ to warm by 30.0 K. Find its specific heat capacity in J g⁻¹ K⁻¹.
+answer: 0.449
+unit: "J/(g K)"
+tolerance:
+  relative: 0.01
+hint: |-
+  Solve $q = mc\Delta T$ for $c$.
+explanation: |-
+  $c = 1010/[(75.0)(30.0)] = 0.449$ J g⁻¹ K⁻¹, the value for iron.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  For which reaction at constant temperature is $\Delta H$ almost exactly equal to $\Delta U$?
+options:
+  - id: a
+    text: |-
+      $\text{H}_2(g)+\text{Cl}_2(g)\rightarrow2\text{HCl}(g)$
+    feedback: |-
+      $\Delta n_\text{gas} = 0$.
+  - id: b
+    text: |-
+      $\text{N}_2(g)+3\text{H}_2(g)\rightarrow2\text{NH}_3(g)$
+    feedback: |-
+      $\Delta n_\text{gas} = -2$.
+  - id: c
+    text: |-
+      $2\text{H}_2(g)+\text{O}_2(g)\rightarrow2\text{H}_2\text{O}(l)$
+    feedback: |-
+      $\Delta n_\text{gas} = -3$.
+  - id: d
+    text: |-
+      $\text{CaCO}_3(s)\rightarrow\text{CaO}(s)+\text{CO}_2(g)$
+    feedback: |-
+      $\Delta n_\text{gas} = +1$.
+answer: a
+hint: |-
+  $\Delta H = \Delta U+\Delta n_\text{gas}RT$.
+explanation: |-
+  Two moles of gas become two moles of gas, so no net expansion work is done.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  At 298.15 K, burning one mole of CH₄ to CO₂ and liquid water has $\Delta H = -890.5$ kJ. Calculate $\Delta U$ in kJ to four significant figures.
+answer: -885.5
+unit: "kJ"
+tolerance:
+  relative: 0.001
+hint: |-
+  $\Delta n_\text{gas} = 1-3 = -2$.
+explanation: |-
+  $\Delta U = \Delta H-\Delta n_\text{gas}RT = -890.5-(-2)(0.008314)(298.15) = -890.5+4.96 = -885.5$ kJ. The atmosphere does work on the shrinking system, so more heat is released than $\lvert\Delta U\rvert$.
+```
+
+:::mcf-end

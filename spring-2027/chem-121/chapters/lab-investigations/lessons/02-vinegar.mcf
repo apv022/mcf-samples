@@ -1,0 +1,307 @@
+---
+id: investigation-vinegar
+title: "\"Investigation 1: acetic acid in vinegar by titration\""
+estimated_duration: PT120M
+learning_outcomes:
+  - id: titration-analysis
+    statement: "Analyse a two-stage titration from raw readings to a reported mass percent."
+rubrics:
+  - id: titration-report
+    title: "Titration report"
+    criteria:
+      - id: data
+        description: "Data tables are complete: both buret readings, masses, units, uncertainties and the rejected run."
+        levels:
+          - {id: full, description: "Complete, correct decimal places, rejected run shown with a reason.", points: 4}
+          - {id: good, description: "Small omissions, such as one missing unit.", points: 3}
+          - {id: partial, description: "Only differences given, or several units missing.", points: 1}
+          - {id: none, description: "No usable tables.", points: 0}
+      - id: calculation
+        description: "The calculation runs from KHP to percent by mass with one worked sample."
+        levels:
+          - {id: full, description: "Every step correct with units, dilution included, sensible rounding.", points: 6}
+          - {id: good, description: "Correct method with one arithmetic or rounding slip.", points: 4}
+          - {id: partial, description: "A step is missing, for example the dilution.", points: 2}
+          - {id: none, description: "No correct chain.", points: 0}
+      - id: uncertainty
+        description: "The uncertainty is calculated and its largest source is named."
+        levels:
+          - {id: full, description: "Confidence interval or propagation done correctly and interpreted.", points: 4}
+          - {id: partial, description: "Standard deviation only, or no interpretation.", points: 2}
+          - {id: none, description: "No uncertainty.", points: 0}
+      - id: discussion
+        description: "The discussion compares with the label and tests explanations by size and direction."
+        levels:
+          - {id: full, description: "Quantitative comparison and at least two systematic errors with direction and estimated size.", points: 4}
+          - {id: partial, description: "Errors named with direction but no size.", points: 2}
+          - {id: none, description: "Only general remarks.", points: 0}
+      - id: form
+        description: "Structure, language and references are appropriate."
+        levels:
+          - {id: full, description: "All sections present, readable, sources named.", points: 2}
+          - {id: partial, description: "A section is missing or out of place.", points: 1}
+          - {id: none, description: "Not organised as a report.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: investigation-vinegar-notes
+title: "Pre-lab and data"
+:::
+
+# Investigation 1: acetic acid in vinegar
+
+**The data in this lesson are synthetic.** They were made up for practice, with realistic scatter. Do the analysis here on paper. The experiment itself belongs in a supervised laboratory with your lab manual.
+
+## Question
+
+The label of a white vinegar says "5% acetic acid (w/v and w/w not stated)". What is the true mass percent?
+
+## Principle
+
+NaOH solution is standardised against KHP ($M = 204.22$ g/mol, one acidic H). It is then used to titrate diluted vinegar:
+
+$$
+\text{CH}_3\text{COOH}+\text{OH}^-\rightarrow\text{CH}_3\text{COO}^-+\text{H}_2\text{O}
+$$
+
+Phenolphthalein is suitable, since at the equivalence point the solution contains acetate and is slightly basic.
+
+## Hazards to look up before such a session
+
+| Substance | Main hazard | Precaution |
+|---|---|---|
+| NaOH, 0.1 mol/L | irritating, dangerous for the eyes | eyewear, rinse splashes at once |
+| Phenolphthalein in ethanol | flammable solvent, suspected long-term hazard as a solid | no flames, gloves, a few drops only |
+| KHP, vinegar | low | normal laboratory care |
+
+## Pre-lab thinking
+
+Before you look at the data, estimate: a 5% vinegar contains about 50 g of acid per litre, or about 0.83 mol/L. A 25 mL aliquot titrated directly with 0.10 mol/L NaOH would need over 200 mL, four burets full. Therefore dilute: 10.00 mL to 100.0 mL. Then an aliquot of 25.00 mL needs about 21 mL.
+
+## Data (synthetic)
+
+**Table 1.** Standardisation of NaOH.
+
+| Run | $m$(KHP) / g | initial / mL | final / mL |
+|---|---|---|---|
+| 1 | 0.5012 | 0.15 | 24.35 |
+| 2 | 0.5087 | 0.40 | 24.92 |
+| 3 | 0.4963 | 1.03 | 25.00 |
+
+**Table 2.** Vinegar, 10.00 mL diluted to 100.0 mL, aliquots of 25.00 mL.
+
+| Run | initial / mL | final / mL | Remark |
+|---|---|---|---|
+| trial | 0.20 | 22.50 | dark pink, end point passed |
+| 1 | 0.35 | 21.35 | faint pink for 30 s |
+| 2 | 21.35 | 42.30 | faint pink |
+| 3 | 1.10 | 22.15 | faint pink |
+
+Balance ±0.0002 g, buret ±0.02 mL per reading, 10 and 25 mL pipets ±0.02 and ±0.03 mL. Density of the vinegar 1.006 g/mL, $M(\text{CH}_3\text{COOH}) = 60.052$ g/mol.
+
+## How to proceed
+
+1. Volumes by subtraction. Keep two decimals.
+2. $c(\text{NaOH})$ for each run, then mean and standard deviation.
+3. Mean volume for the vinegar *without* the trial. Give a reason.
+4. Concentration in the diluted solution, then in the vinegar, then g/L, then percent by mass.
+5. 95% interval from the three runs ($t = 4.303$).
+6. Compare with the label.
+
+The practice questions follow the same steps, so you can check each stage before you write the report.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: investigation-vinegar-practice
+title: "Data analysis, step by step"
+evaluation: automatic
+:::
+
+```mcf-question
+id: s1
+type: numeric
+prompt: |-
+  From run 1 of Table 1 (0.5012 g of KHP; 0.15 → 24.35 mL), calculate $c(\text{NaOH})$ in mol/L, to four significant figures.
+answer: 0.1014
+unit: "mol/L"
+tolerance:
+  relative: 0.002
+hint: |-
+  $n(\text{NaOH}) = n(\text{KHP})$.
+explanation: |-
+  $V = 24.20$ mL. $n = 0.5012/204.22 = 2.4542\times10^{-3}$ mol. $c = 2.4542\times10^{-3}/0.02420 = 0.1014$ mol/L.
+```
+
+```mcf-question
+id: s2
+type: numeric
+prompt: |-
+  Find the mean $c(\text{NaOH})$ of all three runs, in mol/L, to five significant figures.
+answer: 0.10146
+unit: "mol/L"
+tolerance:
+  relative: 0.0006
+hint: |-
+  Volumes 24.20, 24.52 and 23.97 mL.
+explanation: |-
+  0.10141, 0.10159 and 0.10139 mol/L. Mean 0.10146 mol/L. The relative scatter is about 0.1%, as expected from the buret.
+```
+
+```mcf-question
+id: s3
+type: numeric
+prompt: |-
+  What mean volume of NaOH (in mL, two decimals) should be used for the vinegar aliquots?
+answer: 21.00
+unit: "mL"
+tolerance:
+  absolute: 0.005
+hint: |-
+  One of the four runs has a known fault.
+explanation: |-
+  Runs 1 to 3: 21.00, 20.95, 21.05 mL. Mean 21.00 mL. The trial (22.30 mL) is left out because its end point was passed. It appears in the report with this reason.
+```
+
+```mcf-question
+id: s4
+type: numeric
+prompt: |-
+  Calculate the concentration of acetic acid in the *undiluted* vinegar, in mol/L. Use $c(\text{NaOH}) = 0.10146$ mol/L.
+answer: 0.852
+unit: "mol/L"
+tolerance:
+  relative: 0.004
+hint: |-
+  Aliquot first, then multiply by 100.0/10.00.
+explanation: |-
+  $c = (0.10146)(21.00)/25.00 = 0.08523$ mol/L in the diluted solution, times 10.00: 0.852 mol/L.
+```
+
+```mcf-question
+id: s5
+type: numeric
+prompt: |-
+  Convert this to percent by mass, with density 1.006 g/mL and $M = 60.052$ g/mol.
+answer: 5.09
+unit: "%"
+tolerance:
+  relative: 0.005
+hint: |-
+  One litre of vinegar has a mass of 1006 g.
+explanation: |-
+  $0.8523\times60.052 = 51.18$ g per litre. $51.18/1006 = 5.09\%$.
+```
+
+```mcf-question
+id: s6
+type: numeric
+prompt: |-
+  The three volumes 21.00, 20.95 and 21.05 mL have $s = 0.050$ mL. Find the half-width of the 95% confidence interval of the mean, as a percentage of 21.00 mL, to two significant figures.
+answer: 0.59
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  $ts/\sqrt N$, then divide by the mean.
+explanation: |-
+  $4.303\times0.050/\sqrt3 = 0.124$ mL. $0.124/21.00 = 0.59\%$. For the result this means $5.09\pm0.03$%.
+```
+
+```mcf-question
+id: s7
+type: multiple_choice
+prompt: |-
+  The label says 5%. What is the best conclusion from $5.09\pm0.03$%?
+options:
+  - id: a
+    text: |-
+      The result agrees with exactly 5.00%
+    feedback: |-
+      The interval is 5.06 to 5.12.
+  - id: b
+    text: |-
+      The result differs from exactly 5.00% by more than its random uncertainty, but it agrees with a label rounded to one figure
+    feedback: |-
+      "5%" covers 4.5 to 5.5.
+  - id: c
+    text: |-
+      The vinegar is mislabelled
+    feedback: |-
+      "5%" has a single significant figure.
+  - id: d
+    text: |-
+      The experiment failed because it does not give 5.00%
+    feedback: |-
+      No reference says 5.00.
+answer: b
+hint: |-
+  How precisely is the label's number stated?
+explanation: |-
+  Always compare two *intervals*. The label's is far wider than yours.
+```
+
+```mcf-question
+id: s8
+type: multiple_choice
+prompt: |-
+  The 10.00 mL pipet had been rinsed with water but not with vinegar. How would the result change?
+options:
+  - id: a
+    text: |-
+      It would be too high
+    feedback: |-
+      Less acid is delivered.
+  - id: b
+    text: |-
+      No change, since the vinegar is diluted anyway
+    feedback: |-
+      The dilution is calculated with 10.00 mL of *undiluted* vinegar.
+  - id: c
+    text: |-
+      It would be too low
+    feedback: |-
+      The remaining water dilutes the vinegar in the pipet.
+  - id: d
+    text: |-
+      The scatter between runs 1 to 3 would increase
+    feedback: |-
+      All three aliquots come from the same flask.
+answer: c
+hint: |-
+  How many moles of acid enter the volumetric flask?
+explanation: |-
+  Less acid enters, so all three titrations are too low by the same amount. This is a systematic error that replicates of the last step cannot reveal.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: investigation-vinegar-assignment
+title: "Lab report: acetic acid in vinegar"
+evaluation: manual
+rubric: titration-report
+submission:
+  modes: [text, file]
+:::
+
+Write a complete report on the synthetic data of Investigation 1. Length: 2 to 4 pages with tables.
+
+**Include**
+
+1. Title, purpose (one or two sentences) and theory with both reaction equations.
+2. A short procedure in your own words: write what the data tables imply was done, in the past tense. Do not copy a manual.
+3. Tables 1 and 2 with calculated volumes added.
+4. One fully written sample calculation from run 1 of each table, then a table of results for the other runs.
+5. The mass percent with a 95% confidence interval, and a sentence that names the largest source of uncertainty. (Compare the scatter of the volumes with the pipets: 0.02/10.00 and 0.03/25.00.)
+6. Discussion in four steps: comparison with the label, random error, two systematic errors with direction *and* estimated size, one improvement.
+7. A conclusion that answers the purpose in one sentence.
+
+State clearly in the report that the data are synthetic.
+
+**Before you hand it in,** check your result by a second route: from grams of KHP equivalent to 1 mL of NaOH, or with a spreadsheet. The mass percent must agree with your value from the practice questions.
+
+:::mcf-end

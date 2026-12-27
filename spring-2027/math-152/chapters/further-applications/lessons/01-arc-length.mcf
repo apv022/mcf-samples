@@ -1,0 +1,210 @@
+---
+id: arc-length
+title: "Arc length"
+description: "Measure a curve by adding tiny hypotenuses."
+estimated_duration: PT50M
+learning_outcomes:
+  - id: arc-setup
+    statement: "Set up arc length integrals in dx or dy, evaluate the special cases that simplify, and approximate the rest."
+completion:
+  all:
+    - activity: arc-notes
+      requirement: viewed
+    - activity: arc-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: arc-notes
+title: "A curve is made of tiny straight pieces"
+:::
+
+## How long is a hanging cable?
+
+You can measure a straight line with a ruler. For a curve, zoom in: a small enough piece looks straight. If it covers a horizontal step $dx$ and a vertical step $dy$, Pythagoras gives its length
+$$ds=\sqrt{(dx)^2+(dy)^2}=\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx .$$
+
+![A curve with one small piece magnified. The piece is the hypotenuse of a right triangle with legs dx and dy and is labelled ds.](asset:arc-element)
+
+Add the pieces. If $f'$ is continuous on $[a,b]$, the length of $y=f(x)$ from $x=a$ to $x=b$ is
+$$L=\int_a^b\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx .$$
+If the curve is given as $x=g(y)$ for $c\le y\le d$, take out $dy$ instead: $L=\int_c^d\sqrt{1+\bigl(g'(y)\bigr)^2}\,dy$.
+
+**Why this is rigorous.** On the $i$-th subinterval, the Mean Value Theorem gives $\Delta y_i=f'(x_i^*)\Delta x$ for some $x_i^*$. So the length of the polygon is *exactly* the Riemann sum $\sum\sqrt{1+f'(x_i^*)^2}\,\Delta x$, whose limit is the integral.
+
+## Worked example 1: a friendly curve
+
+**Problem.** Find the length of $y=\frac23x^{3/2}$ for $0\le x\le3$.
+
+**Solve.** $y'=x^{1/2}$, so $1+(y')^2=1+x$ and
+$$L=\int_0^3\sqrt{1+x}\,dx=\frac23(1+x)^{3/2}\Big|_0^3=\frac23(8-1)=\frac{14}3\approx4.67 .$$
+
+**Check.** The straight line from $(0,0)$ to $(3,2\sqrt3)$ has length $\sqrt{9+12}=4.58$. A curve must be a little longer ✓. This lower bound works for every arc length problem.
+
+## Worked example 2: the hidden perfect square
+
+**Problem.** Find the length of $y=\frac{x^3}6+\frac1{2x}$ for $1\le x\le2$.
+
+**Solve.** $y'=\frac{x^2}2-\frac1{2x^2}$. Square it with care:
+$$1+(y')^2=1+\frac{x^4}4-\frac12+\frac1{4x^4}=\frac{x^4}4+\frac12+\frac1{4x^4}=\left(\frac{x^2}2+\frac1{2x^2}\right)^2 .$$
+Adding 1 turned the $-\frac12$ into $+\frac12$, so the difference became a sum. The root disappears:
+$$L=\int_1^2\left(\frac{x^2}2+\frac1{2x^2}\right)dx=\left(\frac{x^3}6-\frac1{2x}\right)\Big|_1^2=\frac{13}{12}+\frac13=\frac{17}{12}\approx1.417 .$$
+
+**Check.** The endpoints are $(1,\frac23)$ and $(2,\frac{19}{12})$, at distance $\sqrt{1+0.840}=1.357$ ✓.
+
+Exam problems often use this pattern: a function $A+B$ with $A'B'=-\frac14$. When you see a power plus a reciprocal power or a logarithm, expect a perfect square.
+
+## Worked example 3: when it doesn't simplify
+
+**Problem.** Find the length of $y=x^2$ from $x=0$ to $x=1$.
+
+**Solve.** $L=\int_0^1\sqrt{1+4x^2}\,dx$. With $2x=\tan\theta$ this is $\frac12\int\sec^3\theta\,d\theta$, which we did by parts in the trigonometric integrals lesson:
+$$L=\frac14\Big(\sec\theta\tan\theta+\ln\lvert\sec\theta+\tan\theta\rvert\Big)\Big|_{x=0}^{x=1}=\frac14\left(2\sqrt5+\ln(2+\sqrt5)\right)\approx1.479 .$$
+
+**Check.** The chord is $\sqrt2=1.414$ ✓. For most curves, $y=x^3$ or $y=\sin x$ for example, no elementary antiderivative exists, and Simpson's rule is the honest tool.
+
+## Worked example 4: the cable
+
+**Problem.** A cable hangs in the shape $y=20\cosh\frac x{20}$ (metres) between two poles at $x=\pm15$. How long is it?
+
+**Solve.** Recall $\cosh u=\frac{e^u+e^{-u}}2$, $\sinh u=\frac{e^u-e^{-u}}2$ and $\cosh^2u-\sinh^2u=1$. Here $y'=\sinh\frac x{20}$, so $1+(y')^2=\cosh^2\frac x{20}$ and
+$$L=2\int_0^{15}\cosh\frac x{20}\,dx=40\sinh(0.75)\approx32.9\ \text{m}.$$
+
+**Check.** The poles are 30 m apart, so a sagging cable of 32.9 m is reasonable ✓.
+
+## Common mistakes
+
+- **$\sqrt{1+(y')^2}=1+y'$.** The root of a sum is not the sum of the roots.
+- **Using $y$ instead of $y'$** under the root.
+- **Losing the middle term** when you square $y'$. Write out all three terms.
+- **Not checking for a perfect square** before reaching for trig substitution.
+
+## Recap
+
+- $ds=\sqrt{1+(y')^2}\,dx=\sqrt{1+(x')^2}\,dy$ and $L=\int ds$.
+- The length is at least the straight-line distance between the endpoints.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: arc-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the length of $y=\ln(\cos x)$ for $0\le x\le\frac\pi4$, to 3 decimal places.'
+answer: 0.881
+tolerance: {absolute: 0.002}
+hint: '$y''=-\tan x$.'
+explanation: '$1+\tan^2x=\sec^2x$, so $L=\int_0^{\pi/4}\sec x\,dx=\ln(\sqrt2+1)\approx0.881$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which integral gives the length of $y=e^{2x}$ for $0\le x\le1$?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^1\sqrt{1+2e^{4x}}\,dx$', feedback: 'Square the whole derivative, including the 2.'}
+  - {id: b, text: '$\displaystyle\int_0^1\sqrt{1+e^{4x}}\,dx$', feedback: 'You squared $y$ instead of $y''$.'}
+  - {id: c, text: '$\displaystyle\int_0^1\sqrt{1+4e^{4x}}\,dx$', feedback: 'Correct.'}
+  - {id: d, text: '$\displaystyle\int_0^1(1+2e^{2x})\,dx$', feedback: 'The root of a sum is not the sum of the roots.'}
+answer: c
+hint: '$(2e^{2x})^2=$ ?'
+explanation: '$y''=2e^{2x}$ and $(y'')^2=4e^{4x}$, so $ds=\sqrt{1+4e^{4x}}\,dx$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the length of $y=\frac{x^4}8+\frac1{4x^2}$ for $1\le x\le2$, to 4 decimal places.'
+answer: 2.0625
+tolerance: {absolute: 0.002}
+hint: 'You should find $1+(y'')^2=\left(\frac{x^3}2+\frac1{2x^3}\right)^2$.'
+explanation: '$L=\left(\frac{x^4}8-\frac1{4x^2}\right)\Big|_1^2=\left(2-\frac1{16}\right)-\left(\frac18-\frac14\right)=\frac{33}{16}=2.0625$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the length of $x=\frac23(y-1)^{3/2}$ for $1\le y\le9$, to 3 decimal places.'
+answer: 17.333
+tolerance: {absolute: 0.03}
+hint: 'Work in $y$.'
+explanation: '$\frac{dx}{dy}=(y-1)^{1/2}$ and $1+(y-1)=y$. $L=\int_1^9\sqrt y\,dy=\frac23(27-1)=\frac{52}3\approx17.333$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Use Simpson''s rule with $n=4$ to estimate the length of one arch of $y=\sin x$, $0\le x\le\pi$. Give 3 decimal places.'
+answer: 3.829
+tolerance: {absolute: 0.003}
+hint: 'The integrand is $\sqrt{1+\cos^2x}$.'
+explanation: 'Heights: $\sqrt2,\ \sqrt{1.5},\ 1,\ \sqrt{1.5},\ \sqrt2$. $S_4=\frac\pi{12}\left[2\sqrt2+8(1.224745)+2\right]=3.829$. The true value is $3.820$, and both exceed $\pi$ ✓.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the length of $y=(1-x^{2/3})^{3/2}$ from $x=\frac18$ to $x=1$, to 3 decimal places.'
+answer: 1.125
+tolerance: {absolute: 0.003}
+hint: 'After simplifying, $1+(y'')^2=x^{-2/3}$.'
+explanation: '$y''=-x^{-1/3}(1-x^{2/3})^{1/2}$, so $(y'')^2=x^{-2/3}-1$ and $ds=x^{-1/3}dx$. $L=\frac32x^{2/3}\Big|_{1/8}^1=\frac32\left(1-\frac14\right)=1.125$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: arc-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the length of $y=\frac13(x^2+2)^{3/2}$ for $0\le x\le3$.'
+answer: 12
+tolerance: {absolute: 0.03}
+explanation: '$y''=x\sqrt{x^2+2}$, so $1+(y'')^2=1+x^4+2x^2=(1+x^2)^2$. $L=\int_0^3(1+x^2)dx=3+9=12$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find the length of $y=\cosh x$ for $0\le x\le\ln2$.'
+answer: 0.75
+tolerance: {absolute: 0.002}
+explanation: '$1+\sinh^2x=\cosh^2x$, so $L=\sinh(\ln2)=\frac{2-\frac12}2=0.75$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Find the length of $y=2x^{3/2}$ for $0\le x\le1$, to 3 decimal places.'
+answer: 2.268
+tolerance: {absolute: 0.005}
+explanation: '$y''=3\sqrt x$. $L=\int_0^1\sqrt{1+9x}\,dx=\frac2{27}\left(10^{3/2}-1\right)\approx2.268$. The chord is $\sqrt5=2.236$ ✓.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A student computes the length of a curve from $(0,0)$ to $(5,12)$ and gets $12.4$. What can you say without seeing the curve?'
+options:
+  - {id: a, text: 'The answer is wrong: the straight-line distance is already 13.', feedback: 'Correct.'}
+  - {id: b, text: 'It is plausible, because it is larger than 12.', feedback: 'The curve must cover both the horizontal and the vertical distance.'}
+  - {id: c, text: 'It is wrong, because the length must be at least 17.', feedback: '$5+12=17$ is the length of a path along the axes. A shorter path exists.'}
+  - {id: d, text: 'Nothing, without the formula.', feedback: 'There is a lower bound that needs only the endpoints.'}
+answer: a
+explanation: 'No path between two points is shorter than the segment, which has length $\sqrt{25+144}=13$.'
+```
+
+:::mcf-end

@@ -1,0 +1,6 @@
+id: start
+title: 'Start here'
+description: 'What the course covers and how we know, a diagnostic quiz, and a compact refresher of the mechanics and mathematics you will use.'
+lessons:
+  - lessons/01-about-this-course.mcf
+  - lessons/02-diagnostic-and-refresher.mcf

@@ -1,0 +1,215 @@
+---
+id: abstract-spaces
+title: "Vector spaces beyond R^n"
+estimated_duration: PT50M
+learning_outcomes:
+  - {id: axioms, statement: "Recognize polynomials, matrices and functions as vectors, and test subsets for being subspaces."}
+  - {id: translate, statement: "Turn questions about polynomials or matrices into row reduction with coordinates."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Polynomials and matrices as vectors"
+:::
+
+# What counts as a vector?
+
+Every argument in this chapter used only adding and scaling. Never arrows, never "a list of numbers". So the results hold for *anything* you can add and scale sensibly: polynomials, matrices, sound signals, solutions of a differential equation. This lesson makes that precise. How far your course goes here varies, but the calendar includes an "introduction to vector spaces", so know at least the polynomial and matrix examples.
+
+## The definition
+
+A (real) **vector space** is a nonempty set $V$ with an addition and a scalar multiplication such that for all $\mathbf u,\mathbf v,\mathbf w$ in $V$ and scalars $c,d$:
+
+- sums $\mathbf u+\mathbf v$ and multiples $c\mathbf u$ are in $V$;
+- $\mathbf u+\mathbf v=\mathbf v+\mathbf u$ and $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$;
+- there is a zero vector $\mathbf0$ with $\mathbf u+\mathbf0=\mathbf u$, and each $\mathbf u$ has a negative $-\mathbf u$;
+- $c(\mathbf u+\mathbf v)=c\mathbf u+c\mathbf v$, $(c+d)\mathbf u=c\mathbf u+d\mathbf u$, $c(d\mathbf u)=(cd)\mathbf u$, $1\mathbf u=\mathbf u$.
+
+The examples to know:
+
+| Space | A typical vector | Zero vector | Dimension |
+|---|---|---|---|
+| $\mathbb R^n$ | $(x_1,\dots,x_n)$ | $(0,\dots,0)$ | $n$ |
+| $P_n$, polynomials of degree at most $n$ | $a_0+a_1t+\dots+a_nt^n$ | the zero polynomial | $n+1$ |
+| $M_{m\times n}$, matrices | an $m\times n$ matrix | $O$ | $mn$ |
+| Continuous functions on an interval | $f(t)$ | the constant function 0 | infinite |
+
+Note the $n+1$: $P_2$ has the standard basis $\{1,t,t^2\}$, three vectors.
+
+## Subspaces, as before
+
+A subset is a subspace if it contains the zero vector and is closed under addition and scaling. Take care with *which* zero vector.
+
+**Example 1.** Which are subspaces?
+
+**(a)** $H=\{p\in P_2:p(1)=0\}$. The zero polynomial qualifies. If $p(1)=q(1)=0$, then $(p+q)(1)=0+0=0$ and $(cp)(1)=c\cdot0=0$. **Yes.** With $p=a+bt+ct^2$ the condition is $a+b+c=0$, so $p=b(t-1)+c(t^2-1)$ and $\{t-1,\;t^2-1\}$ is a basis. The dimension is 2.
+
+**(b)** $K=\{p\in P_2:p(0)=1\}$. The zero polynomial has $p(0)=0\neq1$. **No.**
+
+**(c)** Symmetric $2\times2$ matrices. $O$ is symmetric, sums and multiples of symmetric matrices are symmetric. **Yes.** Every one is $a\begin{bmatrix}1&0\\0&0\end{bmatrix}+b\begin{bmatrix}0&1\\1&0\end{bmatrix}+d\begin{bmatrix}0&0\\0&1\end{bmatrix}$, so the dimension is 3.
+
+**(d)** Singular $2\times2$ matrices. $\begin{bmatrix}1&0\\0&0\end{bmatrix}+\begin{bmatrix}0&0\\0&1\end{bmatrix}=I$, which isn't singular. **No.**
+
+## Coordinates turn it back into $\mathbb R^n$
+
+Pick a basis of a finite-dimensional space, and each vector becomes a coordinate column. In $P_2$ with $\{1,t,t^2\}$, the polynomial $3-t+5t^2$ becomes $(3,-1,5)$. Adding, scaling, independence, span and dimension all carry over unchanged. So:
+
+> To answer a question about polynomials or matrices, replace them by their coordinate vectors and row reduce.
+
+**Example 2.** Are $p_1=1-t$, $p_2=1+t^2$, $p_3=t+2t^2$ independent in $P_2$? Is $\{p_1,p_2,p_3\}$ a basis?
+
+**Solve.** Coordinates as columns:
+
+$$
+\begin{bmatrix}1&1&0\\-1&0&1\\0&1&2\end{bmatrix}\to\begin{bmatrix}1&1&0\\0&1&1\\0&1&2\end{bmatrix}\to\begin{bmatrix}1&1&0\\0&1&1\\0&0&1\end{bmatrix}.
+$$
+
+Three pivots: independent. Three independent vectors in a 3-dimensional space form a basis.
+
+**Example 3.** Is $B=\begin{bmatrix}1&4\\2&3\end{bmatrix}$ in the span of $A_1=\begin{bmatrix}1&0\\2&-1\end{bmatrix}$ and $A_2=\begin{bmatrix}0&2\\0&2\end{bmatrix}$?
+
+**Solve.** $aA_1+bA_2=\begin{bmatrix}a&2b\\2a&-a+2b\end{bmatrix}$. Entry $(1,1)$ gives $a=1$ and $(1,2)$ gives $b=2$. Then $(2,1)$: $2$ ✓ and $(2,2)$: $-1+4=3$ ✓. So $B=A_1+2A_2$: yes.
+
+## Independence of functions
+
+Functions $f_1,\dots,f_k$ are independent if $c_1f_1(t)+\dots+c_kf_k(t)=0$ **for all $t$** forces every $c_i=0$. Since it holds for all $t$, you may plug in convenient values.
+
+**Example 4.** Show that $e^t$ and $e^{2t}$ are independent. Suppose $ae^t+be^{2t}=0$ for all $t$. At $t=0$: $a+b=0$. Differentiate, then put $t=0$: $a+2b=0$. Subtract: $b=0$, so $a=0$. ∎
+
+On the other hand $\{1,\cos^2t,\sin^2t\}$ is dependent, because $1-\cos^2t-\sin^2t=0$ for all $t$.
+
+A useful fact for later: the solutions of $y''-3y'+2y=0$ form a vector space, since sums and multiples of solutions are solutions, and $\{e^t,e^{2t}\}$ is a basis of it.
+
+## Common mistakes
+
+- $\dim P_n=n$. It is $n+1$, because of the constant term.
+- "Polynomials of degree **exactly** 2" isn't a subspace: $(t^2+t)+(-t^2)=t$.
+- Checking a function identity at one $t$ and declaring dependence. It has to hold for every $t$.
+
+## Recap
+
+- A vector space is any set where adding and scaling obey the usual rules.
+- $\dim P_n=n+1$, $\dim M_{m\times n}=mn$.
+- Choose a basis, pass to coordinates, row reduce.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_select
+prompt: 'Which are subspaces of $P_3$?'
+options:
+  - {id: a, text: '$\{p:p(2)=p(0)\}$'}
+  - {id: b, text: '$\{p:p(0)\ge0\}$', feedback: 'Multiply $p=1$ by $-1$.'}
+  - {id: c, text: "$\\{p:p'(1)=0\\}$"}
+  - {id: d, text: '$\{p:p(0)\,p(1)=0\}$', feedback: '$t$ and $1-t$ are in the set, but their sum $1$ is not.'}
+answer: [a, c]
+scoring: partial
+hint: "Which conditions are linear and homogeneous in $p$?"
+explanation: "(a) means $p(2)-p(0)=0$ and (c) means $p'(1)=0$. Both survive sums and multiples. (b) fails scaling by a negative number and (d) fails addition."
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the dimension of the space of upper triangular $3\times3$ matrices?'
+answer: 6
+tolerance: 0.001
+hint: "Count the entries that are free."
+explanation: 'The entries on and above the diagonal are free: $3+2+1=6$. One basis matrix per free entry.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For which $k$ are $1+t$, $t+t^2$ and $2+3t+kt^2$ linearly **dependent** in $P_2$?'
+answer: 1
+tolerance: 0.001
+hint: "Use coordinates $(1,1,0)$, $(0,1,1)$, $(2,3,k)$."
+explanation: 'Matching the first two coordinates needs $2(1,1,0)+1(0,1,1)=(2,3,1)$. So they are dependent exactly when $k=1$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Relative to the basis $\{1,\;t-1,\;(t-1)^2\}$ of $P_2$, what is the **second** coordinate of $p(t)=t^2$?'
+answer: 2
+tolerance: 0.001
+hint: "Write $t=(t-1)+1$."
+explanation: '$t^2=((t-1)+1)^2=(t-1)^2+2(t-1)+1$, so the coordinates are $(1,2,1)$ and the second is $2$.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'The set $\{\sin t,\cos t,\sin(t+\frac{\pi}{4})\}$ is linearly dependent.'
+answer: true
+hint: "Expand the third function."
+explanation: 'True. $\sin(t+\frac\pi4)=\frac{\sqrt2}{2}\sin t+\frac{\sqrt2}{2}\cos t$ for all $t$, so the third function is a combination of the first two.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'What is the dimension of $\{p\in P_4:p(0)=0\text{ and }p(1)=0\}$?'
+answer: 3
+tolerance: 0.001
+hint: "Start from $\\dim P_4$ and count independent conditions."
+explanation: '$\dim P_4=5$. The conditions $a_0=0$ and $a_0+a_1+a_2+a_3+a_4=0$ are two independent homogeneous equations, so the dimension is $5-2=3$. One basis is $t^2-t$, $t^3-t$, $t^4-t$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which set of $2\times2$ matrices is a subspace of $M_{2\times2}$?'
+options:
+  - {id: a, text: 'All matrices with trace 0', feedback: 'Right.'}
+  - {id: b, text: 'All invertible matrices', feedback: 'It doesn''t contain $O$.'}
+  - {id: c, text: 'All matrices with determinant 0', feedback: 'Not closed under addition: two singular matrices can add to $I$.'}
+  - {id: d, text: 'All matrices with $A^2=A$', feedback: '$I$ is in the set but $2I$ isn''t: $(2I)^2=4I$.'}
+answer: a
+hint: "Test the zero matrix, then sums, then multiples."
+explanation: 'The trace is linear: $\operatorname{tr}(A+B)=\operatorname{tr}A+\operatorname{tr}B=0$ and $\operatorname{tr}(cA)=c\operatorname{tr}A=0$, and $O$ has trace 0. The dimension is 3.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Write $q(t)=5+t+4t^2$ as $a(1+t)+b(1-t)+c\,t^2$. Find $a$.'
+answer: 3
+tolerance: 0.001
+hint: "Compare constant and $t$ coefficients."
+explanation: '$a+b=5$ and $a-b=1$, so $a=3$, $b=2$, $c=4$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'The set of all polynomials of degree exactly 3, together with the zero polynomial, is a vector space.'
+answer: false
+hint: "Add two of them so that the leading terms cancel."
+explanation: 'False. $(t^3+t)+(-t^3)=t$ has degree 1, so the set isn''t closed under addition. Allowing degree **at most** 3 fixes this.'
+```
+
+:::mcf-end

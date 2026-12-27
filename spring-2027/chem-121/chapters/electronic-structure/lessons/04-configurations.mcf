@@ -1,0 +1,363 @@
+---
+id: electron-configurations
+title: "Many-electron atoms and electron configurations"
+estimated_duration: PT65M
+learning_outcomes:
+  - id: order
+    statement: "Explain with shielding and penetration why subshell energies split."
+  - id: config
+    statement: "Write configurations of atoms and ions and count unpaired electrons."
+completion:
+  all:
+    - activity: electron-configurations-notes
+      requirement: viewed
+    - activity: electron-configurations-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: electron-configurations-notes
+title: "Filling the orbitals"
+:::
+
+# Filling the orbitals
+
+Lithium's third electron goes into 2s, not into 2p. In hydrogen those two have the same energy. What changes when a second electron appears?
+
+## Shielding and penetration
+
+In an atom with many electrons each electron is attracted by the nucleus *and* repelled by the others. On average, the inner electrons hide part of the nuclear charge. This is **shielding**. An outer electron feels an **effective nuclear charge**
+
+$$
+Z_\text{eff} = Z-S
+$$
+
+where $S$ is the shielding by the other electrons.
+
+How much an electron is shielded depends on its orbital. A 2s electron has that small inner peak in its radial distribution: it *penetrates* the 1s cloud and sometimes feels nearly the full nuclear charge. A 2p electron does so less. So 2s is lower than 2p, and within any shell
+
+$$
+E(ns)<E(np)<E(nd)<E(nf)
+$$
+
+![Left: hydrogen, where 2s and 2p have equal energies, and so do 3s, 3p and 3d. Right: a many-electron atom, where subshells split and 4s lies near or below 3d](asset:orbital-energies)
+
+The splitting is so large that 4s falls below 3d for potassium and calcium.
+
+## Three rules
+
+1. **Aufbau:** fill the lowest energy first. The order is
+   1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p. You can read it from the periodic table: the s block (2 columns), p block (6), d block (10, with $n$ one less than the period) and f block (14, $n$ two less).
+2. **Pauli:** at most two electrons per orbital, with opposite spins.
+3. **Hund:** in a subshell with several orbitals of the same energy, electrons occupy them singly, with parallel spins, before they pair. Electrons in separate orbitals repel each other less.
+
+**Noble-gas shorthand:** iron is $[\text{Ar}]4s^23d^6$. The electrons outside the noble-gas core (without filled d and f subshells) are the **valence electrons**.
+
+Two exceptions in the first transition row you should know: Cr is $[\text{Ar}]4s^13d^5$ and Cu is $[\text{Ar}]4s^13d^{10}$. 4s and 3d are close in energy, and one electron moves over because less repulsion results. Heavier elements have more exceptions, which you can look up.
+
+## Ions
+
+**Main-group ions:** add electrons for anions, remove the outermost for cations. $\text{S}^{2-}$, $\text{Cl}^-$, Ar, $\text{K}^+$ and $\text{Ca}^{2+}$ are **isoelectronic**: all have 18 electrons.
+
+**Transition-metal cations lose the *s* electrons first.** Once d electrons are present and the ion is charged, 3d lies below 4s. $\text{Fe}^{2+}$ is $[\text{Ar}]3d^6$, *not* $[\text{Ar}]4s^23d^4$.
+
+## Magnetism
+
+An atom or ion with unpaired electrons is **paramagnetic**: a magnetic field attracts it. If all electrons are paired, it is **diamagnetic** and weakly repelled. This is measurable with a balance and a magnet, so configurations can be tested by experiment.
+
+## Worked example 1: selenium
+
+*Write the configuration of Se ($Z = 34$), with an orbital diagram for the 4p subshell. How many valence and unpaired electrons are there?*
+
+Last noble gas: Ar (18). 16 electrons remain: $4s^2$ (2), $3d^{10}$ (10), $4p^4$ (4). So $[\text{Ar}]4s^23d^{10}4p^4$.
+
+The 4p diagram: ↑↓ ↑ ↑. Four electrons in three orbitals: one pair, two unpaired.
+
+Valence electrons: $4s^24p^4$ = 6. The filled $3d^{10}$ is not counted. **Check:** group 16 has 6.
+
+## Worked example 2: testing a configuration with a magnet
+
+*A cobalt(II) compound is paramagnetic with three unpaired electrons per ion, in which the d orbitals may be treated as equal in energy. Is this consistent with $\text{Co}^{2+}$ having lost its 4s electrons?*
+
+Co: $[\text{Ar}]4s^23d^7$. Remove 4s: $3d^7$ → ↑↓ ↑↓ ↑ ↑ ↑: three unpaired. ✓.
+
+If instead two 3d electrons had been lost, $4s^23d^5$ would have five. The measurement decides for the first.
+
+## Common mistakes
+
+- Removing 3d electrons before 4s from a transition metal.
+- $3p^6\,3d^{10}\,4s^2$ in the filling order for potassium: 4s fills first.
+- Pairing electrons in p² (carbon has two *unpaired* electrons).
+- Counting $d^{10}$ as valence electrons of a p-block element.
+
+## Recap
+
+Shielding and penetration split a shell: s < p < d < f. Aufbau, Pauli, Hund. Cations of transition metals lose *ns* first. Unpaired electrons = paramagnetic.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: electron-configurations-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: multiple_choice
+prompt: |-
+  What is the ground-state configuration of phosphorus?
+options:
+  - id: a
+    text: |-
+      $[\text{Ne}]3s^13p^4$
+    feedback: |-
+      3s fills before 3p.
+  - id: b
+    text: |-
+      $[\text{Ar}]3s^23p^3$
+    feedback: |-
+      The core must be the noble gas *before* the element.
+  - id: c
+    text: |-
+      $[\text{Ne}]3s^23d^3$
+    feedback: |-
+      3p comes after 3s.
+  - id: d
+    text: |-
+      $[\text{Ne}]3s^23p^3$
+    feedback: |-
+      10 + 5 = 15 electrons.
+answer: d
+hint: |-
+  $Z = 15$, and neon has 10.
+explanation: |-
+  Five electrons follow neon: two in 3s, three in 3p, one in each p orbital.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  How many unpaired electrons does an iron *atom* have in its ground state?
+answer: 4
+tolerance:
+  absolute: 0
+hint: |-
+  $[\text{Ar}]4s^23d^6$: place six electrons in five orbitals.
+explanation: |-
+  $3d^6$: ↑↓ ↑ ↑ ↑ ↑ gives 4 unpaired electrons.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  How many unpaired electrons does $\text{Fe}^{3+}$ have (all d orbitals taken as equal in energy)?
+answer: 5
+tolerance:
+  absolute: 0
+hint: |-
+  Remove two 4s and one 3d electron.
+explanation: |-
+  $[\text{Ar}]3d^5$: five electrons, one in each orbital, 5 unpaired.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  Why is 2s lower in energy than 2p in lithium but not in hydrogen?
+options:
+  - id: a
+    text: |-
+      2p orbitals are larger in lithium
+    feedback: |-
+      Size alone is not the reason.
+  - id: b
+    text: |-
+      Hund's rule
+    feedback: |-
+      Hund's rule concerns orbitals of equal energy.
+  - id: c
+    text: |-
+      A 2s electron penetrates the 1s shell and is shielded less than a 2p electron
+    feedback: |-
+      Hydrogen has no other electrons, so there is no shielding.
+  - id: d
+    text: |-
+      Lithium has more protons, and that separates s from p
+    feedback: |-
+      A larger $Z$ alone, as in $\text{Li}^{2+}$, gives no splitting.
+answer: c
+hint: |-
+  What is missing in hydrogen?
+explanation: |-
+  In a one-electron species energy depends only on $n$. The splitting comes from the other electrons and from the different penetration.
+```
+
+```mcf-question
+id: a5
+type: multiple_select
+prompt: |-
+  Which species are isoelectronic with argon?
+options:
+  - id: a
+    text: |-
+      $\text{K}^+$
+    feedback: |-
+      19 − 1 = 18.
+  - id: b
+    text: |-
+      $\text{Br}^-$
+    feedback: |-
+      36 electrons, like krypton.
+  - id: c
+    text: |-
+      $\text{Na}^+$
+    feedback: |-
+      10 electrons, like neon.
+  - id: d
+    text: |-
+      $\text{Ca}^{2+}$
+    feedback: |-
+      20 − 2 = 18.
+  - id: e
+    text: |-
+      $\text{S}^{2-}$
+    feedback: |-
+      16 + 2 = 18.
+answer: [a, d, e]
+scoring: partial
+hint: |-
+  Argon has 18 electrons.
+explanation: |-
+  Count protons minus charge. Three of the species have 18.
+```
+
+```mcf-question
+id: a6
+type: short_answer
+prompt: |-
+  Which neutral element has the ground-state configuration $[\text{Kr}]5s^24d^{10}5p^2$? Give the symbol.
+answers:
+  - "Sn"
+  - "tin"
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: |-
+  36 + 2 + 10 + 2.
+explanation: |-
+  $Z = 50$: tin, Sn, in group 14 of period 5.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: electron-configurations-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  What is the configuration of $\text{Cu}^{2+}$?
+options:
+  - id: a
+    text: |-
+      $[\text{Ar}]4s^23d^7$
+    feedback: |-
+      The 4s electrons are lost first.
+  - id: b
+    text: |-
+      $[\text{Ar}]3d^{10}$
+    feedback: |-
+      That is $\text{Cu}^+$.
+  - id: c
+    text: |-
+      $[\text{Ar}]4s^13d^8$
+    feedback: |-
+      No 4s electron stays.
+  - id: d
+    text: |-
+      $[\text{Ar}]3d^9$
+    feedback: |-
+      Cu is $4s^13d^{10}$. The 4s electron goes first, then one 3d.
+answer: d
+hint: |-
+  Start with copper's exceptional configuration.
+explanation: |-
+  $[\text{Ar}]4s^13d^{10}$ loses 4s¹ and one 3d electron: 27 electrons, $[\text{Ar}]3d^9$. One is unpaired, and the ion is paramagnetic.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  How many unpaired electrons does a ground-state arsenic atom ($Z = 33$) have?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  Group 15.
+explanation: |-
+  $[\text{Ar}]4s^23d^{10}4p^3$: three p electrons, one per orbital: 3.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  How many valence electrons does bromine have?
+answer: 7
+tolerance:
+  absolute: 0
+hint: |-
+  Do not count $3d^{10}$.
+explanation: |-
+  $4s^24p^5$: 7 valence electrons, group 17.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  Which species is diamagnetic?
+options:
+  - id: a
+    text: |-
+      Al
+    feedback: |-
+      $3p^1$ has one.
+  - id: b
+    text: |-
+      $\text{Mn}^{2+}$
+    feedback: |-
+      $3d^5$ has five.
+  - id: c
+    text: |-
+      $\text{Zn}^{2+}$
+    feedback: |-
+      $3d^{10}$: everything paired.
+  - id: d
+    text: |-
+      O
+    feedback: |-
+      $2p^4$ has two unpaired electrons.
+answer: c
+hint: |-
+  Look for completely filled subshells.
+explanation: |-
+  $\text{Zn}^{2+}$ is $[\text{Ar}]3d^{10}$. All five d orbitals are full.
+```
+
+:::mcf-end

@@ -1,0 +1,354 @@
+---
+id: sources-expertise
+title: 'Sources, experts and media'
+description: 'When it is reasonable to believe something because someone says so, how to use experts and disagreements among them, and how to check a claim online.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: judge-testimony
+    statement: 'Judge testimony and expert opinion by competence, honesty, the claim itself and independent support.'
+  - id: check-online
+    statement: 'Check an online claim by leaving the page, finding the original and comparing independent coverage.'
+completion:
+  all:
+    - activity: sources-expertise-notes
+      requirement: viewed
+    - activity: sources-expertise-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: sources-expertise-notes
+title: 'Believing what you''re told'
+:::
+
+# You have never checked
+
+How do you know that Antarctica exists? Or the year you were born? Almost everything you know came from somebody else. Refusing to believe others isn't critical thinking. It is a way of knowing nearly nothing. The real question is **which** sources to rely on, **for what**, and **how far**.
+
+An **argument from testimony** goes:
+
+> 1. Source A says that C.
+> 2. A is in a position to know about C, and has no strong reason to mislead us.
+> 3. So, probably, C.
+
+It is inductive, so it can be strong without being conclusive. Everything depends on premise 2.
+
+## Four questions
+
+**1. Could they know?** Were they there? Could they see? Do they have training in *this* subject? Being an expert is always being an expert **in something**. A celebrated physicist's view about nutrition is a layperson's view.
+
+**2. Would they tell us?** Do they gain if we believe them? An interest is a reason to look for independent support. It is not proof of falsehood. The person who sells bikes may be right that yours needs new brakes. On the other hand, a statement *against* the speaker's own interest gets a little extra weight.
+
+**3. How likely is the claim in itself?** "I had toast for breakfast" needs only a word from you. "I had breakfast with a ghost" needs far more. The more a claim conflicts with what is well established, the better the source has to be. The probability chapter makes this exact.
+
+**4. Do others who don't depend on this source agree?** Ten websites that copied one press release are **one** source, not ten.
+
+## Appealing to experts
+
+An appeal to an expert is strong to the extent that:
+
+- the person really is an expert in the relevant field,
+- the claim is inside that field,
+- the experts in that field **broadly agree**,
+- the person is reported accurately and in context, and
+- there is no serious sign of bias that independent work hasn't checked.
+
+It becomes a **fallacious appeal to authority** when one of these clearly fails and the argument leans on it anyway: a film star on vaccines, an unnamed "top scientist", or the one dissenting engineer presented as if the field were split.
+
+**When experts disagree**, as a non-expert, you shouldn't just pick the one you like. Ask how the opinions are spread, what kind of evidence each side cites, and whether the disagreement is about facts or about values. If the field is really divided, the reasonable response is to hold your view less firmly.
+
+**A majority of experts can be wrong**, and has been. Yet it doesn't follow that a given dissenter is right. In nearly every past case the majority was corrected by evidence that convinced other experts. If you have no expertise yourself, betting with a broad and well-evidenced consensus is the better policy. That isn't because experts are infallible, but because you have no better guide.
+
+Experts on **what is** aren't thereby experts on **what ought to be done**. A hydrologist can tell you how likely a flood is at each dike height. How much a city should spend on dikes depends also on what else it values.
+
+## Checking something online
+
+You see: *"Scientists confirm: plants grow twice as fast with classical music."* Reading the page itself with great care is a poor strategy, because a page can look as professional as you like. Skilled fact-checkers soon **leave** it.
+
+1. **Stop.** Notice whether it makes you angry or pleased. This is when you check least.
+2. **Look sideways.** Open other tabs. Who runs this site, according to *others*?
+3. **Find better coverage.** Do independent outlets with a reputation to lose report it?
+4. **Trace it to the origin.** Find the study, the full quotation, the original picture and its date. Often the original says something more modest.
+
+Peer-reviewed research deserves more trust than a blog, because specialists tried to find faults in it before publication. It isn't a stamp of truth. A single study, reviewed or not, is one piece of evidence. Reviews that pool many studies are better guides.
+
+**News and opinion** play by different rules. A news report claims to tell you what happened. An editorial claims to give a view, and is judged as an argument. Something generated by an AI system is no authority by itself: fluent text can be wrong and can cite things that don't exist, so trace its claims to a source just the same.
+
+## Worked example 1
+
+> "My uncle has been a pilot for thirty years, and he says airlines hide how dangerous 5G is to human health. So 5G is dangerous."
+
+**Plan.** Run the four questions.
+
+**Solve.** *Could he know?* He is an expert in flying aircraft. Radio-frequency effects on health are a matter for other fields, so his expertise is off target. *Would he tell us?* No reason to doubt his honesty. *How likely in itself?* The claim conflicts with the assessments of health agencies, so it needs strong support. *Independent agreement?* None is offered. The support is weak.
+
+**Check.** Change the claim to "landing in a crosswind is harder than it looks". Now his thirty years are just what is needed. Same person, different claim, different verdict. Authority belongs to a *pair*, a source and a topic.
+
+## Worked example 2
+
+> A headline: "Chocolate helps you lose weight, study finds." Three newspapers carry it. You trace all three to one press release from a chocolate maker. The study followed 15 people for three weeks.
+
+**Plan.** Count the independent sources, then judge the origin.
+
+**Solve.** The three papers depend on one release: **one** source. It has an interest in the result, which is a reason to want independent support, and there is none. The study is tiny and short, so its results may be chance (see the chapter on experiments). Verdict: very little support for the headline. We *haven't* shown it to be false, and we haven't shown that the maker lied.
+
+**Check.** What would change our mind? A larger study by people with no stake in it that found the same thing.
+
+## Common mistakes
+
+- **"They're biased, so it's false."** Bias lowers how much their word supports the claim. It doesn't count against the claim itself.
+- **"Do your own research" as a replacement for expertise.** An evening of searching isn't training. What you *can* do well is judge who the experts are and what they agree on.
+- **False balance.** Giving equal time to 97 and to 3 misreports how opinion is spread.
+- **Counting copies as confirmations.**
+
+## Recap
+
+Ask: could they know, would they say, how likely is it anyway, and who independently agrees? Expertise is topic by topic. Online, leave the page and trace the claim.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: sources-expertise-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which appeal to a source is strongest?'
+options:
+  - id: a
+    text: '"A company that sells repair services says that the overpass needs repairs."'
+    feedback: 'It may be right, but its interest calls for independent support.'
+  - id: b
+    text: '"The city''s structural engineers inspected the overpass and found that it needs repairs before winter."'
+    feedback: 'Right: relevant expertise, direct inspection, no obvious axe to grind.'
+  - id: c
+    text: '"Everyone on my street says that the overpass is about to collapse."'
+    feedback: 'Many voices, but no one placed to know.'
+  - id: d
+    text: '"A famous architect who hasn''t seen the overpass says that it looks fine to him."'
+    feedback: 'Related field, but no inspection.'
+answer: b
+hint: 'Who is in a position to know, and has looked?'
+explanation: |-
+  The engineers have the training that the claim calls for and have inspected the structure. The company may also have the training, but it stands to gain. Its claim needs a check that the engineers can give.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'You find the same surprising statistic on eight websites. What do you most need to find out before treating this as strong confirmation?'
+options:
+  - id: a
+    text: 'Whether the eight sites look professional'
+    feedback: 'Looks are cheap.'
+  - id: b
+    text: 'Whether the eight got it from separate sources or from one another'
+    feedback: 'Right.'
+  - id: c
+    text: 'Whether a ninth site also carries it'
+    feedback: 'It may be one more copy.'
+  - id: d
+    text: 'Whether the statistic agrees with what you already think'
+    feedback: 'Agreement with you isn''t independent confirmation.'
+answer: b
+hint: 'What if they all copied one post?'
+explanation: |-
+  Eight copies of a single original have the weight of one source. What makes agreement impressive is that independent sources would be unlikely to agree by accident on something false.
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: 'A dentist who sells a whitening kit says that the kit is safe. Which responses are reasonable? Choose all that apply.'
+options:
+  - id: a
+    text: 'She gains from sales, so look for an independent assessment.'
+  - id: b
+    text: 'She gains from sales, so the kit isn''t safe.'
+  - id: c
+    text: 'She is an expert, so no further checking could be needed.'
+  - id: d
+    text: 'Her training is relevant, so her word has some weight.'
+answer: [a, d]
+scoring: partial
+hint: 'Interest affects how much weight to give, not which way the truth lies.'
+explanation: |-
+  Both facts about her matter. Her expertise gives her word some weight, and her interest takes some off. Neither one settles whether the kit is safe. "She profits, so it's unsafe" is an ad hominem, which the next chapter covers.
+```
+
+```mcf-question
+id: p4
+type: ordering
+prompt: 'You see a post with a shocking photo captioned "Yesterday''s flood in our city". Put these checking steps into a sensible order, following the lesson.'
+items:
+  - id: a
+    text: 'Look for independent local reports of a flood yesterday.'
+  - id: b
+    text: 'Notice your reaction and don''t share it yet.'
+  - id: c
+    text: 'Decide how far to believe the caption, and say what is still unknown.'
+  - id: d
+    text: 'Search for the photo itself to find where and when it first appeared.'
+  - id: e
+    text: 'Find out from other sources who runs the account that posted it.'
+answer: [b, e, a, d, c]
+scoring: partial
+hint: 'Stop, look sideways, find better coverage, trace, then judge.'
+explanation: |-
+  Pausing comes first because sharing can't be undone. Then you leave the post: who are they, does anyone independent report the flood, and is the picture old? A common finding is a real photo with a wrong date or place. Steps two to four may be swapped without harm. The order given follows the lesson.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: '"Economists agree that a carbon price would cut emissions. So we ought to have one." What is the most accurate comment?'
+options:
+  - id: a
+    text: 'The conclusion follows, because the experts agree.'
+    feedback: 'They agree about an effect, not about what should be done.'
+  - id: b
+    text: 'The appeal fails, because economists aren''t politicians.'
+    feedback: 'For the claim about effects, economists are the right sort of expert.'
+  - id: c
+    text: 'The appeal is worthless, because economists are often wrong.'
+    feedback: 'Being fallible doesn''t make expertise worthless.'
+  - id: d
+    text: 'The experts may support the claim about effects, but the "ought" also needs a claim about what is worth the cost.'
+    feedback: 'Right.'
+answer: d
+hint: 'Split it into a factual part and a "should" part.'
+explanation: |-
+  What a price would do is a factual question that economists study. Whether to have one depends also on fairness, on alternatives and on what else we value. The argument needs a further premise there. Pointing this out takes no side on the policy.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: sources-expertise-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: |-
+  A cardiologist, writing in a medical journal, disagrees with nearly all other cardiologists about a certain drug. You have no medical training. What is the most reasonable attitude?
+options:
+  - id: a
+    text: 'Ignore experts altogether and judge the drug by how it sounds.'
+    feedback: 'That throws away the best evidence you have.'
+  - id: b
+    text: 'Lean toward the consensus, but note that the dissent exists and that new evidence could shift the field.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Accept the dissenter, since great discoveries begin with dissent.'
+    feedback: 'Some do. Most dissent goes nowhere, and you can''t tell which this is.'
+  - id: d
+    text: 'Conclude that the question is 50-50, since experts disagree.'
+    feedback: 'The split isn''t even.'
+answer: b
+hint: 'How are opinions spread, and can you weigh the evidence yourself?'
+explanation: |-
+  With no training you can't settle the matter on its merits, but you can see how opinion is spread. A broad consensus is better evidence than one expert's dissent, and it is not a proof. "Probably the majority is right" fits that.
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: 'True or false: finding out that a study was paid for by a company that profits from its result shows that the result is false.'
+answer: false
+hint: 'Is it the source or the claim that you''ve learned about?'
+explanation: |-
+  False. The funding is a good reason to look harder at the methods and to want independent replication. The result might still be right. To show that it's false you need evidence about the claim itself.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'Which finding would give the **most** additional support to a claim already reported by one reliable newspaper?'
+options:
+  - id: a
+    text: 'Twenty websites repeat it and link to the first newspaper.'
+    feedback: 'One source, twenty copies.'
+  - id: b
+    text: 'A social media poll finds that 80% believe it.'
+    feedback: 'The people polled have mostly read the same report.'
+  - id: c
+    text: 'The first newspaper prints it again the next day.'
+    feedback: 'The same source again.'
+  - id: d
+    text: 'A second newspaper that sent its own reporter and interviewed different witnesses confirms it.'
+    feedback: 'Right.'
+answer: d
+hint: 'Independence is what counts.'
+explanation: 'A second report with its own evidence could have come out differently, so agreement means something. Copies couldn''t have come out differently.'
+```
+
+```mcf-question
+id: c4
+type: matching
+prompt: 'Match each flaw to the appeal that has it.'
+premises:
+  - id: p1
+    text: '"A Nobel-winning chemist says that this is the best violin ever made."'
+  - id: p2
+    text: '"Leading experts have confirmed it."'
+  - id: p3
+    text: '"The report says the bridge is safe." (The report says "safe for light vehicles only".)'
+  - id: p4
+    text: '"One geologist doubts it, so geologists are divided."'
+responses:
+  - id: r1
+    text: 'Misreports how expert opinion is spread'
+  - id: r2
+    text: 'Expert, but in a different field'
+  - id: r3
+    text: 'Source not identified, so it can''t be checked'
+  - id: r4
+    text: 'Quoted without a qualification that matters'
+answer:
+  p1: r2
+  p2: r3
+  p3: r4
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'Go through the conditions for a good appeal to an expert.'
+explanation: |-
+  Chemistry doesn't make a judge of violins. "Leading experts" can't be checked until they are named. Dropping "for light vehicles only" changes the claim. One dissenter doesn't make a division.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  A witness with nothing to gain, who was standing nearby, says that a car ran the red light. The driver's best friend, who was in the car, says that it was green. No other evidence exists. What is the most reasonable conclusion?
+options:
+  - id: a
+    text: 'The light was probably red, though not certainly.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The friend is lying.'
+    feedback: 'The friend may have remembered it wrongly in good faith.'
+  - id: c
+    text: 'Nothing at all can be concluded, because the witnesses disagree.'
+    feedback: 'They aren''t equally placed.'
+  - id: d
+    text: 'The light was certainly red.'
+    feedback: 'Honest witnesses make mistakes.'
+answer: a
+hint: 'Compare the two on the four questions.'
+explanation: |-
+  Both could see. Only the friend has a clear reason to favour one version, consciously or not. That tips the balance toward the neutral witness without making it certain, and without showing that anybody lied.
+```
+
+:::mcf-end

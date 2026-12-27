@@ -1,0 +1,21 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  find-fault-mean: |-
+    function m = pos_mean(v)
+    s = 0;
+    for k = 1:numel(v)
+        if v(k) > 0
+            s = s + v(k);
+        end
+    end
+    m = s/numel(v);
+    end
+    assert(abs(pos_mean([2 -4 6])-2.6667)<1e-4)
+  tolerance-test: prompt
+  weak-test: 'x=[0 1 2 -1]; assert(isequal(x.^3==3*x,[1 0 0 0]==1))'
+  gap-fixed: '= max(diff(sort([12 3 4 20 9])))'
+  bug-char: 'disp(''n = n + 1'')'

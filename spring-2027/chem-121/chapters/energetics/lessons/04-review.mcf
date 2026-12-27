@@ -1,0 +1,256 @@
+---
+id: energetics-review
+title: "\"Chapter review: reaction energetics\""
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: notes
+id: energetics-review-notes
+title: "How to use this review"
+:::
+
+# Mixed review
+
+There are only three ways to a reaction enthalpy in this chapter: measure it (calorimeter), add known reactions (Hess) or use tables of $\Delta_fH^\circ$. A fourth, bond energies, comes with covalent bonding. For each problem, name the way before you begin.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: energetics-review-practice
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: |-
+  A gas gives off 3.20 kJ of heat while it expands from 5.00 L to 18.5 L against a constant 1.00 bar. Find $\Delta U$ in kJ, with its sign.
+answer: -4.55
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Both terms are negative for the system.
+explanation: |-
+  $w = -(1.00)(13.5)(0.100) = -1.35$ kJ. $\Delta U = -3.20-1.35 = -4.55$ kJ.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: |-
+  30.0 g of copper ($c = 0.385$ J g⁻¹ K⁻¹) at 20.0 °C absorbs 212.5 J. What is its final temperature in °C?
+answer: 38.4
+unit: "°C"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\Delta T = q/(mc)$.
+explanation: |-
+  $\Delta T = 212.5/[(30.0)(0.385)] = 18.4$ K, so $T_f = 38.4$ °C.
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  1.60 g of a salt ($M = 40.0$ g/mol) dissolves in 98.4 g of water, and the temperature rises by 7.00 K. With $c = 4.184$ J g⁻¹ K⁻¹ and $C_\text{cal} = 9.0$ J/K, find $\Delta H$ of dissolving in kJ/mol, with its sign.
+answer: -74.8
+unit: "kJ/mol"
+tolerance:
+  relative: 0.015
+hint: |-
+  The solution's mass is 100.0 g.
+explanation: |-
+  $q_\text{surr} = (418.4+9.0)(7.00) = 2992$ J. $n = 0.0400$ mol. $\Delta H = -2.992/0.0400 = -74.8$ kJ/mol.
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: |-
+  Calculate $\Delta H^\circ$ in kJ for $\text{C}_2\text{H}_2(g)+\tfrac52\text{O}_2(g)\rightarrow2\text{CO}_2(g)+\text{H}_2\text{O}(g)$, with $\Delta_fH^\circ$: $\text{C}_2\text{H}_2$ 227.4, $\text{CO}_2$ −393.5, $\text{H}_2\text{O}(g)$ −241.8 kJ/mol.
+answer: -1256.2
+unit: "kJ"
+tolerance:
+  relative: 0.002
+hint: |-
+  Water is a gas here.
+explanation: |-
+  $2(-393.5)-241.8-227.4 = -1256.2$ kJ.
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: |-
+  How many grams of propane must burn ($\Delta H = -2219.9$ kJ/mol) to melt 700 g of ice at 0 °C, if all the heat is used? $\Delta H_\text{fus} = 6.01$ kJ/mol.
+answer: 4.64
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Heat needed: moles of ice times 6.01 kJ.
+explanation: |-
+  $n(\text{ice}) = 700/18.015 = 38.86$ mol, $q = 233.5$ kJ. $n(\text{C}_3\text{H}_8) = 0.1052$ mol, or 4.64 g.
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: |-
+  Given $2\text{Cu}+\text{O}_2\rightarrow2\text{CuO}$, $\Delta H = -314.6$ kJ, and $\text{Cu}_2\text{O}+\tfrac12\text{O}_2\rightarrow2\text{CuO}$, $\Delta H = -146.0$ kJ, find $\Delta H$ in kJ for $2\text{Cu}+\tfrac12\text{O}_2\rightarrow\text{Cu}_2\text{O}$.
+answer: -168.6
+unit: "kJ"
+tolerance:
+  relative: 0.005
+hint: |-
+  Reverse the second equation.
+explanation: |-
+  $-314.6+146.0 = -168.6$ kJ, the tabulated $\Delta_fH^\circ$ of $\text{Cu}_2\text{O}$.
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: |-
+  Which statement about an endothermic reaction in an open, uninsulated beaker is correct?
+options:
+  - id: a
+    text: |-
+      $\Delta H$ is negative
+    feedback: |-
+      Endothermic means $\Delta H>0$.
+  - id: b
+    text: |-
+      The reaction cannot happen without a burner
+    feedback: |-
+      Many endothermic processes run at room temperature.
+  - id: c
+    text: |-
+      Heat flows from the surroundings into the system until the temperatures are equal again
+    feedback: |-
+      The mixture first cools, then warms up.
+  - id: d
+    text: |-
+      The mixture becomes warmer because it absorbs heat
+    feedback: |-
+      It cools, because energy goes from thermal motion into the chemical change.
+answer: c
+hint: |-
+  Where does the energy come from at first?
+explanation: |-
+  The reacting mixture takes energy from its own thermal motion and from the solvent, so its temperature falls. Heat then flows in from the room.
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: |-
+  0.6500 g of naphthalene, $\text{C}_{10}\text{H}_8$ ($M = 128.17$ g/mol), raises the temperature of a bomb calorimeter ($C_\text{cal} = 10.25$ kJ/K) by 2.550 K. Find $\Delta U$ of combustion in kJ/mol, with its sign.
+answer: -5154
+unit: "kJ/mol"
+tolerance:
+  relative: 0.004
+hint: |-
+  Heat released divided by moles.
+explanation: |-
+  $q = 26.14$ kJ. $n = 5.071\times10^{-3}$ mol. $\Delta U = -26.14/5.071\times10^{-3} = -5154$ kJ/mol.
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: |-
+  For $\text{C}_{10}\text{H}_8(s)+12\text{O}_2(g)\rightarrow10\text{CO}_2(g)+4\text{H}_2\text{O}(l)$, take $\Delta U = -5154$ kJ/mol at 298 K. Calculate $\Delta H$ in kJ/mol, to four significant figures.
+answer: -5159
+unit: "kJ/mol"
+tolerance:
+  relative: 0.0008
+hint: |-
+  $\Delta n_\text{gas} = 10-12$.
+explanation: |-
+  $\Delta H = -5154+(-2)(0.008314)(298) = -5154-4.96 = -5159$ kJ/mol.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  Which set of units shows an answer that could be a molar reaction enthalpy?
+options:
+  - id: a
+    text: |-
+      J/K
+    feedback: |-
+      That is a heat capacity.
+  - id: b
+    text: |-
+      L bar
+    feedback: |-
+      That is an energy, but not per mole.
+  - id: c
+    text: |-
+      kJ/mol
+    feedback: |-
+      Energy per amount.
+  - id: d
+    text: |-
+      J g⁻¹ K⁻¹
+    feedback: |-
+      That is a specific heat capacity.
+answer: c
+hint: |-
+  Enthalpy per amount of reaction.
+explanation: |-
+  Reaction enthalpies are energies per mole of reaction as written.
+```
+
+```mcf-question
+id: r11
+type: numeric
+prompt: |-
+  A 1.000 g mixture of powdered aluminium and an inert solid is burned to $\text{Al}_2\text{O}_3$ and releases 20.25 kJ. $\Delta_fH^\circ(\text{Al}_2\text{O}_3) = -1676$ kJ/mol. What percent of the mixture is aluminium?
+answer: 65.2
+unit: "%"
+tolerance:
+  relative: 0.015
+hint: |-
+  How much heat is released per mole of Al?
+explanation: |-
+  One mole of oxide needs 2 mol of Al, so 838 kJ is released per mole of Al. $n = 20.25/838 = 0.02416$ mol, or 0.652 g: 65.2%.
+```
+
+```mcf-question
+id: r12
+type: ordering
+prompt: |-
+  Order the steps for finding $\Delta H$ of neutralisation from a foam-cup experiment.
+items:
+  - id: s1
+    text: |-
+      Extend the cooling line back to the moment of mixing to get $\Delta T$
+  - id: s2
+    text: |-
+      Change the sign to get the heat of the reaction
+  - id: s3
+    text: |-
+      Calculate the heat gained by the solution and the cup
+  - id: s4
+    text: |-
+      Divide by the moles of the limiting reactant
+  - id: s5
+    text: |-
+      Record both temperatures before mixing and the temperature every 30 s after it
+answer: [s5, s1, s3, s2, s4]
+scoring: partial
+hint: |-
+  Data, correction, heat of surroundings, sign, per mole.
+explanation: |-
+  The temperature change must be corrected before it enters $q = (mc+C_\text{cal})\Delta T$. The sign and the division come last.
+```
+
+:::mcf-end

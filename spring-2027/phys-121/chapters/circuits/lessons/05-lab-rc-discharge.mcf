@@ -1,0 +1,221 @@
+---
+id: lab-rc-discharge
+title: 'Lab 2: measuring a capacitor by its discharge'
+description: 'Record or use given discharge data, linearise the exponential, fit it with uncertainties, and find the capacitance.'
+estimated_duration: PT150M
+learning_outcomes:
+  - id: lab-semilog
+    statement: 'Turn exponential data into a straight line and extract the time constant with its uncertainty.'
+  - id: lab-weights
+    statement: 'Explain why transformed data points don''t deserve equal weight.'
+rubrics:
+  - id: rc-lab-rubric
+    title: RC lab report
+    criteria:
+      - id: setup
+        description: Circuit, procedure and safety
+        levels:
+          - {id: full, description: "Labelled circuit diagram with meter and polarity, clear procedure, and correct reasons for the chosen time interval and duration.", points: 4}
+          - {id: part, description: "Circuit and procedure present, but the meter, the polarity or the reasons for the choices are missing.", points: 2}
+          - {id: none, description: "Setup can't be reconstructed.", points: 0}
+      - id: analysis
+        description: Transformation, fit and uncertainty
+        levels:
+          - {id: full, description: "ln V plotted against t with error bars that grow correctly; slope and time constant with uncertainties; C with uncertainty from both the time constant and R.", points: 8}
+          - {id: good, description: "Correct plot and values, with one propagation error or constant error bars.", points: 6}
+          - {id: part, description: "Time constant read from the raw curve only, or a fit without uncertainties.", points: 3}
+          - {id: none, description: "No valid analysis.", points: 0}
+      - id: discussion
+        description: Judgement of the result
+        levels:
+          - {id: full, description: "Compares C with the nominal value using its tolerance, uses residuals to judge the exponential model, and estimates the effect of the meter's resistance with a number.", points: 6}
+          - {id: part, description: "Compares with the nominal value, but the model or the meter effect isn't assessed with numbers.", points: 3}
+          - {id: none, description: "No comparison, or general remarks only.", points: 0}
+      - id: writing
+        description: Clarity
+        levels:
+          - {id: full, description: "Figures and tables are labelled with units, and the conclusion states the result in one sentence.", points: 2}
+          - {id: part, description: "Readable, but with some labels or units missing.", points: 1}
+          - {id: none, description: "Hard to follow.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: lab-rc-discharge-notes
+title: 'Before you start'
+:::
+
+# Lab 2: measuring a capacitor by its discharge
+
+**Question.** The label on an electrolytic capacitor says 470 µF, with a tolerance of $\pm20\%$. What is its actual capacitance, and does its discharge really follow an exponential?
+
+## Idea
+
+Discharging through $R$, the voltage is $V=V_0e^{-t/\tau}$ with $\tau=RC$. Taking logarithms,
+
+$$
+\ln V=\ln V_0-\frac t\tau .
+$$
+
+A plot of $\ln V$ against $t$ is a straight line with slope $-1/\tau$. If the points curve, the model is wrong. (Strictly we take $\ln(V/1\ \mathrm V)$, since a logarithm needs a pure number.)
+
+![A circuit in which a switch first connects a battery to charge a capacitor, then connects the capacitor to discharge through a resistor.](asset:rc-circuit)
+
+## Doing it yourself (optional)
+
+You need a 9 V battery, a resistor near $100\ \mathrm{k\Omega}$, a 470 µF electrolytic capacitor rated for 16 V or more, a multimeter and a phone to film the display next to a stopwatch.
+
+1. Measure $R$ with the multimeter, out of the circuit.
+2. Connect the resistor across the capacitor, and the voltmeter too. Mind the polarity: the stripe on an electrolytic capacitor marks the **negative** lead. Reversed, it can burst.
+3. Touch the battery to the capacitor for a few seconds, then remove it and start timing.
+4. Read $V$ every 15 s for about $3\tau$. Film rather than read by eye: it removes your reaction time.
+
+Stay with batteries. Never use this procedure with the mains or with a capacitor out of an appliance.
+
+## The data set provided
+
+**This data set is synthetic**: computed from an exponential with random scatter added. $R=98.6\pm0.5\ \mathrm{k\Omega}$ is the total discharge resistance, with the meter included. Each voltage has an uncertainty of 0.03 V. Times are taken as exact.
+
+| $t$ (s) | $V$ (V) | $t$ (s) | $V$ (V) |
+|---|---|---|---|
+| 0 | 8.99 | 90 | 1.20 |
+| 15 | 6.38 | 105 | 0.83 |
+| 30 | 4.55 | 120 | 0.56 |
+| 45 | 3.27 | 135 | 0.43 |
+| 60 | 2.29 | 150 | 0.33 |
+| 75 | 1.64 | | |
+
+The same numbers are packaged as `assets/data/rc-lab.csv`.
+
+## Analysis steps
+
+1. **Look at the raw data.** Estimate $\tau$ quickly: $V$ falls to 37% of 8.99 V, which is 3.31 V, just before $t=45$ s. Any fit that doesn't give something like 44 s contains a mistake.
+2. **Transform and propagate.** For $y=\ln V$, $\delta y=\delta V/V$. At $t=0$: $0.03/8.99=0.003$. At $t=150$ s: $0.03/0.33=0.09$. The same meter error matters 27 times more at the end.
+3. **Fit** $y$ against $t$. First without weights. Then, better, with weights $w=1/\delta y^2$ (in Python: `numpy.polyfit(t, y, 1, w=1/dy, cov="unscaled")`, which takes $1/\delta y$, not its square).
+4. **Time constant:** $\tau=-1/\text{slope}$, and $\delta\tau=\tau^2\,\delta(\text{slope})$.
+5. **Capacitance:** $C=\tau/R$ and $\dfrac{\delta C}C=\sqrt{\left(\dfrac{\delta\tau}\tau\right)^2+\left(\dfrac{\delta R}R\right)^2}$.
+6. **Residuals** in units of $\delta y$. About two thirds should lie within $\pm1$, and there should be no trend.
+
+## The meter is part of the circuit
+
+If you measure $R$ alone and then connect a $10\ \mathrm{M\Omega}$ voltmeter across it, the capacitor discharges through both. For $R=98.6\ \mathrm{k\Omega}$ the parallel value is $97.6\ \mathrm{k\Omega}$, 1% less. That error is as large as the statistical one and *always goes the same way*, so taking more readings won't remove it. An electrolytic capacitor also leaks a little through its own insulation, which acts the same way.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-rc-discharge-practice
+title: 'Check your analysis of the provided data'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is $\ln V$ for the reading at $t=75$ s, $V=1.64$ V?'
+answer: 0.495
+tolerance:
+  relative: 0.02
+hint: 'Natural logarithm.'
+explanation: '$\ln1.64=0.495$.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the uncertainty of $\ln V$ at $t=90$ s, where $V=1.20\pm0.03$ V?'
+answer: 0.025
+tolerance:
+  relative: 0.03
+hint: '$\delta(\ln V)=\delta V/V$.'
+explanation: '$\delta y=0.03/1.20=0.025$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'An unweighted fit to the provided data gives slope $-0.02242\ \mathrm{s^{-1}}$. What is the time constant, in s?'
+answer: 44.6
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: '$\tau=-1/\text{slope}$.'
+explanation: '$\tau=1/0.02242=44.6$ s, close to the quick estimate of 44 s.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'With $\tau=44.6$ s and $R=98.6\ \mathrm{k\Omega}$, what is $C$, in µF?'
+answer: 452
+unit: 'µF'
+tolerance:
+  relative: 0.02
+hint: '$C=\tau/R$.'
+explanation: '$C=44.6/(9.86\times10^4)=4.52\times10^{-4}$ F $=452\ \mathrm{\mu F}$.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The time constant has an uncertainty of 1.0%, and $R$ of 0.5%. What is the uncertainty of $C=452\ \mathrm{\mu F}$, in µF, to the nearest whole number?'
+answer: 5
+unit: 'µF'
+tolerance:
+  absolute: 0.4
+hint: 'Add relative uncertainties in quadrature.'
+explanation: '$\delta C/C=\sqrt{0.010^2+0.005^2}=0.0112$, so $\delta C=5\ \mathrm{\mu F}$.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Why should the last points of $\ln V$ count **less** in the fit than the first ones?'
+options:
+  - id: a
+    text: 'The same error in volts is a much larger error in $\ln V$ when $V$ is small.'
+    feedback: 'Correct: $\delta(\ln V)=\delta V/V$.'
+  - id: b
+    text: 'They were taken last, when the experimenter was tired.'
+    feedback: 'The weight should come from an estimated uncertainty, not from a guess about the person.'
+  - id: c
+    text: 'The meter becomes less accurate as time goes on.'
+    feedback: 'Its uncertainty is 0.03 V throughout. The logarithm stretches it.'
+  - id: d
+    text: 'The capacitor no longer behaves exponentially at the end.'
+    feedback: 'That could be tested with the residuals, but isn''t the reason for the weights.'
+answer: a
+hint: 'Compare the error bars at $V=9$ V and $V=0.3$ V.'
+explanation: '$0.03/8.99=0.003$ but $0.03/0.33=0.09$. An unweighted fit pretends they''re equally good, so a scattered last point can tilt the line.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: lab-rc-discharge-assignment
+title: 'Lab report: capacitance from an RC discharge'
+evaluation: manual
+rubric: rc-lab-rubric
+submission:
+  modes: [text, file]
+  maximum_files: 3
+:::
+
+# Your task
+
+Write a report of about two pages using your own measurements or the synthetic data. State clearly which you used.
+
+Include:
+
+1. **Purpose** in one or two sentences.
+2. **Circuit diagram** with the meter and the polarity shown, and the procedure. Explain why readings every 15 s for 150 s are a sensible choice for this $\tau$.
+3. **Data table** with $t$, $V$, $\ln V$ and $\delta(\ln V)$.
+4. **Two graphs**: $V$ against $t$ with the fitted curve, and $\ln V$ against $t$ with growing error bars and the fitted line. Add a residual plot.
+5. **Results**: slope, $\tau$ and $C$, each with uncertainty. If you can, compare a weighted with an unweighted fit.
+6. **Discussion** answering three questions:
+   - Is the exponential model supported? Refer to the residuals.
+   - Does $C$ agree with the label, given its tolerance? Why isn't "4% below nominal" evidence of a bad measurement?
+   - Suppose $R$ had been measured *without* the $10\ \mathrm{M\Omega}$ meter attached. By how much, and in which direction, would your $C$ change?
+7. **Conclusion** with one sentence giving $C\pm\delta C$.
+
+Mark your report with the rubric before looking at the reference values.
+
+**Reference values for the synthetic data.** Unweighted fit: slope $-0.0224\pm0.0002\ \mathrm{s^{-1}}$, $\tau=44.6\pm0.4$ s, $C=452\pm5\ \mathrm{\mu F}$. Weighted fit: $\tau=44.2\pm0.2$ s, $C=448\pm3\ \mathrm{\mu F}$. The value used to generate the data was $452\ \mathrm{\mu F}$. The two fits differ by less than one combined uncertainty. The label's range is 376 to 564 µF, so both agree with it. For the last question: the true discharge resistance would have been $97.6\ \mathrm{k\Omega}$ rather than $98.6\ \mathrm{k\Omega}$, so $C$ would come out 1% larger, about 457 µF.
+
+:::mcf-end

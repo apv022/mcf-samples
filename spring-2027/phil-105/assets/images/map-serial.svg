@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Chain of reasoning</title>
+<rect width="480" height="240" fill="#ffffff"/>
+<rect x="50" y="10" width="380" height="41" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="34" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(1) The sensor was left in the rain.</text>
+<rect x="50" y="100" width="380" height="41" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="124" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(2) The sensor is probably damaged.</text>
+<rect x="30" y="190" width="420" height="41" rx="8" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="214" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(3) We should not trust today’s readings.</text>
+<line x1="240" y1="52" x2="240" y2="86" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="240.0,98.0 246.0,86.0 234.0,86.0" fill="#1a1a1a"/>
+<line x1="240" y1="142" x2="240" y2="176" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="240.0,188.0 246.0,176.0 234.0,176.0" fill="#1a1a1a"/>
+</svg>

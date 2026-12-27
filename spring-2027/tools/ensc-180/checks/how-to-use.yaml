@@ -1,0 +1,4 @@
+samples:
+- []
+questions:
+  setup-sum: '= sum((1:20).^2)'

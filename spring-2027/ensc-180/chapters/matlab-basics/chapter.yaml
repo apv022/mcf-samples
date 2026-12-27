@@ -1,0 +1,7 @@
+id: matlab-basics
+title: MATLAB as a calculator and a language
+description: 'Expressions, variables, precedence, scripts and formatted output.'
+lessons:
+- lessons/01-expressions.mcf
+- lessons/02-scripts-output.mcf
+- lessons/09-review.mcf

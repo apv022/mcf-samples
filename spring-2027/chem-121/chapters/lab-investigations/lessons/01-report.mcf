@@ -1,0 +1,226 @@
+---
+id: lab-report-writing
+title: "Writing a laboratory report"
+estimated_duration: PT50M
+learning_outcomes:
+  - id: report
+    statement: "Write each section of a report so that a reader can check and repeat the work."
+---
+
+:::mcf-activity
+type: notes
+id: lab-report-writing-notes
+title: "A report is an argument"
+:::
+
+# A report is an argument
+
+A marker with forty reports on the desk looks for one thing first: *does the conclusion follow from the numbers?* Everything else in a report exists to let the reader test that. The headings may differ in your lab manual, and its template always wins. The logic does not change.
+
+## The sections and the question that each answers
+
+| Section | Question | Usual length |
+|---|---|---|
+| Title | What was measured, in what, by which method? | 1 line |
+| Purpose | What is the question? | 1 to 3 sentences |
+| Theory | Which equation connects the readings with the result? | a paragraph and the reaction |
+| Procedure | What was really done, and what differed from the manual? | a reference and the changes |
+| Data | What did the instruments say? | tables with units and uncertainties |
+| Calculations | How do you get from data to result? | one complete example, the rest in a table |
+| Results | What came out? | value ± uncertainty, unit |
+| Discussion | How good is it, and why does it differ from what was expected? | the most valuable part |
+| Conclusion | What is the answer to the purpose? | 1 to 3 sentences |
+
+## Tables and graphs that can be read alone
+
+- A table has a number, a title *above* it, column heads with quantity and unit ("$V$ / mL"), and the same number of decimal places in a column.
+- A graph has a number and a caption *below* it, axis names with units, points as symbols (not connected dot to dot), the fitted line with its equation, and scales that fill the space.
+- Refer to both in the text: "Table 1 shows …".
+
+## Writing the discussion
+
+A useful pattern has four steps:
+
+1. **State the result** with its uncertainty and compare it with the reference: "within" or "outside" the interval.
+2. **Name the largest uncertainty** by number, not by feeling.
+3. **Look for systematic errors.** For each: cause → effect on a reading → direction in the result. Check that the direction agrees with what you found. An error that would make your result too high does not explain a value that is too low.
+4. **Propose one improvement** that attacks the largest item.
+
+*Weak:* "The result was off because of human error. More trials would make it more accurate."
+
+*Strong:* "The mean of 5.09% lies 1.8% above the label value of 5.00%, outside the interval of ±0.02%. Random scatter therefore does not explain the difference. If the end point was overshot by one drop (0.05 mL of 21.00 mL), the result would be 0.24% too high, too little to account for it. The label may be rounded, or the density of the sample may differ from the 1.006 g/mL assumed."
+
+The strong version uses numbers to *rule out* an explanation.
+
+## Honest data
+
+Report every run, including the one you rejected, with the reason. Never change, invent or borrow a value. Sharing equipment is normal. Sharing data without saying so is misconduct. Ask what your course permits.
+
+## Worked example: from bad to good
+
+*Purpose, first version:* "In this lab we learned about titration."
+
+*Improved:* "To determine the mass percent of acetic acid in a commercial vinegar by titration with sodium hydroxide that was standardised against potassium hydrogen phthalate."
+
+The improved version names the quantity, the sample, the method and the standard. The conclusion can now answer it in a single sentence.
+
+*Result, first version:* "molarity = 0.8522864".
+
+*Improved:* "$c(\text{CH}_3\text{COOH}) = 0.852\pm0.003$ mol/L ($N = 3$, 95% confidence)."
+
+## A harmless rehearsal at home
+
+You can practise measurement and statistics with water, a medicine dropper and a kitchen scale that reads to 1 g:
+
+1. Count 200 drops of tap water into a small glass on the scale and record the mass. Calculate the average mass of a drop.
+2. Repeat five times. Give mean, standard deviation and 95% confidence interval.
+3. Now hold the dropper at a slant and do five more. Is the difference real, judged by the two intervals?
+4. Write the discussion in the four steps above.
+
+Use only water. Do no chemistry experiments at home: a kitchen has no fume hood, no eyewash and no waste collection.
+
+## Recap
+
+Purpose and conclusion are a question and its answer. One full sample calculation. Results with uncertainty. Discussion: compare, quantify, direction, improvement.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-report-writing-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: multiple_choice
+prompt: |-
+  A result is 3% *too low*. Which error could be the cause in the titration of an acid sample with standard NaOH?
+options:
+  - id: a
+    text: |-
+      The end point was overshot
+    feedback: |-
+      Makes the result too high.
+  - id: b
+    text: |-
+      Some of the acid sample was spilled before the titration
+    feedback: |-
+      Less NaOH is needed, so the result is too low.
+  - id: c
+    text: |-
+      A bubble left the buret tip during the titration
+    feedback: |-
+      Makes the recorded volume too large and the result too high.
+  - id: d
+    text: |-
+      Water was added to the titration flask
+    feedback: |-
+      No effect.
+answer: b
+hint: |-
+  Follow each error to the recorded volume of NaOH.
+explanation: |-
+  Only a loss of acid reduces the recorded volume. An error named in a discussion must fit the *direction* of the deviation.
+```
+
+```mcf-question
+id: a2
+type: ordering
+prompt: |-
+  Put the steps of a strong discussion in order.
+items:
+  - id: s1
+    text: |-
+      State the result with its uncertainty and compare it with the reference value
+  - id: s2
+    text: |-
+      Name systematic errors that act in the observed direction and estimate their size
+  - id: s3
+    text: |-
+      Propose a change that reduces the largest contribution
+  - id: s4
+    text: |-
+      Decide whether random error alone can explain the difference
+answer: [s1, s4, s2, s3]
+scoring: partial
+hint: |-
+  Fact, test, cause, improvement.
+explanation: |-
+  Without the comparison no cause can be tested, and without the size of the causes no sensible improvement can be chosen.
+```
+
+```mcf-question
+id: a3
+type: multiple_select
+prompt: |-
+  Which belong in the *data* section and not in the results or discussion?
+options:
+  - id: a
+    text: |-
+      The initial and final buret readings
+    feedback: |-
+      Raw data.
+  - id: b
+    text: |-
+      The observation that the solution turned cloudy
+    feedback: |-
+      An observation made during the experiment.
+  - id: c
+    text: |-
+      The probable effect of a dirty cuvette
+    feedback: |-
+      Belongs in the discussion.
+  - id: d
+    text: |-
+      The mean concentration
+    feedback: |-
+      A result.
+  - id: e
+    text: |-
+      The balance reading for each sample
+    feedback: |-
+      Raw data.
+answer: [a, b, e]
+scoring: partial
+hint: |-
+  What did instruments and eyes supply directly?
+explanation: |-
+  Data are what was read or seen. Anything calculated or interpreted follows later.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  Which graph caption is best?
+options:
+  - id: a
+    text: |-
+      "Figure 2. $y$ against $x$."
+    feedback: |-
+      Quantities are missing.
+  - id: b
+    text: |-
+      "Figure 2. Graph of our data."
+    feedback: |-
+      Says nothing.
+  - id: c
+    text: |-
+      "Figure 2. Absorbance at 395 nm of nickel(II) standards against concentration, with least-squares line $A = 5.10c+0.003$."
+    feedback: |-
+      Quantity, sample, conditions and fit.
+  - id: d
+    text: |-
+      "Figure 2. The graph shows that the experiment was a success."
+    feedback: |-
+      A judgement without content.
+answer: c
+hint: |-
+  Could a reader understand the figure without the text?
+explanation: |-
+  A caption names the quantities, the sample, the conditions and what the line means.
+```
+
+:::mcf-end

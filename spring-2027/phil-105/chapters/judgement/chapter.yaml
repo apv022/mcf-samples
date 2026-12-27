@@ -1,0 +1,9 @@
+id: judgement
+title: 'Bias, decisions and values'
+description: 'Predictable errors in judgement, ways to counter them, choosing under uncertainty, and moral reasoning.'
+lessons:
+  - lessons/01-biases.mcf
+  - lessons/02-debiasing.mcf
+  - lessons/03-decisions.mcf
+  - lessons/04-moral.mcf
+  - lessons/05-judgement-review.mcf

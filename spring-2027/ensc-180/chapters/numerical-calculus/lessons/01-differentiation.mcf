@@ -1,0 +1,306 @@
+---
+id: differentiation
+title: Numerical differentiation
+description: 'Forward and central differences, truncation against rounding error, choosing the step, and noisy data.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+completion:
+  all:
+  - activity: differentiation-notes
+    requirement: viewed
+  - activity: differentiation-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: differentiation-notes
+title: Slopes from numbers
+:::
+
+# Numerical differentiation
+
+A radar gives the position of a car every 0.1 s, and you want its speed. There is no formula to differentiate, only samples. The definition of the derivative takes a limit $h\to0$; on a computer you must stop at some $h>0$. How wrong is the result, and which $h$ is best?
+
+## Three formulas
+
+$$\text{forward: }\frac{f(x+h)-f(x)}{h}\qquad\text{backward: }\frac{f(x)-f(x-h)}{h}\qquad\text{central: }\frac{f(x+h)-f(x-h)}{2h}$$
+
+Their errors follow from Taylor's theorem, $f(x\pm h)=f(x)\pm hf'(x)+\frac{h^2}{2}f''(x)\pm\frac{h^3}{6}f'''(x)+\dots$
+
+**Forward:** subtract $f(x)$ and divide by $h$: $\ f'(x)+\frac h2f''(x)+\dots$ The error is about $\frac h2f''$. It is **first order**, written $O(h)$: halve $h$ and the error halves.
+
+**Central:** subtract the two series. The $f''$ terms cancel, leaving $f'(x)+\frac{h^2}{6}f'''(x)+\dots$ This is **second order**, $O(h^2)$: halve $h$ and the error falls by 4. The central formula costs the same two evaluations and is nearly always better.
+
+```matlab
+f = @sin;  x = 1;  exact = cos(1);
+for h = [0.1 0.05 0.025]
+    fwd = (f(x+h) - f(x))/h;
+    cen = (f(x+h) - f(x-h))/(2*h);
+    fprintf('h=%.3f  forward %.2e  central %.2e\n', h, abs(fwd-exact), abs(cen-exact))
+end
+```
+```text
+h=0.100  forward 4.29e-02  central 9.00e-04
+h=0.050  forward 2.13e-02  central 2.25e-04
+h=0.025  forward 1.06e-02  central 5.63e-05
+```
+
+The columns fall by factors of 2 and 4, as predicted. Looking at the *ratio* of errors is the standard test that a method has been programmed correctly.
+
+## Why not take $h=10^{-15}$?
+
+The error from cutting off the series is the **truncation error**, and it shrinks with $h$. But $f(x+h)-f(x)$ subtracts nearly equal numbers. Each carries a rounding error near $\epsilon|f|$ with $\epsilon\approx10^{-16}$, and dividing by $h$ makes it $\epsilon|f|/h$. This **rounding error** grows as $h$ shrinks.
+
+![Log-log plot of the error of the forward and central difference against the step h. Each curve is V-shaped: on the right the error falls with slope 1 or 2 as h decreases; on the left it rises again because of rounding. The minima are near 1e-8 and 1e-5.](asset:fig-diff-error)
+
+The total is smallest where both are about equal:
+
+- forward: $h\approx\sqrt\epsilon\approx10^{-8}$ (best error about $10^{-8}$);
+- central: $h\approx\epsilon^{1/3}\approx10^{-5}$ (best error about $10^{-11}$).
+
+These steps are for $x$ and $f$ of size about 1. Scale $h$ with $|x|$ otherwise.
+
+## Second derivative
+
+Adding the two Taylor series instead of subtracting gives
+$$f''(x)\approx\frac{f(x+h)-2f(x)+f(x-h)}{h^2},\quad\text{error }\approx\frac{h^2}{12}f^{(4)}(x).$$
+You have met the pattern 1, −2, 1 already: it is a row of the matrix in the heated-rod example.
+
+## Derivatives of sampled data
+
+For samples at a fixed spacing you can't choose $h$. `diff(y)./diff(t)` gives one value per *interval*, belonging to the **midpoints** of the intervals, and the result is one element shorter. `gradient(y,dt)` uses central differences inside and one-sided differences at the ends, and keeps the length.
+
+**Noise is amplified.** If each reading has the standard deviation $\sigma$, then the difference has $\sqrt2\sigma$, and the forward derivative has $\sqrt2\,\sigma/\Delta t$. With $\sigma=1$ cm at $\Delta t=0.01$ s the "velocity" has a noise of 1.4 m/s. Smooth first, or fit a curve and differentiate the fit.
+
+## Worked example 1: speed from positions
+
+*State.* `t = 0:0.5:2` s and `x = [0 1.3 5.2 11.7 20.8]` m. Estimate the speed at $t=1$ s, and the speed at every sample.
+
+*Plan.* At $t=1$, central: $\frac{11.7-1.3}{2\cdot0.5}$. For all samples, `gradient`.
+
+*Solve.*
+
+```matlab
+t = 0:0.5:2;
+x = [0 1.3 5.2 11.7 20.8];
+v = gradient(x, 0.5);
+fprintf('%.2f ', v), fprintf('m/s\n')
+tm = (t(1:end-1) + t(2:end))/2;
+fprintf('%.2f ', diff(x)./diff(t)), fprintf('m/s at t = '), fprintf('%.2f ', tm), fprintf('\n')
+```
+```text
+2.60 5.20 10.40 15.60 18.20 m/s
+2.60 7.80 13.00 18.20 m/s at t = 0.25 0.75 1.25 1.75
+```
+
+*Check.* The data follow $x=5.2t^2$, so $v=10.4t$: exactly 5.2, 10.4 and 15.6 at the inner points. The end values, 2.6 and 18.2, should be 0 and 20.8: the one-sided formulas are much worse. For a quadratic the central formula is exact, because $f'''=0$.
+
+## Worked example 2: verifying a hand-derived derivative
+
+*State.* You derived $g'(x)=\dfrac{1-x^2}{(1+x^2)^2}$ for $g(x)=\dfrac{x}{1+x^2}$ and want to check it before you use it in a larger program.
+
+*Plan.* Compare it with a central difference at several points that aren't special. Expect agreement to about $10^{-10}$.
+
+*Solve.*
+
+```matlab
+g  = @(x) x./(1 + x.^2);
+dg = @(x) (1 - x.^2)./(1 + x.^2).^2;
+x = [-2.3 0.4 1.7];  h = 1e-5;
+num = (g(x+h) - g(x-h))/(2*h);
+fprintf('largest difference below 1e-9: %d\n', max(abs(num - dg(x))) < 1e-9)
+```
+```text
+largest difference below 1e-9: 1
+```
+
+*Check.* Would the test notice a mistake? With the sign error $1+x^2$ in the numerator the difference would be of order 1. This "gradient check" takes two minutes and saves hours.
+
+## Common mistakes and how to spot them
+
+- **Missing parentheses:** `(f(x+h)-f(x-h))/2*h` multiplies by $h$.
+- **$h$ much too small.** The result changes erratically from digit to digit.
+- **Plotting `diff(y)` against `t`.** The lengths differ by one. Use the midpoints.
+- **Differentiating raw noisy data twice.** The noise is multiplied by about $1/\Delta t^2$.
+
+## Recap
+
+Forward $O(h)$ with error $\frac h2f''$; central $O(h^2)$ with error $\frac{h^2}{6}f'''$. Total error = truncation (falls with $h$) + rounding (grows as $1/h$). Good steps: $10^{-8}$ and $10^{-5}$. Noise is amplified by $1/\Delta t$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: differentiation-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: nd-central
+type: numeric
+prompt: '$f(1.9)=3.61$, $f(2.0)=4.00$ and $f(2.1)=4.41$. What is the central-difference estimate of $f''(2)$?'
+answer: 4
+tolerance:
+  absolute: 0.001
+hint: 'Divide by $2h$, not by $h$.'
+explanation: '$\frac{4.41-3.61}{0.2}=4.00$. The function is $x^2$, for which the central difference is exact.'
+```
+
+```mcf-question
+id: nd-forward-error
+type: numeric
+prompt: 'For $f(x)=x^2$, what is the exact error (estimate minus true value) of the forward difference with $h=0.01$?'
+answer: 0.01
+tolerance:
+  absolute: 0.0001
+hint: 'Expand $\frac{(x+h)^2-x^2}{h}$.'
+explanation: '$\frac{2xh+h^2}{h}=2x+h$. The error is $h=0.01$ at every $x$, in agreement with $\frac h2f''''=\frac h2\cdot2$.'
+```
+
+```mcf-question
+id: nd-order
+type: numeric
+prompt: 'A central difference has the error $6.4\times10^{-5}$ with $h=0.08$. What error do you expect with $h=0.02$ (truncation dominates)?'
+answer: 4.0e-06
+tolerance:
+  relative: 0.01
+hint: 'Second order: the step is 4 times smaller.'
+explanation: '$6.4\times10^{-5}/4^2=4.0\times10^{-6}$, that is $0.000004$.'
+```
+
+```mcf-question
+id: nd-second
+type: numeric
+prompt: 'Heights 12.0, 15.1 and 17.2 m are measured at 0.4 s intervals. What acceleration (second difference) do they give, in m/s²? Give 3 significant figures.'
+answer: -6.25
+unit: m/s²
+tolerance:
+  relative: 0.005
+hint: '$\frac{y_3-2y_2+y_1}{h^2}$.'
+explanation: '$\frac{17.2-30.2+12.0}{0.16}=\frac{-1.0}{0.16}=-6.25$ m/s².'
+```
+
+```mcf-question
+id: nd-too-small
+type: multiple_choice
+prompt: 'A student uses the forward difference with $h=10^{-17}$ at $x=1$ and gets exactly 0. Why?'
+options:
+- id: a
+  text: '`1 + 1e-17` rounds to 1, so the numerator is 0'
+  feedback: 'Correct: $h$ is below half the gap `eps`.'
+- id: b
+  text: The truncation error is too large
+  feedback: 'With such a tiny $h$ it is negligible.'
+- id: c
+  text: 'MATLAB can''t store $10^{-17}$'
+  feedback: 'It can; the *sum* is the problem.'
+- id: d
+  text: The derivative of the function is 0 at 1
+  feedback: It happens for every function.
+answer: a
+hint: 'What is `eps(1)`?'
+explanation: 'The gap between doubles at 1 is $2.2\times10^{-16}$. Adding $10^{-17}$ changes nothing, so $f(x+h)-f(x)=0$.'
+```
+
+```mcf-question
+id: nd-noise
+type: numeric
+prompt: 'Position readings have a standard deviation of 2 mm and are taken every 0.05 s. What is the standard deviation of the speed computed by forward differences, in mm/s? Give 3 significant figures.'
+answer: 56.6
+unit: mm/s
+tolerance:
+  relative: 0.005
+hint: Independent errors of two readings add in squares.
+explanation: '$\frac{\sqrt2\cdot2}{0.05}=56.6$ mm/s.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: differentiation-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: nd-code
+type: numeric
+prompt: |-
+  What does this display? Give 2 decimals.
+
+  ```matlab
+  f = @(x) x.^3;
+  h = 0.1;
+  fprintf('%.2f\n', (f(2+h) - f(2-h))/(2*h))
+  ```
+answer: 12.01
+tolerance:
+  absolute: 0.001
+hint: 'The error of the central formula is $\frac{h^2}{6}f''''''$.'
+explanation: 'The exact derivative is 12, $f''''''=6$, so the error is $h^2=0.01$, giving 12.01.'
+````
+
+```mcf-question
+id: nd-table
+type: multiple_choice
+prompt: 'A log-log plot of the error of your central difference against $h$ shows slope 1 instead of 2 on the right side. What is the most likely cause?'
+options:
+- id: a
+  text: The computer has too few digits
+  feedback: Truncation error is independent of this.
+- id: b
+  text: The code uses a one-sided formula or wrong points somewhere
+  feedback: 'Correct: slope 1 means first order.'
+- id: c
+  text: The function is too smooth
+  feedback: Smooth functions show the expected order.
+- id: d
+  text: Rounding error
+  feedback: 'Rounding shows on the left side, with a negative slope.'
+answer: b
+hint: The slope is the order of the method.
+explanation: 'The observed order is a sharp test of an implementation. A first-order slope means that the $f''''$ terms did not cancel.'
+```
+
+```mcf-question
+id: nd-gradient
+type: numeric
+prompt: 'What does `gradient([1 4 9 16 25], 1)` return as its **first** element?'
+answer: 3
+tolerance:
+  absolute: 0
+hint: At the ends only one-sided differences are possible.
+explanation: '$\frac{4-1}{1}=3$. The inner values are central: 4, 6, 8, which are exact for $x^2$.'
+```
+
+```mcf-question
+id: nd-midpoint
+type: multiple_choice
+prompt: '`v = diff(x)./diff(t)` is to be plotted with the right time axis. Which vector belongs with `v`?'
+options:
+- id: a
+  text: '`diff(t)`'
+  feedback: 'These are durations, not times.'
+- id: b
+  text: '`(t(1:end-1)+t(2:end))/2`'
+  feedback: 'Correct: the midpoints of the intervals.'
+- id: c
+  text: '`t`'
+  feedback: One element too many.
+- id: d
+  text: '`t(2:end)`'
+  feedback: 'The right length, but shifted by half a step.'
+answer: b
+hint: At which time is the average speed of an interval the best estimate?
+explanation: 'The difference quotient is a central difference for the midpoint, so it is second-order accurate there and only first-order at the ends of the interval.'
+```
+
+:::mcf-end

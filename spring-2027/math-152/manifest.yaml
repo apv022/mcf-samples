@@ -1,0 +1,178 @@
+mcf: "1.1"
+kind: course
+id: spring-2027-math-152
+title: "MATH 152: Calculus II"
+language: en-CA
+version: "1.0.0"
+description: "A complete first-year course in integral calculus, differential equations, and infinite series, written to accompany the subject matter of MATH 152 at Simon Fraser University. Independent study material: not produced, reviewed, or endorsed by SFU."
+authors: ["Theoria course team"]
+license: CC-BY-4.0
+subjects: [mathematics, calculus]
+keywords: [integration, applications of integration, improper integrals, numerical integration, differential equations, parametric curves, sequences, series, power series, Taylor series]
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT130H
+prerequisites:
+  - statement: "First-term differential calculus: limits, derivatives and the differentiation rules, linear approximation, and curve sketching."
+  - statement: "Algebra and trigonometry: factoring, rational expressions, exponent and logarithm laws, exact values and identities for sine, cosine and tangent."
+learning_outcomes:
+  - id: integral-meaning
+    statement: "Set up Riemann sums, interpret the definite integral as a limit and as net change, and use both parts of the Fundamental Theorem of Calculus."
+  - id: techniques
+    statement: "Choose and carry out substitution, integration by parts, trigonometric methods, and partial fractions."
+  - id: applications
+    statement: "Build integrals for area, volume, work, average value, arc length, centres of mass and related quantities by slicing, and check the units and size of the result."
+  - id: approximate-improper
+    statement: "Approximate integrals with guaranteed error bounds and decide whether improper integrals converge."
+  - id: parametric-polar
+    statement: "Use calculus on parametric and polar curves."
+  - id: differential-equations
+    statement: "Translate a rate statement into a differential equation, solve separable equations, and interpret growth, cooling, mixing, and logistic models."
+  - id: series-convergence
+    statement: "Decide whether sequences and series converge, justify the decision with a named test and its hypotheses, and bound the error of a partial sum."
+  - id: power-series
+    statement: "Find intervals of convergence, build Taylor and Maclaurin series, and use them to approximate functions, integrals and limits with an error bound."
+chapters:
+  - source: chapters/start-here
+  - source: chapters/definite-integral
+  - source: chapters/areas-volumes-work
+  - source: chapters/integration-techniques
+  - source: chapters/numerical-improper
+  - source: chapters/further-applications
+  - source: chapters/parametric-polar
+  - source: chapters/differential-equations
+assets:
+  - id: riemann-sums
+    source: assets/images/riemann-sums.svg
+    media_type: image/svg+xml
+    title: "Left and right rectangles"
+    description: "The curve y = sqrt(x) on [0, 4] with four left-endpoint rectangles below it and four right-endpoint rectangles above it."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: signed-area
+    source: assets/images/signed-area.svg
+    media_type: image/svg+xml
+    title: "Signed area"
+    description: "A curve above the x-axis from 0 to 2 with area marked plus, and below the axis from 2 to 3 with area marked minus."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: ftc-strip
+    source: assets/images/ftc-strip.svg
+    media_type: image/svg+xml
+    title: "Why the derivative of the area is the height"
+    description: "Area under y = f(t) from a to x, with one extra thin strip of width h and height about f(x)."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: region-between
+    source: assets/images/region-between.svg
+    media_type: image/svg+xml
+    title: "Area between two curves"
+    description: "The line y = x + 2 above the parabola y = x^2 between x = -1 and 2, with one vertical slice."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: washer
+    source: assets/images/washer.svg
+    media_type: image/svg+xml
+    title: "A washer"
+    description: "Left: region between an outer and inner curve above an axis with one vertical slice. Right: the ring the slice sweeps out, with radii R and r."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: shell
+    source: assets/images/shell.svg
+    media_type: image/svg+xml
+    title: "A cylindrical shell, unrolled"
+    description: "Left: a tube of radius r and height h around a vertical axis. Right: the tube cut open into a slab of length 2 pi r, height h and thickness dx."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: cone-tank
+    source: assets/images/cone-tank.svg
+    media_type: image/svg+xml
+    title: "Pumping water from a cone"
+    description: "Conical tank, point down, 6 m tall, top radius 2 m, water to 4.5 m, a layer at height y with radius y/3 and outlet at 7 m."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: average-height
+    source: assets/images/average-height.svg
+    media_type: image/svg+xml
+    title: "Average value as a height"
+    description: "A curve on [a, b] with the horizontal line at its average value."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: trig-triangles
+    source: assets/images/trig-triangles.svg
+    media_type: image/svg+xml
+    title: "Triangles for trigonometric substitution"
+    description: "Three right triangles showing which sides are x, a and the square root for the sine, tangent and secant substitutions."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: trap-mid
+    source: assets/images/trap-mid.svg
+    media_type: image/svg+xml
+    title: "Trapezoid and midpoint on one strip"
+    description: "A concave-down curve over one strip with the trapezoid chord below it and the tangent line at the midpoint above it."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: improper-compare
+    source: assets/images/improper-compare.svg
+    media_type: image/svg+xml
+    title: "Finite and infinite tails"
+    description: "The curves 1/x and 1/x^2 for x at least 1, with the lower area equal to 1 and the upper area infinite."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: arc-element
+    source: assets/images/arc-element.svg
+    media_type: image/svg+xml
+    title: "The arc length element"
+    description: "A curve with one small piece enlarged as the hypotenuse of a triangle with legs dx and dy."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: centroid
+    source: assets/images/centroid.svg
+    media_type: image/svg+xml
+    title: "Strip and centroid"
+    description: "A region under a curve with a vertical strip whose midpoint is marked, and the centroid of the region."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: hydro-plate
+    source: assets/images/hydro-plate.svg
+    media_type: image/svg+xml
+    title: "Water pressure on a triangular plate"
+    description: "A triangular plate, point down, below the water surface, with a strip at depth h of width w(h) and arrows showing pressure growing with depth."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: param-loop
+    source: assets/images/param-loop.svg
+    media_type: image/svg+xml
+    title: "A parametric curve with a loop"
+    description: "The curve x = t^2 - 2, y = t^3 - 4t with its crossing point, horizontal and vertical tangents and direction of travel."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: polar-sector
+    source: assets/images/polar-sector.svg
+    media_type: image/svg+xml
+    title: "A thin polar sector"
+    description: "A cardioid with one thin sector shaded from the origin."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: direction-field
+    source: assets/images/direction-field.svg
+    media_type: image/svg+xml
+    title: "Direction field of y prime = x minus y"
+    description: "Short slope segments for y prime = x - y with the solution through (0, 1) and the line y = x - 1."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: mixing-tank
+    source: assets/images/mixing-tank.svg
+    media_type: image/svg+xml
+    title: "A mixing tank"
+    description: "A stirred tank with labelled inflow and outflow of salt."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: logistic-curves
+    source: assets/images/logistic-curves.svg
+    media_type: image/svg+xml
+    title: "Logistic growth"
+    description: "Two solutions of the logistic equation: one from a small start with its inflection at M/2 and one from above M."
+    creator: "Theoria course team"
+    license: CC-BY-4.0

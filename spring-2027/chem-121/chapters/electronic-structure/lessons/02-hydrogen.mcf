@@ -1,0 +1,330 @@
+---
+id: hydrogen-atom
+title: "\"The hydrogen spectrum and the Bohr model\""
+estimated_duration: PT60M
+learning_outcomes:
+  - id: levels
+    statement: "Use the energy levels of hydrogen to calculate wavelengths of emission and absorption."
+  - id: bohr
+    statement: "State what the Bohr model gets right and where it fails."
+completion:
+  all:
+    - activity: hydrogen-atom-notes
+      requirement: viewed
+    - activity: hydrogen-atom-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: hydrogen-atom-notes
+title: "Lines instead of a rainbow"
+:::
+
+# Lines instead of a rainbow
+
+Send white light through a prism and you see a continuous band. Send the light of a hydrogen discharge tube through it and you see only a few thin lines: red at 656 nm, blue-green at 486 nm, violet at 434 nm and 410 nm. Every hydrogen sample in the universe gives the same ones. Why only these?
+
+## Quantised energy
+
+If an atom gives off only certain photon energies, it can only have certain energies itself. For hydrogen:
+
+$$
+E_n = -\frac{R_H}{n^2}\qquad R_H = 2.180\times10^{-18}\ \text{J} = 13.606\ \text{eV} = 1312\ \text{kJ/mol}\qquad n = 1,2,3,\ldots
+$$
+
+Zero is chosen as the energy of an electron that is just free. All bound states are therefore negative. $n = 1$ is the **ground state**, everything above it an **excited state**. The levels crowd together as $n$ grows.
+
+A transition from $n_i$ to $n_f$ changes the atom's energy by
+
+$$
+\Delta E = E_f-E_i = -R_H\left(\frac1{n_f^2}-\frac1{n_i^2}\right)\qquad E_\text{photon} = \lvert\Delta E\rvert = \frac{hc}{\lambda}
+$$
+
+$\Delta E<0$: a photon is emitted. $\Delta E>0$: a photon must be absorbed, and it must have *exactly* this energy.
+
+![Energy levels of hydrogen with groups of downward arrows. Lyman series to n equals 1 in the ultraviolet, Balmer to n equals 2 in the visible, Paschen to n equals 3 in the infrared](asset:hydrogen-levels)
+
+Written for wavelength directly:
+
+$$
+\frac1\lambda = R_\infty\left(\frac1{n_\text{low}^2}-\frac1{n_\text{high}^2}\right)\qquad R_\infty = 1.0974\times10^7\ \text{m}^{-1}
+$$
+
+The series are named by the *lower* level: Lyman (1, ultraviolet), Balmer (2, partly visible), Paschen (3, infrared).
+
+## The Bohr model
+
+Bohr (1913) derived these energies by assuming that the electron circles the nucleus only on orbits whose angular momentum is a multiple of $h/2\pi$. He obtained radii $r_n = n^2a_0/Z$, with $a_0 = 52.9$ pm, and for any species with **one** electron:
+
+$$
+E_n = -R_H\frac{Z^2}{n^2}
+$$
+
+It is right for H, He⁺, Li²⁺ and so on. It fails for every atom with two or more electrons, it cannot explain bonds, and it gives no reason for its own rule. The next lesson replaces the orbits. The energies stay.
+
+## Ionization
+
+The ionization energy is the energy from the current level to $n = \infty$: $R_HZ^2/n^2$. From the ground state of hydrogen it is 13.6 eV, or 1312 kJ/mol.
+
+## Worked example 1: a Balmer line
+
+*Which wavelength is emitted in the transition $n = 5\rightarrow2$?*
+
+$$
+\frac1\lambda = 1.0974\times10^7\left(\frac14-\frac1{25}\right) = 1.0974\times10^7(0.2100) = 2.3045\times10^6\ \text{m}^{-1}
+$$
+
+$\lambda = 4.339\times10^{-7}$ m $= 433.9$ nm, violet.
+
+**Check.** All Balmer lines must lie between 656 nm ($3\rightarrow2$) and the limit 364.5 nm ($\infty\rightarrow2$). It does.
+
+## Worked example 2: find the unknown level
+
+*A hydrogen atom in the state $n = 2$ absorbs a photon of 410.1 nm. In what state does it end? How much more energy, in eV, would ionize it from there?*
+
+$$
+\frac1{n^2} = \frac14-\frac1{R_\infty\lambda} = 0.2500-\frac1{(1.0974\times10^7)(410.1\times10^{-9})} = 0.2500-0.2222 = 0.0278
+$$
+
+$n = 0.0278^{-1/2} = 6.00$. The state is $n = 6$.
+
+**Ionization from $n = 6$:** $13.606/36 = 0.378$ eV.
+
+**Check.** $n$ must be a whole number. If you get 5.7, something is wrong: a calculator slip or the wrong starting level.
+
+## Common mistakes
+
+- Using $\dfrac{1}{(n_f-n_i)^2}$ instead of the difference of two fractions.
+- A negative wavelength: use $\lvert\Delta E\rvert$ for photons.
+- Assuming that a photon with *more* than the needed energy will also be absorbed between two bound levels. It will not. (Above the ionization limit any energy works, since the free electron can take up the rest.)
+- Forgetting $Z^2$ for He⁺.
+
+## Recap
+
+$E_n = -13.606Z^2/n^2$ eV. Photon energy = difference of levels. Series named by the lower level. Only one-electron species obey this formula.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: hydrogen-atom-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  What is the energy, in eV with sign, of the $n = 3$ level of hydrogen?
+answer: -1.51
+unit: "eV"
+tolerance:
+  relative: 0.01
+hint: |-
+  $-13.606/n^2$.
+explanation: |-
+  $-13.606/9 = -1.51$ eV.
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  Find the wavelength, in nm, of the transition $n = 4\rightarrow2$ in hydrogen.
+answer: 486
+unit: "nm"
+tolerance:
+  relative: 0.005
+hint: |-
+  $\tfrac14-\tfrac1{16} = 0.1875$.
+explanation: |-
+  $1/\lambda = 1.0974\times10^7\times0.1875 = 2.0576\times10^6$ m⁻¹, so $\lambda = 486$ nm.
+```
+
+```mcf-question
+id: a3
+type: numeric
+prompt: |-
+  What is the longest wavelength, in nm, that a hydrogen atom in its *ground state* can absorb?
+answer: 122
+unit: "nm"
+tolerance:
+  relative: 0.01
+hint: |-
+  The longest wavelength belongs to the smallest energy step from $n = 1$.
+explanation: |-
+  $n = 1\rightarrow2$: $1/\lambda = 1.0974\times10^7\times\tfrac34$, $\lambda = 121.5 \approx 122$ nm, in the ultraviolet. This is why cold hydrogen gas looks transparent.
+```
+
+```mcf-question
+id: a4
+type: numeric
+prompt: |-
+  How much energy, in eV, is needed to remove the electron from $\text{He}^+$ in its ground state?
+answer: 54.4
+unit: "eV"
+tolerance:
+  relative: 0.005
+hint: |-
+  One electron, $Z = 2$.
+explanation: |-
+  $13.606\times2^2 = 54.4$ eV, four times that of hydrogen.
+```
+
+```mcf-question
+id: a5
+type: multiple_choice
+prompt: |-
+  Which transition in hydrogen emits the photon with the shortest wavelength?
+options:
+  - id: a
+    text: |-
+      $n = 1\rightarrow2$
+    feedback: |-
+      This is an absorption.
+  - id: b
+    text: |-
+      $n = 6\rightarrow2$
+    feedback: |-
+      3.02 eV.
+  - id: c
+    text: |-
+      $n = 2\rightarrow1$
+    feedback: |-
+      10.2 eV, larger than any other listed.
+  - id: d
+    text: |-
+      $n = 7\rightarrow3$
+    feedback: |-
+      1.23 eV.
+answer: c
+hint: |-
+  The gap between 1 and 2 is larger than everything above 2.
+explanation: |-
+  Shortest wavelength is largest energy: $13.606(1-\tfrac14) = 10.2$ eV. All transitions that end at $n = 2$ stay below 3.40 eV.
+```
+
+```mcf-question
+id: a6
+type: numeric
+prompt: |-
+  Hydrogen atoms emit light of 1875 nm in a transition that starts at $n = 4$. At which level does it end?
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  Infrared: which series is it?
+explanation: |-
+  $\dfrac1{n^2} = \dfrac1{16}+\dfrac1{(1.0974\times10^7)(1.875\times10^{-6})} = 0.0625+0.0486 = 0.1111$, so $n = 3$ (Paschen).
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: hydrogen-atom-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  Calculate the wavelength, in nm, of the $n = 6\rightarrow3$ transition of hydrogen.
+answer: 1094
+unit: "nm"
+tolerance:
+  relative: 0.005
+hint: |-
+  $\tfrac19-\tfrac1{36} = \tfrac1{12}$.
+explanation: |-
+  $1/\lambda = 1.0974\times10^7/12 = 9.145\times10^5$ m⁻¹, $\lambda = 1094$ nm, infrared.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  How much energy, in kJ per mole of atoms, ionizes hydrogen atoms that are in the state $n = 3$?
+answer: 146
+unit: "kJ/mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  $R_H/n^2$ with $R_H = 1312$ kJ/mol.
+explanation: |-
+  $1312/9 = 145.8 \approx 146$ kJ/mol.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  A photon of 11.0 eV strikes a hydrogen atom in its ground state. The levels lie at −13.6, −3.40, −1.51 eV and so on. What happens?
+options:
+  - id: a
+    text: |-
+      The atom goes to $n = 2$ and keeps 0.8 eV as heat
+    feedback: |-
+      Bound states have no place for a surplus.
+  - id: b
+    text: |-
+      It is not absorbed
+    feedback: |-
+      It fits no gap: 10.2 eV leads to $n = 2$ and 12.1 eV to $n = 3$.
+  - id: c
+    text: |-
+      The atom goes to $n = 3$
+    feedback: |-
+      That needs 12.1 eV.
+  - id: d
+    text: |-
+      The atom is ionized
+    feedback: |-
+      That needs 13.6 eV.
+answer: b
+hint: |-
+  Calculate the first two gaps.
+explanation: |-
+  Between bound levels the photon energy must match exactly. 11.0 eV lies between 10.2 and 12.1 eV.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  For which species does $E_n = -13.606Z^2/n^2$ eV give the correct energy levels?
+options:
+  - id: a
+    text: |-
+      $\text{H}^-$
+    feedback: |-
+      Two electrons.
+  - id: b
+    text: |-
+      $\text{Li}^{2+}$
+    feedback: |-
+      One electron, $Z = 3$.
+  - id: c
+    text: |-
+      Li
+    feedback: |-
+      Three electrons.
+  - id: d
+    text: |-
+      He
+    feedback: |-
+      Two electrons that repel each other.
+answer: b
+hint: |-
+  Count electrons.
+explanation: |-
+  The formula leaves out electron-electron repulsion, so it holds only for one-electron species.
+```
+
+:::mcf-end

@@ -1,0 +1,280 @@
+---
+id: advanced-plots
+title: 'Logarithmic axes, surfaces and distributions'
+description: 'Reading straight lines on log axes, contour and surface plots, and histograms.'
+estimated_duration: PT50M
+learning_outcomes:
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+completion:
+  all:
+  - activity: advanced-plots-notes
+    requirement: viewed
+  - activity: advanced-plots-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: advanced-plots-notes
+title: Beyond the simple line
+:::
+
+# Logarithmic axes, surfaces and distributions
+
+Bacteria double every 20 minutes; a filter passes 10 Hz and blocks 10 kHz; an error falls from 0.1 to 0.0000001. On an ordinary axis such data hug the bottom of the plot and tell you nothing. A **logarithmic axis** gives each factor of 10 the same distance.
+
+## Three commands
+
+| Command | Horizontal | Vertical | A straight line means |
+|---|---|---|---|
+| `semilogy(x,y)` | linear | log | exponential: $y=Ce^{kx}$ |
+| `semilogx(x,y)` | log | linear | logarithmic: $y=a+b\log x$ |
+| `loglog(x,y)` | log | log | power law: $y=Cx^p$ |
+
+**Why.** Take logs of $y=Cx^p$: $\log y=\log C+p\log x$. That is a straight line in $\log x$ with slope $p$. For $y=Ce^{kx}$: $\ln y=\ln C+kx$, a straight line in $x$ itself with slope $k$.
+
+So the slope of a loglog line between two points *is the exponent*:
+$$p=\frac{\log y_2-\log y_1}{\log x_2-\log x_1}=\frac{\log(y_2/y_1)}{\log(x_2/x_1)}.$$
+Any base works, because the base cancels. For semilogy, $k=\dfrac{\ln(y_2/y_1)}{x_2-x_1}$, and here the logarithm must be natural.
+
+![Three panels showing the same power law and the same exponential on linear, semilog and log-log axes. The exponential is straight on semilog axes and the power law is straight on log-log axes.](asset:fig-log-axes)
+
+Zero and negative values have no logarithm and are left out. MATLAB drops them silently or with a warning, so check that no points are missing.
+
+For evenly spaced points *on a log axis* use `logspace(a,b,n)`: $n$ points from $10^a$ to $10^b$. Its arguments are **exponents**: `logspace(1,4,4)` is 10, 100, 1000, 10000.
+
+## Functions of two variables
+
+To plot $z=f(x,y)$ you need a value at each point of a grid. `meshgrid` makes two matrices that hold the coordinates of every grid point.
+
+```matlab
+[X, Y] = meshgrid(0:2, 0:1)
+Z = X.^2 + 10*Y
+```
+```text
+X = 0 1 2 0 1 2
+Y = 0 0 0 1 1 1
+Z = 0 1 4 10 11 14
+```
+
+`X` is 2×3: **rows follow y, columns follow x**. Element `Z(i,j)` belongs to `y(i)` and `x(j)`, the reverse of what most people guess. Then:
+
+- `surf(X,Y,Z)` draws a coloured surface, good for an impression of the shape;
+- `contour(X,Y,Z,20)` draws 20 height lines, better for reading positions;
+- `imagesc(x,y,Z)` paints a colour per cell, good for large tables.
+
+`colorbar` adds the scale and is as necessary as axis labels.
+
+## Distributions
+
+A histogram counts how many values fall in each bin. In MATLAB, `histogram(x,nbins)`; in Octave, `hist(x,nbins)`. The same data look smooth with 5 bins and spiky with 100, so try several. A common starting point is about $\sqrt n$ bins for $n$ values.
+
+## Worked example 1: read an exponent
+
+*State.* The error of a numerical method is $2.0\times10^{-3}$ with step $h=0.1$ and $1.25\times10^{-4}$ with $h=0.025$. On a loglog plot the points lie on a line. What is the order $p$ in $\text{error}=Ch^p$, and what error do you expect for $h=0.01$?
+
+*Plan.* Compute the slope from the two points. Then scale from a known point; there is no need for $C$.
+
+*Solve.*
+
+```matlab
+h = [0.1 0.025];  e = [2.0e-3 1.25e-4];
+p = log(e(2)/e(1))/log(h(2)/h(1));
+e3 = e(1)*(0.01/h(1))^p;
+fprintf('p = %.3f, predicted error %.1e\n', p, e3)
+```
+```text
+p = 2.000, predicted error 2.0e-05
+```
+
+*Check.* A step 4 times smaller gave an error 16 times smaller, and $4^2=16$. A step 10 times smaller gives 100 times less. This is a "second-order method", an idea used throughout the numerical chapters.
+
+## Worked example 2: a minimum on a surface
+
+*State.* The cost of a rectangular duct is $c(w,h)=(w-3)^2+2(h-1)^2+wh$ for $0\le w\le4$, $0\le h\le3$. Find the grid point with the lowest cost, with spacing 0.05.
+
+*Plan.* `meshgrid`, evaluate, take the minimum over all elements, and turn the linear index into coordinates through `W(k)` and `H(k)`. No conversion to row and column is needed.
+
+*Solve.*
+
+```matlab
+[W, H] = meshgrid(0:0.05:4, 0:0.05:3);
+C = (W-3).^2 + 2*(H-1).^2 + W.*H;
+[cmin, k] = min(C(:));
+fprintf('w = %.2f, h = %.2f, cost %.4f\n', W(k), H(k), cmin)
+contour(W, H, C, 20), xlabel('w'), ylabel('h'), colorbar
+```
+```text
+w = 2.85, h = 0.30, cost 1.8575
+```
+
+*Check.* Calculus: $2(w-3)+h=0$ and $4(h-1)+w=0$ give $h=\frac27=0.2857$ and $w=\frac{20}{7}=2.857$. The grid answer is the nearest grid point, as it should be. A grid search is crude, but it never gets lost, so it is a good way to verify a cleverer method.
+
+## Common mistakes and how to spot them
+
+- **`logspace(1,1000,50)`.** This asks for $10^{1}$ to $10^{1000}$ and gives `Inf`. The arguments are exponents.
+- **Calling a straight line on *semilog* axes a power law.** Look at which axes are logarithmic.
+- **`Z` transposed.** If features appear mirrored, `Z(i,j)` was filled as `Z(x,y)`. Use `meshgrid` and element-wise formulas and it can't happen.
+- **Slope read in centimetres.** On log axes compute the slope from *values*, not from the picture.
+
+## Recap
+
+semilogy straight ⇒ exponential, slope $k=\ln(y_2/y_1)/(x_2-x_1)$. loglog straight ⇒ power law, slope $p=\log(y_2/y_1)/\log(x_2/x_1)$. `meshgrid`: rows are y, columns are x. Add `colorbar`. Try several bin counts.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: advanced-plots-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: loglog-slope
+type: numeric
+prompt: 'On loglog axes a straight line passes through $(2,\ 12)$ and $(8,\ 768)$. What is the exponent $p$ of $y=Cx^p$?'
+answer: 3
+tolerance:
+  absolute: 0.001
+hint: '$\log(y_2/y_1)/\log(x_2/x_1)$.'
+explanation: '$\frac{\log64}{\log4}=3$. And $C=12/2^3=1.5$.'
+```
+
+```mcf-question
+id: semilog-k
+type: numeric
+prompt: 'On semilogy axes a straight line passes through $(0,\ 50)$ and $(4,\ 5)$. What is $k$ in $y=Ce^{kx}$? Give 3 significant figures.'
+answer: -0.576
+tolerance:
+  relative: 0.005
+hint: Use the natural logarithm.
+explanation: '$k=\frac{\ln(5/50)}{4}=\frac{-2.3026}{4}=-0.576$. Using $\log_{10}$ would give $-0.25$, which is the slope in *decades per unit*, not $k$.'
+```
+
+```mcf-question
+id: which-axes
+type: multiple_choice
+prompt: 'Drag on a cyclist is $F=0.2v^2$. On which axes do data for $F$ against $v$ form a straight line of slope 2?'
+options:
+- id: a
+  text: '`loglog`'
+  feedback: 'Correct: $\log F=\log0.2+2\log v$.'
+- id: b
+  text: '`semilogx`'
+  feedback: That straightens logarithms.
+- id: c
+  text: '`semilogy`'
+  feedback: That straightens exponentials.
+- id: d
+  text: '`plot`'
+  feedback: This gives a parabola.
+answer: a
+hint: Take the logarithm of both sides.
+explanation: A power law is a straight line on loglog axes and its slope is the exponent.
+```
+
+````mcf-question
+id: logspace-values
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  disp(logspace(0,3,4))
+  ```
+answer: '1 10 100 1000'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Exponents 0, 1, 2, 3.'
+explanation: 'Four points with exponents from 0 to 3: $10^0,10^1,10^2,10^3$.'
+````
+
+````mcf-question
+id: meshgrid-value
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  [X, Y] = meshgrid(1:4, [10 20 30]);
+  Z = X + Y;
+  disp(Z(3,2))
+  ```
+answer: 32
+tolerance:
+  absolute: 0
+hint: 'Rows follow `Y`, columns follow `X`.'
+explanation: 'Row 3 has $y=30$ and column 2 has $x=2$, so $Z=32$. Reading it as `Z(x,y)` gives 23.'
+````
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: advanced-plots-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: order-from-errors
+type: numeric
+prompt: 'An integration error is $4.0\times10^{-4}$ with 10 strips and $2.5\times10^{-5}$ with 20 strips. What is the order $p$ (error proportional to $h^p$)?'
+answer: 4
+tolerance:
+  absolute: 0.01
+hint: 'Halving $h$ divides the error by what factor?'
+explanation: 'The factor is $16=2^4$, so $p=4$.'
+```
+
+```mcf-question
+id: semilog-reading
+type: multiple_choice
+prompt: 'Voltage data plotted with `semilogy(t,v)` fall on a straight line for 0 to 3 s and then flatten at about 0.02 V. What is the best interpretation?'
+options:
+- id: a
+  text: Exponential decay down to a small constant offset or noise floor of the instrument
+  feedback: Correct.
+- id: b
+  text: A power law with two exponents
+  feedback: Straight on semilog axes means exponential.
+- id: c
+  text: Linear decay followed by a constant
+  feedback: Linear decay is curved on semilog axes.
+- id: d
+  text: The voltage became exactly zero after 3 s
+  feedback: 'Zero can''t be shown on a log axis.'
+answer: a
+hint: 'What would be added to $Ce^{kt}$ to make it level off?'
+explanation: '$v=Ce^{kt}+v_0$ looks straight while the exponential dominates and level when it has fallen below $v_0$. Log axes make small offsets visible.'
+```
+
+```mcf-question
+id: grid-size
+type: numeric
+prompt: 'How many function values does `Z = f(X,Y)` hold after `[X,Y] = meshgrid(0:0.1:2, 0:0.25:1);`?'
+answer: 105
+tolerance:
+  absolute: 0
+hint: Count each axis with the fencepost rule.
+explanation: '21 values of x and 5 values of y: $21\cdot5=105$.'
+```
+
+```mcf-question
+id: power-predict
+type: numeric
+prompt: 'The period of a planet follows $T=Ca^{1.5}$. One planet has $a=1$, $T=1$ year. What is $T$ for $a=9.5$? Give 3 significant figures.'
+answer: 29.3
+unit: years
+tolerance:
+  relative: 0.005
+hint: Scale from the known point.
+explanation: '$T=9.5^{1.5}=9.5\sqrt{9.5}=29.3$ years, close to Saturn''s real period of about 29.5 years.'
+```
+
+:::mcf-end

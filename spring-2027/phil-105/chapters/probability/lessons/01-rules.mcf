@@ -1,0 +1,309 @@
+---
+id: probability-rules
+title: 'Probability and its rules'
+description: 'What probabilities mean, the rules for not, or, and and, independence, and the errors that come from breaking the rules.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: apply-rules
+    statement: 'Apply the complement, addition and multiplication rules correctly.'
+  - id: spot-probability-errors
+    statement: 'Recognize the conjunction fallacy and the gambler''s fallacy.'
+completion:
+  all:
+    - activity: probability-rules-notes
+      requirement: viewed
+    - activity: probability-rules-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: probability-rules-notes
+title: 'Degrees of belief with arithmetic'
+:::
+
+# Which is more likely?
+
+> Priya is 31, outspoken, and studied environmental science. As a student she organized protests about water quality.
+>
+> (a) Priya works in a bank.
+>
+> (b) Priya works in a bank and volunteers for a conservation group.
+
+Many people choose (b), because it fits the description better. But every situation in which (b) is true is one in which (a) is true. So (b) **can't** be more probable. A story becomes more *believable* as we add fitting details, and at the same time *less probable*. The rules of probability protect us from that mistake.
+
+## What the number means
+
+A probability is a number from 0 (impossible) to 1 (certain). There are two common ways to read it.
+
+- **Frequency**: how often something happens in the long run. *A fair die lands on 4 in about one-sixth of throws.*
+- **Degree of belief** (credence): how confident it is reasonable to be, given the evidence. *There's a 70% chance that the package comes today.*
+
+The same rules hold for both. For degrees of belief there's a practical reason: someone whose confidence breaks the rules can be offered a set of bets, each fair by their own lights, on which they are bound to lose.
+
+## The rules
+
+**Complement.** $P(\text{not }A) = 1-P(A)$.
+
+**Addition.** $P(A\text{ or }B) = P(A)+P(B)-P(A\text{ and }B)$.
+
+We subtract the overlap because it was counted twice. If A and B can't both happen (they're **mutually exclusive**), the overlap is 0 and you simply add.
+
+**Multiplication.** $P(A\text{ and }B) = P(A)\times P(B\mid A)$.
+
+Here $P(B\mid A)$, "the probability of B **given** A", is the probability of B supposing that A has happened. If learning A makes no difference to B, so that $P(B\mid A)=P(B)$, the two are **independent**, and the rule becomes $P(A)\times P(B)$.
+
+**Conjunction rule.** $P(A\text{ and }B)\le P(A)$, always. This follows from the multiplication rule, since we multiply by a number no greater than 1.
+
+**At least one.** Go through the complement: $P(\text{at least one}) = 1-P(\text{none})$.
+
+## Independence isn't exclusiveness
+
+These are often mixed up. *Exclusive* events can't happen together: rolling a 2 and rolling a 5 on one throw. They are as **dependent** as could be, since if one happens the other is ruled out. *Independent* events have nothing to do with each other: today's coin toss and yesterday's.
+
+## Two famous errors
+
+**The conjunction fallacy**: ranking "A and B" above "A", as with Priya. In real life, beware of long, detailed forecasts. Each added detail lowers the probability.
+
+**The gambler's fallacy**: thinking that independent trials "even out". *"Red has come up six times running, so black is due."* The wheel has no memory. Over many spins the *share* of red gets close to its expected value because the early streak is swamped by later spins, not because it is cancelled.
+
+The opposite error is to be stubborn when independence is in doubt. If a coin comes up heads 20 times in a row, the best conclusion isn't "tails is due", nor "50-50 as ever". It is "this may not be a fair coin".
+
+## Worked example 1
+
+> In a class, 60% have a laptop with them, 30% have a tablet, and 20% have both. A student is picked at random. What is the probability that this student has (a) a laptop or a tablet, (b) neither?
+
+**Plan.** Addition rule, then the complement.
+
+**Solve.** (a) $0.60+0.30-0.20 = 0.70$. (b) $1-0.70 = 0.30$.
+
+**Check.** Take 100 students. Laptop only: 40. Both: 20. Tablet only: 10. That's 70 with at least one, and 30 with neither.
+
+## Worked example 2
+
+> A backup system has three independent drives. Each has a 10% chance of failing this year. The data are lost only if all three fail. (a) What is the chance of losing the data? (b) What is the chance that at least one drive fails? (c) When would the answer to (a) be badly wrong?
+
+**Plan.** Multiply for "all". Use the complement for "at least one". Then question the independence.
+
+**Solve.** (a) $0.1^3 = 0.001$, or 1 in 1000. (b) $1-0.9^3 = 1-0.729 = 0.271$. (c) If the drives sit in the same room, a fire or a power surge could take out all three together. Then they aren't independent. If there's a 2% chance of such an event, the chance of losing everything is at least 2%, twenty times what (a) says.
+
+**Check.** (b) is a bit less than $3\times 0.1 = 0.3$, as it should be, since adding counts the years with two failures twice.
+
+Multiplying probabilities that aren't independent is one of the most dangerous mistakes in engineering, in courtrooms and in finance.
+
+## Common mistakes
+
+- Adding when the events overlap.
+- Multiplying without asking about independence.
+- "It has a 10% chance, and ten tries make 100%." The chance of at least one success in ten is $1-0.9^{10}\approx 0.65$.
+
+## Recap
+
+Not: subtract from 1. Or: add and take away the overlap. And: multiply by the *conditional* probability. "And" never beats either of its parts. Independent things have no memory.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: probability-rules-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  The probability of rain on Saturday is 0.4 and on Sunday 0.5, and the probability that it rains on both days is 0.3. What is the probability that it rains on at least one of the days?
+answer: 0.6
+tolerance:
+  absolute: 0.001
+hint: 'Add, then take away the overlap.'
+explanation: '$0.4+0.5-0.3 = 0.6$. (If the days were independent the overlap would be $0.4\times0.5=0.2$. Wet days tend to come together, so 0.3 is believable.)'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  A test question has four options, and you guess on five such questions. What is the probability of getting **at least one** right? Give two decimal places.
+answer: 0.76
+tolerance:
+  absolute: 0.006
+hint: 'Find the probability of getting every one wrong.'
+explanation: |-
+  Each guess is wrong with probability $0.75$. All five are wrong with probability $0.75^5\approx 0.237$. So at least one is right with probability $1-0.237\approx 0.76$.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Which is the most probable?'
+options:
+  - id: a
+    text: 'A flood closes the highway next winter.'
+    feedback: 'Right: it includes all the more detailed stories.'
+  - id: b
+    text: 'A flood closes the highway next winter and the ferry is full as a result.'
+    feedback: 'A conjunction with the first as one of its parts.'
+  - id: c
+    text: 'Heavy November rain on early snow causes a flood that closes the highway next winter.'
+    feedback: 'A more vivid story, and a special case of the first.'
+  - id: d
+    text: 'A flood closes the highway next December.'
+    feedback: 'One way for the first to be true.'
+answer: a
+hint: 'Which one is true whenever any of the others is?'
+explanation: |-
+  Each of the other three entails the first, so none can be more probable than it. Details make a forecast easier to picture. They can only lower its probability.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A fair coin has landed heads five times in a row. What is the probability of heads on the next toss?'
+options:
+  - id: a
+    text: 'More than 1/2, because heads is on a streak'
+    feedback: 'We were told that the coin is fair.'
+  - id: b
+    text: '1/64'
+    feedback: 'That''s the probability, *beforehand*, of six heads in a row.'
+  - id: c
+    text: 'Less than 1/2, because tails is due'
+    feedback: 'The gambler''s fallacy.'
+  - id: d
+    text: '1/2'
+    feedback: 'Right: a fair coin has no memory.'
+answer: d
+hint: 'Is the coin keeping count?'
+explanation: 'The tosses are independent. Six heads in a row had a probability of $1/64$ before we started, but five have already happened. What''s left is one toss.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  A bag has 5 red and 3 green marbles. You take two without putting the first back. What is the probability that both are red? Give three decimal places.
+answer: 0.357
+tolerance:
+  absolute: 0.002
+hint: 'What''s in the bag for the second draw, if the first was red?'
+explanation: |-
+  $P(\text{first red}) = 5/8$. Given that, 4 of the 7 left are red. So $\tfrac58\times\tfrac47 = \tfrac{20}{56}\approx 0.357$. Using $\left(\tfrac58\right)^2\approx 0.391$ would treat the draws as independent, and they aren't.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A witness''s account has three parts, each 90% likely to be right, independently of the others. How likely is it that the whole account is right?'
+options:
+  - id: a
+    text: 'About 97%'
+    feedback: 'Taking away $0.1^3$ would be the chance that *at least one* part is right: 99.9%.'
+  - id: b
+    text: '90%'
+    feedback: 'That''s one part.'
+  - id: c
+    text: '270%'
+    feedback: 'Probabilities can''t be above 1.'
+  - id: d
+    text: 'About 73%'
+    feedback: 'Right: $0.9^3 = 0.729$.'
+answer: d
+hint: '"And" means multiply.'
+explanation: '$0.9\times0.9\times0.9 = 0.729$. So more than a quarter of the time, something in the account is wrong, even though each part is quite reliable.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: probability-rules-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'In an office 45% of people drink coffee, 35% drink tea, and 10% drink both. What percentage drink **neither**?'
+answer: 30
+unit: '%'
+tolerance:
+  absolute: 0.01
+hint: 'First find the share who drink at least one.'
+explanation: 'At least one: $45+35-10 = 70\%$. Neither: $100-70 = 30\%$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Two events A and B are mutually exclusive, and each has a probability above 0. Are they independent?'
+options:
+  - id: a
+    text: 'It can''t be known.'
+    feedback: 'It follows from the definitions.'
+  - id: b
+    text: 'Yes, provided that their probabilities add up to 1.'
+    feedback: 'The sum doesn''t matter here.'
+  - id: c
+    text: 'Yes: exclusive means that they have nothing to do with each other.'
+    feedback: 'It means that they rule each other out, and that''s a strong connection.'
+  - id: d
+    text: 'No: if A happens, B''s probability falls to 0.'
+    feedback: 'Right.'
+answer: d
+hint: 'What is $P(B\mid A)$?'
+explanation: 'Independence needs $P(B\mid A) = P(B)$. With exclusive events $P(B\mid A) = 0$, and $P(B)$ is above 0. So they''re dependent.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: |-
+  Each of 20 independent parts works with probability 0.99, and the machine needs all of them. What is the probability that the machine works? Give two decimal places.
+answer: 0.82
+tolerance:
+  absolute: 0.006
+hint: 'Multiply 0.99 by itself twenty times.'
+explanation: '$0.99^{20}\approx 0.818$, so about 0.82. Nearly one machine in five fails, though each part is 99% reliable.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  A prosecutor says, "The chance of a stranger having a moustache is 1 in 10, a beard 1 in 10, and a yellow car 1 in 10. So the chance of all three is 1 in 1000." What is the best objection?
+options:
+  - id: a
+    text: 'Having a beard and having a moustache aren''t independent, so the three can''t simply be multiplied.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The three should be added, which gives 3 in 10.'
+    feedback: 'For "and" we multiply, using *conditional* probabilities.'
+  - id: c
+    text: 'Probabilities have no place in court.'
+    feedback: 'They can be used, with care.'
+  - id: d
+    text: 'The answer should be 1 in 100.'
+    feedback: 'It might be close to that, but we''d need the conditional probability. No figure given leads to it.'
+answer: a
+hint: 'How many bearded men also have a moustache?'
+explanation: |-
+  Most men with beards have moustaches, so $P(\text{moustache}\mid\text{beard})$ is far above $1/10$. The true probability may be nearer to 1 in 100. And even a correct figure isn't yet the probability that the *defendant* is innocent, as the next lesson shows.
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'True or false: after a run of bad luck in independent games, the chance of winning the next game goes up.'
+answer: false
+hint: 'What does "independent" mean?'
+explanation: |-
+  False. If the games are independent, past results don't change the next one. Results even out over time because new results swamp the old ones, not because the game pays you back.
+```
+
+:::mcf-end

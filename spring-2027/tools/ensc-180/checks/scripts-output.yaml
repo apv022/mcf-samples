@@ -1,0 +1,17 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+- []
+questions:
+  format-width: 'printf(''%s'',strrep(sprintf(''%7.2f'',31.4159),'' '',''_''))'
+  recycle-lines: 's=sprintf(''%d %d %d\n'',1:12); disp(sum(s==10))'
+  table-order: 't=1:5;v=11:15; a=sprintf(''%d %d\n'',[t;v]); assert(strcmp(a,sprintf(''1 11\n2 12\n3 13\n4 14\n5 15\n''))); assert(~strcmp(a,sprintf(''%d %d\n'',t,v)))'
+  script-order: |-
+    assemble
+    assert(abs(Q*1000-3.534)<0.001)
+  exp-format: 'assert(strcmp(sprintf(''%.2e'',4.7e-5),''4.70e-05'')); assert(strcmp(sprintf(''%.2f'',4.7e-5),''0.00'')); assert(strcmp(sprintf(''%.2g'',4.7e-5),''4.7e-05''))'
+  sprintf-name: 'printf(''%s'',sprintf(''T%02d_%.1f'',5,0.25*10))'
+  recycle-value: prompt

@@ -1,0 +1,173 @@
+---
+id: symmetric-review
+title: "Chapter review: symmetric matrices and the SVD"
+estimated_duration: PT65M
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Before you start"
+:::
+
+# Mixed review
+
+The three factorizations of the last chapters look alike. Keep them apart:
+
+| Factorization | For which matrices | Middle factor | Outer factors |
+|---|---|---|---|
+| $A=PDP^{-1}$ | Square with $n$ independent eigenvectors | Eigenvalues | Eigenvectors, any angles |
+| $A=QDQ^{\mathsf T}$ | Real symmetric | Real eigenvalues | Orthonormal eigenvectors |
+| $A=U\Sigma V^{\mathsf T}$ | Every matrix | Singular values, never negative | Two different orthogonal matrices |
+
+If a matrix is symmetric, use that at once: real eigenvalues, perpendicular eigenspaces, no need for $P^{-1}$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: review
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'A symmetric matrix has eigenvalue 10 with eigenvector $(1,3)$ and eigenvalue 0. Find its $(2,2)$ entry.'
+answer: 9
+tolerance: 0.005
+hint: "$10\\,\\mathbf q\\mathbf q^{\\mathsf T}$ with a unit vector $\\mathbf q$."
+explanation: '$10\cdot\frac1{10}\begin{bmatrix}1&3\\3&9\end{bmatrix}$ has $(2,2)$ entry $9$.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'What is the largest value of $7x_1^2+6x_1x_2-x_2^2$ when $x_1^2+x_2^2=1$?'
+answer: 8
+tolerance: 0.005
+hint: "Half of 6 goes in each off-diagonal place."
+explanation: '$A=\begin{bmatrix}7&3\\3&-1\end{bmatrix}$: $\lambda^2-6\lambda-16=(\lambda-8)(\lambda+2)$. The maximum is $8$, at $\frac{1}{\sqrt{10}}(3,1)$.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: 'Find the **smaller** singular value of $\begin{bmatrix}1&-1\\2&2\end{bmatrix}$ to 3 significant figures.'
+answer: 1.41
+tolerance: 0.01
+hint: "$A^{\\mathsf T}A$ has trace 10."
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}5&3\\3&5\end{bmatrix}$ has eigenvalues $8$ and $2$. The smaller singular value is $\sqrt2\approx1.41$. Check: $\sqrt8\cdot\sqrt2=4=\det A$.'
+```
+
+```mcf-question
+id: r4
+type: true_false
+prompt: 'If a symmetric matrix has only positive entries, then it is positive definite.'
+answer: false
+hint: "Make the off-diagonal entries large."
+explanation: 'False. $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ has determinant $-3$, so one eigenvalue is negative. With $\mathbf x=(1,-1)$ the form gives $-2$.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'Find the area inside $5x_1^2+4x_1x_2+5x_2^2=21$ to 3 significant figures.'
+answer: 14.4
+tolerance: 0.08
+hint: "Area of an ellipse: $\\pi$ times the product of the semi-axes."
+explanation: 'The semi-axes are $\sqrt{21/7}=\sqrt3$ and $\sqrt{21/3}=\sqrt7$, so the area is $\pi\sqrt{21}\approx14.4$. In general it is $\pi c/\sqrt{\det A}$.'
+```
+
+```mcf-question
+id: r6
+type: numeric
+prompt: '$A$ has singular values $6,2,1$. What is the largest singular value of $A-A_1$, where $A_1$ is the best rank-one approximation?'
+answer: 2
+tolerance: 0.001
+hint: "Which terms are left in the sum?"
+explanation: '$A-A_1=\sigma_2\mathbf u_2\mathbf v_2^{\mathsf T}+\sigma_3\mathbf u_3\mathbf v_3^{\mathsf T}$, which has singular values $2$ and $1$.'
+```
+
+```mcf-question
+id: r7
+type: multiple_select
+prompt: '$A$ is a $3\times3$ symmetric matrix with eigenvalues $2,2,-1$. Which must be true?'
+options:
+  - {id: a, text: 'The eigenspace for 2 is a plane, and the eigenvectors for $-1$ are normal to it.'}
+  - {id: b, text: '$\mathbf x^{\mathsf T}A\mathbf x$ is indefinite.'}
+  - {id: c, text: 'The singular values are $2,2,-1$.', feedback: 'They are $2,2,1$: singular values are never negative.'}
+  - {id: d, text: '$\det A=-4$'}
+answer: [a, b, d]
+scoring: partial
+hint: "Use the spectral theorem for (a)."
+explanation: 'Multiplicity 2 gives a 2-dimensional eigenspace, perpendicular to the one for $-1$. Both signs occur, so the form is indefinite. The product of the eigenvalues is $-4$. The singular values are the absolute values.'
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: 'Find the largest eigenvalue of $\begin{bmatrix}1&0&-1\\0&1&0\\-1&0&1\end{bmatrix}$.'
+answer: 2
+tolerance: 0.001
+hint: "$\\mathbf e_2$ is one eigenvector. Work with rows 1 and 3 for the others."
+explanation: '$\mathbf e_2$ has eigenvalue 1. In the $x_1x_3$ block $\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$ the eigenvalues are $2$, for $(1,0,-1)$, and $0$, for $(1,0,1)$. The largest is $2$. The three eigenvectors are perpendicular.'
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: 'What is the smallest **integer** $k$ for which $kx_1^2+4x_1x_2+x_2^2$ is positive definite?'
+answer: 5
+tolerance: 0.001
+hint: "$\\begin{bmatrix}k&2\\\\2&1\\end{bmatrix}$ needs a positive determinant."
+explanation: '$k-4>0$, so $k>4$, and the smallest integer is $5$. At $k=4$ the form is $(2x_1+x_2)^2$, only semidefinite.'
+```
+
+```mcf-question
+id: r10
+type: true_false
+prompt: 'If $A$ is $2\times3$, then $0$ is an eigenvalue of $A^{\mathsf T}A$.'
+answer: true
+hint: "Compare the size of $A^{\\mathsf T}A$ with its rank."
+explanation: 'True. $A^{\mathsf T}A$ is $3\times3$ with rank at most 2, so it is singular. Some direction in $\mathbb R^3$ is always sent to $\mathbf0$.'
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: 'A quadratic form becomes $3y_1^2-2y_2^2$ after the change of variables $\mathbf x=Q\mathbf y$ with $Q$ orthogonal. What is the determinant of its symmetric matrix $A$?'
+options:
+  - {id: a, text: '$6$', feedback: 'One eigenvalue is negative.'}
+  - {id: b, text: '$1$', feedback: 'That is the trace.'}
+  - {id: c, text: '$-6$', feedback: 'Right.'}
+  - {id: d, text: 'It depends on $Q$.', feedback: '$\det(QDQ^{\mathsf T})=\det D$ for every orthogonal $Q$.'}
+answer: c
+hint: "The coefficients are the eigenvalues."
+explanation: '$A=QDQ^{\mathsf T}$ with $D=\operatorname{diag}(3,-2)$, so $\det A=(\det Q)^2\det D=-6$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: proofs
+title: "Write it out"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Prove: if $A$ is symmetric and $A^2=O$, then $A=O$. Give an example showing that symmetry is needed.'
+hint: "Either use the eigenvalues, or compute $\\lVert A\\mathbf x\\rVert^2$."
+explanation: |-
+  For any $\mathbf x$, $\lVert A\mathbf x\rVert^2=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=\mathbf x^{\mathsf T}A^2\mathbf x=0$, using $A^{\mathsf T}=A$. So $A\mathbf x=\mathbf0$ for every $\mathbf x$, which means $A=O$. ∎
+
+  Another proof: $A=QDQ^{\mathsf T}$, so $O=A^2=QD^2Q^{\mathsf T}$ gives $D^2=O$, then $D=O$ and $A=O$.
+
+  Without symmetry: $\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=O$.
+```
+
+:::mcf-end

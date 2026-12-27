@@ -1,0 +1,320 @@
+---
+id: bond-energies
+title: "\"Bond order, length and energy\""
+estimated_duration: PT50M
+learning_outcomes:
+  - id: bond-trends
+    statement: "Relate bond order, length and energy."
+  - id: bond-dh
+    statement: "Estimate reaction enthalpies from average bond energies."
+completion:
+  all:
+    - activity: bond-energies-notes
+      requirement: viewed
+    - activity: bond-energies-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: bond-energies-notes
+title: "What bonds cost"
+:::
+
+# What bonds cost
+
+Explosives, fuels and food release energy. It is often said that "the energy is stored in the bonds and is released when they break". This is wrong in an important way: **breaking a bond always costs energy**. A reaction releases energy only because the *new* bonds are stronger than the old ones.
+
+## Bond energy
+
+The **bond energy** $D$ is the energy needed to break one mole of a bond in the gas phase: $\text{H}_2(g)\rightarrow2\text{H}(g)$, $+436$ kJ. In larger molecules the same kind of bond varies slightly from one compound to another, so tables give *averages*.
+
+| Bond | $D$ | Bond | $D$ | Bond | $D$ |
+|---|---|---|---|---|---|
+| H–H | 436 | C–C | 345 | N≡N | 946 |
+| C–H | 415 | C=C | 611 | O=O | 498 |
+| N–H | 390 | C≡C | 837 | O–O | 140 |
+| O–H | 464 | C–O | 350 | F–F | 160 |
+| H–Cl | 432 | C=O | 741 (in CO₂: 799) | Cl–Cl | 243 |
+
+(kJ/mol. The complete table is in the *Reference* chapter.)
+
+## Three connected quantities
+
+For the same two atoms, a higher **bond order** means a **shorter** and **stronger** bond.
+
+| | order | length / pm | energy / kJ mol⁻¹ |
+|---|---|---|---|
+| C–C | 1 | 154 | 345 |
+| C=C | 2 | 134 | 611 |
+| C≡C | 3 | 120 | 837 |
+
+A double bond is stronger than one single bond but not twice as strong. The second pair overlaps less well (you will see why with π bonds). This makes C=C reactive: opening the double bond and making a new single bond is a gain.
+
+For bonds of the same order, larger atoms give longer and usually weaker bonds: H–F 569, H–Cl 432, H–Br 370, H–I 295. An exception worth knowing: F–F (160) and O–O (140) are weak, because lone pairs on small neighbouring atoms repel each other.
+
+## Reaction enthalpy from bond energies
+
+Imagine that all bonds of the reactants are broken and the atoms then form the products:
+
+$$
+\Delta H \approx \sum D(\text{bonds broken})-\sum D(\text{bonds formed})
+$$
+
+Note the order: broken *minus* formed, unlike products minus reactants for $\Delta_fH^\circ$. The reason is the same as always. Breaking is positive, forming negative.
+
+It is an estimate, good to about 5 to 10%, since the values are averages. It works only for **gases**: if a liquid takes part, its enthalpy of vaporisation must be added.
+
+## Worked example 1: burning methane
+
+*Estimate $\Delta H$ for $\text{CH}_4(g)+2\text{O}_2(g)\rightarrow\text{CO}_2(g)+2\text{H}_2\text{O}(g)$.*
+
+**Broken:** 4 C–H and 2 O=O: $4(415)+2(498) = 2656$.
+
+**Formed:** 2 C=O (in CO₂) and 4 O–H: $2(799)+4(464) = 3454$.
+
+$$\Delta H\approx2656-3454 = -798\ \text{kJ}$$
+
+**Check.** From formation enthalpies: −802.5 kJ. Within 1%. The energy comes from the very strong C=O and O–H bonds and from the comparatively weak O=O bond.
+
+## Worked example 2: only the bonds that change
+
+*Estimate $\Delta H$ for adding bromine to ethene,* $\text{H}_2\text{C=CH}_2+\text{Br}_2\rightarrow\text{BrCH}_2\text{–CH}_2\text{Br}$ *(all gases; Br–Br 190, C–Br 275).*
+
+The four C–H bonds appear on both sides, so leave them out. Broken: C=C, Br–Br. Formed: C–C, 2 C–Br.
+
+$$
+\Delta H\approx(611+190)-(345+2\times275) = 801-895 = -94\ \text{kJ}
+$$
+
+**Check.** Some books count "one π bond broken" ($611-345 = 266$): $266+190-550 = -94$. The same.
+
+## Common mistakes
+
+- Formed minus broken: the wrong sign.
+- Counting molecules instead of bonds: 2 H₂O contain *four* O–H bonds.
+- Forgetting multiple bonds: N₂ is N≡N, not N–N.
+- C=O 741 for carbon dioxide instead of 799.
+
+## Recap
+
+Breaking costs, making pays. Order ↑: length ↓, energy ↑. $\Delta H\approx\sum D_\text{broken}-\sum D_\text{formed}$, gases only, an estimate.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bond-energies-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  Estimate $\Delta H$ in kJ for $\text{N}_2(g)+3\text{H}_2(g)\rightarrow2\text{NH}_3(g)$ from N≡N 946, H–H 436, N–H 390 kJ/mol.
+answer: -86
+unit: "kJ"
+tolerance:
+  relative: 0.02
+hint: |-
+  Two ammonia molecules have six N–H bonds.
+explanation: |-
+  Broken: $946+3(436) = 2254$. Formed: $6(390) = 2340$. $\Delta H\approx-86$ kJ (measured: −91.8 kJ).
+```
+
+```mcf-question
+id: a2
+type: numeric
+prompt: |-
+  Estimate $\Delta H$ in kJ for $\text{H}_2(g)+\text{Cl}_2(g)\rightarrow2\text{HCl}(g)$ from H–H 436, Cl–Cl 243, H–Cl 432 kJ/mol.
+answer: -185
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Two H–Cl bonds form.
+explanation: |-
+  $436+243-2(432) = -185$ kJ. This agrees with $2\Delta_fH^\circ(\text{HCl}) = -184.6$ kJ.
+```
+
+```mcf-question
+id: a3
+type: ordering
+prompt: |-
+  Order the carbon-nitrogen bonds from the longest to the shortest.
+items:
+  - id: s1
+    text: |-
+      C=N in $\text{H}_2\text{C=NH}$
+  - id: s2
+    text: |-
+      C–N in $\text{CH}_3\text{NH}_2$
+  - id: s3
+    text: |-
+      C≡N in HCN
+answer: [s2, s1, s3]
+scoring: partial
+hint: |-
+  The higher the bond order, the shorter.
+explanation: |-
+  Bond orders are 1, 2 and 3: about 147, 127 and 115 pm.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  Which statement about bond energies is true?
+options:
+  - id: a
+    text: |-
+      A reaction is exothermic if the bonds formed are stronger in total than those broken
+    feedback: |-
+      Correct.
+  - id: b
+    text: |-
+      Energy is released when the bonds in a fuel break
+    feedback: |-
+      Breaking always costs energy.
+  - id: c
+    text: |-
+      A C=C double bond is exactly twice as strong as a C–C single bond
+    feedback: |-
+      611 is less than 2 × 345.
+  - id: d
+    text: |-
+      Weak bonds in the products make a reaction exothermic
+    feedback: |-
+      The opposite.
+answer: a
+hint: |-
+  Sign of breaking, sign of forming.
+explanation: |-
+  $\Delta H\approx\sum D_\text{broken}-\sum D_\text{formed}$ is negative if the second sum is larger.
+```
+
+```mcf-question
+id: a5
+type: numeric
+prompt: |-
+  $\text{H}_2\text{NNH}_2(g)+\text{H}_2(g)\rightarrow2\text{NH}_3(g)$ has $\Delta H = -187$ kJ. Use H–H 436 and N–H 390 kJ/mol to find the N–N bond energy in kJ/mol.
+answer: 157
+unit: "kJ/mol"
+tolerance:
+  relative: 0.02
+hint: |-
+  Four N–H bonds stay. Two new ones form.
+explanation: |-
+  $-187 = [D(\text{N–N})+436]-2(390)$, so $D = -187+780-436 = 157$ kJ/mol. The table gives 160.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: bond-energies-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  Estimate $\Delta H$ in kJ for $\text{C}_2\text{H}_4(g)+\text{H}_2(g)\rightarrow\text{C}_2\text{H}_6(g)$ from C=C 611, C–C 345, H–H 436, C–H 415 kJ/mol.
+answer: -128
+unit: "kJ"
+tolerance:
+  relative: 0.02
+hint: |-
+  Leave out the four C–H bonds that do not change.
+explanation: |-
+  Broken: $611+436 = 1047$. Formed: $345+2(415) = 1175$. $\Delta H\approx-128$ kJ. The combustion data gave −136.4 kJ.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  Estimate $\Delta H$ in kJ for $\text{H}_2(g)+\text{F}_2(g)\rightarrow2\text{HF}(g)$ from H–H 436, F–F 160, H–F 569 kJ/mol.
+answer: -542
+unit: "kJ"
+tolerance:
+  relative: 0.02
+hint: |-
+  One weak bond and one strong bond broken, two very strong ones formed.
+explanation: |-
+  $436+160-1138 = -542$ kJ. Weak F–F and strong H–F make fluorine extremely reactive.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  Average bond energies give −1 100 kJ for a reaction whose measured value is −1 044 kJ with *liquid* water as product. Why should the difference have been *in the other direction* if only the state of water mattered?
+options:
+  - id: a
+    text: |-
+      The state of water does not matter
+    feedback: |-
+      44 kJ per mole of water.
+  - id: b
+    text: |-
+      Condensation absorbs heat
+    feedback: |-
+      It releases heat.
+  - id: c
+    text: |-
+      Condensing the water would release more heat, so the measured value should be more negative than a gas-phase estimate
+    feedback: |-
+      So the difference must come from using average bond energies.
+  - id: d
+    text: |-
+      Bond energies include condensation
+    feedback: |-
+      They hold for gases only.
+answer: c
+hint: |-
+  Is $\text{H}_2\text{O}(g)\rightarrow\text{H}_2\text{O}(l)$ exothermic?
+explanation: |-
+  Liquid water lies 44 kJ/mol below its vapour. A gas-phase estimate should therefore be *less* negative. Here the averages themselves are off by several percent.
+```
+
+```mcf-question
+id: b4
+type: multiple_choice
+prompt: |-
+  The nitrite ion $\text{NO}_2^-$ and the nitrate ion $\text{NO}_3^-$ are compared. Which has the shorter N–O bonds?
+options:
+  - id: a
+    text: |-
+      $\text{NO}_3^-$, with average bond order 1.33
+    feedback: |-
+      A lower order means a longer bond.
+  - id: b
+    text: |-
+      $\text{NO}_3^-$, because it has more oxygen atoms
+    feedback: |-
+      They share the same double-bond electrons.
+  - id: c
+    text: |-
+      $\text{NO}_2^-$, with average bond order 1.5
+    feedback: |-
+      Higher than 4/3.
+  - id: d
+    text: |-
+      Both the same
+    feedback: |-
+      The bond orders differ.
+answer: c
+hint: |-
+  Compare 3/2 and 4/3.
+explanation: |-
+  Nitrite: 3 bonds over 2 positions, 1.5. Nitrate: 4 over 3, 1.33. Measured: about 124 and 125 to 126 pm.
+```
+
+:::mcf-end

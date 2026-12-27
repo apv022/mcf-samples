@@ -1,0 +1,398 @@
+---
+id: lab-measurement
+title: "Notebooks, glassware and significant figures"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: record
+    statement: "Record data with the resolution of the instrument and a complete unit."
+  - id: sigfig
+    statement: "Round calculated results by the rules for significant figures."
+  - id: glassware
+    statement: "Choose glassware to fit the precision that a step needs."
+completion:
+  all:
+    - activity: lab-measurement-notes
+      requirement: viewed
+    - activity: lab-measurement-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: lab-measurement-notes
+title: "Measuring and writing it down"
+:::
+
+# Measuring and writing it down
+
+Someone reads your notebook six months later and wants to know whether your 25 mL was a careful 25.00 mL or a guess from the side of a beaker. The way you write the number must answer that.
+
+## The notebook
+
+A laboratory notebook is evidence, so the habits exist to make it believable:
+
+- Write in ink, directly in the book, at the time. No loose paper to copy later.
+- Date every page. Give each table a title, column headings with units, and the name of the instrument.
+- Correct an error with one line through it, so that it can still be read, then write the new value beside it with a reason.
+- Record observations as well as numbers: colour, gas, a cloudy solution, a drop left hanging from the buret.
+- Record the raw reading, not only the difference. Write "initial 0.35, final 24.10", then "delivered 23.75 mL". If a subtraction is wrong, the data survive.
+
+## Reading an instrument
+
+**Digital display:** write every digit shown, including final zeros. A balance reading of 12.3400 g is not "12.34 g". The zeros say that the balance could tell 12.3400 from 12.3401.
+
+**Scale with marks:** read all the marked digits and estimate one more, to about one tenth of the smallest division. A buret marked every 0.1 mL is read to 0.01 mL.
+
+![Buret scale numbered downward with a curved liquid surface. The bottom of the curve lies between 23.7 and 23.8, read as 23.73 mL](asset:buret-reading)
+
+Read the bottom of the meniscus with your eye level with it. From above, the curve seems to lie higher on the scale (a *smaller* number on a buret), and from below the reverse. This error is called parallax.
+
+## Choosing glassware
+
+| Item | Typical uncertainty (25 mL size) | Use it to |
+|---|---|---|
+| Beaker, Erlenmeyer flask | about ±5% | hold, mix, collect |
+| Graduated cylinder | ±0.3 mL | add a reagent whose amount is not critical |
+| Volumetric (transfer) pipet | ±0.03 mL | deliver one exact volume (an aliquot) |
+| Buret | ±0.02 to 0.03 mL per reading | deliver a variable, accurately known volume |
+| Volumetric flask | ±0.03 mL | make a solution of exact total volume |
+
+These figures are typical. The tolerance printed on your glassware or in your manual is the one to use. Marks "TD" (to deliver) and "TC" (to contain) matter: a transfer pipet marked TD keeps a small drop in its tip that has already been allowed for, so do not blow it out.
+
+## Significant figures
+
+The **significant figures** of a number are the digits that carry information about precision.
+
+1. Nonzero digits count: 2.68 has three.
+2. Zeros between nonzero digits count: 2.008 has four.
+3. Leading zeros never count: 0.0045 has two.
+4. Final zeros after a decimal point count: 3.20 has three.
+5. Final zeros without a decimal point are ambiguous: 1200. Write $1.20\times10^3$ if three are meant.
+
+Counted objects and defined quantities (12 eggs, 1000 mL in 1 L, the 2 in $2\pi r$) are exact and never limit a result.
+
+**Multiplying and dividing:** keep as many significant figures as the least precise factor.
+**Adding and subtracting:** keep as many *decimal places* as the term with the fewest.
+**Logarithms:** the number of *decimal places* in $\log x$ equals the number of significant figures in $x$. If $[\text{X}] = 2.5\times10^{-3}$ then $-\log[\text{X}] = 2.60$.
+
+Round only at the end. Rounding halfway is a common reason for a last digit that disagrees with the key.
+
+Significant figures are a quick stand-in for a real uncertainty analysis, which is the next lesson.
+
+## Worked example 1: density by displacement
+
+*A metal sample has mass 18.462 g. Water in a graduated cylinder rises from 21.3 mL to 23.4 mL. Find the density.*
+
+**Plan.** $\rho = m/V$, with $V$ from a subtraction.
+
+**Solve.** $V = 23.4 - 21.3 = 2.1$ mL: one decimal place, so two significant figures. Then
+
+$$\rho = \frac{18.462\ \text{g}}{2.1\ \text{mL}} = 8.791\ldots\ \text{g/mL} \rightarrow 8.8\ \text{g/mL}$$
+
+**Check.** Between iron (7.9) and copper (9.0), so sensible for a metal. Five good digits in the mass were wasted: **subtraction of close numbers destroys significant figures**. To improve the experiment, use more metal or measure the volume by weighing the displaced water.
+
+## Worked example 2: a chain of operations
+
+*Evaluate $c = \dfrac{(1.2646 - 0.0312)\ \text{g}}{(204.22\ \text{g/mol})(0.02500\ \text{L})}$.*
+
+The subtraction gives 1.2334 g (four decimals, five figures). The least precise factor is 0.02500 L, with four figures. So
+
+$$c = \frac{1.2334}{204.22\times0.02500} = 0.241583\ldots\rightarrow 0.2416\ \text{mol/L}$$
+
+**Check.** About 1.2/(200 × 0.025) = 0.24. Use the subtraction rule for the top first, then the multiplication rule for the whole.
+
+## Common mistakes
+
+- Writing 25 mL when a pipet delivered 25.00 mL.
+- Copying ten digits from the calculator. The answer 0.241583 mol/L claims a precision that nobody had.
+- Reading a buret as if it were a cylinder: the numbers on a buret grow downward.
+- Rounding 0.05 to "0.1" and then saying that the result has one decimal place "like the others".
+
+## Recap
+
+Record all certain digits and one estimated digit. Multiplication: fewest significant figures. Addition: fewest decimal places. Exact numbers never limit. Pick pipets, burets and volumetric flasks when a volume enters the calculation, cylinders when it does not.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-measurement-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: sf-count
+type: multiple_choice
+prompt: |-
+  Which measurement has exactly three significant figures?
+options:
+  - id: a
+    text: |-
+      3.500 g
+    feedback: |-
+      Four.
+  - id: b
+    text: |-
+      0.0350 g
+    feedback: |-
+      3, 5 and the final zero count. The leading zeros do not.
+  - id: c
+    text: |-
+      0.03 g
+    feedback: |-
+      One.
+  - id: d
+    text: |-
+      0.035 g
+    feedback: |-
+      Only two: 3 and 5.
+answer: b
+hint: |-
+  Leading zeros never count. Final zeros after the decimal point do.
+explanation: |-
+  In 0.0350 the leading zeros only place the decimal point. The digits 3, 5, 0 are significant.
+```
+
+```mcf-question
+id: sf-sub
+type: numeric
+prompt: |-
+  A buret reads 7.38 mL before and 23.63 mL after an addition. What volume was delivered? Report it with the correct number of decimal places.
+answer: 16.25
+unit: "mL"
+tolerance:
+  absolute: 0.001
+hint: |-
+  Final minus initial, both to 0.01 mL.
+explanation: |-
+  $23.63 - 7.38 = 16.25$ mL. Both readings have two decimal places, so the difference does too.
+```
+
+```mcf-question
+id: sf-density
+type: numeric
+prompt: |-
+  A sample of mass 13.584 g raises water in a graduated cylinder from 20.0 mL to 25.0 mL. Report the density with the correct number of significant figures.
+answer: 2.7
+unit: "g/mL"
+tolerance:
+  absolute: 0.001
+hint: |-
+  How many significant figures does the volume difference have?
+explanation: |-
+  $V = 5.0$ mL (two figures). $\rho = 13.584/5.0 = 2.717 \rightarrow 2.7$ g/mL. The mass has five figures, but the volume limits the result. The value matches aluminium.
+```
+
+```mcf-question
+id: sf-add
+type: multiple_choice
+prompt: |-
+  What is $104.2\ \text{g} + 3.17\ \text{g} + 0.0482\ \text{g}$, correctly rounded?
+options:
+  - id: a
+    text: |-
+      107.42 g
+    feedback: |-
+      The second decimal of 104.2 is unknown, so the second decimal of the sum is too.
+  - id: b
+    text: |-
+      107 g
+    feedback: |-
+      That applies the multiplication rule (three figures) to a sum.
+  - id: c
+    text: |-
+      107.4 g
+    feedback: |-
+      One decimal place, set by 104.2 g.
+  - id: d
+    text: |-
+      107.4182 g
+    feedback: |-
+      No rounding has been done.
+answer: c
+hint: |-
+  For sums, compare decimal places.
+explanation: |-
+  The raw sum is 107.4182 g. The term 104.2 g is known only to the first decimal, so the sum is 107.4 g.
+```
+
+```mcf-question
+id: glass-choice
+type: multiple_choice
+prompt: |-
+  A procedure says: "Pipet 10.00 mL of the unknown into a flask, add about 50 mL of water and titrate." Which item should measure the 50 mL?
+options:
+  - id: a
+    text: |-
+      A 50 mL volumetric flask
+    feedback: |-
+      That is for making solutions of exact total volume.
+  - id: b
+    text: |-
+      A 50 mL transfer pipet
+    feedback: |-
+      Wasted care. The moles of unknown do not depend on added water.
+  - id: c
+    text: |-
+      A graduated cylinder
+    feedback: |-
+      Right: the word "about" and the chemistry say that this volume does not matter.
+  - id: d
+    text: |-
+      A second buret
+    feedback: |-
+      Same problem, and slower.
+answer: c
+hint: |-
+  Does the amount of water change the moles of the unknown in the flask?
+explanation: |-
+  The titration counts moles of the unknown, fixed by the 10.00 mL pipet. Added water changes the concentration in the flask but not the moles, so a cylinder is good enough.
+```
+
+```mcf-question
+id: sf-log
+type: numeric
+prompt: |-
+  A solution transmits a fraction $T = 0.0256$ of the light. Compute $A = -\log_{10}T$ and report it with the correct number of decimal places.
+answer: 1.592
+tolerance:
+  absolute: 0.0005
+hint: |-
+  Three significant figures in $T$ give three decimal places in the logarithm.
+explanation: |-
+  $-\log_{10}(0.0256) = 1.59176 \rightarrow 1.592$. The digit before the decimal point only records the power of ten, so it is not counted.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: lab-measurement-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c-chain
+type: numeric
+prompt: |-
+  Evaluate $\dfrac{(0.5521 - 0.0073)\ \text{g}}{(204.22\ \text{g/mol})(0.02497\ \text{L})}$ and round to the justified number of significant figures.
+answer: 0.1068
+unit: "mol/L"
+tolerance:
+  absolute: 0.00005
+hint: |-
+  Do the subtraction first and count its figures. Then compare with the other factors.
+explanation: |-
+  Numerator: 0.5448 g (four figures). Volume: four figures. Molar mass: five. Result $0.5448/(204.22\times0.02497) = 0.10684 \rightarrow 0.1068$ mol/L.
+```
+
+```mcf-question
+id: c-parallax
+type: multiple_choice
+prompt: |-
+  You read a buret with your eye well above the liquid level. Compared with the true value, your reading is
+options:
+  - id: a
+    text: |-
+      too small
+    feedback: |-
+      From above, the line of sight meets the scale higher up, where the numbers on a buret are smaller.
+  - id: b
+    text: |-
+      correct if you read the bottom of the meniscus
+    feedback: |-
+      The bottom of the meniscus helps only when your eye is level with it.
+  - id: c
+    text: |-
+      too large
+    feedback: |-
+      This would be true for a graduated cylinder, whose numbers grow upward.
+  - id: d
+    text: |-
+      too small or too large at random
+    feedback: |-
+      Parallax from one fixed eye position always shifts readings the same way.
+answer: a
+hint: |-
+  Follow the sight line from your eye through the meniscus to the scale. Which way do buret numbers run?
+explanation: |-
+  The sight line slopes downward toward the liquid, so it crosses the front scale above the true level. Buret numbers get smaller going up, so the reading is too small. If both readings share the same error, the difference may still be right.
+```
+
+```mcf-question
+id: c-notebook
+type: multiple_choice
+prompt: |-
+  You notice that a mass you wrote in ink was read from the wrong display. What do you do?
+options:
+  - id: a
+    text: |-
+      Draw one line through it, write the correct value beside it and note why
+    feedback: |-
+      Correct: the history stays visible.
+  - id: b
+    text: |-
+      Cover it with correction fluid
+    feedback: |-
+      This hides evidence, and a reader cannot tell an error from a fraud.
+  - id: c
+    text: |-
+      Tear out the page and copy it neatly
+    feedback: |-
+      Pages are never removed.
+  - id: d
+    text: |-
+      Leave it and fix the value only in the report
+    feedback: |-
+      Then the report and the raw data disagree.
+answer: a
+hint: |-
+  A reader should be able to see both what you wrote and what you changed.
+explanation: |-
+  One line, new value, reason (and initials or the time if your lab asks for them).
+```
+
+```mcf-question
+id: c-exact
+type: multiple_select
+prompt: |-
+  Which numbers are exact, so that they never limit the significant figures of a result?
+options:
+  - id: a
+    text: |-
+      The Avogadro constant, $6.02214076\times10^{23}\ \text{mol}^{-1}$
+    feedback: |-
+      Exact by definition since the 2019 revision of the SI.
+  - id: b
+    text: |-
+      The 2 in $2\text{H}_2\text{O}$
+    feedback: |-
+      A count.
+  - id: c
+    text: |-
+      1000 mL in 1 L
+    feedback: |-
+      A definition.
+  - id: d
+    text: |-
+      The molar mass 44.009 g/mol
+    feedback: |-
+      It comes from measured atomic weights.
+  - id: e
+    text: |-
+      The mass 1.000 kg read on a scale
+    feedback: |-
+      A measurement, with four figures.
+answer: [a, b, c]
+scoring: partial
+hint: |-
+  Counted or defined, versus measured.
+explanation: |-
+  Coefficients are counts, unit prefixes are definitions, and the Avogadro constant has been a defined number since 2019. Masses and atomic weights are measured.
+```
+
+:::mcf-end

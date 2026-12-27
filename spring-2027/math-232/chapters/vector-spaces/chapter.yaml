@@ -1,0 +1,11 @@
+id: vector-spaces
+title: "Subspaces, bases and dimension"
+description: "Which sets are closed under combinations, how few vectors describe them, and how to give coordinates inside them."
+lessons:
+  - lessons/01-subspaces.mcf
+  - lessons/02-independence.mcf
+  - lessons/03-basis-dimension.mcf
+  - lessons/04-rank.mcf
+  - lessons/05-coordinates.mcf
+  - lessons/06-abstract-spaces.mcf
+  - lessons/07-review.mcf

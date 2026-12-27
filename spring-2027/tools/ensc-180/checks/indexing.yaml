@@ -1,0 +1,16 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+questions:
+  linear-index: '= sub2ind([6 5],4,3)'
+  submatrix: prompt
+  delete-shift: prompt
+  grow: prompt
+  index-match: 'v=1:7; assert(isequal(v(end-2:end),5:7)); assert(isequal(v(1:2:end),[1 3 5 7])); assert(numel(v(end-3:end))==4)'
+  reshape-pick: prompt
+  next-minus: prompt
+  assign-error: 'e=0; try, v=1:6; v(2:4)=[7 8]; catch, e=1; end; assert(e==1); v=1:6; v(2:4)=7; v(9)=1; v([1 1 2])=[5 6 7]; assert(v(1)==6)'
+  extract-text: prompt

@@ -1,0 +1,276 @@
+mcf: '1.1'
+kind: course
+id: spring-2027-ensc-180
+title: 'ENSC 180: Introduction to Engineering Analysis'
+language: en-CA
+description: 'Independent study material for a first course in MATLAB and its use in engineering: programming, numerical methods, and algorithms from signal and image processing, robotics and communications. Written to support ENSC 180 at Simon Fraser University; not produced, reviewed or endorsed by SFU. MATLAB is a trademark of The MathWorks, Inc.'
+version: '1.0.0'
+license: CC-BY-4.0
+authors:
+- Theoria course team
+subjects:
+- engineering
+- computing
+- numerical methods
+keywords:
+- MATLAB
+- GNU Octave
+- arrays
+- numerical analysis
+- signal processing
+- image processing
+- robotics
+- communications
+- simulation
+- verification
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT110H
+prerequisites:
+- statement: 'A first programming course (SFU lists ENSC 151): variables, decisions, loops and functions in any language.'
+- statement: Differential calculus (SFU lists MATH 151 or MATH 150).
+- statement: Integral calculus and linear algebra are taken at the same time (SFU lists MATH 152 and MATH 232 as corequisites); the matrix and integral facts needed are explained here when they are used.
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+chapters:
+- source: chapters/start-here
+- source: chapters/matlab-basics
+- source: chapters/arrays
+- source: chapters/programs
+- source: chapters/data-and-plots
+- source: chapters/numbers-and-systems
+- source: chapters/models-from-data
+- source: chapters/numerical-calculus
+- source: chapters/signals-and-images
+- source: chapters/robotics
+- source: chapters/communications
+assets:
+- id: fig-plot-samples
+  source: assets/images/plot-samples.svg
+  media_type: image/svg+xml
+  title: 'Same function, 12 and 200 samples'
+  description: A damped oscillation plotted with 12 points looks jagged; with 200 points it looks smooth.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-log-axes
+  source: assets/images/log-axes.svg
+  media_type: image/svg+xml
+  title: Power law and exponential on three kinds of axes
+  description: The exponential is straight on semilogy axes and the power law is straight on loglog axes.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-indexing
+  source: assets/images/indexing.svg
+  media_type: image/svg+xml
+  title: Rows and columns selected by an index
+  description: Rows 1 and 3 crossed with columns 2 and 4 select four elements; linear indices count down the columns.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-expansion
+  source: assets/images/expansion.svg
+  media_type: image/svg+xml
+  title: Implicit expansion
+  description: A column and a row are repeated to a common size and added cell by cell.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-settling
+  source: assets/images/settling.svg
+  media_type: image/svg+xml
+  title: Settling time from samples
+  description: Samples of a step response with a tolerance band around 1; every sample from 2.0 s on lies inside.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: tank-log
+  source: assets/data/tank_log.csv
+  media_type: text/csv
+  title: Tank level log
+  description: 'Ten rows of made-up data: time in seconds, water level in centimetres, temperature in degrees Celsius; -999 marks a missing reading.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-float-spacing
+  source: assets/images/float-spacing.svg
+  media_type: image/svg+xml
+  title: Spacing of floating-point numbers
+  description: Representable numbers of a toy format; the gap doubles at each power of two.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-conditioning
+  source: assets/images/conditioning.svg
+  media_type: image/svg+xml
+  title: Well-conditioned and ill-conditioned systems
+  description: Shifting one of two crossing lines moves the crossing point a little if they cross steeply and a lot if they are nearly parallel.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-mesh-circuit
+  source: assets/images/mesh-circuit.svg
+  media_type: image/svg+xml
+  title: Two-mesh circuit
+  description: 'Left source 12 V, top resistors 4 ohm and 2 ohm, shared resistor 6 ohm, right source 5 V, clockwise mesh currents.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-runge
+  source: assets/images/runge.svg
+  media_type: image/svg+xml
+  title: 'Runge''s phenomenon'
+  description: A degree-10 polynomial through 11 equally spaced points swings near the ends; a cubic spline follows the function.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-residuals
+  source: assets/images/residuals.svg
+  media_type: image/svg+xml
+  title: Residuals of a line fit
+  description: Vertical distances between five measured points and the fitted line.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-montecarlo
+  source: assets/images/montecarlo.svg
+  media_type: image/svg+xml
+  title: Monte Carlo convergence
+  description: Estimates of pi scatter around the true value inside a funnel that narrows as one over the square root of N.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-diff-error
+  source: assets/images/diff-error.svg
+  media_type: image/svg+xml
+  title: Error of difference formulas against step size
+  description: 'V-shaped error curves: truncation dominates for large h, rounding for small h.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-trapezoid
+  source: assets/images/trapezoid.svg
+  media_type: image/svg+xml
+  title: Trapezoidal rule
+  description: Four trapezoids under a curve that bends downward lie slightly below it.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-newton
+  source: assets/images/newton.svg
+  media_type: image/svg+xml
+  title: 'Newton''s method'
+  description: 'Tangent lines lead from x0 to x1 to x2, quickly approaching the root.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-euler
+  source: assets/images/euler.svg
+  media_type: image/svg+xml
+  title: 'Euler''s method with two step sizes'
+  description: Straight Euler steps fall below an exponential decay; the smaller step stays closer.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-drag
+  source: assets/images/drag.svg
+  media_type: image/svg+xml
+  title: Projectile with and without drag
+  description: The path without drag is a parabola reaching 155 m; with drag the ball lands near 96 m.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-aliasing
+  source: assets/images/aliasing.svg
+  media_type: image/svg+xml
+  title: Aliasing
+  description: Samples of a 9 Hz sine at 10 samples per second also fit an inverted 1 Hz sine.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-moving-average
+  source: assets/images/moving-average.svg
+  media_type: image/svg+xml
+  title: Moving averages of a noisy step
+  description: The 25-point average is smoother but later and slower than the 5-point average.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-spectrum
+  source: assets/images/spectrum.svg
+  media_type: image/svg+xml
+  title: Noisy signal and its spectrum
+  description: Peaks at 50 and 120 Hz stand out in the spectrum of a signal that looks like noise in time.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-pixels
+  source: assets/images/pixels.svg
+  media_type: image/svg+xml
+  title: An image as numbers and its mask
+  description: A 6 by 6 image with its pixel values and the logical mask of values above 128.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-edges
+  source: assets/images/edges.svg
+  media_type: image/svg+xml
+  title: Blur and edge strength
+  description: 'A noisy disc, the same disc after blurring, and the ring-shaped edge strength.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-frames
+  source: assets/images/frames.svg
+  media_type: image/svg+xml
+  title: Room frame and robot frame
+  description: 'A robot frame at (2, 1) turned by 30 degrees; a point P has coordinates in both frames.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-arm
+  source: assets/images/arm.svg
+  media_type: image/svg+xml
+  title: Two-link arm
+  description: 'Links L1 and L2 with joint angles theta 1 and theta 2, and the alternative elbow position dashed.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-robot-path
+  source: assets/images/robot-path.svg
+  media_type: image/svg+xml
+  title: Go-to-goal paths for two gains
+  description: A small heading gain gives a wide arc to the goal; a larger gain turns quickly and drives nearly straight.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-bpsk
+  source: assets/images/bpsk.svg
+  media_type: image/svg+xml
+  title: 'Bits, symbols and BPSK wave'
+  description: The bits 1 0 1 1 0 as levels of plus and minus one and as a carrier with phase flips.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-ber-tails
+  source: assets/images/ber-tails.svg
+  media_type: image/svg+xml
+  title: Where bit errors come from
+  description: Two overlapping bell curves and a threshold at zero; the shaded tail beyond the threshold gives the errors.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-ber-curve
+  source: assets/images/ber-curve.svg
+  media_type: image/svg+xml
+  title: Bit error rate of BPSK
+  description: Simulated points on the theoretical curve that falls steeply with the signal-to-noise ratio.
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fig-hamming
+  source: assets/images/hamming.svg
+  media_type: image/svg+xml
+  title: 'Hamming (7,4) checks'
+  description: 'Parity bits at positions 1, 2, 4; dots show the positions that each check covers.'
+  creator: Theoria course team
+  license: CC-BY-4.0

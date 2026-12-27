@@ -1,0 +1,10 @@
+id: stoichiometry
+title: "Stoichiometry and reactions"
+description: "Atoms, moles, formulas, equations, reactions in water, oxidation-reduction and titration arithmetic."
+lessons:
+  - lessons/01-atoms-composition.mcf
+  - lessons/02-limiting-yield.mcf
+  - lessons/03-aqueous.mcf
+  - lessons/04-redox.mcf
+  - lessons/05-solution-stoich.mcf
+  - lessons/06-review.mcf

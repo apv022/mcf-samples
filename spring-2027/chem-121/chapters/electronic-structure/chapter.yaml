@@ -1,0 +1,9 @@
+id: electronic-structure
+title: "Electronic structure of atoms"
+description: "Light, photons, the hydrogen atom, orbitals, quantum numbers and electron configurations."
+lessons:
+  - lessons/01-light.mcf
+  - lessons/02-hydrogen.mcf
+  - lessons/03-orbitals.mcf
+  - lessons/04-configurations.mcf
+  - lessons/05-review.mcf

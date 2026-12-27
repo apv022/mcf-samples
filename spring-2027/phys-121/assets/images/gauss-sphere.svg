@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Gaussian spheres for a charged ball</title>
+<desc id="d">A uniformly charged ball of radius R with one Gaussian sphere inside it and one outside. The field is radial and has the same size everywhere on each sphere.</desc>
+<rect width="480" height="270" fill="#ffffff"/>
+<circle cx="150.0" cy="135.0" r="72.0" fill="#fbe3df" stroke="#c0392b" stroke-width="2"/>
+<circle cx="150.0" cy="135.0" r="40.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="150.0" cy="135.0" r="112.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="253.6" y1="177.6" x2="267.8" y2="183.4" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="273.9,185.9 263.0,186.8 266.8,177.6" fill="#1e7d4f"/>
+<line x1="193.1" y1="238.4" x2="199.1" y2="252.6" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="201.6,258.7 193.2,251.5 202.5,247.7" fill="#1e7d4f"/>
+<line x1="107.4" y1="238.6" x2="101.6" y2="252.8" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="99.1,258.9 98.2,248.0 107.4,251.8" fill="#1e7d4f"/>
+<line x1="46.6" y1="178.1" x2="32.4" y2="184.1" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="26.3,186.6 33.5,178.2 37.3,187.5" fill="#1e7d4f"/>
+<line x1="46.4" y1="92.4" x2="32.2" y2="86.6" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="26.1,84.1 37.0,83.2 33.2,92.4" fill="#1e7d4f"/>
+<line x1="106.9" y1="31.6" x2="100.9" y2="17.4" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="98.4,11.3 106.8,18.5 97.5,22.3" fill="#1e7d4f"/>
+<line x1="192.6" y1="31.4" x2="198.4" y2="17.2" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="200.9,11.1 201.8,22.0 192.6,18.2" fill="#1e7d4f"/>
+<line x1="253.4" y1="91.9" x2="267.6" y2="85.9" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<polygon points="273.7,83.4 266.5,91.8 262.7,82.5" fill="#1e7d4f"/>
+<line x1="150.0" y1="135.0" x2="209.4" y2="94.3" stroke="#1a1a2e" stroke-width="1.6" stroke-linecap="round"/>
+<text x="190.0" y="96.0" font-size="17" fill="#1a1a2e" text-anchor="middle">R</text>
+<text x="150.0" y="150.0" font-size="17" fill="#c0392b" text-anchor="middle">+Q</text>
+<line x1="330.0" y1="90.0" x2="198.4" y2="118.6" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="192.0,120.0 200.5,113.0 202.6,122.8" fill="#6b7280"/>
+<text x="336.0" y="86.0" font-size="16" fill="#1a1a2e" text-anchor="start">r &lt; R: encloses</text>
+<text x="336.0" y="106.0" font-size="16" fill="#1a1a2e" text-anchor="start">Q r<tspan dy="-6.1" font-size="12.2">3</tspan><tspan dy="6.1">/R</tspan><tspan dy="-6.1" font-size="12.2">3</tspan></text>
+<line x1="330.0" y1="192.0" x2="270.3" y2="172.1" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="264.0,170.0 274.9,168.4 271.7,177.8" fill="#6b7280"/>
+<text x="336.0" y="188.0" font-size="16" fill="#1a1a2e" text-anchor="start">r &gt; R:</text>
+<text x="336.0" y="208.0" font-size="16" fill="#1a1a2e" text-anchor="start">encloses Q</text>
+</svg>

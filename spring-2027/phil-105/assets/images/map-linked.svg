@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 206" width="480" height="206" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>Linked premises</title>
+<rect width="480" height="206" fill="#ffffff"/>
+<rect x="15" y="12" width="220" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="125" y="36" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(1) The lab floor is</text>
+<text x="125" y="57" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >wet.</text>
+<rect x="245" y="12" width="220" height="62" rx="8" fill="#fff" stroke="#1a1a1a" stroke-width="2" /><text x="355" y="36" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(2) Wet lab floors are</text>
+<text x="355" y="57" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >slippery.</text>
+<rect x="90" y="150" width="300" height="41" rx="8" fill="#eef2f8" stroke="#1a1a1a" stroke-width="2" /><text x="240" y="174" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >(3) The lab floor is slippery.</text>
+<line x1="30" y1="86" x2="450" y2="86" stroke="#1a1a1a" stroke-width="2.2" />
+<line x1="240" y1="86" x2="240" y2="136" stroke="#1a1a1a" stroke-width="2.4" /><polygon points="240.0,148.0 246.0,136.0 234.0,136.0" fill="#1a1a1a"/>
+</svg>

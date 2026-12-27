@@ -1,0 +1,159 @@
+---
+id: de-review
+title: "Chapter review: differential equations"
+description: "Mixed problems: translate, solve, interpret."
+estimated_duration: PT65M
+completion:
+  all:
+    - activity: ch7-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch7-map
+title: "Recognize the shape"
+:::
+
+| Equation | Solution | Story |
+|---|---|---|
+| $y'=ky$ | $y_0e^{kt}$ | growth, decay |
+| $y'=-k(y-L)$ | $L+(y_0-L)e^{-kt}$ | cooling, mixing, drag, infusion |
+| $y'=ky\left(1-\frac yM\right)$ | $\frac M{1+Ae^{-kt}}$ | limited growth |
+| $y'=g(x)h(y)$ | separate and integrate | everything else here |
+
+In a word problem, get the **equation** right first. Then ask for the equilibrium: it tells you the long-run answer and exposes a wrong sign immediately.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch7-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Solve $y''=\frac{y\ln x}x$, $y(1)=2$, and give $y(e^2)$ to 2 decimal places.'
+answer: 14.78
+tolerance: {absolute: 0.03}
+hint: '$\int\frac{\ln x}xdx=\frac12(\ln x)^2$.'
+explanation: '$\ln y=\frac12(\ln x)^2+\ln2$, so $y=2e^{(\ln x)^2/2}$. At $x=e^2$: $2e^{2}\approx14.78$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'A radioactive tracer has a half-life of 6.0 h. A patient receives 400 MBq at 8:00. What is the activity at 18:00, in MBq, to the nearest whole number?'
+answer: 126
+unit: MBq
+tolerance: {absolute: 1}
+hint: '10 hours have passed.'
+explanation: '$400\left(\frac12\right)^{10/6}\approx126$ MBq.'
+```
+
+```mcf-question
+id: q3
+type: multiple_choice
+prompt: 'A snowball melts so that its *volume* decreases at a rate proportional to its *surface area*. Which equation does its radius $r$ satisfy, with $c>0$ constant?'
+options:
+  - {id: a, text: '$r''=-cr$', feedback: '$V''=4\pi r^2r''$. Divide by the surface area $4\pi r^2$.'}
+  - {id: b, text: '$r''=-cr^2$', feedback: 'That is the volume rate. Convert it to a rate of $r$.'}
+  - {id: c, text: '$r''=-\frac{c}{r}$', feedback: 'The powers of $r$ cancel completely here.'}
+  - {id: d, text: '$r''=-c$', feedback: 'Correct.'}
+answer: d
+hint: 'Write $V=\frac43\pi r^3$ and use the chain rule.'
+explanation: '$4\pi r^2\frac{dr}{dt}=-c\cdot4\pi r^2$, so $\frac{dr}{dt}=-c$. The radius shrinks at a steady rate, and the ball is gone at $t=\frac{r_0}c$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Solve $(1+x^2)y''=xy$, $y(0)=3$, and give $y(\sqrt3)$.'
+answer: 6
+tolerance: {absolute: 0.02}
+hint: '$\int\frac x{1+x^2}dx=\frac12\ln(1+x^2)$.'
+explanation: '$y=3\sqrt{1+x^2}$, so $y(\sqrt3)=6$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'A 1200 L vat of beer contains 4 % alcohol by volume (48 L). Beer with 6 % alcohol is pumped in at 20 L/min, and the mixture is pumped out at the same rate. What is the percentage of alcohol after 60 min? Give 2 decimal places.'
+answer: 5.26
+unit: "%"
+tolerance: {absolute: 0.01}
+hint: 'The percentage itself satisfies $c''=-\frac{20}{1200}(c-6)$.'
+explanation: '$c=6-2e^{-t/60}$. At $t=60$: $6-2e^{-1}\approx5.26$ %.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'Use Euler''s method with $h=0.5$ to estimate $y(1)$ for $y''=1-2xy$, $y(0)=0$. Give 2 decimal places.'
+answer: 0.75
+tolerance: {absolute: 0.005}
+hint: 'Two steps.'
+explanation: '$y(0.5)\approx0+0.5(1)=0.5$. The slope at $(0.5,0.5)$ is $1-0.5=0.5$, so $y(1)\approx0.5+0.25=0.75$.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'A logistic population satisfies $P''=0.25P\left(1-\frac P{900}\right)$ with $P(0)=90$. Find $P(8)$ to the nearest whole number.'
+answer: 406
+tolerance: {absolute: 1.5}
+hint: '$A=9$.'
+explanation: '$P(8)=\frac{900}{1+9e^{-2}}=\frac{900}{2.21802}\approx406$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'A cake comes out of the oven at 175 °C into a room at 20 °C. After 10 min it is at 110 °C. When is it cool enough to ice, at 30 °C? Give your answer in minutes after leaving the oven, to the nearest minute.'
+answer: 50
+unit: min
+tolerance: {absolute: 1}
+hint: 'The differences from the room are 155, 90 and 10.'
+explanation: '$k=\frac1{10}\ln\frac{155}{90}=0.05436$ per minute. $t=\frac{\ln15.5}{0.05436}\approx50.4$ min, which rounds to 50.'
+```
+
+```mcf-question
+id: q9
+type: multiple_select
+prompt: 'For $y''=(y-1)(4-y)$, which statements are true?'
+options:
+  - {id: a, text: '$y=4$ is a stable equilibrium.'}
+  - {id: b, text: 'The solution with $y(0)=2$ is increasing.'}
+  - {id: c, text: 'The solution with $y(0)=2$ grows fastest when $y=2.5$.'}
+  - {id: d, text: 'The solution with $y(0)=0$ tends to 1.'}
+  - {id: e, text: 'The solution with $y(0)=6$ decreases towards 4.'}
+answer: [a, b, c, e]
+scoring: partial
+hint: 'Draw a sign line for $y''$. The right side is a parabola in $y$.'
+explanation: 'For $1<y<4$, $y''>0$. For $y>4$ or $y<1$, $y''<0$. So 4 is stable, 1 is unstable, and a solution starting at 0 decreases away from 1. The parabola peaks midway between its zeros, at $y=2.5$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A curve passes through $(1,2)$, and at every point its slope is $-\frac xy$ times $4$, that is $y''=-\frac{4x}y$. Where does it meet the positive $x$-axis? Give 3 decimal places.'
+answer: 1.414
+tolerance: {absolute: 0.003}
+hint: 'You get an ellipse.'
+explanation: '$y\,dy=-4x\,dx$ gives $y^2+4x^2=C=4+4=8$. With $y=0$: $x=\sqrt2\approx1.414$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'A savings account earns 4 % per year compounded continuously, and money is deposited continuously at \$3000 per year, so $A''=0.04A+3000$. Starting with nothing, how many years does it take to reach \$60 000? Give 1 decimal place.'
+answer: 14.7
+unit: yr
+tolerance: {absolute: 0.06}
+hint: 'Write the right side as $0.04(A+75\,000)$.'
+explanation: '$A+75\,000=75\,000e^{0.04t}$. With $A=60\,000$: $e^{0.04t}=1.8$, $t=\frac{\ln1.8}{0.04}\approx14.7$ years. The deposits are \$44 100 and the rest is interest.'
+```
+
+:::mcf-end

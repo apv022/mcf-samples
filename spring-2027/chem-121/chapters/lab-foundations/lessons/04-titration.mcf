@@ -1,0 +1,375 @@
+---
+id: lab-titration
+title: "Volumetric technique and titration"
+estimated_duration: PT70M
+learning_outcomes:
+  - id: solutions
+    statement: "Prepare a standard solution and a dilution, and calculate the concentration and its uncertainty."
+  - id: titrate
+    statement: "Carry out the calculation chain of a titration and predict the effect of technique errors."
+completion:
+  all:
+    - activity: lab-titration-notes
+      requirement: viewed
+    - activity: lab-titration-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: lab-titration-notes
+title: "Counting particles with a buret"
+:::
+
+# Counting particles with a buret
+
+You cannot count hydrogen ions, but you can add hydroxide ions of known concentration until the hydrogen ions run out. The volume you added counts them. That is a **titration**: a reaction of known stoichiometry, a reagent of known concentration (the **titrant**), and a visible sign that the amounts match.
+
+## Making solutions that you can trust
+
+**From a solid.** Weigh the solid accurately, dissolve it in a beaker with *less* water than the final volume, transfer it with rinsings to a volumetric flask, add water to the mark with a dropper, stopper and invert about fifteen times.
+
+Why not simply add 250.0 mL of water? Because concentration is moles per litre of *solution*, and the solid also takes up room.
+
+**By dilution.** A pipet moves a known amount of solute into a volumetric flask. The moles stay the same:
+
+$$
+c_1V_1 = c_2V_2
+$$
+
+Any volume unit works here, as long as it is the same on both sides.
+
+**Rinsing rules.** Before use, rinse a pipet or buret with small portions of the *solution it will hold*. Water left inside would dilute that solution. Rinse the volumetric flask and the titration flask with *water* only. Solution left in them would add uncounted moles.
+
+## Primary standards
+
+Solid sodium hydroxide absorbs water and carbon dioxide from the air, so a weighed mass is not a known amount. Its solution must be **standardised** by titrating a **primary standard**: a solid that is very pure, stable in air, does not absorb water, has a large molar mass (so weighing errors matter little) and reacts completely in a known ratio. Potassium hydrogen phthalate, "KHP" ($\text{KHC}_8\text{H}_4\text{O}_4$, $M = 204.22$ g/mol), is the usual choice for bases. It has one acidic hydrogen:
+
+$$
+\text{HC}_8\text{H}_4\text{O}_4^- + \text{OH}^- \rightarrow \text{C}_8\text{H}_4\text{O}_4^{2-} + \text{H}_2\text{O}
+$$
+
+(The K in KHP is potassium. The P is for phthalate, not phosphorus.)
+
+## The titration itself
+
+![Buret of titrant clamped above a conical flask that holds the measured aliquot and indicator](asset:titration-setup)
+
+1. Rinse and fill the buret, open the stopcock to fill the tip, and check that no air bubble remains. A bubble that leaves during the run counts as volume that never reached the flask.
+2. Pipet the aliquot into a clean flask. Add water and two drops of indicator.
+3. Do one fast trial to find the approximate volume.
+4. In the accurate runs, add quickly to about 1 mL before the expected volume, then drop by drop with swirling, rinsing the walls with water.
+5. Stop at the first change that lasts about 30 seconds. With phenolphthalein that is the *faintest* pink. Read the buret.
+6. Repeat until several volumes agree within your lab's limit, often 0.10 mL.
+
+The **equivalence point** is where the amounts match by stoichiometry. The **end point** is where the indicator changes. A good indicator makes the two almost equal. The difference is a systematic error.
+
+## The calculation chain
+
+$$
+V_\text{titrant}\xrightarrow{\times c} n_\text{titrant}\xrightarrow{\text{equation}} n_\text{analyte}\xrightarrow{\div V_\text{aliquot}} c_\text{analyte}\xrightarrow{\text{dilution, } M} \text{what was asked}
+$$
+
+Never use $c_1V_1 = c_2V_2$ for a titration. It ignores the coefficients and gives a wrong result whenever they are not 1 to 1.
+
+## Worked example 1: standardising a base
+
+*0.5104 g of KHP needs 24.36 mL of NaOH solution. Find $c(\text{NaOH})$.*
+
+**Plan.** g KHP → mol KHP = mol NaOH → divide by volume.
+
+$$
+n = \frac{0.5104}{204.22} = 2.4993\times10^{-3}\ \text{mol}\qquad
+c = \frac{2.4993\times10^{-3}\ \text{mol}}{0.02436\ \text{L}} = 0.1026\ \text{mol/L}
+$$
+
+**Check.** 0.1 mol/L × 25 mL = 2.5 mmol, and 2.5 mmol × 204 g/mol ≈ 0.51 g. Consistent.
+
+## Worked example 2: a diluted sample and a 1:2 reaction
+
+*A drain cleaner contains sulfuric acid. 10.00 mL is diluted to 500.0 mL. A 25.00 mL aliquot needs 32.18 mL of 0.1026 mol/L NaOH. Find $c(\text{H}_2\text{SO}_4)$ in the cleaner.*
+
+**Equation.** $\text{H}_2\text{SO}_4 + 2\text{NaOH}\rightarrow\text{Na}_2\text{SO}_4+2\text{H}_2\text{O}$.
+
+$$
+\begin{aligned}
+n(\text{NaOH}) &= 0.1026\times0.03218 = 3.3017\times10^{-3}\ \text{mol}\\
+n(\text{H}_2\text{SO}_4) &= \tfrac12(3.3017\times10^{-3}) = 1.6508\times10^{-3}\ \text{mol in the aliquot}\\
+c(\text{diluted}) &= 1.6508\times10^{-3}/0.02500 = 0.06603\ \text{mol/L}\\
+c(\text{cleaner}) &= 0.06603\times\frac{500.0}{10.00} = 3.302\ \text{mol/L}
+\end{aligned}
+$$
+
+**Check.** The acid is concentrated enough to be dangerous, which is why it was diluted by staff behind a hood before anyone titrated it. Forgetting the factor ½ would give 6.60, forgetting the dilution 0.0660.
+
+## Predicting the effect of a slip
+
+Do it in two steps: which *recorded* number is wrong and in which direction, then follow it through the chain.
+
+*Example.* The buret was rinsed with water but not with NaOH before a KHP standardisation. The NaOH is diluted, so more volume is needed for the same KHP. In $c = n/V$ the recorded $V$ is too large, so the calculated concentration is **too low**.
+
+## Common mistakes
+
+- Forgetting to convert mL to L in $n = cV$. (Shortcut: mmol = mol/L × mL.)
+- Dividing by the aliquot volume plus the added water. The concentration wanted is that of the aliquot before water was added.
+- Averaging in the trial run.
+- A dark pink end point. It means excess base.
+
+## Recap
+
+Moles of titrant → stoichiometry → moles of analyte → back through every dilution. Rinse delivery glassware with its solution, receiving glassware with water. Primary standard: pure, stable, high $M$, complete reaction.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: lab-titration-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: prep
+type: numeric
+prompt: |-
+  What mass of KHP ($M = 204.22$ g/mol) is needed for 250.0 mL of a 0.1200 mol/L solution? Give g to four significant figures.
+answer: 6.127
+unit: "g"
+tolerance:
+  relative: 0.003
+hint: |-
+  Moles needed first: $n = cV$ with $V$ in litres.
+explanation: |-
+  $n = 0.1200\times0.2500 = 0.03000$ mol. $m = 0.03000\times204.22 = 6.127$ g.
+```
+
+```mcf-question
+id: dil
+type: numeric
+prompt: |-
+  What volume of 6.00 mol/L HCl is needed to prepare 250 mL of 0.500 mol/L HCl? Give mL.
+answer: 20.8
+unit: "mL"
+tolerance:
+  relative: 0.01
+hint: |-
+  Moles of HCl do not change during dilution.
+explanation: |-
+  $V_1 = c_2V_2/c_1 = (0.500)(250)/6.00 = 20.8$ mL. The acid is added to a flask that already holds water.
+```
+
+```mcf-question
+id: acid11
+type: numeric
+prompt: |-
+  A 20.00 mL sample of HCl needs 17.34 mL of 0.1000 mol/L NaOH. Find the HCl concentration in mol/L.
+answer: 0.0867
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  The ratio is 1 to 1.
+explanation: |-
+  $n = 0.1000\times17.34 = 1.734$ mmol for both. $c = 1.734/20.00 = 0.0867$ mol/L.
+```
+
+```mcf-question
+id: ca
+type: numeric
+prompt: |-
+  A 25.00 mL sample of $\text{Ca(OH)}_2$ solution needs 21.20 mL of 0.0500 mol/L HCl. Find the concentration of $\text{Ca(OH)}_2$ in mol/L.
+answer: 0.0212
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Two HCl react with each $\text{Ca(OH)}_2$.
+explanation: |-
+  $n(\text{HCl}) = 21.20\times0.0500 = 1.060$ mmol, so $n(\text{Ca(OH)}_2) = 0.530$ mmol. $c = 0.530/25.00 = 0.0212$ mol/L. The answer 0.0424 means that the 2 was forgotten.
+```
+
+```mcf-question
+id: flaskrinse
+type: multiple_choice
+prompt: |-
+  Before a KHP standardisation the *titration flask* still contains some distilled water from washing. What happens to the calculated NaOH concentration?
+options:
+  - id: a
+    text: |-
+      It comes out too high
+    feedback: |-
+      Water does not react with NaOH.
+  - id: b
+    text: |-
+      Nothing, because the moles of KHP in the flask are unchanged
+    feedback: |-
+      Correct.
+  - id: c
+    text: |-
+      It comes out too low
+    feedback: |-
+      More NaOH would be needed only if there were more acid.
+  - id: d
+    text: |-
+      It cannot be calculated any more
+    feedback: |-
+      Neither the mass of KHP nor the NaOH volume is affected.
+answer: b
+hint: |-
+  Which recorded numbers enter the calculation?
+explanation: |-
+  The calculation uses the mass of KHP and the volume of NaOH. Extra water changes neither. That is why the flask may be wet but the buret may not.
+```
+
+```mcf-question
+id: steps
+type: ordering
+prompt: |-
+  Put the steps for a standard solution from a weighed solid in order.
+items:
+  - id: s1
+    text: |-
+      Stopper and invert the flask many times
+  - id: s2
+    text: |-
+      Dissolve it completely in a beaker with less than the final volume of water
+  - id: s3
+    text: |-
+      Weigh the solid accurately and record the mass
+  - id: s4
+    text: |-
+      Transfer the solution and several rinsings to a volumetric flask
+  - id: s5
+    text: |-
+      Add water until the bottom of the meniscus touches the mark
+answer: [s3, s2, s4, s5, s1]
+scoring: partial
+hint: |-
+  Dissolving happens before the exact volume is set.
+explanation: |-
+  The solid must be dissolved, and all of it transferred, before the final volume is fixed. Mixing comes last, since the solution is not uniform until then.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: lab-titration-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: vinegar
+type: numeric
+prompt: |-
+  A 5.00 mL sample of vinegar (density 1.006 g/mL) needs 42.05 mL of 0.1000 mol/L NaOH. Acetic acid ($M = 60.052$ g/mol) reacts one to one. Find the mass percent of acetic acid.
+answer: 5.02
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Moles of NaOH, then grams of acid, then divide by the mass of the sample.
+explanation: |-
+  $n = 0.1000\times0.04205 = 4.205\times10^{-3}$ mol. $m = 4.205\times10^{-3}\times60.052 = 0.2525$ g. Sample: $5.00\times1.006 = 5.030$ g. $0.2525/5.030 = 5.02\%$.
+```
+
+```mcf-question
+id: back
+type: numeric
+prompt: |-
+  5.00 mL of a phosphoric acid solution is diluted to 100.0 mL. A 20.00 mL aliquot needs 27.60 mL of 0.1000 mol/L NaOH, titrated to $\text{HPO}_4^{2-}$ (two hydrogens react). Find $c(\text{H}_3\text{PO}_4)$ in the original solution, in mol/L.
+answer: 1.38
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Halve the moles of base, divide by the aliquot volume, then undo the dilution.
+explanation: |-
+  $n(\text{NaOH}) = 2.760$ mmol, $n(\text{H}_3\text{PO}_4) = 1.380$ mmol. $c = 1.380/20.00 = 0.0690$ mol/L in the diluted solution. Times $100.0/5.00 = 20$: 1.38 mol/L.
+```
+
+```mcf-question
+id: bubble
+type: multiple_choice
+prompt: |-
+  An air bubble in the buret tip escapes during the titration of an unknown acid with standard NaOH. The calculated acid concentration is
+options:
+  - id: a
+    text: |-
+      unchanged
+    feedback: |-
+      The recorded volume did change.
+  - id: b
+    text: |-
+      too low
+    feedback: |-
+      That would need a recorded volume that is too small.
+  - id: c
+    text: |-
+      too high
+    feedback: |-
+      The bubble's volume was recorded as delivered base, so $n(\text{acid})$ is overestimated.
+  - id: d
+    text: |-
+      correct if three trials are averaged
+    feedback: |-
+      It is a one-sided error in the affected trial.
+answer: c
+hint: |-
+  Is the recorded volume larger or smaller than the volume that reached the flask?
+explanation: |-
+  The liquid level falls to fill the space of the bubble, so the recorded volume exceeds the delivered volume. In $n = cV$ a volume that is too large gives too much acid.
+```
+
+```mcf-question
+id: overshoot
+type: multiple_choice
+prompt: |-
+  In a standardisation of NaOH with KHP, a student titrates to dark pink every time. The reported NaOH concentration will be
+options:
+  - id: a
+    text: |-
+      too low, and the replicates may still agree well
+    feedback: |-
+      Correct: excess volume with a consistent habit.
+  - id: b
+    text: |-
+      too low, and the error is random
+    feedback: |-
+      The direction is right, but an error that always has the same sign is systematic.
+  - id: c
+    text: |-
+      correct, because errors cancel in replicates
+    feedback: |-
+      A consistent overshoot does not cancel.
+  - id: d
+    text: |-
+      too high, and the replicates will scatter
+    feedback: |-
+      $c = n/V$ with $V$ too large gives a smaller $c$.
+answer: a
+hint: |-
+  Use $c = n(\text{KHP})/V$.
+explanation: |-
+  The volume is too large each time, so $c$ is too small each time. Good agreement between trials shows precision, not accuracy.
+```
+
+```mcf-question
+id: khpunc
+type: numeric
+prompt: |-
+  A standardisation uses $m = 0.5104\pm0.0002$ g, and $V = 24.36\pm0.03$ mL, and the end point adds an independent 0.06 mL uncertainty to $V$. Find the relative uncertainty of $c = m/(MV)$ in percent (treat $M$ as exact), to two significant figures.
+answer: 0.28
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  Combine the two volume terms first (absolute), then the relative terms of mass and volume.
+explanation: |-
+  $u_V = \sqrt{0.03^2+0.06^2} = 0.067$ mL, or 0.275% of 24.36 mL. The mass gives 0.039%. Together $\sqrt{0.275^2+0.039^2} = 0.278\%$, which rounds to 0.28%. The end point dominates.
+```
+
+:::mcf-end

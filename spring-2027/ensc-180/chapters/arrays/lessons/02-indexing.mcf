@@ -1,0 +1,373 @@
+---
+id: indexing
+title: 'Indexing: reading and changing parts of an array'
+description: 'Subscripts, ranges, end, the colon, linear indexing, assignment, growth and deletion.'
+estimated_duration: PT55M
+learning_outcomes:
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+completion:
+  all:
+  - activity: indexing-notes
+    requirement: viewed
+  - activity: indexing-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: indexing-notes
+title: Indexing
+:::
+
+# Indexing: reading and changing parts of an array
+
+You have a 24×7 matrix of hourly temperatures, one column per day. You want Tuesday afternoon, or every third hour, or the last day whatever its number is. All of these are one short expression once you know how to **index**.
+
+## One rule
+
+`A(rows, columns)` picks the elements where the listed rows meet the listed columns. Each position may hold a single number, a list of numbers, or `:` for "all". Counting starts at **1**, not 0 as in C, C++ or Python.
+
+```matlab
+A = [11 12 13 14; 21 22 23 24; 31 32 33 34];
+A(2,3)
+A(2,:)
+A([1 3],[2 4])
+A(end,end)
+```
+```text
+ans = 23
+ans = 21 22 23 24
+ans = 12 14 32 34
+ans = 34
+```
+
+`A([1 3],[2 4])` returns a 2×2 matrix: rows 1 and 3 crossed with columns 2 and 4. It does *not* return the two elements (1,2) and (3,4).
+
+![A 3 by 4 matrix with rows 1 and 3 and columns 2 and 4 shaded. The four cells where they cross, 12, 14, 32 and 34, are marked as the result of A([1 3],[2 4]). Small numbers show linear indices running down each column.](asset:fig-indexing)
+
+Inside an index, `end` means the last position in that dimension, and it can be used in arithmetic: `v(end-2:end)` is the last three elements, `v(end:-1:1)` reverses, and `v(1:2:end)` takes every second element. Prefer `end` to a typed number, because then the code survives a change in data length.
+
+## Linear indexing: one subscript on a matrix
+
+MATLAB stores a matrix column after column. With a single subscript you count down that storage order.
+
+```matlab
+B = [1 4 7; 2 5 8; 3 6 9];
+B(4)
+B(:)'
+```
+```text
+ans = 4
+ans = 1 2 3 4 5 6 7 8 9
+```
+
+`B(:)` turns any array into one long column. In an $m$-row matrix, element $(i,j)$ has linear index
+$$k=(j-1)\,m+i,$$
+because $j-1$ full columns of $m$ elements come first. `reshape(v,m,n)` works the other way: it fills an $m\times n$ matrix from `v`, column by column.
+
+## Assigning to part of an array
+
+An index on the left of `=` changes just those elements.
+
+```matlab
+v = [5 6 7 8 9];
+v(2) = 0;
+v([4 5]) = [80 90];
+v(1:3) = -1
+```
+```text
+v = -1 -1 -1 80 90
+```
+
+The right side must be a single number (copied everywhere) or have as many elements as the left side selects. Otherwise MATLAB reports that the left and right sides have a different number of elements.
+
+**Growing.** Assigning past the end enlarges the array and fills the gap with zeros. With `v = [1 2 3]`, `v(6) = 9` makes `[1 2 3 0 0 9]`. Reading past the end, by contrast, is an error: "Index exceeds the number of array elements."
+
+**Deleting.** Assign the empty array: `v(2) = []` removes the second element and closes the gap. For a matrix you can delete whole rows or columns only: `A(2,:) = []`.
+
+Deleting shifts everything after it. That makes deleting inside a loop dangerous; collect the indices first and delete once.
+
+## Worked example 1: a sensor log
+
+*State.* `T` holds hourly temperatures for 3 days, 4 readings a day (one row per day). Extract day 2, the last reading of every day, and the mean of the first two readings on day 3.
+
+*Plan.* Days are rows, readings are columns.
+
+*Solve.*
+
+```matlab
+T = [12 15 19 14; 11 16 21 15; 9 13 18 12];
+day2     = T(2,:)
+lastRead = T(:,end)
+m        = mean(T(3,1:2))
+```
+```text
+day2 = 11 16 21 15
+lastRead = 14 15 12
+m = 11
+```
+
+*Check.* `day2` is 1×4 and `lastRead` is 3×1, matching "4 readings" and "3 days". Swapping the subscripts, `T(:,2)`, would give 15, 16, 13: three values, so the *size* already tells you it isn't a day.
+
+## Worked example 2: differences between neighbours
+
+*State.* Positions of a cart are recorded once per second: `x = [0 3 8 15 24]` m. Find the distance covered in each second.
+
+*Plan.* Subtract each element from the next one: elements 2 to end, minus elements 1 to end−1. Five points give four differences.
+
+*Solve.*
+
+```matlab
+x = [0 3 8 15 24];
+dx = x(2:end) - x(1:end-1)
+```
+```text
+dx = 3 5 7 9
+```
+
+*Check.* The differences must add up to the total distance: $3+5+7+9=24$. The built-in `diff(x)` does the same. The pattern `x(2:end)` against `x(1:end-1)` comes back in numerical differentiation, the trapezoidal rule and signal processing, so learn to read it as "next minus current".
+
+## Common mistakes and how to spot them
+
+- **Index 0.** `v(0)` is an error in MATLAB. If your formula counts from zero, as DSP formulas do, write `v(n+1)`.
+- **Swapped row and column.** Check the size of the result, not only its values.
+- **Parentheses for multiplication.** `x(3)` never means "x times 3". If `x` is a scalar, `x(3)` is an index error.
+- **A stale tail.** Filling `y(1:5)` when `y` already had 8 elements leaves old values in positions 6 to 8. Preallocate `y = zeros(1,5)` first.
+
+## Recap
+
+`A(i,j)` with numbers, ranges, lists or `:`. `end` is the last index. Storage is by column: $k=(j-1)m+i$. Assignment to an index changes, grows (zero fill) or deletes (`[]`). "Next minus current" is `x(2:end)-x(1:end-1)`.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: indexing-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: linear-index
+type: numeric
+prompt: '`A` is a 6×5 matrix. What is the linear index of element `A(4,3)`?'
+answer: 16
+tolerance:
+  absolute: 0
+hint: How many full columns come before column 3?
+explanation: '$k=(3-1)\cdot6+4=16$. Counting along rows instead would give $(4-1)\cdot5+3=18$, which is how C stores arrays.'
+```
+
+````mcf-question
+id: submatrix
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  A = [2 4 6; 8 10 12; 14 16 18];
+  disp(sum(sum(A([1 3],2:end))))
+  ```
+answer: 44
+tolerance:
+  absolute: 0
+hint: Rows 1 and 3 crossed with columns 2 and 3.
+explanation: 'The submatrix is `[4 6; 16 18]`, with sum $4+6+16+18=44$.'
+````
+
+````mcf-question
+id: delete-shift
+type: multiple_choice
+prompt: |-
+  What is `v` after these lines?
+
+  ```matlab
+  v = [10 20 30 40 50];
+  v(2) = [];
+  v(3) = [];
+  disp(v)
+  ```
+options:
+- id: a
+  text: '`10 30 40 50`'
+  feedback: The second deletion also happens.
+- id: b
+  text: '`10 40 50`'
+  feedback: 'That removes 20 and 30, but after the first deletion the 3rd element is 40.'
+- id: c
+  text: '`10 30 50`'
+  feedback: Correct.
+- id: d
+  text: '`10 0 0 40 50`'
+  feedback: '`[]` removes elements; it does not store zeros.'
+answer: c
+hint: Write out the vector after the first deletion before you do the second.
+explanation: 'After `v(2) = []`, `v` is `[10 30 40 50]`. Its third element is now 40, and removing it leaves `[10 30 50]`.'
+````
+
+````mcf-question
+id: grow
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [4 5];
+  v(5) = 6;
+  disp(numel(v) + sum(v == 0))
+  ```
+
+  (`sum(v == 0)` counts the zeros in `v`.)
+answer: 7
+tolerance:
+  absolute: 0
+hint: The gap is filled with zeros.
+explanation: '`v` becomes `[4 5 0 0 6]`: 5 elements, 2 zeros, so 7.'
+````
+
+```mcf-question
+id: index-match
+type: matching
+prompt: '`v` has at least four elements. Match each task to its expression.'
+premises:
+- id: p1
+  text: Last three elements
+- id: p2
+  text: All but the first
+- id: p3
+  text: 'Every second element, starting with the first'
+- id: p4
+  text: Reversed order
+responses:
+- id: r1
+  text: '`v(1:2)`'
+- id: r2
+  text: '`v(2:end)`'
+- id: r3
+  text: '`v(end:-1:1)`'
+- id: r4
+  text: '`v(end-2:end)`'
+- id: r5
+  text: '`v(1:2:end)`'
+- id: r6
+  text: '`v(end-3:end)`'
+answer:
+  p1: r4
+  p2: r2
+  p3: r5
+  p4: r3
+scoring: partial
+hint: 'Count: from `end-2` to `end` is how many elements?'
+explanation: '`end-2`, `end-1`, `end` are three positions; `end-3:end` would be four. A step of 2 skips every other element, and a step of −1 from the end reverses.'
+```
+
+```mcf-question
+id: column-pick
+type: multiple_choice
+prompt: '`D` has one row per sample and columns time, voltage, current. Which expression gives the voltages of samples 10 to 20?'
+options:
+- id: a
+  text: '`D(10:20)`'
+  feedback: 'Linear indexing: elements 10 to 20 of the *time* column.'
+- id: b
+  text: '`D(:,10:20)`'
+  feedback: 'All rows of columns that don''t exist.'
+- id: c
+  text: '`D(10:20,2)`'
+  feedback: 'Correct: rows 10 to 20, column 2.'
+- id: d
+  text: '`D(2,10:20)`'
+  feedback: 'Row 2, columns 10 to 20. There are only 3 columns.'
+answer: c
+hint: '`D(rows, columns)`.'
+explanation: 'Samples are rows, so the first index is `10:20`; voltage is the second column. The one-subscript version is dangerous because it runs without error and returns times.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: indexing-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: reshape-pick
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  M = reshape(1:12,3,4);
+  disp(M(2,3))
+  ```
+answer: 8
+tolerance:
+  absolute: 0
+hint: '`reshape` fills column by column.'
+explanation: 'Columns are 1-3, 4-6, 7-9, 10-12. Row 2 of column 3 is 8. Filling by rows would give 7.'
+````
+
+````mcf-question
+id: next-minus
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  x = [2 3 7 13];
+  d = x(2:end) - x(1:end-1);
+  disp(d(end) - d(1))
+  ```
+answer: 5
+tolerance:
+  absolute: 0
+hint: 'Compute `d` first.'
+explanation: '`d = [1 4 6]`, so the last minus the first is $6-1=5$.'
+````
+
+```mcf-question
+id: assign-error
+type: multiple_choice
+prompt: 'Which assignment causes an error when `v = 1:6`?'
+options:
+- id: a
+  text: '`v(2:4) = [7 8]`'
+  feedback: 'Correct: three places, two values.'
+- id: b
+  text: '`v(9) = 1`'
+  feedback: 'This grows `v` to 9 elements with zeros in between.'
+- id: c
+  text: '`v([1 1 2]) = [5 6 7]`'
+  feedback: 'Legal: position 1 is written twice and ends as 6.'
+- id: d
+  text: '`v(2:4) = 7`'
+  feedback: A single number is copied to all three places.
+answer: a
+hint: How many elements does each side have?
+explanation: 'The left side of `v(2:4) = [7 8]` selects 3 elements but the right side supplies 2. The other three are legal.'
+```
+
+````mcf-question
+id: extract-text
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  w = 10:10:80;
+  disp(w(end:-3:2))
+  ```
+answer: '80 50 20'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Start at position 8 and step down by 3 while at least 2.
+explanation: 'Positions 8, 5, 2 hold 80, 50, 20.'
+````
+
+:::mcf-end

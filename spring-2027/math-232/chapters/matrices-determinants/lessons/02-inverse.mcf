@@ -1,0 +1,306 @@
+---
+id: inverse-matrices
+title: "The inverse and elementary matrices"
+estimated_duration: PT70M
+learning_outcomes:
+  - {id: compute, statement: "Find an inverse by the 2 by 2 formula and by row reduction, and use it to solve systems and matrix equations."}
+  - {id: theorem, statement: "Use the invertible matrix theorem to pass between equivalent conditions."}
+  - {id: elementary, statement: "Express row operations as multiplication by elementary matrices."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Undoing a matrix"
+:::
+
+# Can you undo a matrix?
+
+If a sensor reports $\mathbf b=A\mathbf x$ and you know $A$, can you always recover $\mathbf x$? For numbers you divide, unless the number is 0. For matrices the question is subtler: some nonzero matrices squash different inputs onto the same output, and those can't be undone.
+
+## Definition
+
+An $n\times n$ matrix $A$ is **invertible** if there is a matrix $A^{-1}$ with
+
+$$
+A^{-1}A=I\qquad\text{and}\qquad AA^{-1}=I .
+$$
+
+A matrix with no inverse is **singular**. Only square matrices can be invertible.
+
+**There is only one inverse.** If $B$ and $C$ both work, then $B=BI=B(AC)=(BA)C=IC=C$.
+
+If $A$ is invertible, then $A\mathbf x=\mathbf b$ has exactly one solution for every $\mathbf b$, namely $\mathbf x=A^{-1}\mathbf b$.
+
+## The 2 by 2 formula
+
+$$
+\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\qquad\text{if }ad-bc\neq0 .
+$$
+
+Swap the diagonal, negate the other two, divide by $ad-bc$. If $ad-bc=0$ the matrix is singular. Multiply out once to convince yourself.
+
+## Finding an inverse by row reduction
+
+To find $A^{-1}$ you need its columns, and column $j$ solves $A\mathbf x=\mathbf e_j$. That is $n$ systems with the same coefficient matrix, so solve them together: reduce
+
+$$
+[\,A\mid I\,]\longrightarrow[\,I\mid A^{-1}\,].
+$$
+
+If the left side can't be reduced to $I$, then $A$ is singular.
+
+## Example 1
+
+**Problem.** Invert $A=\begin{bmatrix}1&2&1\\2&5&1\\1&2&2\end{bmatrix}$ and solve $A\mathbf x=(4,9,6)$.
+
+**Solve.** $R_2-2R_1$, $R_3-R_1$:
+
+$$
+\left[\begin{array}{rrr|rrr}1&2&1&1&0&0\\0&1&-1&-2&1&0\\0&0&1&-1&0&1\end{array}\right]
+$$
+
+Now go up: $R_2+R_3$ and $R_1-R_3$, then $R_1-2R_2$:
+
+$$
+\left[\begin{array}{rrr|rrr}1&0&0&8&-2&-3\\0&1&0&-3&1&1\\0&0&1&-1&0&1\end{array}\right],\qquad
+A^{-1}=\begin{bmatrix}8&-2&-3\\-3&1&1\\-1&0&1\end{bmatrix}.
+$$
+
+**Check** one row of $A^{-1}A$: row 1 is $(8-4-3,\;16-10-6,\;8-2-6)=(1,0,0)$ ✓.
+
+Then $\mathbf x=A^{-1}(4,9,6)=(32-18-18,\,-12+9+6,\,-4+6)=(-4,3,2)$. **Check** the first equation: $-4+6+2=4$ ✓.
+
+## Rules for inverses
+
+If $A$ and $B$ are invertible $n\times n$ matrices:
+
+- $(A^{-1})^{-1}=A$
+- $(AB)^{-1}=B^{-1}A^{-1}$: the order reverses. To undo "socks then shoes" take off the shoes first.
+- $(A^{\mathsf T})^{-1}=(A^{-1})^{\mathsf T}$
+- $(cA)^{-1}=\frac1cA^{-1}$ for $c\neq0$
+
+*Proof of the second.* $(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AIA^{-1}=I$, and likewise on the other side. ∎
+
+There is **no** rule for $(A+B)^{-1}$. Even $I+(-I)=O$ is singular although both parts are invertible.
+
+## Example 2: a matrix equation
+
+**Problem.** $A$, $B$ and $A-B$ are invertible and $AX=BX+C$. Solve for $X$.
+
+**Solve.** $AX-BX=C$, so $(A-B)X=C$ and $X=(A-B)^{-1}C$. Multiply on the **left**, because $A-B$ is on the left of $X$. Writing $C(A-B)^{-1}$ would be wrong.
+
+## Elementary matrices
+
+An **elementary matrix** $E$ is what you get by doing one row operation to $I$. Multiplying $EA$ does that same operation to $A$. For $3\times3$ and $R_2\to R_2-2R_1$:
+
+$$
+E=\begin{bmatrix}1&0&0\\-2&1&0\\0&0&1\end{bmatrix},\qquad E^{-1}=\begin{bmatrix}1&0&0\\2&1&0\\0&0&1\end{bmatrix}.
+$$
+
+Each elementary matrix is invertible, because each row operation can be undone. Now the row reduction method has a one-line explanation. If $E_k\cdots E_2E_1A=I$, then $E_k\cdots E_1$ is the inverse, and applying the same steps to $I$ builds exactly $E_k\cdots E_1I=A^{-1}$. It also shows $A=E_1^{-1}E_2^{-1}\cdots E_k^{-1}$: every invertible matrix is a product of elementary matrices.
+
+## The invertible matrix theorem
+
+For an $n\times n$ matrix $A$, all of these are true or all are false:
+
+1. $A$ is invertible.
+2. The RREF of $A$ is $I$.
+3. $A$ has $n$ pivots.
+4. $A\mathbf x=\mathbf0$ has only the trivial solution.
+5. $A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$.
+6. $A\mathbf x=\mathbf b$ has exactly one solution for every $\mathbf b$.
+7. The columns of $A$ span $\mathbb R^n$.
+8. There is a $B$ with $BA=I$, or with $AB=I$ (either one suffices).
+9. $A^{\mathsf T}$ is invertible.
+
+**Why.** For a *square* matrix, a pivot in every column and a pivot in every row are the same condition: $n$ pivots. That single fact ties existence (5, 7) to uniqueness (4). For non-square matrices they come apart. Later chapters add more items to this list: determinant, rank, eigenvalues.
+
+## Example 3: use the theorem
+
+**Claim.** If $A$ and $B$ are $n\times n$ and $AB$ is invertible, then $B$ is invertible.
+
+**Proof.** Suppose $B\mathbf x=\mathbf0$. Then $(AB)\mathbf x=A\mathbf0=\mathbf0$. Since $AB$ is invertible, $\mathbf x=\mathbf0$. So $B\mathbf x=\mathbf0$ has only the trivial solution and $B$ is invertible by the theorem. ∎
+
+## Software note
+
+To solve $A\mathbf x=\mathbf b$ in code, use `np.linalg.solve(A, b)` or MATLAB's `A\b`, not `inv(A)*b`. Solving directly does about a third of the work and loses less accuracy.
+
+## Common mistakes
+
+- Using the $2\times2$ pattern on a $3\times3$ matrix.
+- Writing $(AB)^{-1}=A^{-1}B^{-1}$, or "dividing" by a matrix without saying which side.
+- Cancelling $A$ from $AB=AC$ without knowing $A$ is invertible. If it is, multiply by $A^{-1}$ on the left.
+
+## Recap
+
+- $2\times2$: swap, negate, divide by $ad-bc$. Larger: $[A\mid I]\to[I\mid A^{-1}]$.
+- $(AB)^{-1}=B^{-1}A^{-1}$.
+- For square $A$: invertible ⇔ $n$ pivots ⇔ only the trivial solution ⇔ solvable for every $\mathbf b$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'What is $\begin{bmatrix}3&5\\1&4\end{bmatrix}^{-1}$?'
+options:
+  - {id: a, text: '$\frac17\begin{bmatrix}3&-5\\-1&4\end{bmatrix}$', feedback: 'The diagonal entries must swap places.'}
+  - {id: b, text: '$\frac17\begin{bmatrix}4&-5\\-1&3\end{bmatrix}$', feedback: 'Right.'}
+  - {id: c, text: '$\frac{1}{17}\begin{bmatrix}4&-5\\-1&3\end{bmatrix}$', feedback: 'The divisor is $ad-bc=12-5$, not $12+5$.'}
+  - {id: d, text: '$\frac17\begin{bmatrix}4&5\\1&3\end{bmatrix}$', feedback: 'The off-diagonal entries change sign.'}
+answer: b
+hint: "Compute $ad-bc$ first."
+explanation: '$ad-bc=12-5=7$. Swap 3 and 4, negate 5 and 1. Check: $\frac17(3\cdot4+5\cdot(-1))=1$ and $\frac17(3\cdot(-5)+5\cdot3)=0$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find the sum of all nine entries of the inverse of $\begin{bmatrix}1&1&0\\2&3&1\\1&2&2\end{bmatrix}$.'
+answer: 2
+tolerance: 0.001
+hint: "Row reduce $[A\\mid I]$."
+explanation: |-
+  $R_2-2R_1$, $R_3-R_1$: $(0,1,1\mid-2,1,0)$ and $(0,1,2\mid-1,0,1)$. $R_3-R_2$: $(0,0,1\mid1,-1,1)$. Then $R_2-R_3=(0,1,0\mid-3,2,-1)$ and $R_1-R_2=(1,0,0\mid4,-2,1)$.
+
+  $A^{-1}=\begin{bmatrix}4&-2&1\\-3&2&-1\\1&-1&1\end{bmatrix}$, and the row sums are $3,-2,1$, total $2$.
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For which value of $k$ is $\begin{bmatrix}k&6\\2&3\end{bmatrix}$ singular?'
+answer: 4
+tolerance: 0.001
+hint: "Set $ad-bc=0$."
+explanation: '$3k-12=0$ gives $k=4$. Then row 1 is twice row 2.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'If $A,B,C$ are invertible $n\times n$ matrices and $AXB=C$, then $X=$'
+options:
+  - {id: a, text: '$A^{-1}B^{-1}C$', feedback: '$B$ is on the right of $X$, so its inverse must go on the right.'}
+  - {id: b, text: '$B^{-1}CA^{-1}$', feedback: 'The sides are swapped.'}
+  - {id: c, text: '$CA^{-1}B^{-1}$', feedback: '$A$ is on the left of $X$, so its inverse must go on the left of $C$.'}
+  - {id: d, text: '$A^{-1}CB^{-1}$', feedback: 'Right.'}
+answer: d
+hint: "Remove $A$ from the left side, then $B$ from the right side."
+explanation: 'Multiply on the left by $A^{-1}$: $XB=A^{-1}C$. Then on the right by $B^{-1}$: $X=A^{-1}CB^{-1}$. Check: $A(A^{-1}CB^{-1})B=C$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Which matrix $E$ makes $EA$ the result of $R_3\to R_3+4R_1$ on a $3\times3$ matrix $A$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&0&0\\0&1&0\\4&0&1\end{bmatrix}$', feedback: 'Right.'}
+  - {id: b, text: '$\begin{bmatrix}1&0&4\\0&1&0\\0&0&1\end{bmatrix}$', feedback: 'This does $R_1\to R_1+4R_3$.'}
+  - {id: c, text: '$\begin{bmatrix}4&0&0\\0&1&0\\0&0&1\end{bmatrix}$', feedback: 'This scales row 1 by 4.'}
+  - {id: d, text: '$\begin{bmatrix}1&0&0\\0&1&0\\-4&0&1\end{bmatrix}$', feedback: 'This is the inverse operation.'}
+answer: a
+hint: "Do the operation to $I$."
+explanation: 'Apply $R_3+4R_1$ to $I$: row 3 becomes $(0,0,1)+4(1,0,0)=(4,0,1)$. Row 3 of $EA$ is then $4\,\text{row}_1+\text{row}_3$ of $A$, as wanted.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'If $A$ is a square matrix with $A^2=O$, then $I-A$ is invertible with inverse $I+A$.'
+answer: true
+hint: "Multiply $(I-A)(I+A)$."
+explanation: 'True. $(I-A)(I+A)=I+A-A-A^2=I-O=I$, and for square matrices a one-sided inverse is the inverse. Here the expansion is safe because $I$ and $A$ commute.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'An invertible matrix satisfies $A^2-3A+I=O$. Then $A^{-1}=cI-A$ for which number $c$?'
+answer: 3
+tolerance: 0.001
+hint: "Isolate $I$ and factor out $A$."
+explanation: '$I=3A-A^2=A(3I-A)$, so $A^{-1}=3I-A$ and $c=3$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Let $A^{-1}=\begin{bmatrix}2&1\\5&3\end{bmatrix}$ and $B^{-1}=\begin{bmatrix}1&-1\\0&2\end{bmatrix}$. Find the $(1,1)$ entry of $(AB)^{-1}$.'
+answer: -3
+tolerance: 0.001
+hint: "The order reverses."
+explanation: '$(AB)^{-1}=B^{-1}A^{-1}$, whose $(1,1)$ entry is $(1)(2)+(-1)(5)=-3$. The wrong order $A^{-1}B^{-1}$ would give 2.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&0&2\\2&1&3\\1&1&2\end{bmatrix}$. Find the $(1,2)$ entry of $A^{-1}$.'
+answer: 2
+tolerance: 0.001
+hint: "It is the first entry of the solution of $A\\mathbf x=\\mathbf e_2$."
+explanation: 'Reduce $[A\mid\mathbf e_2]$: $R_2-2R_1=(0,1,-1\mid1)$, $R_3-R_1=(0,1,0\mid0)$, $R_3-R_2=(0,0,1\mid-1)$. So $x_3=-1$, $x_2=0$, $x_1=0-2(-1)=2$. You don''t need the whole inverse for one entry.'
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: '$A$ is a $4\times4$ matrix and $A\mathbf x=\mathbf0$ has a nontrivial solution. Which must be true?'
+options:
+  - {id: a, text: '$A$ is singular.'}
+  - {id: b, text: '$A$ has at most 3 pivots.'}
+  - {id: c, text: 'There is a $\mathbf b$ for which $A\mathbf x=\mathbf b$ has no solution.'}
+  - {id: d, text: 'One row of $A$ is a multiple of another row.', feedback: 'Not necessarily: a row may be a combination of several rows. In $3\times3$, take rows $(1,0,0),(0,1,0),(1,1,0)$.'}
+answer: [a, b, c]
+scoring: partial
+hint: "Negate each statement in the invertible matrix theorem."
+explanation: 'By the theorem $A$ isn''t invertible, has fewer than 4 pivots, and fails to reach some $\mathbf b$. Statement (d) is one way to be singular but not the only way.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $A$ and $B$ are invertible $n\times n$ matrices, then $A+B$ is invertible.'
+answer: false
+hint: "Pick $B$ to spoil it."
+explanation: 'False. Take $B=-A$: then $A+B=O$, which is singular. For a less extreme example, $\begin{bmatrix}1&0\\0&1\end{bmatrix}+\begin{bmatrix}-1&0\\0&1\end{bmatrix}=\begin{bmatrix}0&0\\0&2\end{bmatrix}$.'
+```
+
+```mcf-question
+id: c5
+type: ordering
+prompt: 'Order the proof: if $A$ is invertible and $AB=AC$, then $B=C$.'
+items:
+  - {id: mult, text: 'Multiply both sides on the left by $A^{-1}$: $A^{-1}(AB)=A^{-1}(AC)$.'}
+  - {id: given, text: 'Suppose $AB=AC$. Since $A$ is invertible, $A^{-1}$ exists.'}
+  - {id: done, text: 'Therefore $IB=IC$, that is, $B=C$.'}
+  - {id: assoc, text: 'Regroup: $(A^{-1}A)B=(A^{-1}A)C$.'}
+answer: [given, mult, assoc, done]
+scoring: partial
+hint: "Regrouping is what lets $A^{-1}$ meet $A$."
+explanation: 'State what is given, multiply on the left, use associativity, then $A^{-1}A=I$. Without invertibility the first step isn''t available, and the claim fails for $A=O$.'
+```
+
+:::mcf-end

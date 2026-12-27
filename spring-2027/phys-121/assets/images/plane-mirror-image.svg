@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Image in a plane mirror</title>
+<desc id="d">Two rays from a point object reflect into an eye. Extended backwards they meet the same distance behind the mirror.</desc>
+<rect width="480" height="300" fill="#ffffff"/>
+<line x1="240.0" y1="30.0" x2="240.0" y2="280.0" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+<line x1="240.0" y1="40.0" x2="249.0" y2="32.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="53.0" x2="249.0" y2="45.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="66.0" x2="249.0" y2="58.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="79.0" x2="249.0" y2="71.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="92.0" x2="249.0" y2="84.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="105.0" x2="249.0" y2="97.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="118.0" x2="249.0" y2="110.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="131.0" x2="249.0" y2="123.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="144.0" x2="249.0" y2="136.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="157.0" x2="249.0" y2="149.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="170.0" x2="249.0" y2="162.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="183.0" x2="249.0" y2="175.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="196.0" x2="249.0" y2="188.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="209.0" x2="249.0" y2="201.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="222.0" x2="249.0" y2="214.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="235.0" x2="249.0" y2="227.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="248.0" x2="249.0" y2="240.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="261.0" x2="249.0" y2="253.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="274.0" x2="249.0" y2="266.0" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="90.0,90.0 240.0,156.6 70.0,232.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="172.5,126.6 162.5,127.1 166.2,118.8" fill="#c0392b"/>
+<polygon points="146.5,198.1 152.8,190.3 156.5,198.6" fill="#c0392b"/>
+<line x1="240.0" y1="156.6" x2="390.0" y2="90.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polyline points="90.0,90.0 240.0,165.9 70.0,252.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="172.5,131.8 162.5,131.8 166.6,123.7" fill="#c0392b"/>
+<polygon points="146.5,213.3 152.4,205.2 156.5,213.3" fill="#c0392b"/>
+<line x1="240.0" y1="165.9" x2="390.0" y2="90.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="90.0" cy="90.0" r="6.0" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+<circle cx="390.0" cy="90.0" r="6.0" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<text x="90.0" y="74.0" font-size="17" fill="#1a1a2e" text-anchor="middle">object</text>
+<text x="390.0" y="74.0" font-size="17" fill="#1a1a2e" text-anchor="middle">virtual image</text>
+<line x1="90.0" y1="40.0" x2="240.0" y2="40.0" stroke="#1a1a2e" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="240.0" y1="40.0" x2="390.0" y2="40.0" stroke="#1a1a2e" stroke-width="1.4" stroke-linecap="round"/>
+<text x="165.0" y="34.0" font-size="17" fill="#1a1a2e" text-anchor="middle">d<tspan dy="4.8" font-size="12.9">o</tspan></text>
+<text x="322.0" y="34.0" font-size="17" fill="#1a1a2e" text-anchor="middle">|d<tspan dy="4.8" font-size="12.9">i</tspan><tspan dy="-4.8">| = d</tspan><tspan dy="4.8" font-size="12.9">o</tspan></text>
+<text x="48.0" y="270.0" font-size="16" fill="#1a1a2e" text-anchor="middle">eye</text>
+</svg>

@@ -1,0 +1,241 @@
+---
+id: basis-dimension
+title: "Basis and dimension"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: findbasis, statement: "Find bases for null, column and row spaces and for spans."}
+  - {id: dimension, statement: "Use dimension to shorten arguments about spanning and independence."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Just enough vectors"
+:::
+
+# What is the shortest complete description of a subspace?
+
+A plane through the origin can be described by listing two vectors, or seventeen. Two is the least that works, and the fact that it is always two, whichever ones you choose, is what lets us say a plane is two-dimensional.
+
+## Basis
+
+A **basis** of a subspace $H$ is a set of vectors in $H$ that
+
+1. spans $H$ (enough vectors), and
+2. is linearly independent (no wasted ones).
+
+The vectors $\mathbf e_1,\dots,\mathbf e_n$ form the **standard basis** of $\mathbb R^n$. There are infinitely many others: the columns of *any* invertible $n\times n$ matrix are a basis of $\mathbb R^n$.
+
+**Why bases are useful.** If $\mathcal B=\{\mathbf b_1,\dots,\mathbf b_k\}$ is a basis of $H$, each $\mathbf x$ in $H$ is a combination of the $\mathbf b_i$ in **exactly one way**. Spanning gives one way. If there were two, subtracting them would give a combination equal to $\mathbf0$, and independence forces all the differences to be 0.
+
+## Dimension
+
+**Theorem.** If a subspace has a basis with $k$ vectors, then any set of more than $k$ vectors in it is dependent. So all bases of the subspace have the same number of vectors.
+
+*Reason.* Write $m>k$ vectors in terms of the basis: $[\mathbf w_1\cdots\mathbf w_m]=B\,C$ with $C$ of size $k\times m$. Then $C\mathbf x=\mathbf0$ has more unknowns than equations, so it has a nontrivial solution, and $BC\mathbf x=\mathbf0$ is a dependence relation among the $\mathbf w$'s. If two bases had different sizes, the larger would be dependent. ∎
+
+That common number is the **dimension** $\dim H$. By convention $\dim\{\mathbf0\}=0$.
+
+**Two for the price of one.** If $\dim H=k$ and you have exactly $k$ vectors in $H$, then independent ⇔ spanning ⇔ basis. You only need to check one condition.
+
+## Finding bases from a matrix
+
+Row reduce $A$ once. Then:
+
+| Space | Basis |
+|---|---|
+| $\operatorname{Col}A$ | The pivot columns **of the original $A$** |
+| $\operatorname{Nul}A$ | The direction vectors of the parametric solution of $A\mathbf x=\mathbf0$ |
+| $\operatorname{Row}A$ | The nonzero rows **of the echelon form** |
+
+**Why the original columns?** Row operations keep relations between columns but change the columns themselves. In the RREF the non-pivot columns are combinations of the pivot columns, so the same holds in $A$. But the columns of the RREF usually aren't in $\operatorname{Col}A$ at all.
+
+**Why the echelon rows?** Row operations replace rows by combinations of rows and can be undone, so the row space doesn't change. The nonzero rows of an echelon form are independent because of the staircase.
+
+## Example 1: all three spaces
+
+**Problem.** Find bases for the column, null and row spaces of
+
+$$
+A=\begin{bmatrix}1&2&0&1&3\\2&4&1&1&8\\1&2&1&0&5\\3&6&1&2&11\end{bmatrix}\longrightarrow
+\begin{bmatrix}1&2&0&1&3\\0&0&1&-1&2\\0&0&0&0&0\\0&0&0&0&0\end{bmatrix}.
+$$
+
+**Column space.** Pivots in columns 1 and 3, so the basis is $\{(1,2,1,3),(0,1,1,1)\}$, taken from $A$.
+
+**Null space.** $x_1=-2x_2-x_4-3x_5$, $x_3=x_4-2x_5$:
+
+$$
+\left\{\begin{bmatrix}-2\\1\\0\\0\\0\end{bmatrix},\begin{bmatrix}-1\\0\\1\\1\\0\end{bmatrix},\begin{bmatrix}-3\\0\\-2\\0\\1\end{bmatrix}\right\}.
+$$
+
+**Row space.** $\{(1,2,0,1,3),(0,0,1,-1,2)\}$.
+
+**Check.** Column 5 should be $3\mathbf a_1+2\mathbf a_3=(3,6,3,9)+(0,2,2,2)=(3,8,5,11)$ ✓. Dimensions: 2, 3 and 2.
+
+## Example 2: basis of a span
+
+**Problem.** Find a basis of $H=\operatorname{span}\{(1,-1,2),(2,-2,4),(1,0,1),(3,-1,4)\}$ chosen from these vectors.
+
+**Solve.** Use them as columns: $\begin{bmatrix}1&2&1&3\\-1&-2&0&-1\\2&4&1&4\end{bmatrix}\to\begin{bmatrix}1&2&1&3\\0&0&1&2\\0&0&-1&-2\end{bmatrix}\to\begin{bmatrix}1&2&0&1\\0&0&1&2\\0&0&0&0\end{bmatrix}$. The pivot columns are 1 and 3, so a basis is $\{(1,-1,2),(1,0,1)\}$ and $\dim H=2$.
+
+**Check**: $(3,-1,4)=1(1,-1,2)+2(1,0,1)$ ✓.
+
+If you don't need original vectors, you could put them in as *rows* and take the nonzero echelon rows instead.
+
+## Example 3: basis of a plane given by an equation
+
+**Problem.** Find a basis for $\{(x,y,z):2x-y+3z=0\}$.
+
+**Solve.** Solve for $y=2x+3z$: $(x,2x+3z,z)=x(1,2,0)+z(0,3,1)$. The two vectors aren't parallel, so $\{(1,2,0),(0,3,1)\}$ is a basis.
+
+## Extending and shrinking
+
+Any spanning set of $H$ can be **shrunk** to a basis (drop redundant vectors), and any independent set in $H$ can be **extended** to a basis. To extend $\{\mathbf v_1,\mathbf v_2\}$ to a basis of $\mathbb R^3$, reduce $[\mathbf v_1\ \mathbf v_2\ \mathbf e_1\ \mathbf e_2\ \mathbf e_3]$ and take the pivot columns.
+
+## Common mistakes
+
+- Taking the pivot columns from the **reduced** matrix.
+- Saying "a basis of a plane in $\mathbb R^3$ has 3 vectors because the vectors have 3 entries". The number of entries says where the vectors live. The dimension says how many you need.
+- Saying "**the** basis". There are many.
+
+## Recap
+
+- Basis: spans and is independent. Dimension: how many.
+- $\operatorname{Col}A$: pivot columns of $A$. $\operatorname{Row}A$: nonzero rows of the echelon form. $\operatorname{Nul}A$: one vector per free variable.
+- $k$ vectors in a $k$-dimensional space: check just one of the two conditions.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: '$A=\begin{bmatrix}1&3&2&0\\2&6&5&1\\1&3&3&1\end{bmatrix}$ has RREF $\begin{bmatrix}1&3&0&-2\\0&0&1&1\\0&0&0&0\end{bmatrix}$. Which is a basis for $\operatorname{Col}A$?'
+options:
+  - {id: a, text: '$\{(1,0,0),(0,1,0)\}$', feedback: 'These are columns of the RREF. Column 1 of $A$ has a nonzero third entry, so this can''t span $\operatorname{Col}A$.'}
+  - {id: b, text: '$\{(1,3,0,-2),(0,0,1,1)\}$', feedback: 'This is a basis of the row space.'}
+  - {id: c, text: '$\{(1,2,1),(3,6,3)\}$', feedback: 'These are parallel. The pivots are in columns 1 and 3.'}
+  - {id: d, text: '$\{(1,2,1),(2,5,3)\}$', feedback: 'Right.'}
+answer: d
+hint: "Pivot positions come from the RREF; vectors come from $A$."
+explanation: 'Pivots are in columns 1 and 3, so take those columns of $A$: $(1,2,1)$ and $(2,5,3)$. Check column 4: $-2(1,2,1)+1(2,5,3)=(0,1,1)$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find the dimension of $\operatorname{span}\{(1,1,2),(2,3,5),(1,2,3),(3,4,7)\}$.'
+answer: 2
+tolerance: 0.001
+hint: "Count pivots."
+explanation: 'As columns: $\begin{bmatrix}1&2&1&3\\1&3&2&4\\2&5&3&7\end{bmatrix}\to\begin{bmatrix}1&0&-1&1\\0&1&1&1\\0&0&0&0\end{bmatrix}$. Two pivots, so the dimension is 2.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the dimension of $\{(x_1,x_2,x_3,x_4): x_1+x_2=x_3,\ x_2=2x_4\}$?'
+answer: 2
+tolerance: 0.001
+hint: "It is a null space. Count free variables."
+explanation: 'Two independent equations in 4 unknowns: the matrix $\begin{bmatrix}1&1&-1&0\\0&1&0&-2\end{bmatrix}$ has 2 pivots, leaving $4-2=2$ free variables.'
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which sets are bases of $\mathbb R^3$?'
+options:
+  - {id: a, text: '$\{(1,0,1),(0,1,1),(1,1,0)\}$'}
+  - {id: b, text: '$\{(1,2,3),(0,1,4)\}$', feedback: 'Two vectors can''t span $\mathbb R^3$.'}
+  - {id: c, text: '$\{(1,2,3),(4,5,6),(7,8,9)\}$', feedback: 'Dependent: the second is the average of the other two.'}
+  - {id: d, text: '$\{(2,0,0),(3,1,0),(5,4,-1)\}$'}
+answer: [a, d]
+scoring: partial
+hint: "Three vectors in $\\mathbb R^3$: one determinant decides."
+explanation: '(a): determinant $1(0-1)-0+1(0-1)=-2\neq0$. (d): triangular as rows, determinant $-2\ne0$. (b) has too few vectors, (c) has determinant 0.'
+```
+
+```mcf-question
+id: p5
+type: true_false
+prompt: 'If $\dim H=4$, then any set of 4 vectors that spans $H$ is linearly independent.'
+answer: true
+hint: "Could you throw one away?"
+explanation: 'True. If the set were dependent you could drop a redundant vector and still span $H$ with 3 vectors. Then $\dim H\le3$, a contradiction.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'The null space of $\begin{bmatrix}1&-1&2&0&3\\2&-2&5&1&8\\-1&1&-1&1&-1\end{bmatrix}$ has a basis vector of the form $(a,0,b,1,0)$. Find $a$.'
+answer: 2
+tolerance: 0.001
+hint: "Set $x_4=1$ and the other free variables to 0."
+explanation: '$R_2-2R_1=(0,0,1,1,2)$ and $R_3+R_1=(0,0,1,1,2)$, so row 3 vanishes. $R_1-2R_2=(1,-1,0,-2,-1)$. With $x_2=0,x_4=1,x_5=0$: $x_3=-1$ and $x_1=2$. The vector is $(2,0,-1,1,0)$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the dimension of the null space of $\begin{bmatrix}1&2&1&0\\0&1&1&1\\2&3&1&-1\\1&1&0&-1\end{bmatrix}$.'
+answer: 2
+tolerance: 0.001
+hint: "Row 3 and row 4 may be combinations of the first two."
+explanation: '$R_3-2R_1=(0,-1,-1,-1)=-R_2$ and $R_4-R_1=(0,-1,-1,-1)=-R_2$. So there are 2 pivots and $4-2=2$ free variables.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which is a basis for the plane $x+2y-z=0$?'
+options:
+  - {id: a, text: '$\{(1,2,-1)\}$', feedback: 'That is the normal, which isn''t in the plane.'}
+  - {id: b, text: '$\{(1,0,1),(0,1,2)\}$', feedback: 'Right.'}
+  - {id: c, text: '$\{(1,0,1),(2,0,2)\}$', feedback: 'Both are in the plane, but they are parallel.'}
+  - {id: d, text: '$\{(1,0,1),(0,1,2),(1,1,3)\}$', feedback: 'All are in the plane, but the third is the sum of the first two.'}
+answer: b
+hint: "You need two non-parallel vectors that satisfy the equation."
+explanation: '$z=x+2y$ gives $(x,y,x+2y)=x(1,0,1)+y(0,1,2)$. The plane has dimension 2.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'If $H$ is a 3-dimensional subspace of $\mathbb R^5$, then there are 4 linearly independent vectors in $H$.'
+answer: false
+hint: "Where do the vectors have to be?"
+explanation: 'False. Any 4 vectors **in $H$** are dependent because $\dim H=3$. There are 4 independent vectors in $\mathbb R^5$, but they can''t all be in $H$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'The vectors $(1,1,0)$ and $(0,1,1)$ are extended to a basis of $\mathbb R^3$ by adding $(1,k,1)$. For which single value of $k$ does this **fail**?'
+answer: 2
+tolerance: 0.001
+hint: "It fails when the new vector is in the plane of the first two."
+explanation: 'Combinations of the first two are $(a,a+b,b)$. For $(1,k,1)$: $a=b=1$, so it lies in the plane exactly when $k=2$. For any other $k$ the three vectors are a basis.'
+```
+
+:::mcf-end

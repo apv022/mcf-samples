@@ -1,0 +1,57 @@
+manifest: |
+  mcf: "1.1"
+  kind: course
+  id: spring-2027-phys-121
+  title: "PHYS 121: Optics, Electricity and Magnetism"
+  language: en-CA
+  version: "1.0.0"
+  description: >-
+    A complete calculus-based first course in geometric and wave optics, electric fields and potential, circuits, magnetism,
+    induction and electromagnetic waves, with worked examples, practice, tests and two data-analysis labs. Independent study
+    material for the SFU course of the same name; not produced or endorsed by Simon Fraser University.
+  authors: ["Theoria course team"]
+  license: CC-BY-4.0
+  subjects: [physics, engineering]
+  keywords: [optics, electricity, magnetism, circuits, "Gauss's law", induction, electromagnetic waves, PHYS 121]
+  level:
+    label: undergraduate
+    identifier: first-year
+  estimated_duration: PT110H
+  prerequisites:
+    - statement: "A first university mechanics course (SFU calendar: PHYS 120, 125 or 140, or PHYS 101 with a B): forces, vectors, work and energy."
+    - statement: "Calculus I, with Calculus II (MATH 152 or 155) taken before or at the same time."
+  learning_outcomes:
+    - id: co-optics
+      statement: "Predict where light goes and where images form at flat and curved surfaces, lenses and simple instruments, by ray diagram and by calculation."
+    - id: co-waves
+      statement: "Use path difference to predict interference and diffraction patterns, and use the patterns to measure wavelengths and small distances."
+    - id: co-fields
+      statement: "Calculate electric fields of point charges, continuous distributions and symmetric distributions, choosing between superposition and Gauss's law."
+    - id: co-potential
+      statement: "Relate field, potential and energy, and analyse capacitors with and without dielectrics."
+    - id: co-circuits
+      statement: "Analyse resistor networks, multi-loop circuits and RC transients, including the effect of real meters and sources."
+    - id: co-magnetism
+      statement: "Find magnetic forces on charges and currents and the fields currents produce, with directions as well as sizes."
+    - id: co-induction
+      statement: "Use Faraday's and Lenz's laws to analyse induced emfs, generators, inductors, oscillators and AC circuits."
+    - id: co-em-waves
+      statement: "Explain how Maxwell's equations lead to electromagnetic waves and calculate the energy and momentum they carry."
+    - id: co-measurement
+      statement: "Analyse measured data with uncertainties: linearise a model, fit it, propagate uncertainty and judge agreement."
+chapters:
+  - {id: start, title: "Start here", description: "What the course covers and how we know, a diagnostic quiz, and a compact refresher of the mechanics and mathematics you will use."}
+  - {id: geometric-optics, title: "Geometric optics", description: "Light as rays: reflection, refraction, mirrors, lenses and the instruments built from them, plus a lens lab."}
+  - {id: wave-optics, title: "Wave optics", description: "Light as a wave: interference, gratings, thin films, diffraction and the limit of resolution."}
+  - {id: electric-field, title: "Electric charge and field", description: "Coulomb's law, the electric field of point charges and continuous charge, and how charges move in fields."}
+  - {id: gauss-law, title: "Gauss's law", description: "Electric flux, Gauss's law, and the behaviour of conductors in equilibrium."}
+  - {id: electric-potential, title: "Electric potential and capacitance", description: "Potential energy, potential, the link between field and potential, capacitors and dielectrics."}
+  - {id: circuits, title: "Current and DC circuits", description: "Current, resistance, power, Kirchhoff's rules, real meters and sources, RC circuits, and an RC data-analysis lab."}
+  - {id: magnetism, title: "Magnetic forces and fields", description: "Forces on moving charges and currents, torque on loops, the Hall effect, and the fields currents produce."}
+  - {id: induction, title: "Induction and time-varying circuits", description: "Faraday's and Lenz's laws, motional emf, inductors, oscillations and alternating current."}
+  - {id: em-waves, title: "Maxwell's equations and electromagnetic waves", description: "The displacement current, Maxwell's equations together, and the waves they predict, with a design memo."}
+  - {id: cumulative, title: "Cumulative tests and problem bank", description: "Two midterm-style tests, two final-style tests and a mixed problem bank."}
+  - {id: reference, title: "Reference", description: "Formula sheet, notation and units, a method decision guide, and sources."}
+data:
+  - {id: lens-lab-data, source: assets/data/lens-lab.csv, title: "Lens lab data (synthetic)", desc: "Synthetic object and image distances for a converging lens, with uncertainties, for Lab 1."}
+  - {id: rc-lab-data, source: assets/data/rc-lab.csv, title: "RC lab data (synthetic)", desc: "Synthetic capacitor voltage against time during a discharge, for Lab 2."}

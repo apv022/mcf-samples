@@ -1,0 +1,408 @@
+---
+id: fallacy-or-not
+title: 'When it isn''t a fallacy'
+description: 'Each familiar fallacy has a legitimate twin. How to tell them apart, and how to write a criticism that would convince the person criticized.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: distinguish-twins
+    statement: 'Decide whether an argument with a suspicious outline is a fallacy, giving the reason.'
+  - id: write-criticism
+    statement: 'Write a criticism that states the argument fairly and identifies the missing support.'
+completion:
+  all:
+    - activity: fallacy-or-not-notes
+      requirement: viewed
+    - activity: fallacy-or-not-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: fallacy-or-not-notes
+title: 'Looks like a fallacy'
+:::
+
+# "That's an ad hominem!"
+
+A witness swears that she saw the defendant from forty metres away at night. The lawyer shows that she has twice been convicted of lying under oath, and that she doesn't see well at a distance.
+
+Someone who has just learned the word cries "ad hominem!" They're wrong. The witness is asking to be **believed**. Her honesty and her eyesight are exactly what her testimony rests on. Attacking them attacks a premise: *she is in a position to know, and would tell us*.
+
+A list of fallacy names is a dangerous thing if you use it as a list of forbidden moves. This lesson is about the twins.
+
+## The question to ask
+
+Not "does this look like X?" but:
+
+> **Given what is being claimed, does this reason actually bear on it, and is it enough for the strength of the conclusion?**
+
+| It looks like | It is a fallacy when | It is legitimate when |
+|---|---|---|
+| Ad hominem | a personal fact is used to reject an *argument* that stands by itself | the person's word, expertise or conduct is what's at issue |
+| Appeal to authority | the source isn't expert in the matter, is misquoted, or goes against a broad consensus that is ignored | a real expert speaks within a field that broadly agrees |
+| Slippery slope | links are asserted | there is evidence for each link |
+| Appeal to ignorance | nobody has looked properly | a good search would very probably have found it |
+| Appeal to popularity | being popular doesn't bear on the truth | being popular *is* the point, or the crowd is well placed to know |
+| Appeal to emotion | feeling takes the place of a reason | the feeling answers to facts that matter for the decision |
+| False dilemma | a live option is left out | the options are all there are |
+| Post hoc | timing is the only evidence | timing goes with a mechanism and with controls |
+| Composition | the property doesn't carry over | it does |
+
+### Absence of evidence
+
+"There's no evidence of a gas leak, so there's no leak." If nobody has checked, this is worthless. If a working detector has been over every pipe, it is excellent. The rule: **the absence of evidence is evidence of absence to the extent that evidence would have been expected if the thing were there.** The probability chapter puts numbers on this.
+
+A courtroom rule may look like an appeal to ignorance: not proved guilty, so *not guilty*. But the verdict isn't "we know that she is innocent". It is a rule about who has to do the proving, adopted because punishing the innocent is so bad. The **burden of proof** says who has to supply reasons. Usually it falls on the person who makes the claim, and more heavily the more surprising it is.
+
+### Popularity
+
+"Most people drive on the right here, so you should too." Perfectly good: with a convention, what most people do *is* the reason. "Everyone leaving the building is running, so I'd better run" is sensible as well. They may know something.
+
+### Emotion
+
+"Think of what it is like for a child to go to school hungry." If the question is whether to fund breakfasts, the suffering is a *relevant fact*, and a decision that left it out would be worse. It becomes a fallacy if it is used to stop you from asking whether *this* program would feed those children.
+
+## Shades of grey
+
+"Fallacy" or "no fallacy" is often the wrong level of detail. A better range is:
+
+1. The reason has no bearing on the conclusion. (True fallacy of relevance.)
+2. It has some bearing and gives weak support. (*Say what is missing.*)
+3. It gives good support for a weaker conclusion than the one stated.
+4. It gives good support for the conclusion as stated.
+
+Most arguments from real life fall under 2 or 3.
+
+## Writing a criticism that works
+
+A useful test: **could the person you're criticizing read your summary and say, "Yes, that's what I meant"?** Only then does the criticism count. Four sentences will often do:
+
+1. *The conclusion is...* (stated fairly)
+2. *The reason given is...*
+3. *This gives no / only limited support, because...* (specific to this case)
+4. *The argument would be stronger if...* or *what it does support is...*
+
+Never "This commits the X fallacy" and then a full stop.
+
+## Worked example 1
+
+> "The nutritionist who wrote this guide is paid by a cereal company, and the guide says that cereal is the best breakfast. I'd want to see an independent guide before changing what I eat."
+
+**Plan.** It mentions a personal circumstance. Is the claim one that rests on the person's word? What exactly is concluded?
+
+**Solve.** The guide asks to be believed on the author's expertise. Being paid by an interested party is a reason to lower the weight of her word. And the conclusion isn't "cereal is a bad breakfast". It is "I want independent support first." The reason fully supports that. **Not a fallacy.**
+
+**Check.** Change the conclusion to "so cereal is bad for you" and it *is* one: nothing about her pay bears on the food.
+
+## Worked example 2
+
+> "Two of the three elevators in this building have broken down since the new maintenance firm took over in May. The firm is doing a bad job."
+
+**Plan.** The outline is post hoc. What is missing, and what is really supported?
+
+**Solve.** That the breakdowns came after the change is *some* evidence, since a poor firm would lead us to expect just this. But we aren't told how often they broke down before, how old they are, or whether they broke in ways that maintenance would prevent. As it stands: **relevant but weak** (level 2). It does support a weaker conclusion quite well: "the firm's work is worth looking into" (level 3).
+
+A criticism in four sentences: *The writer concludes that the new firm is doing a bad job. The reason is that two of the three elevators have failed since it took over. This is a reason for concern, but we don't know how often they failed before May or whether better servicing would have prevented it. Records of breakdowns from last year would settle much of the matter.*
+
+**Check.** Would the writer accept the first two sentences as fair? Yes.
+
+## Recap
+
+A suspicious outline is a reason to look, not a verdict. Ask what is being claimed and whether the reason bears on it. Say what's missing, and give credit for what *is* supported.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: fallacy-or-not-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: '"Don''t take his word that the car has never been in an accident. He told the last buyer the same thing, and it wasn''t so." How should this be judged?'
+options:
+  - id: a
+    text: 'Reasonable: his honesty bears directly on how much his word is worth.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Fallacious: it attacks the person.'
+    feedback: 'It does mention the person, but the claim rests wholly on his word.'
+  - id: c
+    text: 'Fallacious: one lie can''t tell us anything about another.'
+    feedback: 'A previous lie about the very same thing is quite informative.'
+  - id: d
+    text: 'Reasonable: it proves that the car has been in an accident.'
+    feedback: 'It doesn''t prove that. It lowers the value of his saying that it hasn''t.'
+answer: a
+hint: 'What are we being asked to accept, and on what basis?'
+explanation: |-
+  The only support for "never in an accident" is his say-so. A record of false statements of exactly this kind undermines that support. The conclusion, "don't take his word", is modest and well supported. Get the car inspected.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  A search team with trained dogs has gone over the whole of a small island twice and found no foxes. "So there are probably no foxes on the island." How should this be judged?
+options:
+  - id: a
+    text: 'An appeal to authority, because it relies on dogs.'
+    feedback: 'The dogs are part of the method.'
+  - id: b
+    text: 'A strong argument: if there were foxes, the search would very probably have found signs of them.'
+    feedback: 'Right.'
+  - id: c
+    text: 'A valid argument.'
+    feedback: 'A fox might have hidden. There''s no guarantee.'
+  - id: d
+    text: 'An appeal to ignorance, because not finding a fox doesn''t prove that there are none.'
+    feedback: 'It doesn''t *prove* it. The conclusion says "probably".'
+answer: b
+hint: 'How likely is this result if there *are* foxes?'
+explanation: |-
+  Absence of evidence counts when evidence was to be expected. A thorough double search of a small island would very likely turn up tracks, dens or droppings. Compare "I looked out of the window once and saw no fox".
+```
+
+```mcf-question
+id: p3
+type: matching
+prompt: 'In each case, does the feature mentioned bear on the conclusion?'
+premises:
+  - id: p1
+    text: '"Most people here put their recycling out on Tuesday, so that''s probably collection day."'
+  - id: p2
+    text: '"Most people think this stock will rise, so it is undervalued."'
+  - id: p3
+    text: '"The vet who examined the dog says that it needs surgery, so it probably does."'
+  - id: p4
+    text: '"The actor who plays a vet on TV says so, so the dog probably needs surgery."'
+responses:
+  - id: r1
+    text: 'Popularity, and it is weak evidence'
+  - id: r2
+    text: 'Authority, and it is weak evidence'
+  - id: r3
+    text: 'Authority, and it is good evidence'
+  - id: r4
+    text: 'Popularity, and it is good evidence'
+answer:
+  p1: r4
+  p2: r1
+  p3: r3
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'Is the crowd, or the person, well placed to know?'
+explanation: |-
+  Neighbours know the collection day and act on it. The many who expect a rise may just be copying one another, and their view should already be reflected in the price. The vet has the training and has examined the dog. The actor has neither.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which of these are reasonable **as stated**? Choose all that apply.'
+options:
+  - id: a
+    text: '"Either the switch is on or it''s off, and the light on it shows that it isn''t on. So it''s off."'
+  - id: b
+    text: '"The last three buildings by this contractor had leaks, so we should check this one with extra care."'
+  - id: c
+    text: '"He''s rich, so his argument that the tax is unfair must be wrong."'
+  - id: d
+    text: '"She''s a certified electrician and she tested the wiring, so I''m fairly confident that it''s safe."'
+  - id: e
+    text: '"My phone broke the day after the update, so the update broke it."'
+answer: [a, b, d]
+scoring: partial
+hint: 'Look at how strong each conclusion is.'
+explanation: |-
+  The first draws a cautious practical conclusion from a relevant record. The second has a complete pair of options. The third is testimony by an expert who inspected the wiring, and it claims only "fairly confident". The fourth rejects an argument because of who gives it. The fifth has only timing and a flat conclusion. "The update might have broken it" would be fine.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  "Imagine an eighty-year-old waiting forty minutes in the snow because the bus was cancelled with no notice. The transit agency should send text alerts when a bus is cancelled." How should the appeal to feeling be judged?
+options:
+  - id: a
+    text: 'Fallacious: any argument that raises pity is a fallacy.'
+    feedback: 'Only if pity takes the place of a relevant reason.'
+  - id: b
+    text: 'Legitimate: the hardship described is just what the proposal would reduce, though cost remains an open question.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Legitimate, and it settles the question.'
+    feedback: 'It is one consideration. Cost and how well alerts work also matter.'
+  - id: d
+    text: 'Fallacious: most riders aren''t eighty.'
+    feedback: 'The example is there to show a cost of having no notice. It doesn''t claim to be typical.'
+answer: b
+hint: 'Does the suffering bear on *this* proposal?'
+explanation: |-
+  The case makes vivid a harm that the proposal addresses directly. It would be a fallacy if it were used for something that wouldn't help, such as repainting the buses. It's still not complete, as we'd like to know how often it happens and what alerts would cost.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Which criticism of this argument is best? "Screen time has gone up and so has anxiety in teenagers. So screens are causing the anxiety."'
+options:
+  - id: a
+    text: |-
+      "The two rose together, which fits the claim, but other things changed too, and anxious teenagers may turn to screens. A study that followed the same teenagers over time, or varied their screen use, would tell us more."
+    feedback: 'Right: specific, fair and useful.'
+  - id: b
+    text: '"This is the false cause fallacy."'
+    feedback: 'A label without an explanation.'
+  - id: c
+    text: '"The writer obviously hates technology."'
+    feedback: 'Ad hominem.'
+  - id: d
+    text: '"Screens are not causing the anxiety, because correlation is not causation."'
+    feedback: 'It draws a conclusion that isn''t supported either.'
+answer: a
+hint: 'Which one says what''s missing and what would help?'
+explanation: |-
+  A good criticism admits what the evidence does show, gives real alternatives (a shared cause, the reverse direction), and says what further evidence would tell them apart. "Correlation isn't causation" gives no licence to say that there is *no* causation.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: fallacy-or-not-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: |-
+  "Lowering the drinking age to 18 in one province was followed by neighbouring provinces doing the same within a few years. If ours lowers the voting age, others may follow." What is the fairest assessment?
+options:
+  - id: a
+    text: 'It has some relevant evidence about how such changes spread and a cautious conclusion, though the two kinds of change may differ.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It is a slippery slope fallacy, since it predicts further steps.'
+    feedback: 'A prediction backed by a comparable case isn''t automatically a fallacy, and no disaster is claimed.'
+  - id: c
+    text: 'It is a proof that others will follow.'
+    feedback: '"May follow" claims much less.'
+  - id: d
+    text: 'It is irrelevant, since drinking and voting are different.'
+    feedback: 'They are different, but it is the spread between provinces that is being compared.'
+answer: a
+hint: 'Is there evidence for the link? How strong is the conclusion?'
+explanation: |-
+  The premise gives a case in which one province's change was followed by others. That supports "may follow" to some degree. The weak point is the likeness: provinces might copy one kind of law more readily than another. This is an assessment of the reasoning, and the example is an imagined one.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'In which situation is "You have a financial interest in this" a **relevant** reply?'
+options:
+  - id: a
+    text: 'Someone shows from public records that a bridge failed inspection, and owns a ferry.'
+    feedback: 'The records can be checked. The interest is a reason to check them and no more.'
+  - id: b
+    text: 'Someone offers a proof that the angles of a triangle add up to 180 degrees, and sells geometry books.'
+    feedback: 'The proof can be checked line by line.'
+  - id: c
+    text: 'Someone says, "Trust me, this is the best fund for you," and earns a commission on it.'
+    feedback: 'Right: we''re asked to rely on their word.'
+  - id: d
+    text: 'Someone points out an arithmetic error in your bill, and works for a rival.'
+    feedback: 'The arithmetic stands by itself.'
+answer: c
+hint: 'Where does everything depend on "trust me"?'
+explanation: |-
+  Interest bears on testimony. When the reasons are on the table and can be checked, the interest of whoever put them there drops out. In the first case no reasons are given except the adviser's word.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: if an argument commits a fallacy when its conclusion is "certainly C", it must also be a bad argument for "possibly C".'
+answer: false
+hint: 'Think about levels 2 and 3 in the lesson.'
+explanation: |-
+  False. One bad meal doesn't show that a restaurant is always bad, but it does show that it is sometimes bad. Support is always support *for a particular conclusion*, and a more modest one may be well supported by the same evidence.
+```
+
+```mcf-question
+id: c4
+type: open_response
+prompt: |-
+  Write a criticism in about four sentences of this argument, following the pattern from the lesson. "The gym on campus got new bikes in September, and by December membership had doubled. New equipment is clearly what students want, so the gym should buy more."
+minimum_words: 50
+hint: 'What else happens between September and December? What would you like to have seen?'
+explanation: |-
+  One good version: *The writer concludes that the gym should buy more equipment, because students want new equipment. The evidence is that membership doubled in the months after new bikes arrived. The timing fits, but membership might rise every fall as the term gets going, and there may have been a promotion or a price change at the same time. Figures for the same months in earlier years, or a survey asking new members why they joined, would show whether the bikes made the difference. Even then, it would be a further step from "bikes helped" to "more equipment will help again".* Compare yours: does it state the argument fairly, does it name other explanations that fit *this* case, and does it say what evidence would help?
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: fallacy-writing
+title: 'Two short arguments to assess'
+evaluation: automatic
+:::
+
+```mcf-question
+id: w1
+type: multiple_choice
+prompt: '"I''ve read all eleven books by this author and enjoyed each of them. I expect to enjoy the twelfth." Which level in the lesson''s range fits best?'
+options:
+  - id: a
+    text: 'Level 2: weak support'
+    feedback: 'Eleven out of eleven with a modest "I expect" is more than weak.'
+  - id: b
+    text: 'Level 1: no bearing on the conclusion'
+    feedback: 'Past enjoyment of the same author is highly relevant.'
+  - id: c
+    text: 'Level 3: good support only for a weaker conclusion'
+    feedback: 'The conclusion is already modest.'
+  - id: d
+    text: 'Level 4: good support for the conclusion as stated'
+    feedback: 'Right.'
+answer: d
+hint: 'Eleven of eleven, with the same author and the same reader.'
+explanation: |-
+  The sample is every earlier book, the cases are alike in what matters (author and reader), and the conclusion is an expectation, not a certainty. Not every generalization is a hasty one.
+```
+
+```mcf-question
+id: w2
+type: multiple_choice
+prompt: |-
+  "Two of my friends got food poisoning after eating there on the same night, and neither of them ate anything else together. I'm not going there this week." How should this be judged?
+options:
+  - id: a
+    text: 'Reasonable: a shared meal is the natural explanation, and skipping one restaurant for a week costs little.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Proof that the restaurant is unsafe.'
+    feedback: 'It isn''t proof, and the speaker doesn''t claim it.'
+  - id: c
+    text: 'Post hoc fallacy, and therefore unreasonable.'
+    feedback: 'There''s more than timing: two people, and the meal is the only thing they shared.'
+  - id: d
+    text: 'Hasty generalization, and therefore unreasonable.'
+    feedback: 'The speaker makes no claim about the restaurant in general.'
+answer: a
+hint: 'How much evidence does *this* decision need?'
+explanation: |-
+  Two cases with one shared cause is moderate evidence. The decision is cheap to make and easy to undo, so moderate evidence is enough. Demanding proof before skipping a restaurant would be a mistake of its own.
+```
+
+:::mcf-end

@@ -1,0 +1,302 @@
+---
+id: solution-stoichiometry
+title: "\"Solution stoichiometry: mixing, precipitates and redox titrations\""
+estimated_duration: PT65M
+learning_outcomes:
+  - id: mix
+    statement: "Calculate ion concentrations after mixing, dilution and precipitation."
+  - id: multi
+    statement: "Solve back titrations, gravimetric analyses and redox titrations."
+completion:
+  all:
+    - activity: solution-stoichiometry-notes
+      requirement: viewed
+    - activity: solution-stoichiometry-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: solution-stoichiometry-notes
+title: "Moles, whatever the bottle says"
+:::
+
+# Moles, whatever the bottle says
+
+Almost every quantitative problem in this course has the same middle part: *moles of one thing to moles of another*. What changes is how you get in and how you get out: a mass, a volume of solution, later a gas pressure or a quantity of heat. This lesson trains the longer chains that appear in lab reports.
+
+## Ions after mixing
+
+A soluble salt gives its ions in the ratio of its formula: 0.10 mol/L $\text{Al}_2(\text{SO}_4)_3$ is 0.20 mol/L in $\text{Al}^{3+}$ and 0.30 mol/L in $\text{SO}_4^{2-}$.
+
+When two solutions are mixed, everything is diluted into the *total* volume. For ideal dilute solutions volumes add. For each ion,
+
+$$
+c = \frac{\sum c_iV_i}{\sum V_i}
+$$
+
+If a precipitate forms, first use up the limiting ion completely, then divide what remains by the total volume.
+
+## Gravimetric analysis
+
+Precipitate the ion of interest completely with an excess of reagent, filter, wash, dry and weigh. The mass of a compound of known formula gives the moles of the ion. It is slow, but it needs only a balance, no standard solutions.
+
+## Back titration
+
+Some samples react too slowly or do not dissolve for a direct titration, for example an antacid tablet. Then:
+
+1. Add a *known excess* of acid. Wait until the sample has reacted.
+2. Titrate the *leftover* acid with base.
+3. Acid used by the sample = acid added − acid left.
+
+## Redox titration
+
+The arithmetic is the same as for acids and bases. Only the ratio comes from a redox equation.
+
+## Worked example 1: precipitation with leftover ions
+
+*50.0 mL of 0.200 mol/L $\text{Na}_2\text{SO}_4$ is mixed with 75.0 mL of 0.100 mol/L $\text{BaCl}_2$. What mass of $\text{BaSO}_4$ forms? What are the ion concentrations at the end?*
+
+**Moles.** $\text{SO}_4^{2-}$: 10.0 mmol. $\text{Na}^+$: 20.0 mmol. $\text{Ba}^{2+}$: 7.50 mmol. $\text{Cl}^-$: 15.0 mmol.
+
+**Reaction.** $\text{Ba}^{2+}+\text{SO}_4^{2-}\rightarrow\text{BaSO}_4(s)$. Barium limits: 7.50 mmol of solid.
+
+**Mass.** $7.50\times10^{-3}\times233.39 = 1.75$ g.
+
+**Left over**, in 125.0 mL: $\text{SO}_4^{2-}$: $2.50/125.0 = 0.0200$ mol/L. $\text{Na}^+$: $20.0/125.0 = 0.160$ mol/L. $\text{Cl}^-$: $15.0/125.0 = 0.120$ mol/L. $\text{Ba}^{2+}$: practically zero.
+
+**Check** charge: positive 0.160; negative $2(0.0200)+0.120 = 0.160$. A solution must be neutral, so this test catches most errors.
+
+## Worked example 2: a back titration
+
+*A 0.850 g antacid tablet containing $\text{CaCO}_3$ is treated with 50.00 mL of 0.2000 mol/L HCl. After boiling out the CO₂, the leftover acid needs 17.60 mL of 0.1500 mol/L NaOH. Find the mass percent of $\text{CaCO}_3$.*
+
+**Acid added:** $50.00\times0.2000 = 10.000$ mmol.
+
+**Acid left:** $17.60\times0.1500 = 2.640$ mmol.
+
+**Acid used by the tablet:** 7.360 mmol.
+
+**Stoichiometry:** $\text{CaCO}_3+2\text{HCl}\rightarrow\text{CaCl}_2+\text{H}_2\text{O}+\text{CO}_2$, so $n(\text{CaCO}_3) = 3.680$ mmol.
+
+**Percent:** $3.680\times10^{-3}\times100.09/0.850 = 0.3683/0.850 = 43.3\%$.
+
+**Check.** If you forget to subtract, you get 58.9%. If you treat the leftover acid as the answer, you get 15.5%.
+
+Why boil out CO₂? Dissolved CO₂ is a weak acid. It would use up some NaOH and make the leftover acid look larger.
+
+## Worked example 3: a redox titration
+
+*A 0.6120 g iron ore sample is dissolved, all iron converted to $\text{Fe}^{2+}$, and titrated with 0.02050 mol/L $\text{KMnO}_4$. 28.70 mL is needed. Find the percent of iron.*
+
+$$
+\begin{aligned}
+n(\text{MnO}_4^-) &= 0.02050\times0.02870 = 5.884\times10^{-4}\ \text{mol}\\
+n(\text{Fe}^{2+}) &= 5\times5.884\times10^{-4} = 2.942\times10^{-3}\ \text{mol}\\
+m(\text{Fe}) &= 2.942\times10^{-3}\times55.845 = 0.1643\ \text{g}\\
+w(\text{Fe}) &= 0.1643/0.6120 = 26.8\%
+\end{aligned}
+$$
+
+**Check.** The factor 5 comes from the balanced equation of the previous lesson. Without it the result would be 5.4%.
+
+## Common mistakes
+
+- Dividing by one solution's volume instead of the total.
+- Using the salt's concentration for an ion that appears twice or three times.
+- In a back titration, assigning the leftover to the sample.
+- Mixing mmol and mol in one line. Choose one and stay with it.
+
+## Recap
+
+Total volume after mixing. Limiting ion first, then concentrations. Charge neutrality is a free check. Back titration: added − left = used.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: solution-stoichiometry-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: s1
+type: numeric
+prompt: |-
+  What is the concentration of nitrate ions, in mol/L, in 0.120 mol/L $\text{Al(NO}_3)_3$?
+answer: 0.360
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Three nitrates per formula unit.
+explanation: |-
+  $3\times0.120 = 0.360$ mol/L.
+```
+
+```mcf-question
+id: s2
+type: numeric
+prompt: |-
+  40.0 mL of 0.300 mol/L NaCl is mixed with 60.0 mL of 0.0500 mol/L $\text{MgCl}_2$. Find the concentration of $\text{Cl}^-$ in mol/L.
+answer: 0.180
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Add the moles of chloride from both solutions, then divide by 100.0 mL.
+explanation: |-
+  $12.0+2(3.00) = 18.0$ mmol in 100.0 mL: 0.180 mol/L.
+```
+
+```mcf-question
+id: s3
+type: numeric
+prompt: |-
+  Excess silver nitrate is added to 25.0 mL of 0.100 mol/L $\text{CaCl}_2$. What mass of AgCl ($M = 143.32$ g/mol) precipitates, in g?
+answer: 0.717
+unit: "g"
+tolerance:
+  relative: 0.01
+hint: |-
+  Each $\text{CaCl}_2$ gives two chloride ions.
+explanation: |-
+  $n(\text{Cl}^-) = 2(2.50) = 5.00$ mmol. $m = 5.00\times10^{-3}\times143.32 = 0.717$ g.
+```
+
+```mcf-question
+id: s4
+type: numeric
+prompt: |-
+  A 0.4500 g sample containing sulfate gives 0.3620 g of $\text{BaSO}_4$ ($M = 233.39$ g/mol). What is the mass percent of $\text{SO}_4^{2-}$ ($M = 96.06$ g/mol) in the sample?
+answer: 33.1
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  One sulfate for each $\text{BaSO}_4$.
+explanation: |-
+  $0.3620/233.39 = 1.5511\times10^{-3}$ mol. $\times96.06 = 0.14899$ g. $0.14899/0.4500 = 33.1\%$.
+```
+
+```mcf-question
+id: s5
+type: numeric
+prompt: |-
+  20.00 mL of a solution of sodium oxalate needs 10.00 mL of 0.0200 mol/L $\text{KMnO}_4$ in acid ($2\text{MnO}_4^-:5\text{C}_2\text{O}_4^{2-}$). Find the oxalate concentration in mol/L.
+answer: 0.0250
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Moles of permanganate times 5/2.
+explanation: |-
+  $n(\text{MnO}_4^-) = 0.200$ mmol. Oxalate: $0.200\times\tfrac52 = 0.500$ mmol. $0.500/20.00 = 0.0250$ mol/L.
+```
+
+```mcf-question
+id: s6
+type: numeric
+prompt: |-
+  100.0 mL of 0.120 mol/L HCl is mixed with 50.0 mL of 0.120 mol/L NaOH. Find the $\text{H}^+$ concentration after reaction, in mol/L.
+answer: 0.0400
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Subtract moles first, then divide by the total volume.
+explanation: |-
+  $12.0-6.00 = 6.00$ mmol of $\text{H}^+$ left in 150.0 mL: 0.0400 mol/L.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: solution-stoichiometry-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: t1
+type: numeric
+prompt: |-
+  A 0.500 g sample of impure $\text{Mg(OH)}_2$ ($M = 58.32$ g/mol) is dissolved in 25.00 mL of 0.500 mol/L HCl. The excess acid needs 8.80 mL of 0.2000 mol/L NaOH. Find the mass percent of $\text{Mg(OH)}_2$.
+answer: 62.6
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Added minus left, then divide by 2.
+explanation: |-
+  Added 12.50 mmol, left 1.760 mmol, used 10.74 mmol, so 5.370 mmol of $\text{Mg(OH)}_2$. Mass: 0.3132 g. $0.3132/0.500 = 62.6\%$.
+```
+
+```mcf-question
+id: t2
+type: numeric
+prompt: |-
+  30.0 mL of 0.100 mol/L $\text{Pb(NO}_3)_2$ is mixed with 30.0 mL of 0.100 mol/L KI. After $\text{PbI}_2$ has precipitated completely, what concentration of $\text{K}^+$ remains, in mol/L?
+answer: 0.0500
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Potassium is a spectator. Only dilution matters.
+explanation: |-
+  3.00 mmol of $\text{K}^+$ in 60.0 mL gives 0.0500 mol/L.
+```
+
+```mcf-question
+id: t3
+type: numeric
+prompt: |-
+  In the same mixture (30.0 mL of 0.100 mol/L $\text{Pb(NO}_3)_2$ and 30.0 mL of 0.100 mol/L KI), what concentration of $\text{Pb}^{2+}$ remains after precipitation, in mol/L?
+answer: 0.0250
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Two iodides are needed for each lead ion.
+explanation: |-
+  3.00 mmol of $\text{I}^-$ removes 1.50 mmol of $\text{Pb}^{2+}$. $3.00-1.50 = 1.50$ mmol remains in 60.0 mL: 0.0250 mol/L. Charge check: $2(0.0250)+0.0500 = 0.100$ equals $c(\text{NO}_3^-) = 6.00/60.0$.
+```
+
+```mcf-question
+id: t4
+type: multiple_choice
+prompt: |-
+  In a back titration, some NaOH was spilled, so the recorded volume of NaOH is larger than what entered the flask. The calculated amount of the *sample* is
+options:
+  - id: a
+    text: |-
+      unchanged
+    feedback: |-
+      The leftover enters the calculation directly.
+  - id: b
+    text: |-
+      too large
+    feedback: |-
+      That would be true in a direct titration.
+  - id: c
+    text: |-
+      negative
+    feedback: |-
+      Only for an enormous error.
+  - id: d
+    text: |-
+      too small
+    feedback: |-
+      More leftover acid is calculated, so less seems to have been used by the sample.
+answer: d
+hint: |-
+  used = added − left.
+explanation: |-
+  Recorded base too large → leftover acid too large → acid used by the sample too small. In a back titration the sign of a buret error is reversed.
+```
+
+:::mcf-end

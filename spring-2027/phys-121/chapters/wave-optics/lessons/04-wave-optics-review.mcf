@@ -1,0 +1,196 @@
+---
+id: wave-optics-review
+title: 'Chapter review: wave optics'
+description: 'Mixed exam-style problems on interference, gratings, thin films, diffraction and resolution.'
+estimated_duration: PT70M
+---
+
+:::mcf-activity
+type: practice
+id: wave-optics-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Light of 450 nm lights two slits 0.500 mm apart and falls on a screen 1.50 m away. Find the fringe spacing in mm.'
+answer: 1.35
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: '$\Delta y=\lambda L/d$.'
+explanation: '$\Delta y=(450\times10^{-9})(1.50)/(5.00\times10^{-4})=1.35\times10^{-3}$ m $=1.35$ mm.'
+```
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Light with two wavelengths, 480 nm and an unknown one, passes through a double slit. The fourth bright fringe of the unknown light falls exactly on the fifth bright fringe of the 480 nm light. What is the unknown wavelength in nm?'
+answer: 600
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'Same position means the same $m\lambda$.'
+explanation: '$m_1\lambda_1=m_2\lambda_2$: $5(480)=4\lambda$, so $\lambda=600$ nm.'
+```
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: 'Radio waves from two antennas in step, 150 m apart, have $\lambda=300$ m. A listener is far away on the line **through** both antennas. The signal there is'
+options:
+  - id: a
+    text: 'a minimum.'
+    feedback: 'Correct: the path difference is 150 m, half a wavelength.'
+  - id: b
+    text: 'the same as from one antenna.'
+    feedback: 'Two coherent waves arrive, so they must be added with their phase.'
+  - id: c
+    text: 'a maximum.'
+    feedback: 'That''s the case on the perpendicular line, where the path difference is zero.'
+  - id: d
+    text: 'a maximum only during the day.'
+    feedback: 'Nothing in the problem depends on the time of day.'
+answer: a
+hint: 'How much farther is one antenna than the other?'
+explanation: 'On the line through both, $\Delta r=d=150$ m $=\lambda/2$, so the waves cancel. This is how broadcasters steer a signal away from a neighbouring city.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'A grating with 625 lines/mm is lit by 600 nm light. At what angle, in degrees, is the second-order maximum?'
+answer: 48.6
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$d=1.60$ µm.'
+explanation: '$\sin\theta=2(600\times10^{-9})(6.25\times10^5)=0.750$, so $\theta=48.6^\circ$.'
+```
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: 'For the grating in the previous question, how many bright maxima appear in total, including the centre?'
+options:
+  - id: a
+    text: '3'
+    feedback: '$m=2$ also exists, since $2\lambda/d=0.75<1$.'
+  - id: b
+    text: '2'
+    feedback: 'That is the highest order, on one side.'
+  - id: c
+    text: '7'
+    feedback: '$m=3$ would need $\sin\theta=1.125$.'
+  - id: d
+    text: '5'
+    feedback: 'Correct: $m=0,\pm1,\pm2$.'
+answer: d
+hint: '$m\le d/\lambda$.'
+explanation: '$d/\lambda=1600/600=2.67$, so $\lvert m\rvert\le2$, giving 5 maxima.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'Oil of index 1.48 and thickness 227 nm floats on water. Which visible wavelength (400 to 700 nm), in nm, is reflected most strongly?'
+answer: 448
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'One flip, so bright means $2n_ft=(m+\tfrac12)\lambda$. Try $m=0$ and $m=1$.'
+explanation: '$2n_ft=672$ nm. $\lambda=672/0.5=1344$ nm (infrared), $672/1.5=448$ nm (blue-violet), $672/2.5=269$ nm (ultraviolet). Only 448 nm is visible.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'Glass ($n=1.52$) is covered with a film of $n=1.38$ to minimise reflection for 500 nm light. What minimum thickness does the film need, in nm?'
+answer: 90.6
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: 'Two flips.'
+explanation: 'Both reflections flip, so the round trip must be half a film wavelength: $t=\lambda/(4n_f)=500/5.52=90.6$ nm.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'A 632.8 nm laser through a slit gives a central band 40.0 mm wide on a wall 1.60 m away. How wide is the slit, in mm?'
+answer: 0.0506
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: 'The band is $2\lambda L/a$ wide.'
+explanation: '$a=2\lambda L/w=2(632.8\times10^{-9})(1.60)/0.0400=5.06\times10^{-5}$ m $=0.0506$ mm.'
+```
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: 'Seen through a pinhole, two distant green lights are just resolved. The green lights are replaced by red ones at the same places. Now they'
+options:
+  - id: a
+    text: 'are clearly resolved.'
+    feedback: 'The longer wavelength spreads more, which makes it worse.'
+  - id: b
+    text: 'are still just resolved.'
+    feedback: 'The limit depends on wavelength.'
+  - id: c
+    text: 'change their apparent distance apart.'
+    feedback: 'Their angular separation is fixed by geometry. Only the blur changes.'
+  - id: d
+    text: 'are not resolved.'
+    feedback: 'Correct: $\theta_{\min}\propto\lambda$, and red has the longer wavelength.'
+answer: d
+hint: 'Compare the wavelengths of red and green.'
+explanation: 'The angular separation stays the same, but $\theta_{\min}=1.22\lambda/D$ grows by about 650/530, so the images merge.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'A radio telescope receives 21.1 cm waves. What dish diameter, in m, does it need to separate two sources $1.10^\circ$ apart?'
+answer: 13.4
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Convert the angle to radians.'
+explanation: '$\theta=1.10^\circ=0.01920$ rad. $D=1.22(0.211)/0.01920=13.4$ m. Radio waves are half a million times longer than light, so dishes have to be huge.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A double slit has slit width 0.0400 mm and slit spacing 0.160 mm. How many bright two-slit fringes lie within the central diffraction band?'
+answer: 7
+tolerance:
+  relative: 0.02
+hint: '$d/a=4$: the 4th order is missing.'
+explanation: '$d/a=4.00$, so $m=\pm4$ fall on the zeros. Inside: $m=0,\pm1,\pm2,\pm3$, which is 7 fringes.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A soap-like film of unknown index in air has thickness 134 nm and is the thinnest film that strongly reflects 750 nm light. What is its index?'
+answer: 1.40
+tolerance:
+  relative: 0.02
+hint: 'One flip; thinnest bright film: $2nt=\lambda/2$.'
+explanation: '$n=\lambda/(4t)=750/(4\times134)=1.40$.'
+```
+```mcf-question
+id: r13
+type: ordering
+prompt: 'Order the reasoning that finds the first dark fringe of a single slit of width $a$.'
+items:
+  - id: s1
+    text: 'Require this difference to be $\frac\lambda2$, so that every pair cancels.'
+  - id: s2
+    text: 'Note that the two waves of a pair differ in path by $\frac a2\sin\theta$.'
+  - id: s3
+    text: 'Treat every point across the slit as a source of small waves in step.'
+  - id: s4
+    text: 'Pair each point in the top half with the point $a/2$ below it.'
+  - id: s5
+    text: 'Conclude that the first dark fringe is at $a\sin\theta=\lambda$.'
+answer: [s3, s4, s2, s1, s5]
+scoring: partial
+hint: 'Start with Huygens'' principle.'
+explanation: 'Huygens'' principle supplies the sources, the pairing covers the whole slit, and the cancellation condition for one pair then holds for all. Multiplying $\frac a2\sin\theta=\frac\lambda2$ by 2 gives the result.'
+```
+
+:::mcf-end

@@ -1,0 +1,10 @@
+id: definite-integral
+title: "The definite integral"
+description: "Riemann sums, the definite integral, the Fundamental Theorem, net change, and substitution."
+lessons:
+  - lessons/01-riemann-sums.mcf
+  - lessons/02-the-definite-integral.mcf
+  - lessons/03-fundamental-theorem.mcf
+  - lessons/04-indefinite-integrals-net-change.mcf
+  - lessons/05-substitution.mcf
+  - lessons/06-chapter-review.mcf

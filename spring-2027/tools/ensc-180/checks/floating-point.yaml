@@ -1,0 +1,18 @@
+samples:
+- []
+- []
+- []
+- []
+- []
+- []
+questions:
+  fp-relerr: '= 100*0.0012/3.1416'
+  fp-exact: 'assert(strcmp(sprintf(''%.30f'',0.625),''0.625000000000000000000000000000'')); assert(~strcmp(sprintf(''%.20f'',0.2),''0.20000000000000000000'')); assert(~strcmp(sprintf(''%.20f'',0.7),''0.70000000000000000000''))'
+  fp-uint8: prompt
+  fp-rewrite: 'x=1e-9; assert(abs(2*sin(x/2)^2-5e-19)<1e-25); assert(1-cos(x)==0); assert(1-sqrt(1-sin(x)^2)==0)'
+  fp-ticks: '= 24*3600*1000*4e-9'
+  fp-bigsmall: 's=1e16; for k=1:1000, s=s+1; end; assert(s-1e16==0)'
+  fp-digits: = floor(-log10(3e-7))
+  fp-cancel: '= 100*(2*0.0005)/0.003'
+  fp-loop-end: 't=0;n=0; while t~=1&&n<1000, t=t+0.1;n=n+1; end; assert(n==1000)'
+  fp-specials: 'assert(isinf(1/0)&&isnan(0/0)&&uint8(5)-uint8(9)==0&&1e-200*1e-200==0&&isinf(10^400))'

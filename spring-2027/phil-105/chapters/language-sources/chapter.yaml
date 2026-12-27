@@ -1,0 +1,8 @@
+id: language-sources
+title: 'Language and sources'
+description: 'Ambiguity, vagueness and definition, rhetoric and loaded language, and how to judge a source you cannot check yourself.'
+lessons:
+  - lessons/01-clarity.mcf
+  - lessons/02-rhetoric.mcf
+  - lessons/03-sources.mcf
+  - lessons/04-language-review.mcf

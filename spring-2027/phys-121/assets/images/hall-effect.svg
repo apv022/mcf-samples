@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" width="480" height="250" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Hall effect in a metal strip</title>
+<desc id="d">Electrons drifting left in a field into the page are pushed to one edge. The other edge becomes positive, and a voltage appears across the strip.</desc>
+<rect width="480" height="250" fill="#ffffff"/>
+<rect x="60.0" y="70.0" width="340.0" height="110.0" fill="#f3f4f6" stroke="#1a1a2e" stroke-width="2"/>
+<line x1="90.0" y1="93.0" x2="100.0" y2="103.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="90.0" y1="103.0" x2="100.0" y2="93.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="146.0" y1="93.0" x2="156.0" y2="103.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="146.0" y1="103.0" x2="156.0" y2="93.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="202.0" y1="93.0" x2="212.0" y2="103.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="202.0" y1="103.0" x2="212.0" y2="93.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="258.0" y1="93.0" x2="268.0" y2="103.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="258.0" y1="103.0" x2="268.0" y2="93.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="314.0" y1="93.0" x2="324.0" y2="103.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="314.0" y1="103.0" x2="324.0" y2="93.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="370.0" y1="93.0" x2="380.0" y2="103.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="370.0" y1="103.0" x2="380.0" y2="93.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="90.0" y1="149.0" x2="100.0" y2="159.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="90.0" y1="159.0" x2="100.0" y2="149.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="146.0" y1="149.0" x2="156.0" y2="159.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="146.0" y1="159.0" x2="156.0" y2="149.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="202.0" y1="149.0" x2="212.0" y2="159.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="202.0" y1="159.0" x2="212.0" y2="149.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="258.0" y1="149.0" x2="268.0" y2="159.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="258.0" y1="159.0" x2="268.0" y2="149.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="314.0" y1="149.0" x2="324.0" y2="159.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="314.0" y1="159.0" x2="324.0" y2="149.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="370.0" y1="149.0" x2="380.0" y2="159.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="370.0" y1="159.0" x2="380.0" y2="149.0" stroke="#1e7d4f" stroke-width="2" stroke-linecap="round"/>
+<line x1="120.0" y1="40.0" x2="213.4" y2="40.0" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="220.0,40.0 210.2,45.0 210.2,35.0" fill="#c0392b"/>
+<text x="236.0" y="46.0" font-size="19" fill="#c0392b" text-anchor="middle">I</text>
+<circle cx="262.0" cy="125.0" r="10.0" fill="#dbe9fb" stroke="#1f5fbf" stroke-width="2.2"/>
+<line x1="257.0" y1="125.0" x2="267.0" y2="125.0" stroke="#1a1a2e" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="250.0" y1="125.0" x2="198.6" y2="125.0" stroke="#1f5fbf" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="192.0,125.0 201.8,120.0 201.8,130.0" fill="#1f5fbf"/>
+<text x="180.0" y="131.0" font-size="17" fill="#1f5fbf" text-anchor="middle">v<tspan dy="4.8" font-size="12.9">d</tspan></text>
+<line x1="262.0" y1="113.0" x2="262.0" y2="85.6" stroke="#a85500" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="262.0,79.0 267.0,88.8 257.0,88.8" fill="#a85500"/>
+<text x="270.0" y="99.0" font-size="16" fill="#a85500" text-anchor="start">F<tspan dy="4.5" font-size="12.2">B</tspan></text>
+<text x="80.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="80.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="118.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="118.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="156.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="156.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="194.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="194.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="232.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="232.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="270.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="270.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="308.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="308.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="346.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="346.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<text x="384.0" y="84.0" font-size="17" fill="#1f5fbf" text-anchor="middle" font-weight="700">−</text>
+<text x="384.0" y="177.0" font-size="17" fill="#c0392b" text-anchor="middle" font-weight="700">+</text>
+<polyline points="400.0,80.0 440.0,80.0 440.0,110.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="400.0,172.0 440.0,172.0 440.0,140.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="440.0" cy="125.0" r="15.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<text x="440.0" y="131.0" font-size="16" fill="#1a1a2e" text-anchor="middle" font-weight="700">V</text>
+<text x="236.0" y="212.0" font-size="16" fill="#1a1a2e" text-anchor="middle">width w; thickness t along B</text>
+</svg>

@@ -1,0 +1,329 @@
+---
+id: error-control
+title: Error detection and correction
+description: 'Parity, repetition, Hamming distance, the (7,4) Hamming code, and the price of redundancy.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+completion:
+  all:
+  - activity: error-control-notes
+    requirement: viewed
+  - activity: error-control-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: error-control-notes
+title: Adding bits to save bits
+:::
+
+# Error detection and correction
+
+A space probe can't simply send its picture again: the signal needs hours. Instead it sends extra bits, arranged cleverly, so that the receiver can *find and repair* errors by itself. The same idea protects memory chips, QR codes and mobile phones.
+
+## Parity: detect one error
+
+Add one bit so that the total number of ones is even. If the receiver counts an odd number, something is wrong. With several errors: an odd number of errors is detected, an even number is not. Parity can't say *which* bit is wrong, so it can only ask for a repetition.
+
+```matlab
+d = [1 0 1 1 0 1 0];
+c = [d, mod(sum(d),2)];
+fprintf('%d', c), fprintf('\n')
+r = c;  r(3) = 1 - r(3);            % one error in the channel
+fprintf('check sent %d, received %d\n', mod(sum(c),2), mod(sum(r),2))
+```
+```text
+10110100
+check sent 0, received 1
+```
+
+Arithmetic **modulo 2** is the language of codes: $1+1=0$. In MATLAB: `mod(a+b,2)` or `xor(a,b)`.
+
+## Repetition: correct by majority
+
+Send every bit three times and let the majority decide. One error per group is corrected. If each bit is wrong with probability $p$, a group fails when 2 or 3 are wrong:
+$$P=3p^2(1-p)+p^3=3p^2-2p^3 .$$
+For $p=0.01$ it is $2.98\times10^{-4}$, about 34 times better. The price: three times as many bits. The **code rate** is $\frac13$.
+
+## Hamming distance
+
+The **Hamming distance** between two words is the number of positions in which they differ: `sum(a ~= b)`. If any two code words of a code are at least $d_{min}$ apart, then the code
+
+- detects up to $d_{min}-1$ errors;
+- corrects up to $\left\lfloor\frac{d_{min}-1}2\right\rfloor$ errors, by choosing the nearest code word.
+
+Repetition by 3: $d_{min}=3$, so it corrects 1. Parity: $d_{min}=2$, so it detects 1 and corrects 0.
+
+## The Hamming (7,4) code
+
+Four data bits plus three parity bits give $d_{min}=3$: it corrects any single error in 7 bits, at a rate of $\frac47=0.57$ instead of $\frac13$. Put the parity bits at positions 1, 2 and 4, the data at 3, 5, 6, 7. Parity bit 1 covers all positions whose binary number has a 1 in the last place, and so on:
+
+| Check | Positions covered |
+|---|---|
+| 1 | 1, 3, 5, 7 |
+| 2 | 2, 3, 6, 7 |
+| 4 | 4, 5, 6, 7 |
+
+![Seven boxes numbered 1 to 7. Positions 1, 2 and 4 are parity bits and 3, 5, 6, 7 data bits. Below, three rows of dots show which positions each of the checks 1, 2 and 4 covers.](asset:fig-hamming)
+
+The receiver repeats the three checks. Add up the numbers of the checks that fail: the sum, called the **syndrome**, *is the position of the wrong bit*. If all checks pass, it is 0. Why? The position 6 = 4 + 2 is covered by checks 4 and 2 and not by 1, and no other position has this combination.
+
+As a matrix: the columns of $H$ are the numbers 1 to 7 in binary.
+$$H=\begin{bmatrix}1&0&1&0&1&0&1\\0&1&1&0&0&1&1\\0&0&0&1&1&1&1\end{bmatrix},\qquad\mathbf s=H\mathbf r\bmod2 .$$
+
+```matlab
+function c = ham_encode(d)
+%HAM_ENCODE  4 data bits (row) -> 7-bit code word.
+c = zeros(1,7);
+c([3 5 6 7]) = d;
+c(1) = mod(c(3)+c(5)+c(7), 2);
+c(2) = mod(c(3)+c(6)+c(7), 2);
+c(4) = mod(c(5)+c(6)+c(7), 2);
+end
+
+function [d, pos] = ham_decode(r)
+%HAM_DECODE  Corrects one error; pos is its position (0: none).
+H = [1 0 1 0 1 0 1; 0 1 1 0 0 1 1; 0 0 0 1 1 1 1];
+s = mod(H*r', 2);
+pos = [1 2 4]*s;
+if pos > 0
+    r(pos) = 1 - r(pos);
+end
+d = r([3 5 6 7]);
+end
+
+c = ham_encode([1 0 1 1]);
+r = c;  r(6) = 1 - r(6);
+[d, pos] = ham_decode(r);
+fprintf('sent %s, error found at %d, data %s\n', char(c+'0'), pos, char(d+'0'))
+```
+```text
+sent 0110011, error found at 6, data 1011
+```
+
+## Worked example 1: test all cases
+
+*State.* Verify the program completely: every one of the 16 data words with every one of the 8 error patterns (none, or one of 7 positions).
+
+*Plan.* Two loops, 128 cases: a rare chance to test *everything*. Also compute the smallest distance between code words.
+
+*Solve.*
+
+```matlab
+bad = 0;  C = zeros(16,7);
+for m = 0:15
+    d = dec2bin(m,4) - '0';
+    C(m+1,:) = ham_encode(d);
+    for e = 0:7
+        r = C(m+1,:);
+        if e > 0, r(e) = 1 - r(e); end
+        [dh, pos] = ham_decode(r);
+        bad = bad + (~isequal(dh,d) || pos ~= e);
+    end
+end
+dmin = 7;
+for i = 1:15
+    for j = i+1:16
+        dmin = min(dmin, sum(C(i,:) ~= C(j,:)));
+    end
+end
+fprintf('%d failures in 128 cases, dmin = %d\n', bad, dmin)
+```
+```text
+0 failures in 128 cases, dmin = 3
+```
+
+*Check.* $d_{min}=3$ agrees with the claim "corrects one error".
+
+## Worked example 2: is it worth it?
+
+*State.* A channel has the bit error probability $p=10^{-3}$. What is the probability that a 7-bit word is still wrong after decoding? Compare with 4 unprotected bits.
+
+*Plan.* Failure means two or more errors in 7 bits: $P=1-(1-p)^7-7p(1-p)^6$.
+
+*Solve.* For small $p$ the leading term is $\binom72p^2=21p^2=2.1\times10^{-5}$. Unprotected: $1-(1-p)^4\approx4p=4\times10^{-3}$.
+
+*Check.* The code is about 190 times better, for 75% more bits. But in fairness: if the transmitter has a fixed power and must send $\frac74$ as many bits in the same time, each bit gets only $\frac47$ of the energy, and $p$ rises. At a low SNR the code can even be a loss. Such trade-offs are exactly what simulations are for.
+
+## What happens with two errors?
+
+The syndrome is then not 0, but it points to a third position, which the decoder "corrects" wrongly. Now there are three errors. An extra parity bit over all 7 (then $d_{min}=4$) detects double errors.
+
+## Common mistakes and how to spot them
+
+- **`mod` forgotten.** Values like 2 or 3 appear in the code word.
+- **`r'` forgotten.** $H$ is 3×7 and needs a 7×1 column.
+- **"Detects 2 and corrects 1 at the same time"** with $d_{min}=3$: it is one or the other.
+- **Testing with one word.** Here a full test costs milliseconds.
+
+## Recap
+
+Work modulo 2. Parity detects one error. Repetition: $3p^2-2p^3$. Correct $\lfloor\frac{d_{min}-1}2\rfloor$, detect $d_{min}-1$. Hamming (7,4): the syndrome is the position of the error. Redundancy costs rate and energy.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: error-control-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: ec-parity
+type: numeric
+prompt: What is the even-parity bit for the data 1101 0111?
+answer: 0
+tolerance:
+  absolute: 0
+hint: Count the ones.
+explanation: 'There are 6 ones, already an even number, so the parity bit is 0.'
+```
+
+```mcf-question
+id: ec-distance
+type: numeric
+prompt: What is the Hamming distance between 10110010 and 11100110?
+answer: 3
+tolerance:
+  absolute: 0
+hint: Compare position by position.
+explanation: 'They differ in positions 2, 4 and 6: 3 positions.'
+```
+
+```mcf-question
+id: ec-encode
+type: short_answer
+prompt: 'Encode the data bits 0101 with the Hamming (7,4) code of the notes (data at positions 3, 5, 6, 7). Write the 7 bits without spaces.'
+answer: '0100101'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Fill in the data: _ _ 0 _ 1 0 1. Then parity bits 1, 2, 4.'
+explanation: '$c_3=0,c_5=1,c_6=0,c_7=1$. $c_1=0+1+1=0$, $c_2=0+0+1=1$, $c_4=1+0+1=0$ (modulo 2). The word is 0 1 0 0 1 0 1.'
+```
+
+```mcf-question
+id: ec-syndrome
+type: numeric
+prompt: 'The word 1 1 1 0 1 1 0 is received (Hamming (7,4) as in the notes). At which position is the error?'
+answer: 3
+tolerance:
+  absolute: 0
+hint: 'Do the three checks: positions 1,3,5,7; 2,3,6,7; 4,5,6,7.'
+explanation: 'Check 1: $1+1+1+0=3$, odd: fails. Check 2: $1+1+1+0=3$, odd: fails. Check 4: $0+1+1+0=2$, even: passes. The sum is $1+2=3$: position 3.'
+```
+
+```mcf-question
+id: ec-repeat
+type: numeric
+prompt: 'A channel has $p=0.05$. What is the error probability per data bit with threefold repetition and majority decision? Give 3 significant figures.'
+answer: 0.00725
+tolerance:
+  relative: 0.005
+hint: '$3p^2-2p^3$.'
+explanation: '$3\cdot0.0025-2\cdot0.000125=0.0075-0.00025=0.00725$.'
+```
+
+```mcf-question
+id: ec-dmin
+type: multiple_choice
+prompt: 'A code has $d_{min}=5$. How many errors per word can it correct for certain?'
+options:
+- id: a
+  text: '5'
+  feedback: Five errors can turn one code word into another.
+- id: b
+  text: '1'
+  feedback: 'That is for $d_{min}=3$ or 4.'
+- id: c
+  text: '4'
+  feedback: 'It can *detect* 4.'
+- id: d
+  text: '2'
+  feedback: 'Correct: $\lfloor4/2\rfloor$.'
+answer: d
+hint: '$\lfloor(d_{min}-1)/2\rfloor$.'
+explanation: 'With 2 errors the received word is at distance 2 from the right word and at least 3 from every other, so the nearest one is right.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: error-control-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: ec-rate
+type: numeric
+prompt: A code turns 11 data bits into 15 transmitted bits. How many bits must be sent for 1100 data bits?
+answer: 1500
+tolerance:
+  absolute: 0
+hint: 'Divide by the code rate $\frac{11}{15}$.'
+explanation: '$1100\cdot\frac{15}{11}=1500$.'
+```
+
+```mcf-question
+id: ec-hamming-prob
+type: numeric
+prompt: 'With $p=0.01$, what is the probability that a 7-bit Hamming word has two or more errors? Give 3 significant figures.'
+answer: 0.00203
+tolerance:
+  relative: 0.01
+hint: '$1-(1-p)^7-7p(1-p)^6$.'
+explanation: '$1-0.932065-0.065904=0.00203$. The approximation $21p^2=0.0021$ is close.'
+```
+
+```mcf-question
+id: ec-double
+type: multiple_choice
+prompt: 'Two bits of a Hamming (7,4) word are wrong. What does the decoder of the notes do?'
+options:
+- id: a
+  text: It corrects both
+  feedback: '$d_{min}=3$ allows only one.'
+- id: b
+  text: 'It "corrects" a third, correct bit and returns a wrong word without noticing'
+  feedback: Correct.
+- id: c
+  text: The syndrome is 0
+  feedback: 'The syndrome is the exclusive-or of two different positions, never 0.'
+- id: d
+  text: It reports two errors
+  feedback: The syndrome gives only a single position.
+answer: b
+hint: What is the syndrome if positions 3 and 5 are wrong?
+explanation: '3 is 011 and 5 is 101; modulo 2 they add to 110 = 6. The decoder flips position 6, and now three bits are wrong.'
+```
+
+```mcf-question
+id: ec-decode-order
+type: ordering
+prompt: 'Order the steps of decoding a received Hamming (7,4) word.'
+items:
+- id: a
+  text: 'If the position isn''t 0, flip that bit'
+- id: b
+  text: Compute the three parity checks modulo 2
+- id: c
+  text: Combine them into the error position (syndrome)
+- id: d
+  text: 'Take the bits at positions 3, 5, 6 and 7'
+answer: [b, c, a, d]
+scoring: partial
+hint: 'Correct first, then extract the data.'
+explanation: 'If you extracted the data first, an error in a data position would be copied into the result.'
+```
+
+:::mcf-end

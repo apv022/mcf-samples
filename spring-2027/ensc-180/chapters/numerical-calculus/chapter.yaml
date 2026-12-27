@@ -1,0 +1,11 @@
+id: numerical-calculus
+title: Numerical calculus
+description: 'Derivatives, integrals, roots and ordinary differential equations by computer.'
+lessons:
+- lessons/01-differentiation.mcf
+- lessons/02-integration.mcf
+- lessons/03-roots.mcf
+- lessons/04-euler.mcf
+- lessons/05-ode45.mcf
+- lessons/09-review.mcf
+- lessons/10-assignment.mcf

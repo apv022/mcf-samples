@@ -1,0 +1,183 @@
+---
+id: refresher
+title: "Prerequisite refresher"
+description: "The derivatives, algebra, trigonometry, limits and modelling habits that the rest of the course uses."
+estimated_duration: PT75M
+completion:
+  all:
+    - activity: refresher-notes
+      requirement: viewed
+    - activity: refresher-practice
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: refresher-notes
+title: "Five things to have at your fingertips"
+:::
+
+## 1. Derivatives you should know in both directions
+
+You'll read this table from right to left for the next three months.
+
+| $f(x)$ | $f'(x)$ | $f(x)$ | $f'(x)$ |
+|---|---|---|---|
+| $x^n$ | $nx^{n-1}$ | $\tan x$ | $\sec^2x$ |
+| $e^x$ | $e^x$ | $\sec x$ | $\sec x\tan x$ |
+| $a^x$ | $a^x\ln a$ | $\arcsin x$ | $\frac{1}{\sqrt{1-x^2}}$ |
+| $\ln\lvert x\rvert$ | $\frac1x$ | $\arctan x$ | $\frac1{1+x^2}$ |
+| $\sin x$ | $\cos x$ | $\cos x$ | $-\sin x$ |
+
+The rules that combine them:
+
+$$(fg)'=f'g+fg',\qquad \left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\qquad \frac{d}{dx}f(g(x))=f'(g(x))\,g'(x).$$
+
+**Linear approximation.** Near $x=a$, $f(x)\approx f(a)+f'(a)(x-a)$. For a tiny change $dx$ the output changes by about $f'(x)\,dx$.
+
+**Largest value on a closed interval.** Compare $f$ at the endpoints and at the points where $f'=0$ or $f'$ doesn't exist. If $f$ is increasing on the interval, the maximum is at the right end and no more work is needed.
+
+*Example.* Differentiate $y=x\arctan x-\frac12\ln(1+x^2)$.
+
+$$y'=\arctan x+\frac{x}{1+x^2}-\frac12\cdot\frac{2x}{1+x^2}=\arctan x.$$
+
+So $x\arctan x-\frac12\ln(1+x^2)$ is a function whose derivative is $\arctan x$. Later you'll find it from scratch. For now, notice that you can check *any* claimed antiderivative by differentiating it.
+
+## 2. Algebra that decides whether an integral works
+
+- **Splitting fractions.** $\frac{A+B}{C}=\frac AC+\frac BC$ is true. $\frac{A}{B+C}=\frac AB+\frac AC$ is false.
+- **Powers.** $\sqrt[3]{x^2}=x^{2/3}$, $\frac{1}{x^3}=x^{-3}$, $e^{a+b}=e^ae^b$, $(e^a)^b=e^{ab}$.
+- **Logs.** $\ln(ab)=\ln a+\ln b$, $\ln\frac ab=\ln a-\ln b$, $\ln a^p=p\ln a$. There is no rule for $\ln(a+b)$.
+- **Completing the square.** $x^2+bx+c=\left(x+\frac b2\right)^2+c-\frac{b^2}{4}$.
+- **Long division.** When the degree on top is at least the degree on the bottom, divide first. For example, $\frac{x^2}{x+1}=x-1+\frac{1}{x+1}$.
+
+*Example.* Complete the square in $2x^2+12x+10$. Take out the leading coefficient first: $2(x^2+6x+5)=2\left[(x+3)^2-4\right]=2(x+3)^2-8$. Check at $x=0$: $2\cdot9-8=10$.
+
+## 3. Trigonometry
+
+| $\theta$ | $0$ | $\frac\pi6$ | $\frac\pi4$ | $\frac\pi3$ | $\frac\pi2$ |
+|---|---|---|---|---|---|
+| $\sin\theta$ | $0$ | $\frac12$ | $\frac{\sqrt2}2$ | $\frac{\sqrt3}2$ | $1$ |
+| $\cos\theta$ | $1$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | $0$ |
+
+$$\sin^2\theta+\cos^2\theta=1,\qquad 1+\tan^2\theta=\sec^2\theta,$$
+$$\sin2\theta=2\sin\theta\cos\theta,\qquad \cos2\theta=2\cos^2\theta-1=1-2\sin^2\theta.$$
+
+The last pair rearranges to $\sin^2\theta=\frac{1-\cos2\theta}2$ and $\cos^2\theta=\frac{1+\cos2\theta}2$.
+
+**One ratio gives the others.** If $\tan\theta=\frac x5$, draw a right triangle with opposite side $x$ and adjacent side 5. The hypotenuse is $\sqrt{x^2+25}$, so $\sin\theta=\frac{x}{\sqrt{x^2+25}}$.
+
+## 4. Limits at infinity and growth rates
+
+For large $x$:
+$$\ln x\ \ll\ x^{p}\ (p>0)\ \ll\ a^x\ (a>1).$$
+The symbol $\ll$ means that the ratio of the left side to the right side tends to 0. For a ratio of polynomials, compare the highest powers.
+
+**L'Hôpital's rule.** If $\frac{f}{g}$ has the form $\frac00$ or $\frac\infty\infty$, then $\lim\frac fg=\lim\frac{f'}{g'}$ whenever the second limit exists. Differentiate the top and bottom separately, and check the form every time you use it.
+
+*Example.* $\displaystyle\lim_{x\to\infty}x\left(e^{2/x}-1\right)$ has the form $\infty\cdot0$. Rewrite it as $\frac{e^{2/x}-1}{1/x}$, which has the form $\frac00$. L'Hôpital gives $\frac{-\frac{2}{x^2}e^{2/x}}{-\frac1{x^2}}=2e^{2/x}\to2$.
+
+A limit you will meet repeatedly is $\displaystyle\lim_{n\to\infty}\left(1+\frac an\right)^n=e^a$. Take logarithms to see why: $n\ln\left(1+\frac an\right)\to a$.
+
+## 5. Modelling habits
+
+Application questions are mostly translation. Use this routine:
+
+1. **Draw and label.** Choose an axis and mark where zero is and which way is positive.
+2. **Name the quantities with units.** "Let $V(t)$ be the volume in litres after $t$ minutes."
+3. **Write what is known as equations**, including geometry such as similar triangles.
+4. **Reduce to one variable.**
+5. **Check the units and one extreme case** before you calculate.
+
+*Example.* A cone stands point down, 6 m tall with top radius 2 m, and fills at $0.5\ \text{m}^3/\text{min}$. How fast does the depth rise when $h=3$ m?
+
+*Setup.* Let $h$ be the depth and $r$ the radius of the surface, both in metres. Similar triangles give $r=\frac h3$. So $V=\frac13\pi r^2h=\frac{\pi}{27}h^3$, one variable only.
+
+*Solve.* $\frac{dV}{dt}=\frac{\pi}{9}h^2\frac{dh}{dt}$. At $h=3$, $0.5=\pi\frac{dh}{dt}$, so $\frac{dh}{dt}=\frac{1}{2\pi}\approx0.159$ m/min.
+
+*Check.* Units: $\frac{\text{m}^3/\text{min}}{\text{m}^2}=\text{m/min}$. Size: the surface has area $\pi r^2=\pi\ \text{m}^2$ at that moment, and $0.5$ m³ spread over $3.14$ m² is $0.159$ m. That last remark, "a thin layer has volume area times thickness", is the slicing idea you'll use for every volume in this course.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: refresher-practice
+title: "Warm up"
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: 'Differentiate $y=\ln(\cos x)$ on $\left(-\frac\pi2,\frac\pi2\right)$.'
+options:
+  - {id: a, text: '$\dfrac{1}{\cos x}$', feedback: 'The factor $(\cos x)''=-\sin x$ is missing.'}
+  - {id: b, text: '$\tan x$', feedback: 'Check the sign of the derivative of $\cos x$.'}
+  - {id: c, text: '$-\tan x$', feedback: 'Correct.'}
+  - {id: d, text: '$-\dfrac{1}{\sin x}$', feedback: 'The logarithm of a function has derivative $u''/u$ with $u=\cos x$. The $\cos x$ stays in the denominator.'}
+answer: c
+hint: 'Use $\frac{d}{dx}\ln u=\frac{u''}{u}$.'
+explanation: '$y''=\frac{-\sin x}{\cos x}=-\tan x$. Read backwards, this says $-\ln(\cos x)$ has derivative $\tan x$.'
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Evaluate $\displaystyle\lim_{n\to\infty}\left(1+\frac{3}{n}\right)^{2n}$ to the nearest whole number.'
+answer: 403
+tolerance: {absolute: 1}
+hint: 'Write it as $\left[\left(1+\frac3n\right)^n\right]^2$.'
+explanation: 'The bracket $\left(1+\frac3n\right)^n\to e^3$, so the limit is $\left(e^3\right)^2=e^6\approx403.4$.'
+```
+
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: 'Long division gives $\dfrac{x^3+2x}{x^2+1}=$'
+options:
+  - {id: a, text: '$x+\dfrac{x}{x^2+1}$', feedback: 'Correct.'}
+  - {id: b, text: '$x+2x$', feedback: 'You cancelled terms across a sum. Only common factors cancel.'}
+  - {id: c, text: '$x+\dfrac{2x}{x^2+1}$', feedback: 'Subtracting $x(x^2+1)=x^3+x$ from $x^3+2x$ leaves $x$, not $2x$.'}
+  - {id: d, text: '$x+\dfrac{1}{x^2+1}$', feedback: 'The remainder is $x$, not $1$.'}
+answer: a
+hint: 'How many times does $x^2$ go into $x^3$? Multiply back and subtract.'
+explanation: '$x^3+2x=x(x^2+1)+x$. Divide by $x^2+1$ to get $x+\frac{x}{x^2+1}$. Check at $x=1$: the left side is $\frac32$ and the right side is $1+\frac12$.'
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: 'If $\tan\theta=\frac{x}{4}$ and $x=3$, with $\theta$ acute, find $\sin\theta$.'
+answer: 0.6
+tolerance: {absolute: 0.002}
+hint: 'The hypotenuse is $\sqrt{x^2+16}$.'
+explanation: '$\sin\theta=\frac{x}{\sqrt{x^2+16}}=\frac{3}{5}=0.6$.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'A spherical balloon is inflated at 200 cm³/s. How fast is its radius growing, in cm/s, when the radius is 10 cm? Give 3 decimal places.'
+answer: 0.159
+unit: cm/s
+tolerance: {absolute: 0.001}
+hint: 'Differentiate $V=\frac43\pi r^3$ with respect to time.'
+explanation: '$\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$, so $\frac{dr}{dt}=\frac{200}{4\pi(100)}=\frac1{2\pi}\approx0.159$ cm/s. In words: the added volume is a thin shell of area $4\pi r^2$ and thickness $dr$.'
+```
+
+```mcf-question
+id: r6
+type: multiple_select
+prompt: 'Which of these identities are true for all $x>0$?'
+options:
+  - {id: a, text: '$\ln(5x)=\ln5+\ln x$'}
+  - {id: b, text: '$\sqrt{x^2+9}=x+3$'}
+  - {id: c, text: '$e^{2\ln x}=x^2$'}
+  - {id: d, text: '$\dfrac{1}{x+2}=\dfrac1x+\dfrac12$'}
+  - {id: e, text: '$\cos^2x=\dfrac{1+\cos2x}{2}$'}
+answer: [a, c, e]
+scoring: partial
+hint: 'Test each one at $x=1$ or $x=4$.'
+explanation: 'At $x=4$, $\sqrt{16+9}=5\ne7$ and $\frac16\ne\frac34$, so (b) and (d) fail. (a) is the product law, (c) is $e^{\ln x^2}$, and (e) is the double-angle identity.'
+```
+
+:::mcf-end

@@ -1,0 +1,296 @@
+---
+id: judgement-review
+title: 'Chapter review: bias, decisions and values'
+description: 'Fourteen mixed problems on cognitive biases, calibration, expected value and moral reasoning.'
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: practice
+id: judgement-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  After a friend's phone battery catches fire, Ines sells her phone of the same model. The maker's records show 3 fires in 4 million phones. Which bias does her worry best illustrate?
+options:
+  - id: a
+    text: 'Hindsight bias'
+    feedback: 'She isn''t claiming that it was predictable.'
+  - id: b
+    text: 'Availability'
+    feedback: 'Right: one vivid case outweighs the rate.'
+  - id: c
+    text: 'Overconfidence in her own plans'
+    feedback: 'No plan is involved.'
+  - id: d
+    text: 'Anchoring'
+    feedback: 'No starting number is involved.'
+answer: b
+hint: 'What makes the risk feel large?'
+explanation: |-
+  The case is vivid and close to home, so it feels common. The rate, 3 in 4 million, is tiny. If the maker's records are unreliable, that would be a reason to raise the figure. The friend's fire alone hardly moves it.
+```
+
+```mcf-question
+id: r2
+type: numeric
+prompt: 'Of the 60 predictions that Kai made with "75% confidence", 36 came true. By how many percentage points was Kai overconfident?'
+answer: 15
+unit: 'percentage points'
+tolerance:
+  absolute: 0.01
+hint: 'What share came true?'
+explanation: '$36/60 = 60\%$, and $75-60 = 15$ points.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: |-
+  A farmer can plant corn (profit \$40 000 with good rain, \$5000 without) or sorghum (profit \$24 000 with good rain, \$18 000 without). The chance of good rain is 0.5. What is the difference in expected profit, corn minus sorghum, in dollars?
+answer: 1500
+unit: 'dollars'
+tolerance:
+  absolute: 0.5
+hint: 'Average each pair.'
+explanation: |-
+  Corn: $0.5\times40\,000+0.5\times5000 = 22\,500$. Sorghum: $0.5\times24\,000+0.5\times18\,000 = 21\,000$. The difference is \$1500 in favour of corn. If one bad year would lose the farm, sorghum's better worst case may matter more.
+```
+
+```mcf-question
+id: r4
+type: numeric
+prompt: |-
+  For the same farmer (corn \$40 000 or \$5000; sorghum \$24 000 or \$18 000), at what probability of good rain do the two have the same expected profit? Give two decimal places.
+answer: 0.45
+tolerance:
+  absolute: 0.006
+hint: 'How much does corn gain in good rain? How much does it lose without?'
+explanation: |-
+  In good rain corn is ahead by 16 000. Without, it's behind by 13 000. Break-even: $16\,000p = 13\,000(1-p)$, so $p = 13/29\approx 0.448$. The forecast of 0.5 is close to this, so a better forecast would be valuable.
+```
+
+```mcf-question
+id: r5
+type: matching
+prompt: 'Name what is going on in each.'
+premises:
+  - id: p1
+    text: '"I''m staying in this queue because I''ve already been in it for an hour." (The other one is plainly faster.)'
+  - id: p2
+    text: '"It turned out well, so it was a wise bet."'
+  - id: p3
+    text: '"I looked for articles showing that I was right, and I found lots."'
+  - id: p4
+    text: '"The seller asked for \$900, so I felt clever paying \$700." (Others go for \$500.)'
+responses:
+  - id: r1
+    text: 'Anchoring'
+  - id: r2
+    text: 'Outcome bias'
+  - id: r3
+    text: 'Sunk cost'
+  - id: r4
+    text: 'Confirmation bias'
+answer:
+  p1: r3
+  p2: r2
+  p3: r4
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'Past spending, judging by result, one-sided search, first number.'
+explanation: |-
+  The hour is gone whichever queue you're in. A bet is wise or not when it's made. Searching only for support will always find some. The asking price set the scale, and the market price was the one to use.
+```
+
+```mcf-question
+id: r6
+type: multiple_choice
+prompt: '"The museum is a waste of money. Hardly anyone goes." Which unstated evaluative premise does this need?'
+options:
+  - id: a
+    text: 'The museum should be bigger.'
+    feedback: 'It doesn''t support the conclusion.'
+  - id: b
+    text: 'The museum had 4000 visitors last year.'
+    feedback: 'A factual premise that would support "hardly anyone goes".'
+  - id: c
+    text: 'Nobody likes museums.'
+    feedback: 'A factual claim, and stronger than needed.'
+  - id: d
+    text: 'Money spent on something that few people use is wasted.'
+    feedback: 'Right.'
+answer: d
+hint: 'What links "few go" to "waste"?'
+explanation: |-
+  "Waste" is an evaluative word. The needed principle ties value to the number of users. It can be tested: is a rarely used fire extinguisher a waste, or a wheelchair ramp? A defender of the museum could say that its value isn't measured by visits alone.
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: |-
+  A study finds that a policy which Sam dislikes works well. Sam says, "The researchers must have made a mistake somewhere," but doesn't look for one. What would be the best next step for Sam?
+options:
+  - id: a
+    text: 'Look for a study with the opposite result and stop there.'
+    feedback: 'One-sided search.'
+  - id: b
+    text: 'Point out that the researchers support the policy.'
+    feedback: 'It attacks the people and not the methods.'
+  - id: c
+    text: 'Accept the policy completely.'
+    feedback: 'One study should move Sam, by as much as it''s worth.'
+  - id: d
+    text: 'Ask whether the methods would have satisfied Sam had the result been the opposite, and then read them.'
+    feedback: 'Right: the same-standard check.'
+answer: d
+hint: 'Which step applies one standard to both sides?'
+explanation: |-
+  Sam's reply is motivated reasoning: a conclusion looking for a reason. Applying the same standard protects against it, and leaves room for finding a real mistake.
+```
+
+```mcf-question
+id: r8
+type: multiple_select
+prompt: 'For which of these choices is comparing expected **money** a poor guide? Choose all that apply.'
+options:
+  - id: a
+    text: 'Choosing between two treatments with different effects on your sight'
+  - id: b
+    text: 'Betting \$1 many times over on slightly favourable odds'
+  - id: c
+    text: 'A large insurer pricing 100 000 similar small policies'
+  - id: d
+    text: 'Staking your whole savings on a bet with a small positive EV'
+answer: [a, d]
+scoring: partial
+hint: 'When are money and value out of step?'
+explanation: |-
+  Losing all your savings hurts far more than doubling them helps, and sight isn't money. For a firm with many small, similar risks, or for tiny repeated bets, the average is close to what actually happens and each amount is small, so EV in money is a good guide.
+```
+
+```mcf-question
+id: r9
+type: true_false
+prompt: 'True or false: from "People do in fact care most about their own families" it follows that people *ought* to care most about their own families.'
+answer: false
+hint: 'Is there an "ought" in the premise?'
+explanation: |-
+  False. The premise describes. The conclusion prescribes. To connect them you'd need a premise such as "whatever people in fact do most is what they ought to do", and this has plain counterexamples. The conclusion may have other, better support.
+```
+
+```mcf-question
+id: r10
+type: multiple_choice
+prompt: |-
+  The principle "Never treat people differently" is challenged by the case of giving a front seat to someone on crutches. Which refinement handles the case best?
+options:
+  - id: a
+    text: '"Never treat people differently, except on buses."'
+    feedback: 'Ad hoc: it fits the one case and explains nothing.'
+  - id: b
+    text: '"Don''t treat people differently without a relevant difference between them."'
+    feedback: 'Right: like cases alike.'
+  - id: c
+    text: '"Treat people however you like."'
+    feedback: 'It gives up the principle altogether.'
+  - id: d
+    text: '"Always treat people differently."'
+    feedback: 'It overshoots.'
+answer: b
+hint: 'Why is it all right to give up the front seat?'
+explanation: |-
+  The crutches make a difference that is relevant to needing a seat. A good refinement states the *reason* for the exception, so that it covers new cases, such as someone carrying a baby.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: |-
+  A committee interviews candidates, and each member says aloud what they thought, beginning with the chair. Later they find that they nearly always agree with the chair. Which change deals with this most directly?
+options:
+  - id: a
+    text: 'The chair speaks more quietly.'
+    feedback: 'The problem is the order, not the volume.'
+  - id: b
+    text: 'More members are added.'
+    feedback: 'More people to follow the chair.'
+  - id: c
+    text: 'The committee holds longer discussions.'
+    feedback: 'The chair still speaks first.'
+  - id: d
+    text: 'Everyone writes down scores before anyone speaks.'
+    feedback: 'Right: it makes the opinions independent.'
+answer: d
+hint: 'Which procedure keeps the first opinion from pulling the others?'
+explanation: |-
+  The first opinion works like an anchor, with rank adding to it. If scores are written first, agreement means something, because each could have come out differently.
+```
+
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: '"The experts put the risk of flooding at 1% a year. So the city is wrong to spend money on a dike." What is missing?'
+options:
+  - id: a
+    text: 'Nothing, since 1% is a small number'
+    feedback: '1% a year is about 26% over 30 years.'
+  - id: b
+    text: 'The names of the experts'
+    feedback: 'Useful, but not the main gap.'
+  - id: c
+    text: 'How bad a flood would be, what the dike costs, and how that compares with other uses of the money'
+    feedback: 'Right.'
+  - id: d
+    text: 'A better estimate of the risk; nothing else'
+    feedback: 'Even with an exact risk, the values are still missing.'
+answer: c
+hint: 'A probability alone never tells you what to do.'
+explanation: |-
+  The expected loss is the probability multiplied by the size of the harm, year after year: $1-0.99^{30}\approx 0.26$ over thirty years. If a flood would cost billions, a 1% risk can justify a good deal of spending. And how to weigh lives, homes and taxes is an evaluative question.
+```
+
+```mcf-question
+id: r13
+type: numeric
+prompt: |-
+  You can take a job offer now, worth 60 units to you, or decline and wait for another, which has a 50% chance of coming and is worth 100. If it doesn't come, you'll have something worth 30. What is the expected value of waiting?
+answer: 65
+unit: 'units'
+tolerance:
+  absolute: 0.01
+hint: 'Weigh 100 and 30.'
+explanation: |-
+  $0.5\times100+0.5\times30 = 65$, a bit above 60. The "units" here already stand for how much each outcome is worth to you, so a dislike of small risks has been counted. The estimates are rough, so 65 against 60 is close to a tie.
+```
+
+```mcf-question
+id: r14
+type: ordering
+prompt: 'Put the steps for making a decision under uncertainty into order.'
+items:
+  - id: a
+    text: 'List the states of the world that would make a difference.'
+  - id: b
+    text: 'Drop dominated options and compare the expected values of the rest.'
+  - id: c
+    text: 'Estimate how probable each state is and how much each outcome matters.'
+  - id: d
+    text: 'Vary the doubtful estimates to see whether the ranking changes.'
+  - id: e
+    text: 'List the options, including waiting and finding out more.'
+answer: [e, a, c, b, d]
+scoring: partial
+hint: 'You can''t assign probabilities to states before you''ve listed them.'
+explanation: |-
+  Options and states set up the table, and numbers fill it in. The comparison comes next, and the sensitivity check comes last because it tells you how much trust to put in the comparison.
+```
+
+:::mcf-end

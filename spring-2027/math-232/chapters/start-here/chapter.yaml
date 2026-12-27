@@ -1,0 +1,6 @@
+id: start-here
+title: "Start here"
+description: "What the course covers, how to work through it, and a check of the algebra it relies on."
+lessons:
+  - lessons/01-welcome.mcf
+  - lessons/02-diagnostic.mcf

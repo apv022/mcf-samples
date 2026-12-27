@@ -1,0 +1,162 @@
+---
+id: scope-and-plan
+title: "What this course covers and how to use it"
+estimated_duration: PT25M
+learning_outcomes:
+  - id: scope
+    statement: "Name the topics CHEM 121 covers and tell confirmed scope from inferred detail."
+---
+
+:::mcf-activity
+type: notes
+id: scope-and-plan-notes
+title: "What this course covers and how we know"
+:::
+
+# What this course covers and how we know
+
+CHEM 121 is the lecture-and-laboratory course that opens first-year chemistry at SFU. These pages are independent study material. They were written to match the public course description, but nobody at SFU made, checked or approved them. Where your instructor's notes, lab manual or exam instructions differ from anything here, theirs win.
+
+## Confirmed by the SFU calendar
+
+The Spring 2027 calendar entry says that CHEM 121 is 4 units, is designated Quantitative and Breadth-Science, combines lecture with laboratory work, and develops problem solving through these areas:
+
+- periodic trends
+- electronic structure of atoms and molecules
+- chemical bonding
+- stoichiometry
+- reaction energetics
+- properties of gases, liquids and solids
+
+The prerequisite is Chemistry 12 with at least a B, or CHEM 111, or CHEM 110 with CHEM 115 (each with at least C−). The calendar entry for CHEM 122 lists equilibria, acid-base principles, solubility, thermodynamics, kinetics and electrochemistry. So those topics are **not** taught here. You will meet acids, precipitates and oxidation-reduction in this course only as kinds of reaction to write and count, never as equilibrium or cell problems.
+
+## Inferred, and why
+
+| Detail in these pages | Where it comes from |
+|---|---|
+| Order of topics (stoichiometry, gases, energetics, atoms, bonding, condensed phases) | Archived SFU outlines for CHEM 121 from 2009 and 2010 use this order. Your section may use another. |
+| VSEPR, hybridization, molecular orbitals, unit cells, phase diagrams | Normal content of "chemical bonding" and "liquids and solids" in first-year courses, and of the chapters named in those archived outlines |
+| Solution concentration and colligative properties | Listed in the 2009 and 2010 outlines (a lecture topic and a lab), not named in the 2027 calendar text |
+| Laboratory techniques | The same archived outlines list labs on reactions, molar mass of a gas, synthesis and analysis of a salt, spectrophotometric analysis of nickel(II), and colligative properties. The labs in your term may be different. |
+
+Grade weights, dates, lab rules and permitted calculators are not stated here because the public description does not fix them. Get them from the course outline and the lab manual for your section.
+
+## A route through the material
+
+Each lesson has the same three parts: notes with worked problems, a practice set with hints and full solutions, and a short check. Work the examples with the page covered: read the question, write your own attempt, then compare.
+
+Laboratory sessions start early in a term, so read **Laboratory I** first, before or alongside *Stoichiometry*. After that the chapters build in order. Two shortcuts are safe if you are pressed for time:
+
+- *Electronic structure* to *Orbital theories of bonding* form one block. They need only the unit skills from *Start here*.
+- *Laboratory II* uses synthetic data, so you can do each investigation as soon as you have finished the chapter it names.
+
+If a check score is under 70%, the fastest repair is to redo the questions you missed from a blank page a day later, before rereading the notes.
+
+## How numerical answers are marked
+
+- Give the number in the unit shown in the question. If a prompt says "in kJ/mol", type only the number.
+- Carry at least one extra digit through the working and round once, at the end. The accepted range allows for normal rounding but not for a wrong method.
+- Data such as molar masses, enthalpies of formation and bond energies come from the tables in the *Reference* chapter unless the question gives its own. Another textbook may differ in the last digit.
+- We use a **standard pressure of 1 bar** for thermochemical data, and state the pressure whenever a gas volume matters, because older books define STP with 1 atm.
+
+## What you should have beside you
+
+A scientific calculator that you can use without thinking (powers of ten, $\ln$, $\log_{10}$, $e^x$), paper with room for diagrams, and the periodic table and data tables from the *Reference* chapter. A spreadsheet is useful for the two laboratory chapters.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: scope-and-plan-practice
+title: "Quick orientation"
+evaluation: automatic
+:::
+
+```mcf-question
+id: scope-topics
+type: multiple_select
+prompt: |-
+  Which topics are part of CHEM 121 according to the calendar description quoted in the notes?
+options:
+  - id: a
+    text: |-
+      Properties of liquids and solids
+    feedback: |-
+      Yes.
+  - id: b
+    text: |-
+      Reaction energetics
+    feedback: |-
+      Yes: enthalpy, calorimetry and Hess's law belong here.
+  - id: c
+    text: |-
+      Periodic trends
+    feedback: |-
+      Yes.
+  - id: d
+    text: |-
+      Electrochemical cells
+    feedback: |-
+      Electrochemistry belongs to CHEM 122.
+  - id: e
+    text: |-
+      Rates of reaction
+    feedback: |-
+      Kinetics belongs to CHEM 122.
+  - id: f
+    text: |-
+      Equilibrium constants
+    feedback: |-
+      This belongs to CHEM 122.
+answer: [a, b, c]
+scoring: partial
+hint: |-
+  Compare the six confirmed areas with the list for CHEM 122.
+explanation: |-
+  The calendar lists periodic trends, electronic structure, bonding, stoichiometry, reaction energetics and the properties of gases, liquids and solids. Equilibrium, kinetics and electrochemistry appear in the CHEM 122 entry.
+```
+
+```mcf-question
+id: authority
+type: multiple_choice
+prompt: |-
+  These pages say one thing about a waste-disposal rule and your lab manual says another. What do you follow?
+options:
+  - id: a
+    text: |-
+      Whichever takes less time
+    feedback: |-
+      Convenience is how accidents start.
+  - id: b
+    text: |-
+      The lab manual and the teaching staff in the room
+    feedback: |-
+      Right. They know the actual chemicals, building and rules.
+  - id: c
+    text: |-
+      These pages, because they are more general
+    feedback: |-
+      General advice never overrides site rules.
+answer: b
+hint: |-
+  Who is responsible for the laboratory you are standing in?
+explanation: |-
+  Site rules are written for the actual substances, quantities and waste streams. General study material can explain the reasons behind them but cannot replace them.
+```
+
+```mcf-question
+id: rounding
+type: numeric
+prompt: |-
+  To see how number entry works: how many moles of NaCl are in 14.56 g? Use $M = 58.44$ g/mol, answer in mol to three significant figures.
+answer: 0.249
+unit: "mol"
+tolerance:
+  relative: 0.005
+hint: |-
+  Divide the mass by the molar mass.
+explanation: |-
+  $n = m/M = 14.56\ \text{g}/58.44\ \text{g mol}^{-1} = 0.2491$ mol, entered as 0.249. An answer of 0.25 would be rejected because it has been rounded too far.
+```
+
+:::mcf-end

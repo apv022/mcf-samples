@@ -1,0 +1,188 @@
+---
+id: induction-review
+title: 'Chapter review: induction and time-varying circuits'
+description: 'Mixed exam-style problems on Faraday''s law, motional emf, generators, inductors, RL, LC and AC circuits.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: practice
+id: induction-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'A square coil with 80 turns and side 5.00 cm is perpendicular to a field that drops from 0.900 T to 0.100 T in 0.400 s. What is the size of the emf, in V?'
+answer: 0.400
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: '$N A\Delta B/\Delta t$.'
+explanation: '$\lvert\varepsilon\rvert=(80)(2.50\times10^{-3})(0.800)/0.400=0.400$ V.'
+```
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'A long wire in the page carries current **upward**, and it is increasing. A loop lies to the **right** of the wire. The induced current in the loop is'
+options:
+  - id: a
+    text: 'counter-clockwise.'
+    feedback: 'Correct: the field at the loop is into the page and growing.'
+  - id: b
+    text: 'clockwise.'
+    feedback: 'This would strengthen the growing field into the page.'
+  - id: c
+    text: 'upward, like the wire''s current, on all sides.'
+    feedback: 'A current in a loop goes around.'
+  - id: d
+    text: 'zero, since the loop isn''t moving.'
+    feedback: 'The field changes in time.'
+answer: a
+hint: 'Which way does the wire''s field go at the loop?'
+explanation: 'To the right of an upward current, $\vec B$ is into the page. It grows, so the induced field is out of the page: counter-clockwise.'
+```
+```mcf-question
+id: r3
+type: numeric
+prompt: 'A 0.300 m rod slides at 6.00 m/s on rails in a 0.500 T field. The total resistance is $0.150\ \Omega$. What force is needed to keep it moving, in N?'
+answer: 0.900
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: '$F=B^2\ell^2v/R$.'
+explanation: '$F=(0.0225)(6.00)/0.150=0.900$ N.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'A 200-turn generator coil of area $0.0800\ \mathrm{m^2}$ rotating at $50.0$ rev/s must give a peak of 170 V. What field does it need, in T?'
+answer: 0.0338
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$\varepsilon_0=NBA\omega$.'
+explanation: '$\omega=314.2$ rad/s. $B=\dfrac{170}{(200)(0.0800)(314.2)}=0.0338$ T.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'A solenoid of inductance 12.0 mH carries 0.632 A. What energy does it store, in mJ?'
+answer: 2.40
+unit: 'mJ'
+tolerance:
+  relative: 0.015
+hint: '$\frac12LI^2$.'
+explanation: '$U=\frac12(12.0\ \mathrm{mH})(0.632)^2=2.40$ mJ.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'In an RL circuit with $L=0.400$ H and $R=20.0\ \Omega$, how long after closing the switch does the current reach half its final value, in s?'
+answer: 0.0139
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: '$t=\tau\ln2$.'
+explanation: '$\tau=0.400/20.0=0.0200$ s. $t=0.0200(0.6931)=0.0139$ s.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'A 24.0 V ideal battery is in series with $R_1=4.00\ \Omega$, followed by $R_2=8.00\ \Omega$ and an ideal inductor in parallel. What is the battery current **just after** the switch is closed, in A?'
+answer: 2.00
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'The inductor is a break at first.'
+explanation: 'All the current has to go through $R_2$: $I=24.0/12.0=2.00$ A. After a long time the inductor shorts $R_2$ out and $I=6.00$ A.'
+```
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: 'In the previous circuit, after a long time the switch is **opened**. Immediately afterwards, the current through $R_2$ is'
+options:
+  - id: a
+    text: '6.00 A, driven by the inductor.'
+    feedback: 'Correct: the inductor''s current can''t jump, and $R_2$ is its only path.'
+  - id: b
+    text: '2.00 A.'
+    feedback: 'That was the value just after the switch was *closed*.'
+  - id: c
+    text: '3.00 A.'
+    feedback: 'The inductor''s current doesn''t split; there''s one loop left.'
+  - id: d
+    text: '0 A.'
+    feedback: 'The inductor keeps its current going.'
+answer: a
+hint: 'What was the inductor''s current just before?'
+explanation: 'The inductor carried $24.0/4.00=6.00$ A, and must still carry it an instant later. The voltage on $R_2$ jumps to 48.0 V, twice the battery''s.'
+```
+```mcf-question
+id: r9
+type: numeric
+prompt: 'What is the resonance frequency, in Hz, of a series circuit with $L=50.0$ mH, $C=0.200\ \mathrm{\mu F}$ and $R=100\ \Omega$?'
+answer: 1590
+unit: 'Hz'
+tolerance:
+  relative: 0.02
+hint: '$R$ doesn''t matter for $f_0$.'
+explanation: '$\sqrt{LC}=1.00\times10^{-4}$ s, so $f_0=1.59\times10^3$ Hz.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'What is the impedance of the same circuit at **half** its resonance angular frequency ($\omega=5000$ rad/s), in Ω?'
+answer: 757
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$X_L=\omega L$ and $X_C=1/(\omega C)$.'
+explanation: '$X_L=250\ \Omega$, $X_C=1000\ \Omega$. $Z=\sqrt{100^2+750^2}=757\ \Omega$.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'A transformer with a turns ratio $N_1:N_2=10:1$ feeds a $2.40\ \Omega$ load from a 120 V line. What is the **primary** current, in A?'
+answer: 0.500
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$V_2$, then $I_2$, then the power balance.'
+explanation: '$V_2=12.0$ V, $I_2=5.00$ A, $I_1=I_2/10=0.500$ A. Check: $120(0.500)=60.0=12.0(5.00)$ W.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A small 10-turn coil of area $3.00\ \mathrm{cm^2}$ is at the centre of a large single loop of radius 0.200 m, on the same axis. The large loop''s current changes at 1000 A/s. What is the emf in the small coil, in V?'
+answer: 9.42e-6
+unit: 'V'
+tolerance:
+  relative: 0.015
+hint: 'Treat the field of the large loop as uniform over the small coil: $B=\mu_0I/2R$.'
+explanation: '$\varepsilon=NA\dfrac{\mu_0}{2R}\dfrac{dI}{dt}=(10)(3.00\times10^{-4})\dfrac{4\pi\times10^{-7}}{0.400}(1000)=9.42\times10^{-6}$ V.'
+```
+```mcf-question
+id: r13
+type: multiple_select
+prompt: 'Which devices rely directly on Faraday''s law?'
+options:
+  - id: a
+    text: 'A transformer'
+  - id: b
+    text: 'An induction stove'
+  - id: c
+    text: 'A battery'
+  - id: d
+    text: 'A resistor heater on DC'
+  - id: e
+    text: 'An electric generator'
+answer: [a, b, e]
+scoring: partial
+hint: 'Look for a changing magnetic flux.'
+explanation: 'The generator changes the angle, and the transformer and the stove change the field. A battery uses chemistry, and a heater needs only a current.'
+```
+
+:::mcf-end

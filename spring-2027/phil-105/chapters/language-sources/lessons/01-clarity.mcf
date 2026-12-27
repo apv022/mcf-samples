@@ -1,0 +1,400 @@
+---
+id: clarity-definition
+title: 'Ambiguity, vagueness and definition'
+description: 'Telling words with two meanings from words with fuzzy edges, seeing when each spoils an argument, and defining terms well.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: distinguish-ambiguity
+    statement: 'Distinguish ambiguity from vagueness and identify lexical, syntactic and referential ambiguity.'
+  - id: evaluate-definitions
+    statement: 'Test a definition with counterexamples and recognize persuasive and stipulative definitions.'
+completion:
+  all:
+    - activity: clarity-definition-notes
+      requirement: viewed
+    - activity: clarity-definition-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: clarity-definition-notes
+title: 'What does it mean?'
+:::
+
+# Three notices that don't work
+
+> (a) FOR SALE: antique desk suitable for lady with thick legs and large drawers.
+>
+> (b) Bring a reasonable amount of water.
+>
+> (c) Kofi told Marc that he had failed.
+
+Each leaves you unsure, for a different reason. In (a) two *definite* meanings compete: who or what has the thick legs? In (b) there is just one meaning, but its edges are blurred: is one litre reasonable? In (c) the word *he* might point to either person.
+
+## Ambiguity and vagueness
+
+An expression is **ambiguous** when it has two or more distinct meanings. You fix it by saying which one you mean.
+
+- **Lexical**: one word, two meanings. "The *bank* is closed." "She is a *pretty* good painter."
+- **Syntactic** (structural): the words are clear, but they can be grouped in two ways. "Visiting relatives can be tiring." "Free water and sandwiches for staff."
+- **Referential**: it is unclear what a pronoun or description points to. "Put the jar in the box and seal *it*."
+
+An expression is **vague** when it has a clear centre and no sharp edge. *Tall*, *bald*, *soon*, *safe*, *affordable*, *many*. There are clear cases on both sides and borderline cases in between, where careful, well-informed speakers don't know what to say. You fix it, when you need to, by *drawing a line*: "affordable means at most 30% of income".
+
+A word can be both. "Light" is ambiguous (not heavy, not dark), and each of its meanings is vague.
+
+Don't confuse either one with **generality**. "Vehicle" covers cars, trucks and bikes, but it isn't ambiguous between them. It just doesn't say which.
+
+### Vagueness isn't a crime
+
+Most useful words are vague. "Drive slowly near the school" is good advice. Vagueness does harm only when something hangs on a borderline case, or when a speaker hides behind it: "Our product may help support a healthy lifestyle". Nothing could show that to be false.
+
+It is an error to argue that because a line is hard to draw, there is no difference. Nobody can say which minute ends the day, and noon still differs from midnight. (This is sometimes called the *fallacy of the beard* or the *continuum fallacy*.) A deliberately drawn line, such as a speed limit of 30, may be somewhat arbitrary and still be a sensible place for a rule.
+
+## When ambiguity wrecks an argument
+
+> Only man can write novels. No woman is a man. So no woman can write novels.
+
+In premise 1 *man* means "human being". In premise 2 it means "male human". Using one meaning throughout makes one of the premises plainly false. Using both breaks the link. The argument **equivocates**.
+
+**Test for equivocation.** Pick one meaning and keep it fixed through every premise and the conclusion. Do all the premises remain believable? Then try the other meaning. If no single meaning keeps them all believable, the argument was riding on the switch.
+
+## Definitions
+
+Several kinds are in use, and they answer to different standards.
+
+| Kind | Purpose | How to judge it |
+|---|---|---|
+| **Lexical** (reportive) | To report how a word is used | Does it match actual use? |
+| **Stipulative** | To introduce a meaning: "By *large firm* I mean 500 or more staff" | It can't be false, but it may be confusing or be dropped halfway |
+| **Precising** | To sharpen a vague word for a purpose | Does it keep the clear cases, and is the line sensible for that purpose? |
+| **Persuasive** | To sneak in approval or blame: "Taxation is legalized theft" | Is a disputed claim being passed off as a definition? |
+
+A common way of defining is by **genus and difference**: name the larger kind, then what sets this one apart. "A *triangle* is a flat closed figure (genus) with exactly three straight sides (difference)." The aim is a condition that is both necessary and sufficient.
+
+So test it with counterexamples in both directions.
+
+- **Too broad**: it lets in something that doesn't belong. "A bird is an animal that flies" lets in bats.
+- **Too narrow**: it shuts out something that does. The same definition shuts out penguins.
+- **Circular**: it uses the word, or a near copy of it. "A logical argument is one that uses logic."
+- **Obscure or merely negative**: "A chair isn't a table" doesn't get us far.
+
+A definition can be too broad *and* too narrow at once, as the bird one is.
+
+## Worked example 1
+
+> "Theories in science are just theories. If something is just a theory, nobody really knows whether it's true. So nobody really knows whether germs cause disease; that's the germ *theory*."
+
+**Plan.** One word carries the weight: *theory*. Run the test.
+
+**Solve.** Meaning 1: *theory* = a guess. Then "if something is just a theory, nobody knows" is believable, but "germ theory is a theory" is false in that sense. Meaning 2: *theory* = a well-developed body of explanation, tested against evidence. Then "germ theory is a theory" is true, but "if it's a theory, nobody knows" is false. No single meaning keeps all the premises believable. **Equivocation.**
+
+**Check.** The verdict doesn't depend on how you feel about any particular scientific theory. Some theories *are* uncertain. Showing that takes evidence and not a pun.
+
+## Worked example 2
+
+> A bylaw defines a *patio* as "an outdoor area with seating where food is served". Test the definition for its purpose: licensing the outdoor areas of restaurants.
+
+**Plan.** Look for things it wrongly lets in, then for things it wrongly leaves out.
+
+**Solve.** *Lets in*: a park where a family serves sandwiches at a picnic table; a school's outdoor lunch area; a private garden during a barbecue. Too broad. *Leaves out*: a restaurant's outdoor area where people stand at high counters; one that serves only drinks. Too narrow. A better precising definition: "an outdoor area operated by a licensed food or drink business, where customers consume what it sells". The family picnic is gone and the standing counter is in.
+
+**Check.** Run the new one: does it let in a food truck's folding tables? Yes. Whether it *should* depends on what the bylaw is for. A definition for a rule is judged by its purpose, and that is something people can reasonably debate.
+
+## Common mistakes
+
+- Calling a vague claim ambiguous. Ask whether there are two *meanings* or one meaning with a blurry edge.
+- Replying "define your terms" to everything. Ask for a definition when the answer would change the verdict.
+- "The dictionary says..." as an argument about what *ought* to be. Dictionaries report usage. They don't settle whether a policy is fair.
+
+## Recap
+
+Ambiguous: several meanings, choose one. Vague: one meaning, blurry edge, draw a line if you need one. Equivocation: the meaning changes in mid-argument. Test definitions for being too broad and too narrow.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: clarity-definition-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'What is the main problem in each?'
+premises:
+  - id: p1
+    text: '"The chicken is ready to eat."'
+  - id: p2
+    text: '"The rent is reasonable."'
+  - id: p3
+    text: '"Lena phoned Asha after her exam."'
+  - id: p4
+    text: '"He was at the bank when it flooded."'
+responses:
+  - id: r1
+    text: 'Unclear reference'
+  - id: r2
+    text: 'Ambiguous structure: two ways of understanding who eats'
+  - id: r3
+    text: 'Vagueness'
+  - id: r4
+    text: 'One word with two unrelated meanings'
+answer:
+  p1: r2
+  p2: r3
+  p3: r1
+  p4: r4
+scoring: partial
+reuse_responses: false
+hint: 'For each, ask whether there are two definite readings or one blurry one.'
+explanation: |-
+  The chicken may be about to dine or to be dined on: the same words, two structures. "Reasonable" has no sharp edge. "Her" could be Lena's or Asha's exam. "Bank" has two unrelated senses, a riverside and a business.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  "You say that 19 degrees is cold and 20 isn't. But one degree makes no difference to whether a room is cold. So there is no difference between cold and warm rooms." What is the best reply?
+options:
+  - id: a
+    text: 'Vague words can lack a sharp boundary and still mark a real difference between clear cases.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The boundary must be somewhere exact; we just haven''t found it.'
+    feedback: 'Perhaps, but the reply doesn''t need this, and it''s a disputed claim.'
+  - id: c
+    text: 'The argument is sound, so we should stop using the words.'
+    feedback: 'A 5-degree room and a 25-degree room plainly differ.'
+  - id: d
+    text: '"Cold" is ambiguous here, so the argument proves nothing.'
+    feedback: 'There''s just one meaning of "cold" at work, and its edge is blurry.'
+answer: a
+hint: 'Compare 5 degrees with 25.'
+explanation: |-
+  Many tiny steps, none of which seems to matter, can add up to a large difference. The lack of a sharp line shows that the word is vague. It doesn't show that nothing is cold.
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: |-
+  Someone defines a *student* as "a person who is enrolled at a university". Which cases show that the definition is **too narrow** as a report of ordinary use? Choose all that apply.
+options:
+  - id: a
+    text: 'A professor who is also enrolled in a degree'
+  - id: b
+    text: 'A person enrolled only at a trade college'
+  - id: c
+    text: 'A twelve-year-old in grade seven'
+  - id: d
+    text: 'A university''s payroll manager'
+answer: [b, c]
+scoring: partial
+hint: 'Too narrow means it leaves out something that belongs.'
+explanation: |-
+  Schoolchildren and college students are ordinarily called students, but the definition shuts them out. The enrolled professor *is* a student in that role and the definition agrees. The payroll manager isn't a student, and the definition agrees again, so neither is a counterexample.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  "Freedom means being able to do what you want. Laws stop us doing what we want. So a free society would have no laws. But we call Canada a free society." What is the clearest diagnosis?
+options:
+  - id: a
+    text: '"Free" is vague, so nothing can be concluded about freedom.'
+    feedback: 'It is vague, but the trouble here is two different meanings.'
+  - id: b
+    text: '"Free" is used in the last sentence for political freedom, not for the absence of all limits as defined in the first.'
+    feedback: 'Right.'
+  - id: c
+    text: 'The definition is circular.'
+    feedback: 'It doesn''t use the word being defined.'
+  - id: d
+    text: 'The first sentence is false, so every sentence is false.'
+    feedback: 'One doubtful premise doesn''t falsify the rest.'
+answer: b
+hint: 'Would people who call Canada free accept the first definition?'
+explanation: |-
+  By the first definition no society with laws is free. "A free society", as used of countries, means one with certain protected liberties, which laws may even secure. Keep one meaning fixed, and either the definition or the last sentence has to go.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Which of these is a **persuasive** definition?'
+options:
+  - id: a
+    text: '"Let us call any trip under 2 km a ''short hop''."'
+    feedback: 'A stipulative definition.'
+  - id: b
+    text: '"A tax is a compulsory payment to a government."'
+    feedback: 'A fair report of the usual meaning.'
+  - id: c
+    text: '"A tax is money the state takes from you at gunpoint."'
+    feedback: 'Right: it builds in a judgement.'
+  - id: d
+    text: '"In this report, ''late'' means more than five minutes after the scheduled time."'
+    feedback: 'A precising definition.'
+answer: c
+hint: 'Which one tries to win an argument?'
+explanation: |-
+  "At gunpoint" carries a whole political case in with it. You may agree or disagree with the case, but it should be argued, not defined. The same goes for a definition from the other side, such as "a tax is the price of a civilized society".
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  A report says that a "crowded" bus is one with more passengers than seats. A reader objects, "That's arbitrary. A bus with one empty seat can feel crowded." How good is the objection?
+options:
+  - id: a
+    text: 'Strong: "crowded" is ambiguous.'
+    feedback: 'It is vague. There''s one meaning.'
+  - id: b
+    text: 'Weak: a precising definition must draw a line somewhere, and this one is countable and fits the clear cases.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Weak: stipulated definitions can never be criticized.'
+    feedback: 'They can, for instance when they don''t suit their purpose.'
+  - id: d
+    text: 'Strong: a definition with any borderline case is useless.'
+    feedback: 'Then no definition of a vague word would do.'
+answer: b
+hint: 'What is the definition for?'
+explanation: |-
+  Drawing a line through a blurry region always leaves near neighbours on opposite sides. The useful question is whether the line suits the purpose. For counting overloaded trips, passengers against seats is easy to measure and agrees with clear cases. If the report were about *comfort*, the reader might have a point.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: clarity-definition-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: |-
+  "Nothing is better than a good night's sleep. A stale biscuit is better than nothing. So a stale biscuit is better than a good night's sleep." What goes wrong?
+options:
+  - id: a
+    text: '"Nothing" works differently in the two premises.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The second premise is false.'
+    feedback: 'Read naturally, it is quite acceptable.'
+  - id: c
+    text: '"Better" is vague.'
+    feedback: 'It is, but making it precise wouldn''t help.'
+  - id: d
+    text: 'It affirms the consequent.'
+    feedback: 'There is no conditional.'
+answer: a
+hint: 'Replace "nothing" by what it means in each sentence.'
+explanation: |-
+  Premise 1: *there is no thing that is* better than sleep. Premise 2: a stale biscuit is better than *having no food at all*. The first isn't about an item called "nothing", so there is no middle term to link them.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"An athlete is someone who competes in sport for money." What is wrong with this as a report of ordinary use?'
+options:
+  - id: a
+    text: 'It is too broad, because it lets in amateurs.'
+    feedback: 'It shuts them out.'
+  - id: b
+    text: 'It is too narrow, because it leaves out amateurs.'
+    feedback: 'Right.'
+  - id: c
+    text: 'It is circular.'
+    feedback: '"Athlete" isn''t used in the definition.'
+  - id: d
+    text: 'It is ambiguous between two meanings of "money".'
+    feedback: 'No second meaning is in play.'
+answer: b
+hint: 'Think of a school track star.'
+explanation: |-
+  A student who runs for a school team, unpaid, is ordinarily called an athlete. The definition leaves that person out: too narrow. (Some might add that it's too broad as well, if it lets in a paid chess professional. That depends on whether chess counts as a sport.)
+```
+
+```mcf-question
+id: c3
+type: matching
+prompt: 'What kind of definition is each?'
+premises:
+  - id: p1
+    text: '"For this lab, ''room temperature'' means 20 to 25 °C."'
+  - id: p2
+    text: '"A ''widget-day'' is one widget stored for one day; we''ll use the term below."'
+  - id: p3
+    text: '"''Peruse'' is often used to mean ''skim'', though older sources give ''read carefully''."'
+  - id: p4
+    text: '"''Progress'' is what planners call it when they knock down your home."'
+responses:
+  - id: r1
+    text: 'Stipulative'
+  - id: r2
+    text: 'Persuasive'
+  - id: r3
+    text: 'Precising'
+  - id: r4
+    text: 'Lexical'
+answer:
+  p1: r3
+  p2: r1
+  p3: r4
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'Which one invents, which sharpens, which reports, which attacks?'
+explanation: |-
+  "Room temperature" already has a vague use, which the lab sharpens. "Widget-day" is new, so its meaning is stipulated. The third reports how people use a word. The fourth delivers a verdict on planners in the form of a definition.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: every vague word is ambiguous.'
+answer: false
+hint: 'Is there a second meaning of "bald"?'
+explanation: 'False. "Bald" is vague, since there''s no exact number of hairs, but it has one meaning. Ambiguity takes two or more meanings.'
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  A phone company advertises "unlimited data". The contract slows the connection to a crawl after 20 GB. In the company's defence: "You can still use as much as you like." What is the fair analysis?
+options:
+  - id: a
+    text: |-
+      "Unlimited" can mean no cap on the amount or no limits on use at full speed; customers would naturally take the second, so the ad misleads even though one reading is true.
+    feedback: 'Right.'
+  - id: b
+    text: '"Unlimited" is only vague, so the customers can''t complain.'
+    feedback: 'There are two distinct readings.'
+  - id: c
+    text: 'The ad is a plain lie, as no reading makes it true.'
+    feedback: 'The amount really is uncapped.'
+  - id: d
+    text: 'The ad is fine, because it is true on one reading.'
+    feedback: 'Truth on an unexpected reading isn''t enough for honest communication.'
+answer: a
+hint: 'Which reading would an ordinary buyer take, and does the company know it?'
+explanation: |-
+  Two definite readings make it ambiguous. An honest speaker chooses words by how they will be understood. Finding a reading on which a sentence comes out true settles its truth, not whether it misleads.
+```
+
+:::mcf-end

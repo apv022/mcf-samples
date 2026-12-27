@@ -1,0 +1,257 @@
+---
+id: linear-ode-systems
+title: "Systems of linear differential equations"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: solveode, statement: "Solve x' = Ax with initial conditions when A has two independent eigenvectors."}
+  - {id: classify, statement: "Classify the origin as a source, sink, saddle, spiral or centre from the eigenvalues."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Continuous change"
+:::
+
+# Two tanks that feed each other
+
+Salt water flows between two tanks. The rate of change of the salt in each tank depends on the salt in *both*. You can't solve one equation without the other. But there are special mixtures for which both tanks decay together, at one common rate. You'll recognize them: they are eigenvectors.
+
+(This is an application that not every offering covers. Check your outline.)
+
+## One equation first
+
+$x'=ax$ has the solutions $x(t)=Ce^{at}$, with $C=x(0)$. They grow if $a>0$ and decay if $a<0$.
+
+## A system
+
+Write several equations as one:
+
+$$
+\mathbf x'(t)=A\mathbf x(t),\qquad \mathbf x(0)=\mathbf x_0 .
+$$
+
+**Try** $\mathbf x(t)=e^{\lambda t}\mathbf v$ with a fixed $\mathbf v\neq\mathbf0$. Then $\mathbf x'=\lambda e^{\lambda t}\mathbf v$ and $A\mathbf x=e^{\lambda t}A\mathbf v$. They agree for all $t$ exactly when $A\mathbf v=\lambda\mathbf v$. So **each eigenpair gives a solution** $e^{\lambda t}\mathbf v$.
+
+Sums and multiples of solutions are solutions, because the equation is linear and homogeneous. If $A$ has $n$ independent eigenvectors, the **general solution** is
+
+$$
+\mathbf x(t)=c_1e^{\lambda_1t}\mathbf v_1+\dots+c_ne^{\lambda_nt}\mathbf v_n,
+$$
+
+and $\mathbf x(0)=\mathbf x_0$ fixes the constants: solve $c_1\mathbf v_1+\dots+c_n\mathbf v_n=\mathbf x_0$.
+
+**Compare with discrete systems.** There the factor is $\lambda^k$ and stability needs $\lvert\lambda\rvert<1$. Here it is $e^{\lambda t}$ and stability needs $\operatorname{Re}\lambda<0$.
+
+## Example 1: the tanks
+
+**Problem.** Each tank holds 100 L. Tank 1 loses 4 L/min, of which 2 go to tank 2 and 2 drain away. Tank 2 loses 3 L/min, of which 1 goes to tank 1 and 2 drain away. Pure water keeps the volumes constant. At $t=0$ there are 6 g of salt in tank 1 and none in tank 2. Find the amounts later.
+
+**Model.** The concentration in tank 1 is $x_1/100$ g/L, so it loses $0.04x_1$ g/min, and so on:
+
+$$
+\mathbf x'=\begin{bmatrix}-0.04&0.01\\0.02&-0.03\end{bmatrix}\mathbf x=0.01\begin{bmatrix}-4&1\\2&-3\end{bmatrix}\mathbf x .
+$$
+
+**Eigenpairs** of $\begin{bmatrix}-4&1\\2&-3\end{bmatrix}$: $\lambda^2+7\lambda+10=(\lambda+2)(\lambda+5)$. For $-2$: $(1,2)$. For $-5$: $(1,-1)$. With the factor $0.01$ the rates are $-0.02$ and $-0.05$ per minute.
+
+**Constants.** $c_1(1,2)+c_2(1,-1)=(6,0)$ gives $c_1=2$, $c_2=4$.
+
+$$
+x_1=2e^{-0.02t}+4e^{-0.05t},\qquad x_2=4e^{-0.02t}-4e^{-0.05t}.
+$$
+
+**Check.** At $t=0$: $(6,0)$ ✓. Initial rate: $x_1'(0)=-0.04-0.20=-0.24=-0.04\cdot6$ ✓. In the long run the slower rate survives, so $\mathbf x\approx2e^{-0.02t}(1,2)$: twice as much salt in tank 2.
+
+## Pictures in the plane
+
+![Three phase portraits: a saddle, where paths come in along one line and leave along another; a sink, where all paths run into the origin; and a spiral that winds into the origin](asset:phase-portraits)
+
+| Eigenvalues | Origin is a | Behaviour |
+|---|---|---|
+| Real, both positive | Source (unstable node) | Everything leaves |
+| Real, both negative | Sink (stable node) | Everything arrives |
+| Real, opposite signs | Saddle | Leaves along the positive eigenvector |
+| $a\pm bi$ with $a<0$ | Spiral sink | Winds in |
+| $a\pm bi$ with $a>0$ | Spiral source | Winds out |
+| $\pm bi$ | Centre | Closed loops |
+
+Straight-line paths follow the real eigenvectors. As $t\to\infty$ other paths line up with the eigenvector of the *largest* eigenvalue, because that exponential dominates.
+
+## Example 2: a saddle
+
+**Problem.** Solve $\mathbf x'=\begin{bmatrix}1&2\\2&1\end{bmatrix}\mathbf x$, $\mathbf x(0)=(1,3)$. From which starting points does the solution tend to $\mathbf0$?
+
+**Solve.** $\lambda=3$ with $(1,1)$; $\lambda=-1$ with $(1,-1)$. $c_1+c_2=1$ and $c_1-c_2=3$ give $c_1=2$, $c_2=-1$:
+
+$$
+\mathbf x(t)=2e^{3t}\begin{bmatrix}1\\1\end{bmatrix}-e^{-t}\begin{bmatrix}1\\-1\end{bmatrix}.
+$$
+
+It tends to $\mathbf0$ only when $c_1=0$, that is when the start is on the line spanned by $(1,-1)$. The slightest error in the start is eventually magnified by $e^{3t}$.
+
+## Complex eigenvalues
+
+If $\lambda=a+bi$ with eigenvector $\mathbf v$, then $e^{\lambda t}\mathbf v$ is a complex solution, where $e^{(a+bi)t}=e^{at}(\cos bt+i\sin bt)$. For a real matrix its **real and imaginary parts** are two independent real solutions. So the real part $a$ controls growth and $b$ is the angular frequency.
+
+## Example 3: a spiral
+
+**Problem.** Solve $\mathbf x'=\begin{bmatrix}-1&-2\\2&-1\end{bmatrix}\mathbf x$, $\mathbf x(0)=(1,0)$.
+
+**Solve.** $(\lambda+1)^2+4=0$, so $\lambda=-1\pm2i$. For $\lambda=-1+2i$, row 1 of $A-\lambda I$ is $(-2i,-2)$, so $v_2=-iv_1$ and $\mathbf v=(1,-i)$. Then
+
+$$
+e^{\lambda t}\mathbf v=e^{-t}(\cos2t+i\sin2t)\begin{bmatrix}1\\-i\end{bmatrix}=e^{-t}\begin{bmatrix}\cos2t\\\sin2t\end{bmatrix}+ie^{-t}\begin{bmatrix}\sin2t\\-\cos2t\end{bmatrix}.
+$$
+
+The real part already equals $(1,0)$ at $t=0$, so $\mathbf x(t)=e^{-t}(\cos2t,\sin2t)$: turning at 2 rad per unit time while shrinking.
+
+**Check** at $t=0$: $\mathbf x'(0)=(-1,2)=A(1,0)$ ✓.
+
+## Higher-order equations become systems
+
+For $y''+3y'+2y=0$, set $x_1=y$, $x_2=y'$. Then $x_1'=x_2$ and $x_2'=-2x_1-3x_2$, so $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$. Its characteristic equation $\lambda^2+3\lambda+2=0$ copies the differential equation. The roots $-1,-2$ give $y=c_1e^{-t}+c_2e^{-2t}$.
+
+## Common mistakes
+
+- Using $\lambda^t$ in place of $e^{\lambda t}$.
+- Applying the $\lvert\lambda\rvert<1$ test to a differential equation. With $\lambda=0.5$, $e^{0.5t}$ *grows*.
+- Setting $c_i$ equal to the entries of $\mathbf x_0$. They are the coordinates of $\mathbf x_0$ in the eigenvector basis.
+
+## Recap
+
+- $\mathbf x(t)=\sum c_ie^{\lambda_it}\mathbf v_i$ with $\sum c_i\mathbf v_i=\mathbf x_0$.
+- Stable ⇔ every eigenvalue has negative real part.
+- $a\pm bi$: growth $e^{at}$, angular frequency $b$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: "Solve $\\mathbf x'=\\begin{bmatrix}1&4\\\\1&1\\end{bmatrix}\\mathbf x$ with $\\mathbf x(0)=(4,0)$. The solution is $c_1e^{3t}(2,1)+c_2e^{-t}(-2,1)$. Find $c_1$."
+answer: 1
+tolerance: 0.001
+hint: "Set $t=0$."
+explanation: '$2c_1-2c_2=4$ and $c_1+c_2=0$, so $c_1=1$, $c_2=-1$. Check the eigenpair: $(1\cdot2+4\cdot1,\,2+1)=(6,3)=3(2,1)$.'
+```
+
+```mcf-question
+id: p2
+type: matching
+prompt: "Match the eigenvalues of $A$ to the type of the origin for $\\mathbf x'=A\\mathbf x$."
+premises:
+  - {id: one, text: '$-3,\ -0.2$'}
+  - {id: two, text: '$2,\ -5$'}
+  - {id: three, text: '$0.1\pm4i$'}
+  - {id: four, text: '$\pm3i$'}
+responses:
+  - {id: saddle, text: 'Saddle'}
+  - {id: centre, text: 'Centre'}
+  - {id: sink, text: 'Sink (stable node)'}
+  - {id: spout, text: 'Spiral source'}
+answer: {one: sink, two: saddle, three: spout, four: centre}
+scoring: partial
+hint: "Look at the signs of the real parts first."
+explanation: 'Both negative: sink. Opposite signs: saddle. Positive real part with rotation: spiral source. Zero real part: centre.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: "For $\\mathbf x'=\\begin{bmatrix}-3&2\\\\1&-2\\end{bmatrix}\\mathbf x$, the ratio $x_1/x_2$ approaches what value for almost every starting point?"
+answer: 1
+tolerance: 0.001
+hint: "The slower decay wins."
+explanation: '$\lambda^2+5\lambda+4=(\lambda+1)(\lambda+4)$. The eigenvector for $-1$ is $(1,1)$ and for $-4$ is $(2,-1)$. As $e^{-4t}$ dies faster, $\mathbf x\approx c_1e^{-t}(1,1)$ and the ratio tends to $1$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: "A system $\\mathbf x'=A\\mathbf x$ has eigenvalues $0.5$ and $0.9$. What happens to a solution with $\\mathbf x(0)\\neq\\mathbf0$?"
+options:
+  - {id: a, text: 'It grows without bound.', feedback: 'Right.'}
+  - {id: b, text: 'It decays to $\mathbf0$, since both eigenvalues are less than 1.', feedback: 'That test is for $\mathbf x_{k+1}=A\mathbf x_k$. Here the factors are $e^{0.5t}$ and $e^{0.9t}$.'}
+  - {id: c, text: 'It approaches a constant nonzero vector.', feedback: 'That needs an eigenvalue equal to 0.'}
+  - {id: d, text: 'It oscillates.', feedback: 'That needs non-real eigenvalues.'}
+answer: a
+hint: "Write down the exponential factors."
+explanation: '$e^{0.5t}$ and $e^{0.9t}$ both grow, so the origin is a source.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: "A mass on a spring with damping obeys $y''+2y'+10y=0$, with $t$ in seconds. What is the angular frequency of its oscillation?"
+answer: 3
+unit: rad/s
+tolerance: 0.01
+hint: "$\\lambda^2+2\\lambda+10=0$."
+explanation: '$\lambda=\frac{-2\pm\sqrt{4-40}}{2}=-1\pm3i$. The imaginary part gives $3$ rad/s, and the real part gives the decay $e^{-t}$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: "Let $\\mathbf x'=\\begin{bmatrix}-2&1\\\\1&-2\\end{bmatrix}\\mathbf x$ and $\\mathbf x(0)=(5,1)$. Find $x_1(1)$ to 3 significant figures."
+answer: 1.2
+tolerance: 0.01
+hint: "The eigenvalues are $-1$ and $-3$."
+explanation: 'Eigenvectors $(1,1)$ for $-1$ and $(1,-1)$ for $-3$. $c_1+c_2=5$, $c_1-c_2=1$: $c_1=3$, $c_2=2$. $x_1(1)=3e^{-1}+2e^{-3}=1.1036+0.0996\approx1.20$.'
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: "If $\\mathbf x'=A\\mathbf x$ for a real $2\\times2$ matrix with $\\det A<0$, then the origin is a saddle."
+answer: true
+hint: "The determinant is the product of the eigenvalues."
+explanation: 'True. A non-real pair has product $\lvert\lambda\rvert^2>0$, so the eigenvalues must be real, and a negative product means opposite signs.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: "Which system is equivalent to $y''-y'-6y=0$ with $x_1=y$, $x_2=y'$?"
+options:
+  - {id: a, text: "$\\mathbf x'=\\begin{bmatrix}0&1\\\\-6&-1\\end{bmatrix}\\mathbf x$", feedback: "Solve for $y''$: it equals $y'+6y$, so the signs change."}
+  - {id: b, text: "$\\mathbf x'=\\begin{bmatrix}1&6\\\\0&1\\end{bmatrix}\\mathbf x$", feedback: "The first equation must be $x_1'=x_2$."}
+  - {id: c, text: "$\\mathbf x'=\\begin{bmatrix}0&1\\\\1&6\\end{bmatrix}\\mathbf x$", feedback: "$x_2'=6x_1+x_2$, so 6 goes in the first column."}
+  - {id: d, text: "$\\mathbf x'=\\begin{bmatrix}0&1\\\\6&1\\end{bmatrix}\\mathbf x$", feedback: 'Right.'}
+answer: d
+hint: "Write $x_1'$ and $x_2'$ in terms of $x_1$ and $x_2$."
+explanation: "$x_1'=y'=x_2$ and $x_2'=y''=6y+y'=6x_1+x_2$. The characteristic equation $\\lambda^2-\\lambda-6=0$ matches the differential equation."
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: "For $\\mathbf x'=\\begin{bmatrix}k&-2\\\\3&-1\\end{bmatrix}\\mathbf x$ the origin is a centre for exactly one $k$. Find it."
+answer: 1
+tolerance: 0.001
+hint: "What must the trace be?"
+explanation: 'A centre needs purely imaginary eigenvalues, so the trace is 0: $k=1$. Then $\det=-1+6=5>0$ and $\lambda=\pm\sqrt5\,i$.'
+```
+
+:::mcf-end

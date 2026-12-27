@@ -1,0 +1,9 @@
+id: data-and-plots
+title: Data and plots
+description: 'Plotting, text and structured data, and files.'
+lessons:
+- lessons/01-plotting.mcf
+- lessons/02-advanced-plots.mcf
+- lessons/03-text-cells-structs.mcf
+- lessons/04-files.mcf
+- lessons/09-review.mcf

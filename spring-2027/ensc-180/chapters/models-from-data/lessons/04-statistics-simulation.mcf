@@ -1,0 +1,295 @@
+---
+id: statistics-simulation
+title: Statistics and Monte Carlo simulation
+description: 'Mean and spread, standard error, random numbers, simulation, and uncertainty propagation.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+completion:
+  all:
+  - activity: statistics-simulation-notes
+    requirement: viewed
+  - activity: statistics-simulation-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: statistics-simulation-notes
+title: Randomness you can compute with
+:::
+
+# Statistics and Monte Carlo simulation
+
+You buy 1 kΩ resistors with a 5% tolerance and build a voltage divider. What range of output voltages should you expect in a thousand devices? You could derive a formula. Or you could let the computer build a thousand *virtual* dividers with random resistors and look at the result. That is a **Monte Carlo simulation**.
+
+## Describing data
+
+| Quantity | Formula | MATLAB |
+|---|---|---|
+| Mean | $\bar x=\frac1n\sum x_i$ | `mean(x)` |
+| Median | middle value of the sorted data | `median(x)` |
+| Sample standard deviation | $s=\sqrt{\frac{1}{n-1}\sum(x_i-\bar x)^2}$ | `std(x)` |
+| Variance | $s^2$ | `var(x)` |
+| Correlation of x and y | between −1 and 1 | `corrcoef(x,y)` |
+
+The divisor is $n-1$, not $n$, because $\bar x$ was computed from the same data and lies closer to them than the true mean does. `std(x,1)` divides by $n$.
+
+The median ignores outliers, while the mean doesn't. For `[10 11 12 13 500]` the median is 12 and the mean is 109.2. If the two differ strongly, look at the data.
+
+**Standard error.** The mean of $n$ independent readings has the uncertainty
+$$s_{\bar x}=\frac{s}{\sqrt n}.$$
+Four times as many readings halve the uncertainty of the mean. $s$ itself does not shrink: it describes the instrument, and $s_{\bar x}$ describes your knowledge of the average.
+
+For data with a **normal** (bell-shaped) distribution, about 68% lie within $1s$ of the mean, 95% within $2s$, and 99.7% within $3s$.
+
+## Random numbers
+
+| Call | Gives |
+|---|---|
+| `rand(m,n)` | uniform between 0 and 1 |
+| `a + (b-a)*rand(m,n)` | uniform between a and b |
+| `randi([1 6],m,n)` | whole numbers from 1 to 6 |
+| `mu + sigma*randn(m,n)` | normal, mean `mu`, standard deviation `sigma` |
+
+They come from a deterministic formula that starts at a **seed**. `rng(1)` sets the seed, so that a run can be repeated exactly. Do that in every script you hand in. The same seed gives *different* numbers in MATLAB and in Octave, so your results won't match a classmate's in the last digits. They should agree within the statistical error.
+
+## Estimating by counting
+
+To estimate a probability, repeat the experiment $N$ times and count the fraction of successes: `mean(success)`, with a mask. If the true probability is $p$, the standard error of the estimate is
+$$\sqrt{\frac{p(1-p)}{N}}.$$
+The error falls as $1/\sqrt N$. **One more correct digit costs 100 times more trials.** That is slow, but it doesn't depend on how complicated the problem is, and this is why the method is so useful.
+
+![Estimates of pi against the number of random points from 10 to one million on a logarithmic axis. The estimates scatter around 3.14159 inside a funnel that narrows as one over the square root of N.](asset:fig-montecarlo)
+
+## Worked example 1: π from random points
+
+*State.* Throw $N$ random points into the unit square. Estimate $\pi$ from the fraction inside the quarter circle $x^2+y^2\le1$, and give the uncertainty.
+
+*Plan.* The area of the quarter circle is $\pi/4$. So $\hat\pi=4\hat p$, with the standard error $4\sqrt{\hat p(1-\hat p)/N}$.
+
+*Solve.*
+
+```matlab
+rng(1);
+N = 1e6;
+inside = rand(N,1).^2 + rand(N,1).^2 <= 1;
+p = mean(inside);
+fprintf('pi = %.4f +/- %.4f\n', 4*p, 4*sqrt(p*(1-p)/N))
+```
+```text
+pi = 3.1430 +/- 0.0016
+```
+
+(Your digits will differ.)
+
+*Check.* The result should lie within about two standard errors of 3.1416 in 95% of runs. A million points give three digits. The value of the method lies elsewhere: in problems with ten uncertain inputs, where no formula exists.
+
+## Worked example 2: tolerance of a voltage divider
+
+*State.* $V_{out}=V\dfrac{R_2}{R_1+R_2}$ with $V=9$ V, $R_1=2.0$ kΩ and $R_2=1.0$ kΩ. Each resistance is normally distributed with a standard deviation of 2% of its nominal value. Find the standard deviation of $V_{out}$.
+
+*Plan.* Draw $N$ values of each resistor, compute $N$ outputs in one array statement, and take `std`. Compare with the formula for small uncertainties:
+$$\sigma_V^2\approx\left(\frac{\partial V}{\partial R_1}\sigma_1\right)^2+\left(\frac{\partial V}{\partial R_2}\sigma_2\right)^2.$$
+
+*Solve.*
+
+```matlab
+rng(2);
+N = 1e5;
+R1 = 2000*(1 + 0.02*randn(N,1));
+R2 = 1000*(1 + 0.02*randn(N,1));
+Vo = 9*R2./(R1 + R2);
+fprintf('mean %.3f V, std %.4f V\n', mean(Vo), std(Vo))
+```
+```text
+mean 3.000 V, std 0.0566 V
+```
+
+*Check.* $\frac{\partial V}{\partial R_1}=-\frac{VR_2}{(R_1+R_2)^2}=-1.0$ mV/Ω and $\sigma_1=40\ \Omega$: 0.040 V. $\frac{\partial V}{\partial R_2}=\frac{VR_1}{(R_1+R_2)^2}=2.0$ mV/Ω and $\sigma_2=20\ \Omega$: 0.040 V. Together $0.040\sqrt2=0.0566$ V. Simulation and formula agree.
+
+## Independent errors add in squares
+
+The example shows a general rule: independent uncertainties combine as $\sqrt{\sigma_a^2+\sigma_b^2+\cdots}$, not as a plain sum. For a sum or a difference of measured values, combine the *absolute* standard deviations. For products and quotients, combine the *relative* ones.
+
+## Common mistakes and how to spot them
+
+- **`rand` for `randn`.** `rand` never gives negative numbers. Look at a histogram.
+- **`rand(n)` for a vector** creates an $n\times n$ matrix.
+- **A new seed inside the loop.** `rng(1)` inside a loop makes every trial identical.
+- **`round(6*rand)` for a die.** It gives 0 to 6 with unequal chances. Use `randi(6)`.
+- **Reporting ten digits of a simulated number.** Quote the standard error and round accordingly.
+- **Confusing `s` with `s/sqrt(n)`.** Say which one your error bars show.
+
+## Recap
+
+`mean`, `median`, `std` ($n-1$). Mean of $n$ readings: $s/\sqrt n$. Uniform: `a+(b-a)*rand`; normal: `mu+sigma*randn`; whole numbers: `randi`. Simulate, count, and give the error $\sqrt{p(1-p)/N}$. Independent errors combine in squares.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: statistics-simulation-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: st-std
+type: numeric
+prompt: 'What is the sample standard deviation (`std`) of 4, 6, 8, 10? Give 3 significant figures.'
+answer: 2.58
+tolerance:
+  relative: 0.004
+hint: 'Divide by $n-1=3$.'
+explanation: 'The mean is 7; the squared deviations are 9, 1, 1, 9 with sum 20. $\sqrt{20/3}=2.58$. Dividing by 4 gives 2.24, the value of `std(x,1)`.'
+```
+
+```mcf-question
+id: st-stderr
+type: numeric
+prompt: 'A scale has $s=0.30$ g per reading. How many readings must you average for a standard error of the mean of 0.05 g?'
+answer: 36
+tolerance:
+  absolute: 0
+hint: '$s/\sqrt n$.'
+explanation: '$\sqrt n=\frac{0.30}{0.05}=6$, so $n=36$.'
+```
+
+```mcf-question
+id: st-uniform
+type: multiple_choice
+prompt: 'Which expression gives 1000 random numbers, uniform between −5 and 5, in a column?'
+options:
+- id: a
+  text: '`randi([-5 5],1000,1)`'
+  feedback: Whole numbers only.
+- id: b
+  text: '`-5 + 5*rand(1000,1)`'
+  feedback: Covers −5 to 0 only.
+- id: c
+  text: '`5*randn(1000,1)`'
+  feedback: 'Normal with a standard deviation of 5, so it is not limited to ±5.'
+- id: d
+  text: '`-5 + 10*rand(1000,1)`'
+  feedback: Correct.
+answer: d
+hint: 'Scale by the width, then shift by the lower limit.'
+explanation: '`rand` covers 0 to 1. Times 10 covers 0 to 10; minus 5 covers −5 to 5.'
+```
+
+```mcf-question
+id: st-mcerror
+type: numeric
+prompt: 'A Monte Carlo estimate with $10^4$ trials has the standard error 0.005. How many trials give 0.0005?'
+answer: 1000000
+tolerance:
+  absolute: 0
+hint: 'The error falls as $1/\sqrt N$.'
+explanation: 'Ten times smaller needs $10^2=100$ times more trials: $10^6=1000000$.'
+```
+
+```mcf-question
+id: st-binom
+type: numeric
+prompt: A simulated link fails in 200 of 10 000 trials. What is the standard error of the estimated failure probability? Give 2 significant figures.
+answer: 0.0014
+tolerance:
+  relative: 0.02
+hint: '$\sqrt{p(1-p)/N}$.'
+explanation: '$p=0.02$: $\sqrt{\frac{0.02\cdot0.98}{10^4}}=0.0014$. So the estimate is $0.020\pm0.0014$, about 7% of the value.'
+```
+
+```mcf-question
+id: st-combine
+type: numeric
+prompt: 'A length is the sum of three parts with independent standard deviations 0.3, 0.4 and 1.2 mm. What is the standard deviation of the total?'
+answer: 1.3
+unit: mm
+tolerance:
+  absolute: 0.005
+hint: Add the squares.
+explanation: '$\sqrt{0.09+0.16+1.44}=\sqrt{1.69}=1.3$ mm. The largest contribution dominates, so improve that one first.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: statistics-simulation-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: st-median
+type: multiple_choice
+prompt: 'Ten delivery times are 2, 2, 3, 3, 3, 4, 4, 5, 5 and 60 days. Which summary describes a typical delivery?'
+options:
+- id: a
+  text: 'The maximum, 60 days'
+  feedback: This describes the worst case.
+- id: b
+  text: 'The standard deviation, about 18 days'
+  feedback: 'This is a spread, not a typical value.'
+- id: c
+  text: 'The median, 3.5 days'
+  feedback: Correct.
+- id: d
+  text: 'The mean, 9.1 days'
+  feedback: Nine of the ten deliveries were much faster than this.
+answer: c
+hint: One value is very different from the others.
+explanation: 'The mean is pulled up by the single delivery of 60 days. The median is the middle of the sorted list, $(3+4)/2=3.5$.'
+```
+
+```mcf-question
+id: st-68
+type: numeric
+prompt: 'Shaft diameters are normal with mean 20.00 mm and standard deviation 0.02 mm. In a batch of 1000, about how many are expected outside 19.96 to 20.04 mm? Use the 68-95-99.7 rule.'
+answer: 50
+tolerance:
+  absolute: 5
+hint: How many standard deviations is 0.04 mm?
+explanation: '$\pm0.04$ mm is $\pm2\sigma$: 95% are inside and 5% outside, about 50 (45 to 50 with more exact tables).'
+```
+
+```mcf-question
+id: st-seed
+type: multiple_choice
+prompt: 'A classmate runs `for k=1:100, rng(5); x(k)=mean(rand(1,50)); end` and finds that all 100 values of `x` are identical. Why?'
+options:
+- id: a
+  text: '50 numbers are too few'
+  feedback: 'The sample size doesn''t make the spread zero.'
+- id: b
+  text: 'The seed is reset on every pass, so every sample is the same'
+  feedback: 'Correct: put `rng(5)` before the loop.'
+- id: c
+  text: '`rand` returns the same number each time by design'
+  feedback: Without the reset it continues along its sequence.
+- id: d
+  text: The mean of random numbers is always exactly 0.5
+  feedback: Only on average.
+answer: b
+hint: 'What does `rng(5)` do to the generator?'
+explanation: 'The generator restarts from the same state, so all 100 samples are identical.'
+```
+
+```mcf-question
+id: st-relative
+type: numeric
+prompt: 'Power is $P=VI$ with $V$ known to 3% and $I$ to 4% (independent relative standard deviations). What is the relative standard deviation of $P$, in percent?'
+answer: 5
+unit: '%'
+tolerance:
+  absolute: 0.02
+hint: Relative errors of a product combine in squares.
+explanation: '$\sqrt{3^2+4^2}=5\%$.'
+```
+
+:::mcf-end

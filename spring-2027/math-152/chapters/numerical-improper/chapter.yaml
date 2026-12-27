@@ -1,0 +1,10 @@
+id: numerical-improper
+title: "Approximate and improper integrals"
+description: "Numerical rules with guaranteed error bounds, and integrals over infinite intervals or through infinite values."
+lessons:
+  - lessons/01-numerical-rules.mcf
+  - lessons/02-error-bounds.mcf
+  - lessons/03-infinite-intervals.mcf
+  - lessons/04-infinite-integrands-comparison.mcf
+  - lessons/05-project-reservoir.mcf
+  - lessons/06-chapter-review.mcf

@@ -1,0 +1,185 @@
+---
+id: transformations-review
+title: "Chapter review: linear transformations"
+estimated_duration: PT65M
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Before you start"
+:::
+
+# Mixed review
+
+For any question about a transformation, try geometry before algebra. Ask what happens to vectors **along** a line or plane and to vectors **perpendicular** to it. Often the kernel, range, determinant and a good basis follow without a matrix.
+
+| Transformation | Determinant | Undo it with |
+|---|---|---|
+| Rotation by $\theta$ | $1$ | Rotation by $-\theta$ |
+| Reflection | $-1$ | Itself |
+| Projection onto a line or plane | $0$ | Impossible |
+| Shear with factor $k$ | $1$ | Shear with $-k$ |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: review
+title: "Mixed problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: '$T:\mathbb R^2\to\mathbb R^3$ is linear with $T(1,0)=(2,-1,4)$ and $T(1,1)=(3,3,0)$. Find the third entry of $T(2,5)$.'
+answer: -12
+tolerance: 0.001
+hint: "Find $T(0,1)$ first."
+explanation: '$T(0,1)=T(1,1)-T(1,0)=(1,4,-4)$. $T(2,5)=2(2,-1,4)+5(1,4,-4)$ has third entry $8-20=-12$.'
+```
+
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'What is the reflection in the line $y=x$ followed by the reflection in the $x$-axis?'
+options:
+  - {id: a, text: 'The rotation by 90° counterclockwise', feedback: 'That is the opposite order of the reflections.'}
+  - {id: b, text: 'The rotation by 90° clockwise', feedback: 'Right.'}
+  - {id: c, text: 'The reflection in $y=-x$', feedback: 'Two reflections have determinant $(-1)(-1)=1$, so the result isn''t a reflection.'}
+  - {id: d, text: 'The identity', feedback: 'That happens when both reflections are in the same line.'}
+answer: b
+hint: "Follow $\\mathbf e_1$ and $\\mathbf e_2$."
+explanation: '$\mathbf e_1\to\mathbf e_2\to(0,-1)$ and $\mathbf e_2\to\mathbf e_1\to(1,0)$. The matrix $\begin{bmatrix}0&1\\-1&0\end{bmatrix}$ is the clockwise quarter turn.'
+```
+
+```mcf-question
+id: r3
+type: numeric
+prompt: 'The matrix of the projection onto the line through $(2,-1)$ is multiplied by $(5,5)$. Find the first entry of the result.'
+answer: 2
+tolerance: 0.001
+hint: "A projection onto a vector needs no matrix."
+explanation: '$\frac{(5,5)\cdot(2,-1)}{5}(2,-1)=\frac55(2,-1)=(2,-1)$. The first entry is $2$.'
+```
+
+```mcf-question
+id: r4
+type: multiple_select
+prompt: 'Which linear maps $T:\mathbb R^3\to\mathbb R^3$ are one-to-one?'
+options:
+  - {id: a, text: 'Rotation by 50° about the $y$-axis'}
+  - {id: b, text: 'Projection onto the plane $z=x$', feedback: 'Vectors perpendicular to the plane go to $\mathbf0$.'}
+  - {id: c, text: 'Reflection in the plane $z=x$'}
+  - {id: d, text: '$T(\mathbf x)=\mathbf x\times(1,2,3)$', feedback: '$(1,2,3)$ itself goes to $\mathbf0$.'}
+answer: [a, c]
+scoring: partial
+hint: "Look for a nonzero vector sent to zero."
+explanation: 'Rotations and reflections keep lengths, so only $\mathbf0$ goes to $\mathbf0$. The projection and the cross product each crush a line.'
+```
+
+```mcf-question
+id: r5
+type: numeric
+prompt: 'The kernel of $T(\mathbf x)=\begin{bmatrix}1&2&1\\1&3&3\\2&5&4\end{bmatrix}\mathbf x$ is spanned by $(a,-2,1)$. Find $a$.'
+answer: 3
+tolerance: 0.001
+hint: "Row 1 is enough."
+explanation: 'Row 1: $a-4+1=0$ gives $a=3$. Check rows 2 and 3: $3-6+3=0$ and $6-10+4=0$.'
+```
+
+```mcf-question
+id: r6
+type: true_false
+prompt: 'If $T:\mathbb R^n\to\mathbb R^n$ is linear and one-to-one, then $T$ is onto.'
+answer: true
+hint: "Rank theorem with equal dimensions."
+explanation: 'True. $\dim\ker T=0$ gives a range of dimension $n$ inside $\mathbb R^n$, so it is all of $\mathbb R^n$. This needs equal dimensions: $T(x)=(x,0)$ from $\mathbb R$ to $\mathbb R^2$ is one-to-one but not onto.'
+```
+
+```mcf-question
+id: r7
+type: numeric
+prompt: '$H$ is the matrix of the reflection in some line through the origin and $R$ is the rotation by 73°. Find $\det(HRHR^{-1}H)$.'
+answer: -1
+tolerance: 0.001
+hint: "Multiply determinants."
+explanation: '$(-1)(1)(-1)(1)(-1)=-1$. So the composition is again a reflection.'
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&3\\4&2\end{bmatrix}$ and $\mathcal B=\{(1,-1),(3,4)\}$. Then $[T]_{\mathcal B}$ is diagonal. What is its $(1,1)$ entry?'
+answer: -2
+tolerance: 0.001
+hint: "Apply $A$ to $\\mathbf b_1$."
+explanation: '$A(1,-1)=(-2,2)=-2(1,-1)$, so the entry is $-2$. Also $A(3,4)=(15,20)=5(3,4)$. The trace $3$ and determinant $-10$ agree.'
+```
+
+```mcf-question
+id: r9
+type: numeric
+prompt: 'With the same $A=\begin{bmatrix}1&3\\4&2\end{bmatrix}$ and $\mathcal B=\{(1,-1),(3,4)\}$, find the first entry of $A^3(4,3)$.'
+answer: 367
+tolerance: 0.01
+hint: "$(4,3)=\\mathbf b_1+\\mathbf b_2$."
+explanation: '$A^3(4,3)=(-2)^3(1,-1)+5^3(3,4)=(-8+375,\;8+500)=(367,508)$.'
+```
+
+```mcf-question
+id: r10
+type: numeric
+prompt: 'Differentiation $D:P_3\to P_3$ is linear. What is the rank of its matrix?'
+answer: 3
+tolerance: 0.001
+hint: "What is the kernel?"
+explanation: 'The kernel is the constants, dimension 1. $\dim P_3=4$, so the rank is $4-1=3$. The range is $P_2$.'
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: 'A $2\times2$ matrix satisfies $A^2=A$ with $A\neq I$ and $A\ne O$. What must be true?'
+options:
+  - {id: a, text: '$A$ is invertible.', feedback: 'If it were, multiplying $A^2=A$ by $A^{-1}$ would give $A=I$.'}
+  - {id: b, text: '$A$ is symmetric.', feedback: 'Not necessarily: $\begin{bmatrix}1&1\\0&0\end{bmatrix}$ works too. It projects at a slant.'}
+  - {id: c, text: '$A$ has rank 1.', feedback: 'Right.'}
+  - {id: d, text: '$\det A=1$.', feedback: '$(\det A)^2=\det A$ allows 1, but then $A$ would be invertible and equal to $I$.'}
+answer: c
+hint: "Eliminate the ranks 0 and 2."
+explanation: 'Rank 0 means $A=O$. Rank 2 means invertible, which forces $A=I$. Both are excluded, so the rank is 1.'
+```
+
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A photo is rotated by 30° counterclockwise and then stretched by a factor 3 in the $x$-direction. Find the $(1,2)$ entry of the combined matrix.'
+answer: -1.5
+tolerance: 0.005
+hint: "The first step is on the right."
+explanation: '$\begin{bmatrix}3&0\\0&1\end{bmatrix}\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{bmatrix}$ has $(1,2)$ entry $3\cdot(-\frac12)=-1.5$. In the other order it would be $-0.5$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: proofs
+title: "Write it out"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Let $T:\mathbb R^n\to\mathbb R^n$ be linear with $T(T(\mathbf x))=T(\mathbf x)$ for all $\mathbf x$. Prove that every $\mathbf x$ can be written as $\mathbf x=\mathbf r+\mathbf k$ with $\mathbf r$ in the range of $T$ and $\mathbf k$ in the kernel.'
+hint: "Try $\\mathbf r=T(\\mathbf x)$."
+explanation: |-
+  Put $\mathbf r=T(\mathbf x)$ and $\mathbf k=\mathbf x-T(\mathbf x)$. Then $\mathbf r+\mathbf k=\mathbf x$, and $\mathbf r$ is in the range. For $\mathbf k$: $T(\mathbf k)=T(\mathbf x)-T(T(\mathbf x))=T(\mathbf x)-T(\mathbf x)=\mathbf0$, using linearity and then the hypothesis. So $\mathbf k\in\ker T$. ∎
+
+  This is the splitting $\mathbf u=\operatorname{proj}_{\mathbf a}\mathbf u+\mathbf r$ from Chapter 1, now for any projection.
+```
+
+:::mcf-end

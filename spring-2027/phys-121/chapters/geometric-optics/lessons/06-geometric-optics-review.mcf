@@ -1,0 +1,185 @@
+---
+id: geometric-optics-review
+title: 'Chapter review: geometric optics'
+description: 'Mixed exam-style problems on reflection, refraction, mirrors, lenses and instruments.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: practice
+id: geometric-optics-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'A light ray in water ($n=1.33$) strikes a flat glass wall ($n=1.52$) of an aquarium from inside at $30.0^\circ$ from the normal, passes through the glass and enters the air of the room. At what angle from the normal does it travel in the air, in degrees?'
+answer: 41.7
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$n\sin\theta$ is the same in every layer, so the glass drops out.'
+explanation: '$1.33\sin30.0^\circ=1.52\sin\theta_g=1.00\sin\theta_a$, so $\sin\theta_a=0.665$ and $\theta_a=41.7^\circ$. Parallel layers in between never change the final angle.'
+```
+```mcf-question
+id: r2
+type: numeric
+prompt: 'The critical angle for a certain plastic in air is $42.0^\circ$. The plastic is now put in a liquid and its critical angle becomes $57.0^\circ$. What is the liquid''s index of refraction?'
+answer: 1.25
+tolerance:
+  relative: 0.02
+hint: 'Find the plastic''s index from the first statement.'
+explanation: '$n_p=1/\sin42.0^\circ=1.494$. Then $n_\text{liq}=n_p\sin57.0^\circ=1.494(0.8387)=1.25$.'
+```
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: 'A real object is in front of a single lens or mirror. Its image is inverted and half as large. Which devices could produce it?'
+options:
+  - id: a
+    text: 'A converging lens or a convex mirror'
+    feedback: 'A convex mirror can''t invert.'
+  - id: b
+    text: 'A diverging lens or a convex mirror'
+    feedback: 'These always give upright, virtual images of real objects.'
+  - id: c
+    text: 'Only a converging lens'
+    feedback: 'A concave mirror with $d_o>2f$ does it too.'
+  - id: d
+    text: 'A converging lens or a concave mirror'
+    feedback: 'Correct: inverted means a real image, and only these make real images of real objects.'
+answer: d
+hint: 'Inverted means $m<0$. What does that say about $d_i$?'
+explanation: '$m=-0.5$ requires $d_i=+0.5d_o>0$, a real image. That needs $f>0$: a converging lens or a concave mirror.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'A small convex mirror on a bicycle helmet has a radius of curvature of magnitude 18.0 cm. An object is 180 cm away. Find the image distance in cm, with its sign.'
+answer: -8.57
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: '$f=-9.00$ cm.'
+explanation: '$f=R/2=-9.00$ cm. $1/d_i=-1/9.00-1/180=-0.11667\ \mathrm{cm^{-1}}$, so $d_i=-8.57$ cm. The image is just behind the mirror and tiny ($m=0.0476$), which the brain reads as "far away".'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'A converging lens of focal length 5.00 cm forms an image of a bright filament on a wall. The image is 3.00 times as large as the filament. How far is the filament from the lens, in cm?'
+answer: 6.67
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'An image on a wall is real, so $m=-3.00$.'
+explanation: '$d_i=3.00d_o$. $\dfrac1{d_o}+\dfrac1{3.00d_o}=\dfrac{4.00}{3.00d_o}=\dfrac1{5.00}$, so $d_o=6.67$ cm.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'An object and a screen are 100 cm apart. A converging lens with $f=16.0$ cm is moved between them. At how many lens positions is a sharp image formed on the screen?'
+answer: 2
+tolerance:
+  relative: 0.02
+hint: 'Write $d_i=100-d_o$ and look at the quadratic.'
+explanation: '$\dfrac1{d_o}+\dfrac1{100-d_o}=\dfrac1{16.0}$ gives $d_o^2-100d_o+1600=0$, so $d_o=\dfrac{100\pm\sqrt{10000-6400}}2=80$ or $20$ cm. There are 2 positions. In general there are two when the distance is more than $4f$, one at exactly $4f$, and none below.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'In the previous problem, the image heights at the two positions are $h_1$ (lens nearer the object) and $h_2$. What is the size of the magnification when the lens is nearer the object?'
+answer: 4.00
+tolerance:
+  relative: 0.02
+hint: 'Use $d_o=20$ cm.'
+explanation: 'With $d_o=20$ cm, $d_i=80$ cm and $\lvert m\rvert=80/20=4.00$. At the other position it is $1/4$. The two are always reciprocal because $d_o$ and $d_i$ swap.'
+```
+```mcf-question
+id: r8
+type: multiple_choice
+prompt: 'A camera takes a sharp photo of a person 2 m away. To photograph a mountain, the lens must be moved'
+options:
+  - id: a
+    text: 'farther from the sensor.'
+    feedback: 'That''s for closer objects.'
+  - id: b
+    text: 'closer to the sensor.'
+    feedback: 'Correct: a more distant object has its image nearer the focal point.'
+  - id: c
+    text: 'not at all, because the focal length is fixed.'
+    feedback: 'A fixed $f$ is exactly why $d_i$ has to change when $d_o$ does.'
+  - id: d
+    text: 'sideways, to follow the larger object.'
+    feedback: 'Size doesn''t set the focus; distance does.'
+answer: b
+hint: 'As $d_o$ grows, what happens to $d_i$?'
+explanation: '$1/d_i=1/f-1/d_o$ grows as $d_o$ grows, so $d_i$ shrinks toward $f$.'
+```
+```mcf-question
+id: r9
+type: numeric
+prompt: 'A thin biconvex lens has radii 14.0 cm and 22.0 cm. Sunlight focuses 13.4 cm behind it. What is the index of the glass?'
+answer: 1.64
+tolerance:
+  relative: 0.02
+hint: 'Sunlight gives $f$ directly. Mind the sign of $R_2$.'
+explanation: '$1/f=0.07463\ \mathrm{cm^{-1}}$ and the shape factor is $1/14.0+1/22.0=0.11688\ \mathrm{cm^{-1}}$. So $n-1=0.07463/0.11688=0.638$ and $n=1.64$.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'Lens A ($f=+30.0$ cm) and lens B ($f=-10.0$ cm) are 20.0 cm apart. An object is 150 cm in front of A. Find the final image distance from B, in cm, with its sign.'
+answer: -23.3
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Image 1 would form beyond B, so the object for B is virtual.'
+explanation: '$1/d_{i1}=1/30.0-1/150$ gives $d_{i1}=37.5$ cm, so $d_{o2}=20.0-37.5=-17.5$ cm. $1/d_{i2}=-1/10.0+1/17.5=-0.04286\ \mathrm{cm^{-1}}$, so $d_{i2}=-23.3$ cm. The light leaves B spreading as if from a point 23.3 cm in front of it: lens B is strong enough to undo the convergence.'
+```
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: 'Parallel light enters lens A ($f=+30.0$ cm), then lens B ($f=-10.0$ cm) placed 20.0 cm behind it. What comes out?'
+options:
+  - id: a
+    text: 'Light diverging as if from 5.0 cm in front of B'
+    feedback: 'You used $d_{o2}=+10.0$ cm. Image 1 is beyond lens B, so $d_{o2}=-10.0$ cm.'
+  - id: b
+    text: 'Light focusing 5.0 cm behind B'
+    feedback: 'You used $d_{o2}=+10$ cm with the wrong sign for $f$.'
+  - id: c
+    text: 'Light focusing 10 cm behind B'
+    feedback: 'That is where A alone would focus it. B weakens the convergence.'
+  - id: d
+    text: 'Parallel light'
+    feedback: 'Correct: the virtual object sits at B''s far focal point.'
+answer: d
+hint: '$d_{o2}=20.0-30.0$.'
+explanation: 'Lens A would focus the light 30.0 cm behind itself, 10.0 cm past B, so $d_{o2}=-10.0$ cm. $1/d_{i2}=-1/10.0-1/(-10.0)=0$, so $d_{i2}=\infty$: parallel light. This is a Galilean telescope with $M=f_A/\lvert f_B\rvert=3.0$, upright.'
+```
+```mcf-question
+id: r12
+type: numeric
+prompt: 'A ray enters one face of a glass prism with a $60.0^\circ$ apex angle and $n=1.53$, and passes through symmetrically (the ray inside is parallel to the base). What is the angle of incidence, in degrees?'
+answer: 49.9
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'By symmetry the inside angle at each face is half the apex angle.'
+explanation: 'The two inside angles add up to the apex angle, so each is $30.0^\circ$. $\sin\theta_1=1.53\sin30.0^\circ=0.765$, so $\theta_1=49.9^\circ$.'
+```
+```mcf-question
+id: r13
+type: numeric
+prompt: 'A person holds a magnifier so the page is 4.80 cm from the lens and sees a virtual image 33.0 cm from the lens. What is the focal length of the lens, in cm (two significant figures)?'
+answer: 5.6
+unit: 'cm'
+tolerance:
+  relative: 0.03
+hint: 'The image is virtual: $d_i=-33.0$ cm.'
+explanation: '$1/f=1/4.80-1/33.0=0.2083-0.0303=0.1780\ \mathrm{cm^{-1}}$, so $f=5.6$ cm.'
+```
+
+:::mcf-end

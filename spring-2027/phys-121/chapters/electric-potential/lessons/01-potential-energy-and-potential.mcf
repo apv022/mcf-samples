@@ -1,0 +1,293 @@
+---
+id: potential-energy-and-potential
+title: 'Electric potential energy and potential'
+description: 'Work done by electric forces, potential energy of point charges, the volt, and energy conservation with charges.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: energy-conservation
+    statement: 'Use energy conservation to find speeds and distances of moving charges.'
+  - id: potential-sum
+    statement: 'Calculate the potential of several point charges as a scalar sum.'
+completion:
+  all:
+    - activity: potential-energy-and-potential-notes
+      requirement: viewed
+    - activity: potential-energy-and-potential-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: potential-energy-and-potential-notes
+title: 'Energy per charge'
+:::
+
+# Electric potential energy and potential
+
+How fast is a proton moving after it has flown away from another proton? With forces this is awkward: the force changes at every step. With energy it takes one line. And energy methods lead to the most used electrical quantity of all, the volt.
+
+## Potential energy
+
+The electric force is conservative, like gravity: the work it does depends only on the start and end points. So we define a potential energy $U$ with $W_\text{elec}=-\Delta U$.
+
+**Uniform field.** Moving a charge $q$ a distance $d$ along $\vec E$, the field does work $qEd$, so $\Delta U=-qEd$. A positive charge "falls" along the field, and a negative one falls against it.
+
+**Two point charges.** Moving $q_2$ from $r$ to infinity in the field of $q_1$, the force does work
+
+$$
+W=\int_r^\infty\frac{kq_1q_2}{r'^2}\,dr'=\frac{kq_1q_2}{r}.
+$$
+
+With $U=0$ at infinite separation,
+
+$$
+U=\frac{kq_1q_2}{r}.
+$$
+
+Here **keep the signs of the charges**. Like charges have $U>0$: work was needed to push them together. Unlike charges have $U<0$: they're bound, and you'd have to supply energy to separate them. Note the $1/r$, not $1/r^2$.
+
+For three or more charges, add one term for each **pair**.
+
+## Potential
+
+Just as field is force per charge, **potential** is potential energy per charge:
+
+$$
+V=\frac{U}{q_0},\qquad 1\ \mathrm V=1\ \mathrm{J/C}.
+$$
+
+For a point charge, and for several,
+
+$$
+V=\frac{kq}{r},\qquad V=\sum_i\frac{kq_i}{r_i}.
+$$
+
+Potential is a **scalar**. There are no components and no angles: just add signed numbers. That is its great advantage over the field.
+
+When a charge $q$ moves from $A$ to $B$,
+
+$$
+\Delta U=q(V_B-V_A),\qquad K_A+qV_A=K_B+qV_B .
+$$
+
+Only differences in $V$ matter. The 12 V on a car battery is the difference between its terminals.
+
+**The electron-volt.** An energy unit, not a potential: $1\ \mathrm{eV}=1.60\times10^{-19}$ J, the energy a charge $e$ gains crossing 1 V. Chemistry happens at a few eV per molecule, and X-ray tubes work at tens of keV.
+
+## Example 1: speed from voltage
+
+*An electron starts from rest and is accelerated through 250 V. Find its speed. What about a proton?*
+
+**Plan.** The gain in kinetic energy is $e\Delta V$.
+
+**Solve.** $K=250\ \mathrm{eV}=4.00\times10^{-17}$ J. Electron: $v=\sqrt{2K/m}=\sqrt{8.00\times10^{-17}/9.11\times10^{-31}}=9.37\times10^6$ m/s. The proton (moving the other way) gets the same energy but only $v=2.19\times10^5$ m/s.
+
+**Check.** The speeds differ by $\sqrt{1.67\times10^{-27}/9.11\times10^{-31}}=43$, and indeed $9.37\times10^6/2.19\times10^5=43$. The formula fails near the speed of light; at 250 V we're at 3%, which is fine.
+
+## Example 2: building a triangle, then letting go
+
+*Three protons sit at the corners of an equilateral triangle of side $2.00\times10^{-12}$ m. How much energy did it take to assemble them? If only one is released, how fast is it far away?*
+
+**Plan.** Three pairs. For the released proton, only the two pairs that include it change.
+
+**Solve.** One pair: $U_1=ke^2/a=(8.99\times10^9)(1.60\times10^{-19})^2/(2.00\times10^{-12})=1.151\times10^{-16}$ J. Assembly: $3U_1=3.45\times10^{-16}$ J $=2.16$ keV.
+
+Released: $\frac12m_pv^2=2U_1$, so $v=\sqrt{4U_1/m_p}=5.25\times10^5$ m/s.
+
+**Check.** $U_1$ remains, stored in the pair that stayed. If all three were let go together, they would share $3U_1$ equally, each getting $U_1$, and end up slower than the single one.
+
+## Common mistakes
+
+- **Using $r^2$ in potential.** $V=kq/r$. The units tell you: N·m²/C² × C/m = N·m/C = V.
+- **Dropping signs.** For $V$ and $U$ the signs go into the formula. For the size of a force or field they don't.
+- **Counting pairs twice.** Three charges have 3 pairs, four have 6.
+- **"Positive charges move to low potential, so all charges do."** Negative charges move toward *higher* potential on their own. What always decreases is potential *energy*.
+
+## Recap
+
+$U=kq_1q_2/r$ per pair, $V=\sum kq_i/r_i$, $\Delta U=q\Delta V$, $K+qV$ constant, $1\ \mathrm{eV}=1.60\times10^{-19}$ J.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: potential-energy-and-potential-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the potential 0.200 m from a $+10.0$ nC point charge, in V (zero at infinity)?'
+answer: 450
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$V=kq/r$.'
+explanation: '$V=(8.99\times10^9)(1.00\times10^{-8})/0.200=450$ V.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'How much is the potential energy, in J, of $+4.00$ nC and $-5.00$ nC placed 0.0999 m apart (with sign)?'
+answer: -1.80e-6
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$U=kq_1q_2/r$ with signs.'
+explanation: '$U=(8.99\times10^9)(4.00\times10^{-9})(-5.00\times10^{-9})/0.0999=-1.80\times10^{-6}$ J. Negative: you''d need to supply this energy to pull them apart.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A proton starts from rest and is accelerated through a potential difference of 500 V. What is its final speed in m/s?'
+answer: 310000
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$\frac12mv^2=e\Delta V$.'
+explanation: '$v=\sqrt{2(1.60\times10^{-19})(500)/(1.67\times10^{-27})}=\sqrt{9.58\times10^{10}}=3.10\times10^5$ m/s.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'An electron is released from rest in an electric field. It moves toward'
+options:
+  - id: a
+    text: 'lower potential, and its potential energy decreases.'
+    feedback: 'That''s what a positive charge does.'
+  - id: b
+    text: 'higher potential, and its potential energy decreases.'
+    feedback: 'Correct: $\Delta U=-e\,\Delta V<0$ when $\Delta V>0$.'
+  - id: c
+    text: 'lower potential, and its potential energy increases.'
+    feedback: 'Things released from rest don''t gain potential energy.'
+  - id: d
+    text: 'higher potential, and its potential energy increases.'
+    feedback: 'Then its kinetic energy would have to decrease from zero.'
+answer: b
+hint: 'Released objects always lose potential energy. What sign is $q$?'
+explanation: '$\Delta U=q\,\Delta V$ must be negative and $q=-e$, so $\Delta V$ must be positive.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Charges $+6.00$ nC and $-6.00$ nC are 0.400 m apart. What is the potential at the midpoint, in V?'
+answer: 0
+unit: 'V'
+tolerance:
+  absolute: 1.0
+hint: 'Add signed numbers.'
+explanation: '$V=k(6.00\ \mathrm{nC})/0.200-k(6.00\ \mathrm{nC})/0.200=0$ V. The *field* there is not zero: it is 2700 N/C. Zero potential and zero field are different things.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Three charges, $+10.0$ nC, $+10.0$ nC and $+10.0$ nC, are at the corners of an equilateral triangle of side 0.200 m. What is the total potential energy, in J?'
+answer: 1.35e-5
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: 'Count the pairs.'
+explanation: 'Each pair: $(8.99\times10^9)(1.00\times10^{-8})^2/0.200=4.495\times10^{-6}$ J. Three pairs: $1.35\times10^{-5}$ J.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A bead of charge $+5.00\ \mathrm{\mu C}$ and mass 2.00 g is fired from far away at 100 m/s straight at a fixed $+5.00\ \mathrm{\mu C}$ charge. How close does it get, in m?'
+answer: 0.0225
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'At closest approach all the kinetic energy has become potential energy.'
+explanation: '$\frac12mv^2=\frac12(2.00\times10^{-3})(100)^2=10.0$ J. $r=kq^2/K=(8.99\times10^9)(2.50\times10^{-11})/10.0=0.0225$ m.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: potential-energy-and-potential-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'How much kinetic energy, in J, does an electron gain crossing 18.0 kV?'
+answer: 2.88e-15
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$K=e\Delta V$, or 18.0 keV.'
+explanation: '$K=(1.60\times10^{-19})(1.80\times10^4)=2.88\times10^{-15}$ J.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: '$+3.00$ nC is at the origin, and $-9.00$ nC is at $(0.400\ \mathrm m,0)$. Find the potential at $(0,\,0.300\ \mathrm m)$, in V.'
+answer: -71.9
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'The distances are 0.300 m and 0.500 m.'
+explanation: '$V=26.97/0.300-80.91/0.500=89.9-161.8=-71.9$ V. No components were needed.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'The distance between two like point charges is halved. Their potential energy'
+options:
+  - id: a
+    text: 'doesn''t change, because the charges are the same.'
+    feedback: 'It depends on distance too.'
+  - id: b
+    text: 'quadruples.'
+    feedback: 'That''s what the force does.'
+  - id: c
+    text: 'doubles.'
+    feedback: 'Correct: $U\propto1/r$.'
+  - id: d
+    text: 'halves.'
+    feedback: 'Like charges closer together store more energy.'
+answer: c
+hint: '$U=kq_1q_2/r$.'
+explanation: 'Halving $r$ doubles $1/r$.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A bead with mass $5.00\times10^{-6}$ kg and charge $+40.0$ nC is released from rest at a point where $V=+2500$ V. How fast is it moving when it reaches a point where $V=+10.0$ V, in m/s?'
+answer: 6.31
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$K=q(V_A-V_B)$.'
+explanation: '$K=(4.00\times10^{-8})(2490)=9.96\times10^{-5}$ J. $v=\sqrt{2K/m}=\sqrt{39.8}=6.31$ m/s.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'Two equal positive charges are fixed. At the midpoint between them'
+options:
+  - id: a
+    text: 'neither is zero.'
+    feedback: 'By symmetry the two fields cancel.'
+  - id: b
+    text: 'the potential is zero, but the field isn''t.'
+    feedback: 'That''s for equal and *opposite* charges.'
+  - id: c
+    text: 'both are zero.'
+    feedback: 'Two positive potentials can''t add to zero.'
+  - id: d
+    text: 'the field is zero, but the potential isn''t.'
+    feedback: 'Correct: fields cancel as vectors, and potentials add as positive numbers.'
+answer: d
+hint: 'Add vectors for $E$ and signed numbers for $V$.'
+explanation: '$\vec E_1+\vec E_2=0$ by symmetry, while $V=2kq/(d/2)=4kq/d>0$.'
+```
+
+:::mcf-end

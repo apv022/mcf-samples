@@ -1,0 +1,400 @@
+---
+id: periodic-trends
+title: "\"Periodic trends: size, ionization and electron affinity\""
+estimated_duration: PT70M
+learning_outcomes:
+  - id: zeff
+    statement: "Estimate effective nuclear charge and use it to explain trends."
+  - id: trends
+    statement: "Compare radii, ionization energies and electron affinities, including the exceptions."
+completion:
+  all:
+    - activity: periodic-trends-notes
+      requirement: viewed
+    - activity: periodic-trends-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: periodic-trends-notes
+title: "One idea behind all the trends"
+:::
+
+# One idea behind all the trends
+
+Sodium burns in water, magnesium hardly reacts with it, argon reacts with nothing. The three differ by a few protons. You could learn a table of arrows (*up, left, down, right*), but arrows do not explain exceptions, and exams ask about exceptions. Everything here follows from two questions about the outermost electron: **how strong is the pull ($Z_\text{eff}$), and from how far away ($n$)?**
+
+## Effective nuclear charge along the table
+
+A rough estimate: inner-shell electrons shield almost completely, and electrons of the same shell shield poorly (about 0.35 each in **Slater's rules**). For an outer s or p electron:
+
+$$
+S = 0.35\,(\text{other electrons in shell }n)+0.85\,(\text{electrons in shell }n-1)+1.00\,(\text{electrons further in})
+$$
+
+(For $n = 2$, shell $n-1$ is 1s, with 0.85 each.)
+
+| | Na | Mg | Al | Si | P | S | Cl | Ar |
+|---|---|---|---|---|---|---|---|---|
+| $Z$ | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+| $Z_\text{eff}$ | 2.20 | 2.85 | 3.50 | 4.15 | 4.80 | 5.45 | 6.10 | 6.75 |
+
+**Across a period** each step adds a proton and an electron in the *same* shell. The new electron shields poorly, so $Z_\text{eff}$ rises by about 0.65. **Down a group** $Z_\text{eff}$ changes little, but $n$ increases, so the electron is farther away.
+
+## Atomic radius
+
+- Across a period: **decreases** (stronger pull, same shell).
+- Down a group: **increases** (new shell).
+- Across a transition series: changes little, since electrons are added to the *inner* $(n-1)d$ subshell, which shields well.
+
+**Ions.** Cations are smaller than their atoms: often a complete shell is gone. Anions are larger: more repulsion, same nucleus. In an **isoelectronic series** only $Z$ differs, so the radius falls as $Z$ rises:
+
+$$
+\text{S}^{2-}>\text{Cl}^->\text{Ar}>\text{K}^+>\text{Ca}^{2+}
+$$
+
+## Ionization energy
+
+The **first ionization energy** $I_1$ is the energy for $\text{X}(g)\rightarrow\text{X}^+(g)+e^-$. It is always positive.
+
+![First ionization energy against atomic number. Peaks at the noble gases, minima at the alkali metals, small dips at boron, oxygen, aluminium, sulfur and gallium](asset:ionization-trend)
+
+General trend: increases across a period, decreases down a group. Two dips in each period need a reason:
+
+- **Group 2 → 13** (Be 900 → B 801 kJ/mol): the electron removed from B is a 2p electron. It is higher in energy than 2s and better shielded.
+- **Group 15 → 16** (N 1402 → O 1314): in oxygen the fourth p electron must share an orbital. Its partner's repulsion helps to push it out.
+
+**Successive ionizations** always increase, since each electron leaves a more positive ion. When the valence shell is empty the next electron comes from a core shell with a much larger $Z_\text{eff}$, and the value *jumps*. For Mg: 738, 1451, **7733** kJ/mol. The position of the jump gives the number of valence electrons.
+
+## Electron affinity
+
+The **electron affinity** describes $\text{X}(g)+e^-\rightarrow\text{X}^-(g)$. Here we give the energy change $\Delta E_\text{ea}$ of this process: negative when energy is released. (Some books give the same number with a positive sign. Always read the definition.) Chlorine has −349 kJ/mol, the halogens as a group the most negative. Values near zero or positive are found where the extra electron must begin a new subshell (group 2), pair in a half-filled one (N) or begin a new shell (noble gases). Fluorine (−328) is less negative than chlorine: its small, crowded shell repels the newcomer.
+
+## Metals and nonmetals
+
+Low $I_1$ and little gain from extra electrons: **metals** form cations. High $I_1$ and strongly negative $\Delta E_\text{ea}$: **nonmetals** form anions. Metallic character increases down and to the left. Oxides of metals are basic ($\text{Na}_2\text{O}+\text{H}_2\text{O}\rightarrow2\text{NaOH}$), oxides of nonmetals acidic ($\text{SO}_3+\text{H}_2\text{O}\rightarrow\text{H}_2\text{SO}_4$), and those near the border, such as $\text{Al}_2\text{O}_3$, react with both.
+
+## Worked example 1: estimate and explain
+
+*Estimate $Z_\text{eff}$ for a valence electron of sulfur, and explain why S is smaller than Mg.*
+
+S: $1s^22s^22p^63s^23p^4$. $S = 5(0.35)+8(0.85)+2(1.00) = 1.75+6.80+2.00 = 10.55$, so $Z_\text{eff} = 16-10.55 = 5.45$. Mg: $S = 0.35+6.80+2.00 = 9.15$, so 2.85.
+
+Both have $n = 3$ as outer shell. Sulfur's outer electrons feel nearly twice the charge, so they are held closer.
+
+## Worked example 2: identify an element
+
+*An element of period 3 has successive ionization energies 578, 1817, 2745, 11 577, 14 842 kJ/mol. Which is it, and what is its chloride?*
+
+Ratios: 3.1, 1.5, **4.2**, 1.3. The large jump is after the third: three valence electrons, group 13, period 3: aluminium. Chloride: $\text{AlCl}_3$.
+
+**Check.** The step from 578 to 1817 is also large, since the first electron comes from 3p and the second from 3s, but it is a change of subshell, not of shell. Compare it with the jump by nearly 9000.
+
+## Common mistakes
+
+- "Atoms get bigger with more electrons." Not across a period.
+- Explaining a dip with "half-filled shells are stable" and nothing more. Name the repulsion or the subshell.
+- Ranking ions by $n$ without counting electrons.
+- Mixing sign conventions for electron affinity.
+
+## Recap
+
+$Z_\text{eff}$ grows across, $n$ grows down. Radius ↓ across, ↑ down. $I_1$ the reverse, with dips at groups 13 and 16. Core electrons cost far more.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: periodic-trends-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: a1
+type: numeric
+prompt: |-
+  Use the rule in the notes to estimate $Z_\text{eff}$ for a 2p electron of nitrogen ($1s^22s^22p^3$).
+answer: 3.90
+tolerance:
+  relative: 0.01
+hint: |-
+  Four other electrons in shell 2 and two in shell 1.
+explanation: |-
+  $S = 4(0.35)+2(0.85) = 3.10$. $Z_\text{eff} = 7-3.10 = 3.90$.
+```
+
+```mcf-question
+id: a2
+type: ordering
+prompt: |-
+  Order these species from the smallest to the largest radius.
+items:
+  - id: s1
+    text: |-
+      $\text{Al}^{3+}$
+  - id: s2
+    text: |-
+      $\text{Mg}^{2+}$
+  - id: s3
+    text: |-
+      $\text{F}^-$
+  - id: s4
+    text: |-
+      $\text{Na}^+$
+  - id: s5
+    text: |-
+      $\text{O}^{2-}$
+answer: [s1, s2, s4, s3, s5]
+scoring: partial
+hint: |-
+  Count the electrons in each.
+explanation: |-
+  All have 10 electrons. More protons means a smaller species: $Z = 13, 12, 11, 9, 8$.
+```
+
+```mcf-question
+id: a3
+type: multiple_choice
+prompt: |-
+  Why is the first ionization energy of aluminium lower than that of magnesium?
+options:
+  - id: a
+    text: |-
+      Aluminium loses a 3p electron, which is higher in energy and better shielded than a 3s electron
+    feedback: |-
+      Correct.
+  - id: b
+    text: |-
+      Aluminium has a smaller nuclear charge
+    feedback: |-
+      It has one proton more.
+  - id: c
+    text: |-
+      Two electrons in one p orbital repel each other
+    feedback: |-
+      That explains sulfur. Aluminium has only one p electron.
+  - id: d
+    text: |-
+      Aluminium has one more shell
+    feedback: |-
+      Both have $n = 3$.
+answer: a
+hint: |-
+  From which subshell does each electron come?
+explanation: |-
+  Mg: $3s^2$. Al: $3s^23p^1$. The 3p electron penetrates less. The effect outweighs the extra proton.
+```
+
+```mcf-question
+id: a4
+type: multiple_choice
+prompt: |-
+  Successive ionization energies of an element are 738, 1451, 7733 and 10 543 kJ/mol. What is the formula of its oxide (E stands for the element)?
+options:
+  - id: a
+    text: |-
+      $\text{EO}$
+    feedback: |-
+      Two valence electrons, $\text{E}^{2+}$ with $\text{O}^{2-}$.
+  - id: b
+    text: |-
+      $\text{EO}_2$
+    feedback: |-
+      Would need the jump after the fourth.
+  - id: c
+    text: |-
+      $\text{E}_2\text{O}_3$
+    feedback: |-
+      Would need the jump after the third.
+  - id: d
+    text: |-
+      $\text{E}_2\text{O}$
+    feedback: |-
+      Would need one valence electron.
+answer: a
+hint: |-
+  Where is the large jump?
+explanation: |-
+  7733/1451 = 5.3: the third electron is a core electron. The element is in group 2 (magnesium).
+```
+
+```mcf-question
+id: a5
+type: multiple_select
+prompt: |-
+  Which statements are correct?
+options:
+  - id: a
+    text: |-
+      $\text{Cl}^-$ is larger than Cl
+    feedback: |-
+      One more electron, same nucleus.
+  - id: b
+    text: |-
+      K is larger than Ca
+    feedback: |-
+      Same shell, smaller $Z_\text{eff}$.
+  - id: c
+    text: |-
+      $I_1$ of O is larger than $I_1$ of N
+    feedback: |-
+      Oxygen is the exception, with 1314 against 1402.
+  - id: d
+    text: |-
+      $\text{Fe}^{3+}$ is larger than $\text{Fe}^{2+}$
+    feedback: |-
+      Fewer electrons with the same nucleus: smaller.
+  - id: e
+    text: |-
+      $I_1$ of Li is larger than $I_1$ of Na
+    feedback: |-
+      2s is closer to the nucleus than 3s.
+answer: [a, b, e]
+scoring: partial
+hint: |-
+  For each pair: same nucleus, same shell or same group?
+explanation: |-
+  The first three follow the main rules. Removing another electron makes an ion smaller, and pairing lowers the ionization energy of oxygen.
+```
+
+```mcf-question
+id: a6
+type: multiple_choice
+prompt: |-
+  Which electron affinity process releases the most energy?
+options:
+  - id: a
+    text: |-
+      $\text{Cl}(g)+e^-\rightarrow\text{Cl}^-(g)$
+    feedback: |-
+      −349 kJ/mol.
+  - id: b
+    text: |-
+      $\text{N}(g)+e^-\rightarrow\text{N}^-(g)$
+    feedback: |-
+      About zero, because the electron must pair in a half-filled subshell.
+  - id: c
+    text: |-
+      $\text{Ar}(g)+e^-\rightarrow\text{Ar}^-(g)$
+    feedback: |-
+      The electron would begin a new shell.
+  - id: d
+    text: |-
+      $\text{Mg}(g)+e^-\rightarrow\text{Mg}^-(g)$
+    feedback: |-
+      The electron would begin the 3p subshell.
+answer: a
+hint: |-
+  Who gains a complete shell?
+explanation: |-
+  Chlorine has the highest $Z_\text{eff}$ with one free place in 3p.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: periodic-trends-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  Which list is in order of *increasing* first ionization energy?
+options:
+  - id: a
+    text: |-
+      Na, Rb, Al, Mg, Si
+    feedback: |-
+      Rb is below Na in the group.
+  - id: b
+    text: |-
+      Si, Mg, Al, Na, Rb
+    feedback: |-
+      This is decreasing.
+  - id: c
+    text: |-
+      Rb, Na, Al, Mg, Si
+    feedback: |-
+      403, 496, 578, 738, 786 kJ/mol, in this order.
+  - id: d
+    text: |-
+      Rb, Na, Mg, Al, Si
+    feedback: |-
+      Aluminium lies below magnesium.
+answer: c
+hint: |-
+  Group trend, period trend, then the dip at group 13.
+explanation: |-
+  From eV values in the *Reference* chapter: 4.18, 5.14, 5.99, 7.65, 8.15 eV. Times 96.49 the last is 786 kJ/mol.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  Estimate $Z_\text{eff}$ for a 3p electron of chlorine with the rule in the notes.
+answer: 6.10
+tolerance:
+  relative: 0.01
+hint: |-
+  Six other electrons in shell 3, eight in shell 2 and two in shell 1.
+explanation: |-
+  $S = 6(0.35)+8(0.85)+2(1.00) = 2.10+6.80+2.00 = 10.90$, so $17-10.90 = 6.10$.
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  Why do the radii of the elements from Cr to Cu change so little?
+options:
+  - id: a
+    text: |-
+      The number of protons does not change
+    feedback: |-
+      It rises by one each time.
+  - id: b
+    text: |-
+      Added electrons go into the inner 3d subshell and shield the 4s electrons from most of the added charge
+    feedback: |-
+      Correct.
+  - id: c
+    text: |-
+      All of them have the same number of electrons
+    feedback: |-
+      They do not.
+  - id: d
+    text: |-
+      3d electrons are the outermost
+    feedback: |-
+      The 4s electrons are.
+answer: b
+hint: |-
+  Which subshell is being filled, and which electrons set the size?
+explanation: |-
+  Each new 3d electron lies inside the 4s cloud and cancels most of the additional nuclear charge.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  The ionization energies of an element, in kJ/mol, are 1012, 1907, 2914, 4964, 6274, 21 267. How many valence electrons does it have?
+answer: 5
+tolerance:
+  absolute: 0
+hint: |-
+  Find the largest ratio between neighbours.
+explanation: |-
+  $21267/6274 = 3.4$, larger than all earlier ratios (1.9, 1.5, 1.7, 1.3). The sixth electron is a core electron, so there are 5: phosphorus.
+```
+
+:::mcf-end

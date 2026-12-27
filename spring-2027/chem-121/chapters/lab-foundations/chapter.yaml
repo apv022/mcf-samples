@@ -1,0 +1,10 @@
+id: lab-foundations
+title: "Laboratory I: working safely and measuring well"
+description: "Safety and WHMIS, notebooks, glassware, significant figures, uncertainty, titration technique and Beer's law."
+lessons:
+  - lessons/01-safety.mcf
+  - lessons/02-measurement.mcf
+  - lessons/03-uncertainty.mcf
+  - lessons/04-titration.mcf
+  - lessons/05-beer.mcf
+  - lessons/06-review.mcf

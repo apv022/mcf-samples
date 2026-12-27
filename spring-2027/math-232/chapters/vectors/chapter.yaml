@@ -1,0 +1,8 @@
+id: vectors
+title: "Vectors, lines and planes"
+description: "Vectors in R^n, lengths and angles, projections, and the geometry of lines and planes."
+lessons:
+  - lessons/01-vectors.mcf
+  - lessons/02-dot-product.mcf
+  - lessons/03-lines-planes.mcf
+  - lessons/04-review.mcf

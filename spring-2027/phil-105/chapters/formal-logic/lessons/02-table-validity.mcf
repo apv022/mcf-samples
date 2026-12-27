@@ -1,0 +1,364 @@
+---
+id: table-validity
+title: 'Testing validity with truth tables'
+description: 'Using a truth table to settle whether a propositional argument is valid, reading off counterexamples, and the short method.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: table-test
+    statement: 'Decide the validity of a propositional argument with a full truth table and read a counterexample off a bad row.'
+  - id: short-method
+    statement: 'Use the short method of assuming true premises and a false conclusion.'
+completion:
+  all:
+    - activity: table-validity-notes
+      requirement: viewed
+    - activity: table-validity-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: table-validity-notes
+title: 'A test that always gives an answer'
+:::
+
+# No more hunting
+
+In the last chapter you showed an argument *invalid* by thinking of a counterexample. If you couldn't think of one, you were stuck. Perhaps there is none, or perhaps you are tired. For arguments built from *and*, *or*, *not* and *if*, a truth table lists **every** possible case, so the hunt always ends.
+
+## The method
+
+1. Symbolize the premises and the conclusion.
+2. Make a table with a column for every premise and one for the conclusion.
+3. Look for a **bad row**: every premise true and the conclusion false.
+4. A bad row exists: **invalid**, and the row is your counterexample. No bad row: **valid**.
+
+This is just the definition of validity, checked case by case.
+
+### Modus tollens
+
+| $P$ | $Q$ | $P\to Q$ | $\neg Q$ | $\neg P$ |
+|---|---|---|---|---|
+| T | T | T | F | F |
+| T | F | F | T | F |
+| F | T | T | F | T |
+| F | F | **T** | **T** | T |
+
+The premises are true together only in the last row, and there the conclusion is true. No bad row: **valid**.
+
+### Affirming the consequent
+
+| $P$ | $Q$ | $P\to Q$ | $Q$ | conclusion $P$ | |
+|---|---|---|---|---|---|
+| T | T | T | T | T | |
+| T | F | F | F | T | |
+| F | T | **T** | **T** | **F** | bad row |
+| F | F | T | F | F | |
+
+Row three is bad: **invalid**. Read it back into English. With "if the fuse has blown, the light is off", the row says *the fuse has not blown, and the light is off*. Somebody has used the switch.
+
+Rows where a premise is false are of no interest. Only the rows with **all** premises true can make trouble.
+
+## The short method
+
+Three letters take 8 rows, and four take 16. Instead of writing them all, **try to build a bad row**. Assume that the conclusion is false and the premises are true, and see what that forces.
+
+- If you can finish without a clash, you've built a counterexample: **invalid**.
+- If a clash is *forced* whichever way you go, no bad row exists: **valid**.
+
+Begin where you have no choice. A false conditional forces T → F. A false disjunction forces both sides false. A true conjunction forces both sides true.
+
+## Worked example 1
+
+> If the reagent is old, the colour is faint. If the colour is faint, we repeat the run. We aren't repeating the run. So the reagent isn't old.
+
+**Plan.** $O$: the reagent is old; $F$: the colour is faint; $R$: we repeat the run. Premises $O\to F$, $F\to R$, $\neg R$; conclusion $\neg O$. Use the short method.
+
+**Solve.** Suppose the conclusion is false: $O$ is true. Premise 1 true with $O$ true forces $F$ true. Premise 2 true with $F$ true forces $R$ true. But premise 3 needs $R$ false. Clash, and every step was forced. **Valid.**
+
+**Check.** It is a chain followed by modus tollens, both of which are valid.
+
+## Worked example 2
+
+> If the council funds the rink, then taxes go up or the pool closes. The pool won't close. Taxes went up. So the council funded the rink.
+
+**Plan.** $C$: the council funds the rink; $T$: taxes go up; $L$: the pool closes. Premises $C\to(T\lor L)$, $\neg L$, $T$; conclusion $C$.
+
+**Solve.** Suppose the conclusion is false: $C$ is false. Premise 1 is then true at once, whatever $T$ and $L$ are. Premise 2 needs $L$ false. Premise 3 needs $T$ true. No clash: $C$ = F, $T$ = T, $L$ = F. **Invalid.**
+
+Here is the full table as a check. The bad row is marked.
+
+| $C$ | $T$ | $L$ | $T\lor L$ | $C\to(T\lor L)$ | $\neg L$ | $T$ | $C$ | |
+|---|---|---|---|---|---|---|---|---|
+| T | T | T | T | T | F | T | T | |
+| T | T | F | T | T | T | T | T | |
+| T | F | T | T | T | F | F | T | |
+| T | F | F | F | F | T | F | T | |
+| F | T | T | T | T | F | T | F | |
+| F | T | F | T | **T** | **T** | **T** | **F** | bad row |
+| F | F | T | T | T | F | F | F | |
+| F | F | F | F | T | T | F | F | |
+
+**Check.** In English: the council didn't fund the rink, the pool stays open, and taxes went up for some other reason, say road repairs. That is a perfectly possible story. (The two rows where all premises are true are rows 2 and 6. In row 2 the conclusion is true. One bad row is enough.)
+
+## What the test can't do
+
+Truth tables see only *and, or, not, if, iff*. "All batteries here are dead; this is a battery here; so it's dead" comes out as $P$, $Q$, so $R$, which has a bad row. It is valid all the same, because of the word *all*, which propositional logic can't see. The right verdict is "not valid **in virtue of its propositional form**". For *all* and *some* we need the next lesson.
+
+## Common mistakes
+
+- **Counting a row where the conclusion is true and a premise false as bad.** Bad means *all* premises true and the conclusion *false*.
+- **Saying "invalid" because some row has a false conclusion.** Check whether the premises are all true in it.
+- **Stopping the short method at the first clash when you had a choice.** If you picked one way of making a disjunction true, go back and try the other.
+
+## Recap
+
+Valid means no row has true premises and a false conclusion. A bad row is a ready-made counterexample. The short method builds one or shows that it can't be built.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: table-validity-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: |-
+  | $P$ | $Q$ | $P\lor Q$ | $\neg P$ | $Q$ |
+  |---|---|---|---|---|
+  | T | T | T | F | T |
+  | T | F | T | F | F |
+  | F | T | T | T | T |
+  | F | F | F | T | F |
+
+  The premises are $P\lor Q$ and $\neg P$, and the conclusion is $Q$. What does the table show?
+options:
+  - id: a
+    text: 'Invalid: the second row has a true premise and a false conclusion.'
+    feedback: 'The other premise, $\neg P$, is false there.'
+  - id: b
+    text: 'Invalid: the fourth row has a false conclusion.'
+    feedback: '$P\lor Q$ is false in that row.'
+  - id: c
+    text: 'Valid: in the only row with both premises true, the conclusion is true.'
+    feedback: 'Right: row three.'
+  - id: d
+    text: 'Valid: the conclusion is true in two rows.'
+    feedback: 'The right verdict for the wrong reason. How often the conclusion is true doesn''t matter.'
+answer: c
+hint: 'Mark the rows where **both** premises are true.'
+explanation: |-
+  Both premises are true only in row three (P false, Q true), and there the conclusion is true. No bad row, so it is valid. This is disjunctive syllogism.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Premises: $P\to Q$, $R\to Q$, $Q$. Conclusion: $P\lor R$. Which assignment is a counterexample?'
+options:
+  - id: a
+    text: '$P$ false, $Q$ true, $R$ false'
+    feedback: 'Right.'
+  - id: b
+    text: '$P$ true, $Q$ true, $R$ false'
+    feedback: 'The conclusion is true here.'
+  - id: c
+    text: '$P$ true, $Q$ false, $R$ true'
+    feedback: 'The first premise is false.'
+  - id: d
+    text: '$P$ false, $Q$ false, $R$ false'
+    feedback: 'The premise $Q$ is false.'
+answer: a
+hint: 'Making $P\lor R$ false forces two values.'
+explanation: |-
+  $P\lor R$ is false only if both are false. Then both conditionals are true, having false antecedents, and the third premise needs $Q$ true. No clash, so this row is bad and the argument is **invalid**: Q came about some other way.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Is this valid? Premises: $P\to(Q\land R)$ and $\neg R$. Conclusion: $\neg P$.'
+options:
+  - id: a
+    text: 'Invalid, with counterexample P true, Q true, R false'
+    feedback: 'Then $Q\land R$ is false, so the first premise is false.'
+  - id: b
+    text: 'Invalid, with counterexample P false, Q false, R false'
+    feedback: 'The conclusion $\neg P$ is true there.'
+  - id: c
+    text: 'Invalid, because nothing is said about Q'
+    feedback: 'Q isn''t needed.'
+  - id: d
+    text: 'Valid'
+    feedback: 'Right.'
+answer: d
+hint: 'Suppose $P$ is true and see what the first premise forces.'
+explanation: |-
+  For a bad row, $P$ is true. The first premise then forces $Q\land R$ true, so $R$ true. The second premise needs $R$ false. Clash, and every step was forced, so there is no bad row: **valid**.
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Premises: $P\lor Q$ and $Q\lor R$. Conclusion: $Q$. In the eight-row table, how many rows are **bad** (all premises true, conclusion false)?'
+answer: 1
+tolerance:
+  absolute: 0
+hint: 'Set $Q$ false. What do the two premises then need?'
+explanation: |-
+  With $Q$ false, the first premise needs $P$ true and the second needs $R$ true. That gives just one row: P true, Q false, R true. So **1** bad row, and the argument is invalid.
+```
+
+```mcf-question
+id: p5
+type: ordering
+prompt: 'Order the steps of the short method, for the premises $A\to B$ and $\neg B\lor C$ with the conclusion $A\to C$.'
+items:
+  - id: a
+    text: 'With $B$ true and $C$ false, both sides of $\neg B\lor C$ are false, so that premise is false.'
+  - id: b
+    text: 'No assignment makes the premises true and the conclusion false, so the argument is valid.'
+  - id: c
+    text: 'With $A$ true, the premise $A\to B$ forces $B$ to be true.'
+  - id: d
+    text: 'Assume that the conclusion $A\to C$ is false.'
+  - id: e
+    text: 'So $A$ is true and $C$ is false.'
+answer: [d, e, c, a, b]
+scoring: partial
+hint: 'Begin with the false conclusion, because a false conditional leaves no choice.'
+explanation: |-
+  A false conditional forces T → F. This fixes $A$ and $C$. Premise 1 fixes $B$. Premise 2 then can't be true. All the steps were forced, so a bad row can't exist. (Since $\neg B\lor C$ is equivalent to $B\to C$, this is really a chain of conditionals.)
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  "If the shop is open, the lights are on. If the owner is in, the lights are on. The shop is not open and the owner is not in. So the lights are off." Valid?
+options:
+  - id: a
+    text: 'Valid: every way for the lights to be on has been ruled out.'
+    feedback: 'Only the ways *mentioned* have been. The premises don''t say that there are no others.'
+  - id: b
+    text: 'Valid: it is modus tollens twice.'
+    feedback: 'Modus tollens would start with the lights being off.'
+  - id: c
+    text: 'Invalid: with S and O false and L true, all the premises are true and the conclusion is false.'
+    feedback: 'Right: a cleaner may be at work.'
+  - id: d
+    text: 'Invalid: the premises contradict each other.'
+    feedback: 'They don''t. And contradictory premises would make it valid.'
+answer: c
+hint: 'Symbolize it: $S\to L$, $O\to L$, $\neg S\land\neg O$, so $\neg L$.'
+explanation: |-
+  Make the conclusion false: $L$ true. Both conditionals are then true. The third premise makes $S$ and $O$ false. No clash. It is denying the antecedent twice over.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: table-validity-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which row makes this argument invalid? Premises: $\neg(P\land Q)$ and $\neg P$. Conclusion: $Q$.'
+options:
+  - id: a
+    text: 'P false, Q false'
+    feedback: 'Right.'
+  - id: b
+    text: 'P true, Q false'
+    feedback: 'The second premise is false.'
+  - id: c
+    text: 'No row: it is valid'
+    feedback: 'Try both false.'
+  - id: d
+    text: 'P false, Q true'
+    feedback: 'The conclusion is true.'
+answer: a
+hint: 'Conclusion false means Q is false.'
+explanation: |-
+  Q false. The second premise needs P false. Then $P\land Q$ is false, so the first premise is true. Bad row: both false. "Not both, and not this one" doesn't leave you with the other. Compare "at least one, and not this one", which does.
+```
+
+```mcf-question
+id: c2
+type: multiple_select
+prompt: 'Which of these arguments are valid? Choose all that apply.'
+options:
+  - id: a
+    text: '$P\to Q\ \therefore\ (P\land R)\to Q$'
+  - id: b
+    text: '$P\to Q,\ \neg Q\lor R,\ P\ \therefore\ R$'
+  - id: c
+    text: '$P\lor Q,\ P\ \therefore\ \neg Q$'
+  - id: d
+    text: '$P\leftrightarrow Q,\ \neg P\ \therefore\ \neg Q$'
+  - id: e
+    text: '$(P\land R)\to Q\ \therefore\ P\to Q$'
+answer: [a, b, d]
+scoring: partial
+hint: 'For each, make the conclusion false and see whether the premises can all be true.'
+explanation: |-
+  First: P gives Q, Q gives R. Second: the two sides match, so if P is false, so is Q. Third: if the conclusion is false then P, R are true and Q is false, which makes the premise false, so no bad row. Fourth: P true, R false, Q false gives a true premise and a false conclusion (two things *together* may be enough when one alone is not). Fifth: both true is a bad row.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'You check an argument with the short method. The conclusion is $A\lor B$. What must you assume first?'
+options:
+  - id: a
+    text: '$A$ false and $B$ false'
+    feedback: 'Right.'
+  - id: b
+    text: '$A$ true and $B$ false'
+    feedback: 'That makes the conclusion true.'
+  - id: c
+    text: '$A$ false or $B$ false, whichever is easier'
+    feedback: 'If either is true, the conclusion is true.'
+  - id: d
+    text: '$A$ true and $B$ true'
+    feedback: 'That makes the conclusion true.'
+answer: a
+hint: 'When is a disjunction false?'
+explanation: 'You need the conclusion false, and a disjunction is false only when both sides are. Such forced starts make the short method quick.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  "All the lids are blue. This is a lid. So this is blue." In a truth table this is $P$, $Q$, therefore $R$, and it has a bad row. What should you conclude?
+options:
+  - id: a
+    text: 'It isn''t valid by its propositional form, but it may be valid by a finer form that includes "all".'
+    feedback: 'Right.'
+  - id: b
+    text: 'Truth tables sometimes give wrong answers about "and" and "or".'
+    feedback: 'For those words they are exact.'
+  - id: c
+    text: 'It is invalid.'
+    feedback: 'There is no possible case with true premises and a false conclusion.'
+  - id: d
+    text: 'It is unsound.'
+    feedback: 'We haven''t been told anything about the lids.'
+answer: a
+hint: 'Which word does the reasoning depend on?'
+explanation: |-
+  The table treats each sentence as one unrelated letter, so it can't see that "lid" occurs twice or what "all" does. A truth table that says *valid* can be trusted. One that says *invalid* covers only the structure that it can see.
+```
+
+:::mcf-end

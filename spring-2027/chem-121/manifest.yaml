@@ -1,0 +1,284 @@
+mcf: "1.1"
+kind: course
+id: spring-2027-chem-121
+title: "CHEM 121: General Chemistry and Laboratory I"
+language: en-CA
+version: "1.0.0"
+description: "A complete study course for first-year general chemistry with laboratory: measurement and laboratory practice, stoichiometry, gases, reaction energetics, electronic structure, periodic trends, bonding, molecular shape, liquids, solids and solutions, with worked problems, tests and lab-data exercises. Independent study material written to match the public SFU calendar description. It is not produced, reviewed or endorsed by Simon Fraser University."
+authors: ["Theoria course team"]
+license: CC-BY-4.0
+subjects: [chemistry, laboratory science]
+keywords: [general chemistry, stoichiometry, gases, thermochemistry, electronic structure, chemical bonding, VSEPR, molecular orbitals, intermolecular forces, solids, laboratory skills, uncertainty]
+level:
+  label: undergraduate
+  identifier: first-year
+estimated_duration: PT110H
+prerequisites:
+  - statement: "Chemistry 12 with a grade of B or better, or SFU CHEM 111, or CHEM 110 and 115 (SFU calendar). In practice: naming, the mole, balancing equations and basic algebra."
+  - statement: "Logarithms, exponentials, rearranging formulas and reading straight-line graphs."
+learning_outcomes:
+  - id: lab-practice
+    statement: "Prepare for, carry out and report a chemistry experiment safely, with defensible measurements, uncertainties, calibration and calculations."
+  - id: stoichiometry
+    statement: "Solve quantitative problems on composition, reactions, solutions and gases, including limiting reactants and titrations."
+  - id: energetics
+    statement: "Calculate heat, work and enthalpy changes from calorimetry, Hess's law, formation enthalpies and bond energies."
+  - id: electronic-structure
+    statement: "Explain atomic spectra, orbitals, electron configurations and periodic trends with the quantum model."
+  - id: bonding
+    statement: "Predict and justify structure, shape, polarity, hybridization and bond order using Lewis, VSEPR, valence bond and molecular orbital models."
+  - id: condensed-phases
+    statement: "Relate the properties of gases, liquids, solids and solutions to the particles and the forces between them."
+assets:
+  - id: whmis-pictograms
+    source: assets/images/whmis-pictograms.svg
+    media_type: image/svg+xml
+    title: "The nine WHMIS pictograms, simplified"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: buret-reading
+    source: assets/images/buret-reading.svg
+    media_type: image/svg+xml
+    title: "Reading a buret at the bottom of the meniscus"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: accuracy-precision
+    source: assets/images/accuracy-precision.svg
+    media_type: image/svg+xml
+    title: "Accuracy and precision shown as target patterns"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: titration-setup
+    source: assets/images/titration-setup.svg
+    media_type: image/svg+xml
+    title: "Titration apparatus"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: beer-law
+    source: assets/images/beer-law.svg
+    media_type: image/svg+xml
+    title: "Light passing through a cuvette"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: calibration-line
+    source: assets/images/calibration-line.svg
+    media_type: image/svg+xml
+    title: "Calibration line and reading an unknown"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: calorimeter-extrapolation
+    source: assets/images/calorimeter-extrapolation.svg
+    media_type: image/svg+xml
+    title: "Temperature record with extrapolation to the time of mixing"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: limiting-particles
+    source: assets/images/limiting-particles.svg
+    media_type: image/svg+xml
+    title: "Particle picture of a limiting reactant: N2 + 3 H2"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: combustion-train
+    source: assets/images/combustion-train.svg
+    media_type: image/svg+xml
+    title: "Combustion analysis apparatus"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: gas-over-water
+    source: assets/images/gas-over-water.svg
+    media_type: image/svg+xml
+    title: "Collecting a gas over water"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: maxwell-boltzmann
+    source: assets/images/maxwell-boltzmann.svg
+    media_type: image/svg+xml
+    title: "Molecular speed distributions"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: compressibility
+    source: assets/images/compressibility.svg
+    media_type: image/svg+xml
+    title: "Compressibility factor against pressure"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: hess-cycle
+    source: assets/images/hess-cycle.svg
+    media_type: image/svg+xml
+    title: "Enthalpy diagram for burning carbon in two steps"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: coffee-cup
+    source: assets/images/coffee-cup.svg
+    media_type: image/svg+xml
+    title: "Constant-pressure calorimeter"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: em-spectrum
+    source: assets/images/em-spectrum.svg
+    media_type: image/svg+xml
+    title: "The electromagnetic spectrum"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: photoelectric
+    source: assets/images/photoelectric.svg
+    media_type: image/svg+xml
+    title: "Photoelectron kinetic energy against light frequency"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: hydrogen-levels
+    source: assets/images/hydrogen-levels.svg
+    media_type: image/svg+xml
+    title: "Energy levels and spectral series of hydrogen"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: orbital-shapes
+    source: assets/images/orbital-shapes.svg
+    media_type: image/svg+xml
+    title: "Shapes of s, p and d orbitals"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: radial-distribution
+    source: assets/images/radial-distribution.svg
+    media_type: image/svg+xml
+    title: "Radial distribution functions for hydrogen 1s, 2s and 2p"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: orbital-energies
+    source: assets/images/orbital-energies.svg
+    media_type: image/svg+xml
+    title: "Orbital energies in hydrogen and in a many-electron atom"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: ionization-trend
+    source: assets/images/ionization-trend.svg
+    media_type: image/svg+xml
+    title: "First ionization energy against atomic number"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: born-haber
+    source: assets/images/born-haber.svg
+    media_type: image/svg+xml
+    title: "Born-Haber cycle for sodium chloride"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: bond-energy-curve
+    source: assets/images/bond-energy-curve.svg
+    media_type: image/svg+xml
+    title: "Potential energy of two hydrogen atoms against distance"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: lewis-examples
+    source: assets/images/lewis-examples.svg
+    media_type: image/svg+xml
+    title: "Lewis structures of five small species"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: nitrate-resonance
+    source: assets/images/nitrate-resonance.svg
+    media_type: image/svg+xml
+    title: "Three resonance structures of the nitrate ion"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: vsepr-shapes
+    source: assets/images/vsepr-shapes.svg
+    media_type: image/svg+xml
+    title: "VSEPR shapes grouped by steric number"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: polarity
+    source: assets/images/polarity.svg
+    media_type: image/svg+xml
+    title: "Bond dipoles cancel in carbon dioxide and add in water"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: hybrid-orbitals
+    source: assets/images/hybrid-orbitals.svg
+    media_type: image/svg+xml
+    title: "sp, sp2 and sp3 hybrid orbital sets"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: sigma-pi
+    source: assets/images/sigma-pi.svg
+    media_type: image/svg+xml
+    title: "Sigma and pi bonds in ethene"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: mo-h2
+    source: assets/images/mo-h2.svg
+    media_type: image/svg+xml
+    title: "Molecular orbital diagram for H2 and He2"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: mo-n2
+    source: assets/images/mo-n2.svg
+    media_type: image/svg+xml
+    title: "Molecular orbital diagram of N2"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: mo-o2
+    source: assets/images/mo-o2.svg
+    media_type: image/svg+xml
+    title: "Molecular orbital diagram of O2"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: bands
+    source: assets/images/bands.svg
+    media_type: image/svg+xml
+    title: "Energy bands in a metal, semiconductor and insulator"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: hydrogen-bond
+    source: assets/images/hydrogen-bond.svg
+    media_type: image/svg+xml
+    title: "Hydrogen bonds between water molecules"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: hydride-boiling-points
+    source: assets/images/hydride-boiling-points.svg
+    media_type: image/svg+xml
+    title: "Boiling points of group 14 to 17 hydrides"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: heating-curve
+    source: assets/images/heating-curve.svg
+    media_type: image/svg+xml
+    title: "Heating curve of 1.00 mol of ice from −20 °C"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: phase-water
+    source: assets/images/phase-water.svg
+    media_type: image/svg+xml
+    title: "Phase diagram of water"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: phase-co2
+    source: assets/images/phase-co2.svg
+    media_type: image/svg+xml
+    title: "Phase diagram of carbon dioxide"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: unit-cells
+    source: assets/images/unit-cells.svg
+    media_type: image/svg+xml
+    title: "Simple, body-centred and face-centred cubic unit cells"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: colligative-shift
+    source: assets/images/colligative-shift.svg
+    media_type: image/svg+xml
+    title: "A solute lowers the vapour pressure and widens the liquid range"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+chapters:
+  - source: chapters/start
+  - source: chapters/lab-foundations
+  - source: chapters/stoichiometry
+  - source: chapters/gases
+  - source: chapters/energetics
+  - source: chapters/electronic-structure
+  - source: chapters/periodic-ionic
+  - source: chapters/covalent
+  - source: chapters/bonding-theories
+  - source: chapters/condensed
+  - source: chapters/lab-investigations

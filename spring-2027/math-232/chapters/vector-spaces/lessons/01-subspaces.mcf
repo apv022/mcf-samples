@@ -1,0 +1,237 @@
+---
+id: subspaces
+title: "Subspaces, null space and column space"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: test, statement: "Prove that a set is a subspace, or show with a specific vector that it is not."}
+  - {id: nulcol, statement: "Decide membership in the null space and column space and describe both by spanning vectors."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Sets that are closed"
+:::
+
+# Which sets can you not escape from?
+
+Start with a line through the origin. Add two vectors on it, or stretch one, and you're still on it. Now take a line that misses the origin. Double one of its vectors and you fall off. The first kind of set behaves like a small copy of $\mathbb R^n$ inside a bigger one. These sets are the natural containers of linear algebra: solution sets of $A\mathbf x=\mathbf0$, reachable outputs $A\mathbf x$, and later eigenspaces are all of this kind.
+
+## Definition
+
+A set $H$ of vectors in $\mathbb R^n$ is a **subspace** if
+
+1. $\mathbf0$ is in $H$;
+2. if $\mathbf u,\mathbf v$ are in $H$, then $\mathbf u+\mathbf v$ is in $H$ (**closed under addition**);
+3. if $\mathbf u$ is in $H$ and $c$ is any scalar, then $c\mathbf u$ is in $H$ (**closed under scaling**).
+
+In $\mathbb R^3$ the subspaces are exactly: $\{\mathbf0\}$, lines through the origin, planes through the origin, and $\mathbb R^3$ itself.
+
+**To prove** that $H$ is a subspace, take *arbitrary* members and check all three. **To disprove** it, one specific failure is enough. Test $\mathbf0$ first, since it's quickest.
+
+## Span is always a subspace
+
+**Theorem.** $\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}$ is a subspace of $\mathbb R^n$.
+
+**Proof.** Zero weights give $\mathbf0$. If $\mathbf u=\sum a_i\mathbf v_i$ and $\mathbf w=\sum b_i\mathbf v_i$, then $\mathbf u+\mathbf w=\sum(a_i+b_i)\mathbf v_i$ and $c\mathbf u=\sum(ca_i)\mathbf v_i$, which are again combinations of the $\mathbf v_i$. ∎
+
+It is the *smallest* subspace containing those vectors. This gives a fast proof method: **write the set as a span and you're done.**
+
+## Example 1: three sets
+
+**(a)** $H=\{(a-2b,\;b,\;3a)\}$ for all real $a,b$. Separate the parameters: $(a-2b,b,3a)=a(1,0,3)+b(-2,1,0)$. So $H=\operatorname{span}\{(1,0,3),(-2,1,0)\}$, a **subspace**.
+
+**(b)** $K=\{(x,y):x\ge0,\,y\ge0\}$. It contains $\mathbf0$ and is closed under addition. But $(1,2)$ is in $K$ and $-1(1,2)=(-1,-2)$ isn't. **Not** a subspace.
+
+**(c)** $L=\{(x,y):xy=0\}$, the two axes together. It contains $\mathbf0$ and is closed under scaling. But $(1,0)+(0,1)=(1,1)$ isn't in $L$. **Not** a subspace.
+
+(b) and (c) show that no condition follows from the others: you have to test all of them.
+
+## The null space
+
+The **null space** of an $m\times n$ matrix $A$ is $\operatorname{Nul}A=\{\mathbf x\in\mathbb R^n:A\mathbf x=\mathbf0\}$.
+
+**It is a subspace of $\mathbb R^n$.** $A\mathbf0=\mathbf0$. If $A\mathbf u=A\mathbf v=\mathbf0$, then $A(\mathbf u+\mathbf v)=\mathbf0+\mathbf0=\mathbf0$ and $A(c\mathbf u)=c\mathbf0=\mathbf0$. ∎
+
+So any set defined by homogeneous linear equations is a subspace, at once. For example $\{(x,y,z):x-2y+5z=0\}$ is $\operatorname{Nul}[1\ {-2}\ 5]$.
+
+- *Test for membership*: easy. Multiply and see if you get $\mathbf0$.
+- *List of members*: needs work. Solve $A\mathbf x=\mathbf0$ in parametric vector form.
+
+## The column space
+
+The **column space** $\operatorname{Col}A$ is the span of the columns of $A$. Equivalently it is the set of all outputs $\{A\mathbf x\}$. It is a subspace of $\mathbb R^m$.
+
+- *List of members*: easy. Take combinations of the columns.
+- *Test for membership*: needs work. $\mathbf b$ is in $\operatorname{Col}A$ exactly when $A\mathbf x=\mathbf b$ is consistent.
+
+The two spaces live in different places. For a $3\times5$ matrix, $\operatorname{Nul}A$ is in $\mathbb R^5$ (inputs) and $\operatorname{Col}A$ is in $\mathbb R^3$ (outputs).
+
+## Example 2: describe both spaces
+
+**Problem.** Let $A=\begin{bmatrix}1&2&-1&1\\2&4&1&5\\3&6&0&6\end{bmatrix}$. Find a spanning set for $\operatorname{Nul}A$, and an equation that decides whether $\mathbf b$ is in $\operatorname{Col}A$.
+
+**Null space.** $R_2-2R_1=(0,0,3,3)$, $R_3-3R_1=(0,0,3,3)$. The RREF has rows $(1,2,0,2)$, $(0,0,1,1)$, $\mathbf0$. So $x_1=-2x_2-2x_4$, $x_3=-x_4$:
+
+$$
+\operatorname{Nul}A=\operatorname{span}\left\{\begin{bmatrix}-2\\1\\0\\0\end{bmatrix},\begin{bmatrix}-2\\0\\-1\\1\end{bmatrix}\right\}.
+$$
+
+**Check** the second: row 2 gives $-4+0-1+5=0$ ✓.
+
+**Column space.** With $\mathbf b$ on the right, the last row becomes $b_3-3b_1-(b_2-2b_1)=b_3-b_1-b_2$. So $\operatorname{Col}A$ is the plane $b_3=b_1+b_2$ in $\mathbb R^3$. **Check**: each column satisfies it, since $3=1+2$, $6=2+4$, $0=-1+1$, $6=1+5$ ✓.
+
+## Common mistakes
+
+- **Proving with an example.** "$(1,0,3)$ and $(-2,1,0)$ add to something in $H$" shows nothing about all members. Use letters.
+- **"It contains zero, so it's a subspace".** That is necessary, not sufficient.
+- **Calling $\{\mathbf x:A\mathbf x=\mathbf b\}$ a subspace** when $\mathbf b\neq\mathbf0$. It misses the origin.
+- Mixing up where the spaces live.
+
+## Recap
+
+- Subspace: contains $\mathbf0$, closed under addition and scaling.
+- Fast proofs: write the set as a span, or as a null space.
+- $\operatorname{Nul}A$: inputs sent to $\mathbf0$. $\operatorname{Col}A$: reachable outputs.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_select
+prompt: 'Which are subspaces of $\mathbb R^3$?'
+options:
+  - {id: a, text: '$\{(x,y,z):x+y+z=0\}$'}
+  - {id: b, text: '$\{(x,y,z):x+y+z=1\}$', feedback: 'It doesn''t contain $\mathbf0$.'}
+  - {id: c, text: '$\{(s,\,2s-t,\,t):s,t\in\mathbb R\}$'}
+  - {id: d, text: '$\{(x,y,z):z=x^2\}$', feedback: '$(1,0,1)$ is in the set but $2(1,0,1)=(2,0,2)$ isn''t, since $2\neq4$.'}
+answer: [a, c]
+scoring: partial
+hint: "Can the set be written as a null space or a span?"
+explanation: '(a) is $\operatorname{Nul}[1\ 1\ 1]$. (c) is $\operatorname{span}\{(1,2,0),(0,-1,1)\}$. (b) misses the origin and (d) isn''t closed under scaling.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'For which $k$ is $(3,-1,k)$ in the null space of $\begin{bmatrix}1&1&-2\\2&4&-2\end{bmatrix}$?'
+answer: 1
+tolerance: 0.001
+hint: "Multiply and set both entries to zero."
+explanation: 'Row 1: $3-1-2k=0$ gives $k=1$. Row 2: $6-4-2=0$, which agrees.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'The column space of $\begin{bmatrix}1&3\\2&5\\4&9\end{bmatrix}$ is a plane $b_3=pb_1+qb_2$. Find $p$.'
+answer: -2
+tolerance: 0.001
+hint: "Each column must satisfy the equation."
+explanation: 'Column 1: $4=p+2q$. Column 2: $9=3p+5q$. From the first $p=4-2q$: $12-6q+5q=9$, so $q=3$, $p=-2$. The plane is $b_3=-2b_1+3b_2$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'Why is $S=\{(x,y):x^2=y^2\}$ **not** a subspace of $\mathbb R^2$?'
+options:
+  - {id: a, text: 'It doesn''t contain the zero vector.', feedback: '$0^2=0^2$, so it does.'}
+  - {id: b, text: 'It isn''t closed under scaling.', feedback: '$(cx)^2=(cy)^2$ whenever $x^2=y^2$, so it is.'}
+  - {id: c, text: 'Its equation contains a square, so it can''t be a subspace.', feedback: 'That isn''t a proof: $\{(x,y):x^2=0\}$ is a subspace, namely the $y$-axis.'}
+  - {id: d, text: 'It isn''t closed under addition: $(1,1)$ and $(1,-1)$ are in $S$ but their sum is not.', feedback: 'Right.'}
+answer: d
+hint: "The set is a pair of lines."
+explanation: '$S$ consists of the lines $y=x$ and $y=-x$. The sum $(1,1)+(1,-1)=(2,0)$ has $4\neq0$, so it isn''t in $S$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  $A$ is a $4\times7$ matrix. $\operatorname{Nul}A$ is a subspace of $\mathbb R^p$ and $\operatorname{Col}A$ is a subspace of $\mathbb R^q$. Enter $10p+q$.
+answer: 74
+tolerance: 0.001
+hint: "Inputs have as many entries as $A$ has columns."
+explanation: '$A\mathbf x$ needs $\mathbf x$ in $\mathbb R^7$, so $p=7$. Columns have 4 entries, so $q=4$, and $10p+q=74$.'
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: |-
+  Order the proof that the intersection $H\cap K$ of two subspaces of $\mathbb R^n$ is a subspace.
+items:
+  - {id: zero, text: '$\mathbf0$ is in $H$ and in $K$, so it is in $H\cap K$.'}
+  - {id: take, text: 'Let $\mathbf u,\mathbf v\in H\cap K$ and let $c$ be a scalar. Then $\mathbf u,\mathbf v$ are in $H$ and also in $K$.'}
+  - {id: closed, text: '$H$ is closed, so $\mathbf u+\mathbf v$ and $c\mathbf u$ are in $H$. In the same way they are in $K$.'}
+  - {id: both, text: 'Being in both, $\mathbf u+\mathbf v$ and $c\mathbf u$ are in $H\cap K$, so $H\cap K$ is a subspace.'}
+answer: [zero, take, closed, both]
+scoring: partial
+hint: "Check the zero vector, then take arbitrary members."
+explanation: 'Zero first; then arbitrary members; use closure in each subspace separately; conclude for the intersection. For **unions** the claim is false: two different lines through the origin are the standard counterexample.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: true_false
+prompt: 'If $H$ is a subspace of $\mathbb R^n$ and $\mathbf u+\mathbf v$ is in $H$, then $\mathbf u$ and $\mathbf v$ are both in $H$.'
+answer: false
+hint: "Closure goes one way."
+explanation: 'False. Take $H=\{(x,0)\}$, $\mathbf u=(1,1)$, $\mathbf v=(1,-1)$. The sum $(2,0)$ is in $H$ but neither vector is.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which set equals $\{(2a+b,\;a,\;-b)\;:\;a,b\in\mathbb R\}$?'
+options:
+  - {id: a, text: '$\operatorname{span}\{(2,1,-1)\}$', feedback: 'There are two independent parameters, so one vector isn''t enough.'}
+  - {id: b, text: '$\operatorname{span}\{(2,1,0),(1,0,-1)\}$', feedback: 'Right.'}
+  - {id: c, text: '$\operatorname{span}\{(2,1),(1,0),(0,-1)\}$', feedback: 'These have two entries. The set is in $\mathbb R^3$.'}
+  - {id: d, text: '$\operatorname{span}\{(2,1,0),(1,0,1)\}$', feedback: 'The last entry is $-b$, so the second vector ends in $-1$.'}
+answer: b
+hint: "Collect the terms in $a$ and the terms in $b$."
+explanation: '$(2a+b,a,-b)=a(2,1,0)+b(1,0,-1)$. As a plane it is $x=2y-z$, and both vectors satisfy that.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Is $\mathbf b=(1,k,3)$ in $\operatorname{Col}A$ for $A=\begin{bmatrix}1&0&2\\2&1&3\\1&1&1\end{bmatrix}$? It is for exactly one $k$. Find it.'
+answer: 4
+tolerance: 0.001
+hint: "Row reduce with $\\mathbf b$ attached."
+explanation: '$R_2-2R_1=(0,1,-1\mid k-2)$, $R_3-R_1=(0,1,-1\mid2)$. Consistency needs $2-(k-2)=0$, so $k=4$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'The set of all solutions of $A\mathbf x=\mathbf b$, with $\mathbf b\neq\mathbf0$, is never a subspace.'
+answer: true
+hint: "Substitute $\\mathbf x=\\mathbf0$."
+explanation: 'True. $A\mathbf0=\mathbf0\neq\mathbf b$, so the set doesn''t contain $\mathbf0$. (If there are no solutions the set is empty, and it doesn''t contain $\mathbf0$ either.)'
+```
+
+:::mcf-end

@@ -1,0 +1,10 @@
+id: areas-volumes-work
+title: "Areas, volumes, work and averages"
+description: "Build integrals from words and pictures by asking what one thin slice is worth."
+lessons:
+  - lessons/01-area-between-curves.mcf
+  - lessons/02-volumes-by-slicing.mcf
+  - lessons/03-cylindrical-shells.mcf
+  - lessons/04-work.mcf
+  - lessons/05-average-value.mcf
+  - lessons/06-chapter-review.mcf

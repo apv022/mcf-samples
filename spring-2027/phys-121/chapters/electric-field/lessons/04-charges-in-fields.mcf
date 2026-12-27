@@ -1,0 +1,291 @@
+---
+id: charges-in-fields
+title: 'Motion of charges and dipoles in electric fields'
+description: 'Uniform acceleration in a field, deflection between plates, drag balance, and torque and energy of a dipole.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: motion-in-field
+    statement: 'Predict the motion of a charged particle in a uniform electric field.'
+  - id: dipole-in-field
+    statement: 'Find the torque on and potential energy of a dipole in a uniform field.'
+completion:
+  all:
+    - activity: charges-in-fields-notes
+      requirement: viewed
+    - activity: charges-in-fields-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: charges-in-fields-notes
+title: 'What a field does to matter'
+:::
+
+# Motion of charges and dipoles in electric fields
+
+An inkjet printer throws drops at paper and steers each one into place. A photocopier moves powder to exactly the right spots. A microwave oven heats soup by shaking its water molecules. All of them use $\vec F=q\vec E$, so this lesson is mechanics with a new force.
+
+## A charge in a uniform field
+
+If $\vec E$ is uniform, the acceleration is constant:
+
+$$
+\vec a=\frac{q\vec E}{m}.
+$$
+
+Everything about projectiles carries over with $g$ replaced by $qE/m$. Gravity itself can be ignored for electrons, protons and ions, but not for drops and beads. Compare $qE$ with $mg$ if in doubt.
+
+## Example 1: steering an electron
+
+![An electron enters between plates with a downward field and follows a parabola toward the positive upper plate, then a straight line.](asset:plates-deflection)
+
+*An electron moving horizontally at $2.00\times10^7$ m/s enters the space between plates 4.00 cm long, where $E=8.00\times10^3$ N/C points down. Find its sideways displacement and direction when it leaves.*
+
+**Plan.** Horizontal: constant velocity, which gives the time. Vertical: constant acceleration, upward because the electron is negative.
+
+**Solve.**
+
+$$
+t=\frac L{v_0}=\frac{0.0400}{2.00\times10^7}=2.00\times10^{-9}\ \mathrm s,\qquad
+a=\frac{eE}{m}=\frac{(1.60\times10^{-19})(8.00\times10^3)}{9.11\times10^{-31}}=1.405\times10^{15}\ \mathrm{m/s^2}.
+$$
+
+$$
+y=\tfrac12at^2=2.81\times10^{-3}\ \mathrm m,\qquad v_y=at=2.81\times10^6\ \mathrm{m/s},\qquad \tan\theta=\frac{v_y}{v_0}=0.1405,\ \theta=8.0^\circ.
+$$
+
+**Check.** Gravity in this time moves it $\frac12gt^2\approx2\times10^{-17}$ m. Ignoring it was fine. In symbols, $y=\dfrac{eEL^2}{2mv_0^2}$: a faster electron is deflected less, as you'd expect.
+
+## Example 2: a drop held still
+
+*An oil drop of radius $1.20\ \mathrm{\mu m}$ and density $860\ \mathrm{kg/m^3}$ hangs at rest in a field of $1.27\times10^5$ N/C pointing down. How many excess electrons does it carry?*
+
+**Solve.** $m=\rho\cdot\frac43\pi r^3=860(7.238\times10^{-18})=6.225\times10^{-15}$ kg. Balance needs an upward electric force, so the charge is negative, with
+
+$$
+\lvert q\rvert=\frac{mg}{E}=\frac{(6.225\times10^{-15})(9.81)}{1.27\times10^5}=4.81\times10^{-19}\ \mathrm C=3.0\,e .
+$$
+
+**Check.** The answer is a whole number of $e$, as it has to be. Robert Millikan used this idea to measure $e$.
+
+## A dipole in a uniform field
+
+![A dipole at angle theta to a uniform field. Equal and opposite forces qE act on its two ends, making a torque.](asset:dipole-torque)
+
+The two forces on a dipole are $+q\vec E$ and $-q\vec E$. The net force is zero, but they act at different points, so there is a torque. With arm $s\sin\theta$ between their lines of action, $\tau=qE\,s\sin\theta$:
+
+$$
+\tau=pE\sin\theta,\qquad \vec\tau=\vec p\times\vec E .
+$$
+
+It turns $\vec p$ toward $\vec E$. The work done in turning gives the potential energy, with zero chosen at $\theta=90^\circ$:
+
+$$
+U=-pE\cos\theta=-\vec p\cdot\vec E .
+$$
+
+Lowest energy when aligned ($\theta=0$), highest when opposite ($180^\circ$). In a **non-uniform** field the two forces differ in size too, and an aligned dipole is pulled toward the stronger field. That's why neutral dust sticks to a charged screen.
+
+A microwave oven reverses its field $2.45\times10^9$ times a second. Water molecules, being dipoles, try to follow, jostle their neighbours, and the food warms up.
+
+## Example 3: turning a molecule
+
+*A water molecule ($p=6.2\times10^{-30}$ C·m) sits in a field of $3.0\times10^5$ N/C. How much energy does it take to turn it from aligned to opposite? Compare with the thermal energy $k_BT=4.1\times10^{-21}$ J at room temperature.*
+
+**Solve.** $\Delta U=pE-(-pE)=2pE=2(6.2\times10^{-30})(3.0\times10^5)=3.7\times10^{-24}$ J. That is about 1000 times less than $k_BT$. So in ordinary fields thermal motion nearly randomizes the molecules, and only a slight average alignment remains.
+
+## Common mistakes
+
+- **Sending the electron along the field.** Negative charges accelerate opposite to $\vec E$.
+- **Using the plate length as the vertical distance.** Horizontal and vertical motion share only the time.
+- **Thinking a dipole in a uniform field moves off.** It rotates. The net force is zero.
+- **Taking $\theta$ from the wrong direction.** $\vec p$ points from the negative to the positive end.
+
+## Recap
+
+$\vec a=q\vec E/m$; deflection $y=\dfrac{qEL^2}{2mv_0^2}$; $\tau=pE\sin\theta$; $U=-pE\cos\theta$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: charges-in-fields-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the acceleration of a proton in a uniform field of 5.00 kN/C, in $\mathrm{m/s^2}$?'
+answer: 4.79e+11
+unit: 'm/s^2'
+tolerance:
+  relative: 0.02
+hint: '$a=qE/m$.'
+explanation: '$a=(1.60\times10^{-19})(5.00\times10^3)/(1.67\times10^{-27})=4.79\times10^{11}\ \mathrm{m/s^2}$, along the field.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'An electron starts from rest and moves 2.00 cm in a uniform field of $5.00\times10^3$ N/C. What is its final speed, in m/s?'
+answer: 5.93e+6
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: 'Use $v^2=2ax$ or the work done by the field.'
+explanation: '$W=eEd=(1.60\times10^{-19})(5.00\times10^3)(0.0200)=1.60\times10^{-17}$ J. $v=\sqrt{2W/m}=\sqrt{3.513\times10^{13}}=5.93\times10^6$ m/s.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A proton moving at $4.00\times10^5$ m/s enters a uniform field of $2.00\times10^3$ N/C perpendicular to its velocity. The field region is 7.84 cm long. By how much is it deflected on leaving, in mm?'
+answer: 3.68
+unit: 'mm'
+tolerance:
+  relative: 0.02
+hint: 'Get the time from the horizontal motion.'
+explanation: '$t=0.0784/(4.00\times10^5)=1.96\times10^{-7}$ s. $a=(1.60\times10^{-19})(2.00\times10^3)/(1.67\times10^{-27})=1.916\times10^{11}\ \mathrm{m/s^2}$. $y=\frac12at^2=3.68\times10^{-3}$ m $=3.68$ mm.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'An electron and a proton are released from rest in the same uniform field and each travels the same distance $d$. Which quantity is **the same** for both?'
+options:
+  - id: a
+    text: 'Final speed'
+    feedback: 'The same energy with less mass means the electron is much faster.'
+  - id: b
+    text: 'Size of the momentum at the end'
+    feedback: '$p=\sqrt{2mK}$ is larger for the proton.'
+  - id: c
+    text: 'Time taken'
+    feedback: 'The electron''s acceleration is about 1800 times larger.'
+  - id: d
+    text: 'Kinetic energy at the end'
+    feedback: 'Correct: both gain $eEd$.'
+answer: d
+hint: 'Work done is force times distance.'
+explanation: 'The force has size $eE$ for both, so the work, and hence the final kinetic energy, is $eEd$ for both.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A dipole with $p=5.0\times10^{-30}$ C·m makes an angle of $30^\circ$ with a field of $4.0\times10^5$ N/C. What is the size of the torque in N·m (two significant figures)?'
+answer: 1.0e-24
+unit: 'N·m'
+tolerance:
+  relative: 0.03
+hint: '$\tau=pE\sin\theta$.'
+explanation: '$\tau=(5.0\times10^{-30})(4.0\times10^5)(0.50)=1.0\times10^{-24}$ N·m.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A dipole sits in a uniform field with $\vec p$ exactly **opposite** to $\vec E$. Which is true?'
+options:
+  - id: a
+    text: 'The torque is a maximum.'
+    feedback: 'That is at $90^\circ$.'
+  - id: b
+    text: 'The torque is zero, and the equilibrium is stable.'
+    feedback: 'Stable equilibrium is the energy minimum, at $\theta=0$.'
+  - id: c
+    text: 'The torque is zero, and the equilibrium is unstable.'
+    feedback: 'Correct: any small turn grows.'
+  - id: d
+    text: 'There is a net force on the dipole.'
+    feedback: 'In a uniform field the two forces cancel at any angle.'
+answer: c
+hint: 'Evaluate $\tau$ and $U$ at $180^\circ$.'
+explanation: '$\sin180^\circ=0$, so $\tau=0$. $U=-pE\cos180^\circ=+pE$ is the maximum energy, so the equilibrium is unstable.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: charges-in-fields-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A bead of mass 0.0250 g and charge $+80.0$ nC hangs on a light thread in a uniform horizontal field. The thread makes $45.0^\circ$ with the vertical. What is the field strength in N/C?'
+answer: 3070
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$\tan\theta=qE/(mg)$.'
+explanation: '$E=mg\tan\theta/q=(2.50\times10^{-5})(9.81)(1.00)/(8.00\times10^{-8})=3.07\times10^3$ N/C.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'An electron moving at $1.00\times10^7$ m/s along a uniform field is slowed by it to rest. The field is $1.00\times10^4$ N/C. How far does it go, in cm?'
+answer: 2.85
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Kinetic energy lost equals $eEd$.'
+explanation: '$d=\dfrac{mv^2}{2eE}=\dfrac{(9.11\times10^{-31})(1.00\times10^{14})}{2(1.60\times10^{-19})(1.00\times10^4)}=0.0285$ m $=2.85$ cm.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'If the speed of an electron entering a pair of deflection plates is doubled, its deflection on leaving becomes'
+options:
+  - id: a
+    text: '1/4 as large.'
+    feedback: 'Correct: $y\propto1/v_0^2$.'
+  - id: b
+    text: '1/2 as large.'
+    feedback: 'The time halves, but the displacement goes as time squared.'
+  - id: c
+    text: '4 times as large.'
+    feedback: 'Faster particles spend less time in the field.'
+  - id: d
+    text: 'the same.'
+    feedback: 'Less time in the field means less deflection.'
+answer: a
+hint: '$y=\frac12a(L/v_0)^2$.'
+explanation: 'Doubling $v_0$ halves the time, and $y\propto t^2$, so $y$ falls to 1/4.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'How much work, in J, must you do to turn a dipole of moment $1.2\times10^{-29}$ C·m from aligned with a $5.0\times10^5$ N/C field to perpendicular to it (two significant figures)?'
+answer: 6.0e-24
+unit: 'J'
+tolerance:
+  relative: 0.03
+hint: '$W=U_f-U_i$.'
+explanation: '$W=0-(-pE)=pE=(1.2\times10^{-29})(5.0\times10^5)=6.0\times10^{-24}$ J.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'A neutral bit of paper is attracted to a charged rod because'
+options:
+  - id: a
+    text: 'gravity between them is larger when the rod is charged.'
+    feedback: 'Gravity doesn''t depend on charge and is far too weak.'
+  - id: b
+    text: 'the rod''s field is uniform, and it pulls on both signs equally.'
+    feedback: 'In a uniform field the net force on a dipole is zero.'
+  - id: c
+    text: 'the paper is polarized, and the rod''s field is stronger at the nearer, opposite charges.'
+    feedback: 'Correct: this needs a non-uniform field.'
+  - id: d
+    text: 'the paper picks up a net charge from the rod through the air.'
+    feedback: 'Attraction starts long before any charge crosses.'
+answer: c
+hint: 'Compare the forces on the two ends of an induced dipole.'
+explanation: 'The rod induces dipoles with the opposite charge nearer. In a field that gets weaker with distance, the pull on the near side beats the push on the far side.'
+```
+
+:::mcf-end

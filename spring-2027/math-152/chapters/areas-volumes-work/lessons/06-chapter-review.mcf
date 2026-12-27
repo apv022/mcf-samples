@@ -1,0 +1,171 @@
+---
+id: applications-review
+title: "Chapter review: areas, volumes, work and averages"
+description: "Mixed setup and computation problems."
+estimated_duration: PT75M
+completion:
+  all:
+    - activity: ch2-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch2-map
+title: "One slice decides everything"
+:::
+
+For each problem, draw the picture and write **one slice in words** before you write an integral:
+
+- area: (length of strip)·(thickness)
+- volume: (face area)·(thickness), or for a shell $2\pi$(radius)(height)·(thickness)
+- work: (force at this position)·(step), or (weight of layer)·(its lift)
+- average: (integral) ÷ (length of the interval)
+
+If you can say the slice, the limits follow from the question "where do the slices start and stop?"
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch2-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Find the area enclosed by $y=x^2-2x$ and $y=4-x^2$.'
+answer: 9
+tolerance: {absolute: 0.02}
+hint: 'Set the curves equal. The limits are $-1$ and $2$.'
+explanation: '$2x^2-2x-4=0$ gives $x=-1,2$. The second curve is on top at $x=0$. $A=\int_{-1}^2(4+2x-2x^2)dx=\left(4x+x^2-\frac23x^3\right)\Big|_{-1}^2=\frac{20}3-\left(-\frac73\right)=9$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'The region bounded by $y=\sqrt x$, $y=3$ and the $y$-axis is rotated about the line $y=3$. Find the volume to 2 decimal places.'
+answer: 42.41
+tolerance: {absolute: 0.08}
+hint: 'The region touches the axis $y=3$, so the slices are discs of radius $3-\sqrt x$.'
+explanation: '$V=\pi\int_0^9(3-\sqrt x)^2dx=\pi\int_0^9(9-6\sqrt x+x)dx=\pi(81-108+40.5)=13.5\pi\approx42.41$.'
+```
+
+```mcf-question
+id: q3
+type: multiple_choice
+prompt: 'The region under $y=x^4+2x$ on $[0,1]$ is rotated about the $y$-axis. Which setup is correct and practical?'
+options:
+  - {id: a, text: '$\displaystyle\pi\int_0^3x^2\,dy$ with $x$ solved from $y=x^4+2x$', feedback: 'You cannot solve that quartic neatly, and the region is on the side of the curve away from this disc.'}
+  - {id: b, text: '$\displaystyle\pi\int_0^1(x^4+2x)^2\,dx$', feedback: 'This is rotation about the $x$-axis.'}
+  - {id: c, text: '$\displaystyle2\pi\int_0^1(x^4+2x)\,dx$', feedback: 'The radius $x$ is missing.'}
+  - {id: d, text: '$\displaystyle2\pi\int_0^1x(x^4+2x)\,dx$', feedback: 'Correct.'}
+answer: d
+hint: 'Vertical strips are parallel to the $y$-axis.'
+explanation: 'Shells with radius $x$ and height $x^4+2x$: $V=2\pi\left(\frac16+\frac23\right)=\frac{5\pi}3\approx5.24$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'A 15 m chain of total mass 40 kg hangs from a winch with a 100 kg load at its lower end. How much work, in joules, raises the load by 7.5 m? Give the nearest 10 J.'
+answer: 9555
+unit: J
+tolerance: {absolute: 15}
+hint: 'The chain has $\frac83$ kg per metre, and $15-y$ metres still hang after the load rises $y$ metres.'
+explanation: '$W=9.8\int_0^{7.5}\left[100+\frac83(15-y)\right]dy=9.8\left[750+\frac83(112.5-28.125)\right]=9.8(750+225)=9555$ J.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Find the average value of $f(x)=\frac1{1+x^2}$ on $[0,\sqrt3]$, to 3 decimal places.'
+answer: 0.605
+tolerance: {absolute: 0.002}
+hint: 'You need the arctangent of $\sqrt3$.'
+explanation: '$\frac1{\sqrt3}\arctan\sqrt3=\frac{\pi}{3\sqrt3}\approx0.605$. It lies between $f(\sqrt3)=0.25$ and $f(0)=1$ ✓.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'The base of a solid is the region inside the ellipse $\frac{x^2}9+\frac{y^2}4=1$. Cross-sections perpendicular to the $x$-axis are squares. Find the volume.'
+answer: 64
+tolerance: {absolute: 0.2}
+hint: 'The side of the square is $2y$, and $y^2=4\left(1-\frac{x^2}9\right)$.'
+explanation: '$A(x)=(2y)^2=16\left(1-\frac{x^2}9\right)$, so $V=16\int_{-3}^3\left(1-\frac{x^2}9\right)dx=16(6-2)=64$.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'A trough 6 m long has semicircular ends of radius 1 m, flat side up. It is full of water. Find the work to pump the water to the level of the top edge, in kJ, to 1 decimal place.'
+answer: 39.2
+unit: kJ
+tolerance: {absolute: 0.2}
+hint: 'With $y$ the depth below the top, a layer has width $2\sqrt{1-y^2}$ and rises $y$.'
+explanation: '$W=9800\cdot6\int_0^12y\sqrt{1-y^2}\,dy=58\,800\cdot\frac23=39\,200$ J $=39.2$ kJ (use $u=1-y^2$).'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Find the total area enclosed by $x=y^3$ and $x=y$.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+hint: 'The curves cross at $y=-1$, $0$ and $1$.'
+explanation: 'By symmetry $A=2\int_0^1(y-y^3)dy=2\left(\frac12-\frac14\right)=\frac12$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'The region between $y=x$ and $y=x^2$ is rotated about the line $x=2$. Find the volume to 3 decimal places.'
+answer: 1.571
+tolerance: {absolute: 0.005}
+hint: 'Shells: the radius is $2-x$.'
+explanation: '$V=2\pi\int_0^1(2-x)(x-x^2)dx=2\pi\int_0^1(2x-3x^2+x^3)dx=2\pi\left(1-1+\frac14\right)=\frac\pi2\approx1.571$. Check: area $\frac16$ times $2\pi(1.5)$ is also $\frac\pi2$ ✓.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A vase is 20 cm tall inside, and its radius at height $y$ cm is $r(y)=4+\sin\left(\frac{\pi y}{10}\right)$ cm. How much water does it hold when full? Give the answer in mL (1 mL = 1 cm³), to the nearest 5 mL.'
+answer: 1037
+unit: mL
+tolerance: {absolute: 5}
+hint: 'Expand $r^2$ and use $\sin^2\theta=\frac{1-\cos2\theta}2$. The sine completes one full cycle.'
+explanation: '$V=\pi\int_0^{20}\left(16+8\sin\frac{\pi y}{10}+\sin^2\frac{\pi y}{10}\right)dy=\pi(320+0+10)=330\pi\approx1037$ mL.'
+```
+
+```mcf-question
+id: q11
+type: ordering
+prompt: 'Order the steps for setting up a pumping problem.'
+items:
+  - {id: s1, text: 'Write $dW=\rho g\,A(y)\,(\text{lift})\,dy$ and integrate over the depths where there is water.'}
+  - {id: s2, text: 'Choose the variable $y$ and state where $y=0$ is.'}
+  - {id: s3, text: 'Compare the result with (total weight) times (a typical lift).'}
+  - {id: s4, text: 'Use the shape of the tank to write the layer''s area $A(y)$, and write its lift distance in terms of $y$.'}
+answer: [s2, s4, s1, s3]
+scoring: partial
+hint: 'You cannot write an area or a distance before the variable has a meaning.'
+explanation: 'The coordinate comes first, since both the area and the lift depend on it. Then the slice, then the integral over the water, then the size check.'
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'A region $D$ with area 5 lies entirely between $x=2$ and $x=3$. It is rotated about the $y$-axis. Which value is a possible volume?'
+options:
+  - {id: a, text: '30', feedback: 'Every point travels at least $2\pi(2)$, so the volume is at least $20\pi\approx62.8$.'}
+  - {id: b, text: '80', feedback: 'Correct.'}
+  - {id: c, text: '120', feedback: 'Every point travels at most $2\pi(3)$, so the volume is at most $30\pi\approx94.2$.'}
+  - {id: d, text: '15', feedback: 'That is area times radius, without the factor $2\pi$ for a full turn.'}
+answer: b
+hint: 'Use shells and bound the radius: $2\le x\le3$.'
+explanation: '$V=\int2\pi x\,h(x)\,dx$ with $2\le x\le3$ and $\int h\,dx=5$, so $62.8\le V\le94.2$. Only 80 fits.'
+```
+
+:::mcf-end

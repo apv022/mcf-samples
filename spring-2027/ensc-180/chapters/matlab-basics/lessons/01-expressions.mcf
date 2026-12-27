@@ -1,0 +1,397 @@
+---
+id: expressions
+title: 'Expressions, variables and precedence'
+description: 'How MATLAB evaluates arithmetic, stores results in variables, and displays them.'
+estimated_duration: PT50M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+completion:
+  all:
+  - activity: expressions-notes
+    requirement: viewed
+  - activity: expressions-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: expressions-notes
+title: Evaluating expressions
+:::
+
+# Expressions, variables and precedence
+
+A robot arm's motor needs $\tau = \frac{mgL\cos\theta}{2}$ newton-metres to hold a uniform link still. You could use a calculator. The reason to use a program is that you will need this number for a thousand angles, for several arms, and again next month when the mass changes. The first step is to write one formula without a mistake.
+
+## The command window and the workspace
+
+At the prompt `>>` you type an expression and MATLAB evaluates it. A result that you don't name goes into a variable called `ans`. A named result is stored by an **assignment**, `name = expression`. The set of variables that currently exist is the **workspace**.
+
+```matlab
+m = 2.4;        % kg
+g = 9.81;       % m/s^2
+L = 0.60;       % m
+theta = pi/6;   % rad
+tau = m*g*L*cos(theta)/2
+```
+```text
+tau = 6.1169
+```
+
+A semicolon at the end of a statement hides its output. It does not change what is computed. Everything after `%` is a comment. MATLAB shows about five significant digits, but it stores and uses about sixteen; `format long` shows more of them, and `format short` returns to the default.
+
+Names start with a letter, contain only letters, digits and underscores, and are **case-sensitive**: `L` and `l` are different variables. `pi`, `Inf` (infinity), `NaN` (not a number), `i` and `j` (the imaginary unit) and `eps` are built in. You *can* overwrite them (`pi = 3` is legal), which is why you should not. `clear pi` restores the built-in meaning.
+
+## Precedence: what happens first
+
+MATLAB works in this order. Operators on the same level go left to right.
+
+1. parentheses `( )`
+2. powers `^` and transpose
+3. unary signs: `-x`
+4. `*` `/` `\`
+5. `+` `-`
+6. the colon operator, then comparisons, then logic (later lessons)
+
+Three consequences cause most formula errors.
+
+**The minus sign waits for the power.** `-3^2` is $-(3^2)=-9$. Write `(-3)^2` for 9.
+
+**Division takes only the next factor.** `a/2*b` is $\frac{a}{2}b$, not $\frac{a}{2b}$. For a denominator with more than one factor, use parentheses: `a/(2*b)`.
+
+**Powers go left to right.** `2^3^2` is $(2^3)^2=64$. In written mathematics $2^{3^2}=2^9=512$. Use parentheses and nobody has to remember.
+
+```matlab
+disp([-3^2, (-3)^2, 12/2*3, 12/(2*3), 2^3^2, 2^(3^2)])
+```
+```text
+-9 9 18 2 64 512
+```
+
+There is **no implied multiplication**. `2x` and `3(x+1)` are errors; write `2*x` and `3*(x+1)`.
+
+## Worked example 1: translate a formula
+
+*State.* The impedance magnitude of a series RL circuit is $|Z|=\sqrt{R^2+(2\pi fL)^2}$. Find it for $R=120\ \Omega$, $L=50$ mH, $f=400$ Hz.
+
+*Plan.* Convert millihenries to henries, compute the reactance on its own line, then combine. Naming the intermediate value makes it checkable.
+
+*Solve.*
+
+```matlab
+R = 120;            % ohm
+L = 50e-3;          % H   (50 mH)
+f = 400;            % Hz
+X = 2*pi*f*L;       % reactance, ohm
+Z = sqrt(R^2 + X^2);
+fprintf('X = %.2f ohm, |Z| = %.2f ohm\n', X, Z)
+```
+```text
+X = 125.66 ohm, |Z| = 173.76 ohm
+```
+
+*Check.* $|Z|$ must be larger than each of $R$ and $X$, and smaller than their sum 245.66: it is. At $f=0$ the formula gives $|Z|=R$, as it should for an ideal inductor at DC.
+
+`50e-3` is scientific notation for $50\times10^{-3}$. The `e` means "times ten to the power", and has nothing to do with the constant $e$, which is `exp(1)`.
+
+## Built-in functions you need at once
+
+| Mathematics | MATLAB | Note |
+|---|---|---|
+| $\sqrt x$, $\lvert x\rvert$ | `sqrt(x)`, `abs(x)` | `sqrt(-4)` gives `0 + 2i`, not an error |
+| $e^x$ | `exp(x)` | `e^x` fails: there is no variable `e` in MATLAB |
+| $\ln x$, $\log_{10}x$, $\log_2x$ | `log(x)`, `log10(x)`, `log2(x)` | `log` is the *natural* logarithm |
+| $\sin x$ with $x$ in radians | `sin(x)` | `sind(x)` takes degrees |
+| $\tan^{-1}(y/x)$, right quadrant | `atan2(y,x)` | `atan(y/x)` loses the quadrant |
+| rounding | `round`, `floor`, `ceil`, `fix` | `fix` rounds toward zero |
+| remainder | `mod(a,b)`, `rem(a,b)` | they differ when signs differ |
+
+The rounding functions are easy to mix up for negative numbers: `floor(-2.7)` is `-3` (down), `ceil(-2.7)` is `-2` (up), and `fix(-2.7)` is `-2` (toward zero). For remainders, `mod(-7,3)` is `2` (takes the sign of the divisor), while `rem(-7,3)` is `-1` (takes the sign of the first number). `mod` is the one you want for wrapping angles and clock arithmetic.
+
+## Worked example 2: a formula with several traps
+
+*State.* A projectile launched at speed $v$ and angle $\alpha$ from height $h$ travels a horizontal distance
+$$d=\frac{v\cos\alpha}{g}\left(v\sin\alpha+\sqrt{(v\sin\alpha)^2+2gh}\right).$$
+Find $d$ for $v=15$ m/s, $\alpha=40^\circ$, $h=1.8$ m.
+
+*Plan.* The angle is in degrees. Name $v_x$ and $v_y$ to avoid repeating subexpressions.
+
+*Solve.*
+
+```matlab
+v = 15;  alpha = 40;  h = 1.8;  g = 9.81;
+vx = v*cosd(alpha);
+vy = v*sind(alpha);
+d  = vx/g*(vy + sqrt(vy^2 + 2*g*h));
+fprintf('d = %.2f m\n', d)
+```
+```text
+d = 24.56 m
+```
+
+*Check.* With $h=0$ the formula should reduce to the level-ground range $v^2\sin(2\alpha)/g$. That is a test the code can run itself:
+
+```matlab
+d0 = vx/g*(vy + sqrt(vy^2 + 0));
+fprintf('%.4f %.4f\n', d0, v^2*sind(2*alpha)/g)
+```
+```text
+22.5873 22.5873
+```
+
+The two agree, and the 1.8 m of extra height adds about 2 m, which is believable. Had we typed `cos(alpha)` with `alpha = 40`, MATLAB would have used 40 *radians* and returned a negative distance without a word of complaint. MATLAB checks grammar. You check meaning.
+
+## Common mistakes and how to spot them
+
+- **Degrees in `sin`.** Test with an angle you know: `sin(30)` is −0.988, not 0.5.
+- **`log` for $\log_{10}$.** Test: `log(100)` is 4.605.
+- **Missing parentheses in a denominator.** The answer is wrong by the square of a factor. Check a limiting case.
+- **Stale variables.** You changed `m` but `tau` keeps its old value. Assignment is not a live link, unlike a spreadsheet. Rerun the lines that depend on it.
+
+## Recap
+
+`name = expression` stores a value; `;` hides output. Order: parentheses, powers, unary minus, `* /`, `+ -`, left to right within a level. Angles are in radians, `log` is natural, and `e-3` means $\times10^{-3}$. Check each formula with a limiting case.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: expressions-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: precedence-a
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  disp(-2^2 + 12/3*2)
+  ```
+answer: 4
+tolerance:
+  absolute: 0
+hint: Power before the unary minus; division and multiplication go left to right.
+explanation: '`-2^2` is $-(2^2)=-4$. `12/3*2` is $(12/3)\cdot2=8$. The sum is $4$. The answer 12 comes from reading `-2^2` as $(-2)^2$; $-2$ comes from reading `12/3*2` as $12/(3\cdot2)$.'
+````
+
+```mcf-question
+id: translate-denominator
+type: multiple_choice
+prompt: 'Which statement computes $y=\dfrac{a+b}{2c}$?'
+options:
+- id: a
+  text: '`y = (a+b)/2c`'
+  feedback: 'An error: MATLAB has no implied multiplication.'
+- id: b
+  text: '`y = a+b/(2*c)`'
+  feedback: 'Only $b$ is divided here.'
+- id: c
+  text: '`y = (a+b)/(2*c)`'
+  feedback: Correct.
+- id: d
+  text: '`y = (a+b)/2*c`'
+  feedback: 'This multiplies by $c$ instead of dividing: $\frac{a+b}{2}c$.'
+answer: c
+hint: Numerator and denominator each need their own parentheses.
+explanation: 'Test with $a=1,b=3,c=4$: the true value is $4/8=0.5$. `(1+3)/(2*4)` gives 0.5; `(1+3)/2*4` gives 8; `1+3/(2*4)` gives 1.375.'
+```
+
+````mcf-question
+id: mod-negative
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  disp(mod(-10,4) + rem(-10,4))
+  ```
+answer: 0
+tolerance:
+  absolute: 0
+hint: '`mod` takes the sign of the divisor, `rem` the sign of the first argument.'
+explanation: '$-10=4(-3)+2$, so `mod(-10,4)` is 2. $-10=4(-2)-2$, so `rem(-10,4)` is $-2$. The sum is **0**.'
+````
+
+```mcf-question
+id: gaussian
+type: numeric
+prompt: 'Evaluate $y=\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}$ for $x=12$, $\mu=10$, $\sigma=1.5$. Give 4 decimal places.'
+answer: 0.1093
+tolerance:
+  absolute: 0.0002
+hint: '`1/(s*sqrt(2*pi))*exp(-(x-mu)^2/(2*s^2))`. Watch both denominators.'
+explanation: 'The exponent is $-\frac{4}{4.5}=-0.8889$ and $e^{-0.8889}=0.4111$. The factor in front is $\frac{1}{1.5\cdot2.5066}=0.2660$. The product is $0.1093$. Forgetting the parentheses around `2*s^2` gives an exponent of $-4/2\cdot2.25=-4.5$ and an answer of 0.0030.'
+```
+
+````mcf-question
+id: stale
+type: multiple_choice
+prompt: |-
+  What is displayed?
+
+  ```matlab
+  r = 2;
+  A = 3*r;
+  r = 5;
+  disp(A)
+  ```
+options:
+- id: a
+  text: 'An error, because `r` is defined twice'
+  feedback: Reassigning a variable is normal.
+- id: b
+  text: '`6`'
+  feedback: 'Correct: `A` was computed when `r` was 2.'
+- id: c
+  text: '`5`'
+  feedback: '`r` is 5, but `A` is displayed.'
+- id: d
+  text: '`15`'
+  feedback: '`A` is not a live formula. It keeps the number it was given.'
+answer: b
+hint: 'Assignment stores a value, not a relationship.'
+explanation: '`A = 3*r` stores the number 6. Changing `r` later has no effect until the line `A = 3*r` runs again.'
+````
+
+```mcf-question
+id: functions-match
+type: matching
+prompt: Match each mathematical expression to correct MATLAB. All angles are in radians.
+premises:
+- id: p1
+  text: '$\ln x$'
+- id: p2
+  text: '$\log_{10}x$'
+- id: p3
+  text: '$e^{x}$'
+- id: p4
+  text: '$\sin^2x$'
+responses:
+- id: r1
+  text: '`sin^2(x)`'
+- id: r2
+  text: '`exp(x)`'
+- id: r3
+  text: '`e^x`'
+- id: r4
+  text: '`log(x)`'
+- id: r5
+  text: '`log10(x)`'
+- id: r6
+  text: '`sin(x)^2`'
+answer:
+  p1: r4
+  p2: r5
+  p3: r2
+  p4: r6
+scoring: partial
+hint: Which function name is the natural logarithm? Where does the exponent go on a function call?
+explanation: '`log` is the natural logarithm and `log10` the common one. `exp(x)` is $e^x$; there is no built-in `e` in MATLAB. A power applies to the *result* of the call, so $\sin^2x$ is `sin(x)^2`.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: expressions-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: precedence-b
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  disp(2^2^3 - (-1)^2)
+  ```
+answer: 63
+tolerance:
+  absolute: 0
+hint: Powers run left to right.
+explanation: '`2^2^3` is $(2^2)^3=64$ and `(-1)^2` is 1, so the result is $63$. Reading the tower as $2^{(2^3)}=256$ would give 255.'
+````
+
+````mcf-question
+id: fix-floor
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  disp(floor(-3.2) + ceil(3.2) + fix(-3.8))
+  ```
+answer: -3
+tolerance:
+  absolute: 0
+hint: '`floor` goes down, `ceil` up, `fix` toward zero.'
+explanation: '$-4+4-3=-3$.'
+````
+
+```mcf-question
+id: find-degree-bug
+type: multiple_choice
+prompt: 'A student computes the height of a ramp of length 5 m at 30° with `h = 5*sin(30)` and gets `-4.9402`. What is the fault?'
+options:
+- id: a
+  text: '`sin` read 30 as radians. Use `5*sind(30)` or `5*sin(30*pi/180)`.'
+  feedback: Correct. The true height is 2.5 m.
+- id: b
+  text: MATLAB rounded the angle
+  feedback: No rounding of that size happens.
+- id: c
+  text: 'The formula should use `cos`'
+  feedback: 'The height is opposite the angle, so sine is right.'
+- id: d
+  text: 'The operator should be `.*`'
+  feedback: 'With single numbers `*` and `.*` do the same.'
+answer: a
+hint: 'Is a negative height possible? What does `sin` assume about its input?'
+explanation: '$\sin(30\text{ rad})=-0.988$, and $5\cdot(-0.988)=-4.94$. In degrees the height is $5\cdot0.5=2.5$ m.'
+```
+
+```mcf-question
+id: parallel
+type: numeric
+prompt: 'Two resistors in parallel have $R=\dfrac{R_1R_2}{R_1+R_2}$. A student types `R = R1*R2/R1+R2` with `R1 = 6` and `R2 = 3`. What value does MATLAB give (not the correct resistance)?'
+answer: 6
+tolerance:
+  absolute: 0
+hint: Follow the precedence rules literally.
+explanation: '`R1*R2/R1+R2` is $\frac{6\cdot3}{6}+3=3+3=6$. The correct code `R1*R2/(R1+R2)` gives $18/9=2$. A quick physical check catches it: a parallel combination must be smaller than either resistor.'
+```
+
+```mcf-question
+id: legal-names
+type: multiple_select
+prompt: Which of these are legal MATLAB variable names? Select all that apply.
+options:
+- id: a
+  text: '`2ndRun`'
+  feedback: Starts with a digit.
+- id: b
+  text: '`xDot`'
+- id: c
+  text: '`v_max`'
+- id: d
+  text: '`peak-load`'
+  feedback: 'Read as `peak` minus `load`.'
+- id: e
+  text: '`end`'
+  feedback: A reserved keyword.
+- id: f
+  text: '`Temp2`'
+answer: [b, c, f]
+scoring: partial
+hint: 'A letter first; then letters, digits, underscores; no keywords.'
+explanation: '`v_max`, `Temp2` and `xDot` follow the rules. `isvarname(''...'')` tests a name for you.'
+```
+
+:::mcf-end

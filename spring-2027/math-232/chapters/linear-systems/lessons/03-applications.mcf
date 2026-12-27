@@ -1,0 +1,270 @@
+---
+id: systems-applications
+title: "Applications: networks, circuits, reactions and curves"
+estimated_duration: PT65M
+learning_outcomes:
+  - {id: model, statement: "Turn a conservation or fitting problem into a linear system."}
+  - {id: interpret, statement: "Interpret free variables and sign constraints in context."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Where linear systems come from"
+:::
+
+# Conservation laws write the equations for you
+
+Many linear systems say the same sentence: *what goes in must come out*. Cars at an intersection, current at a junction, atoms in a reaction. Once you find the conserved quantity, each place where it is conserved gives one equation. The algebra after that is row reduction.
+
+A method that works for all of them:
+
+1. Name the unknowns, with units and a positive direction.
+2. Write one equation per conservation law or condition.
+3. Row reduce.
+4. Interpret: free variables, sign limits, whole numbers.
+
+## Network flow
+
+At each node, **flow in = flow out**.
+
+![One-way streets joining intersections A, B, C and D in a loop, with 500 vehicles per hour entering at A, 200 entering at B, 400 leaving at C and 300 leaving at D](asset:traffic-network)
+
+**Problem.** All flows are in vehicles per hour on one-way streets. Find all possible flows. If the street from D to A (flow $x_4$) is closed, what are the others? What is the least flow the street from A to B must carry?
+
+**Equations.**
+
+| Node | In | Out |
+|---|---|---|
+| A | $500+x_4$ | $x_1$ |
+| B | $x_1+200$ | $x_2$ |
+| C | $x_2$ | $x_3+400$ |
+| D | $x_3$ | $x_4+300$ |
+
+**Solve.** Written in the order $x_1,x_2,x_3,x_4$:
+
+$$
+\left[\begin{array}{rrrr|r}1&0&0&-1&500\\-1&1&0&0&200\\0&1&-1&0&400\\0&0&1&-1&300\end{array}\right]\longrightarrow
+\left[\begin{array}{rrrr|r}1&0&0&-1&500\\0&1&0&-1&700\\0&0&1&-1&300\\0&0&0&0&0\end{array}\right]
+$$
+
+So $x_1=500+x_4$, $x_2=700+x_4$, $x_3=300+x_4$ with $x_4$ free.
+
+**Interpret.** The free variable is real: any number of cars can circle the block without changing the totals. Streets are one-way, so $x_4\ge0$. With D to A closed, $x_4=0$ and the flows are $500$, $700$, $300$. That is also the least each can be, so A to B must carry at least 500 vehicles per hour.
+
+**Check.** Total in $500+200=700$; total out $400+300=700$ ✓. If these differed, the system would be inconsistent. A zero row always appears here, because the node equations add up to that total.
+
+## Electrical circuits
+
+Two laws:
+
+- **Junction rule**: current into a junction equals current out.
+- **Loop rule**: around a closed loop, the voltage supplied by sources equals the sum of the drops $IR$ (Ohm's law), with signs from the direction of travel.
+
+![A 14 volt source in series with 2 ohms on the left, an 18 volt source in series with 3 ohms on the right, and a shared 4 ohm resistor in the middle](asset:two-loop-circuit)
+
+**Problem.** Find $I_1$, $I_2$, $I_3$.
+
+**Equations.** Top junction: $I_1+I_2=I_3$. Left loop: $2I_1+4I_3=14$. Right loop: $3I_2+4I_3=18$.
+
+$$
+\left[\begin{array}{rrr|r}1&1&-1&0\\2&0&4&14\\0&3&4&18\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrr|r}1&1&-1&0\\0&-2&6&14\\0&3&4&18\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrr|r}1&1&-1&0\\0&1&-3&-7\\0&0&13&39\end{array}\right]
+$$
+
+So $I_3=3$, $I_2=-7+9=2$, $I_1=1$, all in amperes.
+
+**Check** with energy: the sources deliver $14(1)+18(2)=50$ W and the resistors use $2(1)^2+3(2)^2+4(3)^2=2+12+36=50$ W ✓. A *negative* current in such a problem isn't an error. It means the current runs against the arrow you drew.
+
+## Balancing a reaction
+
+Atoms are conserved, so each element gives an equation.
+
+**Problem.** Balance ethane burning: $x_1\,\mathrm{C_2H_6}+x_2\,\mathrm{O_2}\to x_3\,\mathrm{CO_2}+x_4\,\mathrm{H_2O}$.
+
+**Equations.** C: $2x_1=x_3$. H: $6x_1=2x_4$. O: $2x_2=2x_3+x_4$. This system is **homogeneous**, since any multiple of a balanced equation is balanced, so a free variable is expected.
+
+**Solve.** With $x_1=t$: $x_3=2t$, $x_4=3t$, $x_2=\frac{4t+3t}{2}=\frac72t$. The smallest whole numbers come from $t=2$: $(2,7,4,6)$.
+
+$$
+2\,\mathrm{C_2H_6}+7\,\mathrm{O_2}\to4\,\mathrm{CO_2}+6\,\mathrm{H_2O}
+$$
+
+**Check** oxygen: $14=8+6$ ✓.
+
+## Fitting a polynomial through points
+
+A polynomial $p(t)=a_0+a_1t+\dots+a_{n-1}t^{n-1}$ has $n$ unknown coefficients. Each data point gives an equation that is linear **in the coefficients**, even though $p$ isn't linear in $t$.
+
+**Problem.** Find the quadratic through $(1,2)$, $(2,3)$, $(3,6)$.
+
+$$
+\left[\begin{array}{rrr|r}1&1&1&2\\1&2&4&3\\1&3&9&6\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrr|r}1&1&1&2\\0&1&3&1\\0&0&2&2\end{array}\right]
+$$
+
+So $a_2=1$, $a_1=1-3=-2$, $a_0=2+2-1=3$, and $p(t)=3-2t+t^2$. **Check**: $p(3)=3-6+9=6$ ✓.
+
+For $n$ points with different $t$ values there is always exactly one polynomial of degree at most $n-1$. (Proof idea: the difference of two such polynomials would have $n$ roots but degree at most $n-1$, so it is zero.) With more points than coefficients there is usually no exact solution, which is where least squares comes in.
+
+## Steady temperatures
+
+In a simple model of a metal plate at equilibrium, the temperature at each interior grid point is the **average of its four neighbours**. Each interior point gives one linear equation. With thousands of points this is how heat, stress and fluid problems are solved on a computer, and nearly every matrix entry is zero.
+
+```python
+import numpy as np
+# 14 V, 18 V circuit from above
+A = np.array([[1, 1, -1], [2, 0, 4], [0, 3, 4]], float)
+print(np.linalg.solve(A, [0, 14, 18]))      # [1. 2. 3.]
+```
+
+## Common mistakes
+
+- **Mixing directions.** Fix every arrow before writing equations and never change it midway.
+- **Counting one law twice.** In a two-junction circuit the second junction repeats the first. You need loops for the rest.
+- **Ignoring the context.** The algebra may allow $x_4=-50$, but a one-way street doesn't.
+
+## Recap
+
+- Conservation at each node, junction or element gives one linear equation.
+- Free variables in networks are circulating flows; limits such as $x\ge0$ then bound them.
+- Interpolation is linear in the coefficients.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: |-
+  Pipes connect tanks P, Q, R. Flow $x_1$ runs P to Q, $x_2$ runs Q to R and $x_3$ runs P to R. 100 L/min enters at P, 30 L/min leaves at Q and 70 L/min leaves at R. Pumps can't run backwards. What is the **largest** possible $x_3$?
+answer: 70
+unit: L/min
+tolerance: 0.1
+hint: "Solve with $x_3$ free, then require every flow to be at least 0."
+explanation: 'P: $x_1+x_3=100$. Q: $x_1=x_2+30$. So $x_1=100-x_3$ and $x_2=70-x_3$. From $x_2\ge0$, $x_3\le70$, which also keeps $x_1\geq30$. The largest value is 70 L/min.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: |-
+  Use the same layout as the circuit in the notes, but with a 19 V source and 1 Ω on the left, a 17 V source and 2 Ω on the right, and 3 Ω in the middle. Find $I_1$.
+answer: 4
+unit: A
+tolerance: 0.01
+hint: "$I_1+I_2=I_3$, $I_1+3I_3=19$, $2I_2+3I_3=17$."
+explanation: 'Substitute $I_3=I_1+I_2$: $4I_1+3I_2=19$ and $3I_1+5I_2=17$. Multiply by 5 and 3 and subtract: $20I_1-9I_1=95-51$, so $11I_1=44$, $I_1=4$ A. Then $I_2=1$ A and $I_3=5$ A. Check: $4+15=19$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Balance $x_1\,\mathrm{NH_3}+x_2\,\mathrm{O_2}\to x_3\,\mathrm{NO}+x_4\,\mathrm{H_2O}$ with the smallest positive whole numbers. Enter $x_1+x_2+x_3+x_4$.'
+answer: 19
+tolerance: 0.001
+hint: "One equation each for N, H and O."
+explanation: 'N: $x_1=x_3$. H: $3x_1=2x_4$. O: $2x_2=x_3+x_4$. With $x_1=t$: $x_3=t$, $x_4=\frac32t$, $x_2=\frac54t$. The smallest whole numbers need $t=4$: $(4,5,4,6)$, with sum $19$. Check O: $10=4+6$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The quadratic $p(t)=a_0+a_1t+a_2t^2$ passes through $(0,2)$, $(1,3)$ and $(2,8)$. Find $a_2$.'
+answer: 2
+tolerance: 0.001
+hint: "The point at $t=0$ gives $a_0$ at once."
+explanation: '$a_0=2$, $a_1+a_2=1$, $2a_1+4a_2=6$. Halve the last: $a_1+2a_2=3$. Subtract: $a_2=2$, $a_1=-1$. So $p(t)=2-t+2t^2$ and $p(2)=2-2+8=8$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  Two interior points of a metal strip have steady temperatures $T_1$ and $T_2$. The neighbours of point 1 are at 20, 20 and 40 °C and point 2. The neighbours of point 2 are at 40, 50 and 40 °C and point 1. Find $T_2$.
+answer: 40
+unit: "°C"
+tolerance: 0.1
+hint: "Each temperature is the average of four neighbours. Clear the fractions."
+explanation: '$4T_1=80+T_2$ and $4T_2=130+T_1$. From the first $T_2=4T_1-80$. Then $16T_1-320=130+T_1$, so $T_1=30$ and $T_2=40$ °C. Both lie between the coldest and hottest neighbours, as an average must.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Someone writes the four node equations of a street network and row reduces. The result has the row $(0,0,0,0\mid50)$. What does that mean?'
+options:
+  - {id: a, text: 'There are 50 vehicles per hour circulating.', feedback: 'Circulation shows up as a free variable, not as a contradiction.'}
+  - {id: b, text: 'The total flow in and the total flow out differ by 50, so no steady flow exists.', feedback: 'Right.'}
+  - {id: c, text: 'One street has flow 50.', feedback: 'That row has all zero coefficients. It says $0=50$.'}
+  - {id: d, text: 'There is a free variable equal to 50.', feedback: 'Free variables take any value, and this system has no solution at all.'}
+answer: b
+hint: "What do you get when you add all node equations?"
+explanation: 'Each internal street leaves one node and enters another, so it cancels when all node equations are added. What remains is total in minus total out, which must be 0. A leftover 50 means the external data don''t balance.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  In a one-way loop A → B → C → A the flows are $x_1$ (A to B), $x_2$ (B to C) and $x_3$ (C to A), in vehicles per hour. 80 enter at A, 50 leave at B, and 30 leave at C. If $x_3=25$, find $x_2$.
+answer: 55
+unit: vehicles/h
+tolerance: 0.1
+hint: "Start at A, where two of the three flows are known."
+explanation: 'A: $80+x_3=x_1$, so $x_1=105$. B: $x_1=x_2+50$, so $x_2=55$. Check at C: $x_2=x_3+30=55$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Balance $x_1\,\mathrm{Fe_2O_3}+x_2\,\mathrm{CO}\to x_3\,\mathrm{Fe}+x_4\,\mathrm{CO_2}$ with the smallest positive whole numbers. Enter $x_2$.'
+answer: 3
+tolerance: 0.001
+hint: "Carbon gives $x_2=x_4$."
+explanation: 'Fe: $2x_1=x_3$. O: $3x_1+x_2=2x_4$. C: $x_2=x_4$. So $x_2=3x_1$. With $x_1=1$: $(1,3,2,3)$, so $x_2=3$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'The quadratic through $(-1,7)$, $(1,1)$ and $(2,1)$ is $p(t)=a_0+a_1t+a_2t^2$. Find $a_0$.'
+answer: 3
+tolerance: 0.001
+hint: "Subtract the first two equations to get $a_1$."
+explanation: '$a_0-a_1+a_2=7$, $a_0+a_1+a_2=1$, $a_0+2a_1+4a_2=1$. Subtracting the first two: $a_1=-3$. Then $a_0+a_2=4$ and $a_0+4a_2=7$, so $a_2=1$ and $a_0=3$. Check: $p(2)=3-6+4=1$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'Finding a polynomial $a_0+a_1t+a_2t^2$ through given points is a **nonlinear** problem because of the $t^2$ term.'
+answer: false
+hint: "Which quantities are unknown?"
+explanation: 'False. The unknowns are $a_0,a_1,a_2$. The numbers $t$ and $t^2$ are known from the data, so each equation is linear in the unknowns.'
+```
+
+:::mcf-end

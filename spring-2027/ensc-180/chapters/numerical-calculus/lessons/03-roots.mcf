@@ -1,0 +1,344 @@
+---
+id: root-finding
+title: Root finding
+description: 'Bracketing, bisection, Newton''s method, fzero, convergence and stopping rules.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: root-finding-notes
+    requirement: viewed
+  - activity: root-finding-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: root-finding-notes
+title: Solving f(x) = 0
+:::
+
+# Root finding
+
+How deep does a floating sphere sink? At what angle does the projectile clear the wall? What current flows through a diode in series with a resistor? Each leads to an equation that no algebra will solve for $x$. Move everything to one side, call it $f(x)$, and look for a **root**: $f(x)=0$.
+
+First plot the function. It shows how many roots there are and roughly where. No method can tell you that you wanted another root.
+
+## Bisection: slow and certain
+
+If $f$ is **continuous** and $f(a)$ and $f(b)$ have opposite signs, a root lies between them. Take the midpoint $m=\frac{a+b}2$. If $f(a)$ and $f(m)$ have opposite signs, the root is in the left half, otherwise in the right half. Repeat.
+
+Each step halves the interval. After $n$ steps its width is $\frac{b-a}{2^n}$. To reach a width of at most $\delta$:
+$$n\ge\log_2\frac{b-a}{\delta}.$$
+From a width of 1 to $10^{-6}$ takes 20 steps, whatever the function. About 3.3 steps give one more decimal digit.
+
+```matlab
+function [r, n] = bisect(f, a, b, tol)
+%BISECT  Root of a continuous f in [a,b]; f(a), f(b) must differ in sign.
+fa = f(a);
+if fa*f(b) > 0
+    error('bisect: no sign change on [%g, %g]', a, b)
+end
+n = 0;
+while (b - a)/2 > tol
+    m = (a + b)/2;
+    fm = f(m);
+    if fa*fm <= 0
+        b = m;                 % root in the left half
+    else
+        a = m;  fa = fm;       % root in the right half
+    end
+    n = n + 1;
+end
+r = (a + b)/2;
+end
+
+[r, n] = bisect(@(x) x^3 - x - 2, 1, 2, 1e-6);
+fprintf('r = %.6f after %d halvings\n', r, n)
+```
+```text
+r = 1.521380 after 19 halvings
+```
+
+## Newton's method: fast and risky
+
+Follow the tangent line at the current guess down to the axis:
+$$x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}.$$
+
+![A curve crossing the x axis. From a starting point x0 the tangent line leads to x1, which is much closer to the root; the next tangent leads to x2, nearly on the root.](asset:fig-newton)
+
+Near a simple root the convergence is **quadratic**: the number of correct digits roughly doubles at each step. But it can fail: if $f'(x_k)\approx0$ the step is huge; from a bad start it can jump to another root or cycle; and it needs $f'$.
+
+If you don't have the derivative, replace it with the slope through the last two points. That is the **secant method**, nearly as fast.
+
+## `fzero`
+
+MATLAB's `fzero(f, x0)` combines the safety of bisection with faster steps.
+
+- `fzero(f, [a b])` with a sign change in the bracket is the reliable form. Prefer it.
+- `fzero(f, x0)` searches around `x0` for a sign change by itself, and may find another root than the one you meant.
+- For a polynomial, `roots` gives all roots.
+
+`fzero` finds *sign changes*. It can't find a root where the curve only touches the axis, as $x^2$ does at 0. And it can be fooled by a pole: $\tan x$ changes sign at $\pi/2$ without a root. Check $f$ at the result.
+
+## Worked example 1: a floating sphere
+
+*State.* A sphere of radius $R=0.10$ m and density 600 kg/m³ floats in water (1000 kg/m³). To what depth $d$ is it submerged? The volume of a spherical cap is $\frac{\pi d^2}3(3R-d)$.
+
+*Plan.* Archimedes: the weight of the displaced water equals the weight of the sphere, so $\frac{\pi d^2}{3}(3R-d)=0.6\cdot\frac43\pi R^3$. Divide by $\frac\pi3$: $f(d)=d^2(3R-d)-2.4R^3=0$, with $0<d<2R$.
+
+*Solve.*
+
+```matlab
+R = 0.10;
+f = @(d) d.^2.*(3*R - d) - 2.4*R^3;
+d = fzero(f, [0 2*R]);
+fprintf('d = %.4f m, f(d) below 1e-12: %d\n', d, abs(f(d)) < 1e-12)
+```
+```text
+d = 0.1134 m, f(d) below 1e-12: 1
+```
+
+*Check.* With a density ratio of 0.5 it would sink exactly to $R=0.10$. At 0.6 it sinks a little deeper: 0.113 m. The bracket is valid, because $f(0)<0$ and $f(2R)=4R^3-2.4R^3>0$. The cubic has two other roots, but they lie outside 0 to $2R$.
+
+## Worked example 2: Newton by hand and by program
+
+*State.* Solve $e^{-x}=x$ with Newton's method from $x_0=0.5$.
+
+*Plan.* $f(x)=x-e^{-x}$, $f'(x)=1+e^{-x}$.
+
+*Solve.* $x_1=0.5-\frac{0.5-0.606531}{1.606531}=0.566311$. The program:
+
+```matlab
+x = 0.5;
+for k = 1:4
+    x = x - (x - exp(-x))/(1 + exp(-x));
+    fprintf('%d  %.12f\n', k, x)
+end
+```
+```text
+1  0.566311003197
+2  0.567143165035
+3  0.567143290410
+4  0.567143290410
+```
+
+*Check.* The correct digits go from 2 to 6 to 12. Insert: $e^{-0.567143}=0.567143$. In a real program, don't use a fixed number of steps; stop when $|x_{k+1}-x_k|$ is small, with a limit on the number of steps.
+
+## When to stop?
+
+Two criteria measure different things: a small **step** $|x_{k+1}-x_k|$ (you know $x$ precisely) and a small **residual** $|f(x)|$ (the equation is nearly satisfied). For a flat curve the residual can be tiny while $x$ is still far off. For a steep one it is the other way round. Report which one you used, with its size.
+
+## Common mistakes and how to spot them
+
+- **The equation is not in the form $f(x)=0$.** For $x^2=5$ the function is `x.^2 - 5`.
+- **No sign change in the bracket.** `fzero` says so. Plot the function.
+- **Angles in degrees.** Check the units inside `f`.
+- **The wrong root.** Check against the physically allowed interval.
+- **Newton without a limit.** A cycle never ends.
+
+## Recap
+
+Plot, bracket, solve, check $f(r)$. Bisection: needs a sign change, always works, $\log_2\frac{b-a}\delta$ steps. Newton: $x-\frac f{f'}$, doubles the digits, needs a good start. In practice: `fzero(f,[a b])`.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: root-finding-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: rf-steps
+type: numeric
+prompt: Bisection starts on an interval of width 2. How many halvings are needed for a width of at most 0.001?
+answer: 11
+tolerance:
+  absolute: 0
+hint: '$2/2^n\le0.001$.'
+explanation: '$2^n\ge2000$, and $\log_2 2000=10.97$, so $n=11$.'
+```
+
+```mcf-question
+id: rf-bisect-hand
+type: numeric
+prompt: '$f(x)=x^2-3$ on $[1,2]$. What is the midpoint of the interval that is left after **two** bisection steps?'
+answer: 1.625
+tolerance:
+  absolute: 0
+hint: Test the midpoints 1.5 and 1.75.
+explanation: '$f(1.5)=-0.75<0$, so the root is in $[1.5,2]$. $f(1.75)=0.0625>0$, so it is in $[1.5,1.75]$. The midpoint is 1.625 ($\sqrt3=1.732$).'
+```
+
+```mcf-question
+id: rf-newton
+type: numeric
+prompt: 'Do one Newton step for $f(x)=x^3-10$ from $x_0=2$. What is $x_1$? Give 4 significant figures.'
+answer: 2.167
+tolerance:
+  absolute: 0.001
+hint: '$f(2)=-2$ and $f''(2)=12$.'
+explanation: '$2-\frac{-2}{12}=2.1667$. The root is $\sqrt[3]{10}=2.1544$.'
+```
+
+```mcf-question
+id: rf-fzero-form
+type: multiple_choice
+prompt: 'Which call finds the $x$ in $[0,1]$ where $\cos x=2x$?'
+options:
+- id: a
+  text: '`fzero(@(x) cos(x) == 2*x, [0 1])`'
+  feedback: 'A comparison gives 0 or 1, not a function that changes sign.'
+- id: b
+  text: '`fzero(cos(x) - 2*x, [0 1])`'
+  feedback: The function handle is missing.
+- id: c
+  text: '`fzero(@(x) cos(x), 2*x)`'
+  feedback: This looks for zeros of the cosine.
+- id: d
+  text: '`fzero(@(x) cos(x) - 2*x, [0 1])`'
+  feedback: Correct.
+answer: d
+hint: Move everything to one side.
+explanation: '$f(0)=1>0$ and $f(1)=-1.46<0$: a sign change. The root is 0.4502.'
+```
+
+```mcf-question
+id: rf-touch
+type: multiple_choice
+prompt: 'Why does `fzero(@(x) (x-2).^2, [1 3])` fail, although 2 is a root?'
+options:
+- id: a
+  text: 'The function is positive on both sides, so there is no sign change'
+  feedback: 'Correct: it only touches the axis.'
+- id: b
+  text: '`fzero` needs the derivative'
+  feedback: It uses none.
+- id: c
+  text: The interval is too wide
+  feedback: No interval helps.
+- id: d
+  text: The root is a whole number
+  feedback: 'That doesn''t matter.'
+answer: a
+hint: What do bracketing methods look for?
+explanation: 'At a double root the curve doesn''t cross the axis. Use `roots`, or search for a minimum (`fminbnd`), or solve $f''(x)=0$.'
+```
+
+```mcf-question
+id: rf-newton-fail
+type: multiple_select
+prompt: 'In which situations can Newton''s method fail or go to an unwanted root? Select all that apply.'
+options:
+- id: a
+  text: '$f(x_0)$ is negative'
+  feedback: 'The sign doesn''t matter.'
+- id: b
+  text: The start is close to a simple root of a smooth function
+  feedback: This is where Newton is at its best.
+- id: c
+  text: 'The function has several roots, and the start is far from the wanted one'
+  feedback: The first jump may land anywhere.
+- id: d
+  text: The derivative is programmed wrongly
+  feedback: Slow convergence or none at all.
+- id: e
+  text: 'The starting point is near a maximum or minimum of $f$'
+  feedback: The tangent is nearly horizontal.
+answer: [c, d, e]
+scoring: partial
+hint: Think about where the tangent line leads.
+explanation: 'A small slope gives a huge step, several roots mean several destinations, and a wrong slope destroys the fast convergence.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: root-finding-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: rf-diode
+type: numeric
+prompt: 'Solve $x+\ln x=3$ with `fzero` or by hand iteration. What is $x$? Give 4 significant figures.'
+answer: 2.208
+tolerance:
+  absolute: 0.001
+hint: 'Try Newton from $x_0=2$: $f=x+\ln x-3$, $f''=1+\frac1x$.'
+explanation: '$f(2)=-0.3069$, $f''(2)=1.5$: $x_1=2.2046$. $f(2.2046)=-0.0048$, $f''=1.4536$: $x_2=2.2079$. Check: $2.2079+0.7921=3.0000$.'
+```
+
+````mcf-question
+id: rf-newton-code
+type: numeric
+prompt: |-
+  What does this display? Give 4 decimals.
+
+  ```matlab
+  x = 3;
+  for k = 1:2
+      x = x - (x^2 - 7)/(2*x);
+  end
+  fprintf('%.4f\n', x)
+  ```
+answer: 2.6458
+tolerance:
+  absolute: 0.0001
+hint: 'This is Newton for $\sqrt7$.'
+explanation: '$x_1=3-\frac26=2.66667$. $x_2=2.66667-\frac{0.11111}{5.33333}=2.64583$. The exact value is 2.64575.'
+````
+
+```mcf-question
+id: rf-pole
+type: multiple_choice
+prompt: '`fzero(@tan, [1 2])` returns 1.5708. Is this a root?'
+options:
+- id: a
+  text: 'Yes, because there is a sign change'
+  feedback: 'A sign change proves a root only for a *continuous* function.'
+- id: b
+  text: 'Yes, because $\tan(\pi/2)=0$'
+  feedback: It is undefined there.
+- id: c
+  text: 'No: $\tan x$ jumps from $+\infty$ to $-\infty$ there; check `tan(1.5708)`'
+  feedback: Correct.
+- id: d
+  text: 'No, because `fzero` works only for polynomials'
+  feedback: It works for any continuous function.
+answer: c
+hint: 'Compute $f$ at the "root".'
+explanation: 'At the returned value `tan` is about $10^{15}$ in size. Always check that $|f(r)|$ is small.'
+```
+
+```mcf-question
+id: rf-procedure
+type: ordering
+prompt: Order the steps of a careful root-finding computation.
+items:
+- id: a
+  text: 'Call `fzero(f, [a b])`'
+- id: b
+  text: 'Check that $f$ of the result is near 0 and that the value makes sense'
+- id: c
+  text: 'Write the equation as $f(x)=0$ with consistent units'
+- id: d
+  text: Choose a bracket that contains one sign change
+- id: e
+  text: 'Plot $f$ over the physically allowed range'
+answer: [c, e, d, a, b]
+scoring: partial
+hint: 'You can''t choose a bracket before you have seen the function.'
+explanation: 'The plot shows how many roots there are, the bracket picks one, and the check catches poles and unit errors.'
+```
+
+:::mcf-end

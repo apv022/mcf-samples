@@ -1,0 +1,8 @@
+id: linear-systems
+title: "Systems of linear equations"
+description: "Row reduction, the shape of a solution set, and the applications that produce linear systems."
+lessons:
+  - lessons/01-row-reduction.mcf
+  - lessons/02-solution-sets.mcf
+  - lessons/03-applications.mcf
+  - lessons/04-review.mcf

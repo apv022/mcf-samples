@@ -1,0 +1,237 @@
+---
+id: quadratic-forms
+title: "Quadratic forms"
+estimated_duration: PT50M
+learning_outcomes:
+  - {id: matrixform, statement: "Write a quadratic form with a symmetric matrix and remove its cross terms."}
+  - {id: definite, statement: "Classify quadratic forms and find their largest and smallest values on the unit sphere."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "Straightening a tilted ellipse"
+:::
+
+# What shape is $5x_1^2+4x_1x_2+5x_2^2=21$?
+
+Without the middle term this would be a circle. The cross term $4x_1x_2$ tilts and stretches it, and it isn't obvious in which direction or by how much. The spectral theorem answers both questions: the axes of the curve are the eigenvectors of a matrix, and the eigenvalues give their lengths.
+
+(Coverage of quadratic forms varies between offerings. Check your outline.)
+
+## From form to matrix
+
+A **quadratic form** is a sum of terms of degree 2, and each one can be written $Q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x$ with a **symmetric** $A$:
+
+- the coefficient of $x_i^2$ goes in position $(i,i)$;
+- **half** the coefficient of $x_ix_j$ goes in both $(i,j)$ and $(j,i)$.
+
+So $5x_1^2+4x_1x_2+5x_2^2$ has $A=\begin{bmatrix}5&2\\2&5\end{bmatrix}$, and $x_1^2-6x_1x_2+8x_2x_3-x_3^2$ has
+
+$$
+A=\begin{bmatrix}1&-3&0\\-3&0&4\\0&4&-1\end{bmatrix}.
+$$
+
+## Removing the cross terms
+
+Let $A=QDQ^{\mathsf T}$ and substitute $\mathbf x=Q\mathbf y$, so $\mathbf y=Q^{\mathsf T}\mathbf x$ are the coordinates along the eigenvectors. Then
+
+$$
+\mathbf x^{\mathsf T}A\mathbf x=\mathbf y^{\mathsf T}Q^{\mathsf T}AQ\mathbf y=\mathbf y^{\mathsf T}D\mathbf y=\lambda_1y_1^2+\dots+\lambda_ny_n^2 .
+$$
+
+This is the **principal axes theorem**. Because $Q$ is orthogonal, it only turns (or flips) the picture. Lengths in the new coordinates are true lengths.
+
+## Example 1: the ellipse
+
+**Problem.** Describe $5x_1^2+4x_1x_2+5x_2^2=21$.
+
+**Solve.** $\lambda^2-10\lambda+21=(\lambda-7)(\lambda-3)$. Eigenvectors: $(1,1)$ for 7 and $(1,-1)$ for 3. In the new coordinates
+
+$$
+7y_1^2+3y_2^2=21\quad\Longleftrightarrow\quad\frac{y_1^2}{3}+\frac{y_2^2}{7}=1 .
+$$
+
+![A tilted ellipse whose short axis lies along (1,1), labelled lambda = 7, and whose long axis lies along (1,-1), labelled lambda = 3](asset:principal-axes)
+
+It is an ellipse with semi-axis $\sqrt3$ along $(1,1)$ and $\sqrt7$ along $(1,-1)$. Note the reversal: the **larger** eigenvalue gives the **shorter** axis, because the form grows faster in that direction.
+
+**Check** the end of an axis: $\sqrt3\cdot\frac1{\sqrt2}(1,1)$ has $x_1=x_2$, $x_1^2=\frac32$. Then $5\cdot\frac32+4\cdot\frac32+5\cdot\frac32=21$ ✓.
+
+For $\lambda_1y_1^2+\lambda_2y_2^2=c$ with $c>0$: two positive eigenvalues give an ellipse, and opposite signs give a hyperbola.
+
+## Definiteness
+
+| Name | Values for $\mathbf x\neq\mathbf0$ | Eigenvalues |
+|---|---|---|
+| Positive definite | $Q(\mathbf x)>0$ | all $>0$ |
+| Positive semidefinite | $Q(\mathbf x)\ge0$ | all $\ge0$ |
+| Negative definite | $Q(\mathbf x)<0$ | all $<0$ |
+| Indefinite | both signs occur | some $>0$ and some $<0$ |
+
+It follows from $\lambda_1y_1^2+\dots+\lambda_ny_n^2$. A test without eigenvalues: $A$ is positive definite exactly when all its **leading principal minors** (the determinants of the top-left $1\times1$, $2\times2$, ..., $n\times n$ blocks) are positive. For $\begin{bmatrix}a&b\\b&d\end{bmatrix}$: $a>0$ and $ad-b^2>0$.
+
+In multivariable calculus the same test, applied to the matrix of second derivatives, tells a minimum (positive definite) from a saddle point (indefinite).
+
+## Example 2: a parameter
+
+**Problem.** For which $k$ is $x_1^2+2kx_1x_2+4x_2^2$ positive definite?
+
+**Solve.** $A=\begin{bmatrix}1&k\\k&4\end{bmatrix}$: $1>0$, and $4-k^2>0$ gives $-2<k<2$. **Check** at $k=2$: the form is $(x_1+2x_2)^2$, which is $0$ at $(2,-1)$, so it is only semidefinite ✓.
+
+## Example 3: $A^{\mathsf T}A$
+
+**Claim.** $A^{\mathsf T}A$ is always positive semidefinite, and positive definite exactly when $A$ has independent columns.
+
+**Proof.** $\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=(A\mathbf x)\cdot(A\mathbf x)=\lVert A\mathbf x\rVert^2\ge0$. It is 0 for some $\mathbf x\neq\mathbf0$ exactly when $A\mathbf x=\mathbf0$ has a nontrivial solution. ∎ So the eigenvalues of $A^{\mathsf T}A$ are never negative, which the next lesson needs.
+
+## Largest and smallest values
+
+**Theorem.** Among unit vectors, the largest value of $\mathbf x^{\mathsf T}A\mathbf x$ is the largest eigenvalue of the symmetric matrix $A$, reached at a unit eigenvector for it. The smallest value is the smallest eigenvalue.
+
+**Why.** In $\mathbf y$-coordinates $\lVert\mathbf y\rVert=1$, and $\lambda_1y_1^2+\dots+\lambda_ny_n^2$ is a weighted average of the eigenvalues with weights $y_i^2$ that add to 1. An average lies between the smallest and the largest value.
+
+For $5x_1^2+4x_1x_2+5x_2^2$ on the unit circle, the maximum is 7, at $\pm\frac1{\sqrt2}(1,1)$, and the minimum is 3.
+
+## Common mistakes
+
+- Putting the whole cross coefficient in both places instead of half.
+- Judging definiteness by the signs of the entries. $\begin{bmatrix}1&3\\3&1\end{bmatrix}$ has only positive entries but is indefinite: $Q(1,-1)=-4$.
+- Giving the longer axis to the larger eigenvalue.
+
+## Recap
+
+- $Q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x$ with symmetric $A$, halving the cross terms.
+- $\mathbf x=Q\mathbf y$ gives $\sum\lambda_iy_i^2$; semi-axis for $\lambda_i$ in $\cdots=c$ is $\sqrt{c/\lambda_i}$.
+- Signs of eigenvalues decide definiteness. Extreme values on the unit sphere are the extreme eigenvalues.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Write $2x_1^2-7x_1x_2+3x_2^2$ as $\mathbf x^{\mathsf T}A\mathbf x$ with $A$ symmetric. What is the $(1,2)$ entry of $A$?'
+answer: -3.5
+tolerance: 0.001
+hint: "The cross term is shared by two positions."
+explanation: 'Positions $(1,2)$ and $(2,1)$ together must give $-7$, so each is $-3.5$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Classify $Q(\mathbf x)=x_1^2+4x_1x_2-2x_2^2$.'
+options:
+  - {id: a, text: 'Positive definite', feedback: '$Q(0,1)=-2$.'}
+  - {id: b, text: 'Negative definite', feedback: '$Q(1,0)=1$.'}
+  - {id: c, text: 'Positive semidefinite', feedback: '$Q(0,1)=-2$ is negative.'}
+  - {id: d, text: 'Indefinite', feedback: 'Right.'}
+answer: d
+hint: "Try $(1,0)$ and $(0,1)$."
+explanation: '$A=\begin{bmatrix}1&2\\2&-2\end{bmatrix}$ has determinant $-6<0$, so its eigenvalues ($2$ and $-3$) have opposite signs.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the largest value of $6x_1^2+4x_1x_2+3x_2^2$ on the unit circle?'
+answer: 7
+tolerance: 0.001
+hint: "Largest eigenvalue of a symmetric matrix."
+explanation: '$A=\begin{bmatrix}6&2\\2&3\end{bmatrix}$: $\lambda^2-9\lambda+14=(\lambda-7)(\lambda-2)$. The maximum is $7$, at $\frac{1}{\sqrt5}(2,1)$: $\frac{24+8+3}{5}=7$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The curve $6x_1^2+4x_1x_2+3x_2^2=14$ is an ellipse. Find the length of its **longer** semi-axis to 3 significant figures.'
+answer: 2.65
+tolerance: 0.01
+hint: "The smaller eigenvalue gives the longer axis."
+explanation: '$7y_1^2+2y_2^2=14$, so $\frac{y_1^2}{2}+\frac{y_2^2}{7}=1$. The longer semi-axis is $\sqrt7\approx2.65$, along the eigenvector $(-1,2)$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: '$k x_1^2+6x_1x_2+3x_2^2$ is positive definite exactly when $k>k_0$. Find $k_0$.'
+answer: 3
+tolerance: 0.001
+hint: "$ad-b^2>0$ with $b=3$."
+explanation: '$A=\begin{bmatrix}k&3\\3&3\end{bmatrix}$ needs $k>0$ and $3k-9>0$, so $k>3$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'What kind of curve is $x_1^2+6x_1x_2+x_2^2=8$?'
+options:
+  - {id: a, text: 'A hyperbola', feedback: 'Right.'}
+  - {id: b, text: 'An ellipse', feedback: 'That needs two positive eigenvalues. Here one is negative.'}
+  - {id: c, text: 'A circle', feedback: 'That needs equal eigenvalues.'}
+  - {id: d, text: 'A pair of parallel lines', feedback: 'That needs an eigenvalue 0.'}
+answer: a
+hint: "Eigenvalues of $\\begin{bmatrix}1&3\\\\3&1\\end{bmatrix}$."
+explanation: 'The eigenvalues are $4$ and $-2$, so the curve is $4y_1^2-2y_2^2=8$, a hyperbola.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'What is the smallest value of $8x_1^2-4x_1x_2+5x_2^2$ over all vectors with $x_1^2+x_2^2=1$?'
+answer: 4
+tolerance: 0.001
+hint: "$A=\\begin{bmatrix}8&-2\\\\-2&5\\end{bmatrix}$."
+explanation: '$\lambda^2-13\lambda+36=(\lambda-4)(\lambda-9)$. The smallest value is $4$, at $\frac1{\sqrt5}(1,2)$: $\frac{8-8+20}{5}=4$.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'If $A$ is a positive definite symmetric matrix, then $A$ is invertible.'
+answer: true
+hint: "Which eigenvalue is impossible?"
+explanation: 'True. All eigenvalues are positive, so 0 isn''t one of them. Directly: if $A\mathbf x=\mathbf0$ with $\mathbf x\neq\mathbf0$, then $\mathbf x^{\mathsf T}A\mathbf x=0$, which contradicts positive definiteness.'
+```
+
+```mcf-question
+id: c4
+type: matching
+prompt: 'Match the eigenvalues of a symmetric $A$ to the type of $\mathbf x^{\mathsf T}A\mathbf x$.'
+premises:
+  - {id: one, text: '$1,\ 3,\ 5$'}
+  - {id: two, text: '$0,\ 2,\ 2$'}
+  - {id: three, text: '$-1,\ 4,\ 6$'}
+  - {id: four, text: '$-3,\ -2,\ -1$'}
+responses:
+  - {id: pd, text: 'Positive definite'}
+  - {id: psd, text: 'Positive semidefinite, not definite'}
+  - {id: nd, text: 'Negative definite'}
+  - {id: ind, text: 'Indefinite'}
+answer: {one: pd, two: psd, three: ind, four: nd}
+scoring: partial
+hint: "Only the signs matter."
+explanation: 'All positive; nonnegative with a zero; mixed signs; all negative.'
+```
+
+:::mcf-end

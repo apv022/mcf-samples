@@ -1,0 +1,20 @@
+from vlib import *
+L='diagnostic'; pi=math.pi
+choice(L,'chain-rule',same(sp.diff(sp.exp(-3*x**2),x)),dict(a=sp.exp(-6*x),b=-6*x*sp.exp(-3*x**2),c=-3*x**2*sp.exp(-3*x**2-1),d=sp.exp(-3*x**2)))
+num(L,'product-rule',sp.diff(x**2*sp.log(x),x).subs(x,sp.E))
+choice(L,'arctan-derivative',anti(1/(1+x**2),(0.3,0.7,0.9)),dict(a=sp.log(1+x**2),b=sp.asin(x),c=-1/x+x,d=sp.atan(x)))
+num(L,'limit-infinity',sp.limit((6*x**2-5*x+1)/(4*x**2+7),x,sp.oo)); num(L,'lhopital',sp.limit((1-sp.cos(4*x))/x**2,x,0))
+z=1e2; order=sorted(dict(exp=math.exp(z),log=math.log(z),sq=z*z,root=z**.5).items(),key=lambda p:p[1]); match(L,'growth-order',[a for a,_ in order])
+choice(L,'log-laws',same(sp.log(x**2+x)-2*sp.log(x)),dict(a=sp.log(1+1/x),b=sp.log(x),c=sp.log(x**2+x)/sp.log(x**2),d=sp.log(x**2-x)))
+num(L,'factor-quadratic',max(np.roots([2,-5,-12])))
+choice(L,'complete-square',same(x**2-6*x+13),dict(a=(x-6)**2-23,b=(x-3)**2+13,c=(x-3)**2+4,d=(x+3)**2+4))
+choice(L,'exact-trig',near(math.sin(pi/3)*math.cos(pi/6)),dict(a=.25,b=.75,c=3**.5/2,d=3**.5/4))
+P=dict(p1=sp.sin(x)**2,p2=sp.cos(x)**2,p3=sp.tan(x)**2,p4=sp.sin(2*x)); R=dict(r1=sp.sec(x)**2-1,r2=(1-sp.cos(2*x))/2,r3=2*sp.sin(x)*sp.cos(x),r4=(1+sp.cos(2*x))/2)
+match(L,'trig-identities',{p:[r for r in R if same(P[p])(R[r])][0] for p in P})
+num(L,'triangle',math.cos(math.asin(1.8/3))); num(L,'tangent-line',5+1/(2*5)); num(L,'max-value',max(v*math.exp(-v) for v in np.linspace(0,4,40001))); num(L,'similar-triangles',4.5*2/6)
+L='refresher'
+choice(L,'r1',same(sp.diff(sp.log(sp.cos(x)),x)),dict(a=1/sp.cos(x),b=sp.tan(x),c=-sp.tan(x),d=-1/sp.sin(x)))
+num(L,'r2',(1+3/1e9)**2e9)
+choice(L,'r3',same((x**3+2*x)/(x**2+1)),dict(a=x+x/(x**2+1),b=3*x,c=x+2*x/(x**2+1),d=x+1/(x**2+1)))
+num(L,'r4',math.sin(math.atan(3/4))); num(L,'r5',200/(4*pi*100))
+choice(L,'r6',lambda p:same(p[0])(p[1]),dict(a=(sp.log(5*x),sp.log(5)+sp.log(x)),b=(sp.sqrt(x**2+9),x+3),c=(sp.exp(2*sp.log(x)),x**2),d=(1/(x+2),1/x+sp.Rational(1,2)),e=(sp.cos(x)**2,(1+sp.cos(2*x))/2)))

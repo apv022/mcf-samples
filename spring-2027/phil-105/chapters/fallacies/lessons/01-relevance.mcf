@@ -1,0 +1,339 @@
+---
+id: fallacies-relevance
+title: 'Fallacies of relevance'
+description: |-
+  Arguments whose premises do not bear on the conclusion: attacks on the person, straw men, red herrings, and appeals to popularity, emotion, tradition and ignorance.
+estimated_duration: PT60M
+learning_outcomes:
+  - id: name-relevance
+    statement: 'Identify the main fallacies of relevance and explain in the case at hand why the reason does not bear on the conclusion.'
+  - id: explain-not-label
+    statement: 'Criticize an argument by explaining its fault and not merely naming it.'
+completion:
+  all:
+    - activity: fallacies-relevance-notes
+      requirement: viewed
+    - activity: fallacies-relevance-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: fallacies-relevance-notes
+title: 'Reasons that miss the target'
+:::
+
+# What makes something a fallacy?
+
+> "You say that we should fix the roof before winter. But you didn't even come to the last meeting."
+
+The second sentence may be true. It may be a fair complaint. It has nothing to do with whether the roof should be fixed before winter. Yet in a tense meeting it can end the discussion.
+
+A **fallacy** is a type of argument that is defective in support and *tends to look better than it is*. Some, such as affirming the consequent, are faults of form. The ones in this chapter are **informal**: to find the fault you have to look at what the premises say.
+
+A **fallacy of relevance** offers premises that don't bear on the truth of the conclusion, even if they are true and stir us.
+
+The names are useful as an index. They aren't a verdict by themselves. In written work a name earns almost nothing. What counts is saying *what the reason is, what the conclusion is, and why the one doesn't support the other here*.
+
+## Attacking the person: ad hominem
+
+*Ad hominem* ("against the person") rejects a claim or argument because of something about whoever gave it.
+
+- **Abusive**: "Don't listen to her case for longer opening hours. She's a snob."
+- **Circumstantial**: "Of course he supports the tax credit. He'd benefit from it." His interest may explain why he argues for it. It doesn't show that his argument is bad.
+- **Tu quoque** ("you too"): "You tell me to stop smoking? You smoke!" That makes the adviser inconsistent. The advice may be excellent.
+
+An **insult** alone isn't an ad hominem fallacy. "Your argument fails because of the figure in line 3, you clown" is rude and gives a relevant reason. The fallacy lies in using the personal fact **as the reason for rejecting the claim**.
+
+The **genetic fallacy** is broader: judging a claim by where it came from. "That idea started in a chat room, so it's worthless."
+
+## Changing the target
+
+- **Straw man**: replace someone's view with a weaker or more extreme one, and refute that. *"Mira wants more bike lanes." "So Mira wants to ban cars. How would ambulances work?"*
+- **Red herring**: bring up a different topic that draws attention away. *"Is the water safe?" "What people forget is how many jobs the plant gives this town."*
+
+To tell them apart: a straw man still pretends to discuss the opponent's view. A red herring leaves it.
+
+## Appeals to the wrong thing
+
+- **Popularity** (*bandwagon*): it's widely believed or done, so it's true or right.
+- **Tradition**: it's always been done this way, so it's right. The mirror image is the appeal to **novelty**.
+- **Emotion**: fear, pity, flattery or anger *instead of* a reason. *"You must give me a B. My parents will be crushed."*
+- **Force**: a threat. *"I'd think again about that report if you like working here."* It may give you a reason to *act* as if you agreed. It gives no reason to think the claim is true.
+- **Ignorance**: it hasn't been proved false, so it's true (or not proved true, so it's false). *"No one has shown that the house isn't haunted."*
+- **Nature**: it's natural, so it's good. *Arsenic is natural.*
+
+## Worked example 1
+
+> "Dr. Oye's study says our river is polluted. But Dr. Oye grew up in the city and has never fished in her life. The river is fine."
+
+**Plan.** State the conclusion and the reason. Then ask: if the reason is true, does it make the conclusion any more likely?
+
+**Solve.** Conclusion: the river isn't polluted. Reason: the author is an outsider who doesn't fish. Whether a person fishes makes no difference to a chemical measurement, so the reason doesn't bear on whether the study is right. **Ad hominem.** The study should be judged on its sampling, its lab work and its reasoning.
+
+**Check.** What about the author *would* be relevant? That she had invented data before, or that she isn't trained in the methods. Those bear on whether the measurements can be relied on.
+
+## Worked example 2
+
+> A: "The school should offer a vegetarian option at lunch."
+>
+> B: "So you want to force the kids to give up meat. Children need protein, and I won't have mine starved for somebody's ideology."
+
+**Plan.** Compare A's words with the view B attacks.
+
+**Solve.** A proposed *adding an option*. B attacks *forcing all children to give up meat*. That's a **straw man**, and the talk of starving children adds an appeal to fear. The point about protein may be true, but it counts against the invented proposal only.
+
+**Check.** What would a relevant reply look like? "An extra dish would cost more than the kitchen can spare." That is about A's proposal.
+
+## Common mistakes
+
+- **The fallacy fallacy.** "Your argument is fallacious, so your conclusion is false." You have shown only that *this* argument gives no support.
+- **Naming without explaining.**
+- **Calling every mention of a person ad hominem.** When someone asks us to take their *word* for something, their honesty and competence are exactly what matters. The lesson on charity comes back to this.
+
+## Recap
+
+Ask: *suppose the reason is true. Does it make the conclusion more likely?* If not, say why not. Person, target and appeal are the three places to look.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: fallacies-relevance-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each reply to the fault that fits it best.'
+premises:
+  - id: p1
+    text: '"You say sugar is bad for teeth, but I saw you eating cake."'
+  - id: p2
+    text: '"Nobody has ever proved that the lake monster doesn''t exist, so it does."'
+  - id: p3
+    text: '"Millions of people read their horoscope daily, so there must be something in it."'
+  - id: p4
+    text: '"Our family has always planted at the full moon, so that is the right time."'
+  - id: p5
+    text: '"Why ask about the missing funds when there are potholes to fix?"'
+responses:
+  - id: r1
+    text: 'Appeal to popularity'
+  - id: r2
+    text: 'Tu quoque'
+  - id: r3
+    text: 'Appeal to tradition'
+  - id: r4
+    text: 'Appeal to ignorance'
+  - id: r5
+    text: 'Red herring'
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+  p5: r5
+scoring: partial
+reuse_responses: false
+hint: 'What stands in the place of a reason in each?'
+explanation: |-
+  Eating cake makes the speaker inconsistent without making sugar harmless. Lack of disproof isn't proof. Many readers show that horoscopes are liked. Long practice shows that it's long practice. The potholes are a different topic.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  Council member A: "We should test the drinking water at the old school." Council member B: "A is only saying that because she's running for mayor." What is the best criticism of B?
+options:
+  - id: a
+    text: 'Even if A wants votes, that doesn''t show that testing the water is a bad idea.'
+    feedback: 'Right.'
+  - id: b
+    text: 'B is wrong, because A isn''t running for mayor.'
+    feedback: 'That may be so, but the argument would be poor even if she were.'
+  - id: c
+    text: 'B shouldn''t be rude in meetings.'
+    feedback: 'Perhaps, but it isn''t a point about the argument.'
+  - id: d
+    text: 'B has shown that A''s proposal is mistaken.'
+    feedback: 'Nothing has been said about the water.'
+answer: a
+hint: 'Suppose that A is wholly motivated by votes. Is the water safe?'
+explanation: |-
+  This is a circumstantial ad hominem. A's motive explains why she speaks. Whether the water needs testing depends on the pipes. A also isn't asking anyone to take her word for a fact, so her trustworthiness isn't at issue.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Which of these contains an insult but **not** an ad hominem fallacy?'
+options:
+  - id: a
+    text: '"You''re lazy, so there is no point in reading your table."'
+    feedback: 'The insult is the reason for rejecting the table.'
+  - id: b
+    text: '"You''re being lazy about this. The figures in your table don''t add up to 100, so the conclusion drawn from them can''t be trusted."'
+    feedback: 'Right: rude, and it gives a relevant reason.'
+  - id: c
+    text: '"He''s a hypocrite, so his argument about the figures fails."'
+    feedback: 'Hypocrisy is no reason against an argument.'
+  - id: d
+    text: '"People like you never get figures right, so your table is wrong."'
+    feedback: 'The person is the only evidence offered.'
+answer: b
+hint: 'Find the reason given for rejecting the claim.'
+explanation: |-
+  In the first, the reason is that the figures don't add up, which bears directly on the conclusion. The rudeness can be cut without loss. In the others the personal remark is all there is.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A: "I think we should lower the speed limit on Oak Street near the park." Which reply is a **straw man**?'
+options:
+  - id: a
+    text: '"The limit there is already 30, and there have been no collisions in ten years."'
+    feedback: 'A relevant reply.'
+  - id: b
+    text: '"You drive too fast yourself."'
+    feedback: 'Tu quoque.'
+  - id: c
+    text: '"So you want everyone crawling at walking pace on every road in town? Business would collapse."'
+    feedback: 'Right: "Oak Street near the park" has become "every road in town".'
+  - id: d
+    text: '"Let''s talk about the broken streetlights."'
+    feedback: 'Red herring.'
+answer: c
+hint: 'Which reply pretends to state A''s view?'
+explanation: |-
+  A straw man misstates the view and refutes the misstatement. The first option changes both the place and the amount. The third attacks A, and the fourth leaves the topic.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: '"Please raise my mark. If I fail, I''ll lose my scholarship, and I worked really hard." Which statements are correct? Choose all that apply.'
+options:
+  - id: a
+    text: 'Any argument that mentions feelings or hardship is a fallacy.'
+  - id: b
+    text: 'The hardship doesn''t show that the work deserves a higher mark.'
+  - id: c
+    text: 'The hardship might be relevant to a different question, such as whether to allow a late withdrawal.'
+  - id: d
+    text: 'The speaker must be lying about the scholarship.'
+answer: [b, c]
+scoring: partial
+hint: 'Relevant to *what*?'
+explanation: |-
+  A mark is meant to report the quality of the work, so hardship doesn't bear on it. Some decisions, such as a deadline or a withdrawal, do take circumstances into account, and there the same facts are good reasons. Whether an appeal to feeling is a fallacy depends on what is being decided.
+```
+
+```mcf-question
+id: p6
+type: open_response
+prompt: |-
+  In three to five sentences, criticize this argument **without using the name of any fallacy**. "Our new teacher says that we should all learn some statistics. But he can't even park his car straight. We can forget about statistics."
+minimum_words: 40
+hint: 'State the conclusion, state the reason, and say why the second doesn''t touch the first.'
+explanation: |-
+  One good answer: *The speaker concludes that the class needn't learn statistics. The only reason offered is that the teacher parks badly. How well someone parks has no bearing on whether statistics is useful to students. The teacher could be a dreadful driver and still be right. To answer him, the speaker would have to say something about statistics itself, for instance that the class has already covered it.* Check that yours says why the reason is beside the point. "It's just an insult" isn't enough.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: fallacies-relevance-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"Scientists haven''t proved that this supplement is harmful, so it''s safe." Which comment is best?'
+options:
+  - id: a
+    text: 'It proves that the supplement is harmful.'
+    feedback: 'Not that either.'
+  - id: b
+    text: 'It might be that nobody has looked; the absence of proof of harm is evidence of safety only if harm would probably have been found.'
+    feedback: 'Right.'
+  - id: c
+    text: 'It is a good argument: what isn''t proved harmful is safe.'
+    feedback: 'By that rule every untested chemical is safe.'
+  - id: d
+    text: 'It is an attack on scientists.'
+    feedback: 'No one is attacked.'
+answer: b
+hint: 'How many studies have been done?'
+explanation: |-
+  "Not shown to be P" gives no support to "not P" when the question hasn't been studied. If fifty good studies had looked for harm and found none, that would be real evidence. The argument as stated doesn't tell us which case we're in.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  A: "Homework in the early grades should be cut back." B: "My opponent believes that children should never have to work hard at anything." What should A say?
+options:
+  - id: a
+    text: '"You didn''t do your own homework."'
+    feedback: 'A personal attack in return.'
+  - id: b
+    text: '"Children should never have to work hard at anything, and here''s why."'
+    feedback: 'This accepts the straw man.'
+  - id: c
+    text: '"I said cut back in the early grades. I don''t hold that they should never work hard."'
+    feedback: 'Right: it corrects the misstatement.'
+  - id: d
+    text: '"Most parents agree with me."'
+    feedback: 'An appeal to popularity.'
+answer: c
+hint: 'Separate your view from the one that was refuted.'
+explanation: |-
+  The way to answer a straw man is to put the actual claim beside the false one and show the difference. After that, the discussion can go back to homework in the early grades.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: if someone gives a fallacious argument for a claim, that is a reason to believe the claim is false.'
+answer: false
+hint: 'Can a true claim be badly argued for?'
+explanation: |-
+  False. "The Earth is round because my horoscope says so" gives no support to a true claim. A bad argument leaves the claim where it was before. Treating it as disproof is sometimes called the *fallacy fallacy*.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  "Every culture in history has believed in some kind of life after death. So there is life after death." Suppose that the premise is true. What is the main weakness?
+options:
+  - id: a
+    text: 'The premise is about cultures, and only individuals have beliefs.'
+    feedback: 'A quibble. It''s easily reworded.'
+  - id: b
+    text: 'The conclusion is false.'
+    feedback: 'The question is about the argument. It doesn''t settle the conclusion either way.'
+  - id: c
+    text: 'A belief can be widespread for reasons, such as hope or fear, that have nothing to do with its truth.'
+    feedback: 'Right.'
+  - id: d
+    text: 'It attacks those who disagree.'
+    feedback: 'It doesn''t mention them.'
+answer: c
+hint: 'What would explain the agreement if the belief were false?'
+explanation: |-
+  Popular agreement is evidence only when those who agree are likely to have found out the truth. A shared wish could produce the same agreement. This objection doesn't show that the conclusion is false, and thoughtful defenders of it rely on other arguments.
+```
+
+:::mcf-end

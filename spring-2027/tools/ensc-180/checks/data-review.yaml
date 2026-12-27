@@ -1,0 +1,10 @@
+samples: []
+questions:
+  dr-exponent: = log(9/2.25)/log(2)
+  dr-halflife: '= 6*log10(2)'
+  dr-text: prompt
+  dr-struct: prompt
+  dr-meshmin: prompt
+  dr-nan: 'assert(~(NaN==NaN)&&isnan(sum([1 NaN 2]))&&max([1 NaN 2])==2&&isequal([1 NaN 2]>0,[1 0 1]==1))'
+  dr-cell: prompt
+  dr-samples: '= 250*0.4*20+1'

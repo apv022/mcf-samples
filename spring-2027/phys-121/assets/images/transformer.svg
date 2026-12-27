@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Transformer</title>
+<desc id="d">Two coils share an iron core, so the same changing flux passes through every turn of both.</desc>
+<rect width="480" height="230" fill="#ffffff"/>
+<rect x="150.0" y="30.0" width="180.0" height="160.0" fill="#e5e7eb" stroke="#1a1a2e" stroke-width="2.4"/>
+<rect x="190.0" y="66.0" width="100.0" height="88.0" fill="#fff" stroke="#1a1a2e" stroke-width="2.4"/>
+<path d="M144,75 L196,68" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144,90 L196,83" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144,105 L196,98" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144,120 L196,113" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144,135 L196,128" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M144,150 L196,143" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284,84 L336,91" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284,106 L336,113" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M284,128 L336,135" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="144.0,75.0 90.0,75.0 60.0,75.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="144.0,150.0 60.0,150.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="336.0,91.0 420.0,91.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="336.0,135.0 420.0,135.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="60.0" y1="75.0" x2="60.0" y2="97.5" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="60.0" y1="127.5" x2="60.0" y2="150.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="60.0" cy="112.5" r="15.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<path d="M51.0,112.5 q4.5,-10 9,0 t9,0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38.0" y="118.0" font-size="18" fill="#1a1a2e" text-anchor="end">V<tspan dy="5.0" font-size="13.7">1</tspan></text>
+<polyline points="420.0,80.0 420.0,91.0 412.0,94.7 428.0,102.0 412.0,109.3 428.0,116.7 412.0,124.0 428.0,131.3 420.0,135.0 420.0,146.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="446.0" y="118.0" font-size="18" fill="#1a1a2e" text-anchor="middle">V<tspan dy="5.0" font-size="13.7">2</tspan></text>
+<text x="106.0" y="118.0" font-size="18" fill="#c0392b" text-anchor="middle">N<tspan dy="5.0" font-size="13.7">1</tspan></text>
+<text x="370.0" y="118.0" font-size="18" fill="#1f5fbf" text-anchor="middle">N<tspan dy="5.0" font-size="13.7">2</tspan></text>
+<text x="240.0" y="216.0" font-size="16" fill="#1a1a2e" text-anchor="middle">iron core carries Φ</text>
+</svg>

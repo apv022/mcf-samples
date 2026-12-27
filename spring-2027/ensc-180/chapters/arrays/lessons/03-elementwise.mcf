@@ -1,0 +1,356 @@
+---
+id: elementwise
+title: 'Array arithmetic: element by element or matrix?'
+description: 'The dot operators, matrix products, compatible sizes, vectorized formulas and reductions.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+completion:
+  all:
+  - activity: elementwise-notes
+    requirement: viewed
+  - activity: elementwise-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: elementwise-notes
+title: Array arithmetic
+:::
+
+# Array arithmetic: element by element or matrix?
+
+You need the power dissipated in a resistor at 1000 instants: $p=v\cdot i$ for each sample. In C you would write a loop. In MATLAB you write `p = v.*i`. The dot matters. Without it, MATLAB does something else entirely, or stops with an error.
+
+## Two kinds of multiplication
+
+**Element-wise operators** work position by position on arrays of the same size: `.*`, `./`, `.^`. Addition and subtraction are element-wise already, so they need no dot.
+
+**Matrix operators** `*`, `/`, `^` follow the rules of linear algebra. `A*B` multiplies rows by columns and needs the inner sizes to match.
+
+```matlab
+A = [1 2; 3 4];
+B = [10 0; 1 1];
+elementwise = A.*B
+matrixprod  = A*B
+squares     = A.^2
+matrixpow   = A^2
+```
+```text
+elementwise = 10 0 3 4
+matrixprod = 12 2 34 4
+squares = 1 4 9 16
+matrixpow = 7 10 15 22
+```
+
+With square matrices *both* versions run, and no error warns you that you chose the wrong one. With a single number on one side, `*` and `.*` do the same thing.
+
+How do you choose? Ask what the formula means. "The same calculation at each sample" is element-wise. "A linear transformation, or a system of equations" is a matrix product.
+
+## The dot in formulas
+
+To evaluate $y=\dfrac{x^2}{1+x^2}$ at every element of a vector `x`:
+
+```matlab
+x = [0 1 2 3];
+y = x.^2./(1 + x.^2)
+```
+```text
+y = 0 0.5000 0.8000 0.9000
+```
+
+Every `^`, `*` and `/` that joins two *arrays* gets a dot. `1 + x.^2` needs none on the plus. For a number divided by a vector, `1./x` is what you want; `1/x` is a matrix division and is almost always a mistake.
+
+Functions such as `sin`, `exp`, `sqrt` and `abs` apply to each element automatically.
+
+## Compatible sizes
+
+Element-wise operators also accept different sizes if, in each dimension, the sizes are **equal or one of them is 1**. The dimension of size 1 is stretched by repetition. MATLAB calls this *implicit expansion*.
+
+```matlab
+col = [1; 2; 3];
+row = [10 20];
+S = col + row
+```
+```text
+S = 11 21 12 22 13 23
+```
+
+![A column 1, 2, 3 is copied across and a row 10, 20 is copied down until both are 3 by 2; adding cell by cell gives the table 11 21, 12 22, 13 23.](asset:fig-expansion)
+
+A 3×1 plus a 1×2 gives a 3×2 table of all sums. This is powerful: `M - mean(M)` subtracts from each column its own mean, since `mean(M)` is a row of column means. It is also a trap. If you meant to add two vectors of the same length and one is a row and the other a column, you get an $n\times n$ matrix, not an error.
+
+## Reductions: from many numbers to few
+
+`sum`, `mean`, `max`, `min`, `prod`, `std` and `median` reduce an array along one dimension. For a matrix they work **down each column** and give a row. A second argument picks the dimension: `sum(A,1)` down the columns, `sum(A,2)` across the rows.
+
+| Call | Meaning | For `A = [1 2; 3 4]` |
+|---|---|---|
+| `sum(A)` | column sums | `[4 6]` |
+| `sum(A,2)` | row sums | `[3; 7]` |
+| `sum(A(:))` | sum of everything | `10` |
+| `max(A,[],2)` | row maxima (note the empty brackets) | `[2; 4]` |
+| `cumsum([1 2 3])` | running total | `[1 3 6]` |
+
+`max` has a second output that says *where*: `[m, k] = max(v)` returns the value and its index.
+
+## Dot product
+
+For vectors, $\mathbf u\cdot\mathbf w=\sum u_kw_k$ is `sum(u.*w)`, or `dot(u,w)`, or `u'*w` for columns. For columns of length $n$, `u'*w` is $(1\times n)(n\times1)=1\times1$, but `u*w'` is an $n\times n$ matrix. The transpose position decides.
+
+## Worked example 1: energy from samples
+
+*State.* A motor's voltage and current are sampled every 0.5 s: `v = [12.0 11.8 11.9 12.1]` V, `i = [2.0 2.4 2.2 1.8]` A. Estimate the energy used in the 2 s, assuming each sample holds for 0.5 s.
+
+*Plan.* Power per sample is $p_k=v_ki_k$. Energy is $\sum p_k\Delta t$.
+
+*Solve.*
+
+```matlab
+v = [12.0 11.8 11.9 12.1];
+i = [2.0 2.4 2.2 1.8];
+dt = 0.5;
+p = v.*i;
+E = sum(p)*dt;
+fprintf('mean power %.2f W, energy %.2f J\n', mean(p), E)
+```
+```text
+mean power 25.07 W, energy 50.14 J
+```
+
+*Check.* About 12 V × 2.1 A × 2 s = 50.4 J. The estimate agrees. `v*i` would stop with an error, since $(1\times4)(1\times4)$ has mismatched inner sizes. Here the error is a favour.
+
+## Worked example 2: a table over two variables
+
+*State.* Tabulate the drag force $F=\frac12\rho C_dA v^2$ for speeds 10, 20 and 30 m/s (rows) and frontal areas 0.5 and 0.7 m² (columns), with $\rho=1.2$ kg/m³, $C_d=0.3$.
+
+*Plan.* Speeds as a column and areas as a row; let implicit expansion build the table.
+
+*Solve.*
+
+```matlab
+v = [10; 20; 30];
+A = [0.5 0.7];
+F = 0.5*1.2*0.3*A.*v.^2
+```
+```text
+F = 9.0000 12.6000 36.0000 50.4000 81.0000 113.4000
+```
+
+*Check.* Doubling the speed from 10 to 20 multiplies the force by 4 (9 to 36). The ratio between columns is 0.7/0.5 = 1.4 (9 to 12.6). Both scalings match the formula.
+
+## Why vectorize?
+
+Vectorized code is shorter, looks like the formula, and has fewer places for an index error. In MATLAB it is often faster as well. A loop is still the right tool when each step depends on the previous one, as in most simulations.
+
+## Common mistakes and how to spot them
+
+- **`x^2` on a vector.** Error: `^` is for square matrices and scalars; the message suggests `.^`.
+- **`A*B` with two square tables of data.** No error, wrong numbers. Test with a 2×2 case.
+- **Row plus column.** The result is a matrix. Check `size` of each result against the number of samples.
+- **`max(A,2)`.** This compares each element with the number 2. For row maxima write `max(A,[],2)`.
+
+## Recap
+
+Dot for sample-by-sample work, no dot for linear algebra. Sizes must match or be 1. Reductions go down columns unless told otherwise. After every array line ask: *what size should this be?*
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: elementwise-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: elementwise-sum
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  a = [1 2 3];
+  b = [4 0 -1];
+  disp(sum(a.*b.^2))
+  ```
+answer: 19
+tolerance:
+  absolute: 0
+hint: '`.^` before `.*`.'
+explanation: '`b.^2` is `[16 0 1]`, times `a` is `[16 0 3]`, and the sum is 19.'
+````
+
+```mcf-question
+id: which-errors
+type: multiple_choice
+prompt: '`x` is a 1×5 row vector. Which expression causes an error?'
+options:
+- id: a
+  text: '`x''*x`'
+  feedback: '$(5\times1)(1\times5)$ is a legal 5×5 matrix.'
+- id: b
+  text: '`x.*x`'
+  feedback: 'Element-wise squares, 1×5.'
+- id: c
+  text: '`x*x`'
+  feedback: 'Correct: $(1\times5)(1\times5)$ has inner sizes 5 and 1.'
+- id: d
+  text: '`x*x''`'
+  feedback: '$(1\times5)(5\times1)$ is a single number.'
+answer: c
+hint: Write the sizes of each matrix product.
+explanation: 'A matrix product needs matching inner sizes. Only `x*x` violates that.'
+```
+
+```mcf-question
+id: formula-dots
+type: multiple_choice
+prompt: '`t` is a vector. Which line evaluates $y=\dfrac{5e^{-t}\sin(2t)}{t+1}$ at each element?'
+options:
+- id: a
+  text: '`y = 5*exp(-t)*sin(2*t)/(t+1)`'
+  feedback: 'Matrix product of two rows: an error.'
+- id: b
+  text: '`y = 5*exp(-t).*sin(2*t)./(t+1)`'
+  feedback: 'Correct: dots only where two arrays meet.'
+- id: c
+  text: '`y = 5*exp(-t).*sin(2*t)/(t+1)`'
+  feedback: 'The last `/` is a matrix division. It runs and returns a *single number*.'
+- id: d
+  text: '`y = 5.*exp(-t).*sin(2.*t)./t+1`'
+  feedback: 'Missing parentheses: this divides by $t$ and then adds 1.'
+answer: b
+hint: Which operators have an array on both sides?
+explanation: '`exp(-t)` and `sin(2*t)` are arrays, so `.*`; `(t+1)` is an array, so `./`. The version with a plain `/` is dangerous because it gives one least-squares number and no error.'
+```
+
+```mcf-question
+id: expansion-size
+type: numeric
+prompt: '`c` is 4×1 and `r` is 1×6. How many elements does `c.*r` have?'
+answer: 24
+tolerance:
+  absolute: 0
+hint: Each dimension of size 1 is stretched.
+explanation: 'The result is 4×6, which has 24 elements.'
+```
+
+````mcf-question
+id: rowmax
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  A = [3 8 1; 9 2 4];
+  disp(sum(max(A,[],2)))
+  ```
+answer: 17
+tolerance:
+  absolute: 0
+hint: Dimension 2 runs across each row.
+explanation: 'Row maxima are 8 and 9, with sum 17. Column maxima would be 9, 8, 4 with sum 21.'
+````
+
+````mcf-question
+id: center-columns
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  M = [1 10; 3 20; 8 60];
+  Z = M - mean(M);
+  disp(Z(3,2))
+  ```
+answer: 30
+tolerance:
+  absolute: 0
+hint: '`mean(M)` is a row with one mean per column.'
+explanation: 'The mean of column 2 is $90/3=30$, so $Z(3,2)=60-30=30$.'
+````
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: elementwise-check
+title: Check
+passing_score: 0.7
+:::
+
+````mcf-question
+id: matrix-vs-dot
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  A = [1 2; 0 3];
+  D = A^2 - A.^2;
+  disp(D(1,2))
+  ```
+answer: 4
+tolerance:
+  absolute: 0
+hint: '`A^2` is `A*A`.'
+explanation: '$A^2=\begin{bmatrix}1&8\\0&9\end{bmatrix}$ and `A.^2` is $\begin{bmatrix}1&4\\0&9\end{bmatrix}$. The difference in position (1,2) is $8-4=4$.'
+````
+
+```mcf-question
+id: accidental-matrix
+type: multiple_choice
+prompt: '`a` is a 1×200 row of measurements and `b` is a 200×1 column of predictions. A student computes `err = a - b` and finds that `mean(err)` is a row of 200 numbers. What happened?'
+options:
+- id: a
+  text: The two vectors have different lengths.
+  feedback: Both have 200 elements; only the orientation differs.
+- id: b
+  text: 'The subtraction needs a dot: `a .- b`.'
+  feedback: 'Subtraction is element-wise already, and `.-` is not a MATLAB operator.'
+- id: c
+  text: '`mean` does not work on vectors.'
+  feedback: 'It does. `err` is not a vector.'
+- id: d
+  text: 'Implicit expansion made `err` a 200×200 matrix. Use `a(:) - b(:)`.'
+  feedback: Correct.
+answer: d
+hint: 'Sizes 1×200 and 200×1: what does the compatible-size rule do?'
+explanation: 'Each dimension has a 1 in one array, so both are stretched to 200×200. `(:)` turns both into columns and the difference has 200 elements.'
+```
+
+```mcf-question
+id: weighted
+type: numeric
+prompt: 'Marks `m = [70 85 90]` have weights `w = [0.2 0.3 0.5]`. What does `disp(m*w'')` show?'
+answer: 84.5
+tolerance:
+  absolute: 0.001
+hint: '$(1\times3)(3\times1)$ is a dot product.'
+explanation: '$70\cdot0.2+85\cdot0.3+90\cdot0.5=14+25.5+45=84.5$.'
+```
+
+````mcf-question
+id: cumsum-find
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [2 5 1 7];
+  [m, k] = max(v);
+  c = cumsum(v);
+  disp(m*k + c(3))
+  ```
+answer: 36
+tolerance:
+  absolute: 0
+hint: '`k` is the position of the maximum; `c(3)` is the sum of the first three.'
+explanation: '$m=7$, $k=4$, $c(3)=2+5+1=8$; $7\cdot4+8=36$.'
+````
+
+:::mcf-end

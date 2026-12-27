@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Connecting meters</title>
+<desc id="d">The ammeter is in series with the lamp, so the lamp&#x27;s current passes through it. The voltmeter is across the lamp.</desc>
+<rect width="480" height="240" fill="#ffffff"/>
+<line x1="60.0" y1="70.0" x2="60.0" y2="120.5" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="60.0" y1="129.5" x2="60.0" y2="180.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="43.0" y1="120.5" x2="77.0" y2="120.5" stroke="#1a1a2e" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="52.0" y1="129.5" x2="68.0" y2="129.5" stroke="#1a1a2e" stroke-width="5" stroke-linecap="round"/>
+<text x="46.0" y="115.0" font-size="17" fill="#c0392b" text-anchor="middle">+</text>
+<text x="82.0" y="131.0" font-size="17" fill="#1a1a2e" text-anchor="start">ε</text>
+<polyline points="60.0,70.0 60.0,40.0 100.0,40.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="100.0" y1="40.0" x2="135.0" y2="40.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="165.0" y1="40.0" x2="200.0" y2="40.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="150.0" cy="40.0" r="15.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<text x="150.0" y="46.0" font-size="17" fill="#1a1a2e" text-anchor="middle" font-weight="700">A</text>
+<text x="150.0" y="86.0" font-size="17" fill="#1a1a2e" text-anchor="middle">in series</text>
+<polyline points="200.0,40.0 290.0,40.0 290.0,70.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290.0,70.0 290.0,103.0 282.0,106.7 298.0,114.0 282.0,121.3 298.0,128.7 282.0,136.0 298.0,143.3 290.0,147.0 290.0,180.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="274.0" y="131.0" font-size="17" fill="#1a1a2e" text-anchor="end">R</text>
+<polyline points="290.0,180.0 290.0,210.0 60.0,210.0 60.0,180.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290.0,60.0 410.0,60.0 410.0,70.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="410.0" y1="70.0" x2="410.0" y2="110.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<line x1="410.0" y1="140.0" x2="410.0" y2="180.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="410.0" cy="125.0" r="15.0" fill="#fff" stroke="#1a1a2e" stroke-width="2"/>
+<text x="410.0" y="131.0" font-size="17" fill="#1a1a2e" text-anchor="middle" font-weight="700">V</text>
+<polyline points="410.0,180.0 410.0,190.0 290.0,190.0" fill="none" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="290.0" cy="60.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="290.0" cy="190.0" r="3.6" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<text x="412.0" y="222.0" font-size="16" fill="#1a1a2e" text-anchor="middle">in parallel</text>
+</svg>

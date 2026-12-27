@@ -1,0 +1,288 @@
+---
+id: rc-circuits
+title: 'RC circuits'
+description: 'Charging and discharging a capacitor through a resistor, the time constant, and behaviour at the start and at the end.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: rc-solve
+    statement: 'Derive and use the exponential charging and discharging laws.'
+  - id: rc-limits
+    statement: 'Replace a capacitor by its equivalent at $t=0$ and after a long time.'
+completion:
+  all:
+    - activity: rc-circuits-notes
+      requirement: viewed
+    - activity: rc-circuits-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: rc-circuits-notes
+title: 'Circuits with a clock in them'
+:::
+
+# RC circuits
+
+So far a circuit switched on was at once in its final state. Put a capacitor in and time enters. The wipers on a car, the flash of a camera, a touch screen's response and a heart pacemaker all keep time by filling a capacitor through a resistor.
+
+## Discharging
+
+![A switch connects a resistor and capacitor either to a battery (position a) or to a bare wire (position b).](asset:rc-circuit)
+
+Start with a capacitor charged to $Q_0$ and move the switch to b. The capacitor's voltage $Q/C$ drives a current through $R$, and the current drains $Q$: $I=-dQ/dt$. The loop rule $Q/C-IR=0$ becomes
+
+$$
+\frac{dQ}{dt}=-\frac{Q}{RC}.
+$$
+
+The rate of loss is proportional to what's left. Separate and integrate:
+
+$$
+\int_{Q_0}^{Q}\frac{dQ'}{Q'}=-\int_0^t\frac{dt'}{RC}\ \Rightarrow\ \ln\frac{Q}{Q_0}=-\frac t{RC}\ \Rightarrow\ Q=Q_0e^{-t/RC}.
+$$
+
+The product $\tau=RC$ is the **time constant**. ($1\ \Omega\cdot1\ \mathrm F=1$ s. Try it with the units.) Voltage and current fall in the same way: $V_C=V_0e^{-t/\tau}$ and $I=\dfrac{V_0}Re^{-t/\tau}$.
+
+## Charging
+
+Move the switch to a with the capacitor empty. The loop rule is $\varepsilon-IR-Q/C=0$ with $I=dQ/dt$. The same method gives
+
+$$
+Q=C\varepsilon\left(1-e^{-t/\tau}\right),\qquad V_C=\varepsilon\left(1-e^{-t/\tau}\right),\qquad I=\frac{\varepsilon}{R}e^{-t/\tau}.
+$$
+
+![Charging rises from 0 toward the battery voltage, reaching 63 percent at one time constant. Discharging falls to 37 percent at one time constant.](asset:rc-curves)
+
+| Time | Charged (charging) | Left (discharging) |
+|---|---|---|
+| $\tau$ | 63.2% | 36.8% |
+| $2\tau$ | 86.5% | 13.5% |
+| $3\tau$ | 95.0% | 5.0% |
+| $5\tau$ | 99.3% | 0.7% |
+
+Mathematically it never finishes. In practice, $5\tau$ counts as done.
+
+## The two ends, without any exponentials
+
+- **At $t=0$** an *uncharged* capacitor has zero voltage: treat it as a **plain wire**. (A capacitor already at $V_0$ acts like a battery of $V_0$ for an instant.) The voltage on a capacitor can't jump, because that would need infinite current.
+- **After a long time** no current flows into the capacitor: treat it as a **break** in the circuit.
+
+Many exam problems need only these two pictures.
+
+## Example 1: charging
+
+*A $2.20\ \mathrm{M\Omega}$ resistor and a $5.00\ \mathrm{\mu F}$ capacitor (empty) are connected to 12.0 V. Find the time constant, the initial current, and the time for the capacitor to reach 9.00 V.*
+
+**Solve.** $\tau=(2.20\times10^6)(5.00\times10^{-6})=11.0$ s. $I_0=12.0/2.20\times10^6=5.45\ \mathrm{\mu A}$. For the time:
+
+$$
+9.00=12.0(1-e^{-t/\tau})\Rightarrow e^{-t/\tau}=0.250\Rightarrow t=\tau\ln4.00=15.2\ \mathrm s.
+$$
+
+**Check.** 75% should take between $\tau$ (63%) and $2\tau$ (86%), that is 11 to 22 s. Good.
+
+## Example 2: a capacitor in a branch
+
+*A 24.0 V battery is in series with $R_1=4.00\ \mathrm{k\Omega}$. After $R_1$, a $R_2=8.00\ \mathrm{k\Omega}$ resistor and a $3.00\ \mathrm{\mu F}$ capacitor (empty) are in parallel. Find the battery current just after closing the switch and after a long time, the final charge, and the time constant for the discharge when the switch is opened again.*
+
+**Solve.** At $t=0$ the capacitor is a wire and shorts out $R_2$: $I=24.0/4.00=6.00$ mA. After a long time it's a break: $I=24.0/12.0=2.00$ mA, and the capacitor has the voltage of $R_2$, 16.0 V, so $Q=48.0\ \mathrm{\mu C}$.
+
+Opening the switch takes the battery and $R_1$ out of play. The capacitor discharges through $R_2$ alone: $\tau=(8.00\ \mathrm{k\Omega})(3.00\ \mathrm{\mu F})=24.0$ ms.
+
+**Check.** For charging, the time constant is different: seen from the capacitor, with the battery replaced by a wire, $R_1$ and $R_2$ are in parallel, so $\tau=(2.67\ \mathrm{k\Omega})(3.00\ \mathrm{\mu F})=8.0$ ms. The rule is: use the resistance *the capacitor sees*.
+
+## Where the energy goes
+
+Charging through a resistor, the battery supplies $Q\varepsilon=C\varepsilon^2$. The capacitor ends with $\tfrac12C\varepsilon^2$. The resistor turns the other half into heat, whatever its resistance:
+
+$$
+\int_0^\infty I^2R\,dt=\frac{\varepsilon^2}R\int_0^\infty e^{-2t/\tau}dt=\frac{\varepsilon^2}{R}\cdot\frac{RC}2=\tfrac12C\varepsilon^2 .
+$$
+
+A smaller $R$ gives a larger current for a shorter time, and the result is the same.
+
+## Common mistakes
+
+- **Using $e^{-t/\tau}$ for charging voltage.** Test $t=0$: an empty capacitor must give 0.
+- **Mixing up which quantity jumps.** Current can jump. The capacitor's voltage can't.
+- **Losing powers of ten.** $\mathrm{M\Omega}\times\mathrm{\mu F}=$ s and $\mathrm{k\Omega}\times\mathrm{\mu F}=$ ms.
+- **Forgetting that energy goes as $V^2$**, so it decays twice as fast: $U=U_0e^{-2t/\tau}$.
+
+## Recap
+
+$\tau=RC$. Discharge: $V=V_0e^{-t/\tau}$. Charge: $V=\varepsilon(1-e^{-t/\tau})$, $I=(\varepsilon/R)e^{-t/\tau}$. Start: empty capacitor = wire. Long time: capacitor = break.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: rc-circuits-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the time constant, in s, of a $33.0\ \mathrm{k\Omega}$ resistor and a $10.0\ \mathrm{\mu F}$ capacitor?'
+answer: 0.330
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: '$\tau=RC$.'
+explanation: '$\tau=(3.30\times10^4)(1.00\times10^{-5})=0.330$ s.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A capacitor charged to 6.00 V discharges with $\tau=2.00$ s. What is its voltage, in V, after 2.00 s?'
+answer: 2.21
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'That is one time constant.'
+explanation: '$V=6.00e^{-1}=6.00(0.3679)=2.21$ V.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'For the same capacitor, how long after the start of the discharge does the voltage reach 1.20 V, in s?'
+answer: 3.22
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: 'Take the logarithm of $V/V_0$.'
+explanation: '$e^{-t/\tau}=1.20/6.00=0.200$, so $t=2.00\ln5.00=3.22$ s.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'An uncharged capacitor, a resistor and a battery are connected at $t=0$. Just after that moment'
+options:
+  - id: a
+    text: 'the current is $\varepsilon/R$ and the capacitor''s voltage is zero.'
+    feedback: 'Correct.'
+  - id: b
+    text: 'the current is $\varepsilon/R$ and the capacitor''s voltage is $\varepsilon$.'
+    feedback: 'Then the loop rule fails: $\varepsilon-IR-V_C$ would be $-\varepsilon$.'
+  - id: c
+    text: 'both are zero.'
+    feedback: 'With no voltage on the capacitor, the resistor has all of $\varepsilon$, so current flows.'
+  - id: d
+    text: 'the current is zero and the capacitor''s voltage is $\varepsilon$.'
+    feedback: 'That''s after a long time.'
+answer: a
+hint: 'Treat the empty capacitor as a wire.'
+explanation: '$V_C=Q/C=0$ at first. The whole emf is across $R$, so $I=\varepsilon/R$.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A capacitor charges through a resistor with $\tau=10.0$ s. How long does it take to reach **half** of its final charge, in s?'
+answer: 6.93
+unit: 's'
+tolerance:
+  relative: 0.015
+hint: '$1-e^{-t/\tau}=0.500$.'
+explanation: '$e^{-t/\tau}=0.500$, so $t=10.0\ln2=6.93$ s. This half-life relation, $t_{1/2}=\tau\ln2$, holds for any exponential.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'A 15.0 V ideal battery is in series with $R_1=2.00\ \mathrm{k\Omega}$ and $R_2=3.00\ \mathrm{k\Omega}$. A capacitor is connected across $R_2$. What is the capacitor''s voltage after a long time, in V?'
+answer: 9.00
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'The capacitor is a break. What current flows through the resistors?'
+explanation: '$I=15.0/5.00=3.00$ mA through both. $V_C=V_2=(3.00\ \mathrm{mA})(3.00\ \mathrm{k\Omega})=9.00$ V.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'What fraction of its initial **energy** does a discharging capacitor still have after one time constant?'
+answer: 0.135
+tolerance:
+  relative: 0.02
+hint: '$U\propto V^2$.'
+explanation: '$V/V_0=e^{-1}$, so $U/U_0=e^{-2}=0.135$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: rc-circuits-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A capacitor discharges through $22.0\ \mathrm{k\Omega}$ from 10.0 V to 3.68 V in 10.0 s. What is its capacitance, in µF?'
+answer: 455
+unit: 'µF'
+tolerance:
+  relative: 0.015
+hint: '3.68 V is 36.8% of 10.0 V.'
+explanation: 'The voltage fell to $e^{-1}$ of its start value, so $\tau=10.0$ s. $C=\tau/R=10.0/(2.20\times10^4)=4.55\times10^{-4}$ F $=455\ \mathrm{\mu F}$.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A $50.0\ \mathrm{k\Omega}$ resistor, an empty $4.00\ \mathrm{\mu F}$ capacitor and a 100 V source are connected in series. What is the current, in mA, 0.139 s later?'
+answer: 0.998
+unit: 'mA'
+tolerance:
+  relative: 0.015
+hint: '$\tau=0.200$ s.'
+explanation: '$I=\dfrac{100}{5.00\times10^4}e^{-0.139/0.200}=(2.00\ \mathrm{mA})(0.499)=0.998$ mA.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'The resistor in a charging RC circuit is replaced by one twice as large. The final charge on the capacitor is'
+options:
+  - id: a
+    text: 'the same, reached more slowly.'
+    feedback: 'Correct: $Q_f=C\varepsilon$ doesn''t contain $R$.'
+  - id: b
+    text: 'twice as large, reached more slowly.'
+    feedback: 'The final charge depends on $C$ and $\varepsilon$ only.'
+  - id: c
+    text: 'half as large, reached in the same time.'
+    feedback: 'The final charge depends on $C$ and $\varepsilon$ only.'
+  - id: d
+    text: 'the same, reached faster.'
+    feedback: 'A larger resistor limits the current, so it takes longer.'
+answer: a
+hint: 'What''s the current at the end, and so the voltage across $R$?'
+explanation: 'At the end $I=0$, so $V_C=\varepsilon$ and $Q=C\varepsilon$ whatever $R$ is. $\tau=RC$ doubles.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'An ideal 12.0 V battery is connected through $R_1=1.00\ \mathrm{k\Omega}$ to a node. From the node, $R_2=2.00\ \mathrm{k\Omega}$ goes to ground, and in parallel with it a branch with $R_3=2.00\ \mathrm{k\Omega}$ in series with an empty capacitor. What does the battery supply just after closing the switch, in mA?'
+answer: 6.00
+unit: 'mA'
+tolerance:
+  relative: 0.02
+hint: 'The capacitor acts as a wire at first.'
+explanation: '$R_2\parallel R_3=1.00\ \mathrm{k\Omega}$, so $I=12.0/2.00=6.00$ mA. After a long time the $R_3$ branch carries nothing, and $I=12.0/3.00=4.00$ mA.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Voltage on a $1.00\ \mathrm{\mu F}$ capacitor falls to 1.00% of its initial value through $2.00\ \mathrm{k\Omega}$. How long does that take, in ms?'
+answer: 9.21
+unit: 'ms'
+tolerance:
+  relative: 0.02
+hint: '$t=\tau\ln(V_0/V)$.'
+explanation: '$\tau=2.00$ ms. $t=2.00\ln100=9.21$ ms.'
+```
+
+:::mcf-end

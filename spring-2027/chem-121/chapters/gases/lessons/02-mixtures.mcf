@@ -1,0 +1,305 @@
+---
+id: gas-mixtures
+title: "Partial pressures and reactions of gases"
+estimated_duration: PT60M
+learning_outcomes:
+  - id: dalton
+    statement: "Use partial pressures and mole fractions, including gas collected over water."
+  - id: gas-stoich
+    statement: "Combine the gas law with reaction stoichiometry."
+completion:
+  all:
+    - activity: gas-mixtures-notes
+      requirement: viewed
+    - activity: gas-mixtures-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: gas-mixtures-notes
+title: "Each gas behaves as if it were alone"
+:::
+
+# Each gas behaves as if it were alone
+
+In an ideal gas the molecules do not notice each other. So in a mixture each gas fills the whole container and presses on the walls as if the others were absent. Dalton found this rule before anyone could explain it.
+
+## Partial pressure and mole fraction
+
+$$
+P_i = \frac{n_iRT}{V}\qquad P_\text{total} = \sum_iP_i\qquad x_i = \frac{n_i}{n_\text{total}}\qquad P_i = x_iP_\text{total}
+$$
+
+Because $P$ and $T$ are shared, mole fraction, pressure fraction and volume fraction are the same number for ideal gases. Air is 21% oxygen "by volume", so at 100 kPa the oxygen partial pressure is 21 kPa. On a mountain at 60 kPa it is 12.6 kPa. The *percentage* of oxygen has not changed, but the amount in each breath has.
+
+Adding an unreactive gas to a rigid container raises $P_\text{total}$ but leaves the other partial pressures as they were.
+
+## Collecting a gas over water
+
+![Gas bubbles into an inverted tube that stands in water. The gas in the tube also contains water vapour. With equal water levels, the gas pressure plus the water vapour pressure equals the barometric pressure](asset:gas-over-water)
+
+A gas collected over water is saturated with water vapour. Its share depends only on temperature:
+
+| $t$ / °C | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|
+| $P(\text{H}_2\text{O})$ / kPa | 1.71 | 2.33 | 3.17 | 4.24 |
+
+When the water levels inside and outside are equal, the total inside is the barometric pressure, so $P(\text{gas}) = P_\text{bar}-P(\text{H}_2\text{O})$.
+
+## Gases in reactions
+
+The gas law is one more door into moles: $n = PV/RT$. If *all* substances compared are gases at the same $T$ and $P$, volumes are in the ratio of the coefficients, and you can skip moles: 1 L of propane needs 5 L of O₂. This shortcut fails as soon as a liquid or solid is involved, or if $T$ or $P$ differs.
+
+## Worked example 1: hydrogen over water
+
+*Magnesium reacts with excess acid. 42.6 mL of gas is collected over water at 20 °C with a barometer at 100.8 kPa, levels equal. What mass of magnesium reacted?*
+
+**Plan.** Dry pressure → moles of H₂ → moles of Mg → grams.
+
+$$
+P(\text{H}_2) = 100.8-2.33 = 98.5\ \text{kPa}
+$$
+
+$$
+n(\text{H}_2) = \frac{(98.5)(0.0426)}{(8.314)(293.15)} = 1.72\times10^{-3}\ \text{mol}
+$$
+
+$\text{Mg}+2\text{H}^+\rightarrow\text{Mg}^{2+}+\text{H}_2$, so $m = 1.72\times10^{-3}\times24.305 = 0.0418$ g.
+
+**Check.** One mole of gas fills about 24 L here. $0.0426/24 = 0.0018$ mol. If you forget the water vapour, the result is 2.4% too high, larger than typical weighing errors.
+
+## Worked example 2: pressure after a reaction
+
+*A rigid 5.00 L vessel at 27 °C contains 0.300 mol of CO and 0.200 mol of O₂. A spark starts* $2\text{CO}+\text{O}_2\rightarrow2\text{CO}_2$. *What is the total pressure once the vessel is back at 27 °C? What is the partial pressure of each gas?*
+
+**Limiting.** CO: $0.300/2 = 0.150$. O₂: $0.200$. CO limits, $\xi = 0.150$ mol.
+
+**After.** CO 0, O₂ $0.200-0.150 = 0.050$, CO₂ 0.300. Total 0.350 mol (before: 0.500).
+
+$$
+P = \frac{(0.350)(0.08314)(300.15)}{5.00} = 1.75\ \text{bar}
+$$
+
+**Partial pressures.** $x(\text{CO}_2) = 0.300/0.350 = 0.857$: 1.50 bar. O₂: 0.250 bar. The sum is 1.75 bar.
+
+**Check.** Before the spark it was 2.50 bar. Three moles of gas become two, so the pressure falls when the temperature is the same again.
+
+## Common mistakes
+
+- Subtracting water vapour pressure from a gas that was not collected over water.
+- Taking mass percent as mole percent.
+- Using volume ratios for a reaction with a solid.
+- Forgetting leftover reactant in the final pressure.
+
+## Recap
+
+$P_i = x_iP$. Over water, subtract $P(\text{H}_2\text{O})$. $n = PV/RT$ enters every stoichiometric chain. After a reaction, count all gases that remain.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: gas-mixtures-practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: m1
+type: numeric
+prompt: |-
+  A tank contains 2.0 mol of N₂, 1.0 mol of O₂ and 2.0 mol of Ar at a total pressure of 3.00 bar. What is the partial pressure of argon in bar?
+answer: 1.20
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  Mole fraction times total pressure.
+explanation: |-
+  $x(\text{Ar}) = 2.0/5.0 = 0.40$. $0.40\times3.00 = 1.20$ bar.
+```
+
+```mcf-question
+id: m2
+type: numeric
+prompt: |-
+  A mixture contains equal *masses* of CH₄ and CO₂. What mole percent is CO₂?
+answer: 26.7
+unit: "%"
+tolerance:
+  relative: 0.01
+hint: |-
+  Take 1.000 g of each.
+explanation: |-
+  CO₂: $1.000/44.009 = 0.02272$ mol. CH₄: $1.000/16.043 = 0.06233$ mol. $x = 0.02272/0.08505 = 26.7\%$. Equal masses do not give equal pressures.
+```
+
+```mcf-question
+id: m3
+type: numeric
+prompt: |-
+  1.00 L of oxygen is collected over water at 25 °C, with a total pressure of 101.6 kPa. How many moles of O₂ is that?
+answer: 0.0397
+unit: "mol"
+tolerance:
+  relative: 0.01
+hint: |-
+  Subtract 3.17 kPa for water vapour.
+explanation: |-
+  $P(\text{O}_2) = 101.6-3.17 = 98.4$ kPa. $n = (98.4)(1.00)/[(8.314)(298.15)] = 0.0397$ mol.
+```
+
+```mcf-question
+id: m4
+type: numeric
+prompt: |-
+  What volume of CO₂, in L, measured at 22 °C and 1.02 bar, forms when 25.0 g of sodium hydrogencarbonate reacts with excess acid? $\text{HCO}_3^-+\text{H}^+\rightarrow\text{H}_2\text{O}+\text{CO}_2$, $M(\text{NaHCO}_3) = 84.006$ g/mol.
+answer: 7.16
+unit: "L"
+tolerance:
+  relative: 0.01
+hint: |-
+  One CO₂ per $\text{NaHCO}_3$.
+explanation: |-
+  $n = 25.0/84.006 = 0.2976$ mol. $V = (0.2976)(0.08314)(295.15)/1.02 = 7.16$ L.
+```
+
+```mcf-question
+id: m5
+type: numeric
+prompt: |-
+  What volume of oxygen, in L, is needed to burn 2.50 L of propane completely, with both gases at the same temperature and pressure?
+answer: 12.5
+unit: "L"
+tolerance:
+  relative: 0.01
+hint: |-
+  $\text{C}_3\text{H}_8+5\text{O}_2\rightarrow3\text{CO}_2+4\text{H}_2\text{O}$.
+explanation: |-
+  Same $T$ and $P$, so volumes follow the coefficients: $5\times2.50 = 12.5$ L.
+```
+
+```mcf-question
+id: m6
+type: multiple_choice
+prompt: |-
+  Helium is pumped into a rigid tank that already contains oxygen, at constant temperature. The partial pressure of oxygen
+options:
+  - id: a
+    text: |-
+      increases because the total pressure increases
+    feedback: |-
+      Only helium's share is added.
+  - id: b
+    text: |-
+      stays the same
+    feedback: |-
+      $P_i = n_iRT/V$ and none of these changed.
+  - id: c
+    text: |-
+      decreases because the oxygen is diluted
+    feedback: |-
+      Its mole *fraction* falls, but the total pressure rises by the same factor.
+  - id: d
+    text: |-
+      becomes zero
+    feedback: |-
+      The oxygen is still there.
+answer: b
+hint: |-
+  Use $P_i = n_iRT/V$, not $x_iP$, to see it at once.
+explanation: |-
+  Dalton's law: every gas contributes as if it were alone.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: gas-mixtures-check
+title: "Check"
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: n1
+type: numeric
+prompt: |-
+  A 10.0 L vessel at 25 °C holds 0.400 mol of H₂ and 0.600 mol of Cl₂. They react completely to HCl, and the vessel returns to 25 °C. What is the partial pressure of HCl in bar?
+answer: 1.98
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  H₂ is limiting. Two HCl form from each H₂.
+explanation: |-
+  $n(\text{HCl}) = 0.800$ mol. $P = (0.800)(0.08314)(298.15)/10.0 = 1.98$ bar.
+```
+
+```mcf-question
+id: n2
+type: numeric
+prompt: |-
+  For the same vessel, what is the total pressure after the reaction, in bar?
+answer: 2.48
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  Count the leftover chlorine.
+explanation: |-
+  Leftover Cl₂: $0.600-0.400 = 0.200$ mol. Total 1.000 mol, the same as before, since two moles of gas give two. $P = (1.000)(0.08314)(298.15)/10.0 = 2.48$ bar.
+```
+
+```mcf-question
+id: n3
+type: numeric
+prompt: |-
+  0.1000 g of a zinc-containing alloy gives 24.65 mL of hydrogen over water at 20 °C and 101.0 kPa, levels equal ($\text{Zn}+2\text{H}^+\rightarrow\text{Zn}^{2+}+\text{H}_2$; no other component reacts). What is the mass percent of zinc?
+answer: 65.2
+unit: "%"
+tolerance:
+  relative: 0.02
+hint: |-
+  Dry pressure 98.7 kPa.
+explanation: |-
+  $n = (98.67)(0.02465)/[(8.314)(293.15)] = 9.979\times10^{-4}$ mol. $m = 9.979\times10^{-4}\times65.38 = 0.06524$ g, or 65.2%.
+```
+
+```mcf-question
+id: n4
+type: multiple_choice
+prompt: |-
+  In a gas-over-water experiment the water level inside the tube is *higher* than outside. The pressure of the gas mixture inside is then
+options:
+  - id: a
+    text: |-
+      lower than atmospheric pressure
+    feedback: |-
+      The atmosphere holds up the extra column of water.
+  - id: b
+    text: |-
+      equal to atmospheric pressure
+    feedback: |-
+      Only with equal levels.
+  - id: c
+    text: |-
+      higher than atmospheric pressure
+    feedback: |-
+      Then it would push the inner level down.
+  - id: d
+    text: |-
+      equal to the vapour pressure of water
+    feedback: |-
+      It also contains the collected gas.
+answer: a
+hint: |-
+  What pushes the water up inside?
+explanation: |-
+  At the outer water level, $P_\text{atm} = P_\text{inside}+\rho gh$. So $P_\text{inside}<P_\text{atm}$. Raising or lowering the tube until the levels agree removes the correction.
+```
+
+:::mcf-end

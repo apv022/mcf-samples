@@ -1,0 +1,12 @@
+samples: []
+questions:
+  rr-frame: 'p=-eye(2)*[6;-2]+[10;4];disp(p(2))'
+  rr-det: '= det([.6 -.8;.8 .6])'
+  rr-fk: '= hypot(0.5*cosd(45)+0.5*cosd(135),0.5*sind(45)+0.5*sind(135))'
+  rr-ik-count: 'assert(abs((0.81-0.36-0.09)/(2*0.6*0.3)-1)<1e-12)'
+  rr-speeds: '= 1.0-0.25*(-0.4)'
+  rr-odo-two: 'th=2*0.314159/0.4; disp(2*sin(th))'
+  rr-order-text: prompt
+  rr-jac-det: '= 0.5*0.4*sind(30)'
+  rr-gain: = 1/0.05
+  rr-bug: 'x=0;y=0;theta0=0;theta=0;for k=1:100,x=x+cos(theta0)*.1;y=y+sin(theta0)*.1;theta=theta+.1;end;assert(y==0)'

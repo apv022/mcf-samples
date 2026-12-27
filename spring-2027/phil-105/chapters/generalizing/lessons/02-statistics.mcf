@@ -1,0 +1,319 @@
+---
+id: interpreting-statistics
+title: 'Interpreting statistics'
+description: 'Averages and spread, percentage traps, absolute and relative risk, misleading graphs, and combined groups that reverse a trend.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: choose-average
+    statement: 'Say which average is being reported, and what it hides.'
+  - id: compare-risks
+    statement: 'Convert between relative risk, absolute risk and number needed to treat.'
+  - id: read-graph
+    statement: 'Spot misleading scales and unfair comparisons, including Simpson''s paradox.'
+completion:
+  all:
+    - activity: interpreting-statistics-notes
+      requirement: viewed
+    - activity: interpreting-statistics-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: interpreting-statistics-notes
+title: 'True numbers, false impressions'
+:::
+
+# "Doubles your risk!"
+
+> **Headline:** Popular snack DOUBLES risk of rare disease.
+
+Suppose that the study was well done and the claim is true. Should you stop eating the snack? You can't tell yet. If the risk went from 1 in 10 to 2 in 10, yes. If it went from 1 in a million to 2 in a million, you take a bigger risk on the way to the shop. "Doubles" leaves out the number you need.
+
+Most misleading statistics aren't false. They're true answers to a different question from the one you have in mind. So: **what was measured, compared with what, and out of how many?**
+
+## Averages
+
+The **mean** shares the total out equally. The **median** is the middle value. When a few values are very large, the mean is pulled toward them.
+
+![A histogram of pay with most people between 20 and 60 thousand dollars and one at 130 thousand. The median is 40 and the mean is about 48](asset:skew-mean-median)
+
+In the 50 pay figures shown, the median is \$40 000 and the mean \$47 800. A recruiter will quote the mean. The median tells you more about the typical worker. Neither is dishonest. "Average" without saying which is.
+
+An average also hides the **spread**. A river with an average depth of one metre can drown you. The **range** is the largest minus the smallest value. The **standard deviation** measures roughly how far values typically lie from the mean. For bell-shaped data about 68% lie within one standard deviation and about 95% within two.
+
+## Percentages
+
+- **Of what?** "30% of accidents involve drivers over 60" says nothing about whether they are risky until you know what share of the *driving* they do.
+- **Points or percent?** From 4% to 6% is up 2 points, and up 50%.
+- **Small bases** give wild percentages. "Bike thefts up 200%" may mean from 1 to 3.
+- **Percentages don't simply add or cancel.** A price up 20% and then down 20% ends at $1.2\times 0.8 = 0.96$ of where it started.
+
+## Absolute and relative risk
+
+Suppose 4 in 100 people without a drug have a stroke in ten years, and 3 in 100 with it do.
+
+- **Relative risk**: $0.03/0.04 = 0.75$. The **relative risk reduction** is 25%.
+- **Absolute risk reduction**: $4\%-3\% = 1$ percentage point.
+- **Number needed to treat** (NNT): $1/0.01 = 100$. On average, 100 people take the drug for ten years for one stroke to be avoided.
+
+All three are correct. "Cuts strokes by 25%" and "helps 1 person in 100" describe the same result. Beware of a report that gives the **benefits in relative terms and the harms in absolute terms**.
+
+You can't get the absolute figures from the relative one alone. You need the **baseline**, the risk without the treatment.
+
+## Graphs
+
+![Two bar charts of the same scores, 50 before and 53 after. With the axis from 0 the bars look almost equal; with the axis from 48 the second bar looks more than twice as tall](asset:truncated-axis)
+
+The data are the same in both. For **bars**, the length stands for the amount, so the axis should start at zero. For a **line** graph, a cut axis can be fair, for example when small changes in body temperature matter, provided that it's clearly marked.
+
+Check also: a start date picked to suit the story, two different vertical scales on one graph, and pictures doubled in height *and* width, which look four times as big.
+
+## Combined groups: Simpson's paradox
+
+Two clinics treat easy and hard cases:
+
+| | Easy cases cured | Hard cases cured | All cases cured |
+|---|---|---|---|
+| Clinic X | 90 of 100 (90%) | 270 of 900 (30%) | 360 of 1000 (**36%**) |
+| Clinic Y | 720 of 900 (80%) | 20 of 100 (20%) | 740 of 1000 (**74%**) |
+
+X does better with easy cases *and* better with hard ones, yet far worse overall. There's no trick in the arithmetic. X takes mostly hard cases. The overall rate mixes *how good the clinic is* with *which patients it gets*. When groups differ in their make-up, compare like with like. This reversal is known as **Simpson's paradox**.
+
+## Worked example 1
+
+> A trial finds that 2 of every 1000 vaccinated people and 8 of every 1000 unvaccinated people caught an illness that winter. Give the relative risk reduction, the absolute risk reduction and the number needed to vaccinate.
+
+**Plan.** Baseline risk is 8/1000. Subtract for absolute, divide by the baseline for relative.
+
+**Solve.** Absolute reduction: $8/1000-2/1000 = 6/1000 = 0.6$ percentage points. Relative reduction: $(8-2)/8 = 0.75 = 75\%$. Number needed: $1/0.006\approx 167$.
+
+**Check.** Take 1000 people: 6 cases avoided. $1000/6\approx 167$ per case avoided. Good. Which figure to quote depends on the question: 75% tells you how well the vaccine works *against the illness*, and 167 tells you what vaccination achieves *per person at this level of illness*. In a bad winter the baseline is higher and the second number gets smaller.
+
+## Worked example 2
+
+> "Average pay at our firm rose 10% this year!" The firm had nine workers on \$40 000 and an owner on \$140 000. This year the owner takes \$190 000, and nobody else's pay changed. Check the claim.
+
+**Plan.** Compute both averages for both years.
+
+**Solve.** Last year: total $9\times 40\,000+140\,000 = 500\,000$, mean \$50 000. This year: total 550 000, mean \$55 000. That is up $5000/50\,000 = 10\%$. The claim is **true**. The median was \$40 000 in both years: up 0%.
+
+**Check.** How many of the ten got a raise? One. The question "did a typical worker get a raise?" is answered by the median.
+
+## Common mistakes
+
+- Stopping at "that figure is true". Ask what else is true.
+- Comparing **counts** where rates are needed. A big city has more of everything.
+- Thinking that a relative risk of 2 means a risk of 2%, or that it means "likely".
+
+## Recap
+
+Which average? Out of how many? Compared with what? From what baseline? From what axis? Like with like? A reliable source will have answered these before you ask.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: interpreting-statistics-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Without treatment, 10 in 200 patients relapse. With treatment, 6 in 200 do. What is the **relative** risk reduction, in percent?'
+answer: 40
+unit: '%'
+tolerance:
+  absolute: 0.1
+hint: 'Divide the drop by the untreated risk.'
+explanation: 'The risks are 5% and 3%. The drop is 2 points, and $2/5 = 0.40 = 40\%$. (The absolute reduction is 2 percentage points.)'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'With the same figures (10 in 200 relapse without treatment and 6 in 200 with it), what is the number needed to treat to avoid one relapse?'
+answer: 50
+tolerance:
+  absolute: 0.1
+hint: 'One divided by the absolute risk reduction.'
+explanation: |-
+  The absolute reduction is $0.05-0.03 = 0.02$, so NNT $= 1/0.02 = 50$. Check: among 50 people we'd expect $2.5$ relapses untreated and $1.5$ treated, one fewer.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  Seven employees earn, in thousands of dollars: 38, 40, 41, 42, 45, 47, 160. An ad says: "Our staff earn an average of \$59 000." What is the fairest comment?
+options:
+  - id: a
+    text: 'It''s fine, because the mean is the correct average.'
+    feedback: '"Correct" depends on the question, and applicants want to know about typical pay.'
+  - id: b
+    text: 'It''s false, because the average is \$42 000.'
+    feedback: '\$42 000 is the median. The mean really is \$59 000.'
+  - id: c
+    text: 'It''s meaningless, because averages need at least 30 values.'
+    feedback: 'There''s no such rule.'
+  - id: d
+    text: 'It''s the mean, true but pulled up by one salary; the median is \$42 000 and nobody but the top earner makes \$59 000.'
+    feedback: 'Right.'
+answer: d
+hint: 'Work out both averages.'
+explanation: |-
+  The total is $38+40+41+42+45+47+160 = 413$, and $413/7 = 59$. The middle value is 42. Six of the seven earn less than \$48 000, so "average \$59 000" gives a job-seeker the wrong idea without saying anything false.
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A \$200 jacket goes up by 25%, and the new price is later cut by 25%. What does it cost now, in dollars?'
+answer: 187.5
+unit: 'dollars'
+tolerance:
+  absolute: 0.01
+hint: 'The two 25%s are taken from different amounts.'
+explanation: '$200\times 1.25 = 250$, and $250\times 0.75 = 187.50$. The cut takes 25% of a larger amount, so it more than cancels the rise.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: '"More people are injured at home than while skydiving, so home is more dangerous than skydiving." What is the main fault?'
+options:
+  - id: a
+    text: 'It compares counts; we need injuries per person-hour, or something like it, at each.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The injury figures must be wrong.'
+    feedback: 'They are quite believable.'
+  - id: c
+    text: 'Home injuries are less serious.'
+    feedback: 'Perhaps, but the comparison would be bad even if they weren''t.'
+  - id: d
+    text: 'It uses the mean instead of the median.'
+    feedback: 'No average is used.'
+answer: a
+hint: 'How much time do people spend at home? How much skydiving?'
+explanation: |-
+  Nearly everyone spends thousands of hours a year at home, and few people skydive, for minutes at a time. Counts reflect how much of the activity there is. Risk needs a rate.
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: |-
+  Two courses, day and evening, have these pass figures. **Day**: majors 72 of 90, non-majors 5 of 10. **Evening**: majors 9 of 10, non-majors 54 of 90. Which statements are true? Choose all that apply.
+options:
+  - id: a
+    text: 'The day course has the higher overall pass rate.'
+  - id: b
+    text: 'The figures must contain a mistake, since a course can''t be better in both groups and worse overall.'
+  - id: c
+    text: 'The evening course has the higher pass rate among majors.'
+  - id: d
+    text: 'The evening course has the higher pass rate among non-majors.'
+answer: [a, c, d]
+scoring: partial
+hint: 'Work out five or six percentages.'
+explanation: |-
+  Majors: day $72/90 = 80\%$, evening $9/10 = 90\%$. Non-majors: day $5/10 = 50\%$, evening $54/90 = 60\%$. Overall: day $77/100 = 77\%$, evening $63/100 = 63\%$. Simpson's paradox: the day course has mostly majors, who pass more often in either course.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: interpreting-statistics-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: |-
+  A side effect occurs in 1 in 5000 people on an old pill and 3 in 5000 on a new one. By how many **extra** cases per 10 000 users does the new pill raise the risk?
+answer: 4
+unit: 'cases'
+tolerance:
+  absolute: 0.01
+hint: 'Write both risks out of 10 000.'
+explanation: |-
+  1 in 5000 is 2 in 10 000, and 3 in 5000 is 6 in 10 000. That is **4** extra cases per 10 000. "Triples the risk" is also true, and sounds quite different.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A bar chart shows sales of 98 and 101, with an axis that starts at 97. How many times taller does the second bar look than the first?'
+options:
+  - id: a
+    text: '3 times, matching the 3 extra sales'
+    feedback: 'Compare the drawn heights, 1 and 4.'
+  - id: b
+    text: '101 times'
+    feedback: 'The drawn height is what is above 97.'
+  - id: c
+    text: '4 times, though sales rose by only about 3%'
+    feedback: 'Right.'
+  - id: d
+    text: 'About 1.03 times, matching the sales'
+    feedback: 'It would, if the axis began at 0.'
+answer: c
+hint: 'Measure each bar from 97.'
+explanation: |-
+  The drawn heights are $98-97 = 1$ and $101-97 = 4$, a ratio of 4. The sales rose by $3/98\approx 3.1\%$. That's why the axis of a bar chart should start at zero.
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A class of 20 has a mean mark of 70. One student''s mark is corrected from 50 to 90. What is the new mean?'
+answer: 72
+tolerance:
+  absolute: 0.01
+hint: 'By how much does the total change?'
+explanation: 'The total goes up by 40, so the mean goes up by $40/20 = 2$, to **72**. The median may not move at all.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: |-
+  A leaflet says: "Our drug reduces heart attacks by 50%. Side effects are rare, affecting only 1% more patients." The heart attack rate fell from 2% to 1%. What has the leaflet done?
+options:
+  - id: a
+    text: 'Reported the benefit as a relative change and the harm as an absolute one, although each is one patient in 100'
+    feedback: 'Right.'
+  - id: b
+    text: 'Hidden the side effects'
+    feedback: 'They''re mentioned, in the form that sounds smaller.'
+  - id: c
+    text: 'Reported a false benefit'
+    feedback: 'Falling from 2% to 1% is a 50% reduction.'
+  - id: d
+    text: 'Used the mean when it should have used the median'
+    feedback: 'No averages are involved.'
+answer: a
+hint: 'Put both changes in the same form.'
+explanation: |-
+  In absolute terms: 1 fewer heart attack and 1 more side effect per 100 patients. In relative terms the benefit is 50%, and the harm might be a doubling or more, depending on the baseline. Consistent reporting would let the patient compare. Then *how bad* each one is comes in as well.
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'True or false: if a town''s average (mean) household income went up last year, most households in the town had a rise in income.'
+answer: false
+hint: 'Think of the owner''s pay.'
+explanation: |-
+  False. The mean rises whenever the total does. A few very large rises can lift it while most households stand still or lose income. To learn about most households, ask for the share whose income rose, or start with the median.
+```
+
+:::mcf-end

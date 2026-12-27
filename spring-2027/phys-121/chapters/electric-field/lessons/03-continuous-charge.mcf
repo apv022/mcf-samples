@@ -1,0 +1,319 @@
+---
+id: continuous-charge
+title: 'Electric fields of continuous charge'
+description: 'Charge density, setting up field integrals, and the fields of a rod, ring, arc, disk and sheet.'
+estimated_duration: PT75M
+learning_outcomes:
+  - id: field-integral
+    statement: 'Set up and evaluate the field of a charged line, arc or ring by integration.'
+  - id: density
+    statement: 'Convert between charge and linear, surface or volume charge density.'
+completion:
+  all:
+    - activity: continuous-charge-notes
+      requirement: viewed
+    - activity: continuous-charge-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: continuous-charge-notes
+title: 'From sums to integrals'
+:::
+
+# Electric fields of continuous charge
+
+A charged comb holds about $10^{10}$ extra electrons. Nobody adds $10^{10}$ vectors. Instead we smear the charge into a continuous density and let an integral do the adding. The physics is still only $E=kq/r^2$. The new skill is bookkeeping, and it is the same bookkeeping as in the refresher: cut, write one piece, add.
+
+## Charge density
+
+| Shape | Density | One small piece |
+|---|---|---|
+| Line | $\lambda=Q/L$ (C/m) | $dq=\lambda\,dx$ or $\lambda R\,d\theta$ |
+| Surface | $\sigma=Q/A$ (C/m²) | $dq=\sigma\,dA$ |
+| Volume | $\rho=Q/V$ (C/m³) | $dq=\rho\,dV$ |
+
+The fractions are for uniform charge.
+
+## The recipe
+
+1. Draw the object, the field point $P$, one general piece $dq$, and the vector $d\vec E$ it makes at $P$.
+2. Look for symmetry: which component cancels?
+3. Write $dE=k\,dq/r^2$, then multiply by a cosine to get the surviving component.
+4. Express $dq$, $r$ and the cosine using **one** variable.
+5. Integrate over the object. The limits are where the *charge* is, not where $P$ is.
+6. Check a limit: from far away, everything looks like a point charge.
+
+The step people skip is 2 or 3: the integral of $dE$ as a plain number is meaningless unless all the $d\vec E$ point the same way.
+
+## Example 1: on the axis of a rod
+
+![A rod of length L with a slice dx at position x. The point P is a distance a past the end, so the slice is a distance L + a - x from P.](asset:rod-on-axis)
+
+*A uniform rod of length $L$ and charge $Q$ lies along $x$ from 0 to $L$. Find $E$ at $P$, a distance $a$ beyond its end.*
+
+**Plan.** Every slice pushes along $+x$, so there are no components to worry about.
+
+**Solve.** With $\lambda=Q/L$ and $r=L+a-x$,
+
+$$
+E=\int_0^L\frac{k\lambda\,dx}{(L+a-x)^2}=k\lambda\left[\frac1{L+a-x}\right]_0^L=k\lambda\left(\frac1a-\frac1{L+a}\right)=\frac{kQ}{a(a+L)}.
+$$
+
+**Check.** For $a\gg L$ this becomes $kQ/a^2$, a point charge. As $a\to0$ it blows up, because we'd be touching charge. For $Q=12.0$ nC, $L=0.200$ m, $a=0.100$ m: $E=(107.9)/(0.0300)=3.60\times10^3$ N/C. Treating the rod as a point at its centre would give $107.9/0.0400=2.70\times10^3$, which is 25% low, because the near end matters more.
+
+## Example 2: on the axis of a ring
+
+![A ring of radius R. An element dq at the top is a distance r from the axis point P. Sideways field components from opposite elements cancel, leaving a field along the axis.](asset:ring-on-axis)
+
+*A thin ring of radius $R$ carries charge $Q$ spread evenly. Find $E$ on the axis at distance $x$ from the centre.*
+
+**Plan.** For each element there is one opposite. Their sideways fields cancel, and only the axial part $dE\cos\theta$ survives.
+
+**Solve.** Every element is at the *same* distance $r=\sqrt{x^2+R^2}$, with the same $\cos\theta=x/r$. So they come out of the integral:
+
+$$
+E=\int\frac{k\,dq}{r^2}\cdot\frac xr=\frac{kx}{(x^2+R^2)^{3/2}}\int dq=\frac{kQx}{(x^2+R^2)^{3/2}} .
+$$
+
+**Check.** At the centre $x=0$ gives $E=0$, as symmetry demands. For $x\gg R$, $E\to kQ/x^2$. In between there is a maximum: setting $dE/dx=0$ gives $x=R/\sqrt2$.
+
+## Two more results worth knowing
+
+**A quarter or half circle at its centre.** Every element is at distance $R$, but the directions differ. For a semicircle with uniform $\lambda$, $dq=\lambda R\,d\theta$, and only the component along the symmetry line survives:
+
+$$
+E=\int_0^\pi\frac{k\lambda R\,d\theta}{R^2}\sin\theta=\frac{2k\lambda}{R}.
+$$
+
+**A disk and an infinite sheet.** Treat a disk of radius $R$ as a set of rings of radius $s$ and charge $\sigma\,2\pi s\,ds$ and add the ring formula:
+
+$$
+E=\frac{\sigma}{2\varepsilon_0}\left(1-\frac{x}{\sqrt{x^2+R^2}}\right).
+$$
+
+Close to the disk ($x\ll R$), or for a sheet so large that you can't see the edges,
+
+$$
+E=\frac{\sigma}{2\varepsilon_0},
+$$
+
+which *doesn't depend on distance*. That sounds wrong at first. As you back away, each bit of charge pushes less, but more of the sheet lies close to straight ahead of you, and the two effects balance exactly. The next chapter gets this result in two lines.
+
+Two parallel sheets with $+\sigma$ and $-\sigma$ add between them and cancel outside, so a **parallel-plate capacitor** has $E=\sigma/\varepsilon_0$ inside, uniform, and nearly zero outside.
+
+## Common mistakes
+
+- **$dq=Q\,dx$.** Check the units: that is C·m. You need $dq=(Q/L)\,dx$.
+- **Pulling $r$ out of the integral when it varies.** Allowed for a ring, not for a rod.
+- **Forgetting the cosine.** Adding sizes of vectors that point different ways gives a result that is too big.
+- **Using the sheet formula far from a finite plate.** It holds only when the distance to the plate is much smaller than its width.
+
+## Recap
+
+$dE=k\,dq/r^2$, symmetry, one variable, integrate, check far away. Rod on axis: $kQ/[a(a+L)]$. Ring: $kQx/(x^2+R^2)^{3/2}$. Semicircle: $2k\lambda/R$. Sheet: $\sigma/2\varepsilon_0$. Two plates: $\sigma/\varepsilon_0$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: continuous-charge-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A thin rubber sheet 20.0 cm by 30.0 cm has 150 nC spread evenly over it (count the sheet as a single surface). What is its surface charge density in $\mathrm{C/m^2}$?'
+answer: 2.5e-6
+unit: 'C/m^2'
+tolerance:
+  relative: 0.02
+hint: '$\sigma=Q/A$.'
+explanation: '$\sigma=(1.50\times10^{-7})/(0.200\times0.300)=2.50\times10^{-6}\ \mathrm{C/m^2}$.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'A uniform rod of length 0.400 m carries $+30.0$ nC. Find the field on its axis 0.100 m beyond one end, in N/C.'
+answer: 5390
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$E=kQ/[a(a+L)]$.'
+explanation: '$E=\dfrac{(8.99\times10^9)(3.00\times10^{-8})}{(0.100)(0.500)}=\dfrac{269.7}{0.0500}=5.39\times10^3$ N/C, away from the rod.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A ring of radius 6.00 cm carries $+25.0$ nC. What is the field on its axis 8.00 cm from the centre, in N/C?'
+answer: 18000
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$\sqrt{x^2+R^2}=0.100$ m.'
+explanation: '$E=\dfrac{(8.99\times10^9)(2.50\times10^{-8})(0.0800)}{(0.100)^3}=\dfrac{17.98}{1.00\times10^{-3}}=1.80\times10^4$ N/C.'
+```
+```mcf-question
+id: p4
+type: ordering
+prompt: 'Put in order the steps that find the field of a uniformly charged semicircle at its centre.'
+items:
+  - id: s1
+    text: 'Write the size of its field at the centre, $dE=k\,dq/R^2$.'
+  - id: s2
+    text: 'Use symmetry to see that components parallel to the diameter cancel in pairs.'
+  - id: s3
+    text: 'Integrate from $0$ to $\pi$ to get $2k\lambda/R$.'
+  - id: s4
+    text: 'Keep only the component along the symmetry line, $dE\sin\theta$.'
+  - id: s5
+    text: 'Draw a small arc of angle $d\theta$ carrying $dq=\lambda R\,d\theta$.'
+answer: [s5, s1, s2, s4, s3]
+scoring: partial
+hint: 'Draw, size, symmetry, component, integrate.'
+explanation: 'The integral is $\frac{k\lambda}{R}\int_0^\pi\sin\theta\,d\theta=\frac{k\lambda}R(2)$. Integrating $dE$ without the component would give $\pi k\lambda/R$, which is too large.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A large flat sheet has uniform charge density. You measure $E=600$ N/C at 1.0 cm from its middle. At 2.0 cm from it (still very small compared to the sheet''s width) you expect'
+options:
+  - id: a
+    text: '300 N/C.'
+    feedback: 'That would hold for a long line of charge.'
+  - id: b
+    text: '600 N/C.'
+    feedback: 'Correct: the field of a large sheet doesn''t depend on distance.'
+  - id: c
+    text: '1200 N/C.'
+    feedback: 'No charge distribution gets stronger simply because you back away from a uniform sheet.'
+  - id: d
+    text: '150 N/C.'
+    feedback: 'That would hold for a point charge.'
+answer: b
+hint: '$E=\sigma/2\varepsilon_0$.'
+explanation: 'The formula contains no distance, so the field is unchanged as long as the sheet still looks infinite.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A rod along $x$ from 0 to $L$ has $\lambda(x)=\beta x$. Which integral gives the field at $x=-a$ on the axis?'
+options:
+  - id: a
+    text: '$\displaystyle\int_0^L\frac{k\beta\,dx}{(x+a)^2}$'
+    feedback: 'The piece of charge is $\lambda(x)\,dx=\beta x\,dx$, not $\beta\,dx$.'
+  - id: b
+    text: '$\displaystyle\int_{-a}^L\frac{k\beta x\,dx}{x^2}$'
+    feedback: 'The limits must cover the charge only, and the distance is measured from $P$.'
+  - id: c
+    text: '$\displaystyle\int_0^L\frac{k\beta x\,dx}{(x+a)^2}$'
+    feedback: 'Correct: charge $\beta x\,dx$ at distance $x+a$.'
+  - id: d
+    text: '$\displaystyle\frac{k\beta L}{(L/2+a)^2}$'
+    feedback: 'This treats a non-uniform rod as a point at its middle.'
+answer: c
+hint: 'Write $dq$ and the distance from the piece to $P$.'
+explanation: 'A piece at $x$ has $dq=\beta x\,dx$ and lies $x-(-a)=x+a$ from $P$. Everything pushes toward $-x$, so the sizes add directly.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'On the axis of a ring of radius 6.00 cm, at what distance from the centre is the field strongest, in cm?'
+answer: 4.24
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Set the derivative of $x(x^2+R^2)^{-3/2}$ to zero.'
+explanation: '$\dfrac{d}{dx}\left[x(x^2+R^2)^{-3/2}\right]=(x^2+R^2)^{-5/2}\left[(x^2+R^2)-3x^2\right]=0$, so $R^2=2x^2$ and $x=R/\sqrt2=4.24$ cm.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: continuous-charge-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Two large parallel plates of area $0.0600\ \mathrm{m^2}$ have equal and opposite charges, and the field between them is $5.65\times10^5$ N/C. What is the size of the charge on each, in C?'
+answer: 3.0e-7
+unit: 'C'
+tolerance:
+  relative: 0.02
+hint: '$E=\sigma/\varepsilon_0$ between plates.'
+explanation: '$\sigma=\varepsilon_0E=(8.85\times10^{-12})(5.65\times10^5)=5.00\times10^{-6}\ \mathrm{C/m^2}$. $Q=\sigma A=3.00\times10^{-7}$ C.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A thin plastic rod with $\lambda=+20.0$ nC/m is bent into a semicircle of radius 0.100 m. What is the field at its centre, in N/C?'
+answer: 3600
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$E=2k\lambda/R$.'
+explanation: '$E=2(8.99\times10^9)(2.00\times10^{-8})/0.100=3.60\times10^3$ N/C, pointing away from the arc along the symmetry line.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'At the centre of a **full** uniformly charged ring, the field is'
+options:
+  - id: a
+    text: '$kQ/R^2$.'
+    feedback: 'That adds sizes of vectors that point in all directions.'
+  - id: b
+    text: 'infinite.'
+    feedback: 'The centre is a distance $R$ from all the charge.'
+  - id: c
+    text: 'zero.'
+    feedback: 'Correct: every element has an equal element opposite.'
+  - id: d
+    text: '$2k\lambda/R$.'
+    feedback: 'That is half a ring.'
+answer: c
+hint: 'Pair opposite elements.'
+explanation: 'Opposite elements make equal and opposite fields. The formula agrees: $x=0$ gives $E=0$.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A rod of length 0.500 m has $\lambda(x)=(40.0\ \mathrm{nC/m^2})\,x$, with $x$ measured from its left end. Find the size of the field on the axis at $x=-0.250$ m, in N/C.'
+answer: 155
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$\displaystyle\int\frac{x\,dx}{(x+a)^2}=\ln(x+a)+\frac a{x+a}$.'
+explanation: '$E=k\beta\left[\ln\dfrac{L+a}{a}+\dfrac a{L+a}-1\right]=(8.99\times10^9)(4.00\times10^{-8})\left[\ln3.00+0.3333-1\right]=359.6(0.4319)=155$ N/C.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'Far from a uniformly charged disk ($x\gg R$) its field should approach'
+options:
+  - id: a
+    text: '$kQ/x^2$.'
+    feedback: 'Correct: from far away any charged object looks like a point.'
+  - id: b
+    text: '$2k\lambda/x$.'
+    feedback: 'That''s a long line of charge.'
+  - id: c
+    text: 'zero, exactly.'
+    feedback: 'It gets small but isn''t zero, because the disk has a net charge.'
+  - id: d
+    text: '$\sigma/2\varepsilon_0$.'
+    feedback: 'That''s the limit very close to the disk.'
+answer: a
+hint: 'What does any small charged object look like from a distance?'
+explanation: 'Using $\dfrac{x}{\sqrt{x^2+R^2}}\approx1-\dfrac{R^2}{2x^2}$, $E\approx\dfrac{\sigma R^2}{4\varepsilon_0x^2}=\dfrac{Q}{4\pi\varepsilon_0x^2}$.'
+```
+
+:::mcf-end

@@ -1,0 +1,14 @@
+samples: []
+questions:
+  mr-line-origin: '= [1;2;3]\[0.52;0.98;1.55]'
+  mr-line: '= polyval(polyfit(0:2,[1 1 4],1),3)'
+  mr-poly: prompt
+  mr-power: 'n=log(8)/log(2); disp(100*(8/5)^n)'
+  mr-logfit: 'x=[1 2 4 7];y=3*x.^1.7;q=polyfit(log(x),log(y),1);assert(abs(q(1)-1.7)<1e-9&&abs(exp(q(2))-3)<1e-9)'
+  mr-interp: '= interp1([32 30 25 17],0:10:30,21)'
+  mr-mean-se: = 0.04/(0.10/sqrt(25))
+  mr-mc-order: |-
+    assemble
+    assert(abs(p-1/6)<0.008)
+  mr-divider: '= 4*hypot(0.4/20,0.075/5)'
+  mr-runge: '= numel(polyfit(1:13,rand(1,13),12))'

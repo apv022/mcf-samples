@@ -1,0 +1,352 @@
+---
+id: mills-methods
+title: 'Mill''s methods'
+description: 'Five patterns for finding causes by comparing cases, what each assumes, and why each can mislead.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: apply-mill
+    statement: 'Apply the methods of agreement, difference, joint agreement and difference, concomitant variation and residues.'
+  - id: limit-mill
+    statement: 'State the assumption behind each method and give a case where it fails.'
+completion:
+  all:
+    - activity: mills-methods-notes
+      requirement: viewed
+    - activity: mills-methods-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: mills-methods-notes
+title: 'Which dish was it?'
+:::
+
+# Five guests are ill
+
+After a dinner some guests fall ill. Here is what each one ate.
+
+| Guest | Soup | Fish | Rice | Pie | Ill? |
+|---|---|---|---|---|---|
+| Ann | yes | yes | no | yes | ill |
+| Ben | no | yes | yes | no | ill |
+| Cam | yes | yes | yes | no | ill |
+| Dee | yes | no | yes | yes | well |
+| Eli | no | no | yes | yes | well |
+
+You suspect the fish before you've finished reading. In the 1840s the philosopher John Stuart Mill set out the patterns behind that suspicion.
+
+## The methods
+
+**Agreement.** Look at the cases *with* the effect. What do they have in common? Ann, Ben and Cam share only the fish.
+
+**Difference.** Find two cases *alike in everything but one feature*, where one has the effect and the other hasn't. That feature is the suspect. This is the logic of a controlled experiment.
+
+**Joint method** (agreement and difference). The factor is present in *all* cases with the effect and absent from *all* cases without it. Fish: yes, yes, yes, no, no. This is stronger than agreement alone.
+
+**Concomitant variation.** The effect goes up and down as the factor does. The more fish, the sicker. It's useful when a factor can't be removed entirely, such as temperature.
+
+**Residues.** Subtract what is already explained by known causes, and look for the cause of what is left. *The truck is 300 kg heavier than its listed weight. The driver accounts for 80 and the fuel for 60. So something else accounts for the other 160.*
+
+In terms of conditions: a factor that is **absent** in some case *with* the effect isn't **necessary** for it. (Rice is out: Ann got ill without it.) A factor that is **present** in some case *without* the effect isn't **sufficient** for it. (Soup is out: Dee had soup and stayed well.) The joint method looks for whatever survives both cuts.
+
+## What they take for granted
+
+The methods can only pick a cause **from the list of factors you thought to record**. An old joke: one night a man drinks whisky and soda, the next brandy and soda, the next gin and soda, and is drunk each time. By the method of agreement, the soda did it. The method failed because the factor that mattered, alcohol, wasn't on the list.
+
+They also assume that there is **one** cause at work, and that it acts **alone**. If the fish harms only people who also drank wine, or if two dishes were bad, the simple table can mislead. And with a few cases, a factor can match **by chance**.
+
+So the results are inductive. They narrow the suspects.
+
+## Worked example 1
+
+> Use the table. For each dish say whether it could be necessary for the illness, sufficient, or both, among these cases.
+
+**Plan.** Not necessary if someone is ill without it. Not sufficient if someone is well with it.
+
+**Solve.**
+
+| Dish | Ill without it? | Well with it? | Survives as |
+|---|---|---|---|
+| Soup | Ben | Dee | neither |
+| Fish | nobody | nobody | both |
+| Rice | Ann | Dee, Eli | neither |
+| Pie | Ben, Cam | Dee, Eli | neither |
+
+Only the fish survives. By the joint method, it is the prime suspect.
+
+**Check.** What would shake this? A sixth guest who ate fish and stayed well. Then fish wouldn't be *sufficient*, though it might still be part of the cause: perhaps only some portions were bad.
+
+## Worked example 2
+
+> Two identical greenhouses hold the same kind of tomato, planted on the same day in the same soil with the same water. One has a red shade cloth, and the other has none. The plants under the cloth ripen five days sooner. "The cloth made the difference."
+
+**Plan.** This is the method of difference. Is there really only one difference?
+
+**Solve.** The design is good, as it holds soil, seed, water and date fixed. To trust the conclusion, ask what else might differ. Does one greenhouse stand nearer to the trees? Does the cloth also raise the temperature, so that *any* cloth would do as well as a red one? How many plants, and would they differ by five days without any cloth? The method points strongly to *the cloth or something that goes along with it*.
+
+**Check.** Swapping the cloth to the other greenhouse next season would test for a difference between the houses. A white cloth in a third greenhouse would test whether the *colour* matters.
+
+## Matching the method to the job
+
+| You have... | Use |
+|---|---|
+| several cases with the effect that otherwise differ | agreement |
+| two cases that are alike but for one thing | difference |
+| a table of cases with and without | joint |
+| a factor that comes in amounts | concomitant variation |
+| a total partly explained already | residues |
+
+## Common mistakes
+
+- Using agreement and looking only at the cases that *have* the effect. Always look for a case with the factor and no effect.
+- Claiming that "the only difference" is the one you noticed.
+- Concluding from one mismatch that a factor plays *no part*. It may be part of a combination.
+
+## Recap
+
+Agreement: what do the ill share? Difference: what sets the ill one apart? Joint: present with, absent without. Variation: more and more. Residues: what is left over. All of them choose from *your* list of suspects.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mills-methods-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Which method is at work in each?'
+premises:
+  - id: p1
+    text: 'Every one of the six computers that crashed had the same plug-in, and otherwise they had little in common.'
+  - id: p2
+    text: 'Two identical phones on identical settings, except that one had Bluetooth on; that one''s battery died first.'
+  - id: p3
+    text: 'The more salt was added to the water, the higher its boiling point.'
+  - id: p4
+    text: 'The bill is \$90 more than usual. The heater explains \$50, so something else explains the other \$40.'
+  - id: p5
+    text: 'All the cakes with the new flour collapsed, and none of those with the old flour did.'
+responses:
+  - id: r1
+    text: 'Concomitant variation'
+  - id: r2
+    text: 'Difference'
+  - id: r3
+    text: 'Agreement'
+  - id: r4
+    text: 'Joint agreement and difference'
+  - id: r5
+    text: 'Residues'
+answer:
+  p1: r3
+  p2: r2
+  p3: r1
+  p4: r5
+  p5: r4
+scoring: partial
+reuse_responses: false
+hint: 'What is being compared in each: the cases with the effect, one pair, amounts, what''s left over, or with against without?'
+explanation: |-
+  Six crashes and one shared feature: agreement. A matched pair: difference. A dose and a response: variation. Subtracting known causes: residues. Present in all the failures *and* absent from all the successes: joint.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  Four batches of concrete were tested.
+
+  | Batch | Additive X | Cold curing | New sand | Cracked? |
+  |---|---|---|---|---|
+  | 1 | yes | no | yes | yes |
+  | 2 | yes | yes | no | yes |
+  | 3 | no | yes | yes | no |
+  | 4 | no | no | no | no |
+
+  Which factor does the joint method pick out?
+options:
+  - id: a
+    text: 'None of them'
+    feedback: 'Check additive X against all four batches.'
+  - id: b
+    text: 'Cold curing'
+    feedback: 'Batch 3 was cured cold and didn''t crack, and batch 1 cracked without it.'
+  - id: c
+    text: 'New sand'
+    feedback: 'Batch 3 had new sand and didn''t crack, and batch 2 cracked without it.'
+  - id: d
+    text: 'Additive X'
+    feedback: 'Right: present in both cracked batches and absent from both sound ones.'
+answer: d
+hint: 'Look for the column that reads the same as the last one.'
+explanation: |-
+  Additive X reads yes, yes, no, no, which matches the "cracked" column exactly. Cold curing (no, yes, yes, no) and new sand (yes, no, yes, no) each fail twice. With just four batches, repeat the test before changing the recipe.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'In the concrete table, batch 3 had new sand and didn''t crack. What does this show about new sand?'
+options:
+  - id: a
+    text: 'It plays no part in any cracking.'
+    feedback: 'It may matter in combination with something else.'
+  - id: b
+    text: 'It isn''t necessary for cracking.'
+    feedback: 'That is shown by batch 2, which cracked without it.'
+  - id: c
+    text: 'It isn''t sufficient for cracking under these conditions.'
+    feedback: 'Right.'
+  - id: d
+    text: 'It prevents cracking.'
+    feedback: 'Batch 1 had it and cracked.'
+answer: c
+hint: 'Present without the effect rules out...'
+explanation: |-
+  A sufficient factor always brings the effect. Batch 3 has the factor without the effect, so new sand isn't sufficient. That is all that one batch can show.
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  Someone reasons: "I had a headache on Monday after coffee and toast, on Wednesday after coffee and eggs, and on Friday after coffee and fruit. It must be the coffee." Which question is the most important one to ask next?
+options:
+  - id: a
+    text: '"Did you have coffee on Tuesday and Thursday too, without a headache?"'
+    feedback: 'Right: it looks for cases without the effect.'
+  - id: b
+    text: '"Do you like toast?"'
+    feedback: 'Toast has already been ruled out as necessary.'
+  - id: c
+    text: '"What brand is the coffee?"'
+    feedback: 'Useful only once coffee is a serious suspect.'
+  - id: d
+    text: '"Do your friends get headaches?"'
+    feedback: 'It''s about other people.'
+answer: a
+hint: 'The method of agreement has looked only at the bad days.'
+explanation: |-
+  If this person drinks coffee every morning, then coffee was there on the good days as well and the agreement means little. Something not on the list, such as a short night before each of the three days, may be the real common factor.
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: |-
+  A house used 900 kWh last month. Known uses: water heater 310, fridge 45, lighting 60, cooking 85, electronics 100. By the method of residues, how many kWh remain to be explained?
+answer: 300
+unit: 'kWh'
+tolerance:
+  absolute: 0.01
+hint: 'Add the known uses, then subtract.'
+explanation: |-
+  $310+45+60+85+100 = 600$, and $900-600 = 300$ kWh. The method tells you that something else uses about 300, not what it is. It also trusts that the known figures are right.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: mills-methods-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Why is the method of difference usually more convincing than the method of agreement?'
+options:
+  - id: a
+    text: 'Matching two cases in everything but one factor rules out the other factors at once.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It doesn''t need a case with the effect.'
+    feedback: 'It needs one with and one without.'
+  - id: c
+    text: 'It uses more cases.'
+    feedback: 'It may use only two.'
+  - id: d
+    text: 'It never makes a mistake.'
+    feedback: 'It does if there''s an unnoticed second difference.'
+answer: a
+hint: 'How many suspects are left at the end of each?'
+explanation: |-
+  If only one thing differs, only that thing (or something that goes with it) can explain the difference. With agreement, unrecorded shared factors are always a worry. Experiments are designed to create the conditions for the method of difference.
+```
+
+```mcf-question
+id: c2
+type: multiple_select
+prompt: |-
+  Five users reported whether a page loaded.
+
+  | User | Ad blocker | Old browser | Office network | Failed? |
+  |---|---|---|---|---|
+  | 1 | yes | yes | no | failed |
+  | 2 | yes | no | yes | loaded |
+  | 3 | no | yes | yes | failed |
+  | 4 | no | no | no | loaded |
+  | 5 | yes | yes | yes | failed |
+
+  Which statements follow from the table? Choose all that apply.
+options:
+  - id: a
+    text: 'The ad blocker isn''t sufficient for failure.'
+  - id: b
+    text: 'An old browser is the factor that fits the joint method.'
+  - id: c
+    text: 'The ad blocker is necessary for failure.'
+  - id: d
+    text: 'The office network is sufficient for failure.'
+  - id: e
+    text: 'The office network isn''t necessary for failure.'
+answer: [a, b, e]
+scoring: partial
+hint: 'Go column by column: failure without it? No failure with it?'
+explanation: |-
+  Ad blocker: user 2 had it and loaded (not sufficient), and user 3 failed without it (not necessary). Office network: user 2 had it and loaded (not sufficient), and user 1 failed without it (not necessary). Old browser: present for 1, 3 and 5, absent for 2 and 4, which matches the failures.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'The soda story (whisky and soda, brandy and soda, gin and soda) shows which weakness?'
+options:
+  - id: a
+    text: 'The method needs at least five cases.'
+    feedback: 'There''s no such number.'
+  - id: b
+    text: 'The method can''t be used on drinks.'
+    feedback: 'It could, with a better list.'
+  - id: c
+    text: 'The method can only point to factors that somebody has put on the list.'
+    feedback: 'Right: alcohol was common to all three, and hadn''t been noticed as a factor.'
+  - id: d
+    text: 'The effect wasn''t the same each time.'
+    feedback: 'It was.'
+answer: c
+hint: 'What did the three nights *really* share?'
+explanation: |-
+  Soda and alcohol were both present each night. The reasoner recorded the drinks by name and overlooked what they had in common. A night of plain soda, the method of difference, would have cleared the soda at once.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: if a factor is present in one case where the effect doesn''t occur, that factor can''t be any part of the cause.'
+answer: false
+hint: 'Think of a match and gas.'
+explanation: |-
+  False. It can't be *sufficient by itself*. A lit match in a room without gas causes no explosion, but it is part of the cause where gas is present. Combinations are the great blind spot of these methods.
+```
+
+:::mcf-end

@@ -1,0 +1,157 @@
+---
+id: numerical-improper-review
+title: "Chapter review: approximate and improper integrals"
+description: "Mixed problems on numerical rules, error bounds and convergence."
+estimated_duration: PT65M
+completion:
+  all:
+    - activity: ch4-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch4-map
+title: "Two questions in one chapter"
+:::
+
+This chapter answers two different questions, and it helps to say which one you face.
+
+- **"What is the number?"** If there is an antiderivative, use limits. If not, use $T$, $M$ or $S$, and state an error bound.
+- **"Is there a number at all?"** Find every bad point (infinite ends and vertical asymptotes), find the power that controls each one, and compare.
+
+A calculator will happily return a value for a divergent integral. Decide the second question before the first.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch4-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Compute $S_4$ for $\displaystyle\int_0^\pi\frac{\sin x}{x}\,dx$, taking the integrand to be 1 at $x=0$. Give 4 decimal places.'
+answer: 1.8522
+tolerance: {absolute: 0.0003}
+hint: '$\Delta x=\frac\pi4$. The last height is 0.'
+explanation: 'Heights: $1,\ 0.900316,\ 0.636620,\ 0.300105,\ 0$. $S_4=\frac{\pi}{12}\left[1+4(1.200421)+2(0.636620)\right]=1.8522$. The true value is $1.8519$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Find the smallest $n$ for which the error bound guarantees that Simpson''s rule gives $\displaystyle\int_0^2e^{-x}\,dx$ with error at most $10^{-6}$.'
+answer: 22
+tolerance: {absolute: 0.5}
+hint: 'The fourth derivative of $e^{-x}$ is $e^{-x}$, largest at $x=0$.'
+explanation: '$K=1$: $\frac{32}{180n^4}\le10^{-6}$ gives $n^4\ge177\,778$, $n\ge20.53$. The next even number is 22.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\infty x^2e^{-x}\,dx$.'
+answer: 2
+tolerance: {absolute: 0.01}
+hint: 'Parts twice. All boundary terms vanish at infinity.'
+explanation: 'An antiderivative is $-(x^2+2x+2)e^{-x}$. The limit at infinity is 0 and the value at 0 is $-2$, so the integral is 2.'
+```
+
+```mcf-question
+id: q4
+type: multiple_select
+prompt: 'Which integrals converge?'
+options:
+  - {id: a, text: '$\displaystyle\int_1^\infty\frac{\arctan x}{x^2}\,dx$'}
+  - {id: b, text: '$\displaystyle\int_2^\infty\frac{dx}{\ln x}$'}
+  - {id: c, text: '$\displaystyle\int_1^\infty\frac{x}{\sqrt{1+x^6}}\,dx$'}
+  - {id: d, text: '$\displaystyle\int_0^1\frac{e^{x}}{x}\,dx$'}
+  - {id: e, text: '$\displaystyle\int_0^1\frac{\cos x}{\sqrt x}\,dx$'}
+answer: [a, c, e]
+scoring: partial
+hint: 'For (b) compare $\ln x$ with $x$.'
+explanation: '(a) $\le\frac{\pi/2}{x^2}$. (b) $\ln x<x$ gives $\frac1{\ln x}>\frac1x$, diverges. (c) $<\frac{x}{x^3}=\frac1{x^2}$. (d) $\frac{e^x}x\ge\frac1x$ near 0, diverges. (e) $\le\frac1{\sqrt x}$, with $p=\frac12<1$ at zero.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^\infty\frac{\ln x}{x^3}\,dx$.'
+answer: 0.25
+tolerance: {absolute: 0.002}
+hint: 'Parts with $u=\ln x$.'
+explanation: '$-\frac{\ln x}{2x^2}\Big|_1^\infty+\frac12\int_1^\infty x^{-3}dx=0+\frac12\cdot\frac12=\frac14$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'A function $f$ has $f(0)=2.0$, $f(1)=2.6$, $f(2)=3.8$, $f(3)=4.1$, $f(4)=3.6$. Find the average value of $f$ on $[0,4]$ with Simpson''s rule, to 2 decimal places.'
+answer: 3.33
+tolerance: {absolute: 0.01}
+hint: 'Average value is the integral divided by 4.'
+explanation: '$S_4=\frac13[2.0+4(2.6)+2(3.8)+4(4.1)+3.6]=\frac{40}3=13.33$. Divide by 4: $3.33$.'
+```
+
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: 'The function $f$ is increasing and concave down on $[a,b]$. For one value of $n$, the numbers $12.10$, $12.35$, $12.41$ and $12.60$ are $L_n$, $R_n$, $T_n$ and $M_n$ in some order. Between which two numbers must $\int_a^bf\,dx$ lie?'
+options:
+  - {id: a, text: 'Between $12.10$ and $12.35$', feedback: 'These are $L_n$ and $T_n$. For a concave-down function both are too small.'}
+  - {id: b, text: 'Between $12.35$ and $12.41$', feedback: 'Correct.'}
+  - {id: c, text: 'Between $12.41$ and $12.60$', feedback: 'These are $M_n$ and $R_n$, and both are too large.'}
+  - {id: d, text: 'Only that it lies between $12.10$ and $12.60$', feedback: 'That uses "increasing" but not "concave down".'}
+answer: b
+hint: '$T_n$ is the average of $L_n$ and $R_n$. Which number is that?'
+explanation: 'Increasing makes $L_n=12.10$ the smallest and $R_n=12.60$ the largest. Their average is $12.35=T_n$, so $M_n=12.41$. Concave down gives $T_n<\int f<M_n$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\infty}\frac{dx}{x^2+6x+10}$, to 3 decimal places.'
+answer: 0.322
+tolerance: {absolute: 0.002}
+hint: 'Complete the square: $(x+3)^2+1$.'
+explanation: '$\arctan(x+3)\Big|_0^\infty=\frac\pi2-\arctan3=1.5708-1.2490=0.322$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{2}\frac{dx}{\sqrt{2x-x^2}}$, to 3 decimal places.'
+answer: 3.142
+tolerance: {absolute: 0.005}
+hint: '$2x-x^2=1-(x-1)^2$. The integrand is infinite at both ends.'
+explanation: '$\arcsin(x-1)$ from 0 to 2, with one-sided limits at both ends: $\frac\pi2-\left(-\frac\pi2\right)=\pi\approx3.142$.'
+```
+
+```mcf-question
+id: q10
+type: multiple_choice
+prompt: 'For which values of $p$ does $\displaystyle\int_2^\infty\frac{dx}{x(\ln x)^p}$ converge?'
+options:
+  - {id: a, text: 'All $p>0$', feedback: 'At $p=1$ the antiderivative is $\ln\ln x$, which goes to infinity.'}
+  - {id: b, text: '$p<1$', feedback: 'After $u=\ln x$ the interval is still infinite, so the rule for infinity applies.'}
+  - {id: c, text: 'No values of $p$', feedback: 'Try $p=2$: the antiderivative $-\frac1{\ln x}$ tends to 0.'}
+  - {id: d, text: '$p>1$', feedback: 'Correct.'}
+answer: d
+hint: '$u=\ln x$.'
+explanation: 'It becomes $\int_{\ln2}^\infty u^{-p}du$, which converges exactly for $p>1$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'An integral over $[1,4]$ has $\lvert f''''\rvert\le0.5$ there. How many strips does the trapezoidal bound require for an error of at most $0.01$?'
+answer: 11
+tolerance: {absolute: 0.5}
+hint: '$(b-a)^3=27$.'
+explanation: '$\frac{0.5\cdot27}{12n^2}\le0.01$ gives $n^2\ge112.5$, $n\ge10.6$, so $n=11$.'
+```
+
+:::mcf-end

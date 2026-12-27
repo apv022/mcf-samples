@@ -1,0 +1,225 @@
+---
+id: cylindrical-shells
+title: "Volumes by cylindrical shells"
+description: "Slices parallel to the axis sweep out thin tubes. When that is easier than washers, and how to choose."
+estimated_duration: PT50M
+learning_outcomes:
+  - id: shells-setup
+    statement: "Set up a shell integral about a vertical or horizontal axis and choose sensibly between shells and washers."
+completion:
+  all:
+    - activity: shells-notes
+      requirement: viewed
+    - activity: shells-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: shells-notes
+title: "Tubes instead of rings"
+:::
+
+*This topic is in most second-term courses, but we didn't find it in the recent SFU lecture lists we could see. Check your syllabus.*
+
+## A region that washers don't like
+
+Rotate the region under $y=\sin(x^2)$, $0\le x\le\sqrt\pi$, about the $y$-axis. Washers need horizontal slices, so you'd have to solve $y=\sin(x^2)$ for $x$, twice, once for each side of the hump. Possible, but the integral is ugly.
+
+Turn the slice instead. Take a thin vertical strip at position $x$, with height $h$ and width $dx$, and rotate *that* about the $y$-axis. It sweeps out a thin tube: a **cylindrical shell**.
+
+![A vertical strip at distance r from the vertical axis sweeps out a thin tube of radius r and height h. Next to it the tube is cut and unrolled into a flat slab with length 2 pi r, height h and thickness dx.](asset:shell)
+
+Cut the tube along its height and unroll it. You get a slab with length $2\pi r$ (the circumference), height $h$, and thickness $dx$. So
+$$dV=2\pi r\,h\,dx,\qquad V=\int_a^b2\pi\,(\text{radius})(\text{height})\,dx .$$
+
+The unrolling is slightly inexact because the outside of the tube is longer than the inside. The exact volume is $\pi\left[(r+dx)^2-r^2\right]h=2\pi rh\,dx+\pi h\,dx^2$, and the $dx^2$ term vanishes in the limit.
+
+## Worked example 1: the sine hump
+
+**Problem.** Find the volume from the opening paragraph.
+
+**Solve.** Radius $x$, height $\sin(x^2)$, with $x$ from $0$ to $\sqrt\pi$:
+$$V=\int_0^{\sqrt\pi}2\pi x\sin(x^2)\,dx=\pi\int_0^\pi\sin u\,du=2\pi\approx6.28\qquad(u=x^2).$$
+The factor $x$ from the circumference is exactly what the substitution needed.
+
+**Check.** The solid fits in a cylinder of radius $\sqrt\pi$ and height 1, with volume $\pi^2\approx9.87$ ✓.
+
+## Worked example 2: a shifted axis
+
+**Problem.** The region between $y=\sqrt x$ and $y=x^2$ is rotated about the line $x=-1$. Find the volume.
+
+**Plan.** Vertical strips are parallel to the axis, so use shells. The strip at $x$ is at distance $x-(-1)=x+1$ from the axis. Its height is top minus bottom.
+
+**Solve.** The curves meet at $x=0$ and $x=1$.
+$$V=2\pi\int_0^1(x+1)\left(\sqrt x-x^2\right)dx=2\pi\int_0^1\left(x^{3/2}+x^{1/2}-x^3-x^2\right)dx .$$
+$$V=2\pi\left(\frac25+\frac23-\frac14-\frac13\right)=\frac{29\pi}{30}\approx3.04 .$$
+
+**Check.** The region has area $\frac13$. Distances from the axis run from 1 to 2, so $V$ lies between $\frac{2\pi}3\approx2.09$ and $\frac{4\pi}3\approx4.19$ ✓.
+
+## Worked example 3: shells about a horizontal axis
+
+**Problem.** The region between $x=4y-y^2$ and the $y$-axis is rotated about the $x$-axis. Find the volume.
+
+**Solve.** Horizontal strips are parallel to the $x$-axis. A strip at height $y$ has radius $y$ and length $4y-y^2$, for $0\le y\le4$:
+$$V=\int_0^42\pi y(4y-y^2)\,dy=2\pi\left(\frac{256}3-64\right)=\frac{128\pi}3\approx134 .$$
+
+**Check.** The region has area $\int_0^4(4y-y^2)dy=\frac{32}3$ and is symmetric about $y=2$, so on average its points travel $2\pi(2)$: $\frac{32}3\cdot4\pi=\frac{128\pi}3$ ✓.
+
+## Choosing a method
+
+Draw the strip that makes the region easy to describe. That decides $dx$ or $dy$. Then:
+
+| Strip compared with the axis | Method | Formula |
+|---|---|---|
+| perpendicular | discs, washers | $\pi\int(R^2-r^2)$ |
+| parallel | shells | $2\pi\int(\text{radius})(\text{height})$ |
+
+Reasons to prefer one: you can't solve for the other variable; one method needs two integrals and the other needs one; one integrand is easier. When both are easy, doing it both ways is an excellent check.
+
+## Common mistakes
+
+- **Using $x$ as the radius for every vertical axis.** For the axis $x=5$ to the right of the region the radius is $5-x$.
+- **Mixing the formulas:** $\pi$ with a square belongs to washers, $2\pi$ with no square belongs to shells.
+- **Height equal to $f(x)$ when there are two curves.** The height is top minus bottom.
+- **Integrating over both sides.** For a region with $x\ge0$ rotated about the $y$-axis, integrate over the region only. The rotation already covers the other side.
+
+## Recap
+
+- A strip parallel to the axis gives $dV=2\pi rh\,(\text{thickness})$.
+- The radius is the distance from the strip to the axis. The height is the length of the strip.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: shells-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The region under $y=\frac{1}{1+x^2}$ for $0\le x\le2$ is rotated about the $y$-axis. Find the volume to 3 decimal places.'
+answer: 5.056
+tolerance: {absolute: 0.01}
+hint: 'The integrand is $\frac{2\pi x}{1+x^2}$. Substitute for the denominator.'
+explanation: '$V=\pi\int_0^2\frac{2x}{1+x^2}dx=\pi\ln5\approx5.056$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'The region under $y=x^2$ for $0\le x\le3$ is rotated about the line $x=5$. Which shell integral is correct?'
+options:
+  - {id: a, text: '$\displaystyle2\pi\int_0^3x\cdot x^2\,dx$', feedback: 'That radius is measured from the $y$-axis.'}
+  - {id: b, text: '$\displaystyle2\pi\int_0^3(5-x)x^2\,dx$', feedback: 'Correct.'}
+  - {id: c, text: '$\displaystyle2\pi\int_0^3(5-x^2)x\,dx$', feedback: 'The strip is at distance $5-x$ from the axis and has height $x^2$. You swapped the roles.'}
+  - {id: d, text: '$\displaystyle\pi\int_0^3(5-x)^2x^2\,dx$', feedback: 'There is no square on a shell radius, and the constant is $2\pi$.'}
+answer: b
+hint: 'How far is the strip at position $x$ from the line $x=5$?'
+explanation: 'The axis is to the right of the region, so the radius is $5-x$. The height is $x^2$. Hence $V=2\pi\int_0^3(5-x)x^2dx$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate the correct integral from the previous question, to 1 decimal place.'
+answer: 155.5
+tolerance: {absolute: 0.3}
+hint: 'Expand to $5x^2-x^3$.'
+explanation: '$2\pi\left(\frac{5\cdot27}3-\frac{81}4\right)=2\pi(24.75)=49.5\pi\approx155.5$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'The region between $y=4x-x^2$ and $y=x$ is rotated about the $y$-axis. Find the volume to 2 decimal places.'
+answer: 42.41
+tolerance: {absolute: 0.1}
+hint: 'The strip height is $3x-x^2$ on $[0,3]$.'
+explanation: '$V=2\pi\int_0^3x(3x-x^2)dx=2\pi\left(27-\frac{81}4\right)=13.5\pi\approx42.41$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The region bounded by $x=y^2$, $y=0$ and $x=9$ (with $y\ge0$) is rotated about the $x$-axis. Compute the volume with shells, to 1 decimal place, and confirm it with discs.'
+answer: 127.2
+tolerance: {absolute: 0.3}
+hint: 'A horizontal strip at height $y$ runs from $x=y^2$ to $x=9$.'
+explanation: 'Shells: $2\pi\int_0^3y(9-y^2)dy=2\pi\left(\frac{81}2-\frac{81}4\right)=40.5\pi\approx127.2$. Discs: $\pi\int_0^9(\sqrt x)^2dx=40.5\pi$ ✓.'
+```
+
+```mcf-question
+id: p6
+type: matching
+prompt: 'Each region is rotated about the given axis. Match it to the setup that needs only one integral and no solving of a hard equation.'
+premises:
+  - {id: m1, text: 'Under $y=x^5+x+1$ on $[0,1]$, about the $y$-axis'}
+  - {id: m2, text: 'Under $y=x^5+x+1$ on $[0,1]$, about the $x$-axis'}
+  - {id: m3, text: 'Between $x=e^{y}$ and $x=0$ for $0\le y\le1$, about the $y$-axis'}
+  - {id: m4, text: 'Between $x=e^{y}$ and $x=0$ for $0\le y\le1$, about the $x$-axis'}
+responses:
+  - {id: s1, text: 'Discs in $dx$'}
+  - {id: s2, text: 'Shells in $dx$'}
+  - {id: s3, text: 'Discs in $dy$'}
+  - {id: s4, text: 'Shells in $dy$'}
+answer: {m1: s2, m2: s1, m3: s3, m4: s4}
+scoring: partial
+hint: 'First choose the strip that suits the way the curve is given. Then ask whether it is parallel or perpendicular to the axis.'
+explanation: 'The curve $y=x^5+x+1$ is easy only in $x$, so use vertical strips: parallel to the $y$-axis (shells) and perpendicular to the $x$-axis (discs). The curve $x=e^y$ is given in $y$, so use horizontal strips: perpendicular to the $y$-axis (discs) and parallel to the $x$-axis (shells).'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: shells-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The region under $y=e^{x^2}$ for $0\le x\le1$ is rotated about the $y$-axis. Find the volume to 3 decimal places.'
+answer: 5.398
+tolerance: {absolute: 0.01}
+explanation: '$V=\int_0^12\pi xe^{x^2}dx=\pi(e-1)\approx5.398$. The region itself has no elementary area formula, yet the volume is easy because the circumference supplies the $x$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'The region bounded by $y=x^3$, $y=8$ and the $y$-axis is rotated about the $y$-axis. Find the volume to 1 decimal place, by either method.'
+answer: 60.3
+tolerance: {absolute: 0.15}
+explanation: 'Shells: $2\pi\int_0^2x(8-x^3)dx=2\pi\left(16-\frac{32}5\right)=19.2\pi\approx60.3$. Discs: $\pi\int_0^8y^{2/3}dy=\pi\cdot\frac35\cdot32=19.2\pi$ ✓.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A ring cake is formed by rotating the region under $y=9-(x-5)^2$, $2\le x\le8$ (in cm), about the $y$-axis. Find its volume in cm³, to the nearest whole number.'
+answer: 1131
+unit: cm³
+tolerance: {absolute: 4}
+explanation: '$V=2\pi\int_2^8x\left(9-(x-5)^2\right)dx$. Put $w=x-5$: $2\pi\int_{-3}^3(w+5)(9-w^2)dw$. The odd part is 0, leaving $2\pi\cdot5\cdot36=360\pi\approx1131$ cm³.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A region lies in $1\le x\le4$ and is rotated about the line $x=-2$. What is the radius of the shell made by the strip at $x$?'
+options:
+  - {id: a, text: '$x-2$', feedback: 'At $x=1$ this would be negative. The distance from $-2$ to $x$ is $x-(-2)$.'}
+  - {id: b, text: '$x$', feedback: 'That is the distance to the $y$-axis.'}
+  - {id: c, text: '$2-x$', feedback: 'The axis is at $-2$, to the left of the region.'}
+  - {id: d, text: '$x+2$', feedback: 'Correct.'}
+answer: d
+explanation: 'The distance between $x$ and $-2$ is $x-(-2)=x+2$, which runs from 3 to 6 over the region.'
+```
+
+:::mcf-end

@@ -1,0 +1,254 @@
+---
+id: net-change
+title: "Indefinite integrals and net change"
+description: "The working table of antiderivatives, initial conditions, and the theorem that turns rates into totals."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: basic-antiderivatives
+    statement: "Find general antiderivatives of basic functions and fix the constant from a condition."
+  - id: net-change-use
+    statement: "Interpret the integral of a rate as net change, with units, and distinguish displacement from distance."
+completion:
+  all:
+    - activity: netchange-notes
+      requirement: viewed
+    - activity: netchange-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: netchange-notes
+title: "Antiderivatives and accumulated change"
+:::
+
+## Two objects with similar names
+
+Because of the Fundamental Theorem, antiderivatives get the integral sign too:
+$$\int f(x)\,dx=F(x)+C\qquad\text{means}\qquad F'(x)=f(x).$$
+This is the **indefinite integral**: a family of functions, one for each constant $C$. The **definite** integral $\int_a^bf\,dx$ is a number. Don't write $+C$ on a number, and don't forget it on a family.
+
+Two antiderivatives of the same function *on an interval* differ by a constant, because their difference has derivative zero.
+
+## The working table
+
+| Integrand | Antiderivative | Integrand | Antiderivative |
+|---|---|---|---|
+| $x^n$, $n\ne-1$ | $\frac{x^{n+1}}{n+1}$ | $\sec^2x$ | $\tan x$ |
+| $\frac1x$ | $\ln\lvert x\rvert$ | $\sec x\tan x$ | $\sec x$ |
+| $e^{kx}$ | $\frac1ke^{kx}$ | $\csc^2x$ | $-\cot x$ |
+| $a^x$ | $\frac{a^x}{\ln a}$ | $\frac1{x^2+a^2}$ | $\frac1a\arctan\frac xa$ |
+| $\cos kx$ | $\frac1k\sin kx$ | $\frac1{\sqrt{a^2-x^2}}$ | $\arcsin\frac xa$ |
+| $\sin kx$ | $-\frac1k\cos kx$ | $\sinh x$ | $\cosh x$ |
+
+Every line can be checked by differentiating. Do it once for $\frac1a\arctan\frac xa$: the derivative is $\frac1a\cdot\frac1{1+x^2/a^2}\cdot\frac1a=\frac1{a^2+x^2}$ ✓.
+
+There is no product or quotient rule for antiderivatives. If an integrand is a product, expand it, simplify it, or use one of the techniques to come.
+
+## Finding the constant
+
+A condition such as $F(0)=3$ picks one member of the family. In mechanics you use this twice: acceleration to velocity (constant fixed by $v(0)$), then velocity to position (constant fixed by $s(0)$).
+
+## The Net Change Theorem
+
+Read Part 2 of the Fundamental Theorem with $f=F'$:
+$$\int_a^bF'(t)\,dt=F(b)-F(a).$$
+**The integral of a rate of change is the net change.** The units confirm it: (unit of rate)·(unit of time) is the unit of the quantity.
+
+| Rate $F'$ | Integral over $[a,b]$ |
+|---|---|
+| velocity (m/s) | displacement (m) |
+| acceleration (m/s²) | change in velocity (m/s) |
+| flow rate (L/min) | change in volume (L) |
+| power (W = J/s) | energy (J) |
+| linear density (kg/m), over length | mass (kg) |
+| marginal cost (dollars per unit) | change in total cost |
+
+Two phrases to separate carefully:
+
+- **displacement** $=\int_a^bv\,dt$ can be negative;
+- **distance travelled** $=\int_a^b\lvert v\rvert\,dt$ never is. To compute it, find where $v$ changes sign, split there, and add the absolute values.
+
+And the *final amount* is not the integral: $F(b)=F(a)+\int_a^bF'(t)\,dt$. The starting amount has to be added.
+
+## Worked example 1: constant acceleration rebuilt
+
+**Problem.** A ball is thrown upward at 14.7 m/s from a balcony 19.6 m above the ground. Find its height function and the time it lands. ($g=9.8$ m/s².)
+
+**Setup.** Let $s(t)$ be the height in metres, positive upward, with $t=0$ at release. Known: $s''=-9.8$, $s'(0)=14.7$, $s(0)=19.6$.
+
+**Solve.** $v(t)=\int-9.8\,dt=-9.8t+C_1$. Since $v(0)=14.7$, $C_1=14.7$. Then $s(t)=-4.9t^2+14.7t+C_2$ with $C_2=19.6$.
+
+It lands when $s=0$. Dividing by $-4.9$ gives $t^2-3t-4=0$, so $(t-4)(t+1)=0$ and $t=4$ s.
+
+**Check.** The root $t=-1$ is before the throw, so it is rejected. Peak time: $v=0$ at $t=1.5$ s, which is before landing ✓. At $t=4$: $-4.9(16)+58.8+19.6=0$ ✓.
+
+## Worked example 2: rates in and out
+
+**Problem.** Water enters a tank at $R(t)=8+2t$ L/min and leaves through a drain at $D(t)=\tfrac{3}{2}t^2$ L/min, for $0\le t\le6$ minutes. At $t=0$ the tank holds 40 L. When is the volume greatest, and what is it then? How much is in the tank at $t=6$?
+
+**Setup.** Let $V(t)$ be the volume in litres. The net rate is
+$$V'(t)=\text{rate in}-\text{rate out}=8+2t-\tfrac32t^2 .$$
+
+**Solve.** $V'=0$ when $3t^2-4t-16=0$, so $t=\frac{4+\sqrt{16+192}}6=\frac{4+14.422}6\approx3.070$ min. Before that $V'>0$, after it $V'<0$, so this is the maximum. By net change,
+$$V(t)=40+\int_0^t\left(8+2s-\tfrac32s^2\right)ds=40+8t+t^2-\tfrac12t^3 .$$
+$V(3.070)=40+24.56+9.42-14.47\approx59.5$ L. And $V(6)=40+48+36-108=16$ L.
+
+**Check.** Units: L/min times min is L ✓. The volume never goes negative on $[0,6]$ ✓. The net change over the six minutes is $16-40=-24$ L, so more leaves than enters, which fits the fast-growing drain rate.
+
+## Common mistakes
+
+- **$\int\frac1x\,dx=\frac{x^0}0$.** The power rule fails for $n=-1$. The answer is $\ln\lvert x\rvert+C$.
+- **Dividing by the inner derivative the wrong way:** $\int\cos3x\,dx=\frac13\sin3x+C$, not $3\sin3x$. Differentiate to check.
+- **Answering "how much is in the tank?" with the change.** Add the initial amount.
+- **Using $\int v\,dt$ for distance** when the motion reverses.
+
+## Recap
+
+- $\int f\,dx=F+C$ is a family. A condition fixes $C$.
+- $F(b)=F(a)+\int_a^bF'(t)\,dt$.
+- Distance is $\int\lvert v\rvert\,dt$. Split at sign changes.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: netchange-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Find $\displaystyle\int\frac{(x-1)^2}{x}\,dx$ for $x>0$.'
+options:
+  - {id: a, text: '$\dfrac{(x-1)^3}{3\ln x}+C$', feedback: 'There is no quotient rule for integrals. Expand first.'}
+  - {id: b, text: '$\dfrac{x^2}2-2x+\ln x+C$', feedback: 'Correct.'}
+  - {id: c, text: '$1-\dfrac1{x^2}+C$', feedback: 'That is the derivative of the integrand, not an antiderivative.'}
+  - {id: d, text: '$\dfrac{x^2}2-2+\ln x+C$', feedback: 'The constant $-2$ integrates to $-2x$.'}
+answer: b
+hint: 'Expand the square, then divide each term by $x$.'
+explanation: '$\frac{x^2-2x+1}x=x-2+\frac1x$, whose antiderivative is $\frac{x^2}2-2x+\ln x+C$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'If $f''(x)=6\sin2x$ and $f(0)=1$, find $f\!\left(\frac\pi2\right)$.'
+answer: 7
+tolerance: {absolute: 0.01}
+hint: '$\int\sin2x\,dx=-\frac12\cos2x+C$.'
+explanation: '$f(x)=-3\cos2x+C$ and $f(0)=-3+C=1$ gives $C=4$. Then $f\left(\frac\pi2\right)=-3\cos\pi+4=7$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'A car travelling at 30 m/s brakes with acceleration $a(t)=-6+0.6t$ m/s² until it stops. How long does it take to stop, in seconds? Give 2 decimal places.'
+answer: 10
+unit: s
+tolerance: {absolute: 0.05}
+hint: 'Integrate to get $v(t)$, use $v(0)=30$, and set $v=0$.'
+explanation: '$v(t)=30-6t+0.3t^2=0.3(t^2-20t+100)=0.3(t-10)^2$. This reaches zero at $t=10.00$ s.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'For the car in the previous question ($v(t)=0.3(t-10)^2$ m/s), how far does it travel while braking, in metres?'
+answer: 100
+unit: m
+tolerance: {absolute: 0.5}
+hint: 'The velocity stays positive, so distance equals displacement.'
+explanation: '$\int_0^{10}0.3(t-10)^2dt=0.1(t-10)^3\Big|_0^{10}=0-0.1(-1000)=100$ m.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A particle has velocity $v(t)=t^2-4t+3$ m/s for $0\le t\le4$ s. Find the total distance travelled, in metres.'
+answer: 4
+unit: m
+tolerance: {absolute: 0.02}
+hint: '$v=(t-1)(t-3)$. Split at 1 and 3.'
+explanation: 'With $s(t)=\frac{t^3}3-2t^2+3t$: $s(0)=0$, $s(1)=\frac43$, $s(3)=0$, $s(4)=\frac43$. The three pieces have lengths $\frac43,\frac43,\frac43$, so the distance is 4 m. The displacement is only $\frac43$ m.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A battery delivers power $P(t)$ watts. What does $\displaystyle\int_0^{60}P(t)\,dt$ represent, with $t$ in seconds?'
+options:
+  - {id: a, text: 'The average power over the first minute', feedback: 'For the average, divide this integral by 60 s.'}
+  - {id: b, text: 'The rate at which power changes after 60 s', feedback: 'That is a derivative, $P''(60)$.'}
+  - {id: c, text: 'The energy delivered in the first minute, in joules', feedback: 'Correct.'}
+  - {id: d, text: 'The power at $t=60$ s', feedback: 'That is just $P(60)$.'}
+answer: c
+hint: 'Multiply the units: W times s.'
+explanation: 'A watt is a joule per second, so W·s = J. The integral of the rate of energy delivery is the energy delivered.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Snow falls on a roof at a rate of $s(t)=3+\cos\left(\frac{\pi t}{6}\right)$ cm/h, with $t$ in hours after midnight. At midnight there are already 5 cm. How deep is the snow at 3 a.m., in cm? Ignore melting and give 2 decimal places.'
+answer: 15.91
+unit: cm
+tolerance: {absolute: 0.02}
+hint: '$\int\cos(kt)\,dt=\frac1k\sin(kt)$ with $k=\frac\pi6$. Remember the initial depth.'
+explanation: '$5+\int_0^3\left(3+\cos\frac{\pi t}6\right)dt=5+9+\frac6\pi\sin\frac\pi2=14+1.910=15.91$ cm.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: netchange-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which is the general antiderivative of $\dfrac{5}{x^2+9}$?'
+options:
+  - {id: a, text: '$\dfrac53\arctan\dfrac x3+C$', feedback: 'Correct.'}
+  - {id: b, text: '$5\ln(x^2+9)+C$', feedback: 'Its derivative is $\frac{10x}{x^2+9}$. There is an extra $x$ on top.'}
+  - {id: c, text: '$5\arctan\dfrac x3+C$', feedback: 'Differentiating gives $\frac{15}{x^2+9}$. The factor $\frac1a=\frac13$ is missing.'}
+  - {id: d, text: '$\dfrac59\arctan\dfrac x9+C$', feedback: 'Here $a^2=9$, so $a=3$.'}
+answer: a
+explanation: 'Use $\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C$ with $a=3$ and multiply by 5.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'A population of fish changes at the rate $P''(t)=120e^{0.3t}-200$ fish per year. If $P(0)=1500$, find $P(5)$ to the nearest whole fish.'
+answer: 1893
+tolerance: {absolute: 1}
+explanation: '$P(5)=1500+\int_0^5(120e^{0.3t}-200)\,dt=1500+400(e^{1.5}-1)-1000=100+400e^{1.5}=100+1792.7\approx1893$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A particle moves with $v(t)=4-2t$ m/s for $0\le t\le5$. How much larger is the distance travelled than the displacement, in metres?'
+answer: 18
+unit: m
+tolerance: {absolute: 0.05}
+explanation: '$v$ changes sign at $t=2$. Forward: $\int_0^2(4-2t)dt=4$. Backward: $\int_2^5(2t-4)dt=9$. The distance is 13 m, the displacement is $4-9=-5$ m, and the difference is $18$ m, which is twice the backward part.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A 2 m rod has linear density $\rho(x)=3+\frac{6}{x+1}$ kg/m, where $x$ is the distance in metres from one end. Find its mass in kilograms, to 2 decimal places.'
+answer: 12.59
+unit: kg
+tolerance: {absolute: 0.02}
+explanation: 'A short piece of length $dx$ has mass $\rho(x)\,dx$. So $m=\int_0^2\left(3+\frac6{x+1}\right)dx=6+6\ln3\approx12.59$ kg. The density lies between 5 and 9 kg/m, so the mass must lie between 10 and 18 kg ✓.'
+```
+
+:::mcf-end

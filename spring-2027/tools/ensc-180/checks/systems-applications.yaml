@@ -1,0 +1,12 @@
+samples:
+- []
+- []
+- []
+- []
+questions:
+  mesh-current: 'I=[5 -2;-2 6]\[10;0]; disp(I(1))'
+  node-voltage: 'v=[1/3+1/6+1/2 -1/2;-1/2 1/2+1/4]\[4;0]; disp(v(1))'
+  bracket-symmetric: 'T=[-cosd(30) cosd(30);sind(30) sind(30)]\[0;800]; disp(T(1))'
+  mesh-three: 'I=[7 -2 0;-2 9 -3;0 -3 5]\[10;0;-4]; disp(I(1))'
+  bar-force: 'T=[-cosd(45) 1;sind(45) 0]\[0;300]; disp(T(2))'
+  multi-rhs: 'A=magic(4)+eye(4);B=rand(4,3);X=A\B;assert(norm(A*X-B)<1e-9)'

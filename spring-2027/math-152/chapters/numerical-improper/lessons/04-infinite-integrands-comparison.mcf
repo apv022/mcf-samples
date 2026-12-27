@@ -1,0 +1,244 @@
+---
+id: improper-comparison
+title: "Infinite integrands and comparison tests"
+description: "Integrals across a vertical asymptote, and deciding convergence without an antiderivative."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: improper-type-two
+    statement: "Locate infinite discontinuities and evaluate integrals through them as limits."
+  - id: improper-compare
+    statement: "Decide convergence by direct or limit comparison with a p-integral or an exponential."
+completion:
+  all:
+    - activity: impcomp-notes
+      requirement: viewed
+    - activity: impcomp-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: impcomp-notes
+title: "The other way to be improper"
+:::
+
+## Infinity on the vertical axis
+
+$\int_0^1\frac{dx}{\sqrt x}$ has ordinary limits, but the integrand is infinite at $x=0$. The remedy is the same: stay away from the bad point and take a limit. This time the limit must be **one-sided**, from inside the interval.
+
+- $f$ infinite at $a$: $\displaystyle\int_a^bf\,dx=\lim_{t\to a^+}\int_t^bf\,dx$.
+- $f$ infinite at $b$: $\displaystyle\int_a^bf\,dx=\lim_{t\to b^-}\int_a^tf\,dx$.
+- $f$ infinite at $c$ inside: split into $\int_a^c+\int_c^b$. Both must converge.
+
+Nothing in the notation warns you. **Before evaluating any definite integral, check the denominator, logarithms and tangents for trouble inside the interval.**
+
+## The benchmark at zero
+
+$$\int_0^1\frac{dx}{x^p}\quad\text{converges to }\frac1{1-p}\text{ if }p<1,\text{ and diverges if }p\ge1 .$$
+This is the *reverse* of the rule at infinity. Near zero, a *smaller* power is the milder one. The function $\frac1x$ is the borderline that fails at both ends.
+
+## Worked example 1: an asymptote in the middle
+
+**Problem.** Evaluate $\displaystyle\int_0^3\frac{dx}{(x-1)^{2/3}}$ and $\displaystyle\int_0^3\frac{dx}{(x-1)^2}$.
+
+**Solve.** Both are infinite at $x=1$, so split there. For the first, an antiderivative is $3(x-1)^{1/3}$:
+$$\lim_{t\to1^-}3(x-1)^{1/3}\Big|_0^t=0-3(-1)=3,\qquad\lim_{t\to1^+}3(x-1)^{1/3}\Big|_t^3=3\sqrt[3]2 .$$
+Both converge, so the value is $3+3\sqrt[3]2\approx6.78$.
+
+For the second, $\int_0^t\frac{dx}{(x-1)^2}=-\frac1{t-1}-1\to\infty$ as $t\to1^-$. It diverges. If you miss the asymptote you get $-\frac1{x-1}\Big|_0^3=-\frac32$, a negative "area" under a positive function.
+
+## Convergence without evaluating
+
+Often you need only the answer to "is it finite?", for instance before you ask a computer for a value. Compare with something you know.
+
+**Direct comparison.** Suppose $0\le g(x)\le f(x)$ for $x\ge a$.
+
+- If $\int_a^\infty f\,dx$ converges, so does $\int_a^\infty g\,dx$. (Smaller than finite is finite.)
+- If $\int_a^\infty g\,dx$ diverges, so does $\int_a^\infty f\,dx$. (Larger than infinite is infinite.)
+
+The other two combinations say **nothing**. Being below a divergent integral, or above a convergent one, proves nothing.
+
+**Limit comparison.** If $f,g>0$ and $\displaystyle\lim_{x\to\infty}\frac{f(x)}{g(x)}=L$ with $0<L<\infty$, then both integrals converge or both diverge. This removes the fuss with inequalities.
+
+Both tests work the same way at a vertical asymptote. Only the *tail*, or the neighbourhood of the bad point, matters. Changing $a$ doesn't change convergence.
+
+**How to guess first.** For large $x$, keep the dominant term on the top and on the bottom, and read off a power or an exponential. Then prove it.
+
+## Worked example 2: direct comparison
+
+**Problem.** Does $\displaystyle\int_1^\infty e^{-x^2}\,dx$ converge?
+
+**Solve.** There is no elementary antiderivative. But for $x\ge1$, $x^2\ge x$, so $0<e^{-x^2}\le e^{-x}$. Since $\int_1^\infty e^{-x}dx=e^{-1}$ converges, so does ours, and its value is less than $0.368$. (It is about $0.139$.) Adding the ordinary piece $\int_0^1e^{-x^2}dx$ changes nothing, so $\int_0^\infty e^{-x^2}dx$ converges too. Its value is $\frac{\sqrt\pi}2$, a fact proved in third-term calculus.
+
+## Worked example 3: limit comparison
+
+**Problem.** Does $\displaystyle\int_1^\infty\frac{\sqrt{x^2+3}}{x^2+x}\,dx$ converge?
+
+**Think.** For large $x$ it behaves like $\frac x{x^2}=\frac1x$, so expect divergence.
+
+**Prove.** With $g(x)=\frac1x$,
+$$\frac{f(x)}{g(x)}=\frac{x\sqrt{x^2+3}}{x^2+x}=\frac{\sqrt{1+3/x^2}}{1+1/x}\ \longrightarrow\ 1 .$$
+$\int_1^\infty\frac{dx}x$ diverges, so ours diverges as well.
+
+## Worked example 4: improper at both ends
+
+**Problem.** Evaluate $\displaystyle\int_0^\infty\frac{dx}{\sqrt x\,(1+x)}$.
+
+**Solve.** It is infinite at 0 *and* has an infinite interval, so split, say at 1. With $u=\sqrt x$, $\int\frac{dx}{\sqrt x(1+x)}=2\arctan\sqrt x$. Near zero: $2\arctan1-0=\frac\pi2$. At infinity: $2\cdot\frac\pi2-2\arctan1=\frac\pi2$. Both converge and the total is $\pi$.
+
+**Check.** Near 0 it behaves like $x^{-1/2}$ ($p<1$ ✓) and for large $x$ like $x^{-3/2}$ ($p>1$ ✓).
+
+## Common mistakes
+
+- **Missing an interior asymptote.**
+- **Using the rule for infinity at zero.** $\int_0^1\frac{dx}{x^2}$ diverges, $\int_1^\infty\frac{dx}{x^2}$ converges.
+- **Comparing in the useless direction,** for example "$\frac1{x-\frac12}>\frac1{x^2}$ and $\int\frac1{x^2}$ converges, so...". Nothing follows.
+- **Comparing functions that change sign.** The tests need non-negative functions.
+
+## Recap
+
+- Vertical asymptote: one-sided limit, and split if it is inside.
+- $\int_0^1x^{-p}dx$ converges for $p<1$. $\int_1^\infty x^{-p}dx$ converges for $p>1$.
+- Below convergent: converges. Above divergent: diverges. Same growth: same behaviour.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: impcomp-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^9\frac{dx}{\sqrt x}$.'
+answer: 6
+tolerance: {absolute: 0.02}
+hint: '$\lim_{t\to0^+}2\sqrt x\,\Big|_t^9$.'
+explanation: '$2\cdot3-\lim_{t\to0^+}2\sqrt t=6$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\ln x\,dx$.'
+answer: -1
+tolerance: {absolute: 0.005}
+hint: 'An antiderivative is $x\ln x-x$. You need $\lim_{t\to0^+}t\ln t$.'
+explanation: '$t\ln t=\frac{\ln t}{1/t}\to\lim\frac{1/t}{-1/t^2}=\lim(-t)=0$. So the integral is $(0-1)-(0-0)=-1$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^2\frac{x}{\sqrt{4-x^2}}\,dx$.'
+answer: 2
+tolerance: {absolute: 0.01}
+hint: 'The integrand is infinite at $x=2$. Substitute $u=4-x^2$.'
+explanation: 'An antiderivative is $-\sqrt{4-x^2}$. $\lim_{t\to2^-}\left(-\sqrt{4-t^2}+2\right)=2$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which integrals converge?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^1\frac{dx}{x^{0.9}}$'}
+  - {id: b, text: '$\displaystyle\int_0^1\frac{dx}{x^{1.1}}$'}
+  - {id: c, text: '$\displaystyle\int_0^2\frac{dx}{(x-1)^2}$'}
+  - {id: d, text: '$\displaystyle\int_1^\infty\frac{dx}{x^3+\sqrt x}$'}
+  - {id: e, text: '$\displaystyle\int_0^{\pi/2}\tan x\,dx$'}
+answer: [a, d]
+scoring: partial
+hint: 'Find the bad point first, then find the power there.'
+explanation: '(a) $p=0.9<1$ at zero. (b) $p>1$ at zero, diverges. (c) $p=2$ at $x=1$, diverges. (d) $\frac1{x^3+\sqrt x}<\frac1{x^3}$, converges. (e) $-\ln\cos t\to\infty$ as $t\to\frac\pi2^-$, diverges.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Which argument correctly settles $\displaystyle\int_1^\infty\frac{2+\sin x}{\sqrt x}\,dx$?'
+options:
+  - {id: a, text: 'It converges because $\frac{2+\sin x}{\sqrt x}\le\frac3{\sqrt x}$.', feedback: '$\int_1^\infty\frac3{\sqrt x}dx$ diverges, and being below a divergent integral proves nothing.'}
+  - {id: b, text: 'It converges because the integrand tends to 0.', feedback: 'That is not enough. $\frac1x$ also tends to 0.'}
+  - {id: c, text: 'It diverges because $\sin x$ has no limit.', feedback: 'The oscillation is not the reason. $\frac{2+\sin x}{x^2}$ oscillates too, and its integral converges.'}
+  - {id: d, text: 'It diverges because $\frac{2+\sin x}{\sqrt x}\ge\frac1{\sqrt x}$.', feedback: 'Correct.'}
+answer: d
+hint: '$1\le2+\sin x\le3$. Which side of the inequality is useful?'
+explanation: '$\int_1^\infty\frac{dx}{\sqrt x}$ diverges ($p=\frac12$), and our integrand is at least that large. So it diverges.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_{-1}^{8}\frac{dx}{\sqrt[3]{x}}$.'
+answer: 4.5
+tolerance: {absolute: 0.01}
+hint: 'Split at 0. An antiderivative is $\frac32x^{2/3}$.'
+explanation: '$\int_{-1}^0=\frac32(0-1)=-\frac32$ and $\int_0^8=\frac32(4)=6$. The total is $4.5$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: impcomp-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^5\frac{dx}{\sqrt{5-x}}$.'
+answer: 4
+tolerance: {absolute: 0.01}
+explanation: 'An antiderivative is $-2\sqrt{5-x}$. $\lim_{t\to5^-}\left(-2\sqrt{5-t}+4\right)=4$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which comparison function suits a limit comparison for $\displaystyle\int_2^\infty\frac{3x+1}{\sqrt{x^5-x}}\,dx$, and what is the conclusion?'
+options:
+  - {id: a, text: '$\frac1{x^{3/2}}$, converges', feedback: 'Correct.'}
+  - {id: b, text: '$\frac1{x^{5/2}}$, converges', feedback: 'You dropped the $x$ on top. The ratio with this function tends to infinity.'}
+  - {id: c, text: '$\frac1{x^{4}}$, converges', feedback: 'The square root halves the exponent 5.'}
+  - {id: d, text: '$\frac1{x^{1/2}}$, diverges', feedback: 'Subtract the exponents: $\frac52-1=\frac32$.'}
+answer: a
+explanation: 'The top grows like $3x$ and the bottom like $x^{5/2}$, so the ratio behaves like $3x^{-3/2}$. The limit against $x^{-3/2}$ is 3, and $p=\frac32>1$, so it converges.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'You know that $0\le f(x)\le g(x)$ for $x\ge1$ and that $\int_1^\infty g\,dx$ **diverges**. What can you say about $\int_1^\infty f\,dx$?'
+options:
+  - {id: a, text: 'It diverges.', feedback: 'Take $f=\frac1{x^2}$ and $g=\frac1x$.'}
+  - {id: b, text: 'It converges.', feedback: 'Take $f=\frac1{2x}$ and $g=\frac1x$.'}
+  - {id: c, text: 'Nothing. It could do either.', feedback: 'Correct.'}
+  - {id: d, text: 'It converges if $f(x)\to0$.', feedback: '$f=\frac1{2x}$ tends to 0, and its integral diverges.'}
+answer: c
+explanation: 'Being smaller than something infinite gives no information. Both $\frac1{x^2}$ and $\frac1{2x}$ lie below $\frac1x$. One integral converges and the other diverges.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^4\frac{dx}{x^{3/4}}$, to 3 decimal places.'
+answer: 5.657
+tolerance: {absolute: 0.01}
+explanation: '$4x^{1/4}\Big|_0^4=4\cdot4^{1/4}=4\sqrt2\approx5.657$.'
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'The integral $\displaystyle\int_0^\infty\frac{dx}{x^2}$ converges because $p=2>1$.'
+answer: false
+explanation: 'It is improper at both ends. $\int_1^\infty\frac{dx}{x^2}$ converges, but $\int_0^1\frac{dx}{x^2}$ diverges. In fact no single power $x^{-p}$ converges on $(0,\infty)$.'
+```
+
+:::mcf-end

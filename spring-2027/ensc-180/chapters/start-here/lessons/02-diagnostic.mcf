@@ -1,0 +1,253 @@
+---
+id: diagnostic
+'title': 'Diagnostic: are you ready?'
+description: 'Fourteen questions on the mathematics and programming this course assumes. Each explanation names what to review.'
+estimated_duration: PT40M
+completion:
+  all:
+  - activity: diagnostic-notes
+    requirement: viewed
+  - activity: diagnostic-test
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+'type': 'notes'
+id: diagnostic-notes
+'title': How to use the diagnostic
+:::
+
+# Diagnostic
+
+Do these without a computer algebra system; a basic calculator is fine. There is no MATLAB here yet. The point is to find gaps now, while they are cheap to fix. After each question the explanation says which part of the next lesson, *Prerequisite refresher*, to read if you missed it.
+
+Interpret your score like this:
+
+- **12 to 14 correct:** go straight to *MATLAB basics*.
+- **8 to 11:** read the sections of the refresher that the explanations name.
+- **Below 8:** work through the whole refresher, with its practice, before going on. It is about an hour.
+
+:::mcf-end
+
+:::mcf-activity
+'type': assessment
+id: diagnostic-test
+'title': Diagnostic quiz
+passing_score: 0.7
+:::
+
+````mcf-question
+id: 'trace-loop'
+'type': short_answer
+prompt: |-
+  Trace this pseudocode. What value of `total` is printed?
+
+  ```text
+  total = 0
+  for i from 1 to 5:
+      if i is odd:
+          total = total + i
+  print total
+  ```
+answer: '9'
+'normalization':
+  'trim': true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Write a small table with columns `i` and `total`.'
+explanation: 'The odd values of `i` are 1, 3 and 5, so `total` goes 1, 4, 9. The answer is **9**. If you missed it, review *Tracing a loop* in the refresher.'
+````
+
+````mcf-question
+id: swap
+'type': multiple_choice
+prompt: |-
+  Two variables hold `a = 3` and `b = 8`. After these assignments run in order, what do they hold?
+
+  ```text
+  a = b
+  b = a
+  ```
+'options':
+- id: a
+  'text': '`a = 3`, `b = 8`'
+  'feedback': 'The first line does change `a`.'
+- id: b
+  'text': '`a = 8`, `b = 3`'
+  'feedback': 'That needs a temporary variable: the 3 was overwritten by the first line.'
+- id: c
+  'text': '`a = 3`, `b = 3`'
+  'feedback': '`a = b` copies from right to left, so `a` takes the value of `b`.'
+- id: d
+  'text': '`a = 8`, `b = 8`'
+  'feedback': Correct.
+answer: d
+hint: 'Assignment copies the right-hand value into the left-hand name, one line at a time.'
+explanation: 'After line 1 both names hold 8; line 2 copies 8 back into `b`. The original 3 is lost. If you missed it, review *Variables and assignment*.'
+````
+
+```mcf-question
+id: 'function-eval'
+'type': 'numeric'
+prompt: 'A function is defined by `f(x) = 2x + 1` and another by `g(x) = f(x) * f(x)`. What is `g(3)`?'
+answer: 49
+'tolerance':
+  absolute: 0
+hint: Evaluate the inner function first.
+explanation: '$f(3) = 7$, so $g(3) = 7\cdot 7 = 49$. If you missed it, review *Functions*.'
+```
+
+```mcf-question
+id: radians
+'type': 'numeric'
+prompt: 'Convert $150^\circ$ to radians. Give 4 significant figures.'
+answer: 2.618
+unit: rad
+'tolerance':
+  relative: 0.001
+hint: '$180^\circ = \pi$ rad.'
+explanation: '$150\cdot\frac{\pi}{180} = \frac{5\pi}{6} = 2.618$ rad. MATLAB''s `sin` and `cos` use radians, so this conversion never goes away. Review *Angles* if you missed it.'
+```
+
+```mcf-question
+id: sinusoid-period
+'type': 'numeric'
+prompt: 'A voltage is $v(t) = 5\sin(40\pi t)$ with $t$ in seconds. What is its period?'
+answer: 0.05
+unit: s
+'tolerance':
+  relative: 0.005
+hint: 'Compare with $\sin(2\pi f t)$.'
+explanation: '$2\pi f = 40\pi$ gives $f = 20$ Hz, so $T = 1/f = 0.05$ s. Review *Angles and sinusoids*.'
+```
+
+```mcf-question
+id: log-solve
+'type': 'numeric'
+prompt: 'A capacitor voltage decays as $v = 12e^{-t/0.2}$ (volts, $t$ in seconds). When does it reach 3 V? Give 3 significant figures.'
+answer: 0.277
+unit: s
+'tolerance':
+  relative: 0.005
+hint: Divide by 12 and take the natural logarithm.
+explanation: '$e^{-t/0.2} = 0.25$, so $t = -0.2\ln 0.25 = 0.2\cdot 1.386 = 0.277$ s. Review *Exponentials and logarithms*.'
+```
+
+```mcf-question
+id: derivative-value
+'type': 'numeric'
+prompt: 'Let $f(x) = x^3 - 4x$. What is $f''(2)$?'
+answer: 8
+'tolerance':
+  absolute: 0
+hint: 'Differentiate term by term, then substitute.'
+explanation: '$f''(x) = 3x^2 - 4$, so $f''(2) = 12 - 4 = 8$. Review *Derivatives*.'
+```
+
+```mcf-question
+id: area-value
+'type': 'numeric'
+prompt: 'A car''s speed is $v(t) = 6t$ m/s for $0\le t\le 4$ s. How far does it travel?'
+answer: 48
+unit: m
+'tolerance':
+  absolute: 0.001
+hint: 'Distance is the area under the speed graph, here a triangle.'
+explanation: 'The area is $\frac12\cdot 4\cdot 24 = 48$ m, or $\int_0^4 6t\,dt = 3t^2\big|_0^4 = 48$ m. Review *Integrals*.'
+```
+
+```mcf-question
+id: solve-two
+'type': 'numeric'
+prompt: 'Solve $2x + y = 7$ and $x - y = 2$. What is $x$?'
+answer: 3
+'tolerance':
+  absolute: 0.001
+hint: Add the equations.
+explanation: 'Adding gives $3x = 9$, so $x = 3$ and $y = 1$. Check: $2\cdot 3+1 = 7$. Review *Linear equations and matrices*.'
+```
+
+```mcf-question
+id: matmul-entry
+'type': 'numeric'
+prompt: |-
+  Let
+  $$A=\begin{bmatrix}1&2\\3&4\end{bmatrix},\qquad B=\begin{bmatrix}5&0\\1&2\end{bmatrix}.$$
+  What is the entry in row 2, column 1 of the matrix product $AB$?
+answer: 19
+'tolerance':
+  absolute: 0
+hint: 'Row 2 of $A$ times column 1 of $B$.'
+explanation: '$3\cdot 5 + 4\cdot 1 = 19$. (Multiplying entry by entry would give 3, a different operation that MATLAB writes `.*`.) Review *Linear equations and matrices*. If matrices are new to you, that section is enough for the first half of the course.'
+```
+
+```mcf-question
+id: sizes
+'type': multiple_choice
+prompt: '$P$ is a $3\times 2$ matrix and $Q$ is a $2\times 4$ matrix. What is the size of $PQ$?'
+'options':
+- id: a
+  'text': 'The product is not defined'
+  'feedback': 'It is defined: the number of columns of $P$ equals the number of rows of $Q$.'
+- id: b
+  'text': '$2\times 2$'
+  'feedback': 'The inner sizes (2 and 2) must agree, but they are not the size of the result.'
+- id: c
+  'text': '$3\times 4$'
+  'feedback': 'Correct: the inner sizes match and disappear.'
+- id: d
+  'text': '$4\times 3$'
+  'feedback': 'That is the size of $(PQ)^T$.'
+answer: c
+hint: (rows × inner)(inner × columns).
+explanation: '$(3\times 2)(2\times 4)$ gives $3\times 4$. Review *Linear equations and matrices*.'
+```
+
+```mcf-question
+id: average-rms
+'type': 'numeric'
+prompt: 'Four measured currents are 1, 3, 5 and 7 A. What is their root-mean-square value, $\sqrt{\frac1n\sum x_i^2}$? Give 3 significant figures.'
+answer: 4.58
+unit: A
+'tolerance':
+  relative: 0.005
+hint: 'Square, average, then take the root.'
+explanation: '$\frac{1+9+25+49}{4} = 21$ and $\sqrt{21} = 4.58$ A. Note that the plain mean is 4 A. Review *Sums and averages*.'
+```
+
+```mcf-question
+id: unit-convert
+'type': 'numeric'
+prompt: Convert 90 km/h to m/s.
+answer: 25
+unit: m/s
+'tolerance':
+  absolute: 0.001
+hint: Multiply by 1000 m/km and divide by 3600 s/h.
+explanation: '$90\cdot\frac{1000}{3600} = 25$ m/s. Review *Units*.'
+```
+
+```mcf-question
+id: logic
+'type': multiple_choice
+prompt: '`p` is true and `q` is false. Which expression is true?'
+'options':
+- id: a
+  'text': '`(p and q) or q`'
+  'feedback': '`p and q` is false, and `q` is false.'
+- id: b
+  'text': '`(p or q) and (not q)`'
+  'feedback': 'Correct: true and true.'
+- id: c
+  'text': '`(not p) or q`'
+  'feedback': Both parts are false.
+- id: d
+  'text': '`not (p or q)`'
+  'feedback': '`p or q` is true, so its negation is false.'
+answer: b
+hint: Work from the innermost brackets outward.
+explanation: '`p or q` is true and `not q` is true, so the first expression is true and the other three are false. Review *Logic*.'
+```
+
+:::mcf-end

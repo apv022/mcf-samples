@@ -1,0 +1,220 @@
+---
+id: numerical-rules
+title: "Approximate integration: midpoint, trapezoidal and Simpson's rules"
+description: "Get accurate numbers when there is no antiderivative, or only a table of data."
+estimated_duration: PT50M
+learning_outcomes:
+  - id: numerical-apply
+    statement: "Apply the midpoint, trapezoidal and Simpson's rules to formulas and data, and predict the direction of the error."
+completion:
+  all:
+    - activity: numrules-notes
+      requirement: viewed
+    - activity: numrules-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: numrules-notes
+title: "Better shapes on each strip"
+:::
+
+## When the Fundamental Theorem can't help
+
+Two common situations leave you without an antiderivative: the integrand has none in elementary form ($\sqrt{1+x^3}$, $e^{-x^2}$), or you don't have a formula at all, just measurements. Riemann sums work, but we saw that $L_n$ and $R_n$ improve slowly. With the same function values you can do much better by choosing better shapes.
+
+Throughout, $\Delta x=\frac{b-a}n$, $x_i=a+i\Delta x$ and $y_i=f(x_i)$.
+
+## Three rules
+
+**Midpoint.** Rectangles with the height taken in the middle:
+$$M_n=\Delta x\,\bigl[f(\bar x_1)+f(\bar x_2)+\dots+f(\bar x_n)\bigr].$$
+
+**Trapezoidal.** Join neighbouring points by straight lines. One trapezoid has area $\frac{y_{i-1}+y_i}2\Delta x$. Each interior height is shared by two trapezoids, so
+$$T_n=\frac{\Delta x}2\,\bigl[y_0+2y_1+2y_2+\dots+2y_{n-1}+y_n\bigr].$$
+$T_n$ is also the average of $L_n$ and $R_n$.
+
+**Simpson's.** Over each *pair* of strips, fit a parabola through three points. The area under a parabola through $(-h,y_0),(0,y_1),(h,y_2)$ is $\frac h3(y_0+4y_1+y_2)$. (Check it with $y=1$, $y=x$ and $y=x^2$: you get $2h$, $0$, $\frac{2h^3}3$, all correct.) Adding the pairs gives
+$$S_n=\frac{\Delta x}3\,\bigl[y_0+4y_1+2y_2+4y_3+\dots+2y_{n-2}+4y_{n-1}+y_n\bigr],\qquad n\text{ even}.$$
+
+The pattern is $1,4,2,4,2,\dots,4,1$. It must start and end with $1$ and have a $4$ beside each end.
+
+## Which way is the error?
+
+![A concave-down arch over one strip. The chord of the trapezoid lies below the curve. The top of the midpoint rectangle, tilted to follow the tangent line at the middle, lies above the curve.](asset:trap-mid)
+
+- If $f$ is concave **up**, chords lie above the curve: $M_n<\int f<T_n$.
+- If $f$ is concave **down**, chords lie below: $T_n<\int f<M_n$.
+
+(The midpoint rectangle has the same area as the trapezoid under the tangent line at the middle. That is why it errs on the other side.)
+
+The midpoint error is typically about half the trapezoidal error with the opposite sign. So the weighted average $\frac{2M_n+T_n}3$ cancels most of the error, and this average is exactly Simpson's rule: $S_{2n}=\frac{2M_n+T_n}3$.
+
+## Worked example 1: a formula
+
+**Problem.** Estimate $\displaystyle\int_0^2\sqrt{1+x^3}\,dx$ with $n=4$ using all three rules.
+
+**Solve.** $\Delta x=0.5$.
+
+| $x$ | 0 | 0.5 | 1 | 1.5 | 2 |
+|---|---|---|---|---|---|
+| $f(x)$ | 1 | 1.06066 | 1.41421 | 2.09165 | 3 |
+
+$$T_4=\frac{0.5}2\left[1+2(1.06066+1.41421+2.09165)+3\right]=3.28326$$
+$$S_4=\frac{0.5}3\left[1+4(1.06066)+2(1.41421)+4(2.09165)+3\right]=3.23961$$
+Midpoints $0.25,\,0.75,\,1.25,\,1.75$ have heights $1.00778,\,1.19242,\,1.71847,\,2.52178$, so $M_4=0.5(6.44045)=3.22023$.
+
+**Check.** A computer gives $3.24131$. The curve is concave up on most of the interval, and indeed $M_4<3.2413<T_4$ ✓. The errors are $0.042$ (trapezoid), $0.021$ (midpoint) and $0.0017$ (Simpson). Same number of function values, twenty-five times the accuracy.
+
+## Worked example 2: data from the field
+
+**Problem.** A surveyor measures the depth of a 12 m wide river every 2 m: 0, 1.4, 2.3, 3.1, 2.8, 1.9, 0 (metres). The water moves at 0.8 m/s. Estimate the flow in m³/s.
+
+**Setup.** The cross-section area is $\int_0^{12}(\text{depth})\,dx$. Flow = area × speed, because in one second a slab of water 0.8 m long passes. There are 6 strips, which is even, so Simpson's rule applies.
+
+**Solve.** $S_6=\frac23\left[0+4(1.4)+2(2.3)+4(3.1)+2(2.8)+4(1.9)+0\right]=\frac23(35.8)=23.87\ \text{m}^2$. The flow is $0.8(23.87)\approx19.1$ m³/s.
+
+**Check.** The trapezoidal rule gives $2(1.4+2.3+3.1+2.8+1.9)=23.0$ m², close by. The rectangle 12 m × 3.1 m = 37 m² is an upper bound ✓. With data to two figures, reporting $19$ m³/s is honest.
+
+## Common mistakes
+
+- **Simpson's rule with odd $n$.** You need an even number of strips, so an odd number of data points.
+- **Counting data points as strips.** Seven depths make six strips.
+- **Wrong prefactor:** $\frac{\Delta x}2$ for trapezoids, $\frac{\Delta x}3$ for Simpson.
+- **Rounding heights to two decimals** and then reporting four. Keep more digits than you'll report.
+
+## Recap
+
+- $T_n=\frac{\Delta x}2[1,2,2,\dots,2,1]$ and $S_n=\frac{\Delta x}3[1,4,2,4,\dots,4,1]$ with $n$ even.
+- Concave up: $M<\int<T$. Concave down: $T<\int<M$.
+- $S_{2n}=\frac{2M_n+T_n}3$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: numrules-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Compute $T_4$ for $\displaystyle\int_0^1\cos(x^2)\,dx$, to 4 decimal places.'
+answer: 0.8958
+tolerance: {absolute: 0.0003}
+hint: 'The heights are $\cos$ of $0,\ 0.0625,\ 0.25,\ 0.5625,\ 1$, in radians.'
+explanation: 'Heights: $1,\ 0.998048,\ 0.968912,\ 0.845924,\ 0.540302$. $T_4=0.125\left[1+2(2.812884)+0.540302\right]=0.8958$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Compute $S_4$ for $\displaystyle\int_0^1\cos(x^2)\,dx$, to 4 decimal places.'
+answer: 0.9045
+tolerance: {absolute: 0.0002}
+hint: 'Same heights as before, with weights 1, 4, 2, 4, 1.'
+explanation: '$S_4=\frac{0.25}3\left[1+4(0.998048)+2(0.968912)+4(0.845924)+0.540302\right]=0.9045$. The true value is $0.90452$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Compute $M_4$ for $\displaystyle\int_1^3\ln x\,dx$, to 4 decimal places.'
+answer: 1.3026
+tolerance: {absolute: 0.0003}
+hint: 'The midpoints are 1.25, 1.75, 2.25 and 2.75.'
+explanation: '$0.5\left(0.223144+0.559616+0.810930+1.011601\right)=1.3026$. The exact value is $3\ln3-2=1.2958$. The logarithm is concave down, so $M_4$ is too big ✓.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'For some integral, $T_{10}=5.480$ and $M_{10}=5.504$. What value does Simpson''s rule $S_{20}$ give? Use 3 decimal places.'
+answer: 5.496
+tolerance: {absolute: 0.0006}
+hint: 'Simpson is a weighted average of the other two. Which one gets the larger weight?'
+explanation: '$S_{20}=\frac{2M_{10}+T_{10}}3=\frac{11.008+5.480}3=5.496$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'On $[a,b]$, $f$ is positive, decreasing and concave up. Order $L_n$, $R_n$, $M_n$, $T_n$ and $I=\int_a^bf\,dx$.'
+options:
+  - {id: a, text: '$L_n<T_n<I<M_n<R_n$', feedback: 'For a decreasing function the left sum is the largest.'}
+  - {id: b, text: '$R_n<M_n<I<T_n<L_n$', feedback: 'Correct.'}
+  - {id: c, text: '$R_n<T_n<I<M_n<L_n$', feedback: 'Concave up means chords lie above the curve, so $T_n>I$.'}
+  - {id: d, text: '$L_n<M_n<I<T_n<R_n$', feedback: 'The concavity part is right, but the left and right sums are swapped.'}
+answer: b
+hint: 'Use "decreasing" for $L$ and $R$, and "concave up" for $M$ and $T$.'
+explanation: 'Decreasing gives $R_n<I<L_n$. Concave up gives $M_n<I<T_n$. And $T_n$ is the average of $L_n$ and $R_n$, so it is below $L_n$. Similarly $M_n>R_n$ because every midpoint height exceeds the right-end height.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: |-
+  A car's speed is recorded every 5 s. Use Simpson's rule to estimate the distance travelled in 30 s, in metres, to the nearest metre.
+
+  | $t$ (s) | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+  |---|---|---|---|---|---|---|---|
+  | $v$ (m/s) | 0 | 8 | 14 | 18 | 21 | 23 | 24 |
+answer: 483
+unit: m
+tolerance: {absolute: 1.5}
+hint: 'Six strips, $\Delta t=5$.'
+explanation: '$\frac53\left[0+4(8)+2(14)+4(18)+2(21)+4(23)+24\right]=\frac53(290)=483.3$ m.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: numrules-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Compute $S_4$ for $\displaystyle\int_1^3e^{1/x}\,dx$, to 3 decimal places.'
+answer: 3.528
+tolerance: {absolute: 0.001}
+explanation: 'Heights at $1,1.5,2,2.5,3$: $2.71828,\ 1.94773,\ 1.64872,\ 1.49182,\ 1.39561$. $S_4=\frac{0.5}3\left[2.71828+4(1.94773)+2(1.64872)+4(1.49182)+1.39561\right]=3.528$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Compute $T_4$ for $\displaystyle\int_0^2\frac{dx}{1+x^4}$, to 4 decimal places.'
+answer: 1.0678
+tolerance: {absolute: 0.0003}
+explanation: 'Heights: $1,\ 0.941176,\ 0.5,\ 0.164948,\ 0.058824$. $T_4=0.25\left[1+2(1.606125)+0.058824\right]=1.0678$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'You have 10 equally spaced measurements of a quantity. Why can''t you apply Simpson''s rule to the whole set directly?'
+options:
+  - {id: a, text: 'Ten points make 9 strips, and Simpson''s rule needs an even number of strips.', feedback: 'Correct.'}
+  - {id: b, text: 'Simpson''s rule needs a formula for the function.', feedback: 'It needs only the heights.'}
+  - {id: c, text: 'Ten is even, and Simpson''s rule needs an odd number of strips.', feedback: 'It is the other way round: an even number of strips, so an odd number of points.'}
+  - {id: d, text: 'Simpson''s rule works only for parabolas.', feedback: 'It approximates by parabolas, and works well for any smooth function.'}
+answer: a
+explanation: 'Each parabola covers two strips. One way out is Simpson on the first 8 strips and a trapezoid on the last.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'Simpson''s rule gives the exact value of $\displaystyle\int_0^2(5x^2-3x+1)\,dx$ with $n=2$.'
+answer: true
+explanation: 'The rule integrates a parabola through three points, and here the function is that parabola. (It turns out to be exact for cubics as well.) Check: $\frac13[1+4(3)+15]=\frac{28}3$ and the exact integral is $\frac{40}3-6+2=\frac{28}3$ ✓.'
+```
+
+:::mcf-end

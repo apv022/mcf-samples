@@ -1,0 +1,375 @@
+---
+id: scripts-output
+title: Scripts and formatted output
+description: 'Scripts as repeatable calculations, and fprintf for results a reader can use.'
+estimated_duration: PT50M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+completion:
+  all:
+  - activity: scripts-output-notes
+    requirement: viewed
+  - activity: scripts-output-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: scripts-output-notes
+title: Scripts and output
+:::
+
+# Scripts and formatted output
+
+The command window forgets how you got an answer. A **script** is a text file of MATLAB statements, saved with the extension `.m`, that runs from top to bottom when you type its name or press Run. It is a calculation that you can repeat, check and hand in.
+
+## A layout that works
+
+```matlab
+% beam_deflection.m
+% Tip deflection of a cantilever with an end load.
+% Inputs: set in the first section.  Output: printed line.
+clear; clc
+
+%% Inputs (SI units)
+P = 250;          % N
+L = 1.2;          % m
+E = 69e9;         % Pa, aluminium
+I = 8.5e-8;       % m^4
+
+%% Calculation
+delta = P*L^3/(3*E*I);
+
+%% Result
+fprintf('Tip deflection: %.2f mm\n', delta*1000)
+```
+```text
+Tip deflection: 24.55 mm
+```
+
+Five things to copy from this example:
+
+- The first comment lines say what the script does. `help beam_deflection` prints them.
+- `clear` empties the workspace, so the script can't lean on a leftover variable. That fault is nasty because the script works for you today and fails for everyone tomorrow.
+- `%%` starts a **section**. In the editor you can run one section at a time.
+- All inputs are at the top with units. No unexplained number appears in the calculation.
+- The calculation is in SI units throughout; conversion to millimetres happens only when printing.
+
+A script shares the command window's workspace: it can see and overwrite your variables. Functions, a few lessons on, have their own.
+
+## `disp` and `fprintf`
+
+`disp(x)` shows a value with no control over its form. `fprintf(format, values...)` gives you control. The format is text with **conversion specifiers**, each of which is replaced by the next value.
+
+| Specifier | Meaning | Example | Prints |
+|---|---|---|---|
+| `%d` | integer | `fprintf('%d',42)` | `42` |
+| `%f` | fixed point, 6 decimals | `fprintf('%f',pi)` | `3.141593` |
+| `%.2f` | fixed point, 2 decimals | `fprintf('%.2f',pi)` | `3.14` |
+| `%8.2f` | the same, at least 8 characters wide | `fprintf('%8.2f',pi)` | `    3.14` |
+| `%.3e` | scientific | `fprintf('%.3e',12345)` | `1.234e+04` |
+| `%.4g` | 4 significant digits, short form | `fprintf('%.4g',0.00012345)` | `0.0001235` |
+| `%s` | text | `fprintf('%s','ok')` | `ok` |
+| `%%` | a percent sign | `fprintf('%d%%',80)` | `80%` |
+
+In the text, `\n` starts a new line and `\t` inserts a tab. `fprintf` does **not** add a newline by itself. If your prompt appears at the end of your output, you left out `\n`.
+
+The general form is `%[flags][width][.precision]type`. The width counts all characters, including the decimal point and sign. A `-` flag left-aligns, which suits text columns.
+
+## The rule that surprises everyone: the format is recycled
+
+If there are more values than specifiers, `fprintf` starts the format again. Values are taken from arrays in column order.
+
+```matlab
+fprintf('%d squared is %d\n', 3, 9, 4, 16)
+```
+```text
+3 squared is 9
+4 squared is 16
+```
+
+If the values run out in the middle, output stops just before the first specifier with no value:
+
+```matlab
+fprintf('(%d,%d) ', 1, 2, 3); fprintf('\n')
+```
+```text
+(1,2) (3,
+```
+
+This recycling is how you print a table without a loop. You put the columns of the table into the *rows* of a matrix, because values are read down the columns.
+
+## Worked example 1: a table with no loop
+
+*State.* Print Celsius and Fahrenheit for 0, 25, 50, 75 and 100 °C in aligned columns.
+
+*Plan.* Build row vectors `C` and `F`, stack them as a 2-row matrix `[C; F]`, and let the format recycle.
+
+*Solve.*
+
+```matlab
+C = 0:25:100;
+F = 9/5*C + 32;
+fprintf('%6s %8s\n', 'C', 'F');
+fprintf('%6d %8.1f\n', [C; F]);
+```
+```text
+     C        F
+     0     32.0
+    25     77.0
+    50    122.0
+    75    167.0
+   100    212.0
+```
+
+*Check.* Known points 0 °C = 32 °F and 100 °C = 212 °F both appear in the right rows. Had we written `[C, F]`, `fprintf` would have read 0, 25, 50, ... first and paired 0 with 25. The table would be neat and wrong.
+
+## `sprintf`, `num2str` and building a message
+
+`sprintf` uses the same formats but *returns* the text instead of printing it. Use it for plot titles and file names.
+
+```matlab
+k = 7;
+name = sprintf('run_%03d.csv', k)
+```
+```text
+name = run_007.csv
+```
+
+The flag `0` pads with zeros. `num2str(x)` is a quick alternative without format control.
+
+## Worked example 2: how many digits?
+
+*State.* A length is measured as 2.50 m and a width as 1.2 m. A script computes the area and prints it. What should the script print?
+
+*Plan.* MATLAB computes with about 16 digits, but the inputs carry 3 and 2 significant figures. The printed result should not claim more precision than the inputs support.
+
+*Solve.* `area = 2.50*1.2` is 3.0. Print two significant figures with a unit:
+
+```matlab
+area = 2.50*1.2;
+fprintf('Area = %.1f m^2\n', area)
+```
+```text
+Area = 3.0 m^2
+```
+
+*Check.* If the width could be 1.15 to 1.25 m, the area lies between 2.88 and 3.13 m², so "3.0" is honest and "3.000000" is not. Keep all digits *inside* the calculation and round only at the printing stage. Rounding intermediate results adds error for nothing.
+
+## Getting input from a person
+
+`x = input('Mass in kg: ')` waits for a typed value. It is handy in a demonstration. For analysis, set inputs at the top of the script instead: a script that asks questions can't be rerun automatically.
+
+## Common mistakes and how to spot them
+
+- **`%d` with a non-integer.** MATLAB switches to scientific notation: `fprintf('%d\n', 2.5)` prints `2.500000e+00`. (Octave prints `2.5`.) Use `%g` or `%.1f`.
+- **Missing `\n`.** Outputs run together on one line.
+- **`[C, F]` instead of `[C; F]`** when printing a table. Always check the first two rows by hand.
+- **Single quotes and escapes.** In MATLAB, `\n` works inside `fprintf` and `sprintf` with single quotes. `disp('a\nb')` prints the backslash literally.
+
+## Recap
+
+Script layout: purpose, `clear`, inputs with units, calculation, result. `fprintf('%w.pf\n', x)` prints with width `w` and precision `p`; the format recycles; matrix values are read column by column. `sprintf` returns text. Round when printing, never before.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: scripts-output-practice
+title: Practice
+evaluation: automatic
+:::
+
+````mcf-question
+id: format-width
+type: short_answer
+prompt: |-
+  What exactly does this print between the bars, writing each space as `_`? For example `_1.5`.
+
+  ```matlab
+  fprintf('|%7.2f|', 31.4159)
+  ```
+
+  Type only the seven characters between the bars, using `_` for spaces.
+answer: __31.42
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Seven characters in total, two of them after the point.'
+explanation: 'Rounded to two decimals the number is `31.42`, five characters. Width 7 adds two spaces on the left: `__31.42`.'
+````
+
+````mcf-question
+id: recycle-lines
+type: numeric
+prompt: |-
+  How many lines does this print?
+
+  ```matlab
+  fprintf('%d %d %d\n', 1:12)
+  ```
+answer: 4
+tolerance:
+  absolute: 0
+hint: Each pass through the format uses three values.
+explanation: 'Twelve values, three per pass, give $12/3=4$ passes, and each pass ends with one newline: 4 lines.'
+````
+
+```mcf-question
+id: table-order
+type: multiple_choice
+prompt: '`t` and `v` are row vectors of 5 values each. Which call prints a correct two-column table with one `t`, `v` pair per line?'
+options:
+- id: a
+  text: '`fprintf(''%5.1f %5.1f\n'', [t; v])`'
+  feedback: 'Correct: each column of the 2-by-5 matrix is one pair.'
+- id: b
+  text: '`fprintf(''%5.1f %5.1f\n'', [t, v])`'
+  feedback: 'Reads all of `t` first, so it pairs `t(1)` with `t(2)`.'
+- id: c
+  text: '`fprintf(''%5.1f %5.1f\n'', t, v)`'
+  feedback: 'All of `t` is used before `v` starts: the same wrong pairing.'
+- id: d
+  text: '`fprintf(''%5.1f\n'', [t; v])`'
+  feedback: 'One value per line, not two.'
+answer: a
+hint: 'Values are taken down the columns of a matrix, one argument at a time.'
+explanation: '`[t; v]` has columns `[t(k); v(k)]`, and reading down the columns gives t1, v1, t2, v2, ... Two specifiers per pass then print one pair per line.'
+```
+
+```mcf-question
+id: script-order
+type: ordering
+prompt: Order these parts of a well-laid-out script from top to bottom.
+items:
+- id: a
+  text: '`clear; clc`'
+- id: b
+  text: '`% flow_rate.m  Volume flow in a round pipe`'
+- id: c
+  text: '`d = 0.050;  v = 1.8;      % m, m/s`'
+- id: d
+  text: '`Q = A*v;                  % m^3/s`'
+- id: e
+  text: '`A = pi*d^2/4;`'
+- id: f
+  text: '`fprintf(''Q = %.2f L/s\n'', Q*1000)`'
+answer: [b, a, c, e, d, f]
+scoring: partial
+hint: 'Purpose, clean start, inputs, calculation, result.'
+explanation: 'The comment explains the script; `clear; clc` removes leftovers; inputs come next. `A` must exist before `Q`, and `Q` before it is printed. The output is 3.53 L/s.'
+```
+
+```mcf-question
+id: exp-format
+type: multiple_choice
+prompt: 'Which specifier prints $0.000047$ as `4.70e-05`?'
+options:
+- id: a
+  text: '`%.3e`'
+  feedback: 'Prints `4.700e-05`, one digit too many.'
+- id: b
+  text: '`%.2e`'
+  feedback: 'Correct: two digits after the point, scientific form.'
+- id: c
+  text: '`%.2f`'
+  feedback: 'Prints `0.00`: fixed point hides small numbers.'
+- id: d
+  text: '`%.2g`'
+  feedback: 'Prints `4.7e-05`: `g` counts significant digits and drops trailing zeros.'
+answer: b
+hint: 'The precision in `%e` counts digits after the decimal point.'
+explanation: '`%.2e` gives one digit before and two after the point: `4.70e-05`.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: scripts-output-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: sprintf-name
+type: short_answer
+prompt: 'What text does `sprintf(''T%02d_%.1f'', 5, 0.25*10)` return?'
+answer: T05_2.5
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`%02d` pads with a zero to two characters.'
+explanation: '`%02d` turns 5 into `05`; $0.25\cdot10=2.5$ printed with one decimal is `2.5`. The text is `T05_2.5`.'
+```
+
+```mcf-question
+id: why-clear
+type: multiple_choice
+prompt: 'A script uses `rho` but never assigns it. It runs without error on the author''s computer. Why, and what would have revealed the fault?'
+options:
+- id: a
+  text: '`rho` is a built-in constant; nothing is wrong.'
+  feedback: It is not built in.
+- id: b
+  text: '`rho` was left in the workspace from earlier work; `clear` at the top would have made the script fail at once.'
+  feedback: Correct.
+- id: c
+  text: MATLAB sets undefined variables to 0; a comment would have revealed it.
+  feedback: MATLAB raises an error for undefined variables.
+- id: d
+  text: The semicolon hid the error message.
+  feedback: 'A semicolon hides results, not errors.'
+answer: b
+hint: Scripts share the workspace with the command window.
+explanation: 'A script sees every variable that already exists. With `clear` as the first statement the author would have seen "undefined variable" immediately, instead of the marker seeing it.'
+```
+
+````mcf-question
+id: recycle-value
+type: numeric
+prompt: |-
+  What is the last number printed?
+
+  ```matlab
+  A = [1 2 3; 10 20 30];
+  fprintf('%d-%d\n', A)
+  ```
+
+  Give only the number after the last hyphen.
+answer: 30
+tolerance:
+  absolute: 0
+hint: 'Read `A` down its columns.'
+explanation: 'Column order is 1, 10, 2, 20, 3, 30, so the lines are `1-10`, `2-20`, `3-30`. The last number is 30.'
+````
+
+```mcf-question
+id: round-late
+type: multiple_choice
+prompt: 'A script computes a pump''s power in three steps. Where should rounding to three significant figures happen?'
+options:
+- id: a
+  text: 'Only in the final `fprintf`'
+  feedback: 'Correct: keep full precision until the result is displayed.'
+- id: b
+  text: 'Nowhere: print all 16 digits'
+  feedback: 'That claims a precision that the inputs don''t have.'
+- id: c
+  text: 'After every step, so that all numbers are tidy'
+  feedback: Each rounding adds an error that later steps can magnify.
+- id: d
+  text: 'On the inputs, with `round`, before computing'
+  feedback: This throws away information you measured.
+answer: a
+hint: Displayed digits and stored digits are different things.
+explanation: Rounding inside the calculation introduces avoidable error. Rounding at the output communicates how precise the result really is.
+```
+
+:::mcf-end

@@ -1,0 +1,242 @@
+---
+id: svd
+title: "The singular value decomposition"
+estimated_duration: PT60M
+learning_outcomes:
+  - {id: computesvd, statement: "Compute singular values and an SVD of a small matrix."}
+  - {id: usesvd, statement: "Use the SVD for low-rank approximation, rank and conditioning."}
+completion:
+  all:
+    - {activity: notes, requirement: viewed}
+    - {activity: check, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: notes
+title: "A factorization for every matrix"
+:::
+
+# What if the matrix isn't square?
+
+Eigenvalues need a square matrix, and even then there may be too few eigenvectors. Yet *every* matrix, of any shape, does something simple: it takes the unit circle (or sphere) to an ellipse (or a flattened one). The singular value decomposition records the axes of that ellipse. It is used in image compression, statistics, recommendation systems and numerical software.
+
+(Often covered briefly or as an optional topic. Check your outline.)
+
+![On the left, a unit circle with perpendicular unit vectors v1 and v2. On the right, its image under A, an ellipse with perpendicular semi-axes sigma1 u1 and sigma2 u2](asset:svd-circle)
+
+## Singular values
+
+Let $A$ be $m\times n$. The matrix $A^{\mathsf T}A$ is symmetric with no negative eigenvalues. Order them $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_n\ge0$ with orthonormal eigenvectors $\mathbf v_1,\dots,\mathbf v_n$. The **singular values** of $A$ are
+
+$$
+\sigma_i=\sqrt{\lambda_i}.
+$$
+
+**Meaning.** $\lVert A\mathbf v_i\rVert^2=\mathbf v_i^{\mathsf T}A^{\mathsf T}A\mathbf v_i=\lambda_i$, so $\sigma_i=\lVert A\mathbf v_i\rVert$. And $\sigma_1$ is the largest factor by which $A$ stretches any vector.
+
+**The images stay perpendicular:** $(A\mathbf v_i)\cdot(A\mathbf v_j)=\mathbf v_i^{\mathsf T}A^{\mathsf T}A\mathbf v_j=\lambda_j\,\mathbf v_i\cdot\mathbf v_j=0$ for $i\neq j$.
+
+## The decomposition
+
+Let $r$ be the number of nonzero singular values, and put $\mathbf u_i=\frac{1}{\sigma_i}A\mathbf v_i$ for $i\le r$. These are orthonormal. Extend them to an orthonormal basis of $\mathbb R^m$ if needed. Then
+
+$$
+A=U\Sigma V^{\mathsf T},
+$$
+
+where $U=[\mathbf u_1\cdots\mathbf u_m]$ is $m\times m$ orthogonal, $V=[\mathbf v_1\cdots\mathbf v_n]$ is $n\times n$ orthogonal, and $\Sigma$ is $m\times n$ with $\sigma_1,\dots,\sigma_r$ on its diagonal and zeros elsewhere.
+
+**Why.** $A\mathbf v_i=\sigma_i\mathbf u_i$ for all $i$ (both sides are $\mathbf0$ for $i>r$) says $AV=U\Sigma$. Multiply by $V^{\mathsf T}$ on the right. ∎
+
+So **every** matrix is a rotation or reflection, then a stretch along the axes, then another rotation or reflection.
+
+## Example 1
+
+**Problem.** Find an SVD of $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$.
+
+**Solve.** $A^{\mathsf T}A=\begin{bmatrix}25&20\\20&25\end{bmatrix}$ has eigenvalues $45$ and $5$ with $\mathbf v_1=\frac1{\sqrt2}(1,1)$, $\mathbf v_2=\frac1{\sqrt2}(-1,1)$. So $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$.
+
+$$
+\mathbf u_1=\frac{A\mathbf v_1}{\sigma_1}=\frac{1}{\sqrt{90}}(3,9)=\frac{1}{\sqrt{10}}(1,3),\qquad
+\mathbf u_2=\frac{A\mathbf v_2}{\sigma_2}=\frac{1}{\sqrt{10}}(-3,1).
+$$
+
+$$
+A=\frac{1}{\sqrt{10}}\begin{bmatrix}1&-3\\3&1\end{bmatrix}\begin{bmatrix}3\sqrt5&0\\0&\sqrt5\end{bmatrix}\frac1{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix}.
+$$
+
+**Check**: $\sigma_1\sigma_2=15=\lvert\det A\rvert$ ✓. The $(1,1)$ entry is $\frac{1}{\sqrt{20}}\left(1\cdot3\sqrt5\cdot1+(-3)\sqrt5(-1)\right)=\frac{6\sqrt5}{2\sqrt5}=3$ ✓. Note that the eigenvalues of $A$ are $3$ and $5$, which are different numbers from the singular values.
+
+## Example 2: a tall matrix
+
+**Problem.** Find the singular values and $\mathbf u_1,\mathbf u_2$ for $A=\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix}$.
+
+**Solve.** $A^{\mathsf T}A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: eigenvalues $3,1$, so $\sigma_1=\sqrt3$, $\sigma_2=1$, with $\mathbf v_1=\frac1{\sqrt2}(1,1)$, $\mathbf v_2=\frac{1}{\sqrt2}(-1,1)$. Then $\mathbf u_1=\frac{1}{\sqrt6}(2,1,1)$ and $\mathbf u_2=\frac1{\sqrt2}(0,1,-1)$. For the full $U$ add a unit vector orthogonal to both: $\mathbf u_3=\frac{1}{\sqrt3}(1,-1,-1)$.
+
+## Rank and the best approximation
+
+Multiplying out $U\Sigma V^{\mathsf T}$ gives a sum of rank-one pieces, in order of importance:
+
+$$
+A=\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}+\sigma_2\mathbf u_2\mathbf v_2^{\mathsf T}+\dots+\sigma_r\mathbf u_r\mathbf v_r^{\mathsf T}.
+$$
+
+- $\operatorname{rank}A=r$, the number of nonzero singular values.
+- Keeping only the first $k$ terms gives $A_k$, the **closest matrix to $A$ of rank at most $k$** (the Eckart-Young theorem, quoted). The largest stretch of the error $A-A_k$ is $\sigma_{k+1}$.
+
+**Compression.** A $1000\times800$ grey-scale image has 800,000 numbers. The rank-20 approximation stores $20(1000+800+1)=36{,}020$, about 4.5%. It looks good when the singular values drop off fast.
+
+**Principal component analysis** is the same calculation on data. Put observations in rows, subtract the mean of each column, and take the SVD: $\mathbf v_1$ is the direction in which the data varies most.
+
+## Example 3: a rank-one approximation
+
+For Example 1, $A_1=\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}=\frac{3\sqrt5}{\sqrt{20}}\begin{bmatrix}1\\3\end{bmatrix}\begin{bmatrix}1&1\end{bmatrix}=\begin{bmatrix}1.5&1.5\\4.5&4.5\end{bmatrix}$. The error is $A-A_1=\begin{bmatrix}1.5&-1.5\\-0.5&0.5\end{bmatrix}$, which is $\sigma_2\mathbf u_2\mathbf v_2^{\mathsf T}$ ✓.
+
+## Conditioning
+
+For invertible $A$, the **condition number** is $\kappa=\sigma_1/\sigma_n$. It bounds how much a relative error in $\mathbf b$ can grow in the solution of $A\mathbf x=\mathbf b$. If $\kappa\approx10^k$, expect to lose up to about $k$ digits. A tiny determinant isn't a reliable warning: $0.001I$ has determinant $10^{-3n}$ but $\kappa=1$.
+
+```python
+U, s, Vt = np.linalg.svd(np.array([[3, 0], [4, 5.]]))   # note: returns V transposed
+print(s)                     # [6.7082 2.2361]
+A1 = s[0] * np.outer(U[:, 0], Vt[0])
+```
+
+## Common mistakes
+
+- Using eigenvalues of $A$ in place of singular values. They agree only in special cases (symmetric positive semidefinite).
+- Forgetting the square root.
+- Choosing the signs of $\mathbf u_i$ independently. They must satisfy $\mathbf u_i=A\mathbf v_i/\sigma_i$.
+
+## Recap
+
+- $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$; $A\mathbf v_i=\sigma_i\mathbf u_i$; $A=U\Sigma V^{\mathsf T}$.
+- Rank = number of nonzero singular values; truncating the sum gives the best low-rank approximation.
+- $\sigma_1$ is the largest stretch, $\sigma_1/\sigma_n$ the condition number.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: practice
+title: "Practice"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the largest singular value of $\begin{bmatrix}2&1\\-2&2\end{bmatrix}$.'
+answer: 3
+tolerance: 0.005
+hint: "Eigenvalues of $A^{\\mathsf T}A$, then a square root."
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}8&-2\\-2&5\end{bmatrix}$ has eigenvalues $9$ and $4$. So $\sigma_1=3$ and $\sigma_2=2$. Check: $\sigma_1\sigma_2=6=\lvert\det A\rvert$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the largest singular value of the rank-one matrix $\begin{bmatrix}1&2\\2&4\end{bmatrix}$?'
+answer: 5
+tolerance: 0.005
+hint: "Write it as $\\mathbf a\\mathbf b^{\\mathsf T}$."
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}5&10\\10&20\end{bmatrix}$ has eigenvalues $25$ and $0$, so $\sigma_1=5$. In general $\mathbf a\mathbf b^{\mathsf T}$ has $\sigma_1=\lVert\mathbf a\rVert\lVert\mathbf b\rVert$, here $\sqrt5\cdot\sqrt5$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'For $A=\begin{bmatrix}4&0\\3&-5\end{bmatrix}$, $A^{\mathsf T}A$ has eigenvalue 40 with $\mathbf v_1=\frac{1}{\sqrt2}(1,-1)$. What is $\mathbf u_1$?'
+options:
+  - {id: a, text: '$\frac{1}{\sqrt2}(1,-1)$', feedback: 'That is $\mathbf v_1$, an input direction.'}
+  - {id: b, text: '$\frac{1}{\sqrt5}(1,2)$', feedback: 'Right.'}
+  - {id: c, text: '$\frac{1}{\sqrt5}(-1,-2)$', feedback: 'The sign must match $\mathbf v_1$: $\mathbf u_1=+A\mathbf v_1/\sigma_1$.'}
+  - {id: d, text: '$\frac{1}{\sqrt5}(2,-1)$', feedback: 'This is perpendicular to $\mathbf u_1$.'}
+answer: b
+hint: "$\\mathbf u_1$ is the direction of $A\\mathbf v_1$."
+explanation: '$A(1,-1)=(4,8)$, whose unit vector is $\frac{1}{\sqrt5}(1,2)$. Check the size: $\lVert A\mathbf v_1\rVert=\frac{\sqrt{80}}{\sqrt2}=\sqrt{40}$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A $6\times4$ matrix has singular values $9,3,1,0$. What is the rank of $A^{\mathsf T}$?'
+answer: 3
+tolerance: 0.001
+hint: "Count the nonzero ones."
+explanation: 'Three singular values are nonzero, so $\operatorname{rank}A=\operatorname{rank}A^{\mathsf T}=3$.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'How many numbers must be stored for a rank-10 approximation of a $500\times300$ matrix, written as $\sum_{i=1}^{10}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}$?'
+answer: 8010
+tolerance: 0.5
+hint: "Each term needs one $\\sigma$, one $\\mathbf u$ and one $\\mathbf v$."
+explanation: '$10(500+300+1)=8010$, instead of $150{,}000$ for the full matrix.'
+```
+
+```mcf-question
+id: p6
+type: true_false
+prompt: 'The singular values of an $n\times n$ orthogonal matrix are all 1.'
+answer: true
+hint: "What is $Q^{\\mathsf T}Q$?"
+explanation: 'True. $Q^{\mathsf T}Q=I$ has only the eigenvalue 1. The image of the unit sphere is the unit sphere.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the condition number $\sigma_1/\sigma_2$ of $\begin{bmatrix}5&5\\-1&7\end{bmatrix}$.'
+answer: 2
+tolerance: 0.01
+hint: "$A^{\\mathsf T}A$ has trace 100 and determinant 1600."
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}26&18\\18&74\end{bmatrix}$: $\lambda^2-100\lambda+1600=(\lambda-80)(\lambda-20)$. The ratio is $\sqrt{80/20}=2$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'For which matrix are the singular values equal to the eigenvalues?'
+options:
+  - {id: a, text: '$\begin{bmatrix}-2&0\\0&1\end{bmatrix}$', feedback: 'Singular values are never negative: here they are $2,1$.'}
+  - {id: b, text: '$\begin{bmatrix}1&1\\0&1\end{bmatrix}$', feedback: 'The eigenvalues are $1,1$, but $A^{\mathsf T}A=\begin{bmatrix}1&1\\1&2\end{bmatrix}$ has eigenvalues other than 1.'}
+  - {id: c, text: '$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$', feedback: 'The eigenvalues are $\pm i$ and the singular values $1,1$.'}
+  - {id: d, text: '$\begin{bmatrix}3&1\\1&3\end{bmatrix}$', feedback: 'Right.'}
+answer: d
+hint: "Symmetric with no negative eigenvalues."
+explanation: 'If $A$ is symmetric, $A^{\mathsf T}A=A^2$ has eigenvalues $\lambda^2$, so $\sigma=\lvert\lambda\rvert$. That equals $\lambda$ when $\lambda\ge0$. Here the eigenvalues are $4$ and $2$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Find the product of the singular values of $\begin{bmatrix}1&4&2\\0&-3&7\\0&0&2\end{bmatrix}$.'
+answer: 6
+tolerance: 0.005
+hint: "Take determinants in $A=U\\Sigma V^{\\mathsf T}$."
+explanation: '$\lvert\det A\rvert=\lvert\det U\rvert\cdot\det\Sigma\cdot\lvert\det V\rvert=\sigma_1\sigma_2\sigma_3$, and $\lvert1\cdot(-3)\cdot2\rvert=6$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $A$ has singular values $5$ and $2$, then $\lVert A\mathbf x\rVert\le5$ for every unit vector $\mathbf x$.'
+answer: true
+hint: "$\\lVert A\\mathbf x\\rVert^2$ is a quadratic form."
+explanation: 'True. $\lVert A\mathbf x\rVert^2=\mathbf x^{\mathsf T}(A^{\mathsf T}A)\mathbf x$ is at most the largest eigenvalue of $A^{\mathsf T}A$, which is 25.'
+```
+
+:::mcf-end

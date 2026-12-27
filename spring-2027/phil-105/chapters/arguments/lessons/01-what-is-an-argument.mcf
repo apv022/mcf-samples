@@ -1,0 +1,399 @@
+---
+id: what-is-an-argument
+title: 'What an argument is'
+description: 'Arguments as claims offered in support of a claim; finding premises and conclusions with and without indicator words.'
+estimated_duration: PT50M
+learning_outcomes:
+  - id: define-argument
+    statement: 'Define argument, premise and conclusion, and pick them out of a passage.'
+  - id: use-indicators
+    statement: 'Use indicator words as evidence of structure without being fooled by their other uses.'
+completion:
+  all:
+    - activity: what-is-an-argument-notes
+      requirement: viewed
+    - activity: what-is-an-argument-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: what-is-an-argument-notes
+title: 'Arguments, premises, conclusions'
+:::
+
+# Which of these tries to persuade you with reasons?
+
+> (a) The ferry is late. The coffee machine is broken. It's raining.
+>
+> (b) The ferry is late, so we'll miss the last bus. We should call a friend with a car.
+>
+> (c) Call a friend with a car!
+
+Each might change what you do. Only (b) offers **reasons**. In (a) three complaints sit side by side. In (c) there is an instruction and nothing behind it. In (b), "the ferry is late" is put forward to support "we'll miss the last bus", and that is put forward to support "we should call a friend with a car".
+
+## Definitions
+
+An **argument** is a set of claims in which one or more of them are offered as reasons to accept another.
+
+- A **claim** (or *statement*, or *proposition*) is something that can be true or false. "The valve is open" is a claim. "Is the valve open?" and "Open the valve!" are not.
+- A **premise** is a claim offered as a reason.
+- A **conclusion** is the claim the reasons are meant to support.
+
+Two things follow from this. First, nothing is a premise or a conclusion *by nature*. "The ferry is late" is a premise in (b), and would be the conclusion if someone argued "the ferry left forty minutes behind schedule, so the ferry is late". Second, "argument" here has nothing to do with quarrelling. People can shout for an hour without giving a single argument, and a calm paragraph in a chemistry textbook may contain three.
+
+Sentences and claims don't always match one to one. A question can carry a claim: "Do you really think a ten-year-old roof will last another thirty?" plainly means that it won't. An instruction can too: "Take an umbrella; the forecast says rain" argues that you *should* take one. When a sentence like that is doing a claim's job, rewrite it as a claim.
+
+## Finding the conclusion first
+
+Always look for the conclusion first. Until you know what is being supported, you can't tell what is doing the supporting. Ask: **what does the writer want me to believe or do by the end, and what are they giving me as grounds?**
+
+**Indicator words** help.
+
+| Conclusion often follows | Premise often follows |
+|---|---|
+| so, therefore, thus, hence | because, since, for |
+| it follows that, which shows that | given that, as shown by |
+| this means that, we can conclude | after all, the reason is that |
+
+In "**Since** the seal is cracked, the pump will leak", *since* marks the premise. In "The seal is cracked, **so** the pump will leak", *so* marks the conclusion. The argument is the same one.
+
+Order is no guide. A conclusion may come first ("The pump will leak. The seal is cracked."), last, or in the middle.
+
+### When there is no indicator
+
+Try the **"therefore" test**: put "therefore" between the claims, in each direction, and see which reading fits what the writer is up to.
+
+> You can't trust that thermometer. It read 12 degrees in boiling water.
+
+- "It read 12 degrees in boiling water; *therefore* you can't trust it." Sensible.
+- "You can't trust it; *therefore* it read 12 degrees in boiling water." Not a reason for that at all.
+
+So the first sentence is the conclusion.
+
+### When an indicator misleads
+
+Many of these words have other jobs.
+
+- **since** can mean time: "Since Monday the server has been slow." No reason is being given.
+- **for** is usually a preposition: "a gift for Mum".
+- **because** and **so** can introduce an *explanation* of something nobody doubts. The next lesson deals with that.
+- **so** can be filler: "So, what are we eating?"
+
+Treat an indicator as evidence, not proof.
+
+## Worked example 1
+
+> We ought to replace the hallway lights. They use four times the power of LEDs, and two of them already flicker.
+
+**Plan.** Find what the writer wants, then what is offered for it.
+
+**Solve.** The writer wants us to accept that *we ought to replace the hallway lights*. Two claims are offered in support: *they use four times the power of LEDs*, and *two of them already flicker*. No indicator appears, but the "therefore" test works only one way round.
+
+**Check.** Swap it: "We ought to replace the lights, therefore they use four times the power." Nonsense. The first reading stands.
+
+- Premise 1: The hallway lights use four times the power of LEDs.
+- Premise 2: Two of the hallway lights already flicker.
+- Conclusion: We ought to replace the hallway lights.
+
+Note "they" and "them" replaced by what they stand for. A premise should make sense when read on its own.
+
+## Worked example 2
+
+> Some people say the river is safe because children swim in it every summer. But children swam in it the summer it tested positive for *E. coli*. A crowd of swimmers tells you nothing about bacteria. What you need is this week's lab result.
+
+**Plan.** The passage has "because" in it, but watch *whose* reason that is.
+
+**Solve.** "The river is safe because children swim in it" is an argument the writer is **reporting in order to reject**. The writer's own point is that swimmers tell you nothing about bacteria, and so, to know whether the river is safe, you need the lab result. The support for this is that children swam there in a summer when it tested positive.
+
+- Premise: Children swam in the river the summer it tested positive for *E. coli*.
+- Conclusion on the way: A crowd of swimmers tells you nothing about bacteria.
+- Main conclusion: To know whether the river is safe, you need this week's lab result.
+
+**Check.** Does the writer conclude that the river is *unsafe*? No. Reading that in is an error. The writer says we don't know yet.
+
+A claim that is supported by one thing and supports another is called a **sub-conclusion** (or intermediate conclusion). Longer arguments are full of them.
+
+## Common mistakes
+
+- **Taking the most interesting sentence as the conclusion.** The conclusion is what is supported, however dull it is.
+- **Taking the last sentence as the conclusion.** Writers often open with it and stop at a premise.
+- **Counting the opponent's claim as a premise.** Words such as "some people say" or "it may seem that" warn you that the writer may be about to disagree.
+- **Judging too early.** "That's false, so it isn't a premise." It is still a premise, just a false one. First find the structure, then judge it.
+
+## Recap
+
+An argument is reasons offered for a claim. Find the conclusion first, use indicator words as clues, fall back on the "therefore" test, and rewrite each part as a full claim that stands on its own.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: what-is-an-argument-practice
+title: 'Finding the parts'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which of these passages contains an argument?'
+options:
+  - id: a
+    text: 'The lecture hall seats 300. It was built in 1965. The roof was repaired last spring.'
+    feedback: 'Three facts, none offered as a reason for another.'
+  - id: b
+    text: 'Would everyone please move toward the centre of the row?'
+    feedback: 'A request with no reason given.'
+  - id: c
+    text: 'The lecture hall seats 300 and 340 people registered. Some of them will have to stand.'
+    feedback: 'Right: the first sentence is offered as a reason for the second.'
+  - id: d
+    text: 'If more than 300 people register, some will have to stand.'
+    feedback: 'A conditional is a single claim. It says neither that 300 did register nor that anyone will stand.'
+answer: c
+hint: 'Which one has a claim that another claim is offered to support?'
+explanation: |-
+  In the first, "seats 300 and 340 registered" is a reason for "some of them will have to stand". The list of facts has no support running between its claims. A lone "if... then..." is one claim, not an argument, because the "if" part isn't asserted.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: |-
+  "The committee should delay the vote. Half the members have not seen the budget, and nobody can judge a plan without knowing its cost." What is the conclusion?
+options:
+  - id: a
+    text: 'The budget is too high.'
+    feedback: 'The passage never says that.'
+  - id: b
+    text: 'Nobody can judge a plan without knowing its cost.'
+    feedback: 'This is the last claim, but it is a reason. Position is no guide.'
+  - id: c
+    text: 'Half the members have not seen the budget.'
+    feedback: 'This is one of the reasons.'
+  - id: d
+    text: 'The committee should delay the vote.'
+    feedback: 'Right.'
+answer: d
+hint: 'What are the other two claims there to support?'
+explanation: |-
+  Insert "because" after the first sentence: "The committee should delay the vote, *because* half the members..." It fits. The other two claims work together as reasons.
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: 'In which sentences does the word in bold introduce a **reason** for a claim? Choose all that apply.'
+options:
+  - id: a
+    text: 'We can''t get the samples tonight, **for** the lab is locked.'
+  - id: b
+    text: 'The lab is locked, **so** we can''t get the samples tonight.'
+  - id: c
+    text: 'He bought a new lock **for** the lab.'
+  - id: d
+    text: '**Since** the lab is locked, we can''t get the samples tonight.'
+  - id: e
+    text: 'I haven''t seen her **since** the lab closed.'
+answer: [a, d]
+scoring: partial
+hint: 'Try replacing the word with "because".'
+explanation: |-
+  The first two pass the "because" test: *Because the lab is locked, we can't...* In the third, "since" is about time. In the fourth, "for" says what the lock is meant for. In the fifth, "so" is a genuine indicator, but it introduces the conclusion, not the reason.
+```
+
+```mcf-question
+id: p4
+type: matching
+prompt: |-
+  "Phones should be put away in seminars. People who can see a phone lose the thread more often, even when it isn't theirs. Some students say they need one to take notes, but a pen will do." Match each claim to its role.
+premises:
+  - id: p1
+    text: 'Phones should be put away in seminars.'
+  - id: p2
+    text: 'People who can see a phone lose the thread more often.'
+  - id: p3
+    text: 'Some students need a phone to take notes.'
+  - id: p4
+    text: 'A pen will do for taking notes.'
+responses:
+  - id: r1
+    text: 'Reply to the objection'
+  - id: r2
+    text: 'Main conclusion'
+  - id: r3
+    text: 'Reason for the main conclusion'
+  - id: r4
+    text: 'An objection the writer reports and rejects'
+answer:
+  p1: r2
+  p2: r3
+  p3: r4
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'Ask who holds each view.'
+explanation: |-
+  The writer wants phones put away, and supports it with the claim about attention. "Some students say" signals someone else's view, an objection. "A pen will do" answers it. Listing the objection among the writer's own premises would turn the argument against itself.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  "Honestly, who would trust a weather app that has been wrong every day this week?" Said in a debate about which app to use, what claim does this question make?
+options:
+  - id: a
+    text: 'The speaker wants the names of people who trust the app.'
+    feedback: 'That is the literal question, but it isn''t what the speaker is doing.'
+  - id: b
+    text: 'Nobody should trust an app that has been wrong every day this week.'
+    feedback: 'Right: the question expects the answer "no one", so it works as this claim.'
+  - id: c
+    text: 'No weather app can be trusted.'
+    feedback: 'Too broad. The question is about one app with a bad week.'
+  - id: d
+    text: 'The app will be wrong tomorrow.'
+    feedback: 'The speaker may think so, but the question is about trusting it.'
+answer: b
+hint: 'What answer does the speaker expect?'
+explanation: |-
+  This is a *rhetorical question*. The expected answer is "no one", so in standard form it becomes a claim about what it is reasonable to trust. Keep the claim no stronger than the question needs.
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put these steps for analysing a short passage in the order recommended in the lesson.'
+items:
+  - id: a
+    text: 'Judge whether the claims are true and whether they support the conclusion.'
+  - id: b
+    text: 'Decide what the writer wants you to believe or do.'
+  - id: c
+    text: 'Find the claims offered as grounds for that.'
+  - id: d
+    text: 'Rewrite each claim so that it makes sense on its own.'
+  - id: e
+    text: 'Test the reading by putting "therefore" between grounds and conclusion.'
+answer: [b, c, e, d, a]
+scoring: partial
+hint: 'Structure first, judgement last.'
+explanation: |-
+  The conclusion comes first because "premise" means "offered in support of *that*". The "therefore" test checks the reading, rewriting fixes pronouns and questions, and only then is there something definite to judge.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: what-is-an-argument-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: '"Because the tide was out, the boat sat on the mud. Everyone could see it from the pier." Which description is best?'
+options:
+  - id: a
+    text: 'It explains something everyone can see and gives no argument for it.'
+    feedback: 'Right: nobody needs convincing that the boat is on the mud.'
+  - id: b
+    text: 'It is an argument whose conclusion is that everyone could see the boat.'
+    feedback: 'The first sentence isn''t offered to prove that people could see it.'
+  - id: c
+    text: 'It is an argument whose conclusion is that the tide was out.'
+    feedback: '"Because" is attached to the tide, and nothing is offered to show that the tide was out.'
+  - id: d
+    text: 'It is an argument, since it contains the word "because".'
+    feedback: 'Indicator words are clues, not proof.'
+answer: a
+hint: 'Is anyone in doubt about where the boat is?'
+explanation: |-
+  "The boat sat on the mud" is already plain to everyone on the pier. The tide is given as the *cause*, not as evidence. "Because" introduces explanations as well as premises, which is the topic of the next lesson.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: |-
+  "It is often said that violent films make people violent. Yet the countries that watch the most of them have very different crime rates. So films can't be the main cause." What is the writer's conclusion?
+options:
+  - id: a
+    text: 'Countries that watch the most violent films have different crime rates.'
+    feedback: 'That is the evidence.'
+  - id: b
+    text: 'Violent films have no effect on anyone.'
+    feedback: 'Stronger than the writer''s claim, which is only about the *main* cause.'
+  - id: c
+    text: 'Violent films make people violent.'
+    feedback: 'That is the view being rejected.'
+  - id: d
+    text: 'Violent films are not the main cause of violence.'
+    feedback: 'Right: marked by "so".'
+answer: d
+hint: 'Watch "it is often said" and "so".'
+explanation: |-
+  "It is often said" reports a view. "Yet" turns against it. "So" marks the conclusion: films can't be the *main* cause. Turning that into "no effect at all" would overstate it and make it easier to attack unfairly.
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: |-
+  "My landlord must be home. His car is in the driveway, the lights are on, and he never leaves the lights on when he goes out." Choose every claim that is a **premise**.
+options:
+  - id: a
+    text: 'His car is in the driveway.'
+  - id: b
+    text: 'The lights are on.'
+  - id: c
+    text: 'He never leaves the lights on when he goes out.'
+  - id: d
+    text: 'My landlord is home.'
+answer: [a, b, c]
+scoring: partial
+hint: 'One claim is being supported by the others.'
+explanation: |-
+  "My landlord is home" is the conclusion ("must be" often signals an inference). The other three are offered as reasons. The second and third work together: lights on, and never on when he is out.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: the same claim can be the conclusion of one argument and a premise of another.'
+answer: true
+hint: 'Think about a sub-conclusion.'
+explanation: |-
+  True. "Premise" and "conclusion" name roles, not kinds of claim. In a chain of reasoning, the middle claim is the conclusion of one step and a premise of the next.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"Take the stairs. The lift has been stopping between floors all week." How should the first sentence be written as a claim in this argument?'
+options:
+  - id: a
+    text: 'You should take the stairs.'
+    feedback: 'Right: an instruction doing the work of a "should" claim.'
+  - id: b
+    text: 'The stairs are faster.'
+    feedback: 'The speaker gives no view about speed.'
+  - id: c
+    text: 'It can''t be written as a claim, so there is no argument here.'
+    feedback: 'A reason is plainly being offered for doing something.'
+  - id: d
+    text: 'You will take the stairs.'
+    feedback: 'The speaker is advising, not predicting.'
+answer: a
+hint: 'What does the speaker want you to accept?'
+explanation: |-
+  The second sentence is a reason to do what the first one says. An instruction is not itself true or false, so restate it as "You should take the stairs". Then a premise and a conclusion are both there.
+```
+
+:::mcf-end

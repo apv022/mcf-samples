@@ -1,0 +1,76 @@
+---
+id: about-this-course
+title: 'What this course covers and how to use it'
+description: 'The official course description, what we inferred beyond it, the order of topics, and conventions used throughout.'
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: about-this-course-notes
+title: 'Scope, sources and conventions'
+:::
+
+# What this course covers and how to use it
+
+PHYS 121 is about two things that turn out to be one thing. The first is light: how it bends, focuses, and interferes with itself. The second is electricity and magnetism: how charges push on each other, how currents flow in circuits, and how a changing magnetic field drives a current. The link comes at the very end, when the laws of electricity and magnetism predict a wave whose speed is exactly the measured speed of light.
+
+This package is independent study material. It was not produced, reviewed or endorsed by Simon Fraser University.
+
+## What this course covers and how we know
+
+**Confirmed by the SFU calendar (Spring 2027) and the SFU Physics course descriptions**
+
+- The course is a general calculus-based introduction to electricity, magnetism and optics, 3 units, and its topics include electricity, magnetism, simple circuits, optics and topics from applied physics.
+- Prerequisite: PHYS 120, 125 or 140 with at least C-, or PHYS 101 with at least B.
+- Corequisite: MATH 152 or MATH 155. PHYS 133, a laboratory course, is recommended alongside. It is a separate course.
+- PHYS 141 covers the same subject matter as PHYS 121 in a combined lecture and lab format.
+
+**Inferred from typical courses of this kind, not confirmed for your section**
+
+- The exact topic list inside each part. The public calendar text doesn't list Gauss's law, RC circuits, Biot-Savart and so on by name. We include them because they are standard in calculus-based first-year courses and in the published outlines of BC colleges for equivalent courses.
+- Wave optics (interference, gratings, thin films, diffraction). Lecture notes for an older SFU offering include travelling waves, which suggests it, but your section may treat it briefly.
+- AC circuits, RLC oscillations and the Hall effect. These are the topics most often shortened or dropped.
+- The order of topics. We put optics first, following the course title. Some instructors teach it last. Nothing in the electricity chapters depends on the optics chapters, so you can reorder them.
+
+Your section's outline decides what is examined, when, and with what weight. When it conflicts with this package, follow the outline. The last chapter lists the sources with links.
+
+## How each chapter works
+
+Every lesson has notes with worked examples, a practice set, and a short check. In practice, commit to an answer on paper before opening the hint. Each explanation is a full solution, so compare your *method* with it, not only the number.
+
+A chapter ends with a mixed review. The questions there are not labelled by lesson, because on an exam nobody tells you which section a problem came from. Four longer tests near the end work the same way: two at midterm level, two covering everything.
+
+There are three larger pieces of work you can do alone at home: a lens lab, an RC circuit lab, and a design memo on solar sails. Each comes with data, so no equipment is required, and a rubric you can mark yourself against.
+
+## Conventions used throughout
+
+| Item | Convention |
+|---|---|
+| Units | SI unless stated; angles in degrees unless stated |
+| Coulomb constant | $k = 8.99\times10^{9}\ \mathrm{N\,m^2/C^2}$ |
+| Elementary charge | $e = 1.60\times10^{-19}\ \mathrm{C}$ |
+| Permittivity of vacuum | $\varepsilon_0 = 8.85\times10^{-12}\ \mathrm{C^2/(N\,m^2)}$ |
+| Permeability of vacuum | $\mu_0 = 4\pi\times10^{-7}\ \mathrm{T\,m/A}$ |
+| Speed of light | $c = 3.00\times10^{8}\ \mathrm{m/s}$ |
+| Electron mass, proton mass | $9.11\times10^{-31}\ \mathrm{kg}$, $1.67\times10^{-27}\ \mathrm{kg}$ |
+| Free-fall acceleration | $g = 9.81\ \mathrm{m/s^2}$ |
+| Refractive index of air | 1.00 |
+
+Numeric answers are marked with a tolerance of about 2%. Keep at least four digits in intermediate steps and round only at the end. If you round to two digits halfway, you can miss a correct answer.
+
+Vectors are written with an arrow, $\vec E$, and their magnitudes without, $E$. Unit vectors are $\hat\imath, \hat\jmath, \hat k$ along $x$, $y$, $z$. "Into the page" is drawn as a cross and "out of the page" as a dot.
+
+## A solving routine that fits this subject
+
+1. **Draw.** A ray diagram, field sketch, or circuit with currents labelled. In this course the drawing decides the signs.
+2. **Choose the principle** and say why it applies. "Gauss's law, because the charge is spherically symmetric" is a reason. "Gauss's law, because there's a sphere" is not.
+3. **Solve with symbols first.** A formula can be checked in limiting cases; a number can't.
+4. **Put in numbers with units.**
+5. **Check.** Units, size, sign, and a limit you already know.
+
+## Where to go next
+
+Take the diagnostic in the next lesson before reading its refresher. It takes about 25 minutes and tells you which parts of the refresher you need.
+
+:::mcf-end

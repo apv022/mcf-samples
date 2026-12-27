@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 356" width="460" height="356" role="img" font-family="Helvetica, Arial, sans-serif" fill="#1a1a1a">
+<title>An X on a line</title>
+<rect width="460" height="356" fill="#ffffff"/>
+<circle cx="175" cy="140" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="285" cy="140" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<circle cx="230" cy="232" r="88" fill="none" stroke="#1a1a1a" stroke-width="2.4"/>
+<path d="M221 135L239 153M221 153L239 135" stroke="#a62b1f" stroke-width="4" stroke-linecap="round"/>
+<text x="70" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Robots</text>
+<text x="392" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Noisy</text>
+<text x="230" y="344" font-size="18" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Drones</text>
+</svg>

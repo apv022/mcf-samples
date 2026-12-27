@@ -1,0 +1,86 @@
+{
+ "map-linked": [
+  "Linked premises",
+  "Two premise boxes joined by one bar with a single arrow down to the conclusion."
+ ],
+ "map-convergent": [
+  "Independent premises",
+  "Two premise boxes, each with its own separate arrow to the conclusion."
+ ],
+ "map-serial": [
+  "Chain of reasoning",
+  "A premise supports a sub-conclusion, which in turn supports the main conclusion."
+ ],
+ "map-full": [
+  "A map with every feature",
+  "Linked premises 1 and 2 support 3; 3 and 4 independently support conclusion 5; an objection points at 5 with a dashed arrow."
+ ],
+ "map-library": [
+  "Map of the library argument",
+  "Premises 1 and 2 linked to 3; 3 linked with an unstated premise U to 4; 4 supports conclusion 5."
+ ],
+ "grid-soundness": [
+  "Validity and truth together give soundness",
+  "A two by two grid. Only the valid argument with all true premises is sound."
+ ],
+ "circles-conditional": [
+  "Sufficient inside necessary",
+  "A small circle, squares, lies wholly inside a larger circle, four-sided figures."
+ ],
+ "venn-aeio": [
+  "The four categorical forms",
+  "A shades S outside P; E shades the overlap; I puts an X in the overlap; O puts an X in S outside P."
+ ],
+ "venn-regions": [
+  "Eight regions of three circles",
+  "Three overlapping circles S, P and M with regions numbered 1 to 8, region 8 outside all circles."
+ ],
+ "venn-barbara": [
+  "A valid form on the diagram",
+  "Capacitors outside lab parts and lab parts outside tested are shaded, so all unshaded capacitors lie inside tested."
+ ],
+ "venn-undistributed": [
+  "An invalid form on the diagram",
+  "Only parts outside commuters are shaded; the region of cyclists who are commuters but not tired stays open."
+ ],
+ "venn-some": [
+  "A valid particular syllogism",
+  "Drones outside noisy are shaded and an X sits where robots, noisy and drones all overlap."
+ ],
+ "venn-straddle": [
+  "An X on a line",
+  "An X sits on the edge between two regions because the premises do not say which side it belongs to."
+ ],
+ "skew-mean-median": [
+  "A long tail pulls the mean",
+  "A histogram with a long right tail; the dashed mean line lies to the right of the solid median line."
+ ],
+ "truncated-axis": [
+  "Same data, two axes",
+  "Scores of 50 and 53 look nearly equal on an axis from 0 and very different on an axis from 48."
+ ],
+ "regression-mean": [
+  "Regression to the mean",
+  "Scatter of two quiz scores. Points picked for a very high first score mostly lie below the line of equal scores."
+ ],
+ "cause-patterns": [
+  "Four ways to get a real correlation",
+  "Four small diagrams: A causes B; B causes A; a third factor C causes both; A and B both affect whether a case is selected."
+ ],
+ "experiment-flow": [
+  "A randomized, blinded experiment",
+  "Volunteers are randomly assigned to treatment or control, outcomes are measured by a blinded rater, then the groups are compared."
+ ],
+ "tree-frequency": [
+  "Natural frequency tree",
+  "1000 parts split into 20 cracked and 980 fine; 18 cracked and 49 fine parts set off the alarm."
+ ],
+ "bayes-square": [
+  "Bayes as areas",
+  "A unit square split 20 percent spam and 80 percent not spam, with flagged areas 0.16 and 0.08."
+ ],
+ "decision-tree": [
+  "A decision tree",
+  "A choice between highway and side roads, each followed by a chance of clear road or jam and a travel time."
+ ]
+}

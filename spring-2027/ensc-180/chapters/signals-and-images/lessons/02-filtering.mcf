@@ -1,0 +1,298 @@
+---
+id: filtering
+title: Digital filters and convolution
+description: 'Moving average, difference equations, conv and filter, impulse response, delay and the trade-off.'
+estimated_duration: PT65M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+completion:
+  all:
+  - activity: filtering-notes
+    requirement: viewed
+  - activity: filtering-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: filtering-notes
+title: Cleaning a signal
+:::
+
+# Digital filters and convolution
+
+An accelerometer signal is buried in noise. If you average each sample with its neighbours, the random ups and downs partly cancel, while the slow signal survives. That simple idea, made precise, is the basis of digital filtering.
+
+## The moving average
+
+The causal moving average of length $M$ uses the present sample and the $M-1$ before it:
+$$y[n]=\frac1M\left(x[n]+x[n-1]+\dots+x[n-M+1]\right).$$
+"Causal" means that it needs no future samples, so it can run live.
+
+**What it does to noise.** If the noise is independent from sample to sample with the standard deviation $\sigma$, the average has $\frac{\sigma}{\sqrt M}$: the standard error from the statistics lesson.
+
+**What it costs.** The output lags behind by $\frac{M-1}2$ samples, and fast features are smeared out over $M$ samples. A longer average gives less noise and more blur. There is no free choice, only a compromise.
+
+![A noisy step signal and its moving averages of length 5 and 25. The longer average is smoother, but it rises later and more slowly.](asset:fig-moving-average)
+
+## The general form: a difference equation
+
+A **finite impulse response (FIR)** filter is a weighted sum of recent inputs:
+$$y[n]=b_0x[n]+b_1x[n-1]+\dots+b_{M-1}x[n-M+1]=\sum_kb_k\,x[n-k].$$
+This is a convolution, the same formula as in polynomial multiplication. In MATLAB:
+
+```matlab
+x = [0 0 6 6 6 0 0];
+b = [1 1 1]/3;
+y1 = filter(b, 1, x)
+y2 = conv(x, b)
+```
+```text
+y1 = 0 0 2 4 6 4 2
+y2 = 0 0 2 4 6 4 2 0 0
+```
+
+`filter(b,1,x)` returns as many samples as `x` and assumes zeros before the start. `conv` returns all $N+M-1$ samples, including the tail that runs out at the end. `conv(x,b,'same')` returns the central part, which removes the delay of a symmetric filter, but this needs future samples.
+
+**Impulse response.** Feed in a single 1 followed by zeros, and the output lists the coefficients: `filter(b,1,[1 0 0 0])` returns $b_0,b_1,b_2,0$. If you know the response to an impulse, you know the response to everything.
+
+**Two quick tests of a filter.** For a constant input the output settles at $x\cdot\sum b_k$; the sum of the coefficients is the **DC gain**. A smoothing filter should have a sum of 1. A filter that detects changes, such as $b=[1\ {-1}]$, has a sum of 0.
+
+## Feedback: a filter with memory
+
+If the output also depends on earlier *outputs*, one multiplication can do the work of a long average:
+$$y[n]=\alpha\,x[n]+(1-\alpha)\,y[n-1],\qquad 0<\alpha\le1 .$$
+This is **exponential smoothing**, an **infinite impulse response (IIR)** filter. In MATLAB: `filter(alpha, [1 -(1-alpha)], x)`. The second argument holds the coefficients $a$ of
+$$a_0y[n]+a_1y[n-1]+\dots=b_0x[n]+b_1x[n-1]+\dots$$
+Note the sign: moving $(1-\alpha)y[n-1]$ to the left makes it negative. If the magnitude of $1-\alpha$ exceeded 1, the output would grow without limit; feedback can be unstable, FIR filters can't.
+
+It is also Euler's method in disguise. For $\tau\dot y=x-y$ with the time step $T_s$: $\alpha=\frac{T_s}\tau$.
+
+## Worked example 1: filter by hand
+
+*State.* Apply $y[n]=0.5x[n]+0.3x[n-1]+0.2x[n-2]$ to $x=[4,2,0,10]$ with zeros before the start.
+
+*Plan.* One line per output sample.
+
+*Solve.* $y[0]=2$; $y[1]=1+1.2=2.2$; $y[2]=0+0.6+0.8=1.4$; $y[3]=5+0+0.4=5.4$.
+
+```matlab
+y = filter([0.5 0.3 0.2], 1, [4 2 0 10])
+```
+```text
+y = 2.0000 2.2000 1.4000 5.4000
+```
+
+*Check.* The DC gain is $0.5+0.3+0.2=1$. The outputs lie within the range of the inputs, as they must for positive weights with the sum 1.
+
+## Worked example 2: how long an average?
+
+*State.* A temperature signal changes slowly (features last at least 2 s) and is sampled at 50 Hz with noise of standard deviation 0.8 °C. You want at most 0.1 °C of noise. Is a moving average suitable?
+
+*Plan.* $\frac{0.8}{\sqrt M}\le0.1$ gives $M$. Then compare the window length and the delay with the 2 s.
+
+*Solve.* $\sqrt M\ge8$, so $M=64$. The window lasts $\frac{64}{50}=1.28$ s, and the delay is $\frac{63}{2\cdot50}=0.63$ s.
+
+```matlab
+rng(3);
+Fs = 50;  t = (0:9999)/Fs;
+x = 20 + 0.8*randn(size(t));
+y = filter(ones(1,64)/64, 1, x);
+fprintf('std before %.2f, after %.3f\n', std(x), std(y(64:end)))
+```
+```text
+std before 0.80, after 0.097
+```
+
+*Check.* The window is shorter than the features (2 s), but not by much, so peaks will be flattened a little. If the delay of 0.63 s matters, for example in a control loop, you must accept more noise. The first 63 outputs are wrong, because the filter is still filling up. Exclude them, as the code does.
+
+## The median filter
+
+For isolated spikes ("impulse noise"), replace each sample by the *median* of its neighbourhood. A single wild value then has no influence at all, whereas an average smears it over $M$ samples. The median filter isn't a weighted sum, so `filter` can't do it. A loop or `movmedian(x,5)` can.
+
+## Common mistakes and how to spot them
+
+- **Forgetting to divide by $M$.** The output is $M$ times too large. Check the DC gain.
+- **Using the start-up part.** The first $M-1$ values contain assumed zeros.
+- **Comparing `conv` output with `x`** without allowing for length and delay.
+- **Wrong sign of the feedback coefficient** in `filter`. Test with a constant input: it must settle at the right value.
+
+## Recap
+
+$y[n]=\sum_kb_kx[n-k]$, which is `filter(b,1,x)`. Length of `conv`: $N+M-1$. Sum of $b$ = DC gain. Moving average: noise $\sigma/\sqrt M$, delay $\frac{M-1}2$ samples. Exponential smoothing: $y=\alpha x+(1-\alpha)y_{old}$. Spikes: median.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: filtering-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: fi-hand
+type: numeric
+prompt: 'Input $x=[3,6,0,9]$, filter $b=[\frac13,\frac13,\frac13]$, zeros before the start. What is $y[3]$ (the fourth output)?'
+answer: 5
+tolerance:
+  absolute: 0.001
+hint: '$x[3]$, $x[2]$, $x[1]$.'
+explanation: '$\frac{9+0+6}{3}=5$.'
+```
+
+````mcf-question
+id: fi-conv-value
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  y = conv([1 2 0 1], [2 -1]);
+  disp(y(3))
+  ```
+answer: -2
+tolerance:
+  absolute: 0
+hint: '$y[2]=2x[2]-x[1]$ (counting from 0).'
+explanation: '$2\cdot0-1\cdot2=-2$. The whole result is `[2 3 -2 2 -1]`.'
+````
+
+```mcf-question
+id: fi-length
+type: numeric
+prompt: 'A signal of 1000 samples is convolved with a filter of 31 coefficients. How many samples does `conv` return?'
+answer: 1030
+tolerance:
+  absolute: 0
+hint: '$N+M-1$.'
+explanation: '$1000+31-1=1030$. `filter` would return 1000.'
+```
+
+```mcf-question
+id: fi-noise
+type: numeric
+prompt: A moving average over 25 samples is applied to independent noise with a standard deviation of 40 mV. What is the standard deviation of the output?
+answer: 8
+unit: mV
+tolerance:
+  absolute: 0.05
+hint: 'Divide by $\sqrt M$.'
+explanation: '$\frac{40}{\sqrt{25}}=8$ mV.'
+```
+
+```mcf-question
+id: fi-diffeq
+type: multiple_choice
+prompt: 'Which call implements $y[n]=0.2x[n]+0.8y[n-1]$?'
+options:
+- id: a
+  text: '`filter(0.2, [1 -0.8], x)`'
+  feedback: 'Correct: $y[n]-0.8y[n-1]=0.2x[n]$.'
+- id: b
+  text: '`filter([0.2 0.8], 1, x)`'
+  feedback: 'This uses the old *input*, not the old output.'
+- id: c
+  text: '`filter([1 -0.8], 0.2, x)`'
+  feedback: 'The roles of $a$ and $b$ are swapped.'
+- id: d
+  text: '`filter(0.2, [1 0.8], x)`'
+  feedback: 'This is $y[n]=0.2x[n]-0.8y[n-1]$.'
+answer: a
+hint: 'Bring all $y$ terms to the left side.'
+explanation: 'The coefficient vector $a$ belongs to $y[n]-0.8y[n-1]$. Test with a constant input of 1: it settles at $\frac{0.2}{1-0.8}=1$.'
+```
+
+```mcf-question
+id: fi-delay
+type: numeric
+prompt: A symmetric moving average of 41 samples runs at 2000 Hz. How long is its delay in milliseconds?
+answer: 10
+unit: ms
+tolerance:
+  absolute: 0.01
+hint: '$\frac{M-1}2$ samples.'
+explanation: '20 samples at 0.5 ms are 10 ms.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: filtering-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: fi-iir
+type: numeric
+prompt: '$y[n]=0.5x[n]+0.5y[n-1]$ with $y[-1]=0$ and $x[n]=8$ for all $n\ge0$. What is $y[2]$?'
+answer: 7
+tolerance:
+  absolute: 0.001
+hint: 'Step through: $y[0]=4$.'
+explanation: '$4$, then $4+2=6$, then $4+3=7$. The final value is 8, and the distance to it halves at each step.'
+```
+
+```mcf-question
+id: fi-spike
+type: multiple_choice
+prompt: A distance sensor occasionally returns a single wild value between good readings. Which filter removes it best with little blur?
+options:
+- id: a
+  text: A moving average over 5 samples
+  feedback: Spreads one fifth of the spike over five samples.
+- id: b
+  text: A median over 3 or 5 samples
+  feedback: 'Correct: one wild value never becomes the median.'
+- id: c
+  text: 'Exponential smoothing with $\alpha=1$'
+  feedback: '$\alpha=1$ means no filtering.'
+- id: d
+  text: 'The difference filter $[1\ {-1}]$'
+  feedback: This emphasizes the spike.
+answer: b
+hint: 'What is the median of 20, 21, 950, 20, 22?'
+explanation: 'The median of these is 21, and the average is 206.6. The median ignores the size of outliers.'
+```
+
+```mcf-question
+id: fi-dc
+type: numeric
+prompt: 'A filter has $b=[0.4,\ 0.5,\ 0.4,\ -0.1]$. What is the steady output for a constant input of 5?'
+answer: 6
+tolerance:
+  absolute: 0.001
+hint: Multiply by the sum of the coefficients.
+explanation: 'The DC gain is 1.2, so the output is 6. As a smoothing filter it should be divided by 1.2.'
+```
+
+```mcf-question
+id: fi-order
+type: ordering
+prompt: 'Order the lines that smooth a recording with a 21-point average and report the noise reduction in the settled part, where the true signal is constant.'
+items:
+- id: a
+  text: '`M = 21;`'
+- id: b
+  text: '`b = ones(1,M)/M;`'
+- id: c
+  text: '`ratio = std(x(good))/std(y(good));`'
+- id: d
+  text: '`fprintf(''noise reduced %.1f times\n'', ratio)`'
+- id: e
+  text: '`good = M:numel(x);`'
+- id: f
+  text: '`y = filter(b, 1, x);`'
+answer: [a, b, f, e, c, d]
+scoring: partial
+hint: 'The coefficients need `M`, and the statistics need the filtered signal without its start-up part.'
+explanation: 'The expected ratio is $\sqrt{21}=4.6$. Including the first 20 outputs would make the result look much worse.'
+```
+
+:::mcf-end

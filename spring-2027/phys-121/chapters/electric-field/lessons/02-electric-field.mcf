@@ -1,0 +1,300 @@
+---
+id: electric-field-of-point-charges
+title: 'The electric field of point charges'
+description: 'The field concept, fields of one and several point charges, field lines, and the dipole far away.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: field-superposition
+    statement: 'Calculate the electric field of several point charges by components.'
+  - id: field-lines
+    statement: 'Read and draw field-line pictures, including where the field is zero.'
+completion:
+  all:
+    - activity: electric-field-of-point-charges-notes
+      requirement: viewed
+    - activity: electric-field-of-point-charges-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: electric-field-of-point-charges-notes
+title: 'The field idea'
+:::
+
+# The electric field
+
+How does one charge know another is there? Coulomb's law describes a force across empty space with no hint of a mechanism. The modern answer has two steps. A charge changes the space around it by setting up an **electric field**. A second charge feels the field *at its own location*. This isn't just a way of speaking: when the first charge moves, the news travels outward through the field at the speed of light, and fields can carry energy with no charges near them. That's what light is.
+
+## Definition
+
+Put a small positive test charge $q_0$ at a point, measure the force, and divide:
+
+$$
+\vec E=\frac{\vec F}{q_0}\quad(\text{N/C}).
+$$
+
+The field belongs to the point in space, not to the test charge. Once you know $\vec E$, the force on *any* charge $q$ put there is $\vec F=q\vec E$: along $\vec E$ if $q>0$, opposite to it if $q<0$.
+
+For a single point charge $q$, Coulomb's law gives
+
+$$
+E=\frac{k\lvert q\rvert}{r^2},
+$$
+
+pointing away from a positive charge and toward a negative one. For several charges, add the fields as vectors. In component form, for a charge at $(x_i,y_i)$ and a point at $(x,y)$, with $r^2=(x-x_i)^2+(y-y_i)^2$,
+
+$$
+E_x=\sum_i\frac{kq_i(x-x_i)}{r_i^3},\qquad E_y=\sum_i\frac{kq_i(y-y_i)}{r_i^3}.
+$$
+
+Here the signs of the charges *do* go in, and the directions take care of themselves. The third power isn't a mistake: one factor $1/r$ turns $(x-x_i)$ into a cosine.
+
+## Field lines
+
+![Field lines point straight outward from a positive charge and straight inward to a negative charge.](asset:field-lines-point)
+
+Field lines are a map: the field is tangent to the line, and it is stronger where lines are closer together. The rules follow:
+
+- Lines start on positive charges and end on negative ones (or at infinity).
+- The number of lines at a charge is proportional to its size.
+- Lines never cross, because the field at a point has only one direction.
+
+![A dipole. Lines leave the positive charge and curve around to end on the negative charge.](asset:field-lines-dipole)
+
+![Two equal positive charges. Lines from each bend away from the other, and the field is zero at the midpoint.](asset:field-lines-equal)
+
+A field line is not in general the path of a charge released there. The line gives the direction of the *force*, so of the acceleration, not of the velocity.
+
+## Example 1: a field with components
+
+*$q_1=+6.00$ nC is at the origin and $q_2=-4.00$ nC at $(0.300\ \mathrm m,\,0)$. Find $\vec E$ at $P=(0.300\ \mathrm m,\,0.400\ \mathrm m)$.*
+
+**Plan.** $q_1$ is 0.500 m from $P$ (a 3-4-5 triangle) and $q_2$ is 0.400 m directly below $P$.
+
+**Solve.** $E_1=\dfrac{(8.99\times10^9)(6.00\times10^{-9})}{0.250}=215.8$ N/C, pointing away from $q_1$, with components $0.600E_1=129.5$ and $0.800E_1=172.6$ N/C.
+
+$E_2=\dfrac{(8.99\times10^9)(4.00\times10^{-9})}{0.160}=224.8$ N/C, pointing toward $q_2$, straight down.
+
+$$
+\vec E=(129.5)\,\hat\imath+(172.6-224.8)\,\hat\jmath=(129\,\hat\imath-52\,\hat\jmath)\ \mathrm{N/C},
+$$
+
+with size $\sqrt{129.5^2+52.2^2}=140$ N/C, $21.9^\circ$ below $+x$.
+
+**Check.** An electron placed at $P$ would feel a force opposite to this, of size $eE=2.2\times10^{-17}$ N.
+
+## Example 2: the dipole, near and far
+
+*Charges $+q$ and $-q$ are at $x=+s/2$ and $x=-s/2$. Find the field at a point on the $x$ axis with $x>s/2$, and see what happens far away.*
+
+**Solve.** Both fields lie along the axis and point in opposite directions:
+
+$$
+E=kq\left[\frac1{(x-\frac s2)^2}-\frac1{(x+\frac s2)^2}\right].
+$$
+
+For $x\gg s$, write $(x\mp\tfrac s2)^{-2}=x^{-2}(1\mp\tfrac s{2x})^{-2}\approx x^{-2}(1\pm\tfrac sx)$. The leading terms cancel, leaving
+
+$$
+E\approx\frac{2kqs}{x^3}=\frac{2kp}{x^3},\qquad p=qs .
+$$
+
+The **dipole moment** $\vec p$ has size $qs$ and points from $-q$ to $+q$. On the perpendicular bisector at distance $y\gg s$ the field is half as large, $kp/y^3$, and points opposite to $\vec p$.
+
+**Meaning.** A dipole's field falls off as $1/r^3$, faster than a single charge's $1/r^2$, because from far away the two charges nearly cancel. Neutral molecules like water are dipoles, which is why forces between them are short-ranged.
+
+## Common mistakes
+
+- **Including the charge at the point itself.** The field at a location is due to all the *other* charges.
+- **Hunting for $E=0$ in the wrong region.** Decide first where the two fields can point in opposite directions.
+- **Reversing the direction for a negative source.** Ask which way a *positive* test charge would be pushed.
+- **Reading field strength from the length of a line.** Only the density matters.
+
+## Recap
+
+$\vec E=\vec F/q_0$; $\vec F=q\vec E$; $E=k\lvert q\rvert/r^2$, away from $+$; add components. Dipole: $p=qs$ from $-$ to $+$; far axial field $2kp/x^3$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: electric-field-of-point-charges-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the magnitude of the electric field, in N/C, 0.300 m from a point charge of $+150$ nC?'
+answer: 15000
+unit: 'N/C'
+tolerance:
+  relative: 0.015
+hint: '$E=kq/r^2$.'
+explanation: '$E=(8.99\times10^9)(1.50\times10^{-7})/(0.300)^2=1348.5/0.0900=1.50\times10^4$ N/C, pointing away from the charge.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'An electron is in a uniform field of $3.00\times10^4$ N/C pointing east. What is the size of the force on it, in N?'
+answer: 4.80e-15
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: '$F=\lvert q\rvert E$.'
+explanation: '$F=(1.60\times10^{-19})(3.00\times10^4)=4.80\times10^{-15}$ N, directed **west** because the charge is negative.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'At a point near a charged object the field is 200 N/C pointing up when tested with a $+1$ nC charge. If you test with a $-2$ nC charge instead, the field at that point is'
+options:
+  - id: a
+    text: '400 N/C, down.'
+    feedback: 'That mixes force with field.'
+  - id: b
+    text: '200 N/C, up.'
+    feedback: 'Correct: the field doesn''t depend on the test charge.'
+  - id: c
+    text: '100 N/C, up.'
+    feedback: 'The larger charge feels a larger force, and dividing by it returns the same field.'
+  - id: d
+    text: '200 N/C, down.'
+    feedback: 'The *force* on the negative charge is down, but the field is force divided by charge.'
+answer: b
+hint: 'What does the field belong to?'
+explanation: '$\vec E=\vec F/q_0$. With $-2$ nC the force is 400 nN down, and dividing by $-2$ nC gives 200 N/C up again.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Charges $+8.00$ nC and $-8.00$ nC are 0.240 m apart. What is the magnitude of the field at the midpoint, in N/C?'
+answer: 9990
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Both fields point from the positive toward the negative charge.'
+explanation: 'Each contributes $k(8.00\times10^{-9})/(0.120)^2=4994$ N/C, in the same direction. $E=9.99\times10^3$ N/C.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: '$+2.00$ nC is at $x=0$ and $-8.00$ nC is at $x=0.500$ m. At what distance from the $+2.00$ nC charge, on the side away from the other, is the field zero? Give the distance in m.'
+answer: 0.500
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'Let the point be a distance $d$ to the left of the small charge.'
+explanation: '$\dfrac{2.00}{d^2}=\dfrac{8.00}{(d+0.500)^2}$, so $d+0.500=2d$ and $d=0.500$ m, at $x=-0.500$ m.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Four corners of a square of side 0.100 m: three hold charges of $+50.0$ nC and the fourth is empty. What is the magnitude of the field at the **centre** of the square, in N/C?'
+answer: 89900
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Two of the three charges face each other across the centre.'
+explanation: 'The two charges on one diagonal cancel at the centre. Only the third counts, at distance $0.100/\sqrt2=0.07071$ m: $E=(8.99\times10^9)(5.00\times10^{-8})/(0.00500)=8.99\times10^4$ N/C, toward the empty corner.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A water molecule has a dipole moment of $6.2\times10^{-30}\ \mathrm{C\,m}$. What is the field on its axis at a distance of $2.9$ nm, in N/C (two significant figures)?'
+answer: 4.6e+6
+unit: 'N/C'
+tolerance:
+  relative: 0.03
+hint: '$E=2kp/x^3$.'
+explanation: '$E=2(8.99\times10^9)(6.2\times10^{-30})/(2.9\times10^{-9})^3=(1.115\times10^{-19})/(2.439\times10^{-26})=4.6\times10^6$ N/C.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: electric-field-of-point-charges-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: '$+3.00$ nC is at the origin and $+3.00$ nC at $(0.400\ \mathrm m,0)$. What is the magnitude of the field at $(0.200\ \mathrm m,\,0.300\ \mathrm m)$, in N/C?'
+answer: 345
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'By symmetry the $x$ components cancel.'
+explanation: '$r^2=0.200^2+0.300^2=0.130\ \mathrm{m^2}$, $r=0.3606$ m. Each field is $26.97/0.130=207.5$ N/C with vertical part $\times0.300/0.3606=0.8321$. $E=2(207.5)(0.8321)=345$ N/C, along $+y$.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'In a field-line drawing, charge A has 12 lines leaving it and charge B has 4 lines ending on it. Then'
+options:
+  - id: a
+    text: 'both are positive, with A larger.'
+    feedback: 'Lines end on B, so B is negative.'
+  - id: b
+    text: 'A is negative, B is positive, and $\lvert q_A\rvert=3\lvert q_B\rvert$.'
+    feedback: 'Lines leave positive charges.'
+  - id: c
+    text: 'A is positive, B is negative, and $\lvert q_A\rvert=3\lvert q_B\rvert$.'
+    feedback: 'Correct.'
+  - id: d
+    text: 'A is positive, B is negative, and $\lvert q_B\rvert=3\lvert q_A\rvert$.'
+    feedback: 'The number of lines is proportional to the charge, so A is larger.'
+answer: c
+hint: 'Lines start on positive charges, and their number shows the size.'
+explanation: 'Lines leave $+$ and end on $-$; the ratio of line counts is $12:4=3$. The other 8 lines go off to infinity.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'A proton is released from rest in a **curved** electric field. Its path'
+options:
+  - id: a
+    text: 'starts along the field line but then generally leaves it.'
+    feedback: 'Correct: once it''s moving, its inertia carries it off a curved line.'
+  - id: b
+    text: 'runs opposite to the field.'
+    feedback: 'That''s an electron.'
+  - id: c
+    text: 'is always perpendicular to the field.'
+    feedback: 'Released from rest, it starts along the force.'
+  - id: d
+    text: 'follows the field line exactly.'
+    feedback: 'That would hold only for a straight line. The field sets the acceleration, not the velocity.'
+answer: a
+hint: 'The line shows the direction of acceleration.'
+explanation: 'From rest, the first motion is along $\vec E$. As the line curves, the velocity can''t turn instantly, so the proton cuts to the outside.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'At a far point on a dipole''s axis the field is $E$. At three times that distance the field is $E/N$. What is $N$?'
+answer: 27
+tolerance:
+  relative: 0.02
+hint: 'How does a dipole''s field fall off?'
+explanation: '$E\propto1/x^3$, so tripling $x$ divides the field by $3^3=27$.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'What field, in N/C, would hold a proton at rest against gravity?'
+answer: 1.02e-7
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: '$eE=mg$.'
+explanation: '$E=mg/e=(1.67\times10^{-27})(9.81)/(1.60\times10^{-19})=1.02\times10^{-7}$ N/C, upward. This is tiny, so gravity is safely ignored for charged particles.'
+```
+
+:::mcf-end
