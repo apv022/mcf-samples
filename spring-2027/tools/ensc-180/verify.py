@@ -11,6 +11,7 @@ checks/<lesson>.yaml holds, per question id, the code that recomputes the key wi
   other       Octave code: its output is compared with the key, or for other types it must run its asserts without error
 Lists of flags for the notes' ```matlab blocks are in `samples`: norun, err (must raise an error), noout (run, don't compare),
 new (start from a cleared workspace). Otherwise blocks run in order in one session and a following ```text block is the expected output.
+Every ```matlab block is also checked for constructions that only Octave accepts (lint).
 Exits non-zero on any mismatch.
 """
 import re,sys,yaml,glob,os,subprocess,tempfile,unicodedata
@@ -63,12 +64,23 @@ def accept(q,v):
     a=q['answer'];t=q.get('tolerance') or {}
     if not isinstance(t,dict): t={'absolute':t}
     return abs(v-a)<=max(t.get('absolute',0),t.get('relative',0)*abs(a))*0.97+1e-9*max(1,abs(a))*(1 if not t else 0)
+def lint(code):
+    """Things that run in Octave but not in MATLAB."""
+    out=[]; c=code.strip('\n'); f,r=hoist(c); body=[l for l in r.split('\n') if l.strip() and not l.strip().startswith('%')]
+    if f and body and c.startswith('function'): out.append('script code after a function (MATLAB before R2024a wants functions last)')
+    for l in c.split('\n'):
+        t=re.sub(r"(?<![\w)\]}.'])'[^'\n]*'",'',l); t=re.sub(r'%.*','',t)
+        if re.search(r'=\s*\.\.\.\s*;',t): out.append('placeholder "= ...;" is a line continuation: '+l.strip())
+        if re.search(r'\+=|-=|\+\+|!=|(?<![\w.])!\w|#|\bend(if|for|while|function|switch)\b|\bprintf\(|\)\(\d',t): out.append('Octave-only syntax: '+l.strip())
+    return out
 def check(path):
     lid,s,qs=load(path); bad=[];warn=[];n=dict(q=0,cov=0,samples=0,num=0,numcov=0)
     cp=f'{HERE}/checks/{lid}.yaml'; ck=yaml.safe_load(open(cp)) if os.path.exists(cp) else {'samples':[],'questions':{}}
     tmp=tempfile.mkdtemp(); data=os.path.join(PKG,'assets/data')
     if os.path.isdir(data):
         for f in os.listdir(data): os.symlink(os.path.join(data,f),os.path.join(tmp,f))
+    for c in blocks(s): bad+=[f'{lid}: {x}' for x in lint(c)]
+    for q in qs: bad+=[f'{lid}/{q["id"]}: {x}' for c in blocks(str(q['prompt'])) for x in lint(c)]
     # samples
     S=[]
     pat=re.compile(r'^```matlab\n(.*?)^```\n(?:\s*```text\n(.*?)^```)?',re.M|re.S)

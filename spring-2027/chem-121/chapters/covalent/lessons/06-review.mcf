@@ -285,12 +285,12 @@ options:
       The wrong direction.
   - id: b
     text: |-
-      The shape stays, only the charge changes
+      The shape stays trigonal planar, and only the charge of the species changes
     feedback: |-
       SN rises from 3 to 4.
   - id: c
     text: |-
-      Trigonal planar becomes tetrahedral, and the B–F bonds become a little longer
+      Trigonal planar becomes tetrahedral, and the B–F bonds get longer
     feedback: |-
       In $\text{BF}_4^-$ four neighbours share the space.
   - id: d
@@ -332,12 +332,12 @@ options:
       $\text{N}_2$ is nonpolar.
   - id: b
     text: |-
-      $\text{NF}_3$ has two more electrons, which form a lone pair on N; its pyramidal shape leaves a resultant dipole, while three equal dipoles at 120° cancel in $\text{BF}_3$
+      $\text{NF}_3$ has a lone pair, so its pyramidal shape leaves a resultant, while three equal dipoles at 120° cancel in $\text{BF}_3$
     feedback: |-
       Count, shape, vector sum: a complete argument.
   - id: c
     text: |-
-      N–F bonds are more polar than B–F bonds
+      N–F bonds are more polar than B–F bonds, so their dipoles are large enough to leave a resultant in $\text{NF}_3$ but not in $\text{BF}_3$
     feedback: |-
       The reverse: $\Delta\chi$ is 0.94 for N–F and 1.94 for B–F.
   - id: d

@@ -51,7 +51,7 @@ The weights are 1, 4, 2, 4, ..., 2, 4, 1. The error is proportional to $h^4$: ha
 | Running integral of sampled data | `cumtrapz(x,y)` |
 | A function you can evaluate anywhere | `integral(f,a,b)` |
 
-`trapz(y)` without `x` assumes a spacing of 1, a frequent source of errors. `integral` chooses its points by itself, puts more where the function changes quickly, and aims for about ten correct digits. The function **must accept arrays**, so write it with dots. Infinite limits are allowed: `integral(@(x) exp(-x.^2),-Inf,Inf)` returns $\sqrt\pi$.
+`trapz(y)` without `x` assumes a spacing of 1, a frequent source of errors. `integral` chooses its points by itself, puts more where the function changes quickly, and aims for an error below $10^{-10}$ or one part in $10^6$ of the result, whichever is larger. Ask for more with `integral(f,a,b,'RelTol',1e-10)`. The function **must accept arrays**, so write it with dots. Infinite limits are allowed: `integral(@(x) exp(-x.^2),-Inf,Inf)` returns $\sqrt\pi$.
 
 ## Worked example 1: all three rules
 
@@ -264,7 +264,7 @@ explanation: 'The spacing is 0.2 s, so the energy is $0.2\cdot850=170$ J. Correc
 ```mcf-question
 id: ni-simpson-code
 type: ordering
-prompt: 'Order the lines of a function that applies Simpson''s rule with `n` strips.'
+prompt: 'Order the lines of a function that applies Simpson''s rule with `n` strips. Check the input before you compute anything.'
 items:
 - id: a
   text: '`end`'

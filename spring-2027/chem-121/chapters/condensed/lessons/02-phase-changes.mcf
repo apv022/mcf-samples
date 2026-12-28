@@ -205,7 +205,7 @@ options:
       At 25 °C and 1 atm it is a gas.
   - id: c
     text: |-
-      It melts and then boils
+      The solid melts at −78.5 °C and boils at a slightly higher temperature
     feedback: |-
       Liquid does not exist below 5.2 bar.
   - id: d

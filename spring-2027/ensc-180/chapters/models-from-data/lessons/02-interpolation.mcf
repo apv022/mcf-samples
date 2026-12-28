@@ -52,7 +52,7 @@ By hand: $958.4+\frac{8}{20}(943.1-958.4)=958.4-6.12=952.28$.
 | `'pchip'` | cubic pieces, no overshoot | slope continuous | data that must stay monotonic |
 | `'spline'` | cubic pieces | slope and curvature continuous | smooth physical curves |
 
-**Outside the range** of the data, `interp1` returns `NaN` by default. That is a favour. *Extrapolation* is a guess about territory where you have no data. You can force it with `'extrap'`, but then you must justify it.
+**Outside the range** of the data, `interp1` returns `NaN` with `'linear'` (the default) and `'nearest'`. That is a favour. *Extrapolation* is a guess about territory where you have no data. Take care: with `'pchip'` and `'spline'` MATLAB extrapolates **without asking** (Octave doesn't). To get `NaN` there as well, write `interp1(x,y,xq,'spline',NaN)`. If you do want extrapolation, ask for it with `'extrap'`, and justify it.
 
 ## How wrong is linear interpolation?
 
@@ -125,6 +125,7 @@ linear in R: 25.62 C, linear in ln R: 25.08 C
 
 - **Arguments in the wrong order.** It is `interp1(x, y, xq)`.
 - **`NaN` results.** The query lies outside the table. Don't switch on extrapolation as a reflex.
+- **No `NaN` with `'spline'` or `'pchip'`.** In MATLAB a query outside the table then gives a plausible-looking guess. Compare `xq` with `min(x)` and `max(x)`.
 - **Interpolating noisy data.** The curve follows the noise faithfully. Fit instead.
 - **High-degree polynomials.** MATLAB may warn that the polynomial is badly conditioned. Plot the curve between the points, not only at the points.
 
@@ -212,8 +213,8 @@ options:
   text: The x values must be integers
   feedback: 'They are, and it doesn''t matter.'
 - id: d
-  text: '35 lies outside the table, and `interp1` does not extrapolate by default'
-  feedback: Correct.
+  text: '35 lies outside the table'
+  feedback: 'Correct, and linear interpolation does not extrapolate by default.'
 answer: d
 hint: Compare the query with the range of x.
 explanation: 'The data end at 30. The value at 35 would be a guess, so you must ask for it explicitly with `''extrap''`.'

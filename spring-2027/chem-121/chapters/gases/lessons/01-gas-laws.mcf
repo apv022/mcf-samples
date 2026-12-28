@@ -287,17 +287,17 @@ options:
       Equal numbers of molecules do not have equal mass.
   - id: b
     text: |-
-      denser, because it contains extra water
+      denser, because it contains water in addition to all the air
     feedback: |-
       At fixed $P$ and $T$ water molecules replace other molecules, they are not added to them.
   - id: c
     text: |-
-      less dense, because water molecules (18 g/mol) replace heavier N₂ and O₂
+      less dense, because water molecules replace heavier N₂ and O₂
     feedback: |-
       $\rho = PM/RT$ with a smaller average $M$.
   - id: d
     text: |-
-      denser, because water is a liquid
+      denser, because water is a liquid and liquids are denser than gases
     feedback: |-
       Water vapour is a gas.
 answer: c

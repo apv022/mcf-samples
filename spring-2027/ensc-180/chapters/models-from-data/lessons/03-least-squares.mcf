@@ -215,8 +215,8 @@ type: multiple_choice
 prompt: 'A straight-line fit has $R^2=0.995$, and the residuals in order of $x$ are −0.8, −0.1, +0.4, +0.6, +0.5, +0.1, −0.7. What follows?'
 options:
 - id: a
-  text: The pattern shows curvature that the line misses; try another model
-  feedback: 'Correct: random errors would not be sorted like this.'
+  text: 'The pattern shows curvature that the line misses'
+  feedback: 'Correct: random errors would not be sorted like this. Try another model.'
 - id: b
   text: 'The fit is excellent, because $R^2>0.99$'
   feedback: '$R^2$ is blind to patterns.'

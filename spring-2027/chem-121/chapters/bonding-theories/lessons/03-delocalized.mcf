@@ -305,7 +305,7 @@ options:
       Hardness does not decide on absorption.
   - id: b
     text: |-
-      Silicon has free electrons like a metal
+      Silicon has free electrons like a metal, while all the electrons of diamond are held in bonds
     feedback: |-
       Its band is full at low temperature.
   - id: c
@@ -315,7 +315,7 @@ options:
       It is full of them.
   - id: d
     text: |-
-      The photon energies of visible light are smaller than diamond's gap but larger than silicon's
+      Visible photons have less energy than diamond's gap but more than silicon's
     feedback: |-
       1.8 to 3.1 eV against 5.5 and 1.12 eV.
 answer: d
@@ -352,7 +352,7 @@ options:
       Its ions are in a sea of electrons.
   - id: b
     text: |-
-      Delocalized electrons hold shifted layers of copper ions together, while shifted layers in NaCl bring like charges face to face
+      Mobile electrons hold shifted copper layers together, but shifted NaCl layers bring like charges face to face
     feedback: |-
       Correct.
   - id: c
@@ -362,7 +362,7 @@ options:
       It has none.
   - id: d
     text: |-
-      Copper has weaker bonds than NaCl
+      Copper has weaker bonds than NaCl, so its atoms are pulled apart more easily and then join together again in a new place
     feedback: |-
       Copper melts at 1085 °C, higher than NaCl.
 answer: b

@@ -123,10 +123,10 @@ options:
   text: Use only the first and the last reading
   feedback: 'This throws away 198 readings, and the last one is mostly noise.'
 - id: c
-  text: 'Subtract the ambient temperature, drop points near the noise level, fit a line to the logarithm, and look at the residuals'
-  feedback: Correct.
+  text: 'Subtract the ambient temperature and fit a line to the logarithm'
+  feedback: 'Correct. Leave out the points near the noise level, and look at the residuals.'
 - id: d
-  text: Fit a polynomial of degree 8 and differentiate it
+  text: 'Fit a polynomial of degree 8 and use its slope at the start'
   feedback: 'It has no parameter that means "time constant".'
 answer: c
 hint: 'Model known, parameters unknown, noise present.'
@@ -160,8 +160,8 @@ options:
   text: 'Both give 0.1%'
   feedback: Only for a condition number of 1.
 - id: d
-  text: 'Rig 1 gives the unknowns within about 4%; for rig 2 nothing useful is guaranteed'
-  feedback: Correct.
+  text: 'Rig 1 is good to about 4%; rig 2 guarantees nothing'
+  feedback: 'Correct: nothing useful can be promised for rig 2.'
 answer: d
 hint: Multiply.
 explanation: '$40\cdot0.1\%=4\%$; $90\,000\cdot0.1\%=9000\%$. These are upper bounds, but a design shouldn''t rely on luck.'

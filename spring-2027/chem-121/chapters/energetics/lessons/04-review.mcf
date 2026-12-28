@@ -131,12 +131,12 @@ options:
       Many endothermic processes run at room temperature.
   - id: c
     text: |-
-      Heat flows from the surroundings into the system until the temperatures are equal again
+      Heat flows in from the surroundings until the temperatures are equal
     feedback: |-
       The mixture first cools, then warms up.
   - id: d
     text: |-
-      The mixture becomes warmer because it absorbs heat
+      The mixture becomes steadily warmer than the room, because it absorbs heat
     feedback: |-
       It cools, because energy goes from thermal motion into the chemical change.
 answer: c

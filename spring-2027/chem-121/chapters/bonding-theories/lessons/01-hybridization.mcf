@@ -214,12 +214,12 @@ options:
       They repel slightly.
   - id: b
     text: |-
-      The σ bond prevents every rotation
+      The σ bond prevents every rotation, because its overlap lies on the line between the atoms
     feedback: |-
       σ bonds alone allow rotation, as in ethane.
   - id: c
     text: |-
-      Rotation would end the sideways overlap of the p orbitals and so break the π bond
+      Rotation would end the overlap of the p orbitals and break the π bond
     feedback: |-
       It would cost about 270 kJ/mol.
   - id: d
@@ -333,14 +333,14 @@ options:
       They use the unhybridised p orbitals.
   - id: b
     text: |-
-      π bonds are usually weaker because sideways overlap is smaller
+      π bonds are usually weaker, since sideways overlap is smaller
     feedback: |-
       Correct.
   - id: c
     text: |-
-      σ bonds exist only between s orbitals
+      σ bonds exist only between s orbitals, and π bonds only between hybrid orbitals
     feedback: |-
-      Any head-on overlap gives a σ bond.
+      Any head-on overlap gives a σ bond, and π bonds use unhybridised p orbitals.
   - id: d
     text: |-
       A double bond contains two π bonds

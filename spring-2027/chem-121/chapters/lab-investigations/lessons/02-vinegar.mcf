@@ -223,7 +223,7 @@ options:
       The interval is 5.06 to 5.12.
   - id: b
     text: |-
-      The result differs from exactly 5.00% by more than its random uncertainty, but it agrees with a label rounded to one figure
+      It differs from exactly 5.00%, but it agrees with a label rounded to one figure
     feedback: |-
       "5%" covers 4.5 to 5.5.
   - id: c
@@ -233,9 +233,9 @@ options:
       "5%" has a single significant figure.
   - id: d
     text: |-
-      The experiment failed because it does not give 5.00%
+      The experiment failed, because its interval does not contain 5.00%, the value on the label
     feedback: |-
-      No reference says 5.00.
+      The label says 5%, not 5.00%.
 answer: b
 hint: |-
   How precisely is the label's number stated?

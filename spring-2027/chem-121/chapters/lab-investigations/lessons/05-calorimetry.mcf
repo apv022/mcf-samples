@@ -235,12 +235,12 @@ options:
       It reacts, but with a different heat.
   - id: b
     text: |-
-      Less negative, because part of the weighed mass is MgO and releases less heat
+      Less negative, because MgO releases less heat per gram
     feedback: |-
       Clean the ribbon before weighing.
   - id: c
     text: |-
-      More negative, because MgO also releases heat
+      More negative, because MgO releases heat in addition to the magnesium
     feedback: |-
       Per gram MgO releases much less than Mg.
   - id: d

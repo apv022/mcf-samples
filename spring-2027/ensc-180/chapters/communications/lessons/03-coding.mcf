@@ -76,6 +76,11 @@ As a matrix: the columns of $H$ are the numbers 1 to 7 in binary.
 $$H=\begin{bmatrix}1&0&1&0&1&0&1\\0&1&1&0&0&1&1\\0&0&0&1&1&1&1\end{bmatrix},\qquad\mathbf s=H\mathbf r\bmod2 .$$
 
 ```matlab
+c = ham_encode([1 0 1 1]);
+r = c;  r(6) = 1 - r(6);
+[d, pos] = ham_decode(r);
+fprintf('sent %s, error found at %d, data %s\n', char(c+'0'), pos, char(d+'0'))
+
 function c = ham_encode(d)
 %HAM_ENCODE  4 data bits (row) -> 7-bit code word.
 c = zeros(1,7);
@@ -95,11 +100,6 @@ if pos > 0
 end
 d = r([3 5 6 7]);
 end
-
-c = ham_encode([1 0 1 1]);
-r = c;  r(6) = 1 - r(6);
-[d, pos] = ham_decode(r);
-fprintf('sent %s, error found at %d, data %s\n', char(c+'0'), pos, char(d+'0'))
 ```
 ```text
 sent 0110011, error found at 6, data 1011
@@ -289,16 +289,16 @@ type: multiple_choice
 prompt: 'Two bits of a Hamming (7,4) word are wrong. What does the decoder of the notes do?'
 options:
 - id: a
-  text: It corrects both
+  text: 'It corrects both, one after the other'
   feedback: '$d_{min}=3$ allows only one.'
 - id: b
-  text: 'It "corrects" a third, correct bit and returns a wrong word without noticing'
-  feedback: Correct.
+  text: 'It flips a third bit without noticing'
+  feedback: 'Correct: it "corrects" a bit that was right and returns a wrong word.'
 - id: c
-  text: The syndrome is 0
+  text: 'It finds the syndrome 0 and changes nothing'
   feedback: 'The syndrome is the exclusive-or of two different positions, never 0.'
 - id: d
-  text: It reports two errors
+  text: 'It reports two errors and asks for a repetition'
   feedback: The syndrome gives only a single position.
 answer: b
 hint: What is the syndrome if positions 3 and 5 are wrong?

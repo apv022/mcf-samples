@@ -191,10 +191,10 @@ options:
   text: It is noise
   feedback: Noise has no exact symmetry of this kind.
 - id: b
-  text: It is the mirror image of the first; the signal contains only 80 Hz
-  feedback: 'Correct: $1000-80=920$.'
+  text: 'It is the mirror image of the 80 Hz peak'
+  feedback: 'Correct: $1000-80=920$. The signal contains only 80 Hz.'
 - id: c
-  text: The signal also contains 920 Hz
+  text: 'The signal also contains a weaker tone at 920 Hz'
   feedback: 'Frequencies above 500 Hz can''t be represented.'
 - id: d
   text: The sampling rate is too low for 80 Hz
@@ -274,16 +274,16 @@ type: multiple_choice
 prompt: A 10.5 Hz sine wave of amplitude 1 is sampled for exactly 1 s. How does the spectrum look?
 options:
 - id: a
-  text: A single peak of height 1 at 10.5 Hz
+  text: 'A single peak of height 1 at 10.5 Hz, between two test frequencies'
   feedback: 'With $\Delta f=1$ Hz there is no such test frequency.'
 - id: b
-  text: 'Two equal highest values at 10 and 11 Hz, both below 1, with smaller values on both sides'
+  text: 'Several peaks, highest at 10 and 11 Hz, all below 1'
   feedback: 'Correct: leakage.'
 - id: c
-  text: A single peak at 10 Hz of height 1
+  text: 'A single peak at 10 Hz of height 1'
   feedback: The energy is spread.
 - id: d
-  text: No peak at all
+  text: 'No peak at all, because 10.5 Hz is not a test frequency'
   feedback: The energy is still there.
 answer: b
 hint: Which test frequencies exist for a record of 1 s?

@@ -175,7 +175,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      More electrons and larger clouds make dispersion stronger from Cl₂ to I₂
+      Larger electron clouds make dispersion stronger from Cl₂ to I₂
     feedback: |-
       Polarizability increases.
   - id: b
@@ -190,7 +190,7 @@ options:
       Equal atoms.
   - id: d
     text: |-
-      The covalent bond becomes stronger from Cl₂ to I₂
+      The covalent bond within the molecule becomes stronger from Cl₂ to I₂
     feedback: |-
       It becomes weaker (243, 190, 150), and it is not broken.
 answer: a
@@ -280,12 +280,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Ammonia has no dispersion forces
+      Ammonia has no dispersion forces, so its hydrogen bonds are the only attraction
     feedback: |-
       Every molecule has them.
   - id: b
     text: |-
-      N–H is less polar than O–H, and ammonia has one lone pair for three H atoms, so it forms fewer and weaker hydrogen bonds
+      N–H is less polar, and with one lone pair ammonia forms fewer hydrogen bonds
     feedback: |-
       Correct.
   - id: c
@@ -412,7 +412,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      O–H bonds break and form H and O atoms
+      Some of the O–H bonds break, and the atoms join other molecules
     feedback: |-
       That would cost 464 kJ/mol each.
   - id: b
@@ -427,7 +427,7 @@ options:
       Their size stays the same.
   - id: d
     text: |-
-      Some of the hydrogen bonds between molecules break, and the O–H bonds inside remain
+      Some hydrogen bonds between them break, but the O–H bonds remain
     feedback: |-
       Correct.
 answer: d

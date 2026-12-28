@@ -252,7 +252,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      The value lies far outside the standards, so the linearity has not been tested there
+      The value lies far outside the standards, where the line is untested
     feedback: |-
       Dilute 1 : 2 and measure again.
   - id: b
@@ -262,7 +262,7 @@ options:
       Extrapolation is an assumption, not a measurement.
   - id: c
     text: |-
-      The slope changes with the mass of the sample
+      The slope changes with the mass of the sample, so a new line is needed for it
     feedback: |-
       It depends on the ion and the cell.
   - id: d

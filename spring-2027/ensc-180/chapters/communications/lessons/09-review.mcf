@@ -188,16 +188,16 @@ type: multiple_choice
 prompt: 'At fixed transmit power, a link must also use the rate-$\frac13$ repetition code while still delivering the same number of data bits per second. Which comparison is fair?'
 options:
 - id: a
-  text: 'Give each transmitted bit one third of the energy, and compare the BER after decoding with the uncoded link at the same energy per *data* bit'
-  feedback: Correct.
+  text: 'Give each sent bit a third of the energy and compare the BERs after decoding'
+  feedback: 'Correct: both links then spend the same energy per *data* bit.'
 - id: b
-  text: Keep the noise per transmitted bit the same and compare the BERs
+  text: 'Keep the noise per transmitted bit the same and compare the BERs after decoding'
   feedback: That gives the coded link three times the energy per data bit.
 - id: c
   text: 'Compare only $3p^2-2p^3$ with $p$'
   feedback: '$p$ itself is larger in the coded link, because each bit has less energy.'
 - id: d
-  text: Compare the BER before decoding in both links
+  text: 'Give each sent bit a third of the energy and compare the BERs before decoding'
   feedback: The code only shows its use after decoding.
 answer: a
 hint: 'What is spent, and what is delivered?'

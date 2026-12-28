@@ -317,13 +317,13 @@ prompt: |-
   ```
 options:
 - id: a
-  text: The factor should be a multiplication
+  text: 'The factor should be a multiplication: `v*3.6`'
   feedback: '36 km/h is 10 m/s, so dividing is right.'
 - id: b
-  text: Implausible values are set to 0 but still counted in the mean
-  feedback: 'Correct: use `v(v >= 50) = [];`.'
+  text: 'Implausible values still count, as zeros'
+  feedback: 'Correct: they are set to 0 but stay in the mean. Use `v(v >= 50) = [];`.'
 - id: c
-  text: '`mean` ignores zeros'
+  text: '`mean` ignores zeros, so it divides by the wrong number'
   feedback: 'If it did, the result would be 15.'
 - id: d
   text: '`>=` should be `>`'

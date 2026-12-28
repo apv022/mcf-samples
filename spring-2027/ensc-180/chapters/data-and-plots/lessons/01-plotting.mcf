@@ -214,11 +214,11 @@ options:
   text: '`plot` needs column vectors'
   feedback: Rows and columns both work.
 - id: b
-  text: '`t.^2` should be `t^2`'
+  text: '`t.^2` should be `t^2`, since `t` is a vector'
   feedback: The dot is needed.
 - id: c
-  text: '`x` has 100 elements and `y` has 101'
-  feedback: Correct.
+  text: '`x` and `y` have different lengths'
+  feedback: 'Correct: 100 and 101 elements.'
 - id: d
   text: 'A `figure` command is missing'
   feedback: '`plot` opens a figure by itself.'
@@ -285,8 +285,8 @@ options:
   text: 'Nothing wrong: any axis is acceptable for bars'
   feedback: 'For bars the length carries the meaning, so the baseline must be 0.'
 - id: d
-  text: 'That failures more than tripled, since the bars have lengths 2, 5 and 7'
-  feedback: Correct.
+  text: 'That failures more than tripled'
+  feedback: 'Correct: the bars have the lengths 2, 5 and 7.'
 answer: d
 hint: What lengths are drawn?
 explanation: 'The drawn lengths are proportional to 2, 5 and 7, but the real change is $107/102=1.05$, an increase of 5%.'

@@ -98,6 +98,10 @@ If nothing changes the condition, the loop never ends. Press Ctrl+C to stop it. 
 *Solve.*
 
 ```matlab
+[x, n] = heron(10, 1e-10);
+fprintf('x = %.10f after %d steps\n', x, n)
+fprintf('residual x^2 - a = %.1e\n', abs(x^2 - 10) < 1e-12)
+
 function [x, n] = heron(a, tol)
 x = a;  n = 0;  change = Inf;
 while change > tol*abs(x) && n < 100
@@ -110,10 +114,6 @@ if change > tol*abs(x)
     warning('heron: no convergence after %d steps', n)
 end
 end
-
-[x, n] = heron(10, 1e-10);
-fprintf('x = %.10f after %d steps\n', x, n)
-fprintf('residual x^2 - a = %.1e\n', abs(x^2 - 10) < 1e-12)
 ```
 ```text
 x = 3.1622776602 after 7 steps
@@ -269,8 +269,8 @@ prompt: |-
   ```
 options:
 - id: a
-  text: '`s = 0` must be inside the outer loop, before the inner loop'
-  feedback: 'Correct: otherwise row 1''s sum carries over.'
+  text: '`s = 0` must be inside the outer loop'
+  feedback: 'Correct: before the inner loop. Otherwise row 1''s sum carries over.'
 - id: b
   text: '`r` must be preallocated'
   feedback: 'Good practice, but it doesn''t change the values.'
@@ -312,7 +312,7 @@ explanation: '$4\cdot1+8\cdot2=20$, and then `v(3)` is negative and the loop end
 ```mcf-question
 id: while-order
 type: ordering
-prompt: 'Order the lines so that the program finds how many steps it takes for a quantity that halves each step to drop below 1% of its start.'
+prompt: 'Order the lines so that the program finds how many steps it takes for a quantity that halves each step to drop below 1% of its start. In the loop, halve first and then count.'
 items:
 - id: a
   text: '`q = 1;  n = 0;`'
@@ -368,14 +368,14 @@ type: multiple_choice
 prompt: 'How many times does the body of `for x = [5; 6; 7]` run?'
 options:
 - id: a
-  text: It is an error
-  feedback: It is legal.
+  text: 'It is an error, because a loop needs a row'
+  feedback: 'It is legal: a loop accepts any array.'
 - id: b
   text: Zero times
   feedback: The array is not empty.
 - id: c
-  text: 'Once, with `x` equal to the whole column'
-  feedback: 'Correct: a `for` loop steps through columns.'
+  text: 'Once'
+  feedback: 'Correct: a `for` loop steps through columns, so `x` is the whole column.'
 - id: d
   text: Three times
   feedback: 'That is what happens with the row `[5 6 7]`.'
@@ -414,7 +414,7 @@ options:
   feedback: 'Correct: `x` only grows, so the condition stays true.'
 answer: d
 hint: 'For each loop: does the change move toward making the condition false?'
-explanation: 'In the first loop the change moves away from the exit. (In practice `x` stops growing near $9\times10^{15}$, but it still stays above 0.)'
+explanation: 'With `x = x + 1` and the condition `x > 0` the change moves away from the exit. (In practice `x` stops growing near $9\times10^{15}$, but it still stays above 0.)'
 ```
 
 :::mcf-end

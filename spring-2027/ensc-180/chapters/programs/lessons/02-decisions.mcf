@@ -117,6 +117,11 @@ Without the check, `fall_time(-5)` would return the complex number `0 + 1.0096i`
 *Solve.*
 
 ```matlab
+disp(triangle_kind([5 3 4]))
+disp(triangle_kind([0.3 0.5 0.4]))
+disp(triangle_kind([2 3 4]))
+disp(triangle_kind([1 2 3]))
+
 function kind = triangle_kind(s)
 s = sort(s);
 a = s(1); b = s(2); c = s(3);
@@ -131,11 +136,6 @@ else
     kind = 'obtuse';
 end
 end
-
-disp(triangle_kind([5 3 4]))
-disp(triangle_kind([0.3 0.5 0.4]))
-disp(triangle_kind([2 3 4]))
-disp(triangle_kind([1 2 3]))
 ```
 ```text
 right
@@ -155,6 +155,8 @@ impossible
 *Solve.*
 
 ```matlab
+fprintf('%g ', lab_charge(2), lab_charge(2.5), lab_charge(8), lab_charge(8.1)); fprintf('\n')
+
 function c = lab_charge(h)
 if h <= 2
     c = 0;
@@ -164,8 +166,6 @@ else
     c = 100;
 end
 end
-
-fprintf('%g ', lab_charge(2), lab_charge(2.5), lab_charge(8), lab_charge(8.1)); fprintf('\n')
 ```
 ```text
 0 7.5 90 100

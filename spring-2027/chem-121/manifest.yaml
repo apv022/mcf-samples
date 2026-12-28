@@ -3,7 +3,7 @@ kind: course
 id: spring-2027-chem-121
 title: "CHEM 121: General Chemistry and Laboratory I"
 language: en-CA
-version: "1.0.0"
+version: "1.0.1"
 description: "A complete study course for first-year general chemistry with laboratory: measurement and laboratory practice, stoichiometry, gases, reaction energetics, electronic structure, periodic trends, bonding, molecular shape, liquids, solids and solutions, with worked problems, tests and lab-data exercises. Independent study material written to match the public SFU calendar description. It is not produced, reviewed or endorsed by Simon Fraser University."
 authors: ["Theoria course team"]
 license: CC-BY-4.0

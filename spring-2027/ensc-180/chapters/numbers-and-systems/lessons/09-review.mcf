@@ -97,13 +97,13 @@ type: multiple_choice
 prompt: '`A` is 10×3 and `b` is 10×1. What does `A\b` return?'
 options:
 - id: a
-  text: 'The 3×1 vector that minimizes $\lVert A\mathbf x-\mathbf b\rVert$'
-  feedback: 'Correct: least squares.'
+  text: 'The least-squares solution, a 3×1 vector'
+  feedback: 'Correct: it minimizes $\lVert A\mathbf x-\mathbf b\rVert$.'
 - id: b
-  text: A 10×1 vector
+  text: 'A 10×1 vector with one value per equation'
   feedback: '$\mathbf x$ has one entry per column of `A`.'
 - id: c
-  text: An exact solution of all 10 equations
+  text: 'An exact solution of all 10 equations, a 3×1 vector'
   feedback: Usually none exists.
 - id: d
   text: 'An error, because `A` is not square'

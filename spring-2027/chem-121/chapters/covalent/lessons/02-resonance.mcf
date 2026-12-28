@@ -320,7 +320,7 @@ options:
       The hydrogen has moved, so these are different molecules.
   - id: d
     text: |-
-      $\text{CH}_3$–O–$\text{CH}_3$ and $\text{CH}_3$–$\text{CH}_2$–OH
+      $\text{CH}_3$–O–$\text{CH}_3$ (an ether) and $\text{CH}_3$–$\text{CH}_2$–OH (an alcohol)
     feedback: |-
       Different skeletons: isomers.
 answer: b

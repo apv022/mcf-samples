@@ -55,15 +55,6 @@ Look things up here while you program. To learn them, cover the right-hand colum
 ## Programs
 
 ```matlab
-function [a, p] = rect_info(w, h)
-%RECT_INFO  Area and perimeter of a rectangle (inputs in m).
-if nargin < 2
-    h = w;                      % one input: a square
-end
-a = w.*h;
-p = 2*(w + h);
-end
-
 [a, p] = rect_info(3);
 for k = 1:2
     fprintf('pass %d\n', k)
@@ -84,6 +75,15 @@ switch msg
         fprintf('%s: a=%d p=%d n=%d\n', msg, a, p, n)
     otherwise
         error('unexpected: %s', msg)
+end
+
+function [a, p] = rect_info(w, h)
+%RECT_INFO  Area and perimeter of a rectangle (inputs in m).
+if nargin < 2
+    h = w;                      % one input: a square
+end
+a = w.*h;
+p = 2*(w + h);
 end
 ```
 ```text

@@ -231,8 +231,8 @@ options:
   text: 'The loop must run to `numel(x)-1`'
   feedback: 'Then the last total would be missing, and the error would stay.'
 - id: b
-  text: 'For `k = 1` it reads `s(0)`, which doesn''t exist'
-  feedback: 'Correct. Set `s(1) = x(1)` and start the loop at 2.'
+  text: 'For `k = 1` it reads `s(0)`'
+  feedback: 'Correct: there is no element 0. Set `s(1) = x(1)` and start the loop at 2.'
 - id: c
   text: '`zeros(size(x))` makes a matrix'
   feedback: 'It has the size of `x`, as it should.'
@@ -397,7 +397,7 @@ options:
 answer: [a, c, e]
 scoring: partial
 hint: Can the test fail if the function is wrong?
-explanation: 'The first checks the values, the second the shape, the third the boundaries. A test is only worth something if a wrong program fails it.'
+explanation: '`[-1 0.5 2]` checks the values, `[0 1]` the boundaries, and `zeros(3,1)` the shape. A test is only worth something if a wrong program fails it.'
 ```
 
 :::mcf-end

@@ -610,20 +610,20 @@ explanation: '$(5/6)^3 = 125/216\approx0.58$. So the probability of at least one
 id: b29
 type: multiple_choice
 prompt: |-
-  "It isn't true that if you pay the fee, you get in." (There's a guest list too.) What does this claim commit the speaker to, if "if" is read as in a truth table?
+  Let $P$ be "you pay the fee" and $G$ be "you get in", and read "if" as in a truth table. Which claim is equivalent to "It isn't true that if you pay the fee, you get in"?
 options:
   - id: a
     text: 'You don''t get in: $\neg G$.'
-    feedback: 'Only half of it.'
+    feedback: 'Only half of it. It leaves out that you paid.'
   - id: b
     text: 'If you don''t pay the fee, you get in: $\neg P\to G$.'
-    feedback: 'Not what is being denied.'
+    feedback: 'This is also true when you pay and get in, and then there is nothing to deny.'
   - id: c
-    text: 'Someone can pay the fee and not get in: $P\land\neg G$.'
+    text: 'You pay the fee and you don''t get in: $P\land\neg G$.'
     feedback: 'Right.'
   - id: d
     text: 'If you pay the fee, you don''t get in: $P\to\neg G$.'
-    feedback: 'Too strong. Those on the list may pay and get in.'
+    feedback: 'If you don''t pay, this and the original conditional are both true, so it can''t be the denial.'
 answer: c
 hint: 'In which row is a conditional false?'
 explanation: |-

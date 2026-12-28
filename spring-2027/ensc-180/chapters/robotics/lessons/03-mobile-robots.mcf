@@ -41,17 +41,17 @@ $$\rho=\frac v\omega=\frac b2\cdot\frac{v_R+v_L}{v_R-v_L}.$$
 One Euler step of length $\Delta t$:
 
 ```matlab
-function p = drive_step(p, v, w, dt)
-%DRIVE_STEP  One time step of a unicycle robot; p = [x; y; theta].
-p = p + dt*[v*cos(p(3)); v*sin(p(3)); w];
-end
-
 p = [0; 0; 0];  dt = 0.01;
 v = 0.5;  w = 0.25;                 % radius 2 m
 for k = 1:round(2*pi/w/dt)          % one full circle
     p = drive_step(p, v, w, dt);
 end
 fprintf('after one turn: (%.3f, %.3f), heading %.1f deg\n', p(1), p(2), p(3)*180/pi)
+
+function p = drive_step(p, v, w, dt)
+%DRIVE_STEP  One time step of a unicycle robot; p = [x; y; theta].
+p = p + dt*[v*cos(p(3)); v*sin(p(3)); w];
+end
 ```
 ```text
 after one turn: (-0.001, 0.000), heading 360.0 deg
@@ -262,13 +262,13 @@ type: multiple_choice
 prompt: 'Why does the go-to-goal controller reach the goal although the wheels slip a little, while a precomputed list of wheel speeds would miss it?'
 options:
 - id: a
-  text: It measures the pose in every pass and corrects the remaining error
-  feedback: 'Correct: feedback (provided that the pose is measured, not only integrated from the slipping wheels).'
+  text: 'It measures the pose again in every pass'
+  feedback: 'Correct: so it corrects the remaining error (provided that the pose is measured, not only integrated from the slipping wheels).'
 - id: b
   text: It uses a smaller time step
   feedback: 'The step size isn''t the difference.'
 - id: c
-  text: The gains cancel the slip exactly
+  text: 'The gains are chosen so that they cancel the slip exactly'
   feedback: No exact knowledge of the slip is needed.
 - id: d
   text: 'Slip can''t occur at low speed'

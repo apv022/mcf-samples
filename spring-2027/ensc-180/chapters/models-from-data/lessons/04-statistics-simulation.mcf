@@ -33,7 +33,7 @@ You buy 1 kΩ resistors with a 5% tolerance and build a voltage divider. What ra
 | Median | middle value of the sorted data | `median(x)` |
 | Sample standard deviation | $s=\sqrt{\frac{1}{n-1}\sum(x_i-\bar x)^2}$ | `std(x)` |
 | Variance | $s^2$ | `var(x)` |
-| Correlation of x and y | between −1 and 1 | `corrcoef(x,y)` |
+| Correlation of x and y | between −1 and 1 | `R = corrcoef(x,y); R(1,2)` |
 
 The divisor is $n-1$, not $n$, because $\bar x$ was computed from the same data and lies closer to them than the true mean does. `std(x,1)` divides by $n$.
 
@@ -265,8 +265,8 @@ options:
   text: '50 numbers are too few'
   feedback: 'The sample size doesn''t make the spread zero.'
 - id: b
-  text: 'The seed is reset on every pass, so every sample is the same'
-  feedback: 'Correct: put `rng(5)` before the loop.'
+  text: 'The seed is reset on every pass'
+  feedback: 'Correct: every sample is then the same. Put `rng(5)` before the loop.'
 - id: c
   text: '`rand` returns the same number each time by design'
   feedback: Without the reset it continues along its sequence.

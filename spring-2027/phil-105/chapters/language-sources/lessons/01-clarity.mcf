@@ -25,13 +25,13 @@ title: 'What does it mean?'
 
 ## Three notices that don't work
 
-> (a) FOR SALE: antique desk suitable for lady with thick legs and large drawers.
+> (a) WANTED: a tent for a family with two bedrooms and a waterproof floor.
 >
 > (b) Bring a reasonable amount of water.
 >
 > (c) Kofi told Marc that he had failed.
 
-Each leaves you unsure, for a different reason. In (a) two *definite* meanings compete: who or what has the thick legs? In (b) there is just one meaning, but its edges are blurred: is one litre reasonable? In (c) the word *he* might point to either person.
+Each leaves you unsure, for a different reason. In (a) two *definite* meanings compete: who or what has the two bedrooms? In (b) there is just one meaning, but its edges are blurred: is one litre reasonable? In (c) the word *he* might point to either person.
 
 ## Ambiguity and vagueness
 
@@ -55,9 +55,9 @@ It is an error to argue that because a line is hard to draw, there is no differe
 
 ## When ambiguity wrecks an argument
 
-> Only man can write novels. No woman is a man. So no woman can write novels.
+> Nobody with an interest in a case should judge it. A good judge takes an interest in every case. So a good judge shouldn't judge any case.
 
-In premise 1 *man* means "human being". In premise 2 it means "male human". Using one meaning throughout makes one of the premises plainly false. Using both breaks the link. The argument **equivocates**.
+In premise 1 an *interest* means "something to gain or lose". In premise 2 it means "curiosity and attention". Using one meaning throughout makes one of the premises plainly false. Using both breaks the link. The argument **equivocates**.
 
 **Test for equivocation.** Pick one meaning and keep it fixed through every premise and the conclusion. Do all the premises remain believable? Then try the other meaning. If no single meaning keeps them all believable, the argument was riding on the switch.
 
@@ -303,7 +303,7 @@ options:
 answer: a
 hint: 'Replace "nothing" by what it means in each sentence.'
 explanation: |-
-  Premise 1: *there is no thing that is* better than sleep. Premise 2: a stale biscuit is better than *having no food at all*. The first isn't about an item called "nothing", so there is no middle term to link them.
+  Premise 1: *there is no thing that is* better than sleep. Premise 2: a stale biscuit is better than *having no food at all*. The first isn't about an item called "nothing", so there is no middle term to link them. (This is an old puzzle with new filling.)
 ```
 
 ```mcf-question

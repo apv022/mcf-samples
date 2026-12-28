@@ -15,24 +15,24 @@ evaluation: automatic
 ```mcf-question
 id: r1
 type: multiple_choice
-prompt: '"The end of a thing is its perfection. Death is the end of life. So death is the perfection of life." What is wrong?'
+prompt: '"Whoever breaks something that belongs to the club has to pay for it. The 400-metre record belongs to the club, and Ines broke it. So Ines has to pay for it." What is wrong?'
 options:
   - id: a
     text: 'It is circular.'
     feedback: 'The conclusion isn''t assumed by either premise.'
   - id: b
-    text: '"Perfection" is vague, so the first premise can''t be true or false.'
-    feedback: 'Perhaps, but making it exact doesn''t repair the argument.'
+    text: '"Belongs" is vague, so the first premise can''t be true or false.'
+    feedback: 'It is clear enough here, and making it exact wouldn''t repair the argument.'
   - id: c
-    text: 'The conclusion is gloomy.'
+    text: 'The conclusion is unfair to Ines.'
     feedback: 'Not a logical fault.'
   - id: d
-    text: '"End" means *purpose* in the first premise and *finish* in the second.'
+    text: '"Break" means *damage* in the first premise and *beat* in the second.'
     feedback: 'Right.'
 answer: d
-hint: 'Try each meaning of "end" all the way through.'
+hint: 'Try each meaning of "break" all the way through.'
 explanation: |-
-  With *purpose* throughout, the second premise says that death is the purpose of life, which few would grant. With *finish* throughout, the first says that a thing's finish is its perfection, which is false of a rained-out game. Only the switch makes both look right.
+  With *damage* throughout, the second premise says that Ines damaged the record, which is false: she ran faster than it. With *beat* throughout, the first says that anyone who beats a club record has to pay for it, which no club would hold. Only the switch makes both look right.
 ```
 
 ```mcf-question

@@ -160,12 +160,12 @@ options:
     text: 'It proves the theory, because it has been confirmed.'
     feedback: 'A prediction that comes true either way confirms nothing.'
   - id: d
-    text: 'Hardly any: silence is about as likely if he isn''t angry.'
-    feedback: 'Right: the LR is close to 1.'
+    text: 'It is no evidence at all: silence is just as likely if he isn''t angry.'
+    feedback: 'Right: the LR is 1.'
 answer: d
 hint: 'Compare P(silent | angry) with P(silent | not angry).'
 explanation: |-
-  Suppose that he's silent 95% of the time when angry and 90% of the time otherwise. The $LR$ is $0.95/0.90\approx 1.06$, which should hardly move you. That a theory "explains" something is only half of the comparison.
+  He is silent on 90% of mornings whether he's angry or not, so the $LR$ is $0.90/0.90 = 1$, and your odds stay where they were. Even if anger made silence a little likelier, say 95%, the $LR$ would be only $0.95/0.90\approx 1.06$. That a theory "explains" something is only half of the comparison.
 ```
 
 ```mcf-question

@@ -123,7 +123,7 @@ radius 14.97, centre (30.0, 34.0)
 ## Common mistakes and how to spot them
 
 - **Dark frame around the result:** zeros assumed outside the image.
-- **`conv2` on `uint8`.** Convert to `double` first; negative results can't be stored otherwise.
+- **`uint8` around a filter.** MATLAB's `conv2` returns `double`, but `I - B`, `I + 20` or storing $G_x$ as `uint8` cuts off everything below 0 and above 255. Convert `I` to `double` first.
 - **A blur kernel with a sum other than 1.** The picture gets brighter or darker.
 - **Showing $G_x$ without scaling.** Half of the values are negative and look black. Show `abs(Gx)` or use `imagesc`.
 - **Differentiating before smoothing.** The edge map is full of dots.
@@ -229,7 +229,7 @@ items:
 answer: [d, e, a, b, c]
 scoring: partial
 hint: 'Noise must go before the derivative, and the derivative before the strength.'
-explanation: 'In `uint8`, negative slopes would be cut off, so the conversion comes first. Blurring after the derivative would be possible mathematically, but the strength is nonlinear, so it must come after the smoothing.'
+explanation: '`uint8` can''t hold negative slopes, so the conversion comes first. Blurring after the derivative would be possible mathematically, but the strength is nonlinear, so it must come after the smoothing.'
 ```
 
 :::mcf-end

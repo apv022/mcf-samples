@@ -4,7 +4,7 @@ id: spring-2027-ensc-180
 title: 'ENSC 180: Introduction to Engineering Analysis'
 language: en-CA
 description: 'Independent study material for a first course in MATLAB and its use in engineering: programming, numerical methods, and algorithms from signal and image processing, robotics and communications. Written to support ENSC 180 at Simon Fraser University; not produced, reviewed or endorsed by SFU. MATLAB is a trademark of The MathWorks, Inc.'
-version: '1.0.0'
+version: "1.0.1"
 license: CC-BY-4.0
 authors:
 - Theoria course team

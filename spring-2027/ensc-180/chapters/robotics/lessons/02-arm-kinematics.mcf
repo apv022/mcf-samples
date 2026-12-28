@@ -35,14 +35,14 @@ The forearm points in the direction $\theta_1+\theta_2$, so
 $$x=L_1\cos\theta_1+L_2\cos(\theta_1+\theta_2),\qquad y=L_1\sin\theta_1+L_2\sin(\theta_1+\theta_2).$$
 
 ```matlab
+[x, y] = fk2([0.4 0.3], [30 45]*pi/180);
+fprintf('(%.4f, %.4f) m\n', x, y)
+
 function [x, y] = fk2(L, q)
 %FK2  Tip of a two-link arm. L = [L1 L2] in m, q = [q1 q2] in rad.
 x = L(1)*cos(q(1)) + L(2)*cos(q(1)+q(2));
 y = L(1)*sin(q(1)) + L(2)*sin(q(1)+q(2));
 end
-
-[x, y] = fk2([0.4 0.3], [30 45]*pi/180);
-fprintf('(%.4f, %.4f) m\n', x, y)
 ```
 ```text
 (0.4241, 0.4898) m
@@ -223,10 +223,10 @@ type: multiple_choice
 prompt: 'Near which position does `J\v` give extremely large joint speeds?'
 options:
 - id: a
-  text: When the elbow is at 90°
+  text: 'When the elbow is bent by 90°'
   feedback: There the determinant is largest.
 - id: b
-  text: When the shoulder angle is 0
+  text: 'When the shoulder angle is close to 0'
   feedback: '$\theta_1$ doesn''t appear in the determinant.'
 - id: c
   text: When the arm is almost straight
@@ -299,16 +299,16 @@ type: multiple_choice
 prompt: 'A target is at (−0.3, 0.4). `atan(y/x)` gives −53.1°. What is the right direction, and why does `atan` fail?'
 options:
 - id: a
-  text: '126.9°, because `atan` can''t tell $(-0.3,0.4)$ from $(0.3,-0.4)$'
+  text: '126.9°, because `atan` can''t see both signs'
   feedback: 'Correct: the quotient is the same.'
 - id: b
   text: −53.1° is right
   feedback: That points to the lower right.
 - id: c
-  text: '233.1°, because $x$ is negative'
+  text: '233.1°, because $x$ is negative and $y$ is positive'
   feedback: That is the third quadrant.
 - id: d
-  text: '53.1°, because the sign must be ignored'
+  text: '53.1°, because the sign must be ignored for $x<0$'
   feedback: That is the first quadrant.
 answer: a
 hint: Sketch the point.

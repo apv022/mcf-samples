@@ -76,6 +76,12 @@ A specification has four parts: the inputs with units and allowed sizes, the out
 Here is one finished example at the standard expected.
 
 ```matlab
+assert(parallel_r(6,3) == 2)                          % hand case
+assert(parallel_r(100,100) == 50)                     % equal resistors: half
+assert(isequal(parallel_r([0 0],[5 0]), [0 0]))       % limits
+assert(abs(parallel_r(1e9,47) - 47) < 1e-5)           % huge R2 changes nothing
+disp('parallel_r: ok')
+
 function Rp = parallel_r(R1, R2)
 %PARALLEL_R  Resistance in ohms of two resistors in parallel.
 %   Inputs in ohms, nonnegative, same size or one scalar.
@@ -86,12 +92,6 @@ end
 Rp = R1.*R2./(R1 + R2);
 Rp(R1 + R2 == 0) = 0;          % 0/0 when both are zero
 end
-
-assert(parallel_r(6,3) == 2)                          % hand case
-assert(parallel_r(100,100) == 50)                     % equal resistors: half
-assert(isequal(parallel_r([0 0],[5 0]), [0 0]))       % limits
-assert(abs(parallel_r(1e9,47) - 47) < 1e-5)           % huge R2 changes nothing
-disp('parallel_r: ok')
 ```
 ```text
 parallel_r: ok
@@ -130,13 +130,13 @@ function s = running_mean(x, w)
 %RUNNING_MEAN  Mean of the last w samples (fewer at the start).
 s = zeros(size(x));
 for k = 1:numel(x)
-    first = ...;               % first index of the window
+    first = 1;                 % REPLACE: first index of the window
     s(k) = mean(x(first:k));
 end
 end
 ```
 
-**Tests that must pass** (add at least two of your own per function):
+**Tests that must pass** (add at least two of your own per function; compare the temperatures with a tolerance such as `1e-9`):
 
 | Call | Expected |
 |---|---|

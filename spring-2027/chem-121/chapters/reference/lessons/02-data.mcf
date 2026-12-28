@@ -125,7 +125,7 @@ Atomic weight (in u, or g/mol), Pauling electronegativity $\chi$, first ionizati
 | 88 | Ra | radium | [226] | – | 5.278 | 221 |
 | 92 | U | uranium | 238.03 | – | 6.194 | 196 |
 
-To convert $I_1$ to kJ/mol, multiply by 96.485.
+To convert $I_1$ to kJ/mol, multiply by 96.485. A dash means that we give no electronegativity: light noble gases form no ordinary compounds, and for the elements from La on the published lists differ.
 
 *Sources: atomic weights: CIAAW, abridged standard atomic weights. Ionization energies: NIST Atomic Spectra Database. Electronegativities and covalent radii (Cordero and others, 2008): as compiled in the open* mendeleev *database. Different scales of radii give different numbers. Compare only within one column.*
 

@@ -195,17 +195,17 @@ prompt: |-
 options:
   - id: a
     text: |-
-      It comes out too high
+      It comes out too high, because the water dilutes the KHP
     feedback: |-
-      Water does not react with NaOH.
+      Dilution changes the concentration of KHP in the flask but not its moles.
   - id: b
     text: |-
-      Nothing, because the moles of KHP in the flask are unchanged
+      Nothing, because the moles of KHP are the same
     feedback: |-
       Correct.
   - id: c
     text: |-
-      It comes out too low
+      It comes out too low, because more NaOH is needed
     feedback: |-
       More NaOH would be needed only if there were more acid.
   - id: d
@@ -340,7 +340,7 @@ options:
       The direction is right, but an error that always has the same sign is systematic.
   - id: c
     text: |-
-      correct, because errors cancel in replicates
+      correct, because such errors cancel in replicates
     feedback: |-
       A consistent overshoot does not cancel.
   - id: d

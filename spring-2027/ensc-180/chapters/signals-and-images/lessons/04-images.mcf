@@ -35,7 +35,7 @@ A **grey-level image** is an $H\times W$ matrix. Element `(r,c)` is the brightne
 | `double` | any | 0 to 1 by convention |
 | `logical` | 0 or 1 | black or white |
 
-Image files usually give `uint8`. As you saw with floating-point numbers, `uint8` saturates and rounds, so convert before computing: `I = double(img)/255`. (With the Image Processing Toolbox: `im2double`.)
+Image files usually give `uint8`. As you saw with floating-point numbers, `uint8` saturates and rounds, so convert before computing: `I = double(img)/255`. (`im2double(img)` does the same; it needs no toolbox since R2014b.)
 
 `img = imread('part.png')` reads a file, `imwrite(img,'out.png')` writes one. To display without a toolbox: `imagesc(img); colormap(gray); axis image; colorbar`. `axis image` makes the pixels square.
 
@@ -254,11 +254,11 @@ explanation: '$\frac{45}{120}\cdot255=95.6$.'
 ```mcf-question
 id: im-uint8-bug
 type: multiple_choice
-prompt: '`img` is `uint8`. A student computes the difference of two frames with `d = img1 - img2` and finds changes only where the scene became brighter. Why?'
+prompt: '`img` is `uint8`. A student computes the difference of two frames with `d = img1 - img2` (`img1` is the later one) and finds changes only where the scene became brighter. Why?'
 options:
 - id: a
-  text: 'Negative differences saturate at 0; use `abs(double(img1) - double(img2))`'
-  feedback: Correct.
+  text: 'Negative differences saturate at 0'
+  feedback: 'Correct: use `abs(double(img1) - double(img2))`.'
 - id: b
   text: '`uint8` wraps around, so −1 becomes 255'
   feedback: That is C behaviour. MATLAB saturates.
@@ -303,11 +303,11 @@ options:
   text: Darkens the image
   feedback: That needs an exponent above 1.
 - id: b
-  text: Turns the image into black and white
+  text: 'Turns the image into pure black and white'
   feedback: That needs a threshold.
 - id: c
-  text: Brightens mid-tones and dark parts; black and white stay the same
-  feedback: Correct.
+  text: 'Brightens dark parts and mid-tones'
+  feedback: 'Correct: black and white stay the same.'
 - id: d
   text: Multiplies all values by 0.4
   feedback: 'It is a power, not a product.'

@@ -65,12 +65,12 @@ options:
       A stable offset can be corrected.
   - id: b
     text: |-
-      Precise and accurate. Nothing needs to be done
+      Precise and accurate. Nothing needs to be done, since the readings agree
     feedback: |-
       The mean is wrong by a hundred times the scatter.
   - id: c
     text: |-
-      Precise but not accurate. Recalibrate the balance or correct for the offset
+      Precise but not accurate. Correct for the constant offset
     feedback: |-
       The scatter is 0.0002 g and the shift 0.0213 g: a systematic error.
   - id: d
@@ -331,7 +331,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Extend the line to 1.84 and read the concentration
+      Extend the straight line of the standards to 1.84 and read the concentration
     feedback: |-
       Nobody has tested whether the line is straight there. At $A = 1.84$ only 1.4% of the light arrives.
   - id: b
@@ -341,7 +341,7 @@ options:
       That replaces a measurement by the assumption that you should be testing.
   - id: c
     text: |-
-      Dilute the unknown by a known factor, for example 10.00 mL to 25.00 mL, and measure again
+      Dilute 10.00 mL of the unknown to 25.00 mL and measure again
     feedback: |-
       The reading should fall near 0.74, inside the tested range.
   - id: d

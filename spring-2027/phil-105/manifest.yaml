@@ -3,7 +3,7 @@ kind: course
 id: spring-2027-phil-105
 title: "PHIL 105: Critical Thinking"
 language: en-CA
-version: "1.0.0"
+version: "1.0.1"
 description: "A complete self-study course in critical thinking that follows the published Spring 2027 calendar description of PHIL 105 at Simon Fraser University: building, analysing and evaluating arguments, logic and probability, updating beliefs, making decisions, experiments, statistics, fallacies and biases. Independent study material, not produced or endorsed by SFU."
 authors: ["Theoria course team"]
 license: CC-BY-4.0

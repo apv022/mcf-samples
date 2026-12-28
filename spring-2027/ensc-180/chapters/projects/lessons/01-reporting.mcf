@@ -160,10 +160,10 @@ type: multiple_choice
 prompt: Which sentence belongs in the summary of a report on a simulated projectile?
 options:
 - id: a
-  text: '"The simulation was carried out in MATLAB with the function `ode45`, as described below."'
+  text: '"The simulation was carried out in MATLAB with the function `ode45`, and the code is listed in the appendix."'
   feedback: 'That is method, not result.'
 - id: b
-  text: '"With drag the ball lands 96 m from the launcher, 38% less than without; halving the time step changes this by less than 0.1 m."'
+  text: '"With drag the ball lands 96 m from the launcher; a step half as long changes this by less than 0.1 m."'
   feedback: 'Correct: result, comparison, evidence.'
 - id: c
   text: '"The range is 96.27384 m."'
@@ -303,14 +303,14 @@ type: multiple_choice
 prompt: Which caption is best?
 options:
 - id: a
-  text: '"Plot of columns 1 and 2 of D."'
-  feedback: Describes the code.
+  text: '"Plot of columns 1 and 2 of the matrix D after the removal of `NaN`, made with `plot` and `hold on`."'
+  feedback: 'Describes the code, not the finding.'
 - id: b
-  text: '"Measured level (points) and fitted line. The level falls by 5.0 cm per minute; the missing reading at 3 min is not used."'
+  text: '"Measured level and fitted line. The level falls by 5.0 cm per minute; one missing reading is not used."'
   feedback: 'Correct: what is shown, the finding, the treatment of gaps.'
 - id: c
-  text: '"As one can see, the fit is very good."'
-  feedback: Gives an opinion without a number.
+  text: '"Measured level and fitted line. As one can see, the line describes the measured data very well indeed."'
+  feedback: 'Gives an opinion without a number.'
 - id: d
   text: '"Level against time."'
   feedback: It repeats the axis names.

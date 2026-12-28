@@ -203,7 +203,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Acid added to water does not release heat
+      Acid added to water releases no heat, but water added to acid does
     feedback: |-
       The same heat is released. It is only spread through more water.
   - id: b
@@ -213,12 +213,12 @@ options:
       The final amounts, and so the concentration, would be the same.
   - id: c
     text: |-
-      Acid is denser than water, so water would never mix with it
+      Acid is denser than water, so water poured on top would float and never mix with it
     feedback: |-
       They mix either way. The heat is the problem.
   - id: d
     text: |-
-      The large mass of water absorbs the heat of mixing, so nothing boils and spatters
+      The large mass of water takes up the heat, so nothing boils and spatters
     feedback: |-
       Correct.
 answer: d
@@ -265,7 +265,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Take them to the eyewash and rinse at once with the eyelids held open
+      Rinse it at the eyewash at once, holding the eyelids open
     feedback: |-
       Correct. Seconds matter with bases.
   - id: b
@@ -275,12 +275,12 @@ options:
       Rubbing spreads the base and scratches the cornea.
   - id: c
     text: |-
-      Look up section 4 of the SDS
+      Look up section 4 of the SDS before you touch the eye
     feedback: |-
       Useful, but someone else reads it while rinsing has already begun.
   - id: d
     text: |-
-      Neutralise it with a dilute acid
+      Neutralise the base with a dilute acid such as vinegar, then rinse with water
     feedback: |-
       Never. This adds a second corrosive material and heat.
 answer: a
@@ -413,22 +413,22 @@ prompt: |-
 options:
   - id: a
     text: |-
-      The gloves carry chemicals to surfaces that other people touch bare-handed
+      They carry chemicals to surfaces that others touch bare-handed
     feedback: |-
       Correct.
   - id: b
     text: |-
-      Gloves make the hands sterile
+      Gloves worn for that long make the hands sterile
     feedback: |-
-      Sterility is not the purpose in a chemistry lab.
+      They do not, and sterility is not the purpose in a chemistry lab.
   - id: c
     text: |-
-      Gloves conduct heat
+      Gloves conduct heat to the hands
     feedback: |-
       Not the main concern here.
   - id: d
     text: |-
-      Gloves are unnecessary when a lab coat is worn
+      Gloves are unnecessary as long as a lab coat is worn with its sleeves down
     feedback: |-
       They protect different things.
 answer: a

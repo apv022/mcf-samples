@@ -102,7 +102,7 @@ options:
   text: Finding the spring constant from ten hand measurements
   feedback: 'Noisy data and a known model: fit.'
 - id: c
-  text: Reading intermediate values from a printed table of exact steam properties
+  text: 'Reading between the lines of an exact steam table'
   feedback: 'Correct: exact values, no simple formula.'
 - id: d
   text: Finding a trend in monthly failure counts
@@ -349,7 +349,7 @@ items:
   text: Halve the program with a breakpoint or a printed value and see in which half the value goes wrong
 answer: [c, a, f, b, e, d]
 scoring: partial
-hint: First make the fault repeatable.
+hint: Secure what you have, then make the fault repeatable before you search.
 explanation: 'Halving finds the line in about $\log_2300\approx8$ steps. Changing things at random before the fault can be repeated usually adds a second one.'
 ```
 
@@ -382,7 +382,7 @@ options:
   feedback: Correct.
 answer: d
 hint: 'Select, square, add.'
-explanation: 'For `x = [1 -2 3]` the loop gives $1+9=10$. The four lines give 10, 4, 3 and an array.'
+explanation: 'For `x = [1 -2 3]` the loop gives $1+9=10$. Selecting first gives 10 as well; the others give 3 (a count), 4 (a squared count) and an array.'
 ````
 
 ```mcf-question

@@ -209,12 +209,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Beer's law is false at every other wavelength
+      Beer's law holds only there and fails at every other wavelength of the spectrum
     feedback: |-
       It holds elsewhere too, with a smaller $\varepsilon$.
   - id: b
     text: |-
-      The sensitivity is highest there, and a small wavelength error hardly changes $A$
+      The response is largest, and a small wavelength error hardly changes $A$
     feedback: |-
       Both reasons hold at the top of a peak.
   - id: c
@@ -315,12 +315,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Divide 1.62 by 3 and use the line
+      Divide 1.62 by 3, read the concentration from the line and multiply it by 3
     feedback: |-
       Arithmetic cannot stand in for a measurement if the law fails at 1.62.
   - id: b
     text: |-
-      Dilute the unknown by a known factor, about threefold, and measure again
+      Dilute the unknown about threefold by a known factor and measure again
     feedback: |-
       It then falls near 0.5, inside the calibrated range.
   - id: c

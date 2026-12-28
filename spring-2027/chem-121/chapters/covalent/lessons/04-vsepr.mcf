@@ -79,7 +79,7 @@ $\text{ICl}_4^-$: $7+28+1 = 36$ electrons. Four bonds (8) and 12 lone pairs on C
 
 $\text{I}_3^-$: $21+1 = 22$ electrons. Two bonds (4), six lone pairs outside (12), 6 left: three lone pairs on the central I. SN 5, all three equatorial: **linear**, 180°.
 
-**Check.** $\text{XeF}_4$ and $\text{XeF}_2$ are isoelectronic with these and have the same shapes.
+**Check.** $\text{XeF}_4$ and $\text{XeF}_2$ have the same numbers of valence electrons as these two ions and the same shapes.
 
 ## Worked example 3: a molecule with several centres
 
@@ -258,7 +258,7 @@ options:
       Xenon has three lone pairs here.
   - id: b
     text: |-
-      The three lone pairs take the equatorial positions, leaving the two F axial
+      The three lone pairs are equatorial, so the two F atoms are axial
     feedback: |-
       180° apart.
   - id: c
@@ -268,7 +268,7 @@ options:
       It does.
   - id: d
     text: |-
-      Two atoms attached to a central atom are always in line
+      Two atoms attached to a central atom are always in line, since they repel each other
     feedback: |-
       Water and SO₂ are bent.
 answer: b
@@ -368,12 +368,12 @@ options:
       No centre has these geometries.
   - id: c
     text: |-
-      109.5° and 180°
+      109.5° and 180°, since O is bonded to only two atoms
     feedback: |-
       Oxygen has two lone pairs, so the group is bent.
   - id: d
     text: |-
-      about 109.5° and slightly less than 109.5°
+      about 109.5° and slightly less than that
     feedback: |-
       Both centres have SN 4, O with two lone pairs.
 answer: d

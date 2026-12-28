@@ -144,7 +144,7 @@ c = 5 5 9 23 30
 ## Common mistakes and how to spot them
 
 - **`a < x < b`.** Always true or nonsense. Write `x > a & x < b`.
-- **`=` inside a condition.** `p(p = 3)` is a syntax error; you need `==`.
+- **`=` inside a condition.** `p(p = 3)` stops with an error; you need `==`.
 - **`p == NaN`.** Always false. Use `isnan`.
 - **Comparing decimals with `==`.** `0.1+0.2 == 0.3` is false. Use a tolerance: `abs(a-b) < 1e-9`. The floating-point lesson explains why.
 - **`&&` on arrays.** `&&` and `||` are for single true/false values in `if` and `while`. On arrays use `&` and `|`.
@@ -191,7 +191,7 @@ options:
   text: '`0  1  1`: only the first comparison is used'
   feedback: 'The second comparison is also applied, to 0 1 1.'
 - id: c
-  text: '`1  1  1`: each result of `3 < x` is 0 or 1, and both are less than 7'
+  text: '`1  1  1`: 0 and 1 are both less than 7'
   feedback: Correct.
 - id: d
   text: 'An error: chained comparisons are illegal'
@@ -260,7 +260,7 @@ explanation: '`D(:,2) > 20` has one true/false per row. Used as the row index wi
 ```mcf-question
 id: piecewise-order
 type: ordering
-prompt: 'Order the lines so that the script computes $y=x^2$ for $x<0$ and $y=\sqrt x$ for $x\ge0$, then displays the sum of `y`.'
+prompt: 'Order the lines so that the script computes $y=x^2$ for $x<0$ and $y=\sqrt x$ for $x\ge0$, then displays the sum of `y`. Create `y` before the mask, and fill the negative part first.'
 items:
 - id: a
   text: '`neg = x < 0;`'
@@ -314,8 +314,8 @@ prompt: |-
 
   ```matlab
   id   = [101 102 103 104];
-  load = [40 75 20 55];
-  [s, k] = sort(load);
+  kN   = [40 75 20 55];
+  [s, k] = sort(kN);
   disp(id(k(2)))
   ```
 answer: 101

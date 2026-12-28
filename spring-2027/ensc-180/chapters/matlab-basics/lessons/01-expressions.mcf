@@ -339,8 +339,8 @@ type: multiple_choice
 prompt: 'A student computes the height of a ramp of length 5 m at 30° with `h = 5*sin(30)` and gets `-4.9402`. What is the fault?'
 options:
 - id: a
-  text: '`sin` read 30 as radians. Use `5*sind(30)` or `5*sin(30*pi/180)`.'
-  feedback: Correct. The true height is 2.5 m.
+  text: '`sin` read 30 as radians'
+  feedback: 'Correct. Use `5*sind(30)` or `5*sin(30*pi/180)`; the true height is 2.5 m.'
 - id: b
   text: MATLAB rounded the angle
   feedback: No rounding of that size happens.

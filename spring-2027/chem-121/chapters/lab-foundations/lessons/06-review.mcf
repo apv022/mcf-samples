@@ -98,12 +98,12 @@ options:
       That applies to some pyrophoric materials, not to oxidizers in general.
   - id: b
     text: |-
-      Chain it to the wall
+      Chain it to the wall, so that it cannot fall over and break its valve
     feedback: |-
       That is for gas cylinders.
   - id: c
     text: |-
-      Keep it away from solvents, paper and other combustible material
+      Keep it away from solvents, paper and other fuels
     feedback: |-
       It is an oxidizer.
   - id: d
@@ -262,12 +262,12 @@ options:
       This does not cure curvature.
   - id: b
     text: |-
-      The scatter is random and more standards would help
+      The scatter is random, so more standards over the same range would improve the fit
     feedback: |-
       Random residuals would not run −, +, +, +, −.
   - id: c
     text: |-
-      The response curves, so a straight line is the wrong model over this range
+      The response curves, so a straight line is the wrong model here
     feedback: |-
       The signs form a pattern.
   - id: d

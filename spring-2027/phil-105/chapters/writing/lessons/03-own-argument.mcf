@@ -144,7 +144,7 @@ options:
 answer: a
 hint: 'Try the four tests on each.'
 explanation: |-
-  The first says who should do what and gives the grounds in brief. A critic can object that drivers would abuse it or that the city would lose income, which shows that there's something to argue about.
+  The thesis about the clinic says who should do what and gives the grounds in brief. A critic can object that drivers would abuse it or that the city would lose income, which shows that there's something to argue about.
 ```
 
 ```mcf-question
@@ -245,7 +245,7 @@ explanation: |-
 ```mcf-question
 id: p6
 type: ordering
-prompt: 'Put these stages into a sensible order for writing a short argumentative paper.'
+prompt: 'Put these stages of writing a short argumentative paper into the order that the lesson recommends.'
 items:
   - id: a
     text: 'Find evidence for the premises that a reader would doubt, and note what counts against you.'

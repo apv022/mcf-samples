@@ -278,12 +278,12 @@ options:
       That needs the factor $i$.
   - id: b
     text: |-
-      Molarity cannot be measured
+      Molarity cannot be measured accurately enough for such small changes
     feedback: |-
-      It is routinely.
+      It can, routinely, for example by titration.
   - id: c
     text: |-
-      It does not change with temperature, since it is based on masses
+      It is based on masses and does not change with temperature
     feedback: |-
       Volumes expand, masses do not.
   - id: d

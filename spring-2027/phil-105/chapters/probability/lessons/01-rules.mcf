@@ -151,7 +151,7 @@ options:
     text: 'Heavy November rain on early snow causes a flood that closes the highway next winter.'
     feedback: 'A more vivid story, and a special case of the first.'
   - id: d
-    text: 'A flood closes the highway next December.'
+    text: 'A flood closes the highway next January.'
     feedback: 'One way for the first to be true.'
 answer: a
 hint: 'Which one is true whenever any of the others is?'
@@ -201,7 +201,7 @@ prompt: 'A witness''s account has three parts, each 90% likely to be right, inde
 options:
   - id: a
     text: 'About 97%'
-    feedback: 'Taking away $0.1^3$ would be the chance that *at least one* part is right: 99.9%.'
+    feedback: '"And" can only bring the figure down from 90%, never up.'
   - id: b
     text: '90%'
     feedback: 'That''s one part.'

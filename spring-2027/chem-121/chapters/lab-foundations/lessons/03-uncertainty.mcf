@@ -239,7 +239,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Measuring a larger sample volume with a more precise device
+      Measuring a larger volume with a more precise device
     feedback: |-
       The volume contributes 2%, the mass 0.004%.
   - id: b
@@ -249,12 +249,12 @@ options:
       Digits do not create precision.
   - id: c
     text: |-
-      Weighing the sample five times
+      Weighing the sample five times and averaging
     feedback: |-
       This improves a contribution that is already negligible.
   - id: d
     text: |-
-      Using a balance that reads to 0.00001 g
+      Using a balance that reads to 0.00001 g instead of 0.0001 g
     feedback: |-
       The mass is already 500 times better than needed.
 answer: a
@@ -345,17 +345,17 @@ prompt: |-
 options:
   - id: a
     text: |-
-      "Titrant that stayed as a drop on the buret tip was counted as delivered, which makes the calculated acid concentration slightly high."
+      "Drops left on the buret tip were counted as delivered, so the acid concentration is slightly high."
     feedback: |-
       It names a cause and a direction.
   - id: b
     text: |-
-      "There was human error and the equipment was not perfect."
+      "There was human error, the equipment was not perfect, and some of the values may have been misread by the group."
     feedback: |-
       Nothing here can be checked or improved.
   - id: c
     text: |-
-      "Our percent error was 3.1%, so the experiment was accurate."
+      "Our percent error was 3.1%, which is less than 5%, so the experiment was accurate."
     feedback: |-
       A number is not an explanation, and "accurate" needs a comparison with the uncertainty.
   - id: d

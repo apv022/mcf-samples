@@ -21,7 +21,7 @@ type: multiple_choice
 prompt: You have a table of the exact values of a special function at 50 points and need values between them. Which method fits the situation?
 options:
 - id: a
-  text: 'Interpolation, for example a spline'
+  text: 'Interpolation with a spline'
   feedback: 'Correct: the data are exact, so the curve should pass through them.'
 - id: b
   text: A Monte Carlo simulation
@@ -137,7 +137,7 @@ explanation: '$s_{\bar x}=0.10/5=0.02$ V. The deviation is 0.04 V, which is 2 st
 ```mcf-question
 id: mr-mc-order
 type: ordering
-prompt: Order the lines so that they estimate the probability that the sum of two dice is at least 10.
+prompt: Order the lines so that they estimate the probability that the sum of two dice is at least 10. Set the seed first.
 items:
 - id: a
   text: '`p = mean(s >= 10);`'

@@ -148,8 +148,8 @@ options:
   text: 'It is right to three digits, like the data'
   feedback: Only for a condition number near 1.
 - id: b
-  text: 'It may have no correct digits, because the measurement errors can be amplified by up to $5\times10^8$'
-  feedback: Correct.
+  text: 'It may have no correct digits, because of the errors in `b`'
+  feedback: 'Correct: they can be amplified by up to $5\times10^8$.'
 - id: c
   text: 'MATLAB should have refused, because the matrix is singular'
   feedback: 'It is ill-conditioned, not singular; the warning comes near $10^{16}$.'

@@ -273,7 +273,7 @@ explanation: 'The DC gain is 1.2, so the output is 6. As a smoothing filter it s
 ```mcf-question
 id: fi-order
 type: ordering
-prompt: 'Order the lines that smooth a recording with a 21-point average and report the noise reduction in the settled part, where the true signal is constant.'
+prompt: 'Order the lines that smooth a recording with a 21-point average and report the noise reduction in the settled part, where the true signal is constant. Choose the settled samples after filtering.'
 items:
 - id: a
   text: '`M = 21;`'

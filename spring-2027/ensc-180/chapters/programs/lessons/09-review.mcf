@@ -189,7 +189,7 @@ options:
   feedback: 'At exactly 4000 this says turbulent, but the rule says "above 4000".'
 answer: c
 hint: 'Test 1000, 2300, 4000 and 9000 in each.'
-explanation: 'Only the first chain gives laminar, transitional, transitional, turbulent for those four values.'
+explanation: 'Only `Re < 2300`, then `Re <= 4000`, then `else` gives laminar, transitional, transitional, turbulent for those four values.'
 ```
 
 ````mcf-question
@@ -240,16 +240,16 @@ type: multiple_choice
 prompt: 'Which stopping rule is best for an iteration that produces values `xnew` from `xold` of unknown size?'
 options:
 - id: a
-  text: '`xnew == xold`'
-  feedback: Rounding may make the values alternate in the last digit forever.
+  text: '`xnew == xold`, at most 100 passes'
+  feedback: 'The values may alternate in the last digit, so all 100 passes run for nothing.'
 - id: b
-  text: '`abs(xnew-xold) <= tol*abs(xnew)` or 100 passes, whichever comes first'
+  text: '`abs(xnew-xold) <= tol*abs(xnew)`, at most 100 passes'
   feedback: 'Correct: a relative test plus a limit.'
 - id: c
-  text: Always 10 passes
+  text: 'Always 10 passes, without comparing the values'
   feedback: 'May be too few, and you would not know.'
 - id: d
-  text: '`abs(xnew-xold) < 0.001`'
+  text: '`abs(xnew-xold) < 0.001`, however many passes it takes'
   feedback: 'Too loose for values near $10^{-6}$ and too strict for values near $10^{20}$.'
 answer: b
 hint: 'Think about a result near $10^{-9}$.'

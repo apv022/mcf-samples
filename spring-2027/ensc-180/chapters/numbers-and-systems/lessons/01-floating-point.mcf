@@ -321,13 +321,13 @@ type: multiple_choice
 prompt: 'What happens with `t = 0; while t ~= 1, t = t + 0.1; end`?'
 options:
 - id: a
-  text: It ends after 11 passes
+  text: 'It ends after 11 passes, because of rounding'
   feedback: 'After 11 passes `t` is about 1.1.'
 - id: b
-  text: 'The loop never ends, because `t` passes 1 without being exactly 1'
-  feedback: Correct.
+  text: 'It never ends, because `t` misses 1'
+  feedback: 'Correct: it passes 1 without being exactly 1.'
 - id: c
-  text: MATLAB reports an error
+  text: 'It stops with an error, because `t` exceeds 1'
   feedback: Nothing here is illegal.
 - id: d
   text: It ends after 10 passes

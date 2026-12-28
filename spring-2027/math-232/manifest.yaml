@@ -9,7 +9,7 @@ description: >-
   with applications and short proofs. Not produced or endorsed by Simon Fraser University.
 authors: ["Theoria course team"]
 license: CC-BY-4.0
-version: "1.0.0"
+version: "1.0.1"
 subjects: [mathematics, linear algebra]
 keywords: [linear systems, matrices, determinants, vector spaces, eigenvalues, orthogonality, least squares, linear transformations]
 level:

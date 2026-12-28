@@ -194,12 +194,12 @@ options:
       Hund's rule concerns orbitals of equal energy.
   - id: c
     text: |-
-      A 2s electron penetrates the 1s shell and is shielded less than a 2p electron
+      A 2s electron penetrates the 1s shell and is shielded less
     feedback: |-
       Hydrogen has no other electrons, so there is no shielding.
   - id: d
     text: |-
-      Lithium has more protons, and that separates s from p
+      Lithium has more protons, and a larger nuclear charge alone separates s from p
     feedback: |-
       A larger $Z$ alone, as in $\text{Li}^{2+}$, gives no splitting.
 answer: c

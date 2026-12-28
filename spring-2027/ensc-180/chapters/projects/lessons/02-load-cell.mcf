@@ -174,7 +174,7 @@ Starter code:
 % calibrate_load_cell.m   m in kg, v in mV
 D = dlmread('load_cell.csv', ',', 1, 0);
 m = D(:,1);  v = D(:,2);
-bad = ...;                          % logical: failed readings
+bad = false(size(v));               % REPLACE: true for each failed reading
 fprintf('%d of %d readings excluded (row %s)\n', sum(bad), numel(v), num2str(find(bad)'))
 m = m(~bad);  v = v(~bad);
 
@@ -255,8 +255,8 @@ options:
   text: 'Both meet it, because both have an RMSE below 0.10 kg'
   feedback: An RMSE is a typical error; the requirement limits the largest one.
 - id: c
-  text: 'The quadratic calibration meets it (largest error about 0.05 kg); the linear one doesn''t (about 0.13 kg)'
-  feedback: Correct.
+  text: 'The quadratic calibration meets it; the linear one doesn''t'
+  feedback: 'Correct: largest errors about 0.05 kg and 0.13 kg.'
 - id: d
   text: 'The linear one is better, because it has fewer coefficients'
   feedback: Simplicity counts only when the simpler model is accurate enough.
@@ -274,8 +274,8 @@ options:
   text: The noise is larger there
   feedback: 'Possible, but unknown; and that is the point.'
 - id: b
-  text: '12 mV lies outside the calibrated range, and nobody has checked how the sensor behaves there'
-  feedback: Correct. The bar may even be overloaded.
+  text: '12 mV lies outside the calibrated range'
+  feedback: 'Correct: nobody has checked how the sensor behaves there. The bar may even be overloaded.'
 - id: c
   text: The square of 12 is too large for a double
   feedback: Far from it.

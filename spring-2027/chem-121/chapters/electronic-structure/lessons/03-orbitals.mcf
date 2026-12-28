@@ -221,12 +221,12 @@ options:
       The distribution is wide.
   - id: c
     text: |-
-      It cannot have a definite position and a definite momentum at the same time
+      It cannot have a definite position and momentum at the same time
     feedback: |-
       This is why there are no orbits.
   - id: d
     text: |-
-      Our instruments are not yet good enough to follow it
+      Our instruments are not yet good enough to follow its path around the nucleus
     feedback: |-
       The limit is in nature, not in the instrument.
 answer: c
@@ -338,7 +338,7 @@ options:
       s orbitals have none there.
   - id: b
     text: |-
-      The electron is repelled by the nucleus at short distances
+      The electron is repelled by the nucleus at short distances and turns back before it gets there
     feedback: |-
       It is attracted.
   - id: c
@@ -348,7 +348,7 @@ options:
       It says nothing about a single point.
   - id: d
     text: |-
-      A sphere of radius zero has no area, so the probability for the *distance* $r = 0$ is zero
+      A sphere of radius zero has no area, so the distance $r = 0$ has zero probability
     feedback: |-
       The factor $4\pi r^2$ vanishes.
 answer: d

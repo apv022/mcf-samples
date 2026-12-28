@@ -35,7 +35,7 @@ The first two are easy, because the computer tells you. Logic faults show only i
 
 ## Reading an error message
 
-A message has three parts: what went wrong, in which function, on which line. Read the *first* line and go to the *last* function that is yours. Common messages, translated:
+A message has three parts: what went wrong, in which function, on which line. Read the *first* line. MATLAB then lists the lines that were active, the innermost first: go to the *first* one that is in your own code. Common messages, translated:
 
 | Message (MATLAB) | Usual cause |
 |---|---|
@@ -63,16 +63,16 @@ Don't stare at the code and don't change lines at random. Work like this:
 `assert(condition, message)` stops the program if the condition is false. A test is a call with a known answer inside an assertion:
 
 ```matlab
-function a = wrap_deg(a)
-%WRAP_DEG  Wrap angles in degrees into [-180, 180).
-a = mod(a + 180, 360) - 180;
-end
-
 assert(wrap_deg(0) == 0)
 assert(wrap_deg(190) == -170)
 assert(wrap_deg(-190) == 170)
 assert(isequal(wrap_deg([360 540]), [0 -180]))
 disp('all tests passed')
+
+function a = wrap_deg(a)
+%WRAP_DEG  Wrap angles in degrees into [-180, 180).
+a = mod(a + 180, 360) - 180;
+end
 ```
 ```text
 all tests passed
@@ -108,6 +108,8 @@ For numbers of any size use a relative tolerance: `abs(x - y) <= 1e-9*max(abs(x)
 *State.* This function should return the largest *gap* between neighbouring sorted values. For `[7 1 4]` it should give 3. It gives 6.
 
 ```matlab
+disp(largest_gap([7 1 4]))
+
 function g = largest_gap(v)
 v = sort(v);
 g = 0;
@@ -118,8 +120,6 @@ for k = 1:numel(v)-1
     end
 end
 end
-
-disp(largest_gap([7 1 4]))
 ```
 ```text
 6
@@ -233,8 +233,8 @@ prompt: |-
   ```
 options:
 - id: a
-  text: 'Line 5: it divides by the number of all elements, not of the positive ones'
-  feedback: 'Correct: 8/3 = 2.6667, but 8/2 = 4.'
+  text: 'Line 5: the divisor is wrong'
+  feedback: 'Correct: it counts all elements, not only the positive ones. 8/3 = 2.6667, but 8/2 = 4.'
 - id: b
   text: 'Line 3: it should be `>= 0`'
   feedback: 'Zero adds nothing to the sum here, and there is no zero in the input.'
@@ -354,11 +354,11 @@ options:
   text: Friction must have been included
   feedback: Friction would reduce the energy.
 - id: b
-  text: '5% is acceptable numerical noise'
+  text: '5% is acceptable numerical noise for a simulation'
   feedback: Growth on every swing is systematic and will become arbitrarily large.
 - id: c
-  text: 'The program or its time step is at fault, because energy should be conserved'
-  feedback: 'Correct: the conservation law acts as a test.'
+  text: 'The program or its time step is at fault'
+  feedback: 'Correct: energy should be conserved, and the law acts as a test.'
 - id: d
   text: The pendulum is gaining energy from gravity
   feedback: Gravity only exchanges kinetic and potential energy.

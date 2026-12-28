@@ -49,7 +49,7 @@ It is the *smallest* subspace containing those vectors. This gives a fast proof 
 
 **(c)** $L=\{(x,y):xy=0\}$, the two axes together. It contains $\mathbf0$ and is closed under scaling. But $(1,0)+(0,1)=(1,1)$ isn't in $L$. **Not** a subspace.
 
-(b) and (c) show that no condition follows from the others: you have to test all of them.
+(b) and (c) show that neither closure condition follows from the other: you have to test both.
 
 ## The null space
 
@@ -173,8 +173,8 @@ type: ordering
 prompt: |-
   Order the proof that the intersection $H\cap K$ of two subspaces of $\mathbb R^n$ is a subspace.
 items:
-  - {id: zero, text: '$\mathbf0$ is in $H$ and in $K$, so it is in $H\cap K$.'}
-  - {id: take, text: 'Let $\mathbf u,\mathbf v\in H\cap K$ and let $c$ be a scalar. Then $\mathbf u,\mathbf v$ are in $H$ and also in $K$.'}
+  - {id: zero, text: 'First condition: $\mathbf0$ is in $H$ and in $K$, so it is in $H\cap K$.'}
+  - {id: take, text: 'For the other two conditions, let $\mathbf u,\mathbf v\in H\cap K$ and let $c$ be a scalar. Then $\mathbf u,\mathbf v$ are in $H$ and also in $K$.'}
   - {id: closed, text: '$H$ is closed, so $\mathbf u+\mathbf v$ and $c\mathbf u$ are in $H$. In the same way they are in $K$.'}
   - {id: both, text: 'Being in both, $\mathbf u+\mathbf v$ and $c\mathbf u$ are in $H\cap K$, so $H\cap K$ is a subspace.'}
 answer: [zero, take, closed, both]

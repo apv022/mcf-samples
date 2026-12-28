@@ -236,8 +236,8 @@ options:
   text: '$A=2$; both need the same power'
   feedback: 'OOK: $\frac{0+4}{2}=2$. BPSK: 1.'
 - id: c
-  text: '$A=2$; BPSK needs half the average power (1 against 2)'
-  feedback: Correct.
+  text: '$A=2$; BPSK needs half as much'
+  feedback: 'Correct: 1 against 2.'
 - id: d
   text: '$A=\sqrt2$; both need the same power'
   feedback: 'Equal power, but a smaller distance.'

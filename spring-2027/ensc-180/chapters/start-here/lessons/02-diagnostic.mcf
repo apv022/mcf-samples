@@ -247,7 +247,7 @@ options:
   feedback: '`p or q` is true, so its negation is false.'
 answer: b
 hint: Work from the innermost brackets outward.
-explanation: '`p or q` is true and `not q` is true, so the first expression is true and the other three are false. Review *Logic*.'
+explanation: '`p or q` is true and `not q` is true, so `(p or q) and (not q)` is true. The other three are false. Review *Logic*.'
 ```
 
 :::mcf-end

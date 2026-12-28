@@ -306,12 +306,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      The steps all release the same heat
+      The steps all release the same heat as the real reaction
     feedback: |-
       They usually differ.
   - id: b
     text: |-
-      Enthalpy is a state function, so its change depends only on the start and the end
+      Enthalpy is a state function: only the start and the end count
     feedback: |-
       Correct.
   - id: c
@@ -321,7 +321,7 @@ options:
       $q$ depends on the path in general. Only at constant pressure does it equal $\Delta H$.
   - id: d
     text: |-
-      The steps are always faster than the real reaction
+      The steps are always faster than the real reaction, so they decide the heat
     feedback: |-
       Rate has nothing to do with it.
 answer: b

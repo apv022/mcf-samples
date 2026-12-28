@@ -191,8 +191,8 @@ type: multiple_choice
 prompt: 'A student uses the forward difference with $h=10^{-17}$ at $x=1$ and gets exactly 0. Why?'
 options:
 - id: a
-  text: '`1 + 1e-17` rounds to 1, so the numerator is 0'
-  feedback: 'Correct: $h$ is below half the gap `eps`.'
+  text: '`1 + 1e-17` rounds to exactly 1'
+  feedback: 'Correct: $h$ is below half the gap `eps`, so the numerator is 0.'
 - id: b
   text: The truncation error is too large
   feedback: 'With such a tiny $h$ it is negligible.'
@@ -255,13 +255,13 @@ options:
   text: The computer has too few digits
   feedback: Truncation error is independent of this.
 - id: b
-  text: The code uses a one-sided formula or wrong points somewhere
-  feedback: 'Correct: slope 1 means first order.'
+  text: 'The code uses a one-sided formula'
+  feedback: 'Correct, or it uses wrong points somewhere: slope 1 means first order.'
 - id: c
   text: The function is too smooth
   feedback: Smooth functions show the expected order.
 - id: d
-  text: Rounding error
+  text: 'Rounding error in the numerator'
   feedback: 'Rounding shows on the left side, with a negative slope.'
 answer: b
 hint: The slope is the order of the method.

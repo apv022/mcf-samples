@@ -201,13 +201,13 @@ options:
   text: Go back to −999 so that the mean is a number
   feedback: The number would be meaningless.
 - id: b
-  text: Replace NaN by 0
+  text: 'Replace each `NaN` by 0, so that `mean` works again'
   feedback: That pulls the mean toward 0.
 - id: c
-  text: 'Average the valid values only: `x = D(:,2); mean(x(~isnan(x)))`'
-  feedback: 'Correct, and say how many were excluded.'
+  text: 'Average only the values that are not `NaN`'
+  feedback: 'Correct: `x = D(:,2); mean(x(~isnan(x)))`. Say how many were excluded.'
 - id: d
-  text: Delete column 2
+  text: 'Delete column 2, because its data are incomplete'
   feedback: One missing reading does not spoil a column.
 answer: c
 hint: 'NaN is doing its job here: it warns you.'
@@ -274,17 +274,17 @@ type: multiple_choice
 prompt: Which set of checks best protects you when you open an unknown data file?
 options:
 - id: a
-  text: Compute the mean of everything
-  feedback: A mean hides codes and unit errors.
+  text: 'Load it and compare the mean of every column with what you expect'
+  feedback: 'A mean hides codes and unit errors.'
 - id: b
-  text: 'Look at the text of the file, then print size, minimum, maximum and the number of NaN for each column'
-  feedback: Correct.
+  text: 'Read its first lines, then print size, minimum and maximum per column'
+  feedback: 'Correct. Count the NaN in each column as well.'
 - id: c
-  text: Check that no error message appears
-  feedback: Reading −999 raises no error.
+  text: 'Load it twice, with two different functions, and check that no error appears'
+  feedback: 'Reading −999 raises no error.'
 - id: d
-  text: Plot only the column you need
-  feedback: You might not notice shifted columns or codes in others.
+  text: 'Plot the column you need and look for a smooth curve'
+  feedback: 'You might not notice shifted columns or codes in others.'
 answer: b
 hint: Which faults are silent?
 explanation: 'The size catches a wrong separator or header, and the extremes catch codes and unit errors. Both take one line of code.'

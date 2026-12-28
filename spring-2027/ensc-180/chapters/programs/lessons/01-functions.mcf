@@ -40,7 +40,7 @@ end
 
 Call it as `circle_area(0.1)`. The names in the call need not match: `s = circle_area(pipeDiam)` works.
 
-A script may also contain functions at its end, called **local functions**. (Octave needs functions in a script to be defined *before* the line that calls them. Separate files work the same in both.)
+A script may also contain functions, called **local functions**. Put them at the end of the script, after the last statement, as the samples of this course do: every MATLAB version accepts that (since R2024a they may stand anywhere). Octave needs functions in a script to be defined *before* the line that calls them. Separate files work the same in both. Only the script itself can call its local functions, so when a later sample uses a function again, save the function in its own file.
 
 ## Several inputs and outputs
 
@@ -71,14 +71,14 @@ Outputs are matched **by position**. If you ask for fewer, you get the first one
 Variables inside a function are **local**. They are created when it is called and vanish when it ends. The function can't see the caller's variables, and changing an input inside does not change the caller's copy.
 
 ```matlab
+x = 5;
+y = double_it(x);
+fprintf('x = %d, y = %d\n', x, y)
+
 function y = double_it(x)
 x = 2*x;
 y = x;
 end
-
-x = 5;
-y = double_it(x);
-fprintf('x = %d, y = %d\n', x, y)
 ```
 ```text
 x = 5, y = 10
@@ -111,6 +111,8 @@ Handles let you pass a function to another function. `integral(@(x) x.^2, 0, 1)`
 `nargin` is the number of inputs that were actually given. Use it for defaults:
 
 ```matlab
+fprintf('%.3f %.3f\n', drag_force(10, 0.01), drag_force(10, 0.01, 1.0))
+
 function F = drag_force(v, A, Cd)
 %DRAG_FORCE  Drag in newtons; Cd is 0.47 (sphere) if omitted.
 if nargin < 3
@@ -119,8 +121,6 @@ end
 rho = 1.225;                 % kg/m^3
 F = 0.5*rho*Cd*A.*v.^2;
 end
-
-fprintf('%.3f %.3f\n', drag_force(10, 0.01), drag_force(10, 0.01, 1.0))
 ```
 ```text
 0.288 0.613
@@ -137,12 +137,12 @@ Newer MATLAB versions also offer an `arguments` block for this. Octave 8 does no
 *Solve.*
 
 ```matlab
+fprintf('%.4f ohm\n', wire_resistance(1.68e-8, 10, 1.0))
+
 function R = wire_resistance(rho, len, dmm)
 %WIRE_RESISTANCE  R in ohms. rho in ohm*m, len in m, dmm in mm.
 R = rho*len./circle_area(dmm/1000);
 end
-
-fprintf('%.4f ohm\n', wire_resistance(1.68e-8, 10, 1.0))
 ```
 ```text
 0.2139 ohm
@@ -159,14 +159,14 @@ fprintf('%.4f ohm\n', wire_resistance(1.68e-8, 10, 1.0))
 *Solve.*
 
 ```matlab
+fprintf('%.6f  exact %.6f\n', mean_value(@sin, 0, pi), 2/pi)
+
 function m = mean_value(f, a, b)
 n = 1000;
 h = (b - a)/n;
 x = a + ((1:n) - 0.5)*h;
 m = mean(f(x));
 end
-
-fprintf('%.6f  exact %.6f\n', mean_value(@sin, 0, pi), 2/pi)
 ```
 ```text
 0.636620  exact 0.636620
@@ -274,7 +274,7 @@ prompt: |-
   ```
 options:
 - id: a
-  text: It displays 16
+  text: 'It displays 16'
   feedback: 'Only if `R` were passed in as an input.'
 - id: b
   text: It displays 2
@@ -283,8 +283,8 @@ options:
   text: It displays 0
   feedback: MATLAB does not fill undefined variables with zero.
 - id: d
-  text: 'An error: `R` is undefined inside `ohm`'
-  feedback: 'Correct: functions can''t see the caller''s variables.'
+  text: 'An error'
+  feedback: 'Correct: `R` is undefined inside `ohm`, because functions can''t see the caller''s variables.'
 answer: d
 hint: 'What is in the function''s own workspace?'
 explanation: 'Only `i` exists inside `ohm`. Fix: `function v = ohm(i, R)` and call `ohm(2, R)`.'
@@ -367,13 +367,13 @@ type: multiple_choice
 prompt: 'A teammate''s function computes a stress and ends with `fprintf(''%.1f MPa\n'', s)`, with no output variable. Why is this a problem?'
 options:
 - id: a
-  text: '`fprintf` is not allowed inside functions'
-  feedback: It is allowed.
+  text: '`fprintf` is not allowed inside functions, only in scripts'
+  feedback: 'It is allowed everywhere.'
 - id: b
-  text: 'The value can''t be stored or used in further calculations; it should be returned as an output'
-  feedback: Correct.
+  text: 'The value can''t be used in further calculations'
+  feedback: 'Correct: it should be returned as an output.'
 - id: c
-  text: The value is rounded inside the workspace
+  text: 'The value is rounded inside the workspace to one decimal'
   feedback: 'Printing doesn''t change stored values.'
 - id: d
   text: 'Functions can''t use the unit MPa'

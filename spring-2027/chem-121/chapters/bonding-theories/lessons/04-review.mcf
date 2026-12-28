@@ -248,12 +248,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      In ethene the π overlap must be given up, in ethane the σ overlap is unchanged by rotation
+      Rotation destroys the π overlap in ethene but leaves the σ overlap in ethane
     feedback: |-
       Correct.
   - id: b
     text: |-
-      The σ bond of ethene is stronger
+      The σ bond of ethene is shorter and stronger, so it resists being twisted much more
     feedback: |-
       The π bond makes the difference.
   - id: c

@@ -334,7 +334,7 @@ explanation: |-
 id: c4
 type: multiple_choice
 prompt: |-
-  Of 100 small studies of a useless treatment, about how many will be "significant" at the 0.05 level, and what will the journals look like if they print only significant results?
+  A hundred small studies each test whether a treatment brings a benefit. In fact it does nothing. About how many will be "significant" at the 0.05 level, and what will the journals look like if they print only significant results?
 options:
   - id: a
     text: 'About 5, and every printed study will say that the treatment works.'

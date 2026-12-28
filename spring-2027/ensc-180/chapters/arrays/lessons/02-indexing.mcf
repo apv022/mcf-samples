@@ -83,7 +83,7 @@ The right side must be a single number (copied everywhere) or have as many eleme
 
 **Growing.** Assigning past the end enlarges the array and fills the gap with zeros. With `v = [1 2 3]`, `v(6) = 9` makes `[1 2 3 0 0 9]`. Reading past the end, by contrast, is an error: "Index exceeds the number of array elements."
 
-**Deleting.** Assign the empty array: `v(2) = []` removes the second element and closes the gap. For a matrix you can delete whole rows or columns only: `A(2,:) = []`.
+**Deleting.** Assign the empty array: `v(2) = []` removes the second element and closes the gap. With two subscripts you can delete whole rows or columns only: `A(2,:) = []`.
 
 Deleting shifts everything after it. That makes deleting inside a loop dangerous; collect the indices first and delete once.
 

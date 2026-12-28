@@ -46,7 +46,7 @@ A useful pattern has four steps:
 
 *Weak:* "The result was off because of human error. More trials would make it more accurate."
 
-*Strong:* "The mean of 5.09% lies 1.8% above the label value of 5.00%, outside the interval of ±0.02%. Random scatter therefore does not explain the difference. If the end point was overshot by one drop (0.05 mL of 21.00 mL), the result would be 0.24% too high, too little to account for it. The label may be rounded, or the density of the sample may differ from the 1.006 g/mL assumed."
+*Strong:* "The mean of 5.09% lies 1.8% above the label value of 5.00%, outside the interval of ±0.03%. Random scatter therefore does not explain the difference. If the end point was overshot by one drop (0.05 mL of 21.00 mL), the result would be 0.24% too high, too little to account for it. The label may be rounded, or the density of the sample may differ from the 1.006 g/mL assumed."
 
 The strong version uses numbers to *rule out* an explanation.
 
@@ -64,7 +64,7 @@ The improved version names the quantity, the sample, the method and the standard
 
 *Result, first version:* "molarity = 0.8522864".
 
-*Improved:* "$c(\text{CH}_3\text{COOH}) = 0.852\pm0.003$ mol/L ($N = 3$, 95% confidence)."
+*Improved:* "$c(\text{CH}_3\text{COOH}) = 0.852\pm0.005$ mol/L ($N = 3$, 95% confidence)."
 
 ## A harmless rehearsal at home
 
@@ -211,7 +211,7 @@ options:
       Quantity, sample, conditions and fit.
   - id: d
     text: |-
-      "Figure 2. The graph shows that the experiment was a success."
+      "Figure 2. The graph shows that the experiment was a success, because all of the points lie very close to the straight line that we drew."
     feedback: |-
       A judgement without content.
 answer: c

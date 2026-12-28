@@ -191,9 +191,9 @@ options:
       There are no molecules in it.
   - id: b
     text: |-
-      The solid contains no ions
+      The solid contains no ions, since they form only on melting
     feedback: |-
-      It consists entirely of ions.
+      It consists entirely of ions, cold or hot.
   - id: c
     text: |-
       In the solid the ions are fixed in place
@@ -318,7 +318,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      The second electron would have to come from the core, and no lattice energy can repay that
+      The second electron is a core electron, and no lattice energy repays its cost
     feedback: |-
       4562 kJ/mol.
   - id: b
@@ -328,7 +328,7 @@ options:
       It has eleven.
   - id: c
     text: |-
-      A 2+ ion would repel all anions
+      A 2+ ion would repel the anions around it, so that no crystal could hold together
     feedback: |-
       It would attract them more strongly.
   - id: d

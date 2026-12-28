@@ -18,7 +18,7 @@ id: error-guide-notes
 title: From the message to the cause
 :::
 
-Read the first line of the message, then go to the *last* line of your own code that is listed. Before you change anything, print the size and class of every variable in that line with `whos`. Most messages of a beginner are about sizes.
+Read the first line of the message. MATLAB lists the active lines below it, the innermost first: go to the *first* one that is in your own code. Before you change anything, print the size and class of every variable in that line with `whos`. Most messages of a beginner are about sizes.
 
 ## Messages
 
@@ -40,8 +40,8 @@ The Octave texts are from version 8.4. MATLAB's wording varies a little between 
 | Matrix is singular to working precision (warning) | `matrix singular to machine precision` | Dependent equations | `rank(A)`; did you use one equation twice? |
 | Matrix is close to singular or badly scaled (warning) | `matrix singular to machine precision`, sometimes with `rcond = ...` | Ill-conditioned system, or very different units | `cond(A)`; change units |
 | Function values at the interval endpoints must differ in sign | `fzero: not a valid initial bracketing` | No sign change in the bracket | plot the function |
-| Unable to open file / fopen returns −1 | `dlmread: unable to open file 'run.csv'` | Wrong folder or name | `pwd`, `ls` |
-| Returned function must be a column vector | (Octave may accept a row) | `ode45` function returns a row | use `;` between the derivatives |
+| Unable to find or open 'run.csv' (`readmatrix`); `fopen` returns −1 | `dlmread: unable to open file 'run.csv'` | Wrong folder or name | `pwd`, `ls` |
+| `@(t,y)...` must return a column vector | (Octave may accept a row) | `ode45` function returns a row | use `;` between the derivatives |
 
 ## Faults without a message
 
@@ -100,11 +100,11 @@ type: multiple_choice
 prompt: '`t = 0:0.1:2; v = diff(x)./diff(t); plot(t, v)` stops with "Vectors must be the same length". What is the best repair?'
 options:
 - id: a
-  text: 'Add a zero: `plot(t, [v 0])`'
+  text: 'Add a zero at the end: `plot(t, [v 0])`'
   feedback: 'It runs, but draws a false drop to zero at the end.'
 - id: b
-  text: 'Plot against the midpoints: `plot((t(1:end-1)+t(2:end))/2, v)`'
-  feedback: 'Correct: `diff` has one element less, and each value belongs to the middle of its interval.'
+  text: 'Plot against the midpoints of `t`'
+  feedback: 'Correct: `plot((t(1:end-1)+t(2:end))/2, v)`. `diff` has one element less, and each value belongs to the middle of its interval.'
 - id: c
   text: '`plot(t(2:end-1), v)`'
   feedback: 'This has two elements less than `t`, so it is still wrong by one.'

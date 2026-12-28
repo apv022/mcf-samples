@@ -249,11 +249,11 @@ type: multiple_choice
 prompt: 'In a projectile simulation the drag term is coded as `-kap*s(4)^2` for the vertical acceleration (plus gravity). What goes wrong?'
 options:
 - id: a
-  text: The ball never comes down
+  text: 'The ball never comes down, because the drag is too large'
   feedback: Gravity still acts.
 - id: b
-  text: 'When the ball falls, `s(4)^2` is still positive, so the "drag" points downward and speeds it up'
-  feedback: 'Correct: use `-kap*speed*s(4)`.'
+  text: 'While the ball falls, the "drag" speeds it up'
+  feedback: 'Correct: `s(4)^2` is still positive then, so the "drag" points downward. Use `-kap*speed*s(4)`.'
 - id: c
   text: 'Nothing: drag is proportional to $v^2$'
   feedback: 'The size may be right, but the direction isn''t.'

@@ -109,7 +109,7 @@ explanation: '$1+0.1=1.1$; $1.1+0.121=1.221$. Exact: $\frac{1}{1-0.2}=1.25$.'
 ```mcf-question
 id: cr-ode-order
 type: ordering
-prompt: 'Order the steps for solving $m\ddot x+c\dot x+kx=F(t)$ in MATLAB.'
+prompt: 'Order the steps for solving $m\ddot x+c\dot x+kx=F(t)$ in MATLAB. Write the function before you choose the settings.'
 items:
 - id: a
   text: 'Define the state $y=[x;\ \dot x]$ and its derivatives'

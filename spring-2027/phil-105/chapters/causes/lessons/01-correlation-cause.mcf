@@ -132,7 +132,7 @@ responses:
   - id: r1
     text: 'Selection into the group being studied'
   - id: r2
-    text: 'Reverse: being prone to falling leads to A'
+    text: 'Reverse: being prone to falling leads people to use a cane'
   - id: r3
     text: 'Common cause: the size of the fire'
   - id: r4

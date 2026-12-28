@@ -166,9 +166,10 @@ a:2 e:3 i:3 o:0 u:0
 
 ## Common mistakes and how to spot them
 
-- **`c(2)` for `c{2}`.** The error speaks of an undefined operation "for input arguments of type 'cell'".
+- **`c(2)` for `c{2}`.** MATLAB says "Operator '+' is not supported for operands of type 'cell'".
 - **`==` on texts.** Different lengths give an error; equal lengths give an array. Use `strcmp`.
 - **`['a';'bcd']`.** Rows of a character matrix must have the same length. Use a cell array.
+- **Empty fields in `strsplit`.** Neighbouring separators count as one, so `strsplit('a,,b',',')` gives two parts. Add `'CollapseDelimiters',false` to keep the empty one.
 - **`'5' + 1` is 54.** The character code of 5 is 53. Convert with `str2double` first.
 
 ## Recap

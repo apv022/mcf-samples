@@ -207,7 +207,7 @@ explanation: 'A matrix product needs matching inner sizes. Only `x*x` violates t
 ```mcf-question
 id: formula-dots
 type: multiple_choice
-prompt: '`t` is a vector. Which line evaluates $y=\dfrac{5e^{-t}\sin(2t)}{t+1}$ at each element?'
+prompt: '`t` is a row vector. Which line evaluates $y=\dfrac{5e^{-t}\sin(2t)}{t+1}$ at each element?'
 options:
 - id: a
   text: '`y = 5*exp(-t)*sin(2*t)/(t+1)`'
@@ -308,14 +308,14 @@ options:
   text: The two vectors have different lengths.
   feedback: Both have 200 elements; only the orientation differs.
 - id: b
-  text: 'The subtraction needs a dot: `a .- b`.'
+  text: 'The subtraction needs a dot: `err = a .- b`, not `a - b`.'
   feedback: 'Subtraction is element-wise already, and `.-` is not a MATLAB operator.'
 - id: c
-  text: '`mean` does not work on vectors.'
+  text: '`mean` works on matrices but not on vectors, so it fails here.'
   feedback: 'It does. `err` is not a vector.'
 - id: d
-  text: 'Implicit expansion made `err` a 200×200 matrix. Use `a(:) - b(:)`.'
-  feedback: Correct.
+  text: 'Implicit expansion made `err` a 200×200 matrix.'
+  feedback: 'Correct. Use `a(:) - b(:)`.'
 answer: d
 hint: 'Sizes 1×200 and 200×1: what does the compatible-size rule do?'
 explanation: 'Each dimension has a 1 in one array, so both are stretched to 200×200. `(:)` turns both into columns and the difference has 200 elements.'

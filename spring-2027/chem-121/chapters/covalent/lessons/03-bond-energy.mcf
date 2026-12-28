@@ -179,7 +179,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      A reaction is exothermic if the bonds formed are stronger in total than those broken
+      A reaction is exothermic if the bonds formed are stronger in total
     feedback: |-
       Correct.
   - id: b
@@ -194,9 +194,9 @@ options:
       611 is less than 2 × 345.
   - id: d
     text: |-
-      Weak bonds in the products make a reaction exothermic
+      Weak bonds in the products make a reaction exothermic, since they cost little to form
     feedback: |-
-      The opposite.
+      The opposite. Forming a bond never costs energy, and strong new bonds release the most.
 answer: a
 hint: |-
   Sign of breaking, sign of forming.
@@ -272,12 +272,12 @@ options:
       44 kJ per mole of water.
   - id: b
     text: |-
-      Condensation absorbs heat
+      Condensing the water would absorb heat, so the measured value should be less negative than the estimate
     feedback: |-
       It releases heat.
   - id: c
     text: |-
-      Condensing the water would release more heat, so the measured value should be more negative than a gas-phase estimate
+      Condensing the water would release more heat, so the measured value should be more negative
     feedback: |-
       So the difference must come from using average bond energies.
   - id: d

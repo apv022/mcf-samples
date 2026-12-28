@@ -37,13 +37,13 @@ $$
 PV = \tfrac13Nm\overline{v^2}
 $$
 
-Compare this with $PV = nRT$. The two agree if the average kinetic energy *per mole* is
+Compare this with $PV = nRT$. The two agree if the average kinetic energy of motion through space (translation) *per mole* is
 
 $$
 \bar E_k = \tfrac12M\overline{v^2} = \tfrac32RT
 $$
 
-This is the main result: **temperature measures the average kinetic energy of the molecules, and nothing else about them.** At 300 K one mole of any ideal gas has $\tfrac32RT = 3.74$ kJ of it.
+This is the main result: **temperature measures the average kinetic energy of the molecules, and nothing else about them.** At 300 K one mole of any ideal gas has $\tfrac32RT = 3.74$ kJ of it. (Molecules of two or more atoms can also rotate. That energy comes on top and does not affect the pressure.)
 
 ## Speeds
 
@@ -330,12 +330,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Attractive forces matter more than molecular volume under these conditions
+      Attraction outweighs molecular volume under these conditions
     feedback: |-
       The gas occupies less volume than an ideal gas.
   - id: b
     text: |-
-      Molecular volume matters more than attraction
+      Molecular volume outweighs attraction under these conditions
     feedback: |-
       Then $Z$ would exceed 1.
   - id: c

@@ -189,8 +189,8 @@ options:
   text: The diagonal should be negative
   feedback: With the usual convention it is positive.
 - id: d
-  text: 'A sign error in row 3: the entry 5 should be −5'
-  feedback: 'Correct: the matrix must be symmetric.'
+  text: 'The entry 5 in row 3 should be −5'
+  feedback: 'Correct: a sign error, since the matrix must be symmetric.'
 answer: d
 hint: 'Compare entry (2,3) with entry (3,2).'
 explanation: 'Meshes 2 and 3 share one resistor, so both entries must be $-5$.'

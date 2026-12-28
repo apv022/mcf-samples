@@ -329,7 +329,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Draw one line through it, write the correct value beside it and note why
+      Strike it out with one line, and write the new value and the reason beside it
     feedback: |-
       Correct: the history stays visible.
   - id: b
@@ -344,7 +344,7 @@ options:
       Pages are never removed.
   - id: d
     text: |-
-      Leave it and fix the value only in the report
+      Leave the wrong value in the book, and use the correct one only in the report and its tables
     feedback: |-
       Then the report and the raw data disagree.
 answer: a

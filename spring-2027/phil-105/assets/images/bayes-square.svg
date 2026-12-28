@@ -14,7 +14,7 @@
 <text x="352" y="140" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a" >80% of spam</text>
 <text x="352" y="246" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a" >10% of not</text>
 <text x="352" y="265" font-size="16" text-anchor="start" font-weight="normal" fill="#1a1a1a" >spam</text>
-<text x="200" y="100" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >no flag</text>
+<text x="200" y="100" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a1a1a" >no “prize”</text>
 <text x="352" y="80" font-size="15" text-anchor="start" font-weight="normal" fill="#1a1a1a" >Shaded: mail with</text>
 <text x="352" y="98" font-size="15" text-anchor="start" font-weight="normal" fill="#1a1a1a" >the word “prize”</text>
 </svg>

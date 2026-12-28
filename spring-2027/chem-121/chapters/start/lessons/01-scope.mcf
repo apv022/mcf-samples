@@ -26,7 +26,7 @@ The Spring 2027 calendar entry says that CHEM 121 is 4 units, is designated Quan
 - reaction energetics
 - properties of gases, liquids and solids
 
-The prerequisite is Chemistry 12 with at least a B, or CHEM 111, or CHEM 110 with CHEM 115 (each with at least C−). The calendar entry for CHEM 122 lists equilibria, acid-base principles, solubility, thermodynamics, kinetics and electrochemistry. So those topics are **not** taught here. You will meet acids, precipitates and oxidation-reduction in this course only as kinds of reaction to write and count, never as equilibrium or cell problems.
+The prerequisite is Chemistry 12 with at least a B, or CHEM 111, or CHEM 110 with CHEM 115 (each with at least C−). Credit for CHEM 120 or CHEM 125 excludes credit for this course. The calendar entry for CHEM 122 lists equilibria, acid-base principles, solubility, thermodynamics, kinetics and electrochemistry. So those topics are **not** taught here. You will meet acids, precipitates and oxidation-reduction in this course only as kinds of reaction to write and count, never as equilibrium or cell problems.
 
 ## Inferred, and why
 
@@ -132,7 +132,7 @@ options:
       Right. They know the actual chemicals, building and rules.
   - id: c
     text: |-
-      These pages, because they are more general
+      These pages, because they are more general and more detailed
     feedback: |-
       General advice never overrides site rules.
 answer: b
@@ -150,7 +150,7 @@ prompt: |-
 answer: 0.249
 unit: "mol"
 tolerance:
-  relative: 0.005
+  relative: 0.003
 hint: |-
   Divide the mass by the molar mass.
 explanation: |-

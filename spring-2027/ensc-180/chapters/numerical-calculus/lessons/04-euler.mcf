@@ -40,6 +40,10 @@ That is "new = old + step × slope", the difference quotient from two lessons ag
 ![Exact decaying curve and Euler's method with two step sizes. Each Euler step follows the tangent at its starting point; with the larger step the polygon falls clearly below the curve, with the smaller one it stays closer.](asset:fig-euler)
 
 ```matlab
+[t, y] = euler(@(t,y) -0.5*y, [0 2], 10, 0.5);
+fprintf('%.4f ', y), fprintf('\n')
+fprintf('exact at t=2: %.4f\n', 10*exp(-1))
+
 function [t, y] = euler(f, tspan, y0, h)
 %EULER  Fixed-step Euler method for dy/dt = f(t,y), scalar y.
 N = round((tspan(2) - tspan(1))/h);
@@ -50,10 +54,6 @@ for k = 1:N
     y(k+1) = y(k) + h*f(t(k), y(k));
 end
 end
-
-[t, y] = euler(@(t,y) -0.5*y, [0 2], 10, 0.5);
-fprintf('%.4f ', y), fprintf('\n')
-fprintf('exact at t=2: %.4f\n', 10*exp(-1))
 ```
 ```text
 10.0000 7.5000 5.6250 4.2188 3.1641

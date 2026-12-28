@@ -47,7 +47,7 @@ Take them in order. An earlier rule beats a later one.
 3. Chlorides, bromides and iodides are soluble, except with $\text{Ag}^+$, $\text{Pb}^{2+}$ and $\text{Hg}_2^{2+}$.
 4. Sulfates are soluble, except with $\text{Ba}^{2+}$, $\text{Sr}^{2+}$, $\text{Pb}^{2+}$ (and $\text{Ca}^{2+}$, only slightly soluble).
 5. Hydroxides are insoluble, except with group 1 and $\text{Ba}^{2+}$, $\text{Sr}^{2+}$, (slightly) $\text{Ca}^{2+}$.
-6. Carbonates, phosphates and sulfides are insoluble, except with group 1 and $\text{NH}_4^+$.
+6. Carbonates, phosphates and sulfides are insoluble, except with group 1 and $\text{NH}_4^+$. (Sulfides of Ca, Sr and Ba also go into solution, because they react with water.)
 
 "Insoluble" is shorthand for "so little dissolves that we ignore it here". How much really dissolves is a CHEM 122 question.
 
@@ -383,7 +383,7 @@ explanation: |-
 id: k2
 type: multiple_select
 prompt: |-
-  Which ions stay in solution as spectators when excess $\text{Ba(NO}_3)_2$ solution is added to $\text{K}_2\text{SO}_4$ solution?
+  Which ions are *spectators* (do not take part in the reaction) when excess $\text{Ba(NO}_3)_2$ solution is added to $\text{K}_2\text{SO}_4$ solution?
 options:
   - id: a
     text: |-
@@ -421,7 +421,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Only a small fraction of its molecules is ionised in solution
+      Only a small fraction of its molecules ionises in water
     feedback: |-
       It is a weak acid.
   - id: b
@@ -436,7 +436,7 @@ options:
       Many carbon-containing salts ionise completely.
   - id: d
     text: |-
-      Its solutions are always dilute
+      Its solutions are always dilute, so there are too few ions to count
     feedback: |-
       Weak refers to the fraction ionised, not to the concentration.
 answer: a

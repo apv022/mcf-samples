@@ -86,7 +86,7 @@ explanation: |-
 ```mcf-question
 id: r4
 type: ordering
-prompt: 'Put these sentences into the order of a good **opening** and **restatement** for an analysis.'
+prompt: 'These sentences come from the start of an analysis. Put them into the lesson''s order: an **opening** that names the conclusion and announces the writer''s own verdict, then a **restatement** of the argument, then the turn to assessment.'
 items:
   - id: a
     text: 'It also takes for granted, without saying so, that fewer late arrivals would be worth the noise.'

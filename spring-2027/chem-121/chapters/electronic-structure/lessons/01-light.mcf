@@ -208,7 +208,7 @@ options:
       That is the wave picture, which experiment rejects.
   - id: c
     text: |-
-      Twice as many electrons with twice the kinetic energy
+      Twice as many electrons per second, each with up to twice the kinetic energy
     feedback: |-
       Kinetic energy depends on frequency only.
   - id: d

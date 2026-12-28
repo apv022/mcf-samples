@@ -151,12 +151,12 @@ prompt: |-
 options:
   - id: a
     text: |-
-      The axial dipoles cancel the equatorial ones
+      The two axial dipoles cancel the three equatorial ones, because they point the other way
     feedback: |-
       They are perpendicular and cannot.
   - id: b
     text: |-
-      The dipoles cancel within the equatorial triangle and within the axial pair
+      The dipoles cancel within the triangle and within the axial pair
     feedback: |-
       Both sets are symmetrical.
   - id: c
@@ -204,7 +204,7 @@ options:
       It has none.
   - id: b
     text: |-
-      OCS is actually bent
+      OCS is actually bent, because sulfur is much larger than oxygen
     feedback: |-
       SN 2: linear.
   - id: c
@@ -214,7 +214,7 @@ options:
       Then they would cancel.
   - id: d
     text: |-
-      In OCS the two bond dipoles are different and do not cancel
+      In OCS the two bond dipoles differ and do not cancel
     feedback: |-
       Different outer atoms.
 answer: d
@@ -280,7 +280,7 @@ options:
       The three dipoles cancel.
   - id: b
     text: |-
-      It is trigonal pyramidal
+      It is trigonal pyramidal, with one lone pair on A
     feedback: |-
       The three dipoles would add to a resultant.
   - id: c
@@ -290,7 +290,7 @@ options:
       The dipole moment excludes the other two shapes.
   - id: d
     text: |-
-      It is T-shaped
+      It is T-shaped, with two lone pairs on A
     feedback: |-
       Not symmetrical.
 answer: a

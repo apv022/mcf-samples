@@ -18,7 +18,7 @@ id: octave-differences-notes
 title: 'Two programs, one language (almost)'
 :::
 
-GNU Octave is free software that aims at running MATLAB code. All samples of this course were run in Octave 8.4 and avoid features that only one of the two has. If your course is taught and examined in MATLAB, use MATLAB's habits; Octave accepts more than MATLAB does, and that is the main danger.
+GNU Octave is free software that aims at running MATLAB code. All samples of this course were run in Octave 8.4, not in MATLAB, and avoid features that only one of the two has. If your course is taught and examined in MATLAB, use MATLAB's habits; Octave accepts more than MATLAB does, and that is the main danger.
 
 ## Octave accepts it, MATLAB doesn't
 
@@ -36,7 +36,7 @@ Don't get used to these:
 
 ## Layout of files
 
-In MATLAB, functions in a script stand at the **end** of the file. In Octave they must be defined **before** the line that uses them, and a file that begins with `function` counts as a function file. So an Octave script with functions starts with another statement, usually `1;`. The solution that works in both: one function per file, with the file named like the function.
+In MATLAB, functions in a script stand at the **end** of the file (since R2024a they may stand anywhere). In Octave they must be defined **before** the line that uses them, and a file that begins with `function` counts as a function file. So an Octave script with functions starts with another statement, usually `1;`. The solution that works in both: one function per file, with the file named like the function.
 
 ## Missing in Octave 8, and a replacement
 
@@ -45,20 +45,21 @@ In MATLAB, functions in a script stand at the **end** of the file. In Octave the
 | `readmatrix(f)`, `readtable(f)` | `dlmread(f, ',', 1, 0)` |
 | `writematrix(M, f)` | `fopen`, `fprintf`, `fclose` |
 | `histogram(x, n)` | `hist(x, n)` |
-| `rms(x)` | `sqrt(mean(x.^2))` |
+| `rms(x)` (before R2022a: Signal Processing Toolbox) | `sqrt(mean(x.^2))` |
 | `contains(s, p)` | `~isempty(strfind(s, p))` |
 | string type `"abc"`, `strlength` | character arrays `'abc'`, `numel` |
 | `table`, `T.name` | matrix plus struct |
 | `xline`, `tiledlayout`, `exportgraphics` | `plot([a a], ylim)`, `subplot`, `print` |
 | `arguments` block | `nargin` and `error` |
-| `bandpass`, `butter`, `hann` | signal toolbox in MATLAB, `pkg load signal` in Octave; this course writes its own filters |
-| `imshow`, `imfilter`, `edge` | image toolbox in MATLAB, `pkg load image` in Octave (`imshow` is built in); here `imagesc` and `conv2` |
+| `bandpass`, `butter`, `hann` | Signal Processing Toolbox in MATLAB, `pkg load signal` in Octave; this course writes its own filters |
+| `imfilter`, `medfilt2`, `edge` | Image Processing Toolbox in MATLAB, `pkg load image` in Octave; here `conv2` and loops. `imshow` is built into both |
 
 ## Same name, slightly different behaviour
 
 - **Random numbers.** The same seed gives different sequences. Compare statistics, not single values.
 - **Display.** Spacing and number of digits differ. In both, `format long` shows about 16 digits, and `fprintf` is under your control.
 - **`fprintf('%d', 2.5)`** prints `2.5` in Octave and `2.500000e+00` in MATLAB.
+- **`interp1` outside the table.** `'linear'` gives `NaN` in MATLAB. `'spline'` and `'pchip'` extrapolate in MATLAB but give a missing value in Octave.
 - **`ode45`** chooses other steps, so the number of output rows differs; the solutions agree within the tolerance.
 - **Error messages** have other wordings: see the error guide.
 - **Speed of loops.** MATLAB translates loops into machine code while running; Octave doesn't. A loop of a million passes takes a fraction of a second in one and many seconds in the other. In Octave vectorizing pays off much more.
@@ -130,8 +131,8 @@ options:
   text: 'With $10^5$ trials the results must agree in all four digits'
   feedback: This would need about a thousand times as many trials.
 - id: d
-  text: 'Both can be right: the sequences differ, and the difference has the size of the standard error'
-  feedback: 'Correct: $\sqrt{0.31\cdot0.69/10^5}=0.0015$.'
+  text: 'Both can be right, because the sequences differ'
+  feedback: 'Correct: and the difference has the size of the standard error, $\sqrt{0.31\cdot0.69/10^5}=0.0015$.'
 answer: d
 hint: Compute the standard error.
 explanation: 'The standard error of a difference is $\sqrt2\cdot0.0015=0.0021$, and the two values differ by 0.0018.'

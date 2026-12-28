@@ -472,7 +472,7 @@ options:
       That holds for a gas alone, not for a gas with its liquid.
   - id: b
     text: |-
-      Liquid is still present, and as long as it is, the pressure is the vapour pressure at 20 °C
+      Liquid is still present, so the pressure is the vapour pressure at 20 °C
     feedback: |-
       The gauge falls only when the last liquid has evaporated. Weigh the cylinder to find out how much is left.
   - id: c
@@ -482,7 +482,7 @@ options:
       Above 5.2 bar and below 31 °C it can be liquid.
   - id: d
     text: |-
-      The gas has cooled by exactly the amount that compensates
+      The gas that remains has cooled by exactly the amount that compensates for the loss
     feedback: |-
       Then the pressure would be lower, not equal.
 answer: b
@@ -626,7 +626,7 @@ explanation: |-
 id: b31
 type: ordering
 prompt: |-
-  Order the steps for finding the concentration of a coloured ion with a spectrophotometer.
+  Order the steps for finding the concentration of a coloured ion with a spectrophotometer. The standards are made first, and one of them is used to find the best wavelength.
 items:
   - id: s1
     text: |-
@@ -636,7 +636,7 @@ items:
       Calculate $c$ from the line and multiply by the dilution factor
   - id: s3
     text: |-
-      Record a spectrum and choose the wavelength of maximum absorbance
+      Record the spectrum of one standard and choose the wavelength of maximum absorbance
   - id: s4
     text: |-
       Prepare a series of standards that covers the expected range
@@ -646,12 +646,12 @@ items:
   - id: s6
     text: |-
       Measure the standards and fit a line to $A$ against $c$
-answer: [s3, s4, s5, s6, s1, s2]
+answer: [s4, s3, s5, s6, s1, s2]
 scoring: partial
 hint: |-
-  The wavelength decides everything else, and undoing the dilution comes last.
+  You need a wavelength before you can set the blank, and undoing the dilution comes last.
 explanation: |-
-  Without a fixed wavelength there is no useful set of standards. The blank comes before every measurement series. The unknown is measured under the same conditions as the standards, and only then is the calculation done.
+  A spectrum needs a coloured solution, so the standards come first. The blank is set at the chosen wavelength, before the measurement series. The unknown is measured under the same conditions as the standards, and only then is the calculation done.
 ```
 
 ```mcf-question
@@ -662,7 +662,7 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Correct, because mass does not depend on temperature
+      Correct, because the mass of an object does not depend on its temperature
     feedback: |-
       The mass does not, but the *force* that the balance measures is disturbed.
   - id: b
@@ -672,7 +672,7 @@ options:
       Water condenses on cold surfaces.
   - id: c
     text: |-
-      Too small, because warm air rising around the crucible lifts it and the pan
+      Too small, because warm air rising around the crucible lifts it
     feedback: |-
       The same crucible seems to gain mass while it cools. Cool it in a desiccator first.
   - id: d

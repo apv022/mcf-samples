@@ -69,7 +69,7 @@ A script shares the command window's workspace: it can see and overwrite your va
 | `%f` | fixed point, 6 decimals | `fprintf('%f',pi)` | `3.141593` |
 | `%.2f` | fixed point, 2 decimals | `fprintf('%.2f',pi)` | `3.14` |
 | `%8.2f` | the same, at least 8 characters wide | `fprintf('%8.2f',pi)` | `    3.14` |
-| `%.3e` | scientific | `fprintf('%.3e',12345)` | `1.234e+04` |
+| `%.3e` | scientific | `fprintf('%.3e',12346)` | `1.235e+04` |
 | `%.4g` | 4 significant digits, short form | `fprintf('%.4g',0.00012345)` | `0.0001235` |
 | `%s` | text | `fprintf('%s','ok')` | `ok` |
 | `%%` | a percent sign | `fprintf('%d%%',80)` | `80%` |
@@ -316,8 +316,8 @@ options:
   text: '`rho` is a built-in constant; nothing is wrong.'
   feedback: It is not built in.
 - id: b
-  text: '`rho` was left in the workspace from earlier work; `clear` at the top would have made the script fail at once.'
-  feedback: Correct.
+  text: '`rho` was left over in the workspace; `clear` would have shown it.'
+  feedback: 'Correct: with `clear` at the top the script would have failed at once.'
 - id: c
   text: MATLAB sets undefined variables to 0; a comment would have revealed it.
   feedback: MATLAB raises an error for undefined variables.
@@ -326,7 +326,7 @@ options:
   feedback: 'A semicolon hides results, not errors.'
 answer: b
 hint: Scripts share the workspace with the command window.
-explanation: 'A script sees every variable that already exists. With `clear` as the first statement the author would have seen "undefined variable" immediately, instead of the marker seeing it.'
+explanation: 'A script sees every variable that already exists. With `clear` as the first statement the author would have seen "Unrecognized function or variable" immediately, instead of the marker seeing it.'
 ```
 
 ````mcf-question

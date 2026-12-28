@@ -209,12 +209,12 @@ options:
       No path exists.
   - id: c
     text: |-
-      The distance beyond which the electron cannot go
+      The distance from the nucleus beyond which the electron can never be found
     feedback: |-
       There is still a 10% chance outside.
   - id: d
     text: |-
-      The region in which the electron is found with a probability of 90%
+      The region that holds the electron with a probability of 90%
     feedback: |-
       Correct.
 answer: d

@@ -62,7 +62,7 @@ $$
 | $P$ | ±0.1 kPa | 0.1% |
 | $V$ | ±0.5 mL | 0.3% |
 
-Together about 0.4%, or 0.2 g/mol. But the runs scatter by almost 1.5%. So the scatter does not come from the instruments. It comes from the *procedure*: a drop of water left under the foil, a flask not completely filled with vapour, a little liquid not evaporated. **Comparing the calculated uncertainty with the observed scatter** is one of the most useful checks in laboratory work.
+Together about 0.4%, or 0.2 g/mol. But the runs spread over about 1.3%. So the scatter does not come from the instruments. It comes from the *procedure*: a drop of water left under the foil, a flask not completely filled with vapour, a little liquid not evaporated. **Comparing the calculated uncertainty with the observed scatter** is one of the most useful checks in laboratory work.
 
 ## Systematic errors
 
@@ -200,22 +200,22 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Because the mass of the liquid is weighed at the beginning
+      The mass of the liquid is weighed at the beginning in any case
     feedback: |-
       It is not weighed.
   - id: b
     text: |-
-      Because the liquid does not evaporate
+      The liquid does not evaporate
     feedback: |-
       All of it must evaporate.
   - id: c
     text: |-
-      The excess leaves through the pinhole, and what remains is fixed by $P$, $V$ and $T$
+      The excess escapes, and $P$, $V$ and $T$ fix what remains
     feedback: |-
       As long as there was enough to drive out all the air.
   - id: d
     text: |-
-      Because $M$ does not depend on mass
+      $M$ does not depend on mass
     feedback: |-
       $m$ is in the formula, but it is the mass of the vapour that stayed.
 answer: c

@@ -236,16 +236,16 @@ type: multiple_choice
 prompt: 'Voltage data plotted with `semilogy(t,v)` fall on a straight line for 0 to 3 s and then flatten at about 0.02 V. What is the best interpretation?'
 options:
 - id: a
-  text: Exponential decay down to a small constant offset or noise floor of the instrument
-  feedback: Correct.
+  text: 'Exponential decay down to a small constant offset'
+  feedback: 'Correct: an offset or the noise floor of the instrument.'
 - id: b
-  text: A power law with two exponents
+  text: 'A power law whose exponent changes at 3 s'
   feedback: Straight on semilog axes means exponential.
 - id: c
-  text: Linear decay followed by a constant
+  text: 'Linear decay followed by a constant voltage'
   feedback: Linear decay is curved on semilog axes.
 - id: d
-  text: The voltage became exactly zero after 3 s
+  text: 'The voltage became exactly zero after 3 s'
   feedback: 'Zero can''t be shown on a log axis.'
 answer: a
 hint: 'What would be added to $Ce^{kt}$ to make it level off?'

@@ -255,7 +255,7 @@ options:
   text: The points are mirrored
   feedback: The determinant is still +1.
 - id: b
-  text: 'The points turn by $-a$, that is clockwise'
+  text: 'The points turn by $-a$ (clockwise)'
   feedback: 'Correct: transposing gives $\mathbf p''^T=\mathbf p^TR=(R^T\mathbf p)^T$.'
 - id: c
   text: 'The points turn by $+a$'

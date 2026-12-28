@@ -306,7 +306,7 @@ options:
     text: 'Proof that the nation''s budget is in good order'
     feedback: 'That''s a different question from whether the analogy holds.'
   - id: c
-    text: 'A difference between nations and households that affects how long each can borrow, such as an unlimited lifespan or the power to tax.'
+    text: 'A difference between nations and households that affects how long each can borrow, such as an unlimited lifespan or the power to tax'
     feedback: 'Right.'
   - id: d
     text: 'The observation that nations are bigger than households'

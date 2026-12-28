@@ -245,7 +245,7 @@ options:
     text: 'It is a strong argument for all swans, since every case agreed.'
     feedback: 'All the cases came from one place.'
   - id: b
-    text: 'The sample is large enough for "the swans in this park are usually white", and says little about swans elsewhere.'
+    text: 'It gives some support to "the swans in this park are usually white", and says little about swans elsewhere.'
     feedback: 'Right.'
   - id: c
     text: 'It is worthless, because one black swan would refute the conclusion, and a claim that can be refuted has no support.'

@@ -22,7 +22,7 @@ id: periodic-trends-notes
 title: "One idea behind all the trends"
 :::
 
-Sodium burns in water, magnesium hardly reacts with it, argon reacts with nothing. The three differ by a few protons. You could learn a table of arrows (*up, left, down, right*), but arrows do not explain exceptions, and exams ask about exceptions. Everything here follows from two questions about the outermost electron: **how strong is the pull ($Z_\text{eff}$), and from how far away ($n$)?**
+Sodium reacts violently with cold water, magnesium hardly at all, argon reacts with nothing. The three differ by a few protons. You could learn a table of arrows (*up, left, down, right*), but arrows do not explain exceptions, and exams ask about exceptions. Everything here follows from two questions about the outermost electron: **how strong is the pull ($Z_\text{eff}$), and from how far away ($n$)?**
 
 ## Effective nuclear charge along the table
 
@@ -161,22 +161,22 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Aluminium loses a 3p electron, which is higher in energy and better shielded than a 3s electron
+      Its 3p electron is higher in energy and better shielded than a 3s electron
     feedback: |-
       Correct.
   - id: b
     text: |-
-      Aluminium has a smaller nuclear charge
+      It has a smaller nuclear charge
     feedback: |-
       It has one proton more.
   - id: c
     text: |-
-      Two electrons in one p orbital repel each other
+      Its two electrons in one p orbital repel each other, which makes it easier to remove one
     feedback: |-
       That explains sulfur. Aluminium has only one p electron.
   - id: d
     text: |-
-      Aluminium has one more shell
+      It has one more shell
     feedback: |-
       Both have $n = 3$.
 answer: a
@@ -361,7 +361,7 @@ options:
       It rises by one each time.
   - id: b
     text: |-
-      Added electrons go into the inner 3d subshell and shield the 4s electrons from most of the added charge
+      Added 3d electrons shield the 4s electrons from most of the added charge
     feedback: |-
       Correct.
   - id: c
@@ -371,9 +371,9 @@ options:
       They do not.
   - id: d
     text: |-
-      3d electrons are the outermost
+      The added 3d electrons are the outermost ones, and each is held about as strongly as the last
     feedback: |-
-      The 4s electrons are.
+      The 4s electrons are the outermost. The 3d electrons lie inside them.
 answer: b
 hint: |-
   Which subshell is being filled, and which electrons set the size?

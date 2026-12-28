@@ -36,6 +36,9 @@ $$n\ge\log_2\frac{b-a}{\delta}.$$
 From a width of 1 to $10^{-6}$ takes 20 steps, whatever the function. About 3.3 steps give one more decimal digit.
 
 ```matlab
+[r, n] = bisect(@(x) x^3 - x - 2, 1, 2, 1e-6);
+fprintf('r = %.6f after %d halvings\n', r, n)
+
 function [r, n] = bisect(f, a, b, tol)
 %BISECT  Root of a continuous f in [a,b]; f(a), f(b) must differ in sign.
 fa = f(a);
@@ -55,9 +58,6 @@ while (b - a)/2 > tol
 end
 r = (a + b)/2;
 end
-
-[r, n] = bisect(@(x) x^3 - x - 2, 1, 2, 1e-6);
-fprintf('r = %.6f after %d halvings\n', r, n)
 ```
 ```text
 r = 1.521380 after 19 halvings
@@ -214,10 +214,10 @@ type: multiple_choice
 prompt: 'Why does `fzero(@(x) (x-2).^2, [1 3])` fail, although 2 is a root?'
 options:
 - id: a
-  text: 'The function is positive on both sides, so there is no sign change'
-  feedback: 'Correct: it only touches the axis.'
+  text: 'The function has no sign change there'
+  feedback: 'Correct: it is positive on both sides and only touches the axis.'
 - id: b
-  text: '`fzero` needs the derivative'
+  text: '`fzero` needs the derivative as a third input'
   feedback: It uses none.
 - id: c
   text: The interval is too wide
@@ -308,8 +308,8 @@ options:
   text: 'Yes, because $\tan(\pi/2)=0$'
   feedback: It is undefined there.
 - id: c
-  text: 'No: $\tan x$ jumps from $+\infty$ to $-\infty$ there; check `tan(1.5708)`'
-  feedback: Correct.
+  text: 'No: $\tan x$ jumps there'
+  feedback: 'Correct: from $+\infty$ to $-\infty$. Check `tan(1.5708)`.'
 - id: d
   text: 'No, because `fzero` works only for polynomials'
   feedback: It works for any continuous function.

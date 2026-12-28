@@ -200,16 +200,16 @@ type: multiple_choice
 prompt: A simulation of 1000 bits at 10 dB gives 0 errors. Which statement is justified?
 options:
 - id: a
-  text: 'The BER is probably below about 0.003, but more can''t be said'
-  feedback: 'Correct: 1000 bits can''t show rare errors.'
+  text: 'The BER is probably below about 0.003'
+  feedback: 'Correct, and more can''t be said: 1000 bits can''t show rare errors.'
 - id: b
-  text: The BER is exactly 0.001
+  text: 'The BER is 0.001, one error per run'
   feedback: No error was seen at all.
 - id: c
-  text: The simulation has a fault
+  text: 'The simulation has a fault, since every link makes errors'
   feedback: Zero errors are expected here.
 - id: d
-  text: The BER at 10 dB is 0
+  text: 'The BER at 10 dB is 0, so this link needs no code'
   feedback: 'Theory gives $3.9\times10^{-6}$.'
 answer: a
 hint: 'How many errors would you expect in 1000 bits if the BER were $4\times10^{-6}$?'
@@ -219,7 +219,7 @@ explanation: '0.004 errors are expected, so 0 is the normal result. As a rule of
 ```mcf-question
 id: nb-sim-order
 type: ordering
-prompt: 'Order the lines of a BER simulation for BPSK at one value of $E_b/N_0$.'
+prompt: 'Order the lines of a BER simulation for BPSK at one value of $E_b/N_0$. Compute the noise level first.'
 items:
 - id: a
   text: '`sigma = 1/sqrt(2*10^(dB/10));`'

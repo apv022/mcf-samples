@@ -75,7 +75,7 @@ options:
   feedback: That puts them in two separate windows.
 - id: b
   text: 'Use `plot(t, y1, y2)`'
-  feedback: 'That treats `y2` as an x vector.'
+  feedback: 'Each curve needs its own x and y, so this is an error: `y2` has no partner.'
 - id: c
   text: 'Insert `hold on` between the two `plot` lines'
   feedback: Correct.
@@ -186,7 +186,7 @@ items:
 - id: d
   text: 'Read the numbers, skipping the header'
 - id: e
-  text: 'Print size, minimum and maximum of each column'
+  text: 'Print size, minimum and maximum of each column, to see in which columns the missing-value codes occur'
 - id: f
   text: Compute the results from valid rows only
 answer: [c, d, e, a, f, b]

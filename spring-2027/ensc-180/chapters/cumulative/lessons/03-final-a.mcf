@@ -117,10 +117,10 @@ options:
   text: '`n` should start at 1'
   feedback: Then the result would be 12.
 - id: b
-  text: 'After ten additions `t` is slightly below 1, because 0.1 isn''t stored exactly'
-  feedback: Correct.
+  text: 'After ten additions `t` is slightly below 1'
+  feedback: 'Correct, because 0.1 isn''t stored exactly.'
 - id: c
-  text: The loop condition is tested after the body
+  text: 'The loop condition is tested after the body, not before it'
   feedback: '`while` tests before each pass.'
 - id: d
   text: '0.1 is rounded to 0 in the first pass'
@@ -255,13 +255,13 @@ options:
   text: MATLAB reports an error for mixed types
   feedback: 'Only two different *integer* types cause an error.'
 - id: b
-  text: 'They saturate at 255, and differences between bright pixels are lost'
-  feedback: Correct.
+  text: 'They saturate at 255 and lose their detail'
+  feedback: 'Correct: differences between bright pixels are gone.'
 - id: c
   text: They wrap around and become dark
   feedback: 'That happens in C, not in MATLAB, whose integers saturate.'
 - id: d
-  text: 'The result becomes `double` and exceeds 255'
+  text: 'The result becomes `double`, and they exceed 255'
   feedback: '`uint8` combined with a scalar `double` stays `uint8`.'
 answer: b
 hint: Compute it for 250 and for 240.

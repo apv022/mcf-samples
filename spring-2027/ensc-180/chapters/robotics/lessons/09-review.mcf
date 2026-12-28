@@ -144,7 +144,7 @@ explanation: '$1-0.05k=0$ gives $k=20\ \text{s}^{-1}$. In a real robot such a hi
 ```mcf-question
 id: rr-pipeline
 type: ordering
-prompt: 'A camera on a moving robot sees an object. Order the steps that give the object''s position on the room map.'
+prompt: 'A camera on a moving robot sees an object. Order the steps that give the object''s position on the room map. Finish the work in the robot''s frame before you deal with the room.'
 items:
 - id: a
   text: Plot it and check it against a known landmark
@@ -180,17 +180,17 @@ options:
   text: '`dt` is too large'
   feedback: 'A large step gives a polygon, not a straight line.'
 - id: b
-  text: Line 3 should come first
+  text: 'Line 3 should come first, before lines 1 and 2'
   feedback: The order changes little; the path would still be straight.
 - id: c
-  text: 'Lines 1 and 2 use `theta0`, which never changes, instead of `theta`'
-  feedback: Correct.
+  text: 'Lines 1 and 2 should use `theta`'
+  feedback: 'Correct: `theta0` never changes.'
 - id: d
   text: 'Line 3 needs `mod`'
   feedback: 'Wrapping isn''t needed for the cosine.'
 answer: c
 hint: Which variable in lines 1 and 2 changes during the loop?
-explanation: '`theta` is updated but never used. In MATLAB''s editor such unused values are underlined, a hint worth noticing.'
+explanation: '`theta` is updated but never used in lines 1 and 2. Plot `theta` as well: it grows as it should, so the fault must be where it is used.'
 ````
 
 :::mcf-end

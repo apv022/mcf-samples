@@ -194,9 +194,9 @@ prompt: |-
 options:
   - id: a
     text: |-
-      Beryllium's orbitals do not overlap
+      The orbitals of beryllium are too small to overlap at any distance
     feedback: |-
-      They do, but both MOs are filled.
+      They do overlap, but both MOs are filled.
   - id: b
     text: |-
       Beryllium has no valence electrons
@@ -227,9 +227,9 @@ prompt: |-
 options:
   - id: a
     text: |-
-      It contains electrons with parallel spins only
+      It contains two electrons with parallel spins, so that they avoid each other
     feedback: |-
-      It holds a pair like any orbital.
+      It holds at most a pair with opposite spins, like any orbital.
   - id: b
     text: |-
       It cannot contain electrons
@@ -242,7 +242,7 @@ options:
       It extends over the entire molecule.
   - id: d
     text: |-
-      A node between the nuclei and an energy higher than that of the separate atoms
+      A node between the nuclei and a higher energy than the separate atoms
     feedback: |-
       Correct.
 answer: d
