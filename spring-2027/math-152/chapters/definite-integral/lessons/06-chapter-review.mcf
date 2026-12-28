@@ -83,15 +83,15 @@ explanation: '$u=1+\sqrt x$ gives $\frac{dx}{\sqrt x}=2du$ with limits 2 to 3: $
 ```mcf-question
 id: q5
 type: multiple_choice
-prompt: 'The function $g(x)=\int_0^x f(t)\,dt$ has a local maximum at $x=4$. What must be true of the continuous function $f$?'
+prompt: 'Let $g(x)=\int_0^x f(t)\,dt$ with $f$ continuous. Which condition on $f$ guarantees that $g$ has a local maximum at $x=4$?'
 options:
   - {id: a, text: '$f$ has a local maximum at 4', feedback: 'Then $g$ would be rising fastest at 4, not peaking.'}
   - {id: b, text: '$f(4)=0$ and $f$ changes from negative to positive there', feedback: 'That gives $g$ a local minimum.'}
   - {id: c, text: '$f(4)=0$ and $f$ changes from positive to negative there', feedback: 'Correct.'}
-  - {id: d, text: '$\int_0^4f(t)\,dt=0$', feedback: 'That says $g(4)=0$, which is a statement about the height, not about a peak.'}
+  - {id: d, text: '$\int_0^4f(t)\,dt=0$', feedback: 'That says only that $g(4)=0$, which is a statement about the height, not about a peak.'}
 answer: c
 hint: '$g''=f$.'
-explanation: 'By Part 1, $g''(x)=f(x)$. A local maximum of $g$ is where $g''$ changes from positive to negative, so $f$ must cross zero downward at 4. (For exam wording, this assumes that $f$ has a definite sign on each side of 4.)'
+explanation: 'By Part 1, $g''(x)=f(x)$. If $f$ crosses zero downward at 4, then $g$ rises before 4 and falls after it, so it has a local maximum there.'
 ```
 
 ```mcf-question
@@ -120,10 +120,10 @@ id: q8
 type: multiple_choice
 prompt: 'Which one is *false* for a continuous function $f$ on $[0,2]$?'
 options:
-  - {id: a, text: '$\displaystyle\int_0^2f(x)\,dx=\int_0^2f(2-x)\,dx$', feedback: 'True: substitute $u=2-x$. The graph is reflected and the area is unchanged.'}
-  - {id: b, text: '$\displaystyle\int_0^2f(x)\,dx=2\int_0^1f(2x)\,dx$', feedback: 'True: substitute $u=2x$.'}
-  - {id: c, text: '$\displaystyle\left\lvert\int_0^2f\,dx\right\rvert\le\int_0^2\lvert f\rvert\,dx$', feedback: 'True: signed area is never larger than total area.'}
-  - {id: d, text: '$\displaystyle\int_0^2f(x)^2\,dx=\left(\int_0^2f(x)\,dx\right)^2$', feedback: 'Correct choice. This one is false.'}
+  - {id: a, text: '(a) $\displaystyle\int_0^2f(x)\,dx=\int_0^2f(2-x)\,dx$', feedback: 'True: substitute $u=2-x$. The graph is reflected and the area is unchanged.'}
+  - {id: b, text: '(b) $\displaystyle\int_0^2f(x)\,dx=2\int_0^1f(2x)\,dx$', feedback: 'True: substitute $u=2x$.'}
+  - {id: c, text: '(c) $\displaystyle\left\lvert\int_0^2f\,dx\right\rvert\le\int_0^2\lvert f\rvert\,dx$', feedback: 'True: signed area is never larger than total area.'}
+  - {id: d, text: '(d) $\displaystyle\int_0^2f(x)^2\,dx=\left(\int_0^2f(x)\,dx\right)^2$', feedback: 'Correct choice. This one is false.'}
 answer: d
 hint: 'Test each with $f(x)=1$.'
 explanation: 'With $f=1$, the left side of (d) is 2 and the right side is 4. The other three follow from substitution or from the comparison property.'

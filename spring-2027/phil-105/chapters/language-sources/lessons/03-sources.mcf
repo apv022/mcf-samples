@@ -185,7 +185,7 @@ explanation: |-
 ```mcf-question
 id: p4
 type: ordering
-prompt: 'You see a post with a shocking photo captioned "Yesterday''s flood in our city". Put these checking steps into a sensible order, following the lesson.'
+prompt: 'You see a post with a shocking photo captioned "Yesterday''s flood in our city". Put these checking steps into the order in which the lesson lists them.'
 items:
   - id: a
     text: 'Look for independent local reports of a flood yesterday.'

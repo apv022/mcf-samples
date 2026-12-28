@@ -151,10 +151,10 @@ id: q12
 type: multiple_select
 prompt: '$A$ is $3\times3$ with $\det A=0$. Which statements **must** be true?'
 options:
-  - {id: a, text: 'Some row of $A$ is a multiple of another row.', feedback: 'Not needed. A row can be a combination of the other two without being a multiple of either.'}
-  - {id: b, text: '$A\mathbf x=\mathbf0$ has infinitely many solutions.'}
-  - {id: c, text: '$A\mathbf x=\mathbf b$ has no solution for any $\mathbf b\neq\mathbf0$.', feedback: 'It is solvable for every $\mathbf b$ in the column space.'}
-  - {id: d, text: 'The columns of $A$ lie in a plane through the origin.'}
+  - {id: a, text: '(a) Some row of $A$ is a multiple of another row.', feedback: 'Not needed. A row can be a combination of the other two without being a multiple of either.'}
+  - {id: b, text: '(b) $A\mathbf x=\mathbf0$ has infinitely many solutions.'}
+  - {id: c, text: '(c) $A\mathbf x=\mathbf b$ has no solution for any $\mathbf b\neq\mathbf0$.', feedback: 'It is solvable for every $\mathbf b$ in the column space.'}
+  - {id: d, text: '(d) The columns of $A$ lie in a plane through the origin.'}
 answer: [b, d]
 scoring: partial
 explanation: 'Determinant 0 means fewer than 3 pivots. So there is a free variable (b), and the columns span at most a plane (d). For (a), the rows $(1,0,0),(0,1,0),(1,1,0)$ are a counterexample. For (c), take $\mathbf b$ to be a nonzero column of $A$.'

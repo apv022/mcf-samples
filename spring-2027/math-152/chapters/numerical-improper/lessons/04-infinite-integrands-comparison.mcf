@@ -145,11 +145,11 @@ id: p4
 type: multiple_select
 prompt: 'Which integrals converge?'
 options:
-  - {id: a, text: '$\displaystyle\int_0^1\frac{dx}{x^{0.9}}$'}
-  - {id: b, text: '$\displaystyle\int_0^1\frac{dx}{x^{1.1}}$'}
-  - {id: c, text: '$\displaystyle\int_0^2\frac{dx}{(x-1)^2}$'}
-  - {id: d, text: '$\displaystyle\int_1^\infty\frac{dx}{x^3+\sqrt x}$'}
-  - {id: e, text: '$\displaystyle\int_0^{\pi/2}\tan x\,dx$'}
+  - {id: a, text: '(a) $\displaystyle\int_0^1\frac{dx}{x^{0.9}}$'}
+  - {id: b, text: '(b) $\displaystyle\int_0^1\frac{dx}{x^{1.1}}$'}
+  - {id: c, text: '(c) $\displaystyle\int_0^2\frac{dx}{(x-1)^2}$'}
+  - {id: d, text: '(d) $\displaystyle\int_1^\infty\frac{dx}{x^3+\sqrt x}$'}
+  - {id: e, text: '(e) $\displaystyle\int_0^{\pi/2}\tan x\,dx$'}
 answer: [a, d]
 scoring: partial
 hint: 'Find the bad point first, then find the power there.'

@@ -105,10 +105,10 @@ id: p2
 type: multiple_select
 prompt: "Which of these equations are linear in the unknowns $x,y,z$?"
 options:
-  - {id: a, text: '$2x-\sqrt{3}\,y+z=7$', feedback: 'Linear: only the coefficients are unusual.'}
-  - {id: b, text: '$xy+z=1$', feedback: 'The product $xy$ multiplies two unknowns, so this is not linear.'}
-  - {id: c, text: '$x=5y-(\sin 1)z$', feedback: 'Linear: $\sin 1$ is a fixed number.'}
-  - {id: d, text: '$x+2\sqrt{y}=3$', feedback: 'The unknown is under a root, so this is not linear.'}
+  - {id: a, text: '(a) $2x-\sqrt{3}\,y+z=7$', feedback: 'Linear: only the coefficients are unusual.'}
+  - {id: b, text: '(b) $xy+z=1$', feedback: 'The product $xy$ multiplies two unknowns, so this is not linear.'}
+  - {id: c, text: '(c) $x=5y-(\sin 1)z$', feedback: 'Linear: $\sin 1$ is a fixed number.'}
+  - {id: d, text: '(d) $x+2\sqrt{y}=3$', feedback: 'The unknown is under a root, so this is not linear.'}
 answer: [a, c]
 scoring: partial
 hint: "Each unknown may only be multiplied by a constant and added."

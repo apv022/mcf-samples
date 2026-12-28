@@ -151,7 +151,7 @@ options:
     feedback: 'Right.'
   - id: d
     text: |-
-      Used a persuasive definition, and therefore has no point, since anyone who defines a word so as to win an argument has thereby lost it and can be ignored.
+      Used a persuasive definition, and so made no point at all.
     feedback: 'It identifies a real second meaning. Which one *should* guide a school is a fair further debate.'
 answer: c
 hint: 'How many readings of "equal education" are in play?'
@@ -190,7 +190,7 @@ prompt: |-
   "I don't want to alarm anyone, but have you noticed that the fires started just after the new tenant moved in?" What should a careful listener do first?
 options:
   - id: a
-    text: 'Ignore it, since no claim was made in so many words, and a question can''t be answered by anything except another question.'
+    text: 'Ignore it, since it is only a question and no claim was made in so many words.'
     feedback: 'A claim was made by innuendo, and it can hurt someone.'
   - id: b
     text: 'Reply that the speaker is alarming people.'

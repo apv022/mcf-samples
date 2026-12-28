@@ -90,9 +90,9 @@ If the quadratic has a middle term, complete the square and shift before splitti
 
 Some roots disappear when you name the root itself.
 
-*Example.* $\displaystyle\int\frac{\sqrt{x+4}}x\,dx$. Let $u=\sqrt{x+4}$, so $x=u^2-4$ and $dx=2u\,du$:
+*Example.* $\displaystyle\int\frac{\sqrt x}{x-4}\,dx$. Let $u=\sqrt x$, so $x=u^2$ and $dx=2u\,du$:
 $$\int\frac{2u^2}{u^2-4}\,du=\int\left(2+\frac{8}{u^2-4}\right)du=2u+2\ln\left\lvert\frac{u-2}{u+2}\right\rvert+C,$$
-using $\frac8{(u-2)(u+2)}=\frac2{u-2}-\frac2{u+2}$. Then put $u=\sqrt{x+4}$.
+using $\frac8{(u-2)(u+2)}=\frac2{u-2}-\frac2{u+2}$. Then put $u=\sqrt x$.
 
 ## Common mistakes
 
@@ -183,10 +183,10 @@ explanation: '$x=-1$: $2=2A$, so $A=1$. The $x^2$ coefficient gives $B=1$, and t
 ```mcf-question
 id: p7
 type: numeric
-prompt: 'Evaluate $\displaystyle\int_5^{12}\frac{\sqrt{x+4}}{x}\,dx$, to 3 decimal places.'
+prompt: 'Evaluate $\displaystyle\int_9^{16}\frac{\sqrt x}{x-4}\,dx$, to 3 decimal places.'
 answer: 3.022
 tolerance: {absolute: 0.006}
-hint: '$u=\sqrt{x+4}$ runs from 3 to 4.'
+hint: '$u=\sqrt x$ runs from 3 to 4.'
 explanation: 'From the notes the antiderivative is $2u+2\ln\frac{u-2}{u+2}$. From 3 to 4: $2+2\left(\ln\frac26-\ln\frac15\right)=2+2\ln\frac53\approx3.022$.'
 ```
 

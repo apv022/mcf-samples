@@ -105,10 +105,10 @@ explanation: 'For $x\ge0$ the curves meet where $x^2=2-x$, at $x=1$. By symmetry
 ```mcf-question
 id: q9
 type: numeric
-prompt: 'The region under $y=\dfrac1{1+x^2}$ for $0\le x\le2$ is rotated about the $y$-axis. Find the volume to 2 decimal places.'
-answer: 5.06
-tolerance: {absolute: 0.01}
-explanation: 'Shells: $V=\int_0^22\pi x\cdot\frac1{1+x^2}dx=\pi\ln(1+x^2)\Big|_0^2=\pi\ln5\approx5.06$. With discs you would need two pieces and the inverse function.'
+prompt: 'The region bounded by $y=\ln x$, $y=0$ and $x=e$ is rotated about the $y$-axis. Find the volume to 2 decimal places.'
+answer: 13.18
+tolerance: {absolute: 0.03}
+explanation: 'Shells: $V=2\pi\int_1^ex\ln x\,dx=2\pi\left[\frac{x^2}2\ln x-\frac{x^2}4\right]_1^e=2\pi\cdot\frac{e^2+1}4\approx13.18$ (by parts). Washers agree: $\pi\int_0^1(e^2-e^{2y})\,dy=\pi\cdot\frac{e^2+1}2$ ✓.'
 ```
 
 ```mcf-question
@@ -159,11 +159,11 @@ explanation: '$g''(x)=f(x)>0$, so $g$ increases. $g''=f$ decreases, so $g$ is co
 ```mcf-question
 id: q14
 type: numeric
-prompt: 'A particle has velocity $v(t)=12-3t^2$ m/s for $0\le t\le3$ s. Find the total distance it travels, in metres.'
-answer: 23
+prompt: 'A cart on a track has velocity $v(t)=6\sin\left(\frac{\pi t}4\right)$ m/s for $0\le t\le6$ s. Find the total distance it travels, in metres, to 1 decimal place.'
+answer: 22.9
 unit: m
-tolerance: {absolute: 0.05}
-explanation: '$v$ changes sign at $t=2$. $\int_0^2(12-3t^2)dt=24-8=16$ and $\int_2^3=(36-27)-16=-7$. Distance: $16+7=23$ m. (The displacement is 9 m.)'
+tolerance: {absolute: 0.06}
+explanation: '$v$ is positive on $(0,4)$ and negative on $(4,6)$. An antiderivative is $-\frac{24}\pi\cos\frac{\pi t}4$. Forward: $\int_0^4v\,dt=\frac{48}\pi$. Backward: $\int_4^6v\,dt=-\frac{24}\pi$. The distance is $\frac{72}\pi\approx22.9$ m. (The displacement is only $\frac{24}\pi\approx7.6$ m.)'
 ```
 
 :::mcf-end

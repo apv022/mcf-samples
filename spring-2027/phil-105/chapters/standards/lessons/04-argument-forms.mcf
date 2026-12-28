@@ -331,7 +331,7 @@ answer: [b, c, e]
 scoring: partial
 hint: 'For each, try to make the premises true and the conclusion false.'
 explanation: |-
-  The first is disjunctive syllogism. The second is a chain and then modus tollens. The third is modus tollens with "not P" as the antecedent, so we get not-not-P, which is P. The fourth fails if Q is true for some other reason, with P and R both false. The fifth is denying the antecedent.
+  *P or Q; not Q; so P* is disjunctive syllogism. *If P then Q; if Q then R; not R; so not P* is a chain and then modus tollens. *If not P then Q; not Q; so P* is modus tollens with "not P" as the antecedent, so we get not-not-P, which is P. The form that ends "so P or R" fails if Q is true for some other reason, with P and R both false. *If P then Q; not P; so not Q* is denying the antecedent.
 ```
 
 ```mcf-question

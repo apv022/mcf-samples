@@ -302,7 +302,7 @@ options:
 answer: [a, c, e]
 scoring: partial
 hint: Which findings would be different if the equations were wrong?
-explanation: 'The first two test the *equations*, the third tests the *numerics*. You need both kinds.'
+explanation: 'The energy and the small-angle period test the *equations*. The tighter tolerance tests the *numerics*. You need both kinds.'
 ```
 
 ```mcf-question

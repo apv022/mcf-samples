@@ -127,10 +127,10 @@ id: r10
 type: multiple_select
 prompt: 'A $3\times3$ matrix $A$ has eigenvalues $0,1,2$. Which are true?'
 options:
-  - {id: a, text: '$A$ is diagonalizable.'}
-  - {id: b, text: '$\operatorname{rank}A=2$.'}
-  - {id: c, text: '$\det A=2$.', feedback: 'The product of the eigenvalues includes 0.'}
-  - {id: d, text: '$A+I$ is invertible.'}
+  - {id: a, text: '(a) $A$ is diagonalizable.'}
+  - {id: b, text: '(b) $\operatorname{rank}A=2$.'}
+  - {id: c, text: '(c) $\det A=2$.', feedback: 'The product of the eigenvalues includes 0.'}
+  - {id: d, text: '(d) $A+I$ is invertible.'}
 answer: [a, b, d]
 scoring: partial
 hint: "Three different eigenvalues."

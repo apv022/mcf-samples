@@ -138,7 +138,7 @@ answer: [c, d]
 scoring: partial
 hint: 'Is the likelihood ratio above 1?'
 explanation: |-
-  The ratios are 20, 1.5, about 0.95, and 1. The first is the strongest evidence, even though E was improbable on both. What counts is the *ratio*. In the third, E counts slightly against H although H made it very likely.
+  The ratios are $0.02/0.001=20$, $0.9/0.6=1.5$, $0.9/0.95\approx0.95$ and $0.5/0.5=1$. The ratio of 20 is the strongest evidence, even though E was improbable either way. What counts is the *ratio*. With 0.9 against 0.95, E counts slightly against H although H made it very likely.
 ```
 
 ```mcf-question

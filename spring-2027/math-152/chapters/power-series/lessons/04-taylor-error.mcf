@@ -181,7 +181,7 @@ items:
   - {id: s1, text: 'Hence $|R_n(x)|\le\frac{|x|^{n+1}}{(n+1)!}$ for every $n$.'}
   - {id: s2, text: 'So $R_n(x)=\sin x-T_n(x)\to0$, which means that the partial sums $T_n(x)$ converge to $\sin x$.'}
   - {id: s3, text: 'Every derivative of $\sin$ is $\pm\sin$ or $\pm\cos$, so $M=1$ works in Taylor''s inequality for every $n$.'}
-  - {id: s4, text: 'For fixed $x$, the terms $\frac{|x|^{n+1}}{(n+1)!}$ tend to 0, because $\sum\frac{|x|^n}{n!}$ converges by the ratio test.'}
+  - {id: s4, text: 'This bound tends to 0 as $n\to\infty$ with $x$ fixed, because $\sum\frac{|x|^n}{n!}$ converges by the ratio test.'}
   - {id: s5, text: 'Fix a number $x$ and let $T_n$ be the Taylor polynomial of degree $n$ at 0.'}
 answer: [s5, s3, s1, s4, s2]
 scoring: partial

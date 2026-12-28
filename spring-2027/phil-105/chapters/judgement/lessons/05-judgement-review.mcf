@@ -249,7 +249,7 @@ options:
     text: 'How bad a flood would be, what the dike costs, and how that compares with other uses of the money'
     feedback: 'Right.'
   - id: d
-    text: 'A better estimate of the risk; nothing else, such as whether it is 1% or 1.2% in a year; nothing else could matter'
+    text: 'A more exact estimate of the risk, such as whether it is 1% or 1.2% a year'
     feedback: 'Even with an exact risk, the values are still missing.'
 answer: c
 hint: 'A probability alone never tells you what to do.'

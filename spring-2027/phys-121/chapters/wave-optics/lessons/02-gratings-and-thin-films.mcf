@@ -66,29 +66,29 @@ with $m=0,1,2,\dots$ and $\lambda$ the wavelength **in vacuum**. Don't memorize 
 
 ## Example 2: a coating that removes reflections
 
-*A camera lens ($n=1.60$) is coated with magnesium fluoride ($n=1.38$). What is the thinnest coating that gives minimum reflection at 550 nm?*
+*A camera lens ($n=1.60$) is coated with magnesium fluoride ($n=1.38$). What is the thinnest coating that gives minimum reflection at 520 nm?*
 
 **Plan.** Count flips first. Air to coating: $1.00\to1.38$, up, flip. Coating to glass: $1.38\to1.60$, up, flip. Two flips cancel out, so the dark condition is a half-integer path.
 
 **Solve.** $2n_ft=\tfrac12\lambda$, so
 
 $$
-t=\frac{\lambda}{4n_f}=\frac{550}{4(1.38)}=99.6\ \mathrm{nm}.
+t=\frac{\lambda}{4n_f}=\frac{520}{4(1.38)}=94.2\ \mathrm{nm}.
 $$
 
-**Check.** The round trip is half a film wavelength ($550/1.38=399$ nm; $2t=199$ nm). Red and blue are slightly out of condition, so a little of each still reflects. That's why coated lenses look purple.
+**Check.** The round trip is half a film wavelength ($520/1.38=377$ nm; $2t=188$ nm). Red and blue are slightly out of condition, so a little of each still reflects. That's why coated lenses look purple.
 
 ## Example 3: a draining soap film
 
-*A vertical soap film ($n=1.33$) drains until its top becomes black in reflected light, just before it bursts. Why black? Where the film is 320 nm thick, which visible wavelengths reflect strongly?*
+*A vertical soap film ($n=1.33$) drains until its top becomes black in reflected light, just before it bursts. Why black? Where the film is 280 nm thick, which visible wavelengths reflect strongly?*
 
-**Solve.** At the front, air to water is a flip. At the back, water to air is not. One flip. When $t\to0$ there is no path difference, only the flip, so the two reflections cancel at *every* wavelength: black. At 320 nm, bright reflection needs $2n_ft=(m+\tfrac12)\lambda$ with $2n_ft=851$ nm:
+**Solve.** At the front, air to water is a flip. At the back, water to air is not. One flip. When $t\to0$ there is no path difference, only the flip, so the two reflections cancel at *every* wavelength: black. At 280 nm, bright reflection needs $2n_ft=(m+\tfrac12)\lambda$ with $2n_ft=745$ nm:
 
 $$
-\lambda=\frac{851}{m+\frac12}=1700,\ 567,\ 340\ \mathrm{nm}.
+\lambda=\frac{745}{m+\frac12}=1490,\ 497,\ 298\ \mathrm{nm}.
 $$
 
-Only 567 nm is visible, so this part of the film looks yellow-green.
+Only 497 nm is visible, so this part of the film looks blue-green.
 
 ## Common mistakes
 

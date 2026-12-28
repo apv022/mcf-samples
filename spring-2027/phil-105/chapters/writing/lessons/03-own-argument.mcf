@@ -167,7 +167,7 @@ options:
 answer: d
 hint: 'Which set includes a modest evaluative premise?'
 explanation: |-
-  A "should" in the conclusion calls for an evaluative premise. The first set has one, and limits it ("when it can do so cheaply"), which the factual premise about cost then satisfies.
+  A "should" in the conclusion calls for an evaluative premise. The set about people who can't attend, low cost and a public university's duty has one, and limits it ("when it can do so cheaply"), which the factual premise about cost then satisfies.
 ```
 
 ```mcf-question

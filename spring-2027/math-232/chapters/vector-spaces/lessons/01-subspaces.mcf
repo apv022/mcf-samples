@@ -112,10 +112,10 @@ id: p1
 type: multiple_select
 prompt: 'Which are subspaces of $\mathbb R^3$?'
 options:
-  - {id: a, text: '$\{(x,y,z):x+y+z=0\}$'}
-  - {id: b, text: '$\{(x,y,z):x+y+z=1\}$', feedback: 'It doesn''t contain $\mathbf0$.'}
-  - {id: c, text: '$\{(s,\,2s-t,\,t):s,t\in\mathbb R\}$'}
-  - {id: d, text: '$\{(x,y,z):z=x^2\}$', feedback: '$(1,0,1)$ is in the set but $2(1,0,1)=(2,0,2)$ isn''t, since $2\neq4$.'}
+  - {id: a, text: '(a) $\{(x,y,z):x+y+z=0\}$'}
+  - {id: b, text: '(b) $\{(x,y,z):x+y+z=1\}$', feedback: 'It doesn''t contain $\mathbf0$.'}
+  - {id: c, text: '(c) $\{(s,\,2s-t,\,t):s,t\in\mathbb R\}$'}
+  - {id: d, text: '(d) $\{(x,y,z):z=x^2\}$', feedback: '$(1,0,1)$ is in the set but $2(1,0,1)=(2,0,2)$ isn''t, since $2\neq4$.'}
 answer: [a, c]
 scoring: partial
 hint: "Can the set be written as a null space or a span?"

@@ -49,7 +49,7 @@ $$
 
 ![A charge plus q in the cavity of a conducting shell. The inner surface has charge minus q and the outer surface plus q.](asset:conductor-cavity)
 
-**Empty cavity.** If a hollow conductor has no charge in its cavity, there is no charge on the cavity wall and no field in the cavity, whatever goes on outside. This is **shielding**: a Faraday cage. A car body is close enough, even with windows.
+**Empty cavity.** If a hollow conductor has no charge in its cavity, there is no charge on the cavity wall and no field in the cavity, whatever goes on outside. (Gauss's law alone says only that the *net* charge on the wall is zero. But if one part of the wall were positive and another negative, field lines would run through the cavity from one to the other. A charge carried along such a line and back through the metal, where $\vec E=0$, would gain energy on every round trip, which an electrostatic field can't provide.) This is **shielding**: a Faraday cage. A car body is close enough, even with windows.
 
 **Charge in the cavity.** Put $+q$ inside. A Gaussian surface within the metal has zero flux, so it encloses zero net charge: the inner wall must carry $-q$. If the shell has total charge $Q$, the rest, $Q+q$, is on the outer surface.
 

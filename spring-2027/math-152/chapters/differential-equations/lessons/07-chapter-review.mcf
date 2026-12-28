@@ -138,7 +138,7 @@ explanation: 'For $1<y<4$, $y''>0$. For $y>4$ or $y<1$, $y''<0$. So 4 is stable,
 ```mcf-question
 id: q10
 type: numeric
-prompt: 'A curve passes through $(1,2)$, and at every point its slope is $-\frac xy$ times $4$, that is $y''=-\frac{4x}y$. Where does it meet the positive $x$-axis? Give 3 decimal places.'
+prompt: 'A curve passes through $(1,2)$, and at every point $(x,y)$ its slope is $-\frac{4x}y$. Where does it meet the positive $x$-axis? Give 3 decimal places.'
 answer: 1.414
 tolerance: {absolute: 0.003}
 hint: 'You get an ellipse.'

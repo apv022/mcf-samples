@@ -155,7 +155,7 @@ options:
 answer: c
 hint: 'Which one has a claim that another claim is offered to support?'
 explanation: |-
-  In the first, "seats 300 and 340 registered" is a reason for "some of them will have to stand". The list of facts has no support running between its claims. A lone "if... then..." is one claim, not an argument, because the "if" part isn't asserted.
+  In the passage about standing, "seats 300 and 340 registered" is a reason for "some of them will have to stand". The list of facts has no support running between its claims. A lone "if... then..." is one claim, not an argument, because the "if" part isn't asserted.
 ```
 
 ```mcf-question
@@ -201,7 +201,7 @@ answer: [a, d]
 scoring: partial
 hint: 'Try replacing the word with "because".'
 explanation: |-
-  The first two pass the "because" test: *Because the lab is locked, we can't...* In the third, "since" is about time. In the fourth, "for" says what the lock is meant for. In the fifth, "so" is a genuine indicator, but it introduces the conclusion, not the reason.
+  "For the lab is locked" and "since the lab is locked" both pass the "because" test: *Because the lab is locked, we can't...* In "since the lab closed", the word is about time. In "a new lock for the lab", "for" says what the lock is meant for. "So" is a genuine indicator, but it introduces the conclusion, not the reason.
 ```
 
 ```mcf-question

@@ -228,7 +228,7 @@ options:
 answer: [a, d, e]
 scoring: partial
 hint: 'Zero field means that the potential doesn''t *change*.'
-explanation: 'The first three follow from $\vec E=0$ inside. $\sigma$ is larger where the surface is sharply curved. The potential is constant, but here it''s negative relative to infinity, not zero.'
+explanation: 'The three true statements all follow from $\vec E=0$ inside. $\sigma$ is larger where the surface is sharply curved. The potential is constant, but here it''s negative relative to infinity, not zero.'
 ```
 
 :::mcf-end

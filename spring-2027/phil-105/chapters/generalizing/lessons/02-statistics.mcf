@@ -192,7 +192,7 @@ options:
     text: 'The injury figures must be wrong.'
     feedback: 'They are quite believable.'
   - id: c
-    text: 'Home injuries are less serious than those at a construction site, so they shouldn''t be counted.'
+    text: 'Home injuries are mostly minor, so they shouldn''t be counted.'
     feedback: 'Perhaps, but the comparison would be bad even if they weren''t.'
   - id: d
     text: 'It uses the mean instead of the median.'

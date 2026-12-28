@@ -111,10 +111,10 @@ id: p1
 type: multiple_select
 prompt: 'Which are subspaces of $P_3$?'
 options:
-  - {id: a, text: '$\{p:p(2)=p(0)\}$'}
-  - {id: b, text: '$\{p:p(0)\ge0\}$', feedback: 'Multiply $p=1$ by $-1$.'}
-  - {id: c, text: "$\\{p:p'(1)=0\\}$"}
-  - {id: d, text: '$\{p:p(0)\,p(1)=0\}$', feedback: '$t$ and $1-t$ are in the set, but their sum $1$ is not.'}
+  - {id: a, text: '(a) $\{p:p(2)=p(0)\}$'}
+  - {id: b, text: '(b) $\{p:p(0)\ge0\}$', feedback: 'Multiply $p=1$ by $-1$.'}
+  - {id: c, text: "(c) $\\{p:p'(1)=0\\}$"}
+  - {id: d, text: '(d) $\{p:p(0)\,p(1)=0\}$', feedback: '$t$ and $1-t$ are in the set, but their sum $1$ is not.'}
 answer: [a, c]
 scoring: partial
 hint: "Which conditions are linear and homogeneous in $p$?"

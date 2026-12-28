@@ -95,13 +95,13 @@ $$
 E=kq\left[\frac1{(x-\frac s2)^2}-\frac1{(x+\frac s2)^2}\right].
 $$
 
-For $x\gg s$, write $(x\mp\tfrac s2)^{-2}=x^{-2}(1\mp\tfrac s{2x})^{-2}\approx x^{-2}(1\pm\tfrac sx)$. The leading terms cancel, leaving
+For $x\gg s$, write $(x\mp\tfrac s2)^{-2}=x^{-2}(1\mp\tfrac s{2x})^{-2}\approx x^{-2}(1\pm\tfrac sx)$. (This is $(1+u)^n\approx1+nu$ with $n=-2$.) The leading terms cancel, leaving
 
 $$
 E\approx\frac{2kqs}{x^3}=\frac{2kp}{x^3},\qquad p=qs .
 $$
 
-The **dipole moment** $\vec p$ has size $qs$ and points from $-q$ to $+q$. On the perpendicular bisector at distance $y\gg s$ the field is half as large, $kp/y^3$, and points opposite to $\vec p$.
+The **dipole moment** $\vec p$ has size $qs$ and points from $-q$ to $+q$. On the perpendicular bisector the two charges are equally far away, $r=\sqrt{y^2+(s/2)^2}$, and each makes a field $kq/r^2$. The components along $y$ cancel. The components along the dipole axis, each a fraction $(s/2)/r$, add up to $kqs/r^3$. So at $y\gg s$ the field is half as large as on the axis, $kp/y^3$, and points opposite to $\vec p$.
 
 **Meaning.** A dipole's field falls off as $1/r^3$, faster than a single charge's $1/r^2$, because from far away the two charges nearly cancel. Neutral molecules like water are dipoles, which is why forces between them are short-ranged.
 

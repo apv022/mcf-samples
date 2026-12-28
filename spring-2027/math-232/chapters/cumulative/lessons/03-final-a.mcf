@@ -166,11 +166,11 @@ id: q15
 type: multiple_select
 prompt: '$A$ is $n\times n$. Which statements are equivalent to "$A$ is invertible"?'
 options:
-  - {id: a, text: '0 is not an eigenvalue of $A$.'}
-  - {id: b, text: '$A$ is diagonalizable.', feedback: 'Independent of invertibility: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ is diagonal and singular, $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ is invertible and not diagonalizable.'}
-  - {id: c, text: '$(\operatorname{Col}A)^\perp=\{\mathbf0\}$.'}
-  - {id: d, text: 'The columns of $A$ are orthogonal.', feedback: 'Orthogonal nonzero columns are enough, but not needed. And one of the columns could be $\mathbf0$.'}
-  - {id: e, text: '$A^{\mathsf T}A$ is invertible.'}
+  - {id: a, text: '(a) 0 is not an eigenvalue of $A$.'}
+  - {id: b, text: '(b) $A$ is diagonalizable.', feedback: 'Independent of invertibility: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ is diagonal and singular, $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ is invertible and not diagonalizable.'}
+  - {id: c, text: '(c) $(\operatorname{Col}A)^\perp=\{\mathbf0\}$.'}
+  - {id: d, text: '(d) The columns of $A$ are orthogonal.', feedback: 'Orthogonal nonzero columns are enough, but not needed. And one of the columns could be $\mathbf0$.'}
+  - {id: e, text: '(e) $A^{\mathsf T}A$ is invertible.'}
 answer: [a, c, e]
 scoring: partial
 explanation: '(a) $A\mathbf x=0\mathbf x$ has only the trivial solution. (c) The complement is $\{\mathbf0\}$ exactly when $\operatorname{Col}A=\mathbb R^n$. (e) $\operatorname{Nul}A^{\mathsf T}A=\operatorname{Nul}A$, or use $\det(A^{\mathsf T}A)=(\det A)^2$.'

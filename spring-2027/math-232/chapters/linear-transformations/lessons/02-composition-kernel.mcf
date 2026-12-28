@@ -161,10 +161,10 @@ id: p3
 type: multiple_select
 prompt: '$T:\mathbb R^3\to\mathbb R^5$ is linear and one-to-one. Which must be true?'
 options:
-  - {id: a, text: 'The range of $T$ has dimension 3.'}
-  - {id: b, text: 'The columns of its standard matrix are linearly independent.'}
-  - {id: c, text: '$T$ is onto $\mathbb R^5$.', feedback: 'The range has dimension at most 3.'}
-  - {id: d, text: 'If $T(\mathbf u)=T(\mathbf v)$, then $\mathbf u=\mathbf v$.'}
+  - {id: a, text: '(a) The range of $T$ has dimension 3.'}
+  - {id: b, text: '(b) The columns of its standard matrix are linearly independent.'}
+  - {id: c, text: '(c) $T$ is onto $\mathbb R^5$.', feedback: 'The range has dimension at most 3.'}
+  - {id: d, text: '(d) If $T(\mathbf u)=T(\mathbf v)$, then $\mathbf u=\mathbf v$.'}
 answer: [a, b, d]
 scoring: partial
 hint: "The kernel is $\\{\\mathbf0\\}$. Use the rank theorem."

@@ -66,10 +66,10 @@ id: r4
 type: multiple_choice
 prompt: 'Which statement about nonzero vectors in $\mathbb R^3$ is always true?'
 options:
-  - {id: a, text: '$\lVert\mathbf u+\mathbf v\rVert=\lVert\mathbf u\rVert+\lVert\mathbf v\rVert$', feedback: 'Only when they point the same way. For $(1,0,0)$ and $(0,1,0)$: $\sqrt2\neq2$.'}
-  - {id: b, text: '$\mathbf u\times\mathbf v=\mathbf v\times\mathbf u$', feedback: 'Swapping the order changes the sign.'}
-  - {id: c, text: '$\mathbf u\cdot(\mathbf u\times\mathbf v)=0$', feedback: 'Right: the cross product is orthogonal to both factors.'}
-  - {id: d, text: 'If $\mathbf u\perp\mathbf v$ and $\mathbf v\perp\mathbf w$, then $\mathbf u\perp\mathbf w$', feedback: 'Take $\mathbf u=\mathbf w=(1,0,0)$ and $\mathbf v=(0,1,0)$.'}
+  - {id: a, text: '(a) $\lVert\mathbf u+\mathbf v\rVert=\lVert\mathbf u\rVert+\lVert\mathbf v\rVert$', feedback: 'Only when they point the same way. For $(1,0,0)$ and $(0,1,0)$: $\sqrt2\neq2$.'}
+  - {id: b, text: '(b) $\mathbf u\times\mathbf v=\mathbf v\times\mathbf u$', feedback: 'Swapping the order changes the sign.'}
+  - {id: c, text: '(c) $\mathbf u\cdot(\mathbf u\times\mathbf v)=0$', feedback: 'Right: the cross product is orthogonal to both factors.'}
+  - {id: d, text: '(d) If $\mathbf u\perp\mathbf v$ and $\mathbf v\perp\mathbf w$, then $\mathbf u\perp\mathbf w$', feedback: 'Take $\mathbf u=\mathbf w=(1,0,0)$ and $\mathbf v=(0,1,0)$.'}
 answer: c
 hint: "Try coordinate vectors as counterexamples."
 explanation: 'By construction $\mathbf u\times\mathbf v$ is orthogonal to $\mathbf u$, so (c) always holds. Each of the others fails for simple coordinate vectors, as the option feedback shows.'
@@ -122,10 +122,10 @@ id: r9
 type: multiple_select
 prompt: 'Which of these describe the line through $(1,-1,2)$ and $(3,0,1)$?'
 options:
-  - {id: a, text: '$\mathbf x=(1,-1,2)+t(2,1,-1)$'}
-  - {id: b, text: '$\mathbf x=(3,0,1)+t(-4,-2,2)$'}
-  - {id: c, text: '$\mathbf x=(1,-1,2)+t(3,0,1)$', feedback: 'It uses a point as the direction.'}
-  - {id: d, text: '$\mathbf x=(5,1,0)+t(2,1,-1)$'}
+  - {id: a, text: '(a) $\mathbf x=(1,-1,2)+t(2,1,-1)$'}
+  - {id: b, text: '(b) $\mathbf x=(3,0,1)+t(-4,-2,2)$'}
+  - {id: c, text: '(c) $\mathbf x=(1,-1,2)+t(3,0,1)$', feedback: 'It uses a point as the direction.'}
+  - {id: d, text: '(d) $\mathbf x=(5,1,0)+t(2,1,-1)$'}
 answer: [a, b, d]
 scoring: partial
 hint: "Any point on the line and any multiple of the direction will do."

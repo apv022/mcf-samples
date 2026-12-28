@@ -257,7 +257,7 @@ scoring: partial
 hint: |-
   For each pair: same nucleus, same shell or same group?
 explanation: |-
-  The first three follow the main rules. Removing another electron makes an ion smaller, and pairing lowers the ionization energy of oxygen.
+  The three correct statements follow the main rules. Removing another electron makes an ion smaller, and pairing lowers the ionization energy of oxygen.
 ```
 
 ```mcf-question

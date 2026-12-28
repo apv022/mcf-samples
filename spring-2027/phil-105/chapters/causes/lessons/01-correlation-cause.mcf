@@ -214,7 +214,7 @@ answer: [c, d]
 scoring: partial
 hint: 'Would the student have done just as well by staying home?'
 explanation: |-
-  The first two describe differences between those who go and those who don't that exist anyway. The last two describe *ways in which the session could help*, which are mechanisms for A causes B, not rivals to it.
+  Keenness, and dropping out of everything when failing, are differences between those who go and those who don't that exist anyway. Covering the kinds of question on the exam, and being run by the instructor who writes it, are *ways in which the session could help*, which are mechanisms for A causes B, not rivals to it.
 ```
 
 ```mcf-question

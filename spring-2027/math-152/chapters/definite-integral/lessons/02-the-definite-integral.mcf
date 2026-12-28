@@ -168,11 +168,11 @@ id: p6
 type: multiple_select
 prompt: 'Which statements are true for all continuous $f$ and $g$?'
 options:
-  - {id: a, text: '$\int_a^bf(x)\,dx=\int_a^bf(t)\,dt$'}
-  - {id: b, text: '$\int_a^bf(x)g(x)\,dx=\left(\int_a^bf\,dx\right)\left(\int_a^bg\,dx\right)$'}
-  - {id: c, text: '$\int_2^5f\,dx=\int_2^9f\,dx+\int_9^5f\,dx$'}
-  - {id: d, text: 'If $\int_a^bf\,dx=0$ with $a<b$, then $f(x)=0$ on $[a,b]$'}
-  - {id: e, text: 'If $f(x)\ge3$ on $[1,5]$, then $\int_1^5f\,dx\ge12$'}
+  - {id: a, text: '(a) $\int_a^bf(x)\,dx=\int_a^bf(t)\,dt$'}
+  - {id: b, text: '(b) $\int_a^bf(x)g(x)\,dx=\left(\int_a^bf\,dx\right)\left(\int_a^bg\,dx\right)$'}
+  - {id: c, text: '(c) $\int_2^5f\,dx=\int_2^9f\,dx+\int_9^5f\,dx$'}
+  - {id: d, text: '(d) If $\int_a^bf\,dx=0$ with $a<b$, then $f(x)=0$ on $[a,b]$'}
+  - {id: e, text: '(e) If $f(x)\ge3$ on $[1,5]$, then $\int_1^5f\,dx\ge12$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'Try $f(x)=x$ on $[-1,1]$ for (d).'

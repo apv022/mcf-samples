@@ -264,7 +264,7 @@ options:
 answer: [c, d, e]
 scoring: partial
 hint: Could a stranger repeat the step from what you hand in?
-explanation: 'The first three can be repeated. A manual edit can''t, and extra digits only suggest an accuracy that isn''t there.'
+explanation: 'The raw file, the stated version and the fixed seed let someone else repeat the work. A manual edit can''t, and extra digits only suggest an accuracy that isn''t there.'
 ```
 
 :::mcf-end

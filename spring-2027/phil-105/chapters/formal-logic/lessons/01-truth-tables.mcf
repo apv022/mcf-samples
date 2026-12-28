@@ -257,7 +257,7 @@ answer: [c, d, e]
 scoring: partial
 hint: 'Try to make each one false. A conditional is false only if its antecedent is true and its consequent false.'
 explanation: |-
-  $P\to(Q\to P)$: to fail it needs P true and $Q\to P$ false, but $Q\to P$ is true whenever P is. $(P\to Q)\lor(Q\to P)$: the first fails only at P true, Q false, and there the second is true. The third denies a contradiction. $(P\lor Q)\to P$ fails at P false, Q true. $P\to(P\land Q)$ fails at P true, Q false.
+  $P\to(Q\to P)$: to fail it needs P true and $Q\to P$ false, but $Q\to P$ is true whenever P is. $(P\to Q)\lor(Q\to P)$: the first fails only at P true, Q false, and there the second is true. $\neg(P\land\neg P)$ denies a contradiction. $(P\lor Q)\to P$ fails at P false, Q true. $P\to(P\land Q)$ fails at P true, Q false.
 ```
 
 :::mcf-end
@@ -374,7 +374,7 @@ options:
     feedback: 'Right: neither is allowed.'
   - id: d
     text: '$\neg(F\land D)$'
-    feedback: '"Not both", the same as the option above, by De Morgan.'
+    feedback: '"Not both", the same as $\neg F\lor\neg D$, by De Morgan.'
 answer: c
 hint: 'What does the negation cover?'
 explanation: |-

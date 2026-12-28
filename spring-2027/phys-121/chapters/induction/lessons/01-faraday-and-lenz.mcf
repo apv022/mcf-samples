@@ -62,7 +62,7 @@ Four steps, always in this order:
 3. The induced field *inside the loop* is opposite to the external field if the flux increases, and in the same direction if it decreases.
 4. Right-hand rule: thumb along the induced field, fingers give the current.
 
-Note step 3. Lenz's law opposes the *change*, not the field. In the figure, the ring repels the approaching magnet. Pull the magnet back and the current reverses and attracts it. Either way you have to do work, and that work is the source of the electrical energy. If the sign were the other way, a small push would start a magnet accelerating by itself and give energy for nothing.
+Note step 3. Lenz's law opposes the *change*, not the field. Try the steps on the figure (the thick half of the ring is the near one): the magnet's field points right through the ring and grows, so the induced field points left, and with the thumb to the left the near half of the current runs up. The ring repels the approaching magnet. Pull the magnet back and the current reverses and attracts it. Either way you have to do work, and that work is the source of the electrical energy. If the sign were the other way, a small push would start a magnet accelerating by itself and give energy for nothing.
 
 ## Example 1: a coil in a changing field
 

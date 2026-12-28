@@ -365,7 +365,7 @@ answer: [c, e]
 scoring: partial
 hint: 'Restating reports, without judging and without adding your own preferences.'
 explanation: |-
-  The first reports a reason, and the second reports an assumption and marks it as unstated. The third is a personal attack. The fourth may be a good point, and it belongs in the assessment. The fifth isn't about the argument.
+  The sentence about the landfill reports a reason, and "she seems to assume" reports an assumption and marks it as unstated. "She knows nothing about business" is a personal attack. "This is a weak reason" may be a good point, and it belongs in the assessment. "I'd use a repair shop myself" isn't about the argument.
 ```
 
 ```mcf-question

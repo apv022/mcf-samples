@@ -70,7 +70,7 @@ Ask in this order.
 
 **What is asked?** The *sum*: geometric, telescoping, or a known power series. *Convergence only:*
 
-1. $\lim a_n\ne0$? **Diverges.** Stop.
+1. Do the terms $a_n$ fail to tend to 0 (another limit, or none)? **Diverges.** Stop.
 2. Geometric or p-series, perhaps after simplifying? Done.
 3. Factorials or $c^n$? **Ratio test.**
 4. Everything to the $n$-th power? **Root test.**

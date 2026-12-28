@@ -307,7 +307,7 @@ answer: c
 hint: |-
   Calculate formal charges for each. All must add up to −1.
 explanation: |-
-  N≡C–O: N $5-2-3 = 0$, C 0, O $6-6-1 = -1$. N=C=O: N $5-4-2 = -1$, O $6-4-2 = 0$. The third: N $5-6-1 = -2$, O $6-2-3 = +1$. Both the first and the second contribute noticeably. The first is best.
+  N≡C–O: N $5-2-3 = 0$, C 0, O $6-6-1 = -1$. N=C=O: N $5-4-2 = -1$, O $6-4-2 = 0$. N–C≡O: N $5-6-1 = -2$, O $6-2-3 = +1$. Both N≡C–O and N=C=O contribute noticeably. N≡C–O is best, because its negative charge is on oxygen.
 ```
 
 ```mcf-question

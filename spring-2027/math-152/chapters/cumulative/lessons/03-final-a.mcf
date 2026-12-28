@@ -104,11 +104,11 @@ explanation: '$x''=e^t-1$, $y''=2e^{t/2}$, and $x''^2+y''^2=e^{2t}-2e^t+1+4e^t=(
 ```mcf-question
 id: q9
 type: numeric
-prompt: 'A tank holds 800 L of water with 40 kg of salt. Pure water flows in at 16 L/min, and the stirred mixture flows out at the same rate. After how many minutes are 10 kg of salt left? Give 1 decimal place.'
-answer: 69.3
-unit: min
-tolerance: {absolute: 0.3}
-explanation: '$S''=-\frac{16}{800}S=-0.02S$, so $S=40e^{-0.02t}$. $\frac14=e^{-0.02t}$ gives $t=50\ln4\approx69.3$ min.'
+prompt: 'A tank holds 800 L of pure water. Brine flows in at 16 L/min, and the stirred mixture flows out at the same rate. After 50 minutes the tank contains 24 kg of salt. What is the concentration of the incoming brine, in g/L? Give 1 decimal place.'
+answer: 47.5
+unit: g/L
+tolerance: {absolute: 0.2}
+explanation: 'With $c$ in kg/L: $S''=16c-\frac{S}{50}$, $S(0)=0$, so $S=800c\left(1-e^{-t/50}\right)$. At $t=50$: $800c(1-e^{-1})=24$, so $c=\frac{0.03}{0.63212}=0.0475$ kg/L $=47.5$ g/L. The tank average, $30$ g/L, must be lower ✓.'
 ```
 
 ```mcf-question
@@ -132,10 +132,10 @@ explanation: '$1-\cos x=\frac{x^2}2-\dots$ with $x=\frac3n$: $n^2\cdot\frac9{2n^
 ```mcf-question
 id: q12
 type: numeric
-prompt: 'Find $\displaystyle\sum_{n=1}^\infty\frac{3^n-2^n}{5^n}$, to 4 decimal places.'
-answer: 0.8333
-tolerance: {absolute: 0.001}
-explanation: '$\dfrac{3/5}{2/5}-\dfrac{2/5}{3/5}=\dfrac32-\dfrac23=\dfrac56\approx0.8333$.'
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty\left(\frac3{4^n}+\frac1{n^2+n}\right)$.'
+answer: 2
+tolerance: {absolute: 0.01}
+explanation: 'Both parts converge, so split. Geometric with first term $\frac34$ and ratio $\frac14$: $\frac{3/4}{3/4}=1$. Telescoping: $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, $s_N=1-\frac1{N+1}\to1$. The sum is 2.'
 ```
 
 ```mcf-question
@@ -156,11 +156,11 @@ id: q14
 type: multiple_select
 prompt: 'Which series converge?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac{2^nn!}{n^n}$'}
-  - {id: b, text: '$\displaystyle\sum\frac{(\ln n)^2}n$'}
-  - {id: c, text: '$\displaystyle\sum\frac{\sin^2n}{n\sqrt n}$'}
-  - {id: d, text: '$\displaystyle\sum_{n=2}^\infty\frac{\sqrt n+2}{n^2-1}$'}
-  - {id: e, text: '$\displaystyle\sum_{n=2}^\infty\frac1{n^{0.9}\ln n}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac{2^nn!}{n^n}$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{(\ln n)^2}n$'}
+  - {id: c, text: '(c) $\displaystyle\sum\frac{\sin^2n}{n\sqrt n}$'}
+  - {id: d, text: '(d) $\displaystyle\sum_{n=2}^\infty\frac{\sqrt n+2}{n^2-1}$'}
+  - {id: e, text: '(e) $\displaystyle\sum_{n=2}^\infty\frac1{n^{0.9}\ln n}$'}
 answer: [a, c, d]
 scoring: partial
 explanation: '(a) The ratio tends to $\frac2e<1$. (b) Above $\frac1n$ for $n\ge3$. (c) Below $\frac1{n^{3/2}}$. (d) Like $\frac1{n^{3/2}}$. (e) $\ln n<n^{0.1}$ for large $n$, so the terms are above $\frac1n$: diverges.'

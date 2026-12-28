@@ -123,10 +123,10 @@ id: r10
 type: multiple_select
 prompt: '$A$ is $n\times n$. Which conditions guarantee that $A$ is **invertible**?'
 options:
-  - {id: a, text: 'The columns of $A$ span $\mathbb R^n$.'}
-  - {id: b, text: '$A\mathbf x=\mathbf b$ is consistent for some $\mathbf b\neq\mathbf0$.', feedback: 'One consistent right-hand side isn''t enough: $\begin{bmatrix}1&0\\0&0\end{bmatrix}\mathbf x=(1,0)$ is consistent.'}
-  - {id: c, text: '$A^3$ is invertible.'}
-  - {id: d, text: 'All diagonal entries of $A$ are nonzero.', feedback: 'That works for triangular matrices only. Take all entries equal to 1.'}
+  - {id: a, text: '(a) The columns of $A$ span $\mathbb R^n$.'}
+  - {id: b, text: '(b) $A\mathbf x=\mathbf b$ is consistent for some $\mathbf b\neq\mathbf0$.', feedback: 'One consistent right-hand side isn''t enough: $\begin{bmatrix}1&0\\0&0\end{bmatrix}\mathbf x=(1,0)$ is consistent.'}
+  - {id: c, text: '(c) $A^3$ is invertible.'}
+  - {id: d, text: '(d) All diagonal entries of $A$ are nonzero.', feedback: 'That works for triangular matrices only. Take all entries equal to 1.'}
 answer: [a, c]
 scoring: partial
 hint: "Test the doubtful ones on small matrices."

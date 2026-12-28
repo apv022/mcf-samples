@@ -199,7 +199,7 @@ options:
     text: '1/2 as large.'
     feedback: 'That is how the field amplitude falls. Pressure goes with the intensity.'
   - id: d
-    text: 'the same, i.e. 1 times.'
+    text: 'the same as before.'
     feedback: 'The light gets weaker with distance.'
 answer: b
 hint: 'Pressure is $I/c$.'
@@ -240,7 +240,7 @@ Mark it with the rubric before you read on.
 | Film B | 19.7 m | 20.4 m |
 
 
-The films are nearly equal when new: B is lighter, but reflects less. Ageing and tear resistance decide for A. At the largest size that fits, 22.0 m, film A gives $1.23\times10^{-4}\ \mathrm{m/s^2}$ when new and $1.20\times10^{-4}$ after three years, a margin of about 20%.
+The films are nearly equal when new: B is lighter, but reflects less. Ageing and tear resistance decide for A. At the largest size that fits, 22.0 m, film A gives $1.23\times10^{-4}\ \mathrm{m/s^2}$ when new and $1.20\times10^{-4}$ after three years, a margin of about 20%. Tilted at the best angle, that aged sail has $a_t=0.385(1.20\times10^{-4})=4.6\times10^{-5}\ \mathrm{m/s^2}$ along the orbit, about 1.5 km/s in a year (question 4 of the check works this out for a sail that only just meets the target).
 
 IKAROS got $1.12/1.78=0.63$ of the ideal prediction. Reasons to consider: part of its sail was covered with solar cells and other devices that reflect less; the film isn't a perfect mirror; the sail wasn't perfectly flat or facing the Sun exactly; and the distance to the Sun wasn't exactly Earth's. If your sail also reached only 63% of its *ideal* value, it would miss the target even at 22 m. The reflectivity is already in your model, so not all of that factor applies to you, but an honest memo says that a 20% margin may be too small and names the test that would settle it, such as measuring the reflectivity and flatness of a deployed sample. A shorter list of instruments, and so a smaller $m_0$, is a legitimate alternative.
 

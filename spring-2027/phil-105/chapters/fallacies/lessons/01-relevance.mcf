@@ -189,7 +189,7 @@ options:
 answer: b
 hint: 'Find the reason given for rejecting the claim.'
 explanation: |-
-  In the first, the reason is that the figures don't add up, which bears directly on the conclusion. The rudeness can be cut without loss. In the others the personal remark is all there is.
+  In "You're being lazy about this", the reason is that the figures don't add up, which bears directly on the conclusion. The rudeness can be cut without loss. In the others the personal remark is all there is.
 ```
 
 ```mcf-question
@@ -212,7 +212,7 @@ options:
 answer: c
 hint: 'Which reply pretends to state A''s view?'
 explanation: |-
-  A straw man misstates the view and refutes the misstatement. The first option changes both the place and the amount. The third attacks A, and the fourth leaves the topic.
+  A straw man misstates the view and refutes the misstatement. "Crawling at walking pace on every road" changes both the place and the amount. The remark about A's own driving attacks A, the one about streetlights leaves the topic, and the one about the present limit is a fair reply.
 ```
 
 ```mcf-question
@@ -271,7 +271,7 @@ options:
     text: 'It is a good argument: what isn''t proved harmful is safe.'
     feedback: 'By that rule every untested chemical is safe.'
   - id: d
-    text: 'It is an attack on scientists, and it should be set aside until the people who made the claim have apologized to the scientists concerned.'
+    text: 'It is an attack on scientists, so it should be set aside.'
     feedback: 'No one is attacked.'
 answer: b
 hint: 'How many studies have been done?'

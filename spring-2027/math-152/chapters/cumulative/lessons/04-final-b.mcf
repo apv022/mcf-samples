@@ -95,10 +95,10 @@ explanation: '$\frac{48\cdot1^5}{180n^4}\le10^{-4}$ needs $n^4\ge2667$, so $n\ge
 ```mcf-question
 id: q8
 type: numeric
-prompt: 'Evaluate $\displaystyle\int_0^\infty xe^{-3x}\,dx$, to 4 decimal places.'
-answer: 0.1111
-tolerance: {absolute: 0.0003}
-explanation: 'By parts on $[0,t]$: $-\frac t3e^{-3t}-\frac19e^{-3t}+\frac19\to\frac19$, because $te^{-3t}\to0$.'
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{\ln x}{\sqrt x}\,dx$.'
+answer: -4
+tolerance: {absolute: 0.02}
+explanation: 'The integrand is unbounded at 0. By parts with $dv=x^{-1/2}dx$: $\int_t^1\frac{\ln x}{\sqrt x}dx=\left[2\sqrt x\ln x-4\sqrt x\right]_t^1=-4-2\sqrt t\ln t+4\sqrt t$. As $t\to0^+$, $\sqrt t\ln t\to0$ (L''Hôpital''s rule on $\frac{\ln t}{t^{-1/2}}$), so the integral converges to $-4$.'
 ```
 
 ```mcf-question
@@ -113,19 +113,20 @@ explanation: 'Area: $\frac12-\frac14=\frac14$. Moment: $\int_0^1x(x-x^3)dx=\frac
 ```mcf-question
 id: q10
 type: numeric
-prompt: 'Find the length of the spiral $r=e^{\theta/2}$ for $0\le\theta\le\pi$, to 2 decimal places.'
-answer: 8.52
+prompt: 'Find the length of the polar curve $r=\sin^3\frac\theta3$ for $0\le\theta\le3\pi$, to 2 decimal places.'
+answer: 4.71
 tolerance: {absolute: 0.02}
-explanation: '$\sqrt{r^2+r''^2}=e^{\theta/2}\sqrt{1+\frac14}$. $L=\frac{\sqrt5}2\cdot2\left(e^{\pi/2}-1\right)=\sqrt5(3.8105)\approx8.52$.'
+explanation: '$r''=\sin^2\frac\theta3\cos\frac\theta3$, so $r^2+r''^2=\sin^4\frac\theta3\left(\sin^2\frac\theta3+\cos^2\frac\theta3\right)=\sin^4\frac\theta3$. $L=\int_0^{3\pi}\sin^2\frac\theta3\,d\theta=\int_0^{3\pi}\frac{1-\cos\frac{2\theta}3}2\,d\theta=\frac{3\pi}2\approx4.71$.'
 ```
 
 ```mcf-question
 id: q11
 type: numeric
-prompt: 'A bacteria culture grows at a rate proportional to its size. After 2 h there are 3000 cells and after 5 h 12 000. How many were there at the start? Round to the nearest 10.'
-answer: 1190
-tolerance: {absolute: 5}
-explanation: 'It grows by a factor of 4 in 3 h, so $P(t)=P(0)\,4^{t/3}$. $P(0)=3000\cdot4^{-2/3}=1190.6$.'
+prompt: 'The activity of a radioactive source is 900 Bq two years after it was bought and 640 Bq four years after. What is its half-life in years? Give 2 decimal places.'
+answer: 4.07
+unit: years
+tolerance: {absolute: 0.02}
+explanation: 'In 2 years the activity is multiplied by $\frac{640}{900}$, so $k=\frac12\ln\frac{900}{640}=0.17046$ per year. The half-life is $\frac{\ln2}k\approx4.07$ years. Check: 900 to 450 should take a little over 4 years, and after 2 of them 640 is left ✓.'
 ```
 
 ```mcf-question
@@ -144,10 +145,10 @@ explanation: 'The equilibria are 0 and 2. Between them $y''<0$, so the solution 
 ```mcf-question
 id: q13
 type: numeric
-prompt: 'The sequence $a_1=1$, $a_{n+1}=\sqrt{3a_n+4}$ is increasing and bounded above by 5. Find its limit.'
-answer: 4
-tolerance: {absolute: 0.01}
-explanation: 'It converges by the monotone convergence theorem. $L^2=3L+4$ gives $L=4$ or $L=-1$, and all terms are positive. So $L=4$.'
+prompt: 'The sequence $a_1=\frac32$, $a_{n+1}=\dfrac{a_n^3+6}7$ is decreasing and bounded below by 1. Find its limit.'
+answer: 1
+tolerance: {absolute: 0.005}
+explanation: 'It converges by the monotone convergence theorem. $7L=L^3+6$ gives $(L-1)(L-2)(L+3)=0$. The terms start at $1.5$ and decrease but stay above 1, so $1\le L\le1.5$ and $L=1$. The root 2 is out of reach, although it solves the equation.'
 ```
 
 ```mcf-question

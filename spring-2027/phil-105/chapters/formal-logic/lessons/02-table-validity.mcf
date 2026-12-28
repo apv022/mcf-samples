@@ -312,7 +312,11 @@ answer: [a, b, d]
 scoring: partial
 hint: 'For each, make the conclusion false and see whether the premises can all be true.'
 explanation: |-
-  First: P gives Q, Q gives R. Second: the two sides match, so if P is false, so is Q. Third: if the conclusion is false then P, R are true and Q is false, which makes the premise false, so no bad row. Fourth: P true, R false, Q false gives a true premise and a false conclusion (two things *together* may be enough when one alone is not). Fifth: both true is a bad row.
+  - Concluding $R$: P gives Q, and Q gives R. Valid.
+  - From $P\leftrightarrow Q$: the two sides match, so if P is false, so is Q. Valid.
+  - Concluding $(P\land R)\to Q$: if this is false then P and R are true and Q is false, which makes the premise $P\to Q$ false. No bad row, so valid.
+  - From $(P\land R)\to Q$: P true, R false, Q false gives a true premise and a false conclusion (two things *together* may be enough when one alone is not). Invalid.
+  - From $P\lor Q$ and $P$: both true is a bad row. Invalid.
 ```
 
 ```mcf-question

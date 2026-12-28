@@ -265,7 +265,7 @@ explanation: |-
 id: r11
 type: ordering
 prompt: |-
-  Arrange these claims into standard form, premises before what they support and the main conclusion last. "Don't store the solvent in the cupboard under the window. Sunlight gets in there all afternoon, and that makes the cupboard hot. Heat builds pressure in the bottle, which could crack it."
+  Arrange these claims into standard form, with each premise just before the first claim that it helps to support, and the main conclusion last. "Don't store the solvent in the cupboard under the window. Sunlight gets in there all afternoon, and that makes the cupboard hot. Heat builds pressure in the bottle, which could crack it."
 items:
   - id: a
     text: 'So, the bottle could crack if it were stored in the cupboard.'

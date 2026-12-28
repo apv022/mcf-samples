@@ -63,7 +63,7 @@ options:
   feedback: The square applies only to the denominator.
 answer: a
 hint: Check where each parenthesis closes.
-explanation: 'Test with $k=8,m=2,c=4$: $\sqrt{4-1}=1.732$. Only the first statement gives this. The others give $\sqrt{4-16}$ (complex), $2-1=1$, and $\sqrt{4-0.25}=1.936$.'
+explanation: 'Test with $k=8,m=2,c=4$: $\sqrt{4-1}=1.732$. Only the correct statement gives this. The others give $\sqrt{4-16}$ (complex), $2-1=1$, and $\sqrt{4-0.25}=1.936$.'
 ```
 
 ```mcf-question
@@ -234,7 +234,7 @@ options:
 answer: [b, d, e]
 scoring: partial
 hint: Test each one in your head with a simple number.
-explanation: 'The first three hold. `sin(90)` is 0.894 (radians), and `fprintf` prints exactly what the format says.'
+explanation: 'The other three hold. `sin(90)` is 0.894 (radians), and `fprintf` prints exactly what the format says.'
 ```
 
 :::mcf-end

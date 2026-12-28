@@ -116,11 +116,11 @@ id: p2
 type: multiple_select
 prompt: 'Which series converge?'
 options:
-  - {id: a, text: '$\displaystyle\sum\left(\frac1n-\frac1{n^2}\right)$'}
-  - {id: b, text: '$\displaystyle\sum\frac{(n+1)!}{(n+4)!}$'}
-  - {id: c, text: '$\displaystyle\sum2^{1/n}$'}
-  - {id: d, text: '$\displaystyle\sum(-1)^n\frac{\ln n}n$'}
-  - {id: e, text: '$\displaystyle\sum\frac{\arctan n}{n^{1.2}}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\left(\frac1n-\frac1{n^2}\right)$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{(n+1)!}{(n+4)!}$'}
+  - {id: c, text: '(c) $\displaystyle\sum2^{1/n}$'}
+  - {id: d, text: '(d) $\displaystyle\sum(-1)^n\frac{\ln n}n$'}
+  - {id: e, text: '(e) $\displaystyle\sum\frac{\arctan n}{n^{1.2}}$'}
 answer: [b, d, e]
 scoring: partial
 hint: 'In (a), what happens when a divergent and a convergent series are combined?'
@@ -224,11 +224,11 @@ id: c3
 type: multiple_select
 prompt: 'For which series does the ratio test give $L=1$, that is, no information?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac{\sqrt n}{n^3+1}$'}
-  - {id: b, text: '$\displaystyle\sum\frac{n}{2^n}$'}
-  - {id: c, text: '$\displaystyle\sum\frac{1}{n(\ln n)^2}$'}
-  - {id: d, text: '$\displaystyle\sum\frac{n!}{(n+2)!}$'}
-  - {id: e, text: '$\displaystyle\sum\frac{(n!)^2}{(2n)!}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac{\sqrt n}{n^3+1}$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{n}{2^n}$'}
+  - {id: c, text: '(c) $\displaystyle\sum\frac{1}{n(\ln n)^2}$'}
+  - {id: d, text: '(d) $\displaystyle\sum\frac{n!}{(n+2)!}$'}
+  - {id: e, text: '(e) $\displaystyle\sum\frac{(n!)^2}{(2n)!}$'}
 answer: [a, c, d]
 scoring: partial
 explanation: '(a), (c) and (d) behave like powers of $n$ (with logarithms), so $L=1$. (b) $L=\frac12$. (e) $\frac{(n+1)^2}{(2n+2)(2n+1)}\to\frac14$.'

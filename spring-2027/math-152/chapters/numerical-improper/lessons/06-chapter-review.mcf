@@ -65,11 +65,11 @@ id: q4
 type: multiple_select
 prompt: 'Which integrals converge?'
 options:
-  - {id: a, text: '$\displaystyle\int_1^\infty\frac{\arctan x}{x^2}\,dx$'}
-  - {id: b, text: '$\displaystyle\int_2^\infty\frac{dx}{\ln x}$'}
-  - {id: c, text: '$\displaystyle\int_1^\infty\frac{x}{\sqrt{1+x^6}}\,dx$'}
-  - {id: d, text: '$\displaystyle\int_0^1\frac{e^{x}}{x}\,dx$'}
-  - {id: e, text: '$\displaystyle\int_0^1\frac{\cos x}{\sqrt x}\,dx$'}
+  - {id: a, text: '(a) $\displaystyle\int_1^\infty\frac{\arctan x}{x^2}\,dx$'}
+  - {id: b, text: '(b) $\displaystyle\int_2^\infty\frac{dx}{\ln x}$'}
+  - {id: c, text: '(c) $\displaystyle\int_1^\infty\frac{x}{\sqrt{1+x^6}}\,dx$'}
+  - {id: d, text: '(d) $\displaystyle\int_0^1\frac{e^{x}}{x}\,dx$'}
+  - {id: e, text: '(e) $\displaystyle\int_0^1\frac{\cos x}{\sqrt x}\,dx$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'For (b) compare $\ln x$ with $x$.'

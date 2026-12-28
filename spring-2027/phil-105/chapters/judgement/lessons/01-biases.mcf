@@ -164,7 +164,7 @@ options:
 answer: b
 hint: 'One is about whether the result was predictable, and the other about whether the choice was good.'
 explanation: |-
-  Skipping the check was a gamble, whatever happened. If it created a serious risk for no good reason, it was a bad decision that ended well. The second option is hindsight: "I knew it all along".
+  Skipping the check was a gamble, whatever happened. If it created a serious risk for no good reason, it was a bad decision that ended well. "I always knew that nothing would go wrong" is hindsight.
 ```
 
 ```mcf-question
@@ -208,7 +208,7 @@ answer: [a, d]
 scoring: partial
 hint: 'Is the error shown first? Is it applied to oneself as well?'
 explanation: |-
-  The first shows the mistake and then offers an explanation of it. The second takes a practical step against the speaker's own possible bias. The third uses a label as a refutation, which is a relative of the ad hominem. The fourth is the bias blind spot.
+  The one with the 12% rate shows the mistake and then offers an explanation of it. The one about the first quote takes a practical step against the speaker's own possible bias. "Confirmation bias, so it's false" uses a label as a refutation, which is a relative of the ad hominem. "My own judgement can be trusted" is the bias blind spot.
 ```
 
 ```mcf-question

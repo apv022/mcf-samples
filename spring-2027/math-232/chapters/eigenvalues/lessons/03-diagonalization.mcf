@@ -135,10 +135,10 @@ id: p1
 type: multiple_choice
 prompt: '$A$ has eigenvector $(2,1)$ for $\lambda=3$ and $(1,1)$ for $\lambda=2$. Which pair satisfies $A=PDP^{-1}$?'
 options:
-  - {id: a, text: '$P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$', feedback: 'The orders don''t match: the first column of $P$ belongs to 3.'}
-  - {id: b, text: '$P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, $D=\begin{bmatrix}3&1\\0&2\end{bmatrix}$', feedback: '$D$ must be diagonal.'}
-  - {id: c, text: '$P=\begin{bmatrix}3&0\\0&2\end{bmatrix}$, $D=\begin{bmatrix}2&1\\1&1\end{bmatrix}$', feedback: 'The roles of $P$ and $D$ are swapped.'}
-  - {id: d, text: '$P=\begin{bmatrix}1&2\\1&1\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$', feedback: 'Right: both orders were switched together.'}
+  - {id: a, text: '(a) $P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$', feedback: 'The orders don''t match: the first column of $P$ belongs to 3.'}
+  - {id: b, text: '(b) $P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$, $D=\begin{bmatrix}3&1\\0&2\end{bmatrix}$', feedback: '$D$ must be diagonal.'}
+  - {id: c, text: '(c) $P=\begin{bmatrix}3&0\\0&2\end{bmatrix}$, $D=\begin{bmatrix}2&1\\1&1\end{bmatrix}$', feedback: 'The roles of $P$ and $D$ are swapped.'}
+  - {id: d, text: '(d) $P=\begin{bmatrix}1&2\\1&1\end{bmatrix}$, $D=\begin{bmatrix}2&0\\0&3\end{bmatrix}$', feedback: 'Right: both orders were switched together.'}
 answer: d
 hint: "Check $A\\mathbf p_i=d_i\\mathbf p_i$ for each column."
 explanation: 'In (d) column 1 is $(1,1)$ with eigenvalue 2 and column 2 is $(2,1)$ with eigenvalue 3. The matrix is $A=\begin{bmatrix}4&-2\\1&1\end{bmatrix}$.'
@@ -159,11 +159,11 @@ id: p3
 type: multiple_select
 prompt: 'Which matrices are diagonalizable over the real numbers?'
 options:
-  - {id: a, text: '$\begin{bmatrix}1&5\\0&2\end{bmatrix}$'}
-  - {id: b, text: '$\begin{bmatrix}4&1\\0&4\end{bmatrix}$', feedback: 'Double eigenvalue 4, but only one independent eigenvector.'}
-  - {id: c, text: '$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$', feedback: 'Its eigenvalues are $\pm i$, so there are no real eigenvectors.'}
-  - {id: d, text: '$\begin{bmatrix}3&0&0\\-1&2&0\\1&1&2\end{bmatrix}$', feedback: 'For $\lambda=2$, $A-2I$ has rank 2, so that eigenspace has dimension 1, not 2.'}
-  - {id: e, text: '$\begin{bmatrix}5&0&0\\0&0&0\\0&0&5\end{bmatrix}$'}
+  - {id: a, text: '(a) $\begin{bmatrix}1&5\\0&2\end{bmatrix}$'}
+  - {id: b, text: '(b) $\begin{bmatrix}4&1\\0&4\end{bmatrix}$', feedback: 'Double eigenvalue 4, but only one independent eigenvector.'}
+  - {id: c, text: '(c) $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$', feedback: 'Its eigenvalues are $\pm i$, so there are no real eigenvectors.'}
+  - {id: d, text: '(d) $\begin{bmatrix}3&0&0\\-1&2&0\\1&1&2\end{bmatrix}$', feedback: 'For $\lambda=2$, $A-2I$ has rank 2, so that eigenspace has dimension 1, not 2.'}
+  - {id: e, text: '(e) $\begin{bmatrix}5&0&0\\0&0&0\\0&0&5\end{bmatrix}$'}
 answer: [a, e]
 scoring: partial
 hint: "For each repeated eigenvalue, count free variables."

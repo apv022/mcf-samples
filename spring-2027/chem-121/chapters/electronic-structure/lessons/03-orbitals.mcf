@@ -159,7 +159,7 @@ scoring: partial
 hint: |-
   Test $\ell<n$, then $\lvert m_\ell\rvert\le\ell$, then the spin.
 explanation: |-
-  The first two sets pass all three tests. Each other set breaks exactly one rule.
+  The two allowed sets pass all three tests. Each other set breaks exactly one rule.
 ```
 
 ```mcf-question

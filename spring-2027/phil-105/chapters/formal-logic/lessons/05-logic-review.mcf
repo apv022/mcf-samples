@@ -134,7 +134,7 @@ answer: [a, c, d]
 scoring: partial
 hint: 'Test a doubtful pair at P false, Q true.'
 explanation: |-
-  The first is contraposition, the second De Morgan, and the third is the "unless" pattern. The inverse differs from the original at P false, Q true. $\neg(P\to Q)$ is true in one row only, whereas $P\to\neg Q$ is true in three.
+  $\neg Q\to\neg P$ is the contrapositive of $P\to Q$. $\neg(P\lor Q)$ and $\neg P\land\neg Q$ match by De Morgan. $P\lor Q$ and $\neg P\to Q$ are the "unless" pattern. The inverse, $\neg P\to\neg Q$, differs from the original at P false, Q true. $\neg(P\to Q)$ is true in one row only, whereas $P\to\neg Q$ is true in three.
 ```
 
 ```mcf-question

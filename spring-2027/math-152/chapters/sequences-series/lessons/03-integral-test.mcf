@@ -112,11 +112,11 @@ id: p1
 type: multiple_select
 prompt: 'Which series converge?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac1{n\sqrt n}$'}
-  - {id: b, text: '$\displaystyle\sum\frac1{n^{0.99}}$'}
-  - {id: c, text: '$\displaystyle\sum n^{2-\pi}$'}
-  - {id: d, text: '$\displaystyle\sum\frac3n$'}
-  - {id: e, text: '$\displaystyle\sum\frac{\sqrt n}{n^2}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac1{n\sqrt n}$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac1{n^{0.99}}$'}
+  - {id: c, text: '(c) $\displaystyle\sum n^{2-\pi}$'}
+  - {id: d, text: '(d) $\displaystyle\sum\frac3n$'}
+  - {id: e, text: '(e) $\displaystyle\sum\frac{\sqrt n}{n^2}$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'Write each as a constant times $n^{-p}$ and read off $p$.'

@@ -47,7 +47,11 @@ The product $\tau=RC$ is the **time constant**. ($1\ \Omega\cdot1\ \mathrm F=1$ 
 
 ## Charging
 
-Move the switch to a with the capacitor empty. The loop rule is $\varepsilon-IR-Q/C=0$ with $I=dQ/dt$. The same method gives
+Move the switch to a with the capacitor empty. The loop rule is $\varepsilon-IR-Q/C=0$ with $I=dQ/dt$. Multiply by $C$ and rearrange: $\dfrac{dQ}{dt}=\dfrac{C\varepsilon-Q}{RC}$. Now the *distance to the final charge*, $C\varepsilon-Q$, is what shrinks in proportion to itself. Separate and integrate from an empty capacitor:
+$$
+\int_0^Q\frac{dQ'}{C\varepsilon-Q'}=\int_0^t\frac{dt'}{RC}\ \Rightarrow\ -\ln\frac{C\varepsilon-Q}{C\varepsilon}=\frac t{RC}\ \Rightarrow\ C\varepsilon-Q=C\varepsilon\,e^{-t/RC}.
+$$
+So
 
 $$
 Q=C\varepsilon\left(1-e^{-t/\tau}\right),\qquad V_C=\varepsilon\left(1-e^{-t/\tau}\right),\qquad I=\frac{\varepsilon}{R}e^{-t/\tau}.

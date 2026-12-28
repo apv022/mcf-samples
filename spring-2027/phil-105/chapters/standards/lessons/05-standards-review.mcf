@@ -55,7 +55,7 @@ options:
     feedback: 'Makes a premise false.'
 answer: c
 hint: 'Both premises must stay true.'
-explanation: 'The first story keeps both premises and makes the conclusion false. The form is *All A are B; x is B; so x is A*.'
+explanation: 'The story in which Priya swims well and plays for no team keeps both premises and makes the conclusion false. The form is *All A are B; x is B; so x is A*.'
 ```
 
 ```mcf-question

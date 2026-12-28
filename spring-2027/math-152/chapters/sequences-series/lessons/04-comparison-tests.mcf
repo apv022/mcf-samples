@@ -135,11 +135,11 @@ id: p2
 type: multiple_select
 prompt: 'Which series converge?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac{5+\sin n}{n^{1.1}}$'}
-  - {id: b, text: '$\displaystyle\sum\frac{n-1}{n^2+3}$'}
-  - {id: c, text: '$\displaystyle\sum\frac1{\sqrt{n^3+n}}$'}
-  - {id: d, text: '$\displaystyle\sum\frac{\ln n}{\sqrt n}$'}
-  - {id: e, text: '$\displaystyle\sum\frac{n^5}{2^n}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac{5+\sin n}{n^{1.1}}$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{n-1}{n^2+3}$'}
+  - {id: c, text: '(c) $\displaystyle\sum\frac1{\sqrt{n^3+n}}$'}
+  - {id: d, text: '(d) $\displaystyle\sum\frac{\ln n}{\sqrt n}$'}
+  - {id: e, text: '(e) $\displaystyle\sum\frac{n^5}{2^n}$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'For (e), write $2^n=(\sqrt2)^n(\sqrt2)^n$.'
@@ -230,11 +230,11 @@ id: c3
 type: multiple_select
 prompt: 'Which series diverge?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac{2n+1}{n^2\ln n}$ (from $n=2$)'}
-  - {id: b, text: '$\displaystyle\sum\frac{e^{1/n}}{n}$'}
-  - {id: c, text: '$\displaystyle\sum\frac{\arctan n}{n^2+1}$'}
-  - {id: d, text: '$\displaystyle\sum\frac{n+3^n}{n+2^n}$'}
-  - {id: e, text: '$\displaystyle\sum\frac{\ln n}{n^{1.5}}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac{2n+1}{n^2\ln n}$ (from $n=2$)'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{e^{1/n}}{n}$'}
+  - {id: c, text: '(c) $\displaystyle\sum\frac{\arctan n}{n^2+1}$'}
+  - {id: d, text: '(d) $\displaystyle\sum\frac{n+3^n}{n+2^n}$'}
+  - {id: e, text: '(e) $\displaystyle\sum\frac{\ln n}{n^{1.5}}$'}
 answer: [a, b, d]
 scoring: partial
 explanation: '(a) Larger than $\frac2{n\ln n}$, whose integral diverges. (b) Larger than $\frac1n$. (c) Below $\frac{\pi/2}{n^2}$, converges. (d) The terms tend to infinity. (e) For large $n$, $\ln n<n^{0.25}$, so the terms are below $\frac1{n^{1.25}}$: converges.'

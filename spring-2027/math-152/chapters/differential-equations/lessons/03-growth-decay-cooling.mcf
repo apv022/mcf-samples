@@ -203,7 +203,7 @@ explanation: 'The limit is $\frac{9.8}{0.25}=39.2$. The difference from it decay
 ```mcf-question
 id: c4
 type: multiple_choice
-prompt: 'Two identical cups of tea at 80 °C cool in a room at 20 °C. After 5 minutes one is at 65 °C. When will it be at 50 °C, compared with these 5 minutes?'
+prompt: 'A cup of tea at 80 °C cools in a room at 20 °C. After 5 minutes it is at 65 °C. How long after the start will it be at 50 °C?'
 options:
   - {id: a, text: 'After exactly 10 minutes, because it loses 15 degrees every 5 minutes', feedback: 'The rate of loss falls as the tea gets closer to room temperature.'}
   - {id: b, text: 'Before 10 minutes', feedback: 'That would mean it cools faster later on.'}

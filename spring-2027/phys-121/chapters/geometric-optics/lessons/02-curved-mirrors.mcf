@@ -29,7 +29,7 @@ A shaving mirror makes your face larger. A shop's security mirror makes the whol
 
 A **concave** mirror curves toward the object like the inside of a bowl; a **convex** mirror bulges toward it. For a mirror that is part of a sphere of radius $R$, call the centre of the sphere $C$ and the line through $C$ and the middle of the mirror the **axis**.
 
-Send in a ray parallel to the axis at height $h$. The normal at the point it hits is the radius to $C$, so the angle of incidence satisfies $\sin\theta=h/R$. The reflected ray makes angle $2\theta$ with the axis. For rays near the axis the angles are small, so $\theta\approx h/R$, and the ray crosses the axis a distance $f$ from the mirror where $2\theta\approx h/f$. Combining,
+Send in a ray parallel to the axis at height $h$. The normal at the point it hits is the radius to $C$, so the angle of incidence satisfies $\sin\theta=h/R$. The reflected ray turns by $\theta$ to the normal and by another $\theta$ on the far side of it, so it makes angle $2\theta$ with the axis. For rays near the axis the angles are small, so $\theta\approx h/R$, and the ray crosses the axis a distance $f$ from the mirror where $2\theta\approx h/f$. Combining,
 
 $$
 f=\frac{R}{2}.
@@ -53,10 +53,10 @@ To find the image of an arrow's tip, draw any two of these:
 
 ## The mirror equation
 
-Let $d_o$ be the object distance and $d_i$ the image distance, measured from the mirror along the axis. Ray 3 makes two similar triangles, one with sides $h_o,d_o$ and one with sides $h_i,d_i$, so the sizes are in the ratio $d_i/d_o$. Ray 1 makes two more: the ray passes from height $h_o$ at the mirror through $F$ to the image, so the sizes are also in the ratio $(d_i-f)/f$. Setting them equal,
+Let $d_o$ be the object distance and $d_i$ the image distance, measured from the mirror along the axis. Ray 3 makes two similar triangles, one with sides $h_o,d_o$ and one with sides $h_i,d_i$, so the sizes are in the ratio $d_i/d_o$. Ray 1 makes two more: the ray passes from height $h_o$ at the mirror through $F$ to the image, so the sizes are also in the ratio $(d_i-f)/f=d_i/f-1$. Setting them equal and dividing both sides by $d_i$,
 
 $$
-\frac{d_i}{d_o}=\frac{d_i-f}{f}\quad\Longrightarrow\quad \frac{1}{d_o}+\frac{1}{d_i}=\frac{1}{f}.
+\frac{d_i}{d_o}=\frac{d_i}{f}-1\quad\Longrightarrow\quad \frac1{d_o}=\frac1f-\frac1{d_i}\quad\Longrightarrow\quad \frac{1}{d_o}+\frac{1}{d_i}=\frac{1}{f}.
 $$
 
 The **magnification** is

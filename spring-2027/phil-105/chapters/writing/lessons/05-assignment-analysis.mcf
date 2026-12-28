@@ -154,7 +154,7 @@ answer: [b, c, e]
 scoring: partial
 hint: 'A rival explanation has to say what *did* lower the marks.'
 explanation: |-
-  Each of the first three would lower the average whether or not lectures were recorded, and each could be checked in the department's own files. The fourth is a reminder and doesn't explain anything. The fifth is about the starting level and not about the drop.
+  A weaker intake, a harder exam or fewer tutorials would each lower the average whether or not lectures were recorded, and each could be checked in the department's own files. "Correlation is not causation" is a reminder and doesn't explain anything. That 71 isn't a very good average is about the starting level and not about the drop.
 ```
 
 :::mcf-end

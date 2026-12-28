@@ -47,7 +47,7 @@ $$
 
 ![Left: two waves in step add to a wave of twice the amplitude. Right: two waves half a wavelength apart add to zero.](asset:superposition)
 
-A path difference converts to a phase difference by $\Delta\phi=2\pi\,\Delta r/\lambda$. For equal amplitudes the intensity in between is $I=4I_1\cos^2(\Delta\phi/2)$, where $I_1$ is the intensity of one wave alone. Average this over a full cycle and you get $2I_1$: interference doesn't create or destroy energy, it moves it from dark places to bright ones.
+A path difference converts to a phase difference by $\Delta\phi=2\pi\,\Delta r/\lambda$. For equal amplitudes the intensity in between is $I=4I_1\cos^2(\Delta\phi/2)$, where $I_1$ is the intensity of one wave alone. (Why: $A\sin\alpha+A\sin(\alpha+\Delta\phi)=2A\cos(\Delta\phi/2)\,\sin(\alpha+\Delta\phi/2)$, a wave of amplitude $2A\cos(\Delta\phi/2)$. Square that.) Average this over a full cycle and you get $2I_1$: interference doesn't create or destroy energy, it moves it from dark places to bright ones.
 
 Two lamps don't produce visible fringes, because their phases jump randomly billions of times a second relative to one another. Steady interference needs **coherent** waves, with a fixed phase relation. The standard trick is to split one wave into two.
 
@@ -89,17 +89,17 @@ $$
 
 ## Example 2: a sheet of glass over one slit
 
-*A thin sheet of mica ($n=1.58$) of thickness $6.64\ \mathrm{\mu m}$ covers the upper slit. The light has $\lambda=550$ nm. By how many fringes does the pattern shift, and which way?*
+*A strip of clear plastic film ($n=1.45$), $4.80\ \mathrm{\mu m}$ thick, covers the upper slit. The light has $\lambda=540$ nm. By how many fringes does the pattern shift, and which way?*
 
 **Plan.** Inside the sheet the wavelength is shorter, so more waves fit into the same thickness. Count the extra waves.
 
 **Solve.** The sheet holds $nt/\lambda$ waves; the same thickness of air holds $t/\lambda$. The upper beam is delayed by
 
 $$
-N=\frac{(n-1)t}{\lambda}=\frac{0.58(6.64\times10^{-6})}{550\times10^{-9}}=7.00\ \text{waves}.
+N=\frac{(n-1)t}{\lambda}=\frac{0.45(4.80\times10^{-6})}{540\times10^{-9}}=4.00\ \text{waves}.
 $$
 
-The central fringe is where the two beams have equal numbers of waves. The upper beam now has 7 extra, so the lower path must be 7 wavelengths longer to match, which happens *above* the old centre. The pattern moves 7 fringes toward the covered slit.
+The central fringe is where the two beams have equal numbers of waves. The upper beam now has 4 extra, so the lower path must be 4 wavelengths longer to match, which happens *above* the old centre. The pattern moves 4 fringes toward the covered slit.
 
 **Check.** With $n=1$ or $t=0$ the shift is zero. The quantity $nt$ is called the **optical path length**, and we use it again for thin films.
 

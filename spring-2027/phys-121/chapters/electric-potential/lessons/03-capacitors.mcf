@@ -47,7 +47,7 @@ $$
 
 A larger area holds more charge at the same field. A smaller gap needs less voltage for the same field.
 
-The same three steps work for any shape: **assume $Q$, find $E$ by Gauss, integrate to get $\Delta V$, divide.** For a coaxial cable with radii $a<b$ and length $L$, $E=2k\lambda/r$ gives $\Delta V=2k\lambda\ln(b/a)$ and
+The same three steps work for any shape: **assume $Q$, find $E$ by Gauss, integrate to get $\Delta V$, divide.** For a coaxial cable with radii $a<b$ and length $L$, $E=2k\lambda/r$ gives $\Delta V=\int_a^b\dfrac{2k\lambda}r\,dr=2k\lambda\ln(b/a)$ and, with $Q=\lambda L$,
 
 $$
 C=\frac{L}{2k\ln(b/a)}=\frac{2\pi\varepsilon_0L}{\ln(b/a)}.
@@ -55,9 +55,9 @@ $$
 
 ## Example 1: how big is a farad?
 
-*Two metal plates 1.00 mm apart must have $C=1.00$ F. What area do they need? What would a $2.00\ \mathrm{cm}\times2.00$ cm pair have?*
+*Two metal plates 0.200 mm apart must have $C=1.00$ F. What area do they need? What would a $2.00\ \mathrm{cm}\times2.00$ cm pair have?*
 
-**Solve.** $A=Cd/\varepsilon_0=(1.00)(1.00\times10^{-3})/(8.85\times10^{-12})=1.13\times10^8\ \mathrm{m^2}$, a square more than 10 km on a side. The small pair: $C=(8.85\times10^{-12})(4.00\times10^{-4})/(1.00\times10^{-3})=3.54$ pF.
+**Solve.** $A=Cd/\varepsilon_0=(1.00)(2.00\times10^{-4})/(8.85\times10^{-12})=2.26\times10^7\ \mathrm{m^2}$, a square almost 5 km on a side. The small pair: $C=(8.85\times10^{-12})(4.00\times10^{-4})/(2.00\times10^{-4})=1.77\times10^{-11}$ F $=17.7$ pF.
 
 **Check.** Real farad-size capacitors exist: they use carbon with an enormous internal area and gaps a few atoms wide.
 

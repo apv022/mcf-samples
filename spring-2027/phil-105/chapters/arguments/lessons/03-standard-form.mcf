@@ -194,7 +194,7 @@ answer: [a, e]
 scoring: partial
 hint: 'Compare the strength of each line with the original words.'
 explanation: |-
-  "Seniors find..." reads as a claim about seniors in general, but the evidence was *most of those I spoke to*. "Remove the machines" is a different and stronger demand. The last line is a fair, modest bridge and is marked as unstated.
+  "Seniors find..." reads as a claim about seniors in general, but the evidence was *most of those I spoke to*. "Remove the machines" is a different and stronger demand. The line about offering some staffed help is a fair, modest bridge and is marked as unstated.
 ```
 
 ```mcf-question
@@ -225,7 +225,7 @@ explanation: |-
 id: p5
 type: ordering
 prompt: |-
-  Put these claims into a sensible standard form, from first premise to main conclusion. The passage: "We'd better leave by six. The last ferry goes at seven, and it takes an hour to get to the dock. Miss that one and we're sleeping in the car, because there are no hotels out here."
+  Put these claims into standard form, from first premise to main conclusion. Take the reasons in the order in which the passage gives them, and put each premise just before the claim that it supports. The passage: "We'd better leave by six. The last ferry goes at seven, and it takes an hour to get to the dock. Miss that one and we're sleeping in the car, because there are no hotels out here."
 items:
   - id: a
     text: 'So, if we miss the last ferry, we will have to sleep in the car.'
@@ -391,7 +391,7 @@ options:
 answer: a
 hint: 'The bridge must mention both "one night" and "careless".'
 explanation: |-
-  A bridging premise connects what is in the premise with what is new in the conclusion of that step. From 1 to 2 the new idea is *careless*. From 2 to 3 the new idea is *not relying on its figures*, and the second option belongs there.
+  A bridging premise connects what is in the premise with what is new in the conclusion of that step. From 1 to 2 the new idea is *careless*. From 2 to 3 the new idea is *not relying on its figures*, and "we shouldn't rely on careless reports" belongs there.
 ```
 
 :::mcf-end

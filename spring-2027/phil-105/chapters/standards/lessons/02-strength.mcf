@@ -311,14 +311,14 @@ answer: [b, c]
 scoring: partial
 hint: 'Think of the 4000 bolts and of Huw.'
 explanation: |-
-  The first two are the central contrasts of this lesson. The third fails because strong inductive arguments are invalid and can be excellent. The fourth is true of *valid* arguments but not of strong ones: "probably" allows for exceptions.
+  That strength comes in degrees, and that new information can undo it, are the central contrasts of this lesson. "Every invalid argument is a bad argument" fails because strong inductive arguments are invalid and can be excellent. "A false conclusion means a false premise" is true of *valid* arguments but not of strong ones: "probably" allows for exceptions.
 ```
 
 ```mcf-question
 id: c4
 type: multiple_choice
 prompt: |-
-  A town engineer argues: "No bridge of this design has failed in 60 years of use at 200 sites. So this one won't fail this year." The same record is offered for a garden footbridge and for a crowded highway bridge. What should differ between the two cases?
+  A town engineer argues: "No bridge of this design has failed in 60 years of use at 200 sites. So this one won't fail this year." The same record is offered for a bridge on a quiet farm lane and for one on a crowded highway. Both closely resemble the 200. What should differ between the two cases?
 options:
   - id: a
     text: 'Whether the premise is true.'
@@ -327,8 +327,8 @@ options:
     text: 'Whether the argument is valid.'
     feedback: 'It is invalid in both cases.'
   - id: c
-    text: 'How strongly the record supports the conclusion that the bridge won''t fail this winter.'
-    feedback: 'The record is the same, and so is the support it gives, so long as both bridges resemble the 200.'
+    text: 'How strongly the record supports the conclusion that the bridge won''t fail this year.'
+    feedback: 'The record is the same, and so is the support it gives, since both bridges resemble the 200.'
   - id: d
     text: 'How strong the support needs to be before we rely on the conclusion.'
     feedback: 'Right.'

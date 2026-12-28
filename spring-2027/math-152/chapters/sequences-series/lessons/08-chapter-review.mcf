@@ -58,11 +58,11 @@ id: q3
 type: multiple_select
 prompt: 'Which series converge?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac{n^2+3n}{n^4+7}$'}
-  - {id: b, text: '$\displaystyle\sum\frac{n}{\sqrt{n^3+2}}$'}
-  - {id: c, text: '$\displaystyle\sum\frac{(n!)^2}{(2n)!}$'}
-  - {id: d, text: '$\displaystyle\sum\left(1-\frac1n\right)^n$'}
-  - {id: e, text: '$\displaystyle\sum\frac{1+\sin n}{10^n}$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac{n^2+3n}{n^4+7}$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{n}{\sqrt{n^3+2}}$'}
+  - {id: c, text: '(c) $\displaystyle\sum\frac{(n!)^2}{(2n)!}$'}
+  - {id: d, text: '(d) $\displaystyle\sum\left(1-\frac1n\right)^n$'}
+  - {id: e, text: '(e) $\displaystyle\sum\frac{1+\sin n}{10^n}$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'One of them fails the divergence test.'

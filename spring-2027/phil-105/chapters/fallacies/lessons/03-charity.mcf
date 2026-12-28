@@ -220,7 +220,7 @@ answer: [a, b, d]
 scoring: partial
 hint: 'Look at how strong each conclusion is.'
 explanation: |-
-  The first draws a cautious practical conclusion from a relevant record. The second has a complete pair of options. The third is testimony by an expert who inspected the wiring, and it claims only "fairly confident". The fourth rejects an argument because of who gives it. The fifth has only timing and a flat conclusion. "The update might have broken it" would be fine.
+  The one about the contractor draws a cautious practical conclusion from a relevant record. The switch has a complete pair of options. The electrician gives testimony as an expert who inspected the wiring, and the speaker claims only "fairly confident". "He's rich" rejects an argument because of who gives it. The phone has only timing and a flat conclusion. "The update might have broken it" would be fine.
 ```
 
 ```mcf-question
@@ -327,7 +327,7 @@ options:
 answer: c
 hint: 'Where does everything depend on "trust me"?'
 explanation: |-
-  Interest bears on testimony. When the reasons are on the table and can be checked, the interest of whoever put them there drops out. In the first case no reasons are given except the adviser's word.
+  Interest bears on testimony. When the reasons are on the table and can be checked, the interest of whoever put them there drops out. In the case of the fund no reasons are given except the adviser's word.
 ```
 
 ```mcf-question

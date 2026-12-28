@@ -201,21 +201,21 @@ type: ordering
 prompt: 'Order the argument that finds the field a distance $r$ from a long charged line.'
 items:
   - id: s1
-    text: 'The end caps have no flux because $\vec E$ is parallel to them.'
+    text: 'Start the flux with the flat end caps: none, because $\vec E$ is parallel to them.'
   - id: s2
-    text: 'The curved side has flux $E(2\pi r\ell)$, since $E$ is constant and perpendicular there.'
+    text: 'Add the curved side, so the total flux is $E(2\pi r\ell)$, since $E$ is constant and perpendicular there.'
   - id: s3
     text: 'By symmetry, $\vec E$ points straight away from the line and its size depends only on $r$.'
   - id: s4
     text: 'Set the flux equal to $\lambda\ell/\varepsilon_0$ and solve: $E=\lambda/(2\pi\varepsilon_0r)$.'
   - id: s5
-    text: 'The enclosed charge is $\lambda\ell$.'
+    text: 'With the left side of the law done, count the enclosed charge: $\lambda\ell$.'
   - id: s6
     text: 'Choose a closed cylinder of radius $r$ and length $\ell$ centred on the line.'
 answer: [s3, s6, s1, s2, s5, s4]
 scoring: partial
 hint: 'Symmetry comes first: it justifies the choice of surface.'
-explanation: 'The logic is symmetry, surface, flux (caps, then side), enclosed charge, solve. Without the first step the fourth can''t be justified.'
+explanation: 'The logic is symmetry, surface, flux (caps, then side), enclosed charge, solve. Without the first step you couldn''t take $E$ out of the flux integral in the fourth.'
 ```
 
 :::mcf-end

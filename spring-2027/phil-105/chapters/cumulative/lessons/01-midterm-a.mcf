@@ -143,7 +143,7 @@ answer: [a, c, e]
 scoring: partial
 hint: 'Validity rules out exactly one combination.'
 explanation: |-
-  Validity rules out true premises with a false conclusion, and nothing else. That gives the third statement directly. It leaves the first open, since the truths may be unconnected. Strength makes the conclusion probable and doesn't guarantee it. A valid argument can have false premises. Adding a premise can't create a case in which the old premises are true and the conclusion false if there was none before.
+  Validity rules out true premises with a false conclusion, and nothing else. So a valid argument with a false conclusion must have a false premise. An invalid argument can still have true premises and a true conclusion, since the truths may be unconnected. Strength makes the conclusion probable and doesn't guarantee it. A valid argument can have false premises. Adding a premise can't create a case in which the old premises are true and the conclusion false if there was none before.
 ```
 
 ```mcf-question
@@ -199,7 +199,10 @@ answer: [a, d]
 scoring: partial
 hint: 'Use the short method. Make the conclusion false, and try to make all the premises true.'
 explanation: |-
-  First: with $P$ false, $\neg P\to Q$ forces $Q$, against $\neg Q$, so it's valid. Second: the conclusion is false only if $R$ and $Q$ are false. Then $P\lor Q$ forces $P$, and $P\to R$ fails, so it's valid. Third: $Q$ true, $R$ false, $P$ false makes both premises true and the conclusion false. Fourth: $P$ false and $Q$ true makes both premises true and the conclusion false.
+  - Concluding $P$: with $P$ false, $\neg P\to Q$ forces $Q$, against $\neg Q$. Valid.
+  - Concluding $R\lor Q$: this is false only if $R$ and $Q$ are false. Then $P\lor Q$ forces $P$, and $P\to R$ fails. Valid.
+  - Concluding $Q\to R$: $Q$ true, $R$ false, $P$ false makes both premises true and the conclusion false. Invalid.
+  - From $P\to(Q\lor R)$ and $Q$: $P$ false and $Q$ true makes both premises true and the conclusion $P$ false. Invalid.
 ```
 
 ```mcf-question
@@ -286,10 +289,10 @@ options:
     text: 'City Hall has given in to cyclists and will remove parking that was in good condition, as cyclists have long wished.'
     feedback: '"Given in" still passes judgement on the decision.'
   - id: c
-    text: 'The city has decided to replace some parking spaces with a bike lane, which cycling groups had asked for.'
+    text: 'The city has decided to remove some usable parking spaces, as cycling groups had asked it to.'
     feedback: 'Right: the facts are kept and the verdicts are gone.'
   - id: d
-    text: 'The city has wisely decided to replace parking with a bike lane.'
+    text: 'The city has wisely listened to cyclists and will remove some outdated parking.'
     feedback: 'Loaded in the other direction.'
 answer: c
 hint: 'Would both a cyclist and a shopkeeper accept it as a report?'
@@ -334,7 +337,7 @@ premises:
   - id: p4
     text: '"The painting is a masterpiece, because great works like this one are masterpieces."'
   - id: p5
-    text: '"Every brick in the wall weighs under 3 kg. So the wall weighs under 3 kg."'
+    text: '"Each song on the program lasts under four minutes. So the concert will last under four minutes."'
 responses:
   - id: r1
     text: 'Composition'
@@ -356,7 +359,7 @@ scoring: partial
 reuse_responses: false
 hint: 'Person, options, distorted view, assumed conclusion, parts to whole.'
 explanation: |-
-  Pat's marriages have no bearing on the figures. Towns have other options than arenas. A review isn't an abolition. "Great works like this one" already says what is to be proved. Weight doesn't carry over from the parts to the whole; it adds up.
+  Pat's marriages have no bearing on the figures. Towns have other options than arenas. A review isn't an abolition. "Great works like this one" already says what is to be proved. Being short doesn't carry over from the songs to the concert, because the lengths add up.
 ```
 
 ```mcf-question

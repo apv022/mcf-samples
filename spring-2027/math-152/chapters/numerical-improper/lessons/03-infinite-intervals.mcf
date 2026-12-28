@@ -118,11 +118,11 @@ id: p2
 type: multiple_select
 prompt: 'Which of these integrals converge?'
 options:
-  - {id: a, text: '$\displaystyle\int_1^\infty\frac{dx}{x^{1.01}}$'}
-  - {id: b, text: '$\displaystyle\int_1^\infty\frac{dx}{\sqrt[3]{x^2}}$'}
-  - {id: c, text: '$\displaystyle\int_1^\infty\frac{\sqrt x}{x^2}\,dx$'}
-  - {id: d, text: '$\displaystyle\int_0^\infty e^{-x/100}\,dx$'}
-  - {id: e, text: '$\displaystyle\int_0^\infty\cos x\,dx$'}
+  - {id: a, text: '(a) $\displaystyle\int_1^\infty\frac{dx}{x^{1.01}}$'}
+  - {id: b, text: '(b) $\displaystyle\int_1^\infty\frac{dx}{\sqrt[3]{x^2}}$'}
+  - {id: c, text: '(c) $\displaystyle\int_1^\infty\frac{\sqrt x}{x^2}\,dx$'}
+  - {id: d, text: '(d) $\displaystyle\int_0^\infty e^{-x/100}\,dx$'}
+  - {id: e, text: '(e) $\displaystyle\int_0^\infty\cos x\,dx$'}
 answer: [a, c, d]
 scoring: partial
 hint: 'Write each power as $x^{-p}$.'

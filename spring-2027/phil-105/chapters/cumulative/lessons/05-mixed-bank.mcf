@@ -347,7 +347,7 @@ options:
     text: 'Is the company large?'
     feedback: 'It hardly bears on the claim.'
   - id: b
-    text: 'Do I need stronger hair? than the hair that I have now?'
+    text: 'Do I need stronger hair than the hair that I have now?'
     feedback: 'A sensible question, but later.'
   - id: c
     text: 'Is 40% a lot?'
@@ -405,7 +405,7 @@ prompt: |-
   You want to test whether playing music in a barn makes hens lay more eggs. You have 60 hens in one barn. Which plans would allow a **fair comparison**? Choose all that apply.
 options:
   - id: a
-    text: 'Divide the hens by lot between two similar barns, play music in one, and count the eggs in both for two months.'
+    text: 'Divide the hens by lot between two similar barns. Play music in one for a month and in the other for the next month, and count the eggs in both.'
   - id: b
     text: 'For ten weeks, toss a coin each Monday to decide whether that week has music, and compare the weeks.'
   - id: c
@@ -418,7 +418,7 @@ answer: [a, b]
 scoring: partial
 hint: 'What would differ between the groups besides the music?'
 explanation: |-
-  Lots or coin tosses decide who or when, so other differences tend to balance out. In spring the days are longer, and hens lay more anyway. Hens that "seem to enjoy it" may be healthier. With no comparison, "well" means nothing. (In the first plan each barn differs in other ways too, so swapping the music half-way would be better still.)
+  Lots or coin tosses decide who or when, so other differences tend to balance out. In spring the days are longer, and hens lay more anyway. Hens that "seem to enjoy it" may be healthier. With no comparison, "well" means nothing. (Swapping the music half-way matters in the two-barn plan. Without it, any difference between the barns would be mixed up with the music.)
 ```
 
 :::mcf-end
@@ -488,7 +488,7 @@ options:
 answer: a
 hint: 'Keep the form, and make the premises obviously true and the conclusion obviously false.'
 explanation: |-
-  The form is: all S are M; X is M; so X is S. In the first parallel both premises are true and the conclusion is false, so the form doesn't guarantee its conclusion.
+  The form is: all S are M; X is M; so X is S. In the parallel about cats and dogs being animals, both premises are true and the conclusion is false, so the form doesn't guarantee its conclusion.
 ```
 
 ```mcf-question
@@ -592,7 +592,7 @@ answer: [b, e]
 scoring: partial
 hint: 'Look for claims about what ought to be, or what is good, bad, fair or unfair.'
 explanation: |-
-  "Ought" and "unfair" are evaluative. The third is a count. The fourth is a causal prediction. The fifth is about what people think, and a survey can support it, although the view that it reports is evaluative.
+  "Ought" and "unfair" are evaluative. How many trees were planted is a count. That trees would lower the temperature is a causal prediction. What most residents think is a fact about opinions, and a survey can support it, although the view that it reports is evaluative.
 ```
 
 ```mcf-question
@@ -696,7 +696,7 @@ answer: [a, d]
 scoring: partial
 hint: 'Which replies would still count if "30 years" were true?'
 explanation: |-
-  The first two grant the 30 years and give reasons why she still might not know. The others deny the 30 years. An answer to the first two would have to add something about what she does there, or about the last week.
+  The replies about the front desk and the moved fuse box grant the 30 years and give reasons why she still might not know. The others deny the 30 years. An answer to those two would have to add something about what she does there, or about the last week.
 ```
 
 ```mcf-question
@@ -807,11 +807,11 @@ explanation: |-
 ```mcf-question
 id: b38
 type: true_false
-prompt: 'True or false: if A is evidence for B, then not finding A is evidence against B.'
+prompt: 'True or false: if learning that A is true would be evidence for B, then learning that A is false is evidence against B, though perhaps only weak evidence.'
 answer: true
 hint: 'Think of likelihood ratios. If A is more likely when B is true, what about not-A?'
 explanation: |-
-  True. If $P(A\mid B)$ is greater than $P(A\mid\neg B)$, then $P(\neg A\mid B)$ is smaller than $P(\neg A\mid\neg B)$, so not-A has a likelihood ratio below 1. How *strong* it is can be very different: smoke from a house is strong evidence of a fire, and no visible smoke may be only weak evidence that there's none. (This supposes that you looked, and that A could have turned out either way.)
+  True. If $P(A\mid B)$ is greater than $P(A\mid\neg B)$, then $P(\neg A\mid B)$ is smaller than $P(\neg A\mid\neg B)$, so not-A has a likelihood ratio below 1. How *strong* it is can be very different: smoke from a house is strong evidence of a fire, and no visible smoke may be only weak evidence that there's none. (Learning that A is false is more than not having looked. And A must have been able to turn out either way.)
 ```
 
 ```mcf-question

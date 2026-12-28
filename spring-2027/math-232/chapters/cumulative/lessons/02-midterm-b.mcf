@@ -34,11 +34,11 @@ id: q1
 type: multiple_select
 prompt: 'Which of these sets are subspaces of $\mathbb R^3$?'
 options:
-  - {id: a, text: 'all $(x,y,z)$ with $x+y=z$'}
-  - {id: b, text: 'all $(x,y,z)$ with $xyz=0$', feedback: '$(1,1,0)$ and $(0,0,1)$ are in it, but their sum isn''t.'}
-  - {id: c, text: 'all $(s,t,s-2t)$ with $s,t$ real'}
-  - {id: d, text: 'all $(s,1,t)$ with $s,t$ real', feedback: 'It doesn''t contain the zero vector.'}
-  - {id: e, text: 'all $(x,y,z)$ with $x\ge0$', feedback: 'It isn''t closed under multiplication by $-1$.'}
+  - {id: a, text: '(a) all $(x,y,z)$ with $x+y=z$'}
+  - {id: b, text: '(b) all $(x,y,z)$ with $xyz=0$', feedback: '$(1,1,0)$ and $(0,0,1)$ are in it, but their sum isn''t.'}
+  - {id: c, text: '(c) all $(s,t,s-2t)$ with $s,t$ real'}
+  - {id: d, text: '(d) all $(s,1,t)$ with $s,t$ real', feedback: 'It doesn''t contain the zero vector.'}
+  - {id: e, text: '(e) all $(x,y,z)$ with $x\ge0$', feedback: 'It isn''t closed under multiplication by $-1$.'}
 answer: [a, c]
 scoring: partial
 explanation: '(a) is a null space and (c) is a span: $s(1,0,1)+t(0,1,-2)$. The others fail as described in the feedback.'
@@ -159,10 +159,10 @@ id: q13
 type: multiple_select
 prompt: 'Which matrices are diagonalizable over the real numbers?'
 options:
-  - {id: a, text: '$\begin{bmatrix}1&5\\0&1\end{bmatrix}$', feedback: 'The only eigenvalue is 1, with a one-dimensional eigenspace.'}
-  - {id: b, text: '$\begin{bmatrix}1&5\\0&2\end{bmatrix}$'}
-  - {id: c, text: '$\begin{bmatrix}0&2\\-2&0\end{bmatrix}$', feedback: 'The eigenvalues are $\pm2i$, not real.'}
-  - {id: d, text: '$\begin{bmatrix}3&0&0\\0&3&1\\0&0&4\end{bmatrix}$'}
+  - {id: a, text: '(a) $\begin{bmatrix}1&5\\0&1\end{bmatrix}$', feedback: 'The only eigenvalue is 1, with a one-dimensional eigenspace.'}
+  - {id: b, text: '(b) $\begin{bmatrix}1&5\\0&2\end{bmatrix}$'}
+  - {id: c, text: '(c) $\begin{bmatrix}0&2\\-2&0\end{bmatrix}$', feedback: 'The eigenvalues are $\pm2i$, not real.'}
+  - {id: d, text: '(d) $\begin{bmatrix}3&0&0\\0&3&1\\0&0&4\end{bmatrix}$'}
 answer: [b, d]
 scoring: partial
 explanation: '(b) has two different eigenvalues. (d) has $3,3,4$, and $A-3I$ has rank 1, so the eigenspace for 3 has dimension 2, which is enough.'

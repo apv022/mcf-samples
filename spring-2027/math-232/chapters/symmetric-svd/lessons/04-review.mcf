@@ -95,10 +95,10 @@ id: r7
 type: multiple_select
 prompt: '$A$ is a $3\times3$ symmetric matrix with eigenvalues $2,2,-1$. Which must be true?'
 options:
-  - {id: a, text: 'The eigenspace for 2 is a plane, and the eigenvectors for $-1$ are normal to it.'}
-  - {id: b, text: '$\mathbf x^{\mathsf T}A\mathbf x$ is indefinite.'}
-  - {id: c, text: 'The singular values are $2,2,-1$.', feedback: 'They are $2,2,1$: singular values are never negative.'}
-  - {id: d, text: '$\det A=-4$'}
+  - {id: a, text: '(a) The eigenspace for 2 is a plane, and the eigenvectors for $-1$ are normal to it.'}
+  - {id: b, text: '(b) $\mathbf x^{\mathsf T}A\mathbf x$ is indefinite.'}
+  - {id: c, text: '(c) The singular values are $2,2,-1$.', feedback: 'They are $2,2,1$: singular values are never negative.'}
+  - {id: d, text: '(d) $\det A=-4$'}
 answer: [a, b, d]
 scoring: partial
 hint: "Use the spectral theorem for (a)."

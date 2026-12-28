@@ -213,7 +213,7 @@ answer: [d, e]
 scoring: partial
 hint: 'Look for a writer giving *their own* reasons for something in doubt.'
 explanation: |-
-  The well: two buckets drawn is evidence. Ticket sales down, "so" probably a loss: an argument with an uncertain conclusion. The conditional asserts neither part. The organizer's argument is only reported. The last one, on its natural reading, explains a loss that is already known.
+  The well: two buckets drawn is evidence. Ticket sales down, "so" probably a loss: an argument with an uncertain conclusion. The conditional asserts neither part. The organizer's argument is only reported. The sentence about the rain, on its natural reading, explains a loss that is already known.
 ```
 
 ```mcf-question

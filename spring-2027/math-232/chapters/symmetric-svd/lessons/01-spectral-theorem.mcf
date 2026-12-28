@@ -166,10 +166,10 @@ id: p4
 type: multiple_select
 prompt: 'Which statements hold for **every** real symmetric matrix $A$?'
 options:
-  - {id: a, text: '$A$ is diagonalizable.'}
-  - {id: b, text: '$A$ is invertible.', feedback: 'The zero matrix is symmetric.'}
-  - {id: c, text: '$A^2$ has no negative eigenvalues.'}
-  - {id: d, text: 'Any two eigenvectors of $A$ are orthogonal.', feedback: 'Only for different eigenvalues. For $I$, $(1,0)$ and $(1,1)$ are both eigenvectors.'}
+  - {id: a, text: '(a) $A$ is diagonalizable.'}
+  - {id: b, text: '(b) $A$ is invertible.', feedback: 'The zero matrix is symmetric.'}
+  - {id: c, text: '(c) $A^2$ has no negative eigenvalues.'}
+  - {id: d, text: '(d) Any two eigenvectors of $A$ are orthogonal.', feedback: 'Only for different eigenvalues. For $I$, $(1,0)$ and $(1,1)$ are both eigenvectors.'}
 answer: [a, c]
 scoring: partial
 hint: "The identity and zero matrices are good test cases."

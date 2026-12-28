@@ -177,7 +177,7 @@ options:
 answer: a
 hint: 'Check each option against both premises first.'
 explanation: |-
-  A counterexample keeps **all** premises true and makes the conclusion **false**. Only the first option does this. It is consistent, because the first premise doesn't say that passing the final is the only way to pass the course.
+  A counterexample keeps **all** premises true and makes the conclusion **false**. Only the story in which Mei failed the final but passed on coursework does this. It is consistent, because the first premise doesn't say that passing the final is the only way to pass the course.
 ```
 
 ```mcf-question
@@ -359,7 +359,7 @@ answer: [a, c, d]
 scoring: partial
 hint: 'Unsound means "not both valid and true-premised".'
 explanation: |-
-  Unsoundness means that at least one of the two requirements fails, so either of the first two is possible. The conclusion could still be true by luck. The last option is the definition of sound.
+  Unsoundness means that at least one of the two requirements fails, so it may be valid with a false premise, or invalid with true premises. The conclusion could still be true by luck. "Valid, with all its premises true" is the definition of sound.
 ```
 
 ```mcf-question

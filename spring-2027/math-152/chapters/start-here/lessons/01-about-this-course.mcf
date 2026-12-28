@@ -46,7 +46,7 @@ The calendar also states that the course is 3 units and that the prerequisite is
 
 **Supported by public lecture lists from past SFU sections** (the Fall 2022, Spring 2024 and Fall 2025 sections linked in Sources). At least one of those lists also names area between curves, volumes by slicing, average value, trigonometric integrals and substitution, partial fractions, arc length, surface area, centres of mass, parametric curves, the individual convergence tests, and applications of Taylor polynomials.
 
-**Inferred from typical second-term calculus courses.** We didn't find these in the recent SFU lists, and your section may skip some of them: cylindrical shells, work, hydrostatic force, probability densities, polar coordinates, direction fields and Euler's method, mixing problems, the logistic equation, and the root test. Lessons that are mostly inferred say so in their first lines. Shells, work, mixing and logistic growth are worth doing anyway: they are the best practice there is for building an integral or an equation from words.
+**Inferred from typical second-term calculus courses.** We didn't find these in the recent SFU lists, and your section may skip some of them: cylindrical shells, work, hydrostatic force, probability densities, polar coordinates, direction fields and Euler's method, mixing problems, the logistic equation, and the root test. Lessons that are mostly inferred say so in their first lines. **If time is short,** leave out probability densities, hydrostatic force, polar coordinates and the root test until your syllabus asks for them. Shells, work, mixing and logistic growth are worth doing anyway: they are the best practice there is for building an integral or an equation from words.
 
 We state no exam dates, weights, calculator rules or formula-sheet policies, because those come only from your instructor.
 
@@ -56,7 +56,7 @@ The chapters follow the order of the calendar description. Past SFU sections hav
 
 ## How to work through a lesson
 
-1. **Read with a pencil.** At each worked example, stop after the statement and write down your own setup before you read on. Nearly all lost marks in application problems come from the setup, not from the integration.
+1. **Read with a pencil.** At each worked example, stop after the statement and write down your own setup before you read on. Many lost marks in application problems come from the setup, not from the integration.
 2. **Do the practice set.** Use the hint only after you have written something. The explanation is a full solution, so compare it line by line with yours.
 3. **Take the check without notes.** A score under 70 % means the idea hasn't settled yet. Redo the worked examples, not just the questions you missed.
 4. **Do the chapter review a few days later.** It mixes the topics, so you have to choose the method yourself. That choice is what exams test.

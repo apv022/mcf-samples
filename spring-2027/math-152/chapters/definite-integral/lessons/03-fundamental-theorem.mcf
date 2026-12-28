@@ -92,7 +92,7 @@ $$G'(x)=\frac{\sin(x^2)}{x^2}\cdot2x-\frac{\sin x}{x}\cdot1=\frac{2\sin(x^2)-\si
 ## When the theorem does not apply
 
 $$\int_{-1}^1\frac{dx}{x^2}\ne\left(-\frac1x\right)\Big|_{-1}^{1}=-1-1=-2 .$$
-The integrand is positive, so a negative answer is absurd. The theorem needs $f$ continuous (or at least bounded with finitely many jumps) on the whole interval, and $\frac1{x^2}$ blows up at $0$. Such integrals are called *improper* and get their own treatment later. **Before you subtract, scan the interval for points where the integrand is undefined.**
+The integrand is positive, so a negative answer is absurd. The theorem needs $f$ continuous on the whole interval (if $f$ is bounded and only jumps, split at the jump and use the theorem on each piece), and $\frac1{x^2}$ blows up at $0$. Such integrals are called *improper* and get their own treatment later. **Before you subtract, scan the interval for points where the integrand is undefined.**
 
 ## Common mistakes
 
@@ -174,10 +174,10 @@ id: p6
 type: multiple_select
 prompt: 'For which of these can the Fundamental Theorem (Part 2) be applied directly?'
 options:
-  - {id: a, text: '$\displaystyle\int_{-2}^{2}\frac{dx}{x^2+4}$'}
-  - {id: b, text: '$\displaystyle\int_{0}^{3}\frac{dx}{x-2}$'}
-  - {id: c, text: '$\displaystyle\int_{0}^{\pi}\sec^2x\,dx$'}
-  - {id: d, text: '$\displaystyle\int_{1}^{e}\frac{dx}{x}$'}
+  - {id: a, text: '(a) $\displaystyle\int_{-2}^{2}\frac{dx}{x^2+4}$'}
+  - {id: b, text: '(b) $\displaystyle\int_{0}^{3}\frac{dx}{x-2}$'}
+  - {id: c, text: '(c) $\displaystyle\int_{0}^{\pi}\sec^2x\,dx$'}
+  - {id: d, text: '(d) $\displaystyle\int_{1}^{e}\frac{dx}{x}$'}
 answer: [a, d]
 scoring: partial
 hint: 'Look for points inside each interval where the integrand is undefined.'

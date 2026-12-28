@@ -142,7 +142,7 @@ scoring: partial
 hint: |-
   First the shape, then symmetry.
 explanation: |-
-  The first three shapes leave a resultant dipole. In the others equal bond dipoles cancel.
+  The tetrahedral shape with one different atom, the bent shape and the pyramid leave a resultant dipole. In the others equal bond dipoles cancel.
 ```
 
 ```mcf-question
@@ -333,7 +333,7 @@ scoring: partial
 hint: |-
   Which have a resultant dipole?
 explanation: |-
-  Only molecules with $\mu\ne0$ are turned. The first two have no symmetry that would cancel their dipoles.
+  Only molecules with $\mu\ne0$ are turned. In $\text{ClF}_3$ and the *cis* molecule no symmetry cancels the bond dipoles.
 ```
 
 :::mcf-end

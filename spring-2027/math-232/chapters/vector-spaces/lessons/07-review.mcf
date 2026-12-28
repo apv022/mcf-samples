@@ -67,10 +67,10 @@ id: r4
 type: multiple_select
 prompt: 'Which are subspaces?'
 options:
-  - {id: a, text: '$\{\mathbf x\in\mathbb R^3:\mathbf x\cdot(1,2,3)=0\}$'}
-  - {id: b, text: '$\{\mathbf x\in\mathbb R^3:\lVert\mathbf x\rVert\le1\}$', feedback: 'Doubling $(1,0,0)$ leaves the set.'}
-  - {id: c, text: '$\{\mathbf b\in\mathbb R^m:A\mathbf x=\mathbf b\text{ is consistent}\}$ for a fixed $A$'}
-  - {id: d, text: '$\{(a,b,a+b+1)\}$ for real $a,b$', feedback: '$(0,0,0)$ would need $1=0$.'}
+  - {id: a, text: '(a) $\{\mathbf x\in\mathbb R^3:\mathbf x\cdot(1,2,3)=0\}$'}
+  - {id: b, text: '(b) $\{\mathbf x\in\mathbb R^3:\lVert\mathbf x\rVert\le1\}$', feedback: 'Doubling $(1,0,0)$ leaves the set.'}
+  - {id: c, text: '(c) $\{\mathbf b\in\mathbb R^m:A\mathbf x=\mathbf b\text{ is consistent}\}$ for a fixed $A$'}
+  - {id: d, text: '(d) $\{(a,b,a+b+1)\}$ for real $a,b$', feedback: '$(0,0,0)$ would need $1=0$.'}
 answer: [a, c]
 scoring: partial
 hint: "One of them is a column space in disguise."

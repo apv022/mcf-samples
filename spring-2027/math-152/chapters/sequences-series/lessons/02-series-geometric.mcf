@@ -145,11 +145,11 @@ id: p3
 type: multiple_select
 prompt: 'For which series does the **divergence test** prove divergence?'
 options:
-  - {id: a, text: '$\displaystyle\sum\frac n{2n+1}$'}
-  - {id: b, text: '$\displaystyle\sum\frac1n$'}
-  - {id: c, text: '$\displaystyle\sum\cos\frac1n$'}
-  - {id: d, text: '$\displaystyle\sum\frac1{2^n}$'}
-  - {id: e, text: '$\displaystyle\sum\left(1+\frac1n\right)^n$'}
+  - {id: a, text: '(a) $\displaystyle\sum\frac n{2n+1}$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac1n$'}
+  - {id: c, text: '(c) $\displaystyle\sum\cos\frac1n$'}
+  - {id: d, text: '(d) $\displaystyle\sum\frac1{2^n}$'}
+  - {id: e, text: '(e) $\displaystyle\sum\left(1+\frac1n\right)^n$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'Find the limit of the terms. The test speaks only if that limit is not 0.'

@@ -116,7 +116,10 @@ answer: [c, d]
 scoring: partial
 hint: 'Make the conclusion false, and look for a way to keep the premises true.'
 explanation: |-
-  First: the conclusion is false when $P$ and $R$ are true, and then $Q$ and $\neg Q$ would both be needed. Valid. Second: with $P$ and $Q$ both true, $\neg(P\land Q)$ is false. Valid. Third: $P$ and $Q$ true, $R$ false makes both premises true and the conclusion false. Fourth: "or" is inclusive, so both may be true.
+  - Concluding $P\to\neg R$: this is false when $P$ and $R$ are true, and then $Q$ and $\neg Q$ would both be needed. Valid.
+  - Concluding $\neg Q$: with $P$ and $Q$ both true, $\neg(P\land Q)$ is false. Valid.
+  - Concluding $P\to R$: $P$ and $Q$ true, $R$ false makes both premises true and the conclusion false. Invalid.
+  - Concluding $\neg P$: "or" is inclusive, so both may be true. Invalid.
 ```
 
 ```mcf-question
@@ -241,14 +244,14 @@ explanation: |-
 id: q11
 type: numeric
 prompt: |-
-  Without a railing, 5% of visitors to a steep trail are injured each season. With one, 3% are. If the railing causes the whole difference, how many visitors have to use the trail with the railing for **one** injury to be prevented?
-answer: 50
+  Without a railing, 6% of visitors to a steep trail are injured each season. With one, 3.5% are. If the railing causes the whole difference, how many visitors have to use the trail with the railing for **one** injury to be prevented?
+answer: 40
 unit: 'visitors'
 tolerance:
   absolute: 0.05
 hint: 'One over the absolute reduction.'
 explanation: |-
-  The absolute reduction is $5\%-3\% = 2$ percentage points, that is 0.02, and $1/0.02 = 50$. (The relative reduction is $2/5 = 40\%$. Both figures are correct, and both should be reported.)
+  The absolute reduction is $6\%-3.5\% = 2.5$ percentage points, that is 0.025, and $1/0.025 = 40$. (The relative reduction is $2.5/6\approx 42\%$. Both figures are correct, and both should be reported.)
 ```
 
 ```mcf-question
@@ -401,7 +404,7 @@ premises:
   - id: p1
     text: '"I knew all along that the merger would fail." (She said nothing at the time.)'
   - id: p2
-    text: '"He cut me off because he''s a selfish driver. I cut her off because I was late."'
+    text: '"Dan missed the deadline because he''s lazy. I missed it because the week was impossible."'
   - id: p3
     text: '"The renovation will take three weeks." (The last four took between six and nine.)'
   - id: p4

@@ -144,10 +144,10 @@ id: p1
 type: multiple_select
 prompt: 'Which maps are linear?'
 options:
-  - {id: a, text: '$T(x,y)=(y,x)$'}
-  - {id: b, text: '$T(x,y)=(x^2,y)$', feedback: '$T(2,0)=(4,0)$ but $2T(1,0)=(2,0)$.'}
-  - {id: c, text: '$T(x,y,z)=(0,\,x-4z)$'}
-  - {id: d, text: '$T(x,y)=(\lvert x\rvert,y)$', feedback: '$T(-1,0)=(1,0)$ but $-T(1,0)=(-1,0)$.'}
+  - {id: a, text: '(a) $T(x,y)=(y,x)$'}
+  - {id: b, text: '(b) $T(x,y)=(x^2,y)$', feedback: '$T(2,0)=(4,0)$ but $2T(1,0)=(2,0)$.'}
+  - {id: c, text: '(c) $T(x,y,z)=(0,\,x-4z)$'}
+  - {id: d, text: '(d) $T(x,y)=(\lvert x\rvert,y)$', feedback: '$T(-1,0)=(1,0)$ but $-T(1,0)=(-1,0)$.'}
 answer: [a, c]
 scoring: partial
 hint: "Can you write it as a matrix times $\\mathbf x$?"

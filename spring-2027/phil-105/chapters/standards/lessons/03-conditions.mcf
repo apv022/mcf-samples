@@ -194,7 +194,7 @@ options:
     feedback: 'The speaker may well mean this too, but the strict words don''t say it.'
   - id: b
     text: 'If the meeting goes ahead, the heating will not have failed.'
-    feedback: 'This has the same content as the previous option.'
+    feedback: 'This is the contrapositive of "If the heating fails, the meeting will not go ahead", so it adds the same thing that the strict words don''t say.'
   - id: c
     text: 'The heating will fail only if the meeting goes ahead.'
     feedback: 'This makes the meeting a requirement for the heating''s failing.'
@@ -349,7 +349,7 @@ answer: [b, c, e]
 scoring: partial
 hint: 'Find the one case that breaks the original, then see which sentences are broken by exactly that case.'
 explanation: |-
-  The original is broken only by *red light, unlocked door*. The first three are broken by exactly that case. The fourth and fifth are both broken by *light not red, door locked*, which the original allows, so they say something else (they are the converse and the inverse).
+  The original is broken only by *red light, unlocked door*. The versions with "whenever", with "not locked... not red" and with "light is red only if" are broken by exactly that case. "The door is locked only if the light is red" and "If the light is not red, the door is not locked" are both broken by *light not red, door locked*, which the original allows, so they say something else (they are the converse and the inverse).
 ```
 
 ```mcf-question

@@ -66,7 +66,7 @@ $$T_4=\frac{0.5}2\left[1+2(1.06066+1.41421+2.09165)+3\right]=3.28326$$
 $$S_4=\frac{0.5}3\left[1+4(1.06066)+2(1.41421)+4(2.09165)+3\right]=3.23961$$
 Midpoints $0.25,\,0.75,\,1.25,\,1.75$ have heights $1.00778,\,1.19242,\,1.71847,\,2.52178$, so $M_4=0.5(6.44045)=3.22023$.
 
-**Check.** A computer gives $3.24131$. The curve is concave up on most of the interval, and indeed $M_4<3.2413<T_4$ ✓. The errors are $0.042$ (trapezoid), $0.021$ (midpoint) and $0.0017$ (Simpson). Same number of function values, twenty-five times the accuracy.
+**Check.** A computer gives $3.24131$. The curve is concave up for all $x>0$, and indeed $M_4<3.2413<T_4$ ✓. The errors are $0.042$ (trapezoid), $0.021$ (midpoint) and $0.0017$ (Simpson). Same number of function values, twenty-five times the accuracy.
 
 ## Worked example 2: data from the field
 

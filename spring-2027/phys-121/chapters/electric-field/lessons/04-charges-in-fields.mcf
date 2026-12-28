@@ -80,7 +80,7 @@ $$
 \tau=pE\sin\theta,\qquad \vec\tau=\vec p\times\vec E .
 $$
 
-It turns $\vec p$ toward $\vec E$. The work done in turning gives the potential energy, with zero chosen at $\theta=90^\circ$:
+It turns $\vec p$ toward $\vec E$. To turn it from $90^\circ$ to an angle $\theta$ against this torque you do work $\int_{90^\circ}^{\theta}pE\sin\theta'\,d\theta'=-pE\cos\theta$. That is the potential energy, with zero chosen at $\theta=90^\circ$:
 
 $$
 U=-pE\cos\theta=-\vec p\cdot\vec E .
@@ -88,7 +88,7 @@ $$
 
 Lowest energy when aligned ($\theta=0$), highest when opposite ($180^\circ$). In a **non-uniform** field the two forces differ in size too, and an aligned dipole is pulled toward the stronger field. That's why neutral dust sticks to a charged screen.
 
-A microwave oven reverses its field $2.45\times10^9$ times a second. Water molecules, being dipoles, try to follow, jostle their neighbours, and the food warms up.
+The field in a microwave oven goes back and forth $2.45\times10^9$ times a second. Water molecules, being dipoles, try to follow, jostle their neighbours, and the food warms up.
 
 ## Example 3: turning a molecule
 

@@ -214,7 +214,7 @@ options:
 answer: [a, b, e]
 scoring: partial
 hint: A rotation preserves lengths and angles.
-explanation: 'The first test covers the shape, and the determinant excludes reflections. The third is a consequence of the first.'
+explanation: 'The test of `R''*R` covers the shape, and the determinant excludes reflections. That lengths are preserved follows from the first of these.'
 ```
 
 :::mcf-end

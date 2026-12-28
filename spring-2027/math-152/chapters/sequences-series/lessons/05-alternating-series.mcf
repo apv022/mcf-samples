@@ -39,7 +39,7 @@ An **alternating series** has the form $\sum(-1)^{n}b_n$ or $\sum(-1)^{n+1}b_n$ 
 >
 > then the series converges.
 
-![Partial sums s1 to s7 plotted against n. Odd ones lie above a dashed line at S and come down, even ones lie below it and go up. The gap between neighbours shrinks.](asset:alternating-band)
+![Partial sums s1 to s8 plotted against n. Odd ones lie above a dashed line at S and come down, even ones lie below it and go up. The gap between neighbours shrinks.](asset:alternating-band)
 
 **Why it works.** Suppose the first term is positive. The odd partial sums go down, because $s_3=s_1-(b_2-b_3)\le s_1$. The even ones go up, because $s_4=s_2+(b_3-b_4)\ge s_2$. Every even one is below every odd one. Both sequences are monotone and bounded, so both have limits. The gap between them is $b_{2k+1}\to0$, so the two limits are the same number $S$. ∎
 
@@ -57,7 +57,7 @@ Look at where each hypothesis was used: decreasing sizes make the two sequences 
 
 ## Signs in disguise
 
-$\cos(n\pi)=(-1)^n$, and $\sin\left(\frac{(2n+1)\pi}2\right)=(-1)^n$. But $\sin n$ and $\cos n$ (radians, no $\pi$) do *not* alternate: their signs go $+,+,+,-,-,-,+,\dots$ The AST can't be used for them.
+$\cos(n\pi)=(-1)^n$, and $\sin\left(\frac{(2n+1)\pi}2\right)=(-1)^n$. But $\sin n$ and $\cos n$ (radians, no $\pi$) do *not* alternate: the signs of $\sin n$ go $+,+,+,-,-,-,+,\dots$, and those of $\cos n$ start $+,-,-,-,+,\dots$ The AST can't be used for them.
 
 ## The error estimate
 
@@ -71,15 +71,15 @@ In words: **the error is at most the first term you leave out.** No integral is 
 
 ## Worked example 2: a guaranteed decimal
 
-**Problem.** Find $\displaystyle S=\sum_{n=0}^\infty\frac{(-1)^n}{n!}$ with an error below 0.0005.
+**Problem.** Find $\displaystyle S=\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n\,3^n}$ with an error below 0.0005.
 
-**Plan.** $b_n=\frac1{n!}$ decreases to 0. Look for the first term smaller than 0.0005: $\frac1{6!}=0.00139$ is too big, $\frac1{7!}=0.000198$ is small enough. So stop after $n=6$.
+**Plan.** $b_n=\frac1{n\,3^n}$ decreases to 0, because $n\,3^n$ increases without bound. Look for the first term smaller than 0.0005: $\frac1{5\cdot3^5}=0.000823$ is too big, $\frac1{6\cdot3^6}=0.000229$ is small enough. So stop after $n=5$.
 
-**Compute.** $1-1+0.5-0.166667+0.041667-0.008333+0.001389=0.368056$.
+**Compute.** $0.333333-0.055556+0.012346-0.003086+0.000823=0.287860$.
 
-The first omitted term ($n=7$) is negative, so 0.368056 is slightly too large, and $0.367857\le S\le0.368056$. So $S=0.368$ to 3 decimals.
+The first omitted term ($n=6$) is negative, so 0.287860 is slightly too large, and $0.287631\le S\le0.287860$. So $S=0.288$ to 3 decimals.
 
-**Check.** You will soon see that $S=e^{-1}=0.367879\dots$ ✓. Compare with the alternating harmonic series: an error below 0.0005 there needs $\frac1{n+1}<0.0005$, about 2000 terms. The speed of a series depends on $b_n$, not on the alternation.
+**Check.** In the chapter on power series you will see that $S=\ln\frac43=0.287682\dots$ ✓. Compare with the alternating harmonic series: an error below 0.0005 there needs $\frac1{n+1}<0.0005$, about 2000 terms. The speed of a series depends on $b_n$, not on the alternation.
 
 ## Why "decreasing" can't be dropped
 
@@ -144,11 +144,11 @@ id: p4
 type: multiple_select
 prompt: 'Which series satisfy both hypotheses of the alternating series test (from some $n$ on)?'
 options:
-  - {id: a, text: '$\displaystyle\sum(-1)^n\frac{\ln n}n$'}
-  - {id: b, text: '$\displaystyle\sum\frac{\cos(n\pi)}{\sqrt n}$'}
-  - {id: c, text: '$\displaystyle\sum\frac{\cos n}{\sqrt n}$'}
-  - {id: d, text: '$\displaystyle\sum(-1)^n\sin\frac1n$'}
-  - {id: e, text: '$\displaystyle\sum(-1)^n\sqrt[n]2$'}
+  - {id: a, text: '(a) $\displaystyle\sum(-1)^n\frac{\ln n}n$'}
+  - {id: b, text: '(b) $\displaystyle\sum\frac{\cos(n\pi)}{\sqrt n}$'}
+  - {id: c, text: '(c) $\displaystyle\sum\frac{\cos n}{\sqrt n}$'}
+  - {id: d, text: '(d) $\displaystyle\sum(-1)^n\sin\frac1n$'}
+  - {id: e, text: '(e) $\displaystyle\sum(-1)^n\sqrt[n]2$'}
 answer: [a, b, d]
 scoring: partial
 hint: 'Three questions: strictly alternating? sizes decreasing? limit 0?'

@@ -110,11 +110,11 @@ id: p2
 type: multiple_select
 prompt: 'Which equations are separable?'
 options:
-  - {id: a, text: '$y''=e^{x+y}$'}
-  - {id: b, text: '$y''=x+xy$'}
-  - {id: c, text: '$y''=x-y$'}
-  - {id: d, text: '$y''=\sin(xy)$'}
-  - {id: e, text: '$xy''=y^2+1$'}
+  - {id: a, text: '(a) $y''=e^{x+y}$'}
+  - {id: b, text: '(b) $y''=x+xy$'}
+  - {id: c, text: '(c) $y''=x-y$'}
+  - {id: d, text: '(d) $y''=\sin(xy)$'}
+  - {id: e, text: '(e) $xy''=y^2+1$'}
 answer: [a, b, e]
 scoring: partial
 hint: 'Try to factor the right side into (only $x$)·(only $y$).'

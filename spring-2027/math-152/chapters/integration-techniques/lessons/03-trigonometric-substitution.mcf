@@ -55,16 +55,18 @@ $$\int_0^{\pi/2}9\cos^2\theta\,d\theta=9\cdot\frac\pi4=\frac{9\pi}4 .$$
 
 ## Worked example 2: back to $x$ with a triangle
 
-**Problem.** Find $\displaystyle\int\frac{dx}{x^2\sqrt{x^2+4}}$.
+**Problem.** Find $\displaystyle\int\frac{\sqrt{x^2+4}}{x^4}\,dx$.
 
 **Plan.** Sum of squares, so $x=2\tan\theta$, $dx=2\sec^2\theta\,d\theta$ and $\sqrt{x^2+4}=2\sec\theta$.
 
 **Solve.**
-$$\int\frac{2\sec^2\theta\,d\theta}{4\tan^2\theta\cdot2\sec\theta}=\frac14\int\frac{\sec\theta}{\tan^2\theta}\,d\theta=\frac14\int\frac{\cos\theta}{\sin^2\theta}\,d\theta=-\frac1{4\sin\theta}+C .$$
-Now return to $x$. Since $\tan\theta=\frac x2$, the triangle has opposite side $x$, adjacent side 2 and hypotenuse $\sqrt{x^2+4}$. So $\sin\theta=\frac{x}{\sqrt{x^2+4}}$ and
-$$\int\frac{dx}{x^2\sqrt{x^2+4}}=-\frac{\sqrt{x^2+4}}{4x}+C .$$
+$$\int\frac{2\sec\theta\cdot2\sec^2\theta}{16\tan^4\theta}\,d\theta=\frac14\int\frac{\sec^3\theta}{\tan^4\theta}\,d\theta=\frac14\int\frac{\cos\theta}{\sin^4\theta}\,d\theta=-\frac1{12\sin^3\theta}+C .$$
 
-**Check.** Differentiate $-\frac{\sqrt{x^2+4}}{4x}$: $\ -\frac14\cdot\frac{\frac{x^2}{\sqrt{x^2+4}}-\sqrt{x^2+4}}{x^2}=-\frac14\cdot\frac{x^2-(x^2+4)}{x^2\sqrt{x^2+4}}=\frac1{x^2\sqrt{x^2+4}}$ ✓
+The last step is $u=\sin\theta$.
+Now return to $x$. Since $\tan\theta=\frac x2$, the triangle has opposite side $x$, adjacent side 2 and hypotenuse $\sqrt{x^2+4}$. So $\sin\theta=\frac{x}{\sqrt{x^2+4}}$ and
+$$\int\frac{\sqrt{x^2+4}}{x^4}\,dx=-\frac{(x^2+4)^{3/2}}{12x^3}+C .$$
+
+**Check.** Differentiate $-\frac1{12}(x^2+4)^{3/2}x^{-3}$ with the product rule: $\ -\frac1{12}\left[3x\sqrt{x^2+4}\;x^{-3}-3(x^2+4)^{3/2}x^{-4}\right]=\frac{\sqrt{x^2+4}}{4x^4}\left[(x^2+4)-x^2\right]=\frac{\sqrt{x^2+4}}{x^4}$ ✓
 
 ## Worked example 3: complete the square first
 

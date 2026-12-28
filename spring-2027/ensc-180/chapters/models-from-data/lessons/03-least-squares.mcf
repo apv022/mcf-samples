@@ -321,7 +321,7 @@ options:
 answer: [a, c, e]
 scoring: partial
 hint: Is the model a sum of (coefficient) × (known function)?
-explanation: 'Linear in the *coefficients* is what counts. In the first three each coefficient multiplies a function of $x$ that contains no unknown.'
+explanation: 'Linear in the *coefficients* is what counts. In the three that qualify, each coefficient multiplies a function of $x$ that contains no unknown.'
 ```
 
 :::mcf-end

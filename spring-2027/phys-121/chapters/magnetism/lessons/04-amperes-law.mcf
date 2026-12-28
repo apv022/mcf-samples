@@ -203,7 +203,7 @@ options:
     feedback: 'A circular path works.'
 answer: c
 hint: 'Where does symmetry not give you a path with constant $B$?'
-explanation: 'A loop has only axial symmetry about a point, and the field varies along any path through its centre. Use Biot-Savart: $\mu_0I/2R$.'
+explanation: 'The loop is symmetric about its axis, but on any closed path through its centre the size and direction of the field change from point to point. Use Biot-Savart: $\mu_0I/2R$.'
 ```
 
 :::mcf-end
@@ -265,7 +265,7 @@ prompt: 'For the same pipe, what is the field at 3.00 cm from the axis, inside t
 answer: 0
 unit: 'T'
 tolerance:
-  absolute: 0.001
+  absolute: 0.000001
 hint: 'How much current is enclosed?'
 explanation: 'None: $I_\text{enc}=0$, so $B=0$ T by symmetry.'
 ```

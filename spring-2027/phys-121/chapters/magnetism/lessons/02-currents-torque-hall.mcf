@@ -45,9 +45,9 @@ For a curved wire, add $I\,d\vec l\times\vec B$. In a *uniform* field the sum of
 
 ## Example 1: levitating a wire
 
-*A horizontal copper wire has mass 46.6 g per metre. What field, in what direction, holds it up against gravity at 28.0 A?*
+*A straight horizontal aluminium wire has a mass of 13.5 g per metre. What field, in what direction, holds it up against gravity at 9.00 A?*
 
-**Solve.** Per metre, $IB=\lambda g$ with $\lambda=0.0466$ kg/m: $B=(0.0466)(9.81)/28.0=0.0163$ T, horizontal and perpendicular to the wire. **Check the direction:** for current to the right, a field into the page gives an upward force, as in the figure.
+**Solve.** Per metre, $IB=\lambda g$ with $\lambda=0.0135$ kg/m: $B=(0.0135)(9.81)/9.00=0.0147$ T, horizontal and perpendicular to the wire. **Check the direction:** for current to the right, a field into the page gives an upward force, as in the figure.
 
 That is 300 times the Earth's field, so power lines don't float.
 

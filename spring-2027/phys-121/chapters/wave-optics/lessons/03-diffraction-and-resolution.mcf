@@ -33,7 +33,7 @@ Send light of wavelength $\lambda$ through a slit of width $a$. By **Huygens' pr
 
 ![A slit of width a. Parallel rays leave the top, middle and bottom at an angle. The path difference across the full slit is a sin theta. Beside it, the intensity curve has a wide central peak and small side peaks.](asset:single-slit)
 
-Straight ahead, all waves arrive in step: a bright centre. To find the first dark fringe, pair the points. A point at the top and a point $a/2$ below it differ in path by $\tfrac a2\sin\theta$. If that is $\lambda/2$, they cancel. So does the next pair down, and the next, until the whole slit is used up. Hence $a\sin\theta=\lambda$. Dividing the slit into 4, 6, ... parts gives the rest:
+Straight ahead, all waves arrive in step: a bright centre. To find the first dark fringe, pair the points. A point at the top and a point $a/2$ below it differ in path by $\tfrac a2\sin\theta$. If that is $\lambda/2$, they cancel. So does the next pair down, and the next, until the whole slit is used up. Hence $a\sin\theta=\lambda$. Dividing the slit into 4, 6, ... equal parts gives the rest: with 4 parts, neighbouring parts cancel when $\tfrac a4\sin\theta=\tfrac\lambda2$, that is, $a\sin\theta=2\lambda$. In general
 
 $$
 a\sin\theta_p=p\lambda,\qquad p=\pm1,\pm2,\dots\quad\text{(dark)}.
@@ -89,15 +89,15 @@ $$
 \theta_{\min}=1.22\,\frac{\lambda}{D}\quad(\text{radians}).
 $$
 
-## Example 2: how far away can you still see two headlights?
+## Example 2: when do two harbour lights become one?
 
-*Car headlights are 1.30 m apart. Your pupil is 5.0 mm wide at night. Take $\lambda=550$ nm. How far away can you just tell that there are two?*
+*A ferry carries two green lights 4.00 m apart. Your pupil is 6.0 mm wide at night. Take $\lambda=530$ nm. From how far away can you just tell that there are two?*
 
 **Plan.** Find $\theta_{\min}$, then $\theta=s/r$.
 
-**Solve.** $\theta_{\min}=1.22(550\times10^{-9})/(5.0\times10^{-3})=1.34\times10^{-4}$ rad. Then $r=s/\theta_{\min}=1.30/(1.34\times10^{-4})=9.7$ km.
+**Solve.** $\theta_{\min}=1.22(530\times10^{-9})/(6.0\times10^{-3})=1.08\times10^{-4}$ rad. Then $r=s/\theta_{\min}=4.00/(1.08\times10^{-4})=37$ km.
 
-**Check.** Real eyes manage perhaps half of this, because the lens and retina aren't perfect. The diffraction limit is the best possible case, not a promise. And the flag on the Moon? It is about 1 m across at $3.8\times10^8$ m, so you'd need $\theta=2.6\times10^{-9}$ rad, which means $D=1.22\lambda/\theta\approx260$ m.
+**Check.** Real eyes manage a third of this at best with a pupil so wide open, because the lens and retina aren't perfect. The diffraction limit is the best possible case, not a promise. And the flag on the Moon? It is about 1 m across at $3.8\times10^8$ m, so you'd need $\theta=2.6\times10^{-9}$ rad, which means $D=1.22\lambda/\theta\approx260$ m.
 
 ## Common mistakes
 

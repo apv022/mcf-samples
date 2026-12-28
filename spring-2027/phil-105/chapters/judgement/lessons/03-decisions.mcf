@@ -211,7 +211,7 @@ answer: [b, c]
 scoring: partial
 hint: 'What is information for, in a decision?'
 explanation: |-
-  Its value comes from the chance that it changes your choice for the better. The first two cases remove this. The last two are where information is most useful.
+  Its value comes from the chance that it changes your choice for the better. If you'd choose the same option anyway, or if it costs more than it could ever gain you, it isn't worth paying for. High stakes with a cheap, reliable test, and a decision near the break-even point, are where information is most useful.
 ```
 
 :::mcf-end

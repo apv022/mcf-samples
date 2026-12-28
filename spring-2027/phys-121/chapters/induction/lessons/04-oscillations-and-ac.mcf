@@ -35,7 +35,7 @@ $$
 \frac{d^2Q}{dt^2}=-\frac{1}{LC}\,Q .
 $$
 
-This is the equation of a mass on a spring, with $L$ in the role of mass and $1/C$ in that of the spring constant. The solution:
+This is the equation of a mass on a spring, with $L$ in the role of mass and $1/C$ in that of the spring constant. The solution (differentiate it twice to check):
 
 $$
 Q=Q_0\cos\omega_0t,\qquad I=-\omega_0Q_0\sin\omega_0t,\qquad\omega_0=\frac1{\sqrt{LC}} .

@@ -85,7 +85,7 @@ The next term is $\frac{0.4^{16}}{16}\approx2.7\times10^{-8}$. The series altern
 
 ## Common mistakes
 
-- **Not factoring out the constant.** $\frac1{4+x}\ne\sum(-x)^n4^{?}$. First make the denominator $1-r$.
+- **Not factoring out the constant.** The geometric formula needs a 1 in the denominator, so write $\frac1{4+x}=\frac14\cdot\frac1{1-(-x/4)}$ before you expand.
 - **Keeping the condition $|x|<1$ after a substitution.** For $\frac1{4+x}$ it is $|x|<4$.
 - **Losing the $+C$,** as in $\ln(5-x)$.
 - **Starting the derivative at $n=0$ and getting an $x^{-1}$ term.** The constant term disappears, so start at $n=1$.

@@ -244,10 +244,10 @@ id: b20
 type: multiple_select
 prompt: 'Which matrices have at least one **non-real** eigenvalue?'
 options:
-  - {id: a, text: '$\begin{bmatrix}1&-3\\1&1\end{bmatrix}$'}
-  - {id: b, text: '$\begin{bmatrix}1&3\\1&1\end{bmatrix}$', feedback: '$(1-\lambda)^2=3$ has the real solutions $1\pm\sqrt3$.'}
-  - {id: c, text: '$\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$'}
-  - {id: d, text: '$\begin{bmatrix}5&-1&2\\-1&0&7\\2&7&-4\end{bmatrix}$', feedback: 'It is real and symmetric, so all eigenvalues are real.'}
+  - {id: a, text: '(a) $\begin{bmatrix}1&-3\\1&1\end{bmatrix}$'}
+  - {id: b, text: '(b) $\begin{bmatrix}1&3\\1&1\end{bmatrix}$', feedback: '$(1-\lambda)^2=3$ has the real solutions $1\pm\sqrt3$.'}
+  - {id: c, text: '(c) $\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$'}
+  - {id: d, text: '(d) $\begin{bmatrix}5&-1&2\\-1&0&7\\2&7&-4\end{bmatrix}$', feedback: 'It is real and symmetric, so all eigenvalues are real.'}
 answer: [a, c]
 scoring: partial
 hint: 'One of them needs no calculation.'

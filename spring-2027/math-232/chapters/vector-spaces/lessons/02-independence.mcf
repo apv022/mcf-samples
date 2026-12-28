@@ -128,10 +128,10 @@ id: p1
 type: multiple_select
 prompt: 'Which sets are linearly **independent**? Decide without row reducing.'
 options:
-  - {id: a, text: '$\{(1,2,3),(2,4,7)\}$'}
-  - {id: b, text: '$\{(1,0,2),(0,0,0),(3,1,1)\}$', feedback: 'It contains the zero vector.'}
-  - {id: c, text: '$\{(1,2),(3,4),(5,6)\}$', feedback: 'Three vectors in $\mathbb R^2$ are always dependent.'}
-  - {id: d, text: '$\{(1,5,2),(0,2,9),(0,0,3)\}$'}
+  - {id: a, text: '(a) $\{(1,2,3),(2,4,7)\}$'}
+  - {id: b, text: '(b) $\{(1,0,2),(0,0,0),(3,1,1)\}$', feedback: 'It contains the zero vector.'}
+  - {id: c, text: '(c) $\{(1,2),(3,4),(5,6)\}$', feedback: 'Three vectors in $\mathbb R^2$ are always dependent.'}
+  - {id: d, text: '(d) $\{(1,5,2),(0,2,9),(0,0,3)\}$'}
 answer: [a, d]
 scoring: partial
 hint: "Use the quick cases."

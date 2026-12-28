@@ -218,17 +218,17 @@ type: ordering
 prompt: 'Put the steps for solving a multi-loop circuit in a workable order.'
 items:
   - id: s1
-    text: 'Interpret any negative current as flowing opposite to its arrow.'
+    text: 'Read the signs of the results: a negative current flows opposite to its arrow.'
   - id: s2
     text: 'Write the junction rule for all junctions but one.'
   - id: s3
-    text: 'Write enough independent loop equations to match the number of unknowns.'
+    text: 'Make up the remaining number of equations with independent loops.'
   - id: s4
     text: 'Solve the linear system.'
   - id: s5
     text: 'Draw and name a current arrow in every branch.'
   - id: s6
-    text: 'Check with the power balance.'
+    text: 'With sizes and directions settled, check with the power balance.'
 answer: [s5, s2, s3, s4, s1, s6]
 scoring: partial
 hint: 'You can''t write any equation before the currents have names.'

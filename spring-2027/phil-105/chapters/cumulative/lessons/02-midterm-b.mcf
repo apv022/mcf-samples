@@ -35,7 +35,7 @@ options:
 answer: b
 hint: 'Which one gives reasons, on the speaker''s own account, for believing a claim?'
 explanation: |-
-  The first draws a conclusion about the kiln from the state of the glaze. The reported argument belongs to the potter, and the speaker doesn't take it up. The conditional says only what would happen.
+  The passage about the powdery glaze draws a conclusion about the kiln from the state of the glaze. The reported argument belongs to the potter, and the speaker doesn't take it up. The conditional says only what would happen.
 ```
 
 ```mcf-question
@@ -82,7 +82,7 @@ options:
 answer: a
 hint: 'Needed, faithful, and no stronger than necessary.'
 explanation: |-
-  The first version keeps the critic's reason (mess) and turns it into a comparison that could support the conclusion. It can still be challenged: how big is the mess, and what's the garden worth? That would be a useful discussion.
+  The comparison between the mess and what the garden is worth keeps the critic's reason (mess) in a form that could support the conclusion. It can still be challenged: how big is the mess, and what's the garden worth? That would be a useful discussion.
 ```
 
 ```mcf-question
@@ -106,27 +106,27 @@ options:
 answer: d
 hint: 'Both premises must be true in the story, and the conclusion false.'
 explanation: |-
-  A counterexample is a possible case with true premises and a false conclusion. The first story is one, so the argument is invalid. It treats being able to read music as sufficient for being a soloist, when the premise makes it necessary.
+  A counterexample is a possible case with true premises and a false conclusion. Dee, who reads music and never sang in the choir, is one, so the argument is invalid. It treats being able to read music as sufficient for being a soloist, when the premise makes it necessary.
 ```
 
 ```mcf-question
 id: q5
 type: ordering
-prompt: 'Rank these premises by how strongly each supports "The next train will be late", strongest first.'
+prompt: 'Rank these premises by how strongly each supports "Tonight''s council meeting will run past ten", strongest first.'
 items:
   - id: a
-    text: 'Three of the last five trains at this hour were late.'
+    text: 'Three of the last five council meetings ran past ten.'
   - id: b
-    text: 'Eighteen of the last twenty trains at this hour were late.'
+    text: 'Eighteen of the last twenty council meetings ran past ten.'
   - id: c
-    text: 'A friend once had a late train on this line.'
+    text: 'A friend once went to a council meeting that ran past ten.'
   - id: d
-    text: 'The driver has just announced that the next train is standing at the previous station with an engine fault.'
+    text: 'It is now a quarter to ten, and the clerk has just announced that six speakers with ten minutes each are still to come.'
 answer: [d, b, a, c]
 scoring: partial
-hint: 'Direct information about this train beats the record. After that, look at the rate and the number of cases.'
+hint: 'Direct information about this meeting beats the record. After that, look at the rate and the number of cases.'
 explanation: |-
-  The announcement concerns this very train and comes from someone in a position to know. Then 90% of 20 cases is a higher rate, from a larger sample, than 60% of 5. One late train at some time tells us next to nothing.
+  The announcement concerns this very meeting and comes from someone in a position to know: an hour of speeches is left, and fifteen minutes. Then 90% of 20 cases is a higher rate, from a larger sample, than 60% of 5. One late meeting at some time tells us next to nothing.
 ```
 
 ```mcf-question
@@ -139,7 +139,7 @@ options:
     feedback: 'It says more than the sentence does.'
   - id: b
     text: 'If you don''t get the badge, you haven''t passed the safety course.'
-    feedback: 'The contrapositive of the previous one, so wrong for the same reason.'
+    feedback: 'The contrapositive of "If you pass the course, you get the badge", which the sentence doesn''t say.'
   - id: c
     text: 'If you pass the safety course, you get the badge.'
     feedback: 'That makes the course sufficient.'
@@ -181,7 +181,7 @@ type: multiple_choice
 prompt: 'Which claim is the correct denial of "The bus is late and it''s raining"?'
 options:
   - id: a
-    text: 'The bus is late and it isn''t raining after all this evening.'
+    text: 'The bus is late and it isn''t raining.'
     feedback: 'Only one of the three ways in which the original can be false.'
   - id: b
     text: 'The bus isn''t late and it isn''t raining.'
@@ -229,7 +229,7 @@ answer: [b, c, d]
 scoring: partial
 hint: 'In which row or rows is $P\to\neg Q$ false?'
 explanation: |-
-  It's false only when $P$ and $Q$ are both true: "not both". The first is its contrapositive, and the next two say "not both" directly and by De Morgan. $\neg P\to Q$ is false when both are *false*. $\neg P\land\neg Q$ is true in only one row.
+  It's false only when $P$ and $Q$ are both true: "not both". $Q\to\neg P$ is its contrapositive, $\neg(P\land Q)$ says "not both" directly, and $\neg P\lor\neg Q$ says it by De Morgan. $\neg P\to Q$ is false when both are *false*. $\neg P\land\neg Q$ is true in only one row.
 ```
 
 ```mcf-question

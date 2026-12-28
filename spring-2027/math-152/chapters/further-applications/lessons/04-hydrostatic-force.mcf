@@ -108,7 +108,7 @@ prompt: 'A plate is an isosceles triangle, point **up**, with base 6 m and heigh
 options:
   - {id: a, text: '$\displaystyle\int_1^49800\,h\cdot2(h-1)\,dh$', feedback: 'Correct.'}
   - {id: b, text: '$\displaystyle\int_0^39800\,h\cdot2h\,dh$', feedback: 'This measures depth from the top of the plate instead of from the surface.'}
-  - {id: c, text: '$\displaystyle\int_1^49800\,h\cdot2(4-h)\,dh$', feedback: 'This plate has its wide side at the top. Test the width at $h=1$.'}
+  - {id: c, text: '$\displaystyle\int_1^49800\,h\cdot2(4-h)\,dh$', feedback: 'This width describes a plate with its wide side at the top. Test it at $h=1$, where the width must be 0.'}
   - {id: d, text: '$\displaystyle\int_1^49800\,h\cdot6\,dh$', feedback: 'The width is 6 only at the bottom.'}
 answer: a
 hint: 'The width must be 0 at $h=1$ and 6 at $h=4$.'

@@ -35,7 +35,7 @@ options:
 answer: c
 hint: 'In which reply is a claim in doubt being supported?'
 explanation: |-
-  Nobody at the roadblock doubts that the bridge is closed, so reasons for *that* would be explanations. When it will reopen isn't known, and the first speaker supports a prediction about it.
+  Nobody at the roadblock doubts that the bridge is closed, so reasons for *that* would be explanations. When it will reopen isn't known, and the reply about the inspectors supports a prediction about it.
 ```
 
 ```mcf-question
@@ -81,7 +81,7 @@ answer: [b, d]
 scoring: partial
 hint: 'Keep the form and the facts apart.'
 explanation: |-
-  Soundness needs validity and true premises, so the argument is unsound. A false premise takes away the support and leaves the truth of the conclusion open. The fourth option describes an *invalid* argument. Whether a corrected version is valid depends on what the correction is.
+  Soundness needs validity and true premises, so the argument is unsound. A false premise takes away the support and leaves the truth of the conclusion open. "A possible case with true premises and a false conclusion" describes an *invalid* argument. Whether a corrected version is valid depends on what the correction is.
 ```
 
 ```mcf-question

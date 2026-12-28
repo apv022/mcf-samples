@@ -65,7 +65,7 @@ $$
 
 ![A ray in air meets a glass surface. Inside the glass it makes a smaller angle with the normal than it did in air.](asset:refraction-snell)
 
-**Why it is true.** Think of a wide beam as a row of wavefronts hitting the surface at an angle. The edge that enters first slows first, so the front pivots, like a cart whose right wheels hit sand. In time $t$ one end of a front travels $v_1t$ in medium 1 while the other travels $v_2t$ in medium 2. Both ends sweep the same length $D$ of surface, so $\sin\theta_1=v_1t/D$ and $\sin\theta_2=v_2t/D$. Dividing gives $\sin\theta_1/\sin\theta_2=v_1/v_2=n_2/n_1$.
+**Why it is true.** Think of a wide beam as a row of wavefronts hitting the surface at an angle. The edge that enters first slows first, so the front pivots, like a cart whose right wheels hit sand. In time $t$ one end of a front travels $v_1t$ in medium 1 while the other travels $v_2t$ in medium 2. Both ends sweep the same length $D$ of surface, and $D$ is the hypotenuse of two right triangles, one on each side of the boundary. The angle between a wavefront and the surface equals the angle between the ray and the normal, so $\sin\theta_1=v_1t/D$ and $\sin\theta_2=v_2t/D$. Dividing gives $\sin\theta_1/\sin\theta_2=v_1/v_2=n_2/n_1$.
 
 Read the law in words: *the larger index has the smaller angle.* Going into a slower medium, light bends toward the normal. Going out, it bends away. The frequency stays the same (as many crests leave the surface each second as arrive), so the wavelength inside a material shrinks: $\lambda_n=\lambda_0/n$.
 

@@ -211,7 +211,7 @@ Include:
 6. **Discussion** answering three questions:
    - Is the exponential model supported? Refer to the residuals.
    - Does $C$ agree with the label, given its tolerance? Why isn't "4% below nominal" evidence of a bad measurement?
-   - Suppose $R$ had been measured *without* the $10\ \mathrm{M\Omega}$ meter attached. By how much, and in which direction, would your $C$ change?
+   - Suppose the $98.6\ \mathrm{k\Omega}$ had been measured *without* the $10\ \mathrm{M\Omega}$ meter attached. By how much, and in which direction, would you have to correct your $C$?
 7. **Conclusion** with one sentence giving $C\pm\delta C$.
 
 Mark your report with the rubric before looking at the reference values.

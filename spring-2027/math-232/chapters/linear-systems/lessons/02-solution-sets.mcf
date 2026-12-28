@@ -266,10 +266,10 @@ id: c2
 type: multiple_select
 prompt: '$A$ is a $3\times5$ matrix with a pivot in every row. Which statements must be true?'
 options:
-  - {id: a, text: '$A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^3$.'}
-  - {id: b, text: '$A\mathbf x=\mathbf0$ has exactly 2 free variables.'}
-  - {id: c, text: '$A\mathbf x=\mathbf b$ has a unique solution for every $\mathbf b$.', feedback: 'With 3 pivots and 5 variables there are always free variables.'}
-  - {id: d, text: 'The columns of $A$ span $\mathbb R^5$.', feedback: 'The columns have 3 entries, so they live in $\mathbb R^3$.'}
+  - {id: a, text: '(a) $A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$ in $\mathbb R^3$.'}
+  - {id: b, text: '(b) $A\mathbf x=\mathbf0$ has exactly 2 free variables.'}
+  - {id: c, text: '(c) $A\mathbf x=\mathbf b$ has a unique solution for every $\mathbf b$.', feedback: 'With 3 pivots and 5 variables there are always free variables.'}
+  - {id: d, text: '(d) The columns of $A$ span $\mathbb R^5$.', feedback: 'The columns have 3 entries, so they live in $\mathbb R^3$.'}
 answer: [a, b]
 scoring: partial
 hint: "Three pivots, five columns."

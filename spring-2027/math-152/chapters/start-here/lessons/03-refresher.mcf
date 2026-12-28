@@ -169,11 +169,11 @@ id: r6
 type: multiple_select
 prompt: 'Which of these identities are true for all $x>0$?'
 options:
-  - {id: a, text: '$\ln(5x)=\ln5+\ln x$'}
-  - {id: b, text: '$\sqrt{x^2+9}=x+3$'}
-  - {id: c, text: '$e^{2\ln x}=x^2$'}
-  - {id: d, text: '$\dfrac{1}{x+2}=\dfrac1x+\dfrac12$'}
-  - {id: e, text: '$\cos^2x=\dfrac{1+\cos2x}{2}$'}
+  - {id: a, text: '(a) $\ln(5x)=\ln5+\ln x$'}
+  - {id: b, text: '(b) $\sqrt{x^2+9}=x+3$'}
+  - {id: c, text: '(c) $e^{2\ln x}=x^2$'}
+  - {id: d, text: '(d) $\dfrac{1}{x+2}=\dfrac1x+\dfrac12$'}
+  - {id: e, text: '(e) $\cos^2x=\dfrac{1+\cos2x}{2}$'}
 answer: [a, c, e]
 scoring: partial
 hint: 'Test each one at $x=1$ or $x=4$.'

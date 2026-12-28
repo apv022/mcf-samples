@@ -132,10 +132,10 @@ id: p5
 type: multiple_choice
 prompt: 'Which function is a probability density on the interval given (and 0 elsewhere)?'
 options:
-  - {id: a, text: '$f(x)=\cos x$ on $[0,\pi]$', feedback: 'It is negative on half of the interval.'}
-  - {id: b, text: '$f(x)=\frac1x$ on $[1,\infty)$', feedback: 'Its area is infinite.'}
-  - {id: c, text: '$f(x)=5$ on $[0,0.2]$', feedback: 'Correct.'}
-  - {id: d, text: '$f(x)=x$ on $[0,1]$', feedback: 'Its area is $\frac12$, not 1.'}
+  - {id: a, text: '(a) $f(x)=\cos x$ on $[0,\pi]$', feedback: 'It is negative on half of the interval.'}
+  - {id: b, text: '(b) $f(x)=\frac1x$ on $[1,\infty)$', feedback: 'Its area is infinite.'}
+  - {id: c, text: '(c) $f(x)=5$ on $[0,0.2]$', feedback: 'Correct.'}
+  - {id: d, text: '(d) $f(x)=x$ on $[0,1]$', feedback: 'Its area is $\frac12$, not 1.'}
 answer: c
 hint: 'A density may be larger than 1. What must equal 1?'
 explanation: 'Option (c) is non-negative with area $5(0.2)=1$. The height 5 is no problem, because a density is not a probability.'

@@ -280,7 +280,7 @@ explanation: |-
 ```mcf-question
 id: r13
 type: ordering
-prompt: 'A friend says that a wristband improves balance. Put these steps of a home-made test into order.'
+prompt: 'A friend says that a wristband improves balance. Put these steps of a home-made test into order, starting with what has to be settled before anything else is done.'
 items:
   - id: a
     text: 'Get a real band and a similar-looking plain one, and have a third person label them 1 and 2 in secret.'

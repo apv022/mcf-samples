@@ -269,10 +269,10 @@ id: c3
 type: multiple_select
 prompt: '$A$ is a $4\times4$ matrix and $A\mathbf x=\mathbf0$ has a nontrivial solution. Which must be true?'
 options:
-  - {id: a, text: '$A$ is singular.'}
-  - {id: b, text: '$A$ has at most 3 pivots.'}
-  - {id: c, text: 'There is a $\mathbf b$ for which $A\mathbf x=\mathbf b$ has no solution.'}
-  - {id: d, text: 'One row of $A$ is a multiple of another row.', feedback: 'Not necessarily: a row may be a combination of several rows. In $3\times3$, take rows $(1,0,0),(0,1,0),(1,1,0)$.'}
+  - {id: a, text: '(a) $A$ is singular.'}
+  - {id: b, text: '(b) $A$ has at most 3 pivots.'}
+  - {id: c, text: '(c) There is a $\mathbf b$ for which $A\mathbf x=\mathbf b$ has no solution.'}
+  - {id: d, text: '(d) One row of $A$ is a multiple of another row.', feedback: 'Not necessarily: a row may be a combination of several rows. In $3\times3$, take rows $(1,0,0),(0,1,0),(1,1,0)$.'}
 answer: [a, b, c]
 scoring: partial
 hint: "Negate each statement in the invertible matrix theorem."

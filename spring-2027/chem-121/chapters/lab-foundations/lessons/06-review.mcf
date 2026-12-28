@@ -231,7 +231,7 @@ scoring: partial
 hint: |-
   For each, ask whether the recorded volume of base is larger than it should be.
 explanation: |-
-  $c(\text{acid})$ is proportional to the recorded volume of base times its labelled concentration. The first three increase the recorded volume. Water in the flask changes nothing, and water in the pipet removes acid.
+  $c(\text{acid})$ is proportional to the recorded volume of base times its labelled concentration. The diluted NaOH, the hanging drop and the overshoot increase the recorded volume. Water in the flask changes nothing, and water in the pipet removes acid.
 ```
 
 ```mcf-question

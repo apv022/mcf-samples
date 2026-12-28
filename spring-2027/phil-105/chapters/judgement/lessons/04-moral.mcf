@@ -177,7 +177,7 @@ options:
 answer: d
 hint: 'You need an evaluative claim, and no stronger than necessary.'
 explanation: |-
-  The premise is a fact, and the conclusion says "wrong", so an evaluative link is needed. The first option supplies one that is modest and widely shared, with room for "a very good reason". It also leaves two factual gaps to fill: that such cages do cause serious suffering, and that there's no such reason.
+  The premise is a fact, and the conclusion says "wrong", so an evaluative link is needed. "Wrong to cause serious suffering... without a very good reason" is one that is modest and widely shared, with room for exceptions. It also leaves two factual gaps to fill: that such cages do cause serious suffering, and that there's no such reason.
 ```
 
 ```mcf-question
@@ -277,7 +277,7 @@ options:
 answer: c
 hint: 'Find the one that has a "should" among its *premises*.'
 explanation: |-
-  The first gives a factual premise and an evaluative one, so the step is out in the open. It may still be challenged, on the fact, on the principle, or on whether other benefits outweigh it. The others go straight from facts to "should".
+  The argument about those who can least afford it gives a factual premise and an evaluative one, so the step is out in the open. It may still be challenged, on the fact, on the principle, or on whether other benefits outweigh it. The others go straight from facts to "should".
 ```
 
 ```mcf-question

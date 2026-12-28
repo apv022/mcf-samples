@@ -189,11 +189,11 @@ id: q14
 type: multiple_select
 prompt: 'The series $\sum a_nx^n$ has radius of convergence 3. Which statements are certainly true?'
 options:
-  - {id: a, text: '$\sum a_n2^n$ converges absolutely.'}
-  - {id: b, text: '$\sum a_n(-3)^n$ converges.'}
-  - {id: c, text: '$\sum na_nx^{n-1}$ has radius of convergence 3.'}
-  - {id: d, text: '$\sum a_n4^n$ diverges.'}
-  - {id: e, text: '$\sum a_nx^{2n}$ has radius of convergence $\sqrt3$.'}
+  - {id: a, text: '(a) $\sum a_n2^n$ converges absolutely.'}
+  - {id: b, text: '(b) $\sum a_n(-3)^n$ converges.'}
+  - {id: c, text: '(c) $\sum na_nx^{n-1}$ has radius of convergence 3.'}
+  - {id: d, text: '(d) $\sum a_n4^n$ diverges.'}
+  - {id: e, text: '(e) $\sum a_nx^{2n}$ has radius of convergence $\sqrt3$.'}
 answer: [a, c, d, e]
 scoring: partial
 hint: 'What does the radius say about the endpoints?'

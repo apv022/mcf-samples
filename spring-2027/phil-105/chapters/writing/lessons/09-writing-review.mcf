@@ -56,7 +56,7 @@ answer: [a, c]
 scoring: partial
 hint: 'Which claims are the author''s own, and which are reported or merely suggested?'
 explanation: |-
-  "A handful have" is the author's own concession, and the next sentence is a claim. The general claim is reported ("it's sometimes said") and then cut down. Closing zoos isn't mentioned. The last claim is about what decides which animals are kept, and doesn't say what visitors care about.
+  "A handful have" is the author's own concession, and the next sentence is a claim. The general claim is reported ("it's sometimes said") and then cut down. Closing zoos isn't mentioned. The text's last sentence is about what decides which animals are kept, and doesn't say what visitors care about.
 ```
 
 ```mcf-question

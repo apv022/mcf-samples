@@ -242,7 +242,7 @@ options:
 answer: [a, c, d]
 scoring: partial
 hint: 'Spherical, cylindrical or plane symmetry.'
-explanation: 'The first three have the three classic symmetries. A ring and a cube have some symmetry, but no surface on which $E$ is constant.'
+explanation: 'The sheet, the pipe and the ball have the three classic symmetries. A ring and a cube have some symmetry, but no surface on which $E$ is constant.'
 ```
 ```mcf-question
 id: p8

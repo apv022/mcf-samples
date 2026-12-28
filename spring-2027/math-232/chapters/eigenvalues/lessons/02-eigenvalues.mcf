@@ -194,10 +194,10 @@ id: p6
 type: multiple_select
 prompt: '$A\mathbf v=3\mathbf v$ with $\mathbf v\neq\mathbf0$, and $A$ is invertible. Which are true?'
 options:
-  - {id: a, text: '$\mathbf v$ is an eigenvector of $A^2+I$ with eigenvalue 10.'}
-  - {id: b, text: '$\mathbf v$ is an eigenvector of $A^{-1}$ with eigenvalue $\frac13$.'}
-  - {id: c, text: '$2\mathbf v$ is an eigenvector of $A$ with eigenvalue 6.', feedback: '$A(2\mathbf v)=6\mathbf v=3(2\mathbf v)$. The eigenvalue is still 3.'}
-  - {id: d, text: '$\mathbf v$ is an eigenvector of $A^{\mathsf T}$ with eigenvalue 3.', feedback: '3 is an eigenvalue of $A^{\mathsf T}$, but usually with a different eigenvector.'}
+  - {id: a, text: '(a) $\mathbf v$ is an eigenvector of $A^2+I$ with eigenvalue 10.'}
+  - {id: b, text: '(b) $\mathbf v$ is an eigenvector of $A^{-1}$ with eigenvalue $\frac13$.'}
+  - {id: c, text: '(c) $2\mathbf v$ is an eigenvector of $A$ with eigenvalue 6.', feedback: '$A(2\mathbf v)=6\mathbf v=3(2\mathbf v)$. The eigenvalue is still 3.'}
+  - {id: d, text: '(d) $\mathbf v$ is an eigenvector of $A^{\mathsf T}$ with eigenvalue 3.', feedback: '3 is an eigenvalue of $A^{\mathsf T}$, but usually with a different eigenvector.'}
 answer: [a, b]
 scoring: partial
 hint: "Apply each matrix to $\\mathbf v$."

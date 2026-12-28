@@ -83,7 +83,7 @@ options:
 answer: d
 hint: 'You need the absolute difference.'
 explanation: |-
-  $66\%-60\% = 6$ percentage points, so 60 in 1000. The second and third options describe the same change in relative terms, since $66/60 = 1.1$. But without the 60% you couldn't tell that it's 60 people and not 6 or 0.6.
+  $66\%-60\% = 6$ percentage points, so 60 in 1000. "10% more likely" and "1.1 times as often" describe the same change in relative terms, since $66/60 = 1.1$. But without the 60% you couldn't tell that it's 60 people and not 6 or 0.6.
 ```
 
 ```mcf-question
@@ -104,7 +104,7 @@ prompt: |-
   Which changes would make this argument **stronger**? "A dozen members of my hiking club say that the new trail is well marked. So it probably is." Choose all that apply.
 options:
   - id: a
-    text: 'The dozen include two people hiking for the first time.'
+    text: 'The dozen turn out to include both first-time and experienced hikers.'
   - id: b
     text: 'The conclusion is changed to "It is perfectly marked for every visitor."'
   - id: c

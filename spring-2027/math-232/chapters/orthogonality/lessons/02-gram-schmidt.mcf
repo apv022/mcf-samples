@@ -179,10 +179,10 @@ id: p4
 type: multiple_select
 prompt: 'Which matrices are orthogonal?'
 options:
-  - {id: a, text: '$\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}$'}
-  - {id: b, text: '$\begin{bmatrix}1&1\\1&-1\end{bmatrix}$', feedback: 'The columns are orthogonal but have length $\sqrt2$.'}
-  - {id: c, text: '$\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$'}
-  - {id: d, text: '$\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$', feedback: 'The columns are orthonormal, but the matrix isn''t square.'}
+  - {id: a, text: '(a) $\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}$'}
+  - {id: b, text: '(b) $\begin{bmatrix}1&1\\1&-1\end{bmatrix}$', feedback: 'The columns are orthogonal but have length $\sqrt2$.'}
+  - {id: c, text: '(c) $\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$'}
+  - {id: d, text: '(d) $\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$', feedback: 'The columns are orthonormal, but the matrix isn''t square.'}
 answer: [a, c]
 scoring: partial
 hint: "Square, unit columns, perpendicular columns."

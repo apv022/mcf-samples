@@ -148,7 +148,7 @@ options:
     feedback: 'You used $d_{o2}=+10.0$ cm. Image 1 is beyond lens B, so $d_{o2}=-10.0$ cm.'
   - id: b
     text: 'Light focusing 5.0 cm behind B'
-    feedback: 'You used $d_{o2}=+10$ cm with the wrong sign for $f$.'
+    feedback: 'You used $f=+10.0$ cm for lens B. It is a diverging lens.'
   - id: c
     text: 'Light focusing 10 cm behind B'
     feedback: 'That is where A alone would focus it. B weakens the convergence.'

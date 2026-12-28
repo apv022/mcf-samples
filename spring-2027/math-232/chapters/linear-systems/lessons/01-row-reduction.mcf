@@ -169,10 +169,10 @@ id: p1
 type: multiple_choice
 prompt: 'Which matrix is in **reduced** row echelon form?'
 options:
-  - {id: a, text: '$\begin{bmatrix}1&3&0\\0&1&2\\0&0&0\end{bmatrix}$', feedback: 'The leading 1 in row 2 has a 3 above it. This is REF but not RREF.'}
-  - {id: b, text: '$\begin{bmatrix}1&0&2\\0&0&0\\0&1&1\end{bmatrix}$', feedback: 'The zero row must be at the bottom.'}
-  - {id: c, text: '$\begin{bmatrix}1&4&0\\0&0&1\\0&0&0\end{bmatrix}$', feedback: 'Right. The 4 is in a column without a pivot, which is allowed.'}
-  - {id: d, text: '$\begin{bmatrix}1&0&0\\0&2&0\\0&0&1\end{bmatrix}$', feedback: 'The leading entry in row 2 is 2, not 1.'}
+  - {id: a, text: '(a) $\begin{bmatrix}1&3&0\\0&1&2\\0&0&0\end{bmatrix}$', feedback: 'The leading 1 in row 2 has a 3 above it. This is REF but not RREF.'}
+  - {id: b, text: '(b) $\begin{bmatrix}1&0&2\\0&0&0\\0&1&1\end{bmatrix}$', feedback: 'The zero row must be at the bottom.'}
+  - {id: c, text: '(c) $\begin{bmatrix}1&4&0\\0&0&1\\0&0&0\end{bmatrix}$', feedback: 'Right. The 4 is in a column without a pivot, which is allowed.'}
+  - {id: d, text: '(d) $\begin{bmatrix}1&0&0\\0&2&0\\0&0&1\end{bmatrix}$', feedback: 'The leading entry in row 2 is 2, not 1.'}
 answer: c
 hint: "Check each leading entry: is it 1, and is it alone in its column?"
 explanation: 'In (c) the leading ones are in columns 1 and 3 and each is alone in its column. Column 2 has no pivot, so its 4 breaks no rule. (a) fails the "alone" test, (b) the zero-row rule and (d) the "leading 1" rule.'

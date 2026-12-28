@@ -81,7 +81,7 @@ Compare $u_E=\frac12\varepsilon_0E^2$. Both will be needed for light waves.
 
 ![Left: a battery, switch, resistor and inductor in series. Right: the current rises toward emf over R, reaching 63 percent after a time L/R.](asset:rl-circuit)
 
-Close the switch at $t=0$. The loop rule: $\varepsilon-IR-L\dfrac{dI}{dt}=0$. It has the same form as the charging capacitor's equation, and the same kind of solution:
+Close the switch at $t=0$. The loop rule: $\varepsilon-IR-L\dfrac{dI}{dt}=0$. Write it as $\dfrac{dI}{dt}=\dfrac{\varepsilon/R-I}{L/R}$. That is the charging capacitor's equation with $I$ in place of $Q$, the final value $\varepsilon/R$ in place of $C\varepsilon$, and $L/R$ in place of $RC$. So the solution is the same too:
 
 $$
 I=\frac\varepsilon R\left(1-e^{-t/\tau}\right),\qquad\tau=\frac LR .

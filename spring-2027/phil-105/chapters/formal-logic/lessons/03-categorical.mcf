@@ -233,7 +233,7 @@ answer: [b, c, e]
 scoring: partial
 hint: 'Draw the premise only. Is the conclusion already on the page?'
 explanation: |-
-  E and I claims convert, so the first two hold. Contraposing an A claim holds. The A claim doesn't convert: a cook may be an employee. The O claim doesn't convert: all computers may be machines. The last one goes from "all" to "there are some", which fails if nobody used email.
+  E and I claims convert, so the inferences about reptiles and about poets hold. Contraposing an A claim holds (squares). The A claim doesn't convert: a cook may be an employee. The O claim doesn't convert: all computers may be machines. The one about email goes from "all" to "there are some", which fails if nobody used email.
 ```
 
 ```mcf-question

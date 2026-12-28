@@ -146,12 +146,12 @@ id: p3
 type: multiple_select
 prompt: 'Which sequences converge?'
 options:
-  - {id: a, text: '$\dfrac{(-1)^n}{\sqrt n}$'}
-  - {id: b, text: '$\dfrac{(-1)^n(n+1)}{n}$'}
-  - {id: c, text: '$1.01^n$'}
-  - {id: d, text: '$\dfrac{5^n}{n!}$'}
-  - {id: e, text: '$\cos(n\pi)$'}
-  - {id: f, text: '$n\sin\dfrac1n$'}
+  - {id: a, text: '(a) $\dfrac{(-1)^n}{\sqrt n}$'}
+  - {id: b, text: '(b) $\dfrac{(-1)^n(n+1)}{n}$'}
+  - {id: c, text: '(c) $1.01^n$'}
+  - {id: d, text: '(d) $\dfrac{5^n}{n!}$'}
+  - {id: e, text: '(e) $\cos(n\pi)$'}
+  - {id: f, text: '(f) $n\sin\dfrac1n$'}
 answer: [a, d, f]
 scoring: partial
 hint: 'Look at the absolute value first. For (f), put $x=\frac1n$.'

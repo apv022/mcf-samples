@@ -248,10 +248,10 @@ id: c3
 type: multiple_choice
 prompt: 'Which is a stochastic matrix in the column convention, but **not** regular?'
 options:
-  - {id: a, text: '$\begin{bmatrix}0.5&0.5\\0.2&0.8\end{bmatrix}$', feedback: 'The columns add to 0.7 and 1.3, so it isn''t column-stochastic.'}
-  - {id: b, text: '$\begin{bmatrix}0&0.5\\1&0.5\end{bmatrix}$', feedback: 'Its square has all entries positive, so it is regular.'}
-  - {id: c, text: '$\begin{bmatrix}1&0.3\\0&0.7\end{bmatrix}$', feedback: 'Right.'}
-  - {id: d, text: '$\begin{bmatrix}0.9&0.1\\0.1&0.9\end{bmatrix}$', feedback: 'All entries are positive, so it is regular.'}
+  - {id: a, text: '(a) $\begin{bmatrix}0.5&0.5\\0.2&0.8\end{bmatrix}$', feedback: 'The columns add to 0.7 and 1.3, so it isn''t column-stochastic.'}
+  - {id: b, text: '(b) $\begin{bmatrix}0&0.5\\1&0.5\end{bmatrix}$', feedback: 'Its square has all entries positive, so it is regular.'}
+  - {id: c, text: '(c) $\begin{bmatrix}1&0.3\\0&0.7\end{bmatrix}$', feedback: 'Right.'}
+  - {id: d, text: '(d) $\begin{bmatrix}0.9&0.1\\0.1&0.9\end{bmatrix}$', feedback: 'All entries are positive, so it is regular.'}
 answer: c
 hint: "Look for an entry that stays 0 in every power."
 explanation: 'In (c) state 1 is never left, so the $(2,1)$ entry is 0 in every power. It still converges, with everything ending in state 1, but the theorem doesn''t cover it.'

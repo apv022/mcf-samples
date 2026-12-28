@@ -134,7 +134,7 @@ prompt: 'Compute the midpoint sum $M_3$ for $f(x)=x^2-2x$ on $[1,7]$.'
 answer: 64
 tolerance: {absolute: 0.05}
 hint: 'The width is 2, so the midpoints are 2, 4 and 6.'
-explanation: '$f(2)=0$, $f(4)=8$ and $f(6)=24$, so $M_3=2(0+8+24)=64$. The exact value of the area is 66, so the midpoint sum is close even with three rectangles.'
+explanation: '$f(2)=0$, $f(4)=8$ and $f(6)=24$, so $M_3=2(0+8+24)=64$. (On $[1,2]$ the curve is below the axis, so what these sums approach is a *signed* area, the subject of the next lesson. Its exact value is 66, so three midpoint rectangles are already close.)'
 ```
 
 ```mcf-question
@@ -170,10 +170,10 @@ id: p5
 type: multiple_choice
 prompt: 'Which expression is the right-endpoint sum $R_n$ for $f(x)=\sqrt{x}$ on $[2,5]$?'
 options:
-  - {id: a, text: '$\displaystyle\sum_{i=1}^n\sqrt{\frac{3i}{n}}\cdot\frac3n$', feedback: 'This grid starts at 0. The interval starts at 2.'}
-  - {id: b, text: '$\displaystyle\sum_{i=1}^n\sqrt{2+\frac{5i}{n}}\cdot\frac5n$', feedback: 'The width of the interval is $5-2=3$, not 5.'}
-  - {id: c, text: '$\displaystyle\sum_{i=1}^n\sqrt{2+\frac{3i}{n}}$', feedback: 'The rectangles have heights here but no width. Multiply by $\Delta x$.'}
-  - {id: d, text: '$\displaystyle\sum_{i=1}^n\sqrt{2+\frac{3i}{n}}\cdot\frac3n$', feedback: 'Correct.'}
+  - {id: a, text: '(a) $\displaystyle\sum_{i=1}^n\sqrt{\frac{3i}{n}}\cdot\frac3n$', feedback: 'This grid starts at 0. The interval starts at 2.'}
+  - {id: b, text: '(b) $\displaystyle\sum_{i=1}^n\sqrt{2+\frac{5i}{n}}\cdot\frac5n$', feedback: 'The width of the interval is $5-2=3$, not 5.'}
+  - {id: c, text: '(c) $\displaystyle\sum_{i=1}^n\sqrt{2+\frac{3i}{n}}$', feedback: 'The rectangles have heights here but no width. Multiply by $\Delta x$.'}
+  - {id: d, text: '(d) $\displaystyle\sum_{i=1}^n\sqrt{2+\frac{3i}{n}}\cdot\frac3n$', feedback: 'Correct.'}
 answer: d
 hint: 'Write $\Delta x$ first, then $x_i=a+i\Delta x$.'
 explanation: '$\Delta x=\frac{5-2}{n}=\frac3n$ and $x_i=2+\frac{3i}n$. Each rectangle contributes $\sqrt{x_i}\,\Delta x$, which gives option (d).'

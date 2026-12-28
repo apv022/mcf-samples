@@ -199,10 +199,10 @@ id: p5
 type: multiple_select
 prompt: 'Which identities hold for **all** $n\times n$ matrices $A,B$?'
 options:
-  - {id: a, text: '$(A+B)^{\mathsf T}=A^{\mathsf T}+B^{\mathsf T}$'}
-  - {id: b, text: '$(A-B)(A+B)=A^2-B^2$', feedback: 'It equals $A^2+AB-BA-B^2$.'}
-  - {id: c, text: '$(ABA)^{\mathsf T}=A^{\mathsf T}B^{\mathsf T}A^{\mathsf T}$'}
-  - {id: d, text: '$(AB)^2=A^2B^2$', feedback: '$(AB)^2=ABAB$, and the middle $BA$ can''t be swapped.'}
+  - {id: a, text: '(a) $(A+B)^{\mathsf T}=A^{\mathsf T}+B^{\mathsf T}$'}
+  - {id: b, text: '(b) $(A-B)(A+B)=A^2-B^2$', feedback: 'It equals $A^2+AB-BA-B^2$.'}
+  - {id: c, text: '(c) $(ABA)^{\mathsf T}=A^{\mathsf T}B^{\mathsf T}A^{\mathsf T}$'}
+  - {id: d, text: '(d) $(AB)^2=A^2B^2$', feedback: '$(AB)^2=ABAB$, and the middle $BA$ can''t be swapped.'}
 answer: [a, c]
 scoring: partial
 hint: "Expand while keeping the order of the factors."

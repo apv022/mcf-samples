@@ -171,7 +171,7 @@ mc(M2,'q12','Some of the volunteers have been') if syl('I SM, A MP / I SP') and 
 assert not syl('A SM, A PM / A SP') # q4: soloists and readers
 A_='final-a'
 num(A_,'q4',sum(not x for x in table('P\\leftrightarrow(Q\\land R)'))); opts(A_,'q5',lambda s:valid(*seq(s))); vv(A_,'q6','A PM, I SM / I SP','Invalid','line')
-num(A_,'q9',m(625)); num(A_,'q11',1/(F(5,100)-F(3,100))); num(A_,'q15',ppv('0.04','0.75','0.08')); num(A_,'q16',upd('0.1',6)); num(A_,'q18',F(400+300,900+300)); assert F(5-3,5)==F(40,100) and F(69-60,60)==F(15,100)
+num(A_,'q9',m(625)); num(A_,'q11',1/(F(6,100)-F(35,1000))); num(A_,'q15',ppv('0.04','0.75','0.08')); num(A_,'q16',upd('0.1',6)); num(A_,'q18',F(400+300,900+300)); assert round(float(F(25,60)),2)==0.42 and F(69-60,60)==F(15,100)
 h,j,b=joint(A_,'q13'); assert j==['Old lids']; mc(A_,'q13','Old lids')
 B_='final-b'
 mc(B_,'q4','Valid','modus tollens') if valid(['G\\to S','\\neg S'],'\\neg G') else bad.append('fb q4')

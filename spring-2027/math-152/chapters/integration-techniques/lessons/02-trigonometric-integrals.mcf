@@ -57,7 +57,7 @@ Notice that lowering the power of $\sin^2(2x)$ doubles the angle again, to $4x$.
 
 **Check.** Over one full period $[0,\pi]$ the value is $\frac\pi8$, so the average of $\sin^2x\cos^2x$ is $\frac18$. Its maximum is $\frac14$ (at $x=\frac\pi4$), and a squared sine averages half its maximum ✓.
 
-Two results used all the time, for any whole number of quarter periods:
+Two results used all the time (every further quarter period adds another $\frac\pi4$):
 $$\int_0^{\pi/2}\sin^2x\,dx=\int_0^{\pi/2}\cos^2x\,dx=\frac\pi4 .$$
 
 ## Tangent and secant

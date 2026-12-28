@@ -173,7 +173,7 @@ options:
 answer: c
 hint: 'Which one would worry a supporter?'
 explanation: |-
-  The first grants that cooking is useful, and asks whether *school* time for *every* student is the way to go. A supporter has to answer by comparing cooking with what it would replace. That's a productive debate.
+  The objection about time taken from other subjects grants that cooking is useful, and asks whether *school* time for *every* student is the way to go. A supporter has to answer by comparing cooking with what it would replace. That's a productive debate.
 ```
 
 ```mcf-question
@@ -243,7 +243,7 @@ answer: [b, d]
 scoring: partial
 hint: 'Which replies take the point seriously and do something with it?'
 explanation: |-
-  The first gives ground and adjusts the proposal. The second weighs the loss against one on the other side. The third repeats an earlier point. The fourth dismisses the people. The fifth demands proof of something that hardly anyone doubts, and puts the burden in the wrong place.
+  Keeping one meeting a month in person gives ground and adjusts the proposal. The reply about ice weighs the loss against one on the other side. "Cheaper, as I said before" repeats an earlier point. "Find other friends" dismisses the people. "Nobody has ever proved..." demands proof of something that hardly anyone doubts, and puts the burden in the wrong place.
 ```
 
 ```mcf-question
@@ -334,7 +334,7 @@ options:
 answer: b
 hint: 'Disarm means "true, but it doesn''t count".'
 explanation: |-
-  All four are honest kinds of reply, and which is best depends on the facts and on the principles that you can defend. The first says that the objection is beside the point. A critic might come back with "surely the public's loss counts for something", and then the writer would have to move on to outweighing.
+  All four are honest kinds of reply, and which is best depends on the facts and on the principles that you can defend. "How full a museum is has no bearing" says that the objection is beside the point. A critic might come back with "surely the public's loss counts for something", and then the writer would have to move on to outweighing.
 ```
 
 ```mcf-question
