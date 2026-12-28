@@ -21,8 +21,6 @@ id: creating-arrays-notes
 title: Building arrays
 :::
 
-# Creating vectors and matrices
-
 A temperature logger records one value every 10 seconds for a day. That is 8640 numbers. You will not create 8640 variables; you will create one, an **array**. In MATLAB nearly everything is an array: a single number is a 1×1 matrix, a sound is a long column, a grey image is a table of brightness values. The whole language is built around operating on whole arrays at once.
 
 ## Writing arrays by hand

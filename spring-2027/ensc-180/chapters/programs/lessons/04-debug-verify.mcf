@@ -21,8 +21,6 @@ id: debug-verify-notes
 title: Finding and preventing faults
 :::
 
-# Debugging, testing and verification
-
 The official description of this course asks for the *verification* of algorithms. That word has a precise meaning: showing that a program does what its specification says. A program that runs is not yet verified. The dangerous programs are those that run and print a plausible wrong number.
 
 ## Three kinds of fault

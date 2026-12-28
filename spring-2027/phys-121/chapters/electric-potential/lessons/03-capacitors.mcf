@@ -23,8 +23,6 @@ id: capacitors-notes
 title: 'Storing charge'
 :::
 
-# Capacitors and their combinations
-
 A camera flash needs more power for a thousandth of a second than its battery can ever deliver. So the battery slowly fills a **capacitor**, and the capacitor empties itself all at once. The same component smooths power supplies, tunes radios, stores the bits in your computer's memory, and senses your finger on a touch screen.
 
 ## Definition

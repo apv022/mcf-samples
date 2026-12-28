@@ -15,7 +15,7 @@ id: how-to-use-notes
 title: 'Scope, set-up and method'
 :::
 
-# Start here
+## Start here
 
 This is a complete, independent set of study material for a first course in MATLAB and engineering computation. You read a short explanation, predict what code will do, run it, and then answer questions that are marked for you. Most questions can be answered with a pencil. That is deliberate: a written test asks you to trace code without a computer, and a programmer who can't trace code can't debug it either.
 

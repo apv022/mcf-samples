@@ -23,8 +23,6 @@ id: electric-flux-notes
 title: 'Counting field lines properly'
 :::
 
-# Electric flux and Gauss's law
-
 In the last chapter it took an integral over rings to show that the field of a large sheet is $\sigma/2\varepsilon_0$. There is a much shorter way. It begins with a simple observation about field-line drawings: if you draw a closed bag around a charge, the number of lines leaving the bag doesn't depend on the bag's size or shape. This lesson makes that observation precise.
 
 ## Flux

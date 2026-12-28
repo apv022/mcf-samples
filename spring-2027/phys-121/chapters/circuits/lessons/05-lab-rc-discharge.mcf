@@ -45,8 +45,6 @@ id: lab-rc-discharge-notes
 title: 'Before you start'
 :::
 
-# Lab 2: measuring a capacitor by its discharge
-
 **Question.** The label on an electrolytic capacitor says 470 µF, with a tolerance of $\pm20\%$. What is its actual capacitance, and does its discharge really follow an exponential?
 
 ## Idea
@@ -197,7 +195,7 @@ submission:
   maximum_files: 3
 :::
 
-# Your task
+## Your task
 
 Write a report of about two pages using your own measurements or the synthetic data. State clearly which you used.
 

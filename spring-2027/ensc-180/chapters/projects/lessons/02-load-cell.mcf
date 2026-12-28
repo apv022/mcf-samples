@@ -81,8 +81,6 @@ id: project-load-cell-notes
 title: The task and its background
 :::
 
-# Project 1: calibrate a load cell
-
 A parcel station weighs packages with a **load cell**: a metal bar with strain gauges in a bridge circuit. Weight bends the bar a little, and the bridge gives a voltage of a few millivolts. The voltage must be converted into kilograms. Your customer requires: **"Errors of no more than 0.10 kg between 0 and 20 kg."** Does this sensor, with a suitable calibration, meet the requirement?
 
 ## The data

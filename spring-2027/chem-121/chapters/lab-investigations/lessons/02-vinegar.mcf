@@ -1,6 +1,6 @@
 ---
 id: investigation-vinegar
-title: "\"Investigation 1: acetic acid in vinegar by titration\""
+title: "Investigation 1: acetic acid in vinegar by titration"
 estimated_duration: PT120M
 learning_outcomes:
   - id: titration-analysis
@@ -49,7 +49,7 @@ id: investigation-vinegar-notes
 title: "Pre-lab and data"
 :::
 
-# Investigation 1: acetic acid in vinegar
+## Investigation 1: acetic acid in vinegar
 
 **The data in this lesson are synthetic.** They were made up for practice, with realistic scatter. Do the analysis here on paper. The experiment itself belongs in a supervised laboratory with your lab manual.
 

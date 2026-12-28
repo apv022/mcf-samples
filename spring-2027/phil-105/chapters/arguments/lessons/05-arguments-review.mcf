@@ -337,7 +337,7 @@ id: arguments-review-model
 title: 'Model answer and comments'
 :::
 
-# Model answer
+## Model answer
 
 > 1. The gym is packed at five in the evening.
 > 2. A second gym would take six years to build.
@@ -353,7 +353,7 @@ Map: `2 → 3, 3 + 4 → 5, 6 + 7 → 8, 1 + 5 + 8 → 9`.
 
 **Where to press.** I would press claim 6 first. It says only that people who *can* shift will, and gives no reason to think that there are many of them, or that they would like to be there at five in the morning. If few would come, 8 fails, and 9 loses its main support. The step from 2 to 3 is also weak, since some of those complaining may be staff or may stay for more than six years.
 
-# Why this is a good answer
+## Why this is a good answer
 
 - **The opening is handled correctly.** "Everyone complains... and they're right" gives one premise, that the gym is packed. The fact that people complain isn't needed.
 - **"Terrible" became "bad".** The strong word adds heat, not content. Keeping "terrible" would also be acceptable.

@@ -23,8 +23,6 @@ id: error-control-notes
 title: Adding bits to save bits
 :::
 
-# Error detection and correction
-
 A space probe can't simply send its picture again: the signal needs hours. Instead it sends extra bits, arranged cleverly, so that the receiver can *find and repair* errors by itself. The same idea protects memory chips, QR codes and mobile phones.
 
 ## Parity: detect one error

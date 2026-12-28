@@ -84,8 +84,6 @@ id: project-fan-vibration-notes
 title: The task and its background
 :::
 
-# Project 2: diagnose a fan from its vibration
-
 A ventilation fan with **five blades** hums louder than its neighbours. Somebody clipped an accelerometer to the housing and recorded two seconds. The maintenance team asks three questions: How fast does it turn? Is the hum mechanical or electrical? Is the rotor out of balance beyond the limit of **2.5 mm/s** (root mean square of the vibration velocity at the running speed; a limit made up for this project)?
 
 ## The data

@@ -17,7 +17,7 @@ id: notes
 title: "Row reduction, saved for reuse"
 :::
 
-# Solving the same system a thousand times
+## Solving the same system a thousand times
 
 A structural engineer has one stiffness matrix $A$ and a thousand load cases $\mathbf b_1,\dots,\mathbf b_{1000}$. Repeating the elimination on $A$ each time wastes nearly all the work, since the steps on $A$ never change. LU factorization stores those steps.
 

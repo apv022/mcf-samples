@@ -23,8 +23,6 @@ id: ode45-notes
 title: Letting MATLAB choose the step
 :::
 
-# Solving systems with ode45
-
 A ball thrown through air has four changing quantities: two coordinates and two velocities. Drag couples them, and no simple formula exists. MATLAB's `ode45` solves such systems and adjusts the time step by itself: small steps where things change fast, large ones where they don't.
 
 ## The interface

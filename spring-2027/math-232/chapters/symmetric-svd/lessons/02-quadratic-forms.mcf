@@ -17,7 +17,7 @@ id: notes
 title: "Straightening a tilted ellipse"
 :::
 
-# What shape is $5x_1^2+4x_1x_2+5x_2^2=21$?
+## What shape is $5x_1^2+4x_1x_2+5x_2^2=21$?
 
 Without the middle term this would be a circle. The cross term $4x_1x_2$ tilts and stretches it, and it isn't obvious in which direction or by how much. The spectral theorem answers both questions: the axes of the curve are the eigenvectors of a matrix, and the eigenvalues give their lengths.
 

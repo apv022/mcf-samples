@@ -18,7 +18,7 @@ id: diagnostic-notes
 title: How to use the diagnostic
 :::
 
-# Diagnostic
+## Diagnostic
 
 Do these without a computer algebra system; a basic calculator is fine. There is no MATLAB here yet. The point is to find gaps now, while they are cheap to fix. After each question the explanation says which part of the next lesson, *Prerequisite refresher*, to read if you missed it.
 

@@ -23,8 +23,6 @@ id: energy-and-dielectrics-notes
 title: 'Where the energy is'
 :::
 
-# Energy in capacitors and dielectrics
-
 A defibrillator delivers about 200 J to a patient's chest in a few milliseconds. That energy sat in a capacitor no larger than a drinks can. How much can a capacitor hold, and where in it is the energy?
 
 ## Stored energy

@@ -17,7 +17,7 @@ id: notes
 title: "The same vector, different numbers"
 :::
 
-# Directions in a slanted city
+## Directions in a slanted city
 
 In a town whose streets run at an odd angle, "two blocks along Main, one along Oak" is more useful than "3 km east and 3 km north". The place is the same but the numbers differ, because the directions do. Choosing a good set of directions is half of applied linear algebra. This lesson is about translating.
 

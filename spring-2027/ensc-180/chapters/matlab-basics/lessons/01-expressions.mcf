@@ -21,8 +21,6 @@ id: expressions-notes
 title: Evaluating expressions
 :::
 
-# Expressions, variables and precedence
-
 A robot arm's motor needs $\tau = \frac{mgL\cos\theta}{2}$ newton-metres to hold a uniform link still. You could use a calculator. The reason to use a program is that you will need this number for a thousand angles, for several arms, and again next month when the mass changes. The first step is to write one formula without a mistake.
 
 ## The command window and the workspace

@@ -17,7 +17,7 @@ id: notes
 title: "Straightening a basis"
 :::
 
-# Making a basis perpendicular
+## Making a basis perpendicular
 
 The projection formula needs an orthogonal basis, but the vectors you're given are rarely orthogonal. The fix uses only what you already know: from each new vector, **remove its projection onto the ones you already have**. What is left is perpendicular to all of them.
 

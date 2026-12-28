@@ -67,7 +67,7 @@ id: assignment-toolbox-notes
 title: What a good small function looks like
 :::
 
-# Before you start
+## Before you start
 
 This assignment practises the whole cycle: read a specification, write tests, write code, find faults, document. The functions are small on purpose. Marks go to correctness on *arrays and boundaries* and to tests that could really fail.
 

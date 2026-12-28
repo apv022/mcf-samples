@@ -23,8 +23,6 @@ id: spectra-notes
 title: Which frequencies are in it?
 :::
 
-# The frequency content of a signal
-
 A bearing in a machine is damaged, and the vibration signal looks like noise. But a fault repeats at every turn, so it has a *frequency*. The question changes from "how does the signal look over time" to "how much of each frequency does it contain". The answer is called the **spectrum**.
 
 ## The idea: compare with each sinusoid

@@ -22,7 +22,7 @@ id: lab-beer-notes
 title: "Measuring concentration with light"
 :::
 
-# Measuring concentration with light
+## Measuring concentration with light
 
 Tea looks darker when it is stronger and when the cup is deeper. A spectrophotometer turns that observation into a number. A solution of nickel(II) sulfate looks green because its ions absorb red and violet light and let green pass. The more ions in the beam, the less light arrives.
 

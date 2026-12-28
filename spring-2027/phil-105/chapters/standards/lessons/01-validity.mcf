@@ -23,7 +23,7 @@ id: validity-soundness-notes
 title: 'Guarantees'
 :::
 
-# Could the premises be true and the conclusion false?
+## Could the premises be true and the conclusion false?
 
 > All the batteries in this drawer are dead. This battery is from this drawer. So this battery is dead.
 

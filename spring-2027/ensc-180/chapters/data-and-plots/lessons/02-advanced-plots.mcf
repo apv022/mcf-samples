@@ -21,8 +21,6 @@ id: advanced-plots-notes
 title: Beyond the simple line
 :::
 
-# Logarithmic axes, surfaces and distributions
-
 Bacteria double every 20 minutes; a filter passes 10 Hz and blocks 10 kHz; an error falls from 0.1 to 0.0000001. On an ordinary axis such data hug the bottom of the plot and tell you nothing. A **logarithmic axis** gives each factor of 10 the same distance.
 
 ## Three commands

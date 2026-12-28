@@ -1,6 +1,6 @@
 ---
 id: investigation-nickel
-title: "\"Investigation 2: water in a nickel salt by spectrophotometry\""
+title: "Investigation 2: water in a nickel salt by spectrophotometry"
 estimated_duration: PT120M
 learning_outcomes:
   - id: calibration-analysis
@@ -41,7 +41,7 @@ id: investigation-nickel-notes
 title: "Pre-lab and data"
 :::
 
-# Investigation 2: how much water is in the crystals?
+## Investigation 2: how much water is in the crystals?
 
 **The data in this lesson are synthetic.** They are for analysis only.
 

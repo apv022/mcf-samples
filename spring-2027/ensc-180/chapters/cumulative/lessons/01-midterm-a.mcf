@@ -27,8 +27,6 @@ id: midterm-a-notes
 title: How to use this test
 :::
 
-# Midterm-style test A
-
 **Range:** *MATLAB as a calculator and a language*, *Arrays*, *Programs you can trust*, *Data and plots*. The range and the length are our choice; your instructor decides what a real test covers.
 
 Work on paper with a simple calculator and without MATLAB for 75 minutes. Tracing by hand is what these questions train. Then enter your answers. For every question you missed, run the code, change one thing in it and predict the new result before you run it again.

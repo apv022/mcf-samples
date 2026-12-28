@@ -17,7 +17,7 @@ id: notes
 title: "Matrices that move space"
 :::
 
-# Two arrows determine everything
+## Two arrows determine everything
 
 A game engine has to rotate a model with a million points. It doesn't compute a million separate rotations from scratch. It works out where *two* arrows go, $\mathbf e_1$ and $\mathbf e_2$ (three in 3D), writes them as the columns of a matrix, and multiplies. Why is that enough?
 

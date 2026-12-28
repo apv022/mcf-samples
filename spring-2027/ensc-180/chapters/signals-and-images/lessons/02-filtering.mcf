@@ -23,8 +23,6 @@ id: filtering-notes
 title: Cleaning a signal
 :::
 
-# Digital filters and convolution
-
 An accelerometer signal is buried in noise. If you average each sample with its neighbours, the random ups and downs partly cancel, while the slow signal survives. That simple idea, made precise, is the basis of digital filtering.
 
 ## The moving average

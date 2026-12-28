@@ -23,8 +23,6 @@ id: continuous-charge-notes
 title: 'From sums to integrals'
 :::
 
-# Electric fields of continuous charge
-
 A charged comb holds about $10^{10}$ extra electrons. Nobody adds $10^{10}$ vectors. Instead we smear the charge into a continuous density and let an integral do the adding. The physics is still only $E=kq/r^2$. The new skill is bookkeeping, and it is the same bookkeeping as in the refresher: cut, write one piece, add.
 
 ## Charge density

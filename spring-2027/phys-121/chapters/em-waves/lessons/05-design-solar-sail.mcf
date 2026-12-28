@@ -45,8 +45,6 @@ id: design-solar-sail-notes
 title: 'The problem and the model'
 :::
 
-# Design memo: sizing a solar sail
-
 Rockets push by throwing mass away, and when the fuel is gone, it's over. A sail pushes on sunlight and never runs out. The force is tiny. Is it any use? In this project you decide for one particular spacecraft.
 
 **Your task.** A small observatory with a mass of 25.0 kg (without sail) is to reach an acceleration of at least $1.00\times10^{-4}\ \mathrm{m/s^2}$ from sunlight at Earth's distance from the Sun, and still have it after three years. Choose a sail film and a side length, and defend your choice in a one-to-two-page memo.
@@ -219,7 +217,7 @@ submission:
   maximum_files: 2
 :::
 
-# Your task
+## Your task
 
 Write a memo of one to two pages to the project manager, who is an engineer but not a physicist.
 

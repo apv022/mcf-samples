@@ -21,8 +21,6 @@ id: floating-point-notes
 title: Why 0.1 + 0.2 is not 0.3
 :::
 
-# Floating-point numbers and rounding error
-
 In 1991 a missile-defence system failed to track a target. Its clock counted tenths of a second, and one tenth has no exact binary representation. The tiny error, multiplied by about 100 hours of counting, had become a third of a second. The program had no "bug" in the usual sense. The numbers themselves were the problem. An engineer who computes must know how large such errors are and when they grow.
 
 ## How a number is stored

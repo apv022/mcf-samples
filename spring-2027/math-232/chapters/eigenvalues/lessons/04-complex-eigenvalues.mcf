@@ -17,7 +17,7 @@ id: notes
 title: "Rotation hiding in a matrix"
 :::
 
-# A matrix with no fixed direction
+## A matrix with no fixed direction
 
 The characteristic polynomial of $A=\begin{bmatrix}1&-2\\1&3\end{bmatrix}$ is $\lambda^2-4\lambda+5$, whose discriminant is $16-20<0$. No real direction is merely stretched, so every arrow turns. The complex eigenvalues tell you *how much* it turns and *how much* it grows.
 

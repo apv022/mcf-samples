@@ -1,6 +1,6 @@
 ---
 id: electronic-structure-review
-title: "\"Chapter review: electronic structure\""
+title: "Chapter review: electronic structure"
 estimated_duration: PT60M
 ---
 
@@ -10,7 +10,7 @@ id: electronic-structure-review-notes
 title: "How to use this review"
 :::
 
-# Mixed review
+## Mixed review
 
 The chapter has two kinds of problem. In the first you turn a wavelength into an energy or the reverse. In the second you count: levels, orbitals, nodes, electrons. For counting problems write out the list once instead of trusting a formula you half remember.
 

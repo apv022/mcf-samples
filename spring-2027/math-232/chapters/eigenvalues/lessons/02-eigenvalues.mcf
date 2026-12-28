@@ -17,7 +17,7 @@ id: notes
 title: "Directions that don't turn"
 :::
 
-# Which vectors only get stretched?
+## Which vectors only get stretched?
 
 Apply $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ to every arrow on the unit circle. Almost all of them turn. But $(1,1)$ goes to $(3,3)$: same direction, three times as long. And $(-1,1)$ goes to itself. Along those two directions the matrix acts like a plain number. If you know these directions, you know almost everything about the matrix.
 

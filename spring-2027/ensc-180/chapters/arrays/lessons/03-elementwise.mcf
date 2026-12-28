@@ -21,8 +21,6 @@ id: elementwise-notes
 title: Array arithmetic
 :::
 
-# Array arithmetic: element by element or matrix?
-
 You need the power dissipated in a resistor at 1000 instants: $p=v\cdot i$ for each sample. In C you would write a loop. In MATLAB you write `p = v.*i`. The dot matters. Without it, MATLAB does something else entirely, or stops with an error.
 
 ## Two kinds of multiplication

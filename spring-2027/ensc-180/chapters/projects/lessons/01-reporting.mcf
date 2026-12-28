@@ -25,8 +25,6 @@ id: technical-report-notes
 title: From a result to a report
 :::
 
-# Reporting a computation so that others can check it
-
 You computed that a bracket will deflect by 3.2 mm. A colleague must decide tomorrow whether to order the part. They don't want your code; they want to know the answer, how far to trust it, and where to look if they doubt it. A technical report answers these three questions in this order.
 
 ## Five sections, five questions

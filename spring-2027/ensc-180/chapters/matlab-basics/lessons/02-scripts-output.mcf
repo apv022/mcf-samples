@@ -23,8 +23,6 @@ id: scripts-output-notes
 title: Scripts and output
 :::
 
-# Scripts and formatted output
-
 The command window forgets how you got an answer. A **script** is a text file of MATLAB statements, saved with the extension `.m`, that runs from top to bottom when you type its name or press Run. It is a calculation that you can repeat, check and hand in.
 
 ## A layout that works

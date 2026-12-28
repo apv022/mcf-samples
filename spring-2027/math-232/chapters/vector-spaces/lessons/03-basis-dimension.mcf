@@ -17,7 +17,7 @@ id: notes
 title: "Just enough vectors"
 :::
 
-# What is the shortest complete description of a subspace?
+## What is the shortest complete description of a subspace?
 
 A plane through the origin can be described by listing two vectors, or seventeen. Two is the least that works, and the fact that it is always two, whichever ones you choose, is what lets us say a plane is two-dimensional.
 

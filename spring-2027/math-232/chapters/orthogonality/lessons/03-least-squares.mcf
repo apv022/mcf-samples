@@ -17,7 +17,7 @@ id: notes
 title: "The best answer to an unsolvable system"
 :::
 
-# Five measurements, two unknowns
+## Five measurements, two unknowns
 
 You measure five points that ought to lie on a line, $y=c+mt$. That gives five equations in the two unknowns $c$ and $m$, and because of measurement error no line passes through all five points. The system has no solution, but it still has a **best** answer. Finding it is probably the most used calculation in all of applied linear algebra.
 

@@ -1,6 +1,6 @@
 ---
 id: redox-basics
-title: "\"Oxidation numbers and electron-transfer reactions\""
+title: "Oxidation numbers and electron-transfer reactions"
 estimated_duration: PT70M
 learning_outcomes:
   - id: oxnum
@@ -22,7 +22,7 @@ id: redox-basics-notes
 title: "Keeping track of electrons"
 :::
 
-# Keeping track of electrons
+## Keeping track of electrons
 
 A strip of zinc in blue copper(II) sulfate solution becomes coated with copper while the blue fades. No oxygen is involved, yet chemists call this an oxidation. The word now means something wider: **loss of electrons**.
 

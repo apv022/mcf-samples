@@ -23,7 +23,7 @@ id: confirmation-calibration-notes
 title: 'Looking for trouble'
 :::
 
-# Three numbers
+## Three numbers
 
 You are told that the triple **2, 4, 6** fits a rule, and that you have to discover the rule. You may propose other triples, and will be told "fits" or "doesn't fit".
 

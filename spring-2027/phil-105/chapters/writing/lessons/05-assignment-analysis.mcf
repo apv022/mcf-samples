@@ -56,7 +56,7 @@ id: assignment-analysis-text
 title: 'The text'
 :::
 
-# The text for this assignment
+## The text for this assignment
 
 This opinion piece was written for the assignment. The department and the figures are invented.
 
@@ -191,7 +191,7 @@ id: assignment-analysis-model
 title: 'Model answer with comments'
 :::
 
-# Model answer with comments
+## Model answer with comments
 
 One good answer among many. Yours may choose a different emphasis. The numbers in brackets refer to the comments below.
 

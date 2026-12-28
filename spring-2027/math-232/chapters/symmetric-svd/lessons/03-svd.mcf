@@ -17,7 +17,7 @@ id: notes
 title: "A factorization for every matrix"
 :::
 
-# What if the matrix isn't square?
+## What if the matrix isn't square?
 
 Eigenvalues need a square matrix, and even then there may be too few eigenvectors. Yet *every* matrix, of any shape, does something simple: it takes the unit circle (or sphere) to an ellipse (or a flattened one). The singular value decomposition records the axes of that ellipse. It is used in image compression, statistics, recommendation systems and numerical software.
 

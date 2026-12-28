@@ -23,8 +23,6 @@ id: linear-systems-notes
 title: Solving Ax = b
 :::
 
-# Solving linear systems and judging the answer
-
 Currents in a circuit, forces in a truss, temperatures in a wall, the coefficients of a fitted curve: each ends as a set of linear equations $A\mathbf x=\mathbf b$. In MATLAB the solution is one character long. The work is in writing down $A$ and $\mathbf b$ correctly and in knowing whether to believe $\mathbf x$.
 
 ## The backslash operator

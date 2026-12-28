@@ -18,8 +18,6 @@ id: syntax-sheet-notes
 title: Syntax by task
 :::
 
-# MATLAB syntax sheet
-
 Look things up here while you program. To learn them, cover the right-hand column and predict it. Every command has built-in help: `help name` in the command window, `doc name` in the browser.
 
 ## Numbers, variables, output

@@ -1,6 +1,6 @@
 ---
 id: mixed-bank
-title: "\"Mixed problem bank\""
+title: "Mixed problem bank"
 estimated_duration: PT180M
 learning_outcomes:
   - id: mixed-practice
@@ -13,7 +13,7 @@ id: mixed-bank-notes
 title: "How to use the bank"
 :::
 
-# How to use the bank
+## How to use the bank
 
 Thirty-two problems in four sets. Each set covers a broad area, and inside it the topics are mixed. Do five or six at a time, spread over several days. For each problem write two things before calculating: **what is asked, with its unit**, and **which chapter's idea connects the data with it**. Most time in an examination is lost not on arithmetic but on starting in the wrong direction.
 
@@ -697,7 +697,7 @@ id: mixed-bank-notes-2
 title: "Explain in words: six written questions with model answers"
 :::
 
-# Explain in words
+## Explain in words
 
 Examinations also ask for explanations in two to four sentences. Write your own answer first. Then compare: does yours name a **cause** (charge, distance, repulsion, number of particles), or does it only repeat the trend?
 

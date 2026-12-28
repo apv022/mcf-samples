@@ -23,8 +23,6 @@ id: noise-ber-notes
 title: How often is a bit wrong?
 :::
 
-# Noise and the bit error rate
-
 Every receiver adds noise. If it happens to be large and in the wrong direction, a 1 is read as a 0. You can't prevent it; you can predict how often it happens. The **bit error rate** (BER) is the most important number of a digital link, and it can be simulated in ten lines.
 
 ## Noise in numbers

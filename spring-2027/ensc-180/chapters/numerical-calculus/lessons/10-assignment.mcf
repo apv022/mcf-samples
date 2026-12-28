@@ -67,7 +67,7 @@ id: assignment-convergence-notes
 title: What a convergence study is
 :::
 
-# Measuring the order of a method
+## Measuring the order of a method
 
 "Second order" is a claim about how the error changes: $e(h)\approx Ch^p$. A **convergence study** tests it. Solve a problem with a known answer for a series of step sizes, plot the error against $h$ on log-log axes, and read the slope. It is the strongest routine test of a numerical program, because a mistake in one weight or one index usually lowers the order, even when a single result still looks right.
 

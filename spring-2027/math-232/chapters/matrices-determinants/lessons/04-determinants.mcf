@@ -17,7 +17,7 @@ id: notes
 title: "One number that detects singularity"
 :::
 
-# A single number that says "invertible or not"
+## A single number that says "invertible or not"
 
 For a $2\times2$ matrix, $ad-bc\ne0$ decides invertibility. Is there a similar number for every square matrix? There is: the **determinant**, written $\det A$ or with vertical bars around the entries. It is defined only for square matrices.
 

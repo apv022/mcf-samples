@@ -1,6 +1,6 @@
 ---
 id: energetics-review
-title: "\"Chapter review: reaction energetics\""
+title: "Chapter review: reaction energetics"
 estimated_duration: PT60M
 ---
 
@@ -10,7 +10,7 @@ id: energetics-review-notes
 title: "How to use this review"
 :::
 
-# Mixed review
+## Mixed review
 
 There are only three ways to a reaction enthalpy in this chapter: measure it (calorimeter), add known reactions (Hess) or use tables of $\Delta_fH^\circ$. A fourth, bond energies, comes with covalent bonding. For each problem, name the way before you begin.
 

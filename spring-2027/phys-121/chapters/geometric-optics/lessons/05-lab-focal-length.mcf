@@ -46,7 +46,7 @@ id: lab-focal-length-notes
 title: 'Before you start'
 :::
 
-# Lab 1: focal length of a lens
+## Lab 1: focal length of a lens
 
 **Question.** What is the focal length of a converging lens, how well do we know it, and does the thin lens equation actually describe the lens?
 
@@ -208,7 +208,7 @@ submission:
   maximum_files: 3
 :::
 
-# Your task
+## Your task
 
 Write a report of about two pages using your own measurements or the synthetic data set. State clearly which you used.
 

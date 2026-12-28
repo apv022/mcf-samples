@@ -17,7 +17,7 @@ id: notes
 title: "Area, orientation and formulas"
 :::
 
-# What is the determinant measuring?
+## What is the determinant measuring?
 
 A graphics program transforms every shape on the screen with one matrix. A 1 cm² sticker comes out 8 cm², wherever it is and whatever its shape. That common factor is the determinant.
 

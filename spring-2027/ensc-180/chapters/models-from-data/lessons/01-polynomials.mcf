@@ -23,8 +23,6 @@ id: polynomials-notes
 title: Polynomials as vectors
 :::
 
-# Polynomials in MATLAB
-
 Sensor calibration curves, projectile paths, filter designs and the pieces of a smooth curve through data are all polynomials. MATLAB has no polynomial type. It uses a plain row vector of coefficients and a small set of functions.
 
 ## The convention

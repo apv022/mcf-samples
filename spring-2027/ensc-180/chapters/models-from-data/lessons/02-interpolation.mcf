@@ -23,8 +23,6 @@ id: interpolation-notes
 title: Between the points
 :::
 
-# Interpolation: values between the data
-
 A steam table lists the density at 100 °C and at 120 °C, and you need 108 °C. The table values are considered exact, and you want a sensible value *between* them. That is **interpolation**: the curve passes through every data point. If the data contain noise and you want a trend instead, you need *fitting*, the subject of the next lesson.
 
 ## Linear interpolation

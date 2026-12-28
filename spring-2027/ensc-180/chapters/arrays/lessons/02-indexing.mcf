@@ -21,8 +21,6 @@ id: indexing-notes
 title: Indexing
 :::
 
-# Indexing: reading and changing parts of an array
-
 You have a 24×7 matrix of hourly temperatures, one column per day. You want Tuesday afternoon, or every third hour, or the last day whatever its number is. All of these are one short expression once you know how to **index**.
 
 ## One rule

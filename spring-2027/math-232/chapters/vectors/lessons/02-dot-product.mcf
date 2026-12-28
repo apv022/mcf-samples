@@ -17,7 +17,7 @@ id: notes
 title: "The dot product"
 :::
 
-# How much of one vector points along another?
+## How much of one vector points along another?
 
 A tow rope pulls a cart with force $(30,40)$ N while the cart can only roll along the direction $(4,3)$. Only part of the pull is useful. To find that part you need lengths and angles, and one simple formula gives both.
 

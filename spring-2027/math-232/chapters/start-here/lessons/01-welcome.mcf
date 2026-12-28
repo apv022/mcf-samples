@@ -10,7 +10,7 @@ id: welcome-notes
 title: "Scope and plan"
 :::
 
-# One idea, many uses
+## One idea, many uses
 
 Linear algebra studies one kind of question: given quantities that combine by adding and scaling, what can you reach, and in how many ways? A circuit, a traffic grid, a curve fitted to noisy data and the long-run behaviour of a population all reduce to that question. The course gives you a small set of tools (row reduction, determinants, bases, eigenvectors, projections) and the judgement to pick the right one.
 

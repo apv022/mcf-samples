@@ -17,7 +17,7 @@ id: notes
 title: "No wasted vectors"
 :::
 
-# Is any of these vectors redundant?
+## Is any of these vectors redundant?
 
 Three sensors each report a combination of the same quantities. If the third report could be calculated from the other two, it adds nothing. In a set of vectors, how do you find out whether one is redundant, and without knowing in advance which?
 

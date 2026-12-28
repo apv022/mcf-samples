@@ -23,8 +23,6 @@ id: least-squares-notes
 title: A trend through noisy data
 :::
 
-# Least-squares curve fitting
-
 You stretch a spring with five known forces and measure the extensions. The points lie *nearly* on a line, but not exactly, because every measurement has an error. You want the line that represents all of them best. What does "best" mean?
 
 ## Residuals and the least-squares idea

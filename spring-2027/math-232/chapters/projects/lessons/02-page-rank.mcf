@@ -48,7 +48,7 @@ id: brief
 title: "The model"
 :::
 
-# Which page deserves to be first?
+## Which page deserves to be first?
 
 Counting links to a page is a poor measure of importance, because anyone can make a thousand empty pages that link to theirs. A better rule: **a page is important if important pages link to it.** That sounds circular. It is, and the circle is an eigenvector equation.
 

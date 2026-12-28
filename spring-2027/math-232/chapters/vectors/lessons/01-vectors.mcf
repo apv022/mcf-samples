@@ -17,7 +17,7 @@ id: notes
 title: "Vectors in R^n"
 :::
 
-# What can two moves reach?
+## What can two moves reach?
 
 A drone understands two commands. Command $\mathbf u$ moves it 2 m east and 1 m north. Command $\mathbf v$ moves it 1 m west and 2 m north. Any command can be run for any amount of time, forwards or backwards. Which positions can it reach, and how would you find the settings for a particular target? This is the central question of linear algebra, and vectors are the language for it.
 

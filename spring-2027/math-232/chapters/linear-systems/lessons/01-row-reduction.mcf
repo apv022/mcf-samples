@@ -17,7 +17,7 @@ id: notes
 title: "Row reduction"
 :::
 
-# A method that never gets stuck
+## A method that never gets stuck
 
 You can solve two equations by inspection. An engineering model may have two hundred. We need a procedure that always works, that a computer can follow, and that also tells us when there is no solution or more than one. That procedure is **row reduction** (Gaussian elimination). It is the most important algorithm in this course: inverses, determinants, bases, null spaces and eigenvectors all run on it.
 

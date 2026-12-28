@@ -1,6 +1,6 @@
 ---
 id: covalent-review
-title: "\"Chapter review: covalent bonding and shape\""
+title: "Chapter review: covalent bonding and shape"
 estimated_duration: PT65M
 rubrics:
   - id: shape-explanation
@@ -38,7 +38,7 @@ id: covalent-review-notes
 title: "How to use this review"
 :::
 
-# Mixed review
+## Mixed review
 
 One chain runs through the chapter: *electron count → Lewis structure → steric number → shape → polarity*. A mistake in the first link spoils all the others, so write down the count for every problem, even when you think that you know the molecule.
 

@@ -23,8 +23,6 @@ id: integration-notes
 title: Areas from numbers
 :::
 
-# Numerical integration
-
 The energy taken from a battery is $\int P\,dt$. You have a power reading every minute, not a formula. And even when there is a formula, as in $\int_0^1e^{-x^2}dx$, there may be no antiderivative in terms of ordinary functions. In both cases you add up thin strips.
 
 ## The trapezoidal rule

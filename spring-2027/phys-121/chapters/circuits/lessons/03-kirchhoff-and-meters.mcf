@@ -23,8 +23,6 @@ id: kirchhoff-and-meters-notes
 title: 'When series and parallel aren''t enough'
 :::
 
-# Kirchhoff's rules and electrical meters
-
 Connect two different batteries to one lamp and no pair of components is in series or parallel any more. The step-by-step reduction of the last lesson stops working. Two rules, both of which you already know under other names, solve any circuit made of batteries and resistors.
 
 ## The two rules

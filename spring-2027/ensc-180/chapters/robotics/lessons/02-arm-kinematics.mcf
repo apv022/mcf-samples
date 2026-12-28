@@ -23,8 +23,6 @@ id: arm-kinematics-notes
 title: Angles to positions and back
 :::
 
-# Robot arms: forward and inverse kinematics
-
 A robot controls its joints, but you care about its hand. **Forward kinematics** computes the hand's position from the joint angles: easy, always one answer. **Inverse kinematics** finds the angles for a wanted position: harder, with two answers, one, or none.
 
 ## The two-link planar arm

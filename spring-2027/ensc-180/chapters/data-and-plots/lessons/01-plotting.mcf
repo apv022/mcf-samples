@@ -21,8 +21,6 @@ id: plotting-notes
 title: Making a plot that says something
 :::
 
-# Plotting: lines, labels and honest axes
-
 A table of 1000 voltages tells you nothing at a glance. The same values as a curve show the peak, the decay and the glitch at 0.4 s within a second. An engineering plot has two jobs: to let *you* discover what is in the data, and to let a *reader* check your claim.
 
 ## The basic plot

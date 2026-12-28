@@ -1,6 +1,6 @@
 ---
 id: hydrogen-atom
-title: "\"The hydrogen spectrum and the Bohr model\""
+title: "The hydrogen spectrum and the Bohr model"
 estimated_duration: PT70M
 learning_outcomes:
   - id: levels
@@ -22,7 +22,7 @@ id: hydrogen-atom-notes
 title: "Lines instead of a rainbow"
 :::
 
-# Lines instead of a rainbow
+## Lines instead of a rainbow
 
 Send white light through a prism and you see a continuous band. Send the light of a hydrogen discharge tube through it and you see only a few thin lines: red at 656 nm, blue-green at 486 nm, violet at 434 nm and 410 nm. Every hydrogen sample in the universe gives the same ones. Why only these?
 

@@ -14,7 +14,7 @@ id: rules
 title: "Before you start"
 :::
 
-# Test 1
+## Test 1
 
 **Range:** vectors, lines and planes; linear systems; matrix algebra, inverses and $LU$; determinants.
 

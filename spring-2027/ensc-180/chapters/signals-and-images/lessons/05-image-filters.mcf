@@ -21,8 +21,6 @@ id: image-filters-notes
 title: Neighbourhoods
 :::
 
-# Filtering images: blur, sharpen and edges
-
 Where is the edge of the machined part? It is where the brightness changes quickly from one pixel to the next. To find it, a program must look not at a single pixel but at its **neighbourhood**. That is the two-dimensional version of the digital filter.
 
 ## Convolution with a kernel

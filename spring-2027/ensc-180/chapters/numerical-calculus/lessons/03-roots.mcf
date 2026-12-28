@@ -23,8 +23,6 @@ id: root-finding-notes
 title: Solving f(x) = 0
 :::
 
-# Root finding
-
 How deep does a floating sphere sink? At what angle does the projectile clear the wall? What current flows through a diode in series with a resistor? Each leads to an equation that no algebra will solve for $x$. Move everything to one side, call it $f(x)$, and look for a **root**: $f(x)=0$.
 
 First plot the function. It shows how many roots there are and roughly where. No method can tell you that you wanted another root.

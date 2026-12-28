@@ -23,8 +23,6 @@ id: euler-method-notes
 title: Stepping through time
 :::
 
-# Differential equations: Euler's method and beyond
-
 A hot part is dropped into oil. How fast its temperature falls depends on its temperature now: $\frac{dT}{dt}=-k(T-T_{oil})$. Equations of this kind, a rule for the *rate* plus a starting value, describe cooling, motors, orbits, populations and circuits. Few have a neat formula as a solution. All of them can be stepped through on a computer.
 
 ## The problem

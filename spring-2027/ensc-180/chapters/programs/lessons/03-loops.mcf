@@ -23,8 +23,6 @@ id: loops-notes
 title: Repetition
 :::
 
-# Loops: for and while
-
 A tank drains, and its level in the next second depends on its level now. You can't write that as one array formula, because each value needs the one before it. This is where loops are essential.
 
 ## `for`: a known number of passes

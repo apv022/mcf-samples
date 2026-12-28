@@ -10,7 +10,7 @@ id: notes
 title: "Before you start"
 :::
 
-# Mixed review
+## Mixed review
 
 For any question about a transformation, try geometry before algebra. Ask what happens to vectors **along** a line or plane and to vectors **perpendicular** to it. Often the kernel, range, determinant and a good basis follow without a matrix.
 

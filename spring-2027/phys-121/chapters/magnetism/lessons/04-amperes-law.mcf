@@ -21,8 +21,6 @@ id: amperes-law-notes
 title: 'The shortcut for magnetic fields'
 :::
 
-# Ampère's law and solenoids
-
 Gauss's law turned hard integrals into one-line answers for symmetric charge. There is a matching shortcut for currents. It can't be a flux law: magnetic field lines are closed loops, so the net flux out of any closed surface is always zero,
 
 $$

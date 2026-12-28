@@ -23,8 +23,6 @@ id: rc-circuits-notes
 title: 'Circuits with a clock in them'
 :::
 
-# RC circuits
-
 So far a circuit switched on was at once in its final state. Put a capacitor in and time enters. The wipers on a car, the flash of a camera, a touch screen's response and a heart pacemaker all keep time by filling a capacitor through a resistor.
 
 ## Discharging

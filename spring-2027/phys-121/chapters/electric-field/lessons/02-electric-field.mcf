@@ -23,7 +23,7 @@ id: electric-field-of-point-charges-notes
 title: 'The field idea'
 :::
 
-# The electric field
+## The electric field
 
 How does one charge know another is there? Coulomb's law describes a force across empty space with no hint of a mechanism. The modern answer has two steps. A charge changes the space around it by setting up an **electric field**. A second charge feels the field *at its own location*. This isn't just a way of speaking: when the first charge moves, the news travels outward through the field at the speed of light, and fields can carry energy with no charges near them. That's what light is.
 

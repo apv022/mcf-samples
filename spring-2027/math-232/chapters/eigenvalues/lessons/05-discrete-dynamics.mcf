@@ -17,7 +17,7 @@ id: notes
 title: "Repeating a matrix"
 :::
 
-# What happens in the long run?
+## What happens in the long run?
 
 Each year some fraction of transit riders switch to bikes and some switch back. Each generation, animals survive and reproduce at certain rates. Each click moves a random surfer from page to page. In all three the state next step is a matrix times the state now:
 

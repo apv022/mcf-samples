@@ -23,8 +23,6 @@ id: resistor-circuits-notes
 title: 'Circuits that reduce step by step'
 :::
 
-# Resistor combinations and real batteries
-
 Turn on the headlights of an old car while starting the engine, and they dim. The battery is still "12 volts", so why? By the end of this lesson you can calculate how much they dim.
 
 ## Series and parallel

@@ -1,6 +1,6 @@
 ---
 id: atoms-composition
-title: "\"Atoms, atomic weights and formulas from data\""
+title: "Atoms, atomic weights and formulas from data"
 estimated_duration: PT65M
 learning_outcomes:
   - id: isotopes
@@ -22,7 +22,7 @@ id: atoms-composition-notes
 title: "From weighing to formulas"
 :::
 
-# From weighing to formulas
+## From weighing to formulas
 
 A white powder arrives in an analysis lab. A machine burns 5 mg of it and reports two masses. An hour later the chemist writes down a formula. How can weighing reveal how many atoms are joined together, when nobody has seen an atom of it?
 

@@ -47,7 +47,7 @@ id: brief
 title: "Pictures as matrices"
 :::
 
-# How many numbers does a picture need?
+## How many numbers does a picture need?
 
 A grey-scale picture is a matrix: one number per pixel, from 0 (black) to 1 (white). Rows next to each other are usually nearly the same, so the columns are nearly dependent, and the matrix is close to one of low rank. The SVD finds the best low-rank stand-in.
 

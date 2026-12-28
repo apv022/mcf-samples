@@ -17,7 +17,7 @@ id: notes
 title: "Same action, simpler matrix"
 :::
 
-# Choosing directions that suit the problem
+## Choosing directions that suit the problem
 
 The reflection in the line $y=2x$ has the matrix $\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$. Nothing about those numbers says "reflection". But describe it in words and it's simple: keep the part along the line, flip the part across it. If we used directions *along* and *across* the line as axes, its matrix would be $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$. This lesson shows how to change axes for a transformation.
 

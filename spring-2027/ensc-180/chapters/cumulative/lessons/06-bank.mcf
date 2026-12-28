@@ -32,8 +32,6 @@ id: mixed-bank-notes
 title: How to use the bank
 :::
 
-# Mixed problem bank
-
 The problems are not sorted by chapter. Do five at a time, on different days, and write down the method before you calculate. If you can't name the method within two minutes, read the hint. If the hint isn't enough, note the chapter as one to review and look at the solution.
 
 If you can run code, go one step further on every numeric problem: write the two or three lines that confirm the answer, and vary one input to see whether the result changes in the direction that you expect.

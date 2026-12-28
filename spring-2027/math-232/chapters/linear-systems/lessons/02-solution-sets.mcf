@@ -18,7 +18,7 @@ id: notes
 title: "Solution sets"
 :::
 
-# What does "infinitely many" look like?
+## What does "infinitely many" look like?
 
 "Infinitely many solutions" sounds vague. It isn't. The solution set of a linear system is always a point, a line, a plane, or a higher-dimensional flat object, and every solution set of $A\mathbf x=\mathbf b$ is a shifted copy of the one for $A\mathbf x=\mathbf 0$. This lesson shows why.
 

@@ -17,7 +17,7 @@ id: notes
 title: "Sets that are closed"
 :::
 
-# Which sets can you not escape from?
+## Which sets can you not escape from?
 
 Start with a line through the origin. Add two vectors on it, or stretch one, and you're still on it. Now take a line that misses the origin. Double one of its vectors and you fall off. The first kind of set behaves like a small copy of $\mathbb R^n$ inside a bigger one. These sets are the natural containers of linear algebra: solution sets of $A\mathbf x=\mathbf0$, reachable outputs $A\mathbf x$, and later eigenspaces are all of this kind.
 

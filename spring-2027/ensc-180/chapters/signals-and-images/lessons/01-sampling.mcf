@@ -21,8 +21,6 @@ id: sampling-sound-notes
 title: From a wave to a vector
 :::
 
-# Signals as arrays: sampling, sound and aliasing
-
 A microphone produces a voltage that changes continuously. A computer stores a list of numbers. The step between them is **sampling**: read the value every $T_s=1/F_s$ seconds. $F_s$ is the **sampling rate** in samples per second (Hz). Music uses 44 100 Hz, telephone speech 8000 Hz. Once sampled, a sound is a MATLAB vector, and everything you know about vectors applies to it.
 
 ## Building a sampled signal

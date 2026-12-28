@@ -17,7 +17,7 @@ id: notes
 title: "Matrix algebra"
 :::
 
-# Why is matrix multiplication so strange?
+## Why is matrix multiplication so strange?
 
 Adding matrices works the way you'd guess. Multiplying them doesn't: you combine rows with columns. The reason is simple. If multiplying by $B$ does one thing to a vector and multiplying by $A$ does another, then $AB$ is *defined* to be the single matrix that does both, $B$ first and then $A$:
 

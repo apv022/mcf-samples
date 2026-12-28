@@ -17,7 +17,7 @@ id: notes
 title: "The closest point"
 :::
 
-# How close can you get?
+## How close can you get?
 
 You want the vector $\mathbf b$ but can only build vectors in a subspace $W$. Perhaps $\mathbf b$ is a noisy recording and $W$ holds the clean signals. Which vector in $W$ is closest? The answer is geometric: drop a perpendicular. This lesson turns that picture into a formula in any number of dimensions.
 

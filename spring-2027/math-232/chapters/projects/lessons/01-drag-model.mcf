@@ -48,7 +48,7 @@ id: brief
 title: "The question and the data"
 :::
 
-# How fast can 100 watts take you?
+## How fast can 100 watts take you?
 
 To hold a constant speed, a cyclist must push as hard as the resistance pushes back. If you know the resisting force $F$ at each speed $v$, you know the power needed, $P=Fv$. The physics suggests two kinds of resistance: rolling resistance, which barely depends on speed, and air drag, which grows like $v^2$. You will find out whether data support that, and what they are worth for prediction.
 

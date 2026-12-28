@@ -17,7 +17,7 @@ id: notes
 title: "The best-behaved matrices"
 :::
 
-# Can the eigenvector basis be perpendicular?
+## Can the eigenvector basis be perpendicular?
 
 For a general matrix, eigenvectors can meet at any angle, there may be too few of them, and the eigenvalues may be complex. One easily recognized class of matrices has none of these problems: the symmetric ones, $A^{\mathsf T}=A$. They come up everywhere: distances, energies, correlations, and $A^{\mathsf T}A$ in least squares.
 

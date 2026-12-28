@@ -17,7 +17,7 @@ id: notes
 title: "Continuous change"
 :::
 
-# Two tanks that feed each other
+## Two tanks that feed each other
 
 Salt water flows between two tanks. The rate of change of the salt in each tank depends on the salt in *both*. You can't solve one equation without the other. But there are special mixtures for which both tanks decay together, at one common rate. You'll recognize them: they are eigenvectors.
 

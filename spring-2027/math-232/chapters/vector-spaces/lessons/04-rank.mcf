@@ -17,7 +17,7 @@ id: notes
 title: "Counting dimensions"
 :::
 
-# What can you say about a system before you solve it?
+## What can you say about a system before you solve it?
 
 You're told that a $6\times8$ system $A\mathbf x=\mathbf0$ has a three-dimensional set of solutions. Is $A\mathbf x=\mathbf b$ always solvable? It looks as if you need the matrix. You don't. One short theorem about dimensions settles it.
 

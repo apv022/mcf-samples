@@ -17,7 +17,7 @@ id: notes
 title: "Where linear systems come from"
 :::
 
-# Conservation laws write the equations for you
+## Conservation laws write the equations for you
 
 Many linear systems say the same sentence: *what goes in must come out*. Cars at an intersection, current at a junction, atoms in a reaction. Once you find the conserved quantity, each place where it is conserved gives one equation. The algebra after that is row reduction.
 

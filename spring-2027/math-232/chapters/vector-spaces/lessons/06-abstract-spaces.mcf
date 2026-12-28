@@ -17,7 +17,7 @@ id: notes
 title: "Polynomials and matrices as vectors"
 :::
 
-# What counts as a vector?
+## What counts as a vector?
 
 Every argument in this chapter used only adding and scaling. Never arrows, never "a list of numbers". So the results hold for *anything* you can add and scale sensibly: polynomials, matrices, sound signals, solutions of a differential equation. This lesson makes that precise. How far your course goes here varies, but the calendar includes an "introduction to vector spaces", so know at least the polynomial and matrix examples.
 

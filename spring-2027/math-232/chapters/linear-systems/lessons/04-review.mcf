@@ -10,7 +10,7 @@ id: notes
 title: "Before you start"
 :::
 
-# Mixed review
+## Mixed review
 
 Nearly every question here turns into "row reduce and look at the pivots". The work is in choosing the matrix and reading the result.
 

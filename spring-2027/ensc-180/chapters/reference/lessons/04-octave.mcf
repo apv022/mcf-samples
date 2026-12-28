@@ -18,8 +18,6 @@ id: octave-differences-notes
 title: 'Two programs, one language (almost)'
 :::
 
-# Octave and MATLAB: the differences that matter here
-
 GNU Octave is free software that aims at running MATLAB code. All samples of this course were run in Octave 8.4 and avoid features that only one of the two has. If your course is taught and examined in MATLAB, use MATLAB's habits; Octave accepts more than MATLAB does, and that is the main danger.
 
 ## Octave accepts it, MATLAB doesn't

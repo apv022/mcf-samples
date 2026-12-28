@@ -1,6 +1,6 @@
 ---
 id: stoichiometry-review
-title: "\"Chapter review: stoichiometry and reactions\""
+title: "Chapter review: stoichiometry and reactions"
 estimated_duration: PT70M
 ---
 
@@ -10,7 +10,7 @@ id: stoichiometry-review-notes
 title: "How to use this review"
 :::
 
-# Mixed review
+## Mixed review
 
 The problems are mixed on purpose. For each, write the chain of quantities before you calculate anything, for example *mL → mol → mol → g → %*. If you cannot write the chain, that is the skill to repair, not the arithmetic.
 

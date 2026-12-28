@@ -23,7 +23,7 @@ id: logical-indexing-notes
 title: Selecting by condition
 :::
 
-# Logical indexing
+## Logical indexing
 
 A pressure sensor returned 5000 readings, and a few of them are impossible values such as −999. You want the mean of the good ones. The question "which elements?" is now answered by a *condition*, not by positions.
 

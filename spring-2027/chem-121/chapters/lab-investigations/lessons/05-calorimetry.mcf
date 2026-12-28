@@ -1,6 +1,6 @@
 ---
 id: investigation-calorimetry
-title: "\"Investigation 4: enthalpy of formation of MgO by Hess's law\""
+title: "Investigation 4: enthalpy of formation of MgO by Hess's law"
 estimated_duration: PT110M
 learning_outcomes:
   - id: calorimetry-analysis
@@ -41,7 +41,7 @@ id: investigation-calorimetry-notes
 title: "Pre-lab and data"
 :::
 
-# Investigation 4: a reaction that you cannot do in a cup
+## Investigation 4: a reaction that you cannot do in a cup
 
 **The data in this lesson are synthetic.** They are for analysis only.
 

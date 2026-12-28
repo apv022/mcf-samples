@@ -1,6 +1,6 @@
 ---
 id: investigation-molar-mass
-title: "\"Investigation 3: molar mass of a volatile liquid\""
+title: "Investigation 3: molar mass of a volatile liquid"
 estimated_duration: PT75M
 learning_outcomes:
   - id: vapour-density
@@ -13,7 +13,7 @@ id: investigation-molar-mass-notes
 title: "Pre-lab and data"
 :::
 
-# Investigation 3: weighing a vapour
+## Investigation 3: weighing a vapour
 
 **The data in this lesson are synthetic.** They are for analysis only.
 

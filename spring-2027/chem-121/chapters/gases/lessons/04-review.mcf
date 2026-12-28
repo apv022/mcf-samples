@@ -1,6 +1,6 @@
 ---
 id: gases-review
-title: "\"Chapter review: gases\""
+title: "Chapter review: gases"
 estimated_duration: PT60M
 ---
 
@@ -10,7 +10,7 @@ id: gases-review-notes
 title: "How to use this review"
 :::
 
-# Mixed review
+## Mixed review
 
 Before each problem decide which of three questions it asks: *a state* ($PV = nRT$), *a change* (ratios), or *a count* (stoichiometry through $n$). Then check that every temperature is in kelvins.
 

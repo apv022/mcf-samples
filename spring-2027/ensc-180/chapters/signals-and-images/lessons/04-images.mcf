@@ -23,8 +23,6 @@ id: images-arrays-notes
 title: A picture is a matrix
 :::
 
-# Images as arrays
-
 A camera on a production line must decide whether a bottle is full. To the computer the picture is a matrix of brightness values, and "is it full?" becomes "how many elements in this region are darker than 80?". You already know how to answer that.
 
 ## Pixels and types

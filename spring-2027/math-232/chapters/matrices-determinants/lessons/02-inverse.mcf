@@ -18,7 +18,7 @@ id: notes
 title: "Undoing a matrix"
 :::
 
-# Can you undo a matrix?
+## Can you undo a matrix?
 
 If a sensor reports $\mathbf b=A\mathbf x$ and you know $A$, can you always recover $\mathbf x$? For numbers you divide, unless the number is 0. For matrices the question is subtler: some nonzero matrices squash different inputs onto the same output, and those can't be undone.
 

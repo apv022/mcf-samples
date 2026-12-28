@@ -23,7 +23,7 @@ id: table-validity-notes
 title: 'A test that always gives an answer'
 :::
 
-# No more hunting
+## No more hunting
 
 In the last chapter you showed an argument *invalid* by thinking of a counterexample. If you couldn't think of one, you were stuck. Perhaps there is none, or perhaps you are tired. For arguments built from *and*, *or*, *not* and *if*, a truth table lists **every** possible case, so the hunt always ends.
 

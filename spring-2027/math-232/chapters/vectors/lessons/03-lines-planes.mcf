@@ -18,7 +18,7 @@ id: notes
 title: "Lines, planes and normals"
 :::
 
-# Two ways to describe a flat object
+## Two ways to describe a flat object
 
 You can describe a plane by saying **how to move in it** (start here, go along these two directions) or by saying **what it forbids** (every point satisfies this equation). The first is parametric, the second is an equation. Moving between them is a skill you will use for solution sets, null spaces and orthogonal complements.
 

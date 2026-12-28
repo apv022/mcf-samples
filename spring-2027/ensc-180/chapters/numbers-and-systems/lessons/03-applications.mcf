@@ -23,8 +23,6 @@ id: systems-applications-notes
 title: From a drawing to a matrix
 :::
 
-# Building systems from circuits and structures
-
 MATLAB solves $A\mathbf x=\mathbf b$ in microseconds. Getting from a drawing to $A$ and $\mathbf b$ is the engineer's part, and it is where marks and bridges are lost. The routine is always the same:
 
 1. Name the unknowns and fix their order and sign convention.

@@ -21,8 +21,6 @@ id: frames-rotations-notes
 title: 'Where is it, seen from here?'
 :::
 
-# Frames, rotations and transforms
-
 A camera on a robot sees a cup 0.5 m ahead and 0.2 m to the left. Where is the cup in the *room*? That depends on where the robot stands and which way it faces. Robotics is full of such translations between points of view. Each point of view is a **frame**: an origin and a set of axes. Matrices do the translating.
 
 ## The rotation matrix

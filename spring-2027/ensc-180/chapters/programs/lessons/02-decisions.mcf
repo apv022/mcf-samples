@@ -21,8 +21,6 @@ id: decisions-notes
 title: Making decisions
 :::
 
-# Decisions: if, switch and logic
-
 A battery charger behaves differently below 3.0 V, between 3.0 and 4.2 V, and at 4.2 V. A program that models it must choose. This lesson is about choosing correctly, including at the boundaries, where most mistakes live.
 
 ## `if`, `elseif`, `else`

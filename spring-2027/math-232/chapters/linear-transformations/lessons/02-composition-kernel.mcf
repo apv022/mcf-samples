@@ -17,7 +17,7 @@ id: notes
 title: "Chaining and losing information"
 :::
 
-# What does a transformation lose?
+## What does a transformation lose?
 
 A camera turns a three-dimensional scene into a flat picture. Two different points on the same line of sight land on the same pixel, and no software can tell which it was from one picture. A rotation of the picture loses nothing. This lesson measures what is lost, and shows how to chain transformations.
 

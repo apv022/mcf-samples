@@ -84,8 +84,6 @@ id: project-rover-notes
 title: The task and its background
 :::
 
-# Project 3: where is the rover?
-
 A small rover with two driven wheels delivers parts in a workshop. It drove one round along a rectangle with rounded corners. While it drove, it logged the counters of its two wheel encoders. At six moments a surveyor measured its true position. You will compute the path from the counters. Then you will find out that improving the calibration makes part of the path *worse*, and why.
 
 ## The data

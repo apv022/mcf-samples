@@ -21,8 +21,6 @@ id: functions-notes
 title: Writing functions
 :::
 
-# Functions
-
 You have computed the area of a circle in four scripts. In one of them you typed `pi*d^2` instead of `pi*d^2/4`. A **function** stores a calculation once, under a name, with stated inputs and outputs. You test it once and then trust it everywhere.
 
 ## Anatomy

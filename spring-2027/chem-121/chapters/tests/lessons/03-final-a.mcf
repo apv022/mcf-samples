@@ -1,6 +1,6 @@
 ---
 id: final-style-1
-title: "\"Final-style test 1: the whole course\""
+title: "Final-style test 1: the whole course"
 estimated_duration: PT150M
 learning_outcomes:
   - id: final-one
@@ -13,7 +13,7 @@ id: final-style-1-notes
 title: "Before you begin"
 :::
 
-# Final-style test 1
+## Final-style test 1
 
 **Range:** the whole course, laboratory included. **Time:** 2 hours 15 minutes for 20 questions. **Allowed:** a calculator, the periodic table and the *Reference* data tables.
 

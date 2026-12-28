@@ -1,6 +1,6 @@
 ---
 id: lewis-structures
-title: "\"Covalent bonds, electronegativity and Lewis structures\""
+title: "Covalent bonds, electronegativity and Lewis structures"
 estimated_duration: PT65M
 learning_outcomes:
   - id: en
@@ -22,7 +22,7 @@ id: lewis-structures-notes
 title: "Sharing electrons"
 :::
 
-# Sharing electrons
+## Sharing electrons
 
 Two hydrogen atoms far apart ignore each other. Bring them together and the energy falls until the nuclei are 74 pm apart, then it rises steeply. That valley is the chemical bond.
 

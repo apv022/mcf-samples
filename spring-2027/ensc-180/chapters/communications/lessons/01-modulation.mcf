@@ -21,8 +21,6 @@ id: bits-modulation-notes
 title: Sending a message with a wave
 :::
 
-# From bits to signals
-
 Your phone sends a photo as a radio wave. The photo is numbers, the numbers are bits, and the wave has an amplitude, a frequency and a phase that can be changed. **Modulation** is the rule that turns bits into wave shapes. In this chapter we build a complete digital link in MATLAB: transmitter, noisy channel, receiver. You will see every part work, and fail.
 
 ## The chain

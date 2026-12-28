@@ -23,8 +23,6 @@ id: files-notes
 title: From a file to a trustworthy array
 :::
 
-# Reading, cleaning and writing data files
-
 Real data arrive in files made by other people's instruments. The first ten minutes with a new file decide whether the analysis can be trusted: does it have a header, which column is what, in which units, and how are missing values marked?
 
 ## The example file

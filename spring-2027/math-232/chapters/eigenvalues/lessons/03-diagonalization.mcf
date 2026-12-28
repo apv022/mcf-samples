@@ -17,7 +17,7 @@ id: notes
 title: "A basis of eigenvectors"
 :::
 
-# How do you compute $A^{100}$?
+## How do you compute $A^{100}$?
 
 Multiplying a matrix by itself a hundred times is hopeless by hand. For a diagonal matrix it's one line: raise each diagonal entry to the 100th power. Diagonalization turns the first problem into the second, whenever there are enough eigenvectors.
 

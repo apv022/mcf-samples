@@ -25,8 +25,6 @@ id: code-reading-notes
 title: How to trace a program on paper
 :::
 
-# Code reading and Parsons problems
-
 Reading code is a separate skill from writing it, and exams test it because it can be marked fairly. A reliable method:
 
 1. **Find the shape first.** Inputs, outputs, loops. What size has each variable?

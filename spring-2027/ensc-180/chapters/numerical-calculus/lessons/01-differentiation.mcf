@@ -23,8 +23,6 @@ id: differentiation-notes
 title: Slopes from numbers
 :::
 
-# Numerical differentiation
-
 A radar gives the position of a car every 0.1 s, and you want its speed. There is no formula to differentiate, only samples. The definition of the derivative takes a limit $h\to0$; on a computer you must stop at some $h>0$. How wrong is the result, and which $h$ is best?
 
 ## Three formulas

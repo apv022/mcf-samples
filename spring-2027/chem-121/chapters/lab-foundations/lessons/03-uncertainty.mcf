@@ -24,7 +24,7 @@ id: lab-uncertainty-notes
 title: "How sure are you?"
 :::
 
-# How sure are you?
+## How sure are you?
 
 You find that a vinegar contains 4.92% acetic acid. The label says 5.0%. Is the label wrong? Without an uncertainty the question has no answer. With ±0.03% the two disagree, with ±0.2% they agree. A result without an uncertainty is only half a result.
 

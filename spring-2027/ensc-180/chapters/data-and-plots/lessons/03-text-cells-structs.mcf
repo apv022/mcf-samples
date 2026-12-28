@@ -23,8 +23,6 @@ id: text-cells-structs-notes
 title: Data that is not one table of numbers
 :::
 
-# Text, cell arrays and structures
-
 A test bench reports `"M3;torque=0.42Nm;OK"`. The number you need is buried in text. And once you have it, you want to keep the motor's name, its torque and its status together. A numeric matrix can do neither. This lesson adds three containers: text, cells and structs.
 
 ## Text is an array of characters

@@ -1,6 +1,6 @@
 ---
 id: mo-diatomics
-title: "\"Molecular orbitals of diatomic molecules\""
+title: "Molecular orbitals of diatomic molecules"
 estimated_duration: PT75M
 learning_outcomes:
   - id: mo-build
@@ -22,7 +22,7 @@ id: mo-diatomics-notes
 title: "Oxygen sticks to a magnet"
 :::
 
-# Oxygen sticks to a magnet
+## Oxygen sticks to a magnet
 
 Pour liquid oxygen between the poles of a strong magnet and it stays there, bridging the gap. So $\text{O}_2$ has unpaired electrons. But the Lewis structure O=O pairs all twelve. No rearrangement of dots repairs this. We need a model in which electrons belong to the entire molecule.
 

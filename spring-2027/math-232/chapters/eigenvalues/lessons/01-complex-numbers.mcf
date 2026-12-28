@@ -17,7 +17,7 @@ id: notes
 title: "Numbers in a plane"
 :::
 
-# Why a rotation needs new numbers
+## Why a rotation needs new numbers
 
 Which direction does a 90° rotation of the plane leave on its own line? None. So the matrix $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has no real "stretching factor", and the equation that would find one is $\lambda^2=-1$. Complex numbers solve that equation, and it turns out that they describe rotation exactly. You need them for the second half of this chapter, and they return in circuits, vibrations and signals.
 

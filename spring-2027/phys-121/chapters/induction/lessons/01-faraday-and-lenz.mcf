@@ -23,8 +23,6 @@ id: faraday-and-lenz-notes
 title: 'Electricity from change'
 :::
 
-# Faraday's law and Lenz's law
-
 A steady current makes a steady magnetic field. Does a steady magnetic field make a current? Michael Faraday tried for years and got nothing, until he noticed a flicker in his meter at the moment he switched the magnet *on*, and another when he switched it *off*. What counts isn't the field. It's the *change*. Nearly all the electricity you've ever used was made that way.
 
 ## Magnetic flux

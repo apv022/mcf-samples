@@ -18,8 +18,6 @@ id: error-guide-notes
 title: From the message to the cause
 :::
 
-# Error messages and silent faults
-
 Read the first line of the message, then go to the *last* line of your own code that is listed. Before you change anything, print the size and class of every variable in that line with `whos`. Most messages of a beginner are about sizes.
 
 ## Messages

@@ -10,7 +10,7 @@ id: notes
 title: "Before you start"
 :::
 
-# Mixed review
+## Mixed review
 
 Before each problem, decide whether you need the **whole matrix** or only a **number** about it. Many problems that look long have a short route: a determinant from properties, one entry from a cofactor, one unknown from Cramer's rule.
 

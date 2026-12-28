@@ -23,8 +23,6 @@ id: mobile-robots-notes
 title: Driving by numbers
 :::
 
-# Mobile robots: motion, odometry and control
-
 A robot vacuum cleaner has two driven wheels and no idea where it is, except for what its wheels tell it. How does it drive a curve, and how far off is its idea of its position after a minute? This lesson joins three things you already know: rotation, Euler's method and random errors.
 
 ## The motion model

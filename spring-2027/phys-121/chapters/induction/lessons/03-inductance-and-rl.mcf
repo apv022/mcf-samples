@@ -23,8 +23,6 @@ id: inductance-and-rl-notes
 title: 'Current with inertia'
 :::
 
-# Inductance, magnetic energy and RL circuits
-
 Unplug a vacuum cleaner while it's running, and a spark jumps in the socket. The circuit was broken, yet the current seemed determined to continue. A coil resists any change of its current, much as a heavy cart resists any change of its velocity. That property is inductance.
 
 ## Self-inductance

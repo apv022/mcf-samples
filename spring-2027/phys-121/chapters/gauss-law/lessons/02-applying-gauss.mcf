@@ -23,8 +23,6 @@ id: applying-gauss-notes
 title: 'Symmetry does the work'
 :::
 
-# Finding fields with Gauss's law
-
 Gauss's law is always true. It is only sometimes *useful* for finding a field. The left side is an integral of the unknown $\vec E$. To solve for $E$ we have to pull it out of the integral, and we can do that only when symmetry tells us beforehand that $E$ is constant over parts of the surface and either perpendicular or parallel to it. Three symmetries work.
 
 | Symmetry of the charge | Direction of $\vec E$ | Gaussian surface | Flux |

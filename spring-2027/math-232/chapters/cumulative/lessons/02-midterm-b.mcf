@@ -14,7 +14,7 @@ id: rules
 title: "Before you start"
 :::
 
-# Test 2
+## Test 2
 
 **Range:** subspaces, independence, basis, dimension, rank, coordinates, abstract spaces; linear transformations and their matrices; eigenvalues, eigenvectors and diagonalization. Row reduction is assumed.
 
