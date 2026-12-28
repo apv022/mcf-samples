@@ -1,0 +1,145 @@
+---
+id: syntax-sheet
+title: MATLAB syntax sheet
+description: 'The commands of this course, by task, with one line each. Everything works in MATLAB and in Octave 8 unless marked.'
+estimated_duration: PT25M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+completion:
+  all:
+  - activity: syntax-sheet-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: syntax-sheet-notes
+title: Syntax by task
+:::
+
+# MATLAB syntax sheet
+
+Look things up here while you program. To learn them, cover the right-hand column and predict it. Every command has built-in help: `help name` in the command window, `doc name` in the browser.
+
+## Numbers, variables, output
+
+| Write | Meaning |
+|---|---|
+| `x = 5;` | assign; the semicolon suppresses the display |
+| `1.2e-3`, `pi`, `Inf`, `NaN`, `eps` | constants; `eps` is $2.2\times10^{-16}$ |
+| `^` then unary `-` then `* /` then `+ -` then `:` then comparisons then `&` then `\|` | precedence, strongest first; `-2^2` is −4 |
+| `mod(a,b)`, `rem(a,b)`, `floor`, `ceil`, `round`, `fix` | remainders and rounding |
+| `sqrt`, `exp`, `log` (natural), `log10`, `log2`, `abs`, `sign` | functions of each element |
+| `sin(x)`, `sind(x)`, `atan2(y,x)`, `deg2rad`, `rad2deg` | radians; `d` means degrees |
+| `fprintf('%6.2f m\n', x)` | formatted text; the format is reused until all data are printed |
+| `%d %f %e %g %s %%` | whole number, fixed, exponent, short form, text, percent sign |
+| `s = sprintf(...)`, `disp(x)`, `num2str(x)` | text into a variable; quick display; number to text |
+| `clc`, `clear`, `close all`, `who`, `whos` | clean up; list variables with their sizes |
+
+## Arrays
+
+| Write | Meaning |
+|---|---|
+| `[1 2 3]`, `[1; 2; 3]`, `[1 2; 3 4]` | row, column, matrix |
+| `a:h:b`, `linspace(a,b,n)` | fixed step; fixed number of points |
+| `zeros(m,n)`, `ones(m,n)`, `eye(n)`, `rand(m,n)`, `randn(m,n)`, `randi([a b],m,n)` | special and random matrices |
+| `size(A)`, `size(A,1)`, `numel(A)`, `length(v)`, `isempty(A)` | sizes |
+| `A(i,j)`, `A(i,:)`, `A(:,j)`, `A(end,1)`, `A(:)` | element, row, column, last row, everything as one column |
+| `A(2,:) = []` | delete row 2 |
+| `A'`, `reshape(A,m,n)`, `[A B]`, `[A; B]`, `repmat(A,m,n)`, `kron(A,B)` | transpose, rearrange, join, repeat |
+| `.*  ./  .^` against `*  /  ^` | element by element against matrix operations |
+| `sum(A)`, `sum(A,2)`, `mean`, `max`, `min`, `prod`, `cumsum`, `diff`, `sort` | work down the columns; second argument 2: along the rows |
+| `[m, k] = max(v)`, `[s, i] = sort(v)` | value and position; sorted values and their old positions |
+| `v(v > 3)`, `find(v > 3)`, `any(c)`, `all(c)`, `sum(c)` | select, positions, at least one, all, count |
+| `~  &  \|  ==  ~=` | not, and, or, equal, not equal, element by element |
+
+## Programs
+
+```matlab
+function [a, p] = rect_info(w, h)
+%RECT_INFO  Area and perimeter of a rectangle (inputs in m).
+if nargin < 2
+    h = w;                      % one input: a square
+end
+a = w.*h;
+p = 2*(w + h);
+end
+
+[a, p] = rect_info(3);
+for k = 1:2
+    fprintf('pass %d\n', k)
+end
+n = 0;
+while 2^n < 100
+    n = n + 1;
+end
+if a > 8 && p < 13
+    msg = 'ok';
+elseif a > 8
+    msg = 'long';
+else
+    msg = 'small';
+end
+switch msg
+    case {'ok', 'long'}
+        fprintf('%s: a=%d p=%d n=%d\n', msg, a, p, n)
+    otherwise
+        error('unexpected: %s', msg)
+end
+```
+```text
+pass 1
+pass 2
+ok: a=9 p=12 n=7
+```
+
+| Write | Meaning |
+|---|---|
+| `f = @(x) x.^2 + c;` | anonymous function; `c` is stored now |
+| `feval(f,2)`, `f(2)` | call a function handle |
+| `&&`, `\|\|` | and, or for single values; the second part is skipped if the first decides |
+| `break`, `continue`, `return` | leave the loop; next pass; leave the function |
+| `error('name: text %g', x)`, `warning(...)`, `assert(cond, 'text')` | stop, warn, test |
+| `try ... catch err, disp(err.message), end` | handle an error |
+| `tic; ...; toc` | measure time |
+| `dbstop if error` | stop at the crash with all variables visible |
+
+## Text, cells, structs, files
+
+| Write | Meaning |
+|---|---|
+| `strcmp(a,b)`, `strcmpi`, `strrep`, `strsplit`, `strjoin`, `strtrim`, `upper`, `lower` | compare (never with `==`), replace, split, join, trim, change case |
+| `str2double('3.5')`, `dec2bin(5,8)`, `bin2dec('101')`, `double('A')`, `char(65)` | conversions |
+| `c = {1,'two',[3 4]}`, `c{2}`, `c(2)` | cell array; content; smaller cell array |
+| `s.mass = 4`, `s(2).mass = 7`, `[s.mass]`, `fieldnames(s)`, `isfield(s,'mass')` | structures |
+| `dlmread(f, ',', 1, 0)`; MATLAB: `readmatrix(f)`, `readtable(f)` | read numbers |
+| `fopen`, `fprintf(fid,...)`, `fclose`, `save`, `load` | write text files; store variables |
+
+## Plots
+
+| Write | Meaning |
+|---|---|
+| `plot(x,y,'o', xm,ym,'-')`, `hold on` | measured points and model line; keep adding |
+| `xlabel('Time (s)')`, `ylabel`, `title`, `legend('a','b')`, `grid on` | labels |
+| `semilogy`, `semilogx`, `loglog` | logarithmic axes |
+| `subplot(m,n,k)`, `axis equal`, `xlim([a b])`, `ylim` | layout and range |
+| `bar`, `stairs`, `stem`, `errorbar`, `histogram` (Octave: `hist`) | other chart types |
+| `[X,Y] = meshgrid(x,y); surf(X,Y,Z)`, `contour`, `imagesc(A)`, `colorbar`, `axis image` | two variables |
+| `print('-dpng','-r300','fig.png')` | save the figure |
+
+## Numerical work
+
+| Write | Meaning |
+|---|---|
+| `x = A\b`, `norm(A*x-b)`, `cond(A)`, `rank(A)`, `det(A)` | solve and judge |
+| `polyfit(x,y,n)`, `polyval(p,x)`, `roots(p)`, `conv(p,q)`, `polyder(p)`, `polyint(p)` | polynomials, highest power first |
+| `interp1(x,y,xq,'linear')` (`'pchip'`, `'spline'`) | interpolation |
+| `trapz(x,y)`, `cumtrapz(x,y)`, `integral(f,a,b)` | integrals of data and of functions |
+| `gradient(y,h)`, `diff(y)./diff(x)` | derivatives of data |
+| `fzero(f,[a b])`, `fminsearch(f,x0)`, `fminbnd(f,a,b)` | root, minimum |
+| `[t,y] = ode45(f,[t0 t1],y0,odeset('RelTol',1e-8))` | differential equations; `f(t,y)` returns a column |
+| `rng(1)`, `mean`, `std`, `var`, `median` | random seed, statistics |
+| `filter(b,a,x)`, `conv(x,h,'same')`, `fft(x)`, `conv2(I,K,'same')`, `median(...)` | signals and images |
+
+:::mcf-end

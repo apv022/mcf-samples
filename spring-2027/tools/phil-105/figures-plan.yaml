@@ -1,0 +1,144 @@
+# Interactive figures proposed for PHIL 105. Not built yet. `after` is the exact heading in the lesson's notes that the figure should follow.
+# `check` values were recomputed by figures_plan_check() in checks.py.
+course: spring-2027-phil-105
+figures:
+  - id: knock-out-map
+    lesson: argument-maps
+    after: "What a map tells you"
+    kind: clickable argument map
+    learner_changes: "Clicks a claim to mark it false; switches a pair of premises between linked and independent."
+    should_notice: "A linked partner falls with the claim, an independent line survives, and a chain breaks below the break. The conclusion fades only when no line is left, and is then marked 'unsupported', never 'false'."
+    logic: "An arrow is live if every claim at its tail is live. A sub-conclusion is live if at least one live arrow reaches it."
+    parameters: {maps: ["1 + 2 -> 3, 3 -> 5, 4 -> 5", "1 + 2 -> 4, 3 -> 4, 4 -> 7, 5 + 6 -> 7"]}
+    question: "In 1 + 2 -> 3, 3 -> 5, 4 -> 5, which single claim (1 to 4) can be false and still leave exactly one arrow into 5?"
+    answer: "Any one of them. Losing 1, 2 or 3 leaves 4 -> 5, and losing 4 leaves 3 -> 5."
+  - id: four-cards
+    lesson: necessary-sufficient
+    after: "Contrapositive, converse, inverse"
+    kind: card puzzle
+    learner_changes: "Turns cards over, and changes the rule or the setting (letters and numbers, or drinks and ages)."
+    should_notice: "Only a card that could show 'P and not Q' is worth turning. The Q card can't break the rule."
+    logic: "Rule P -> Q is broken only by P with not-Q. Turn the P card and the not-Q card."
+    parameters: {cards: [P, not-P, Q, not-Q], settings: 3}
+    question: "The rule is 'if there is a vowel, there is an even number', and the cards show E, T, 6 and 3. Which must be turned?"
+    answer: "E and 3."
+  - id: truth-table-builder
+    lesson: table-validity
+    after: "The method"
+    kind: interactive truth table
+    learner_changes: "Types or picks premises and a conclusion (up to 3 letters), fills in columns, and asks for bad rows to be marked."
+    should_notice: "One bad row is enough for 'invalid', and it reads as a story. Swapping Q for not-P in the premise turns affirming the consequent into something else entirely."
+    logic: "Bad row: all premises T, conclusion F."
+    parameters: {letters: [1, 3], connectives: [not, and, or, if-then, iff]}
+    question: "For P -> Q, Q or R, therefore P or R: how many bad rows are there?"
+    check: {bad_rows: 1}
+  - id: venn-tester
+    lesson: syllogisms
+    after: "The method"
+    kind: three-circle Venn diagram
+    learner_changes: "Chooses the form (A, E, I, O) and the terms of each premise, then shades regions and drags an X, and checks the work."
+    should_notice: "Shading first often decides where the X goes. An X left on a line means that the premises don't settle it. The conclusion is read off and never drawn."
+    logic: "8 regions as numbered in the lesson; a form is valid if the conclusion holds in every filling of the regions that makes the premises true."
+    parameters: {premise_1: "A/E/I/O with P and M", premise_2: "A/E/I/O with S and M", terms: "three word sets"}
+    question: "How many regions are shaded by 'All S are M' and 'No M are P'?"
+    check: {shaded: 4}
+  - id: sampling-dots
+    lesson: sampling
+    after: "2. How large it is"
+    kind: simulation
+    learner_changes: "True percentage p (10 to 90), sample size n (25 to 10 000), a bias slider that makes one group likelier to be picked, and the number of repeated samples (up to 500)."
+    should_notice: "The spread shrinks as 1/sqrt(n): four times the sample halves it. With bias, a larger n gives a narrow spread around the wrong value."
+    formulas: ["rule-of-thumb margin = 1/sqrt(n)", "95% margin = 1.96 sqrt(p(1-p)/n)", "biased centre = p w / (p w + 1 - p), w = relative chance of picking a 'yes'"]
+    parameters: {p: [0.1, 0.9], n: [25, 10000], w: [0.5, 2.0], default: {p: 0.5, n: 400, w: 1}}
+    question: "Set p = 50% and w = 1.5. Around what value do the samples gather, and does raising n from 400 to 10 000 bring them nearer to 50%?"
+    check: {biased_centre: 0.6}
+    answer: "Around 60%, and no: they gather more tightly around 60%."
+  - id: mean-median-drag
+    lesson: interpreting-statistics
+    after: "Averages"
+    kind: number line with draggable points
+    learner_changes: "Drags any of seven incomes (20 to 200 thousand dollars) and adds or removes a point."
+    should_notice: "Dragging the top value to the right moves the mean and leaves the median where it is, until the point passes another."
+    formulas: ["mean = sum / n", "median = middle value"]
+    parameters: {start: [38, 40, 41, 42, 45, 47, 160]}
+    question: "Move the 160 down to 60. What happens to the mean and to the median?"
+    check: {mean_before: 59, median: 42, mean_after: 44.714}
+  - id: simpson-mixer
+    lesson: interpreting-statistics
+    after: "Combined groups: Simpson's paradox"
+    kind: two linked bars
+    learner_changes: "The share of hard cases that each of two clinics treats (0 to 100%), and the success rates for easy and hard cases."
+    should_notice: "A clinic that is better in both groups can be worse overall when it takes more hard cases. With equal shares the reversal can't happen."
+    formulas: ["overall = (1 - h) e + h d, h = share of hard cases, e and d = success rates for easy and hard cases"]
+    parameters: {X: {e: 0.9, d: 0.3}, Y: {e: 0.8, d: 0.2}, hX: [0, 1], hY: [0, 1]}
+    question: "X is 10 points better on each kind of case. Y treats 10% hard cases. Above what share of hard cases does X look worse overall?"
+    check: {threshold: 0.2667}
+  - id: regression-to-mean
+    lesson: correlation-causation
+    after: "Regression to the mean"
+    kind: simulation scatter plot
+    learner_changes: "The share of a score that is luck (0 to 100%), the cut-off for picking the top or bottom group, and 'test again'."
+    should_notice: "The picked group moves back towards the average with no treatment at all, more so when luck plays a larger part. With no luck there's no movement."
+    formulas: ["score = skill + luck", "expected second score = mean + r (first score - mean), r = var(skill) / (var(skill) + var(luck))"]
+    parameters: {r: [0, 1], cut: [5, 30], people: 200, default: {r: 0.5, cut: 10}}
+    question: "With r = 0.5 and an average of 60, a group averaged 80 on the first test. What do you expect on the second, with no coaching?"
+    check: {expected: 70}
+  - id: many-tries
+    lesson: designing-experiments
+    after: "Many tries"
+    kind: simulation
+    learner_changes: "The number of useless treatments tested (1 to 40) and the threshold (0.01, 0.05, 0.10); presses 'run'."
+    should_notice: "With twenty useless treatments at 0.05, about one 'significant' result per run is normal, and most runs have at least one."
+    formulas: ["P(at least one) = 1 - (1 - a)^k", "expected false alarms = a k"]
+    parameters: {k: [1, 40], a: [0.01, 0.05, 0.1], default: {k: 20, a: 0.05}}
+    question: "How many useless treatments must be tested at 0.05 before a false alarm is more likely than not?"
+    check: {k: 14}
+  - id: base-rate-grid
+    lesson: base-rates
+    after: "Count things"
+    kind: grid of 1000 dots
+    learner_changes: "Base rate (0.1% to 50%), sensitivity (50% to 100%), false positive rate (0% to 30%)."
+    should_notice: "With a rare condition most of the positives are false, even with a good test. Raising the base rate changes the answer more than improving the sensitivity does."
+    formulas: ["PPV = b s / (b s + (1 - b) f)"]
+    parameters: {b: [0.001, 0.5], s: [0.5, 1], f: [0, 0.3], default: {b: 0.02, s: 0.9, f: 0.05}}
+    question: "With sensitivity 90% and a false positive rate of 5%, how common must the condition be for a positive to be right half the time?"
+    check: {b: 0.0526}
+  - id: bayes-odds-slider
+    lesson: bayes-updating
+    after: "The odds form"
+    kind: slider with a unit square
+    learner_changes: "Prior (1% to 99%), P(E | H), P(E | not-H), and the number of independent pieces of such evidence (1 to 5)."
+    should_notice: "Only the ratio of the two likelihoods matters. When they're equal nothing moves, however large they are. Two people with different priors get closer as evidence builds up."
+    formulas: ["posterior odds = prior odds x LR^m", "p = odds / (1 + odds)"]
+    parameters: {prior: [0.01, 0.99], pEH: [0.01, 1], pEnotH: [0.01, 1], m: [1, 5], default: {prior: 0.2, pEH: 0.8, pEnotH: 0.1, m: 1}}
+    question: "Start at 1% with LR = 10. How many independent pieces of evidence take you past 90%?"
+    check: {m: 3}
+  - id: calibration-quiz
+    lesson: confirmation-calibration
+    after: "Calibration"
+    kind: self-test with a plot
+    learner_changes: "Answers 20 factual true-or-false questions, each with a confidence from 50% to 100%."
+    should_notice: "Their own points against the diagonal: below it means overconfident. With 20 answers the plot is rough, and the figure says so."
+    formulas: ["for each confidence level: share right = right / answered"]
+    parameters: {questions: 20, levels: [50, 60, 70, 80, 90, 100]}
+    question: "Which of your confidence levels is farthest from the diagonal, and on how many answers does it rest?"
+  - id: break-even-slider
+    lesson: decisions-uncertainty
+    after: "Expected value"
+    kind: adjustable plot
+    learner_changes: "The probability of rain, and the four payoffs, for an outdoor and an indoor event."
+    should_notice: "Two straight lines cross at the break-even probability. Near the crossing a better forecast is worth most, and far from it the forecast hardly matters."
+    formulas: ["EV_out = (1 - r) a + r b", "EV_in = c", "r* = (a - c) / (a - b)"]
+    parameters: {a: [0, 3000], b: [-1000, 1000], c: [0, 2000], default: {a: 2000, b: -500, c: 900}}
+    question: "Raise the loss when it rains from 500 to 1500 dollars. Where is the new break-even point?"
+    check: {r: 0.3143}
+  - id: missing-denominator
+    lesson: assignment-two-sides
+    after: "A tool for question 2"
+    kind: slider with two bars
+    learner_changes: "The share of rides that take place at night (5% to 95%), with 26 night injuries and 14 day injuries fixed."
+    should_notice: "The same 65% makes night riding seven times as risky, equally risky or less risky, depending on a figure that the letter leaves out."
+    formulas: ["ratio = (26/14) (1 - s) / s"]
+    parameters: {s: [0.05, 0.95], default: 0.2}
+    question: "For which shares of night rides is night riding at least twice as risky as day riding?"
+    check: {s_max: 0.4815}

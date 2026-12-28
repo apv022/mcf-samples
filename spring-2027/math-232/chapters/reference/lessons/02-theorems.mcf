@@ -1,0 +1,91 @@
+---
+id: ref-theorems
+title: "Theorem sheet and the invertible matrix theorem"
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: theorems
+title: "Statements you should be able to quote"
+:::
+
+## The invertible matrix theorem
+
+For an $n\times n$ matrix $A$ the following are equivalent. If one is true, all are; if one is false, all are.
+
+| About | Statement |
+|---|---|
+| Inverse | $A$ is invertible. There is a $C$ with $CA=I$. There is a $D$ with $AD=I$. $A^{\mathsf T}$ is invertible. |
+| Reduction | The RREF of $A$ is $I$. $A$ has $n$ pivots. $A$ is a product of elementary matrices. |
+| Systems | $A\mathbf x=\mathbf0$ has only the trivial solution. $A\mathbf x=\mathbf b$ is consistent for every $\mathbf b$. $A\mathbf x=\mathbf b$ has exactly one solution for every $\mathbf b$. |
+| Columns | The columns are independent. The columns span $\mathbb R^n$. The columns form a basis of $\mathbb R^n$. (The same for the rows.) |
+| Dimension | $\operatorname{rank}A=n$. $\operatorname{Nul}A=\{\mathbf0\}$. $\operatorname{Col}A=\mathbb R^n$. |
+| Transformation | $\mathbf x\mapsto A\mathbf x$ is one-to-one. $\mathbf x\mapsto A\mathbf x$ is onto. |
+| Determinant | $\det A\neq0$. |
+| Eigenvalues | 0 is not an eigenvalue of $A$. |
+| Orthogonality | $(\operatorname{Col}A)^\perp=\{\mathbf0\}$. $A^{\mathsf T}A$ is invertible. |
+| Singular values | $A$ has $n$ nonzero singular values. |
+
+**It is only for square matrices.** For an $m\times n$ matrix the list splits in two:
+
+- *Injective side* (pivot in every **column**, needs $n\le m$): independent columns, only the trivial solution, one-to-one, at most one solution for each $\mathbf b$, $A^{\mathsf T}A$ invertible.
+- *Surjective side* (pivot in every **row**, needs $m\le n$): columns span $\mathbb R^m$, a solution for every $\mathbf b$, onto.
+
+**Diagonalizable is not on the list.** Neither property implies the other.
+
+## Systems
+
+- A linear system has no solution, exactly one, or infinitely many.
+- It is consistent exactly when the constants column of an echelon form of $[A\mid\mathbf b]$ has no pivot, that is, when $\mathbf b$ is in $\operatorname{Col}A$.
+- If $A\mathbf p=\mathbf b$, then the solution set of $A\mathbf x=\mathbf b$ is $\mathbf p$ plus all solutions of $A\mathbf x=\mathbf0$.
+
+## Bases and dimension
+
+- If a space has a basis of $n$ vectors, then every basis has $n$ vectors, any $n+1$ vectors are dependent, and fewer than $n$ can't span.
+- In an $n$-dimensional space, $n$ vectors that are independent *or* spanning form a basis.
+- A subspace of an $n$-dimensional space has dimension at most $n$. It equals $n$ only for the whole space.
+- $\operatorname{rank}A=\operatorname{rank}A^{\mathsf T}$, and $\operatorname{rank}A+\dim\operatorname{Nul}A=n$.
+- $\operatorname{rank}(AB)$ is at most $\operatorname{rank}A$ and at most $\operatorname{rank}B$.
+
+## Eigenvalues
+
+- Eigenvectors for different eigenvalues are independent.
+- $A$ ($n\times n$) is diagonalizable exactly when it has $n$ independent eigenvectors, that is, when the dimensions of its eigenspaces add to $n$.
+- $n$ different eigenvalues are enough. They aren't necessary.
+- The dimension of an eigenspace is at least 1 and at most the multiplicity of the eigenvalue.
+- Similar matrices have the same characteristic polynomial, eigenvalues, trace, determinant and rank. They usually don't have the same eigenvectors.
+- Non-real eigenvalues of a real matrix come in conjugate pairs, with conjugate eigenvectors.
+- A stochastic matrix has eigenvalue 1. If it is regular, there is exactly one steady state, and every start converges to it.
+
+## Orthogonality
+
+- Nonzero vectors that are pairwise orthogonal are independent.
+- $(\operatorname{Row}A)^\perp=\operatorname{Nul}A$ and $(\operatorname{Col}A)^\perp=\operatorname{Nul}A^{\mathsf T}$. Also $\dim W+\dim W^\perp=n$.
+- Each $\mathbf y$ splits in exactly one way as $\mathbf y=\hat{\mathbf y}+\mathbf z$ with $\hat{\mathbf y}$ in $W$ and $\mathbf z$ in $W^\perp$. The point of $W$ closest to $\mathbf y$ is $\hat{\mathbf y}$.
+- $\lvert\mathbf u\cdot\mathbf v\rvert\le\lVert\mathbf u\rVert\lVert\mathbf v\rVert$ (Cauchy-Schwarz) and $\lVert\mathbf u+\mathbf v\rVert\le\lVert\mathbf u\rVert+\lVert\mathbf v\rVert$ (triangle inequality).
+- The least squares solutions of $A\mathbf x=\mathbf b$ are the solutions of $A^{\mathsf T}A\mathbf x=A^{\mathsf T}\mathbf b$. There is always at least one, and exactly one when the columns of $A$ are independent.
+- An orthogonal matrix keeps lengths and angles. Its determinant is $\pm1$.
+
+## Symmetric matrices
+
+- **Spectral theorem.** A real matrix is symmetric exactly when $A=QDQ^{\mathsf T}$ with $Q$ orthogonal and $D$ real and diagonal.
+- Eigenvectors of a symmetric matrix for different eigenvalues are orthogonal.
+- A symmetric matrix is positive definite exactly when all its eigenvalues are positive.
+- Every matrix has a singular value decomposition. Cutting it off after $k$ terms gives the best approximation of rank at most $k$ (Eckart-Young).
+
+## False friends
+
+Each of these looks like a rule and isn't one. Keep a counterexample in mind for each.
+
+| Not true in general | Counterexample |
+|---|---|
+| $AB=BA$ | $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$, $B=\begin{bmatrix}1&0\\0&0\end{bmatrix}$ |
+| $AB=O$ implies $A=O$ or $B=O$ | $A=B=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ |
+| $\det(A+B)=\det A+\det B$ | $A=B=I$, $n=2$: $4\neq2$ |
+| Row operations keep the eigenvalues | $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ reduces to $I$ |
+| Row operations keep the column space | $\begin{bmatrix}1&0\\1&0\end{bmatrix}$ reduces to $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ |
+| $Q^{\mathsf T}Q=I$ implies $QQ^{\mathsf T}=I$ | any non-square $Q$ with orthonormal columns |
+| Repeated eigenvalue means not diagonalizable | $I$ |
+
+:::mcf-end

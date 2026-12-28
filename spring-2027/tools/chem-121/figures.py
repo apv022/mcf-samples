@@ -449,6 +449,27 @@ def colig():
     xs = 2.35; ys = .45+.9*(xs/3)**1.5; a.curve(lambda x: ys+(h(x)-h(xs)) if x > 0 else 0, xs, 9.9, RED, d='6 4'); g.line(a.X(xs), a.Y(ys), a.X(xs-.3), a.Y(9.6), RED, 2.2, '6 4')
     g.line(a.X(0), a.Y(6.2), a.X(10), a.Y(6.2), GREY, 1.1, '3 3'); g.text(a.X(5.0), a.Y(6.45), '1 atm', 12, GREY); g.text(a.X(1.1), a.Y(7.5), 'solid', 13); g.text(a.X(4.6), a.Y(4.6), 'liquid', 13); g.text(a.X(8.6), a.Y(1.6), 'gas', 13)
     g.text(a.X(3.0), a.Y(8.6), 'solvent', 12.5, BLUE, 'start'); g.text(a.X(3.0), a.Y(7.8), 'dashed: solution', 12.5, RED, 'start'); g.save()
+def periodic():
+    E = json.load(open(os.path.join(HERE, 'elements.json')))
+    def cell(g, x, y, w, h, e, f):
+        g.rect(x, y, w, h, f, GREY, .8); g.text(x+w/2, y+12, e['Z'], 10.5, GREY); g.text(x+w/2, y+28, e['s'], 15.5, wt='bold')
+        g.text(x+w/2, y+40, e['aw'], 10.5 if w > 38 else 9.6)
+    g = S('periodic-main', 'Main-group elements, periods 1 to 6', 360, 322); w, h = 42, 44; G = [1, 2, 13, 14, 15, 16, 17, 18]
+    for i, k in enumerate(G): g.text(23+w*i+w/2-1, 14, k, 12, BLUE, wt='bold')
+    for p in range(1, 7): g.text(10, 20+h*(p-1)+27, p, 12, BLUE, wt='bold')
+    for e in E:
+        if e['g'] in G and e['p'] <= 6:
+            nonm = e['s'] in 'H C N O F P S Cl Se Br I'.split(); f = '#dbeafe' if nonm else '#dcf2e4' if e['g'] == 18 else '#fdf0cd' if e['s'] in 'B Si Ge As Sb Te'.split() else '#ffffff'
+            cell(g, 22+w*G.index(e['g']), 20+h*(e['p']-1), w, h, e, f)
+    for i, (c, t) in enumerate((('#ffffff', 'metal'), ('#fdf0cd', 'metalloid'), ('#dbeafe', 'nonmetal'), ('#dcf2e4', 'noble gas'))):
+        x = 24+[0, 68, 156, 240][i]; g.rect(x, 295, 13, 13, c, GREY, .8); g.text(x+18, 306, t, 12, an='start')
+    g.save()
+    g = S('periodic-d', 'Transition metals, periods 4 to 6', 360, 176); w = 34.2; Y0 = 22
+    for k in range(3, 13): g.text(16+w*(k-3)+w/2, 14, k, 12, BLUE, wt='bold')
+    for p in (4, 5, 6): g.text(7, Y0+h*(p-4)+27, p, 12, BLUE, wt='bold')
+    for e in E:
+        if 3 <= (e['g'] or 0) <= 12 and e['p'] <= 6: cell(g, 16+w*(e['g']-3), Y0+h*(e['p']-4), w, h, e, '#ffffff')
+    g.text(16, 170, 'Ce to Lu (58 to 71) follow La and are left out here.', 11.5, GREY, 'start'); g.save()
 def makeall():
     whmis(); meniscus(); targets(); titration(); beer(); calib(); coolcurve(); limiting(); combustion(); overwater(); mb(); zfac(); hess(); cup(); spectrum(); photo(); hlevels(); orbitals(); radial(); orbE(); ie(); bh()
     pecurve(); lewis(); nitrate(); vsepr(); polar(); hybrid(); ethene(); moh2()
@@ -456,6 +477,6 @@ def makeall():
     bands(); hbond(); bp(); heating()
     phase('phase-water', 'Phase diagram of water', '', '0.01 °C, 0.611 kPa', '374 °C, 221 bar', 115, ['1 atm', (143, '0 °C'), (257, '100 °C')], True)
     phase('phase-co2', 'Phase diagram of carbon dioxide', '', '−56.6 °C, 5.2 bar', '31 °C, 73.8 bar', 196, ['1 atm', (113, '−78.5 °C')], False)
-    cells(); colig()
+    cells(); colig(); periodic()
     json.dump(TITLES, open(os.path.join(HERE, 'figures.json'), 'w'), ensure_ascii=False, indent=1)
 if __name__ == '__main__': makeall(); print(len(TITLES), 'figures')

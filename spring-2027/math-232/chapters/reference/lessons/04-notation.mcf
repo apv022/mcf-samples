@@ -1,0 +1,76 @@
+---
+id: ref-notation
+title: "Notation and vocabulary"
+estimated_duration: PT15M
+---
+
+:::mcf-activity
+type: notes
+id: notation
+title: "Symbols, words and look-alikes"
+:::
+
+## Symbols in this course, and what else you may see
+
+| Here | Meaning | Also written |
+|---|---|---|
+| $\mathbf v$ | Vector (a column unless stated otherwise) | $\vec v$, $\underline v$ by hand |
+| $(1,2,3)$ | The **column** vector with these entries, written flat to save space | $\begin{bmatrix}1&2&3\end{bmatrix}^{\mathsf T}$ |
+| $\mathbf e_i$ | Standard basis vector, column $i$ of $I$ | $\mathbf i,\mathbf j,\mathbf k$ in $\mathbb R^3$ |
+| $A^{\mathsf T}$ | Transpose | $A^T$, $A'$ (MATLAB) |
+| $O$, $\mathbf0$ | Zero matrix, zero vector | $0$ |
+| $\det A$ | Determinant | $\lvert A\rvert$, or vertical bars around the entries |
+| $\operatorname{tr}A$ | Trace, the sum of the diagonal | |
+| $\operatorname{span}\{\dots\}$ | All linear combinations | |
+| $\operatorname{Col}A$, $\operatorname{Nul}A$, $\operatorname{Row}A$ | Column, null and row space | $\operatorname{col}(A)$, $\operatorname{null}(A)$, $\operatorname{row}(A)$; "image" and "kernel" |
+| $\dim\operatorname{Nul}A$ | Nullity | $\operatorname{nullity}(A)$ |
+| $[\mathbf x]_{\mathcal B}$ | Coordinates of $\mathbf x$ in the basis $\mathcal B$ | $(\mathbf x)_{\mathcal B}$ |
+| $P_n$ | Polynomials of degree at most $n$; the dimension is $n+1$ | $\mathbb P_n$, $\mathcal P_n$ |
+| $\ker T$ | All $\mathbf x$ with $T(\mathbf x)=\mathbf0$ | |
+| $S\circ T$ | First $T$, then $S$ | $ST$ |
+| $\bar z$, $\lvert z\rvert$, $\arg z$ | Conjugate, modulus, argument | $z^\ast$ |
+| $W^\perp$ | Orthogonal complement ("W perp") | |
+| $\operatorname{proj}_W\mathbf y$, $\hat{\mathbf y}$ | Orthogonal projection onto $W$ | |
+| $\hat{\mathbf x}$ | Least squares solution | $\bar{\mathbf x}$, $\mathbf x^\ast$ |
+| $\sigma_i$, $\Sigma$ | Singular values, and the matrix that holds them | $s_i$, $S$ |
+
+## Words that are easy to mix up
+
+| Pair | Difference |
+|---|---|
+| Echelon form / **reduced** echelon form | The reduced form also has pivots equal to 1 and zeros **above** them. Only the reduced form is unique. |
+| Trivial solution / no solution | $\mathbf x=\mathbf0$ **is** a solution. A homogeneous system always has it. |
+| Span / basis | A spanning set may have too many vectors. A basis has none to spare. |
+| $\mathbb R^3$ / "3-dimensional" | A plane in $\mathbb R^3$ is 2-dimensional, though its vectors have 3 entries. |
+| Null space / column space | For an $m\times n$ matrix the first lives in $\mathbb R^n$, the second in $\mathbb R^m$. |
+| Orthogonal set / orthonormal set | Orthonormal also means unit length. |
+| Orthogonal **matrix** | Its columns are ortho**normal** and it is square. The name is misleading but fixed. |
+| Singular / singular value | A singular matrix has no inverse. A singular value is a number that every matrix has. |
+| Similar / row equivalent | $B=P^{-1}AP$ keeps the eigenvalues. $B=EA$ keeps the solutions of $A\mathbf x=\mathbf0$. |
+| Eigenspace / eigenvector | The eigenspace contains $\mathbf0$. An eigenvector is never $\mathbf0$. |
+| Multiplicity / dimension of the eigenspace | The first counts the root in the characteristic polynomial, the second counts independent eigenvectors. |
+| Sink / source / saddle | All solutions decay / all grow / both occur. |
+
+## A convention to check in your lectures
+
+Here a **stochastic matrix** has *columns* that add to 1, and a state is a column vector: $\mathbf x_{k+1}=P\mathbf x_k$. Some books and most statistics courses use *rows* that add to 1, with $\mathbf x_{k+1}^{\mathsf T}=\mathbf x_k^{\mathsf T}P$. One matrix is the transpose of the other.
+
+In a $QR$ factorization this course takes the diagonal of $R$ positive. NumPy and MATLAB may return negative signs. In the change of basis from $\mathcal B$ to $\mathcal C$, books differ in where they write the two letters. Go by the rule: the columns are the **old** basis vectors in the **new** coordinates.
+
+## Software names
+
+| Task | Python (NumPy) | MATLAB |
+|---|---|---|
+| Matrix product | `A @ B` | `A * B` |
+| Transpose | `A.T` | `A.'` |
+| Solve $A\mathbf x=\mathbf b$ | `np.linalg.solve(A, b)` | `A \ b` |
+| Least squares | `np.linalg.lstsq(A, b, rcond=None)[0]` | `A \ b` |
+| Determinant, rank | `np.linalg.det(A)`, `np.linalg.matrix_rank(A)` | `det(A)`, `rank(A)` |
+| Inverse (rarely needed) | `np.linalg.inv(A)` | `inv(A)` |
+| Eigenvalues and vectors | `np.linalg.eig(A)`, for symmetric `np.linalg.eigh(A)` | `[V,D] = eig(A)` |
+| $QR$, SVD | `np.linalg.qr(A)`, `np.linalg.svd(A)` | `[Q,R] = qr(A)`, `[U,S,V] = svd(A)` |
+| Exact RREF | `sympy.Matrix(A).rref()` | `rref(A)` (decimal) |
+
+`A * B` in NumPy and `A .* B` in MATLAB multiply entry by entry. That is not the matrix product. `np.linalg.svd` returns $V^{\mathsf T}$, while MATLAB returns $V$.
+
+:::mcf-end

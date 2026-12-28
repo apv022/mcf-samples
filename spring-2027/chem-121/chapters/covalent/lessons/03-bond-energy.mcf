@@ -1,7 +1,7 @@
 ---
 id: bond-energies
 title: "\"Bond order, length and energy\""
-estimated_duration: PT50M
+estimated_duration: PT60M
 learning_outcomes:
   - id: bond-trends
     statement: "Relate bond order, length and energy."
@@ -89,6 +89,16 @@ $$
 $$
 
 **Check.** Some books count "one π bond broken" ($611-345 = 266$): $266+190-550 = -94$. The same.
+
+## Worked example 3: measuring resonance
+
+*One mole of gaseous benzene, $\text{C}_6\text{H}_6$, needs 5525 kJ to be split into separate atoms (from formation enthalpies). Compare this with a structure that has three fixed C–C and three fixed C=C bonds.*
+
+**Estimate for the fixed structure.** $3(345)+3(611)+6(415) = 1035+1833+2490 = 5358$ kJ.
+
+**Compare.** The real molecule needs $5525-5358 = 167$ kJ *more*. So it is that much more stable than the drawing suggests. This difference is called **resonance energy** or delocalization energy. Values from other methods, such as heats of hydrogenation, lie near 150 kJ/mol.
+
+**Can we trust it?** The method is good to 5% at best, and 5% of 5358 kJ would be 270 kJ, more than the difference that we found. The conclusion holds only because C–H, C–C and C=C averages work much better than that for ordinary hydrocarbons. For cyclohexene, for example, the same estimate is off by only a few kilojoules. A small difference between two large numbers always deserves this question.
 
 ## Common mistakes
 

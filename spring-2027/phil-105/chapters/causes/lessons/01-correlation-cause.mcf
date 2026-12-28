@@ -155,7 +155,7 @@ type: multiple_choice
 prompt: '"85% of people who recovered had taken the herbal tea." What do you need most before this supports the claim that the tea works?'
 options:
   - id: a
-    text: 'The number of people who like the tea'
+    text: 'The number of people who like the tea and would recommend it to a friend who had a cold'
     feedback: 'Beside the point.'
   - id: b
     text: 'The names of the people who recovered'
@@ -185,7 +185,7 @@ options:
     text: 'Praise makes players lazy.'
     feedback: 'Possible, but the pattern would be there without it.'
   - id: c
-    text: 'The players want to annoy the coach.'
+    text: 'The players want to annoy the coach for what the coach said to them after the last game.'
     feedback: 'Nothing suggests this.'
   - id: d
     text: 'Bad games cause good games.'
@@ -253,7 +253,7 @@ options:
     text: 'Workers who make errors have often slept badly.'
     feedback: 'This is a correlation.'
   - id: c
-    text: 'Every worker who sleeps badly makes errors.'
+    text: 'Every worker who sleeps badly makes errors, and every worker who sleeps well makes none, on every kind of task.'
     feedback: 'A cause needn''t work every time.'
   - id: d
     text: 'If workers'' sleep were changed and everything else kept the same, their number of errors would tend to change.'
@@ -270,7 +270,7 @@ prompt: |-
   A study finds that people who own a dog are healthier. A critic says, "Maybe that's because people in poor health don't get dogs." What kind of rival is this?
 options:
   - id: a
-    text: 'Mechanism for dogs improving health'
+    text: 'Mechanism for dogs improving health, through daily exercise'
     feedback: 'It''s the opposite of that.'
   - id: b
     text: 'Chance'
@@ -302,7 +302,7 @@ options:
     text: 'Compare the largest town with the smallest.'
     feedback: 'That lets the suspected cause vary as much as possible.'
   - id: d
-    text: 'Count the books in each library.'
+    text: 'Count the books in each library, and see whether more books go with more crime in the same town.'
     feedback: 'It has no bearing.'
 answer: a
 hint: 'Hold C still, and see whether A and B still go together.'
@@ -332,7 +332,7 @@ options:
     text: 'Age and income don''t explain the link; the app may increase loneliness, or lonely people may use the app more.'
     feedback: 'Right.'
   - id: c
-    text: 'The link is explained by age.'
+    text: 'The link is explained by age, since older people use the app less often and are lonelier on the whole.'
     feedback: 'It holds within the age groups.'
   - id: d
     text: 'There is no real link.'

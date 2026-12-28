@@ -1,0 +1,401 @@
+---
+id: reading-charitably
+title: 'Reading a source text charitably'
+description: |-
+  How to read a short text for its argument: what each paragraph is doing, whose claims are whose, and how to restate the case so that its author would accept your version.
+estimated_duration: PT55M
+learning_outcomes:
+  - id: outline-function
+    statement: 'Outline a text by saying what each part does in the argument.'
+  - id: restate-faithfully
+    statement: 'Restate an author''s argument accurately, at its original strength, and in its best form.'
+completion:
+  all:
+    - activity: reading-charitably-notes
+      requirement: viewed
+    - activity: reading-charitably-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: reading-charitably-notes
+title: 'What does the writer actually say?'
+:::
+
+# Before you disagree, can you say it back?
+
+Most weak essays go wrong before the first criticism is written. The student has attacked something that the author never said. So the first skill in writing about an argument is a reading skill: **say it back so that the author would answer, "Yes, that's my view, and that's my reason."**
+
+Here is a short text to work with. The paragraphs are numbered so that we can refer to them.
+
+> **The empty half hour**
+>
+> **[1]** Parents tell me that a bored child is a failure of planning. Fill the gap, they say: a class, a screen, an activity in a kit. I used to agree. I now think that we should leave children some unplanned time every day, and put up with the complaining.
+>
+> **[2]** Making something up is a skill, and skills come with use. A child who always has the next thing handed to her gets no practice at finding it. My neighbour's two boys, whose tablet broke in June, had by August built a working pulley out of a bucket and a washing line. Nobody planned that.
+>
+> **[3]** I don't say that planned activities are useless. Swimming lessons save lives, and some children have nowhere safe to be bored in. Nor do I claim that boredom is pleasant, or good in itself. Hunger isn't good either, but nobody learns to cook who has never been hungry.
+>
+> **[4]** Some will answer that a child left to herself will only find a screen. Quite possibly, if there's one in reach. That is a reason to put the screen away for half an hour. It is no reason to book another class.
+
+## Read three times, for three things
+
+**First pass: the question and the answer.** What question is the text answering, and what answer does it give? Here: *How should we fill children's time?* Answer: *Leave some of it unfilled, every day.* Don't take the first strong sentence for the thesis. Paragraph [1] opens with a view that the writer is about to reject.
+
+**Second pass: the job of each part.** Next to each paragraph write a verb, not a topic. "Boredom" is a topic. "Concedes that planned activities have value" is a job. The common jobs are:
+
+- *states* the main claim
+- *gives a reason* or *evidence*
+- *illustrates* a point with an example
+- *reports* someone else's view
+- *concedes* or *limits* the claim
+- *raises an objection* and *replies* to it
+
+**Third pass: the argument.** Now write it in standard form, marking anything that you've added. Two questions keep you honest: *Where in the text is this?* and *Is it as strong as I've made it?*
+
+## Who is speaking?
+
+Writers report views they don't share. Signals include *some say, critics hold, it may be thought that, I used to believe*, and quotation marks. In our text, "a bored child is a failure of planning" belongs to the parents. "A child left to herself will only find a screen" belongs to the imagined critic. Attributing either to the author would be a plain mistake, and it's one of the commonest in student papers.
+
+A **concession** is the author's own, but it isn't a premise. "Swimming lessons save lives" is something that the author accepts. It limits the conclusion. It doesn't support it.
+
+## Paraphrase or quote?
+
+**Paraphrase** by default, because putting it into your own words shows that you understand. **Quote** when the exact words matter: a key term, an ambiguous phrase, a claim so strong that readers may doubt your report. Keep quotations short, copy them exactly, and say afterwards what you take them to mean. Either way, say where the claim comes from (author, title, page or paragraph).
+
+A paraphrase must keep three things: the **content**, the **strength** (*some, most, may, must*), and the **scope** (who, when, where). "We should leave children *some* unplanned time" is not "children should be left alone".
+
+## Charity, and its limit
+
+You met the principle of charity with standard form: among the readings that the words allow, take the one that makes the best argument. When writing about a text, there are two ways to fail.
+
+- **Too little**: you seize on a careless phrase and treat it as the main point.
+- **Too much**: you repair the argument until it is yours. If you supply a study, a distinction or a qualification that the author never hints at, then say so: "The author doesn't mention this, but the argument could be strengthened by..."
+
+## Worked example 1: a functional outline
+
+**Plan.** One verb phrase per paragraph, then the argument.
+
+**Solve.**
+
+| Paragraph | What it does |
+|---|---|
+| [1] | Reports the view that gaps should be filled, rejects it, and states the thesis |
+| [2] | Gives the main reason (practice builds the skill of finding things to do) and illustrates it with one family |
+| [3] | Limits the claim: planned activities have value, not every child has a safe place, boredom isn't good in itself |
+| [4] | Raises the objection about screens, and replies that it calls for a different remedy |
+
+> 1. Finding or making up something to do is a skill, and skills improve with practice. [2]
+> 2. A child who is always handed the next activity gets no practice at this. [2]
+> 3. *(unstated)* The skill is worth having, enough to put up with some complaining.
+> 4. So, we should leave children some unplanned time every day. [1]
+
+**Check.** Could the author object? Premise 3 is ours, and it's marked. It is modest: it doesn't say that the skill matters more than anything else. The story of the boys has been left out of the premises because it illustrates 1 and 2. If you prefer to list it as evidence, that's defensible too. Then say that it is one case. "Every day" is in the conclusion because it's in the text, and we can now see that nothing in the premises tells us *how often* is enough. That is something to use later.
+
+## Worked example 2: one odd sentence
+
+> "Nobody learns to cook who has never been hungry."
+
+**Plan.** Read literally, it's false. Find what it's doing, then choose a reading.
+
+**Solve.** *Uncharitable*: "The author claims that only hungry people can cook, which is absurd." This attacks a flourish. *Over-repaired*: "The author cites the psychology of motivation to show that unmet needs increase learning." No psychology is cited. *Faithful*: "The author compares boredom with hunger: an unpleasant state can prompt someone to learn something useful." This fits its place in [3], where the author explains how boredom can be worth allowing without being good.
+
+**Check.** Now the reading can be assessed fairly. The comparison makes the idea clear, but it isn't evidence that boredom does in fact prompt children in this way. A critic may add, in half a sentence, that the wording is exaggerated.
+
+## Common mistakes
+
+- Outlining by topic ("this paragraph is about swimming").
+- Giving the author a view that they only report.
+- Turning *some* into *all*, *may* into *will*, or "isn't enough" into "is useless".
+- Summarizing in the order of the text and never saying how the parts support the claim.
+- Judging while you summarize ("the author foolishly claims"). Report first, assess afterwards.
+
+## Recap
+
+Read for the answer, then for the job of each part, then for the argument. Keep content, strength and scope. Say whose claim it is. Mark what you add.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: reading-charitably-practice
+title: 'Practice on "The empty half hour"'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which sentence best states the main conclusion of "The empty half hour"?'
+options:
+  - id: a
+    text: 'Children should be left some unplanned time every day, even if they complain.'
+    feedback: 'Right: content, strength and scope all match paragraph [1].'
+  - id: b
+    text: 'Children should be left to entertain themselves instead of taking classes.'
+    feedback: 'Too strong. Paragraph [3] says that planned activities aren''t useless.'
+  - id: c
+    text: 'Boredom is good for children.'
+    feedback: 'The author says plainly that boredom isn''t good in itself.'
+  - id: d
+    text: 'A bored child is a failure of planning.'
+    feedback: 'That''s the parents'' view, which the author rejects.'
+answer: a
+hint: 'Look for "I now think", and keep the word "some".'
+explanation: |-
+  Paragraph [1] sets up a view, drops it, and then gives the author's own: "we should leave children some unplanned time every day, and put up with the complaining." The wrong options either belong to someone else or drop a limit that paragraph [3] makes explicit.
+```
+
+```mcf-question
+id: p2
+type: matching
+prompt: 'What job does each of these sentences do in the text?'
+premises:
+  - id: p1
+    text: '"Parents tell me that a bored child is a failure of planning."'
+  - id: p2
+    text: '"Skills come with use."'
+  - id: p3
+    text: '"Swimming lessons save lives."'
+  - id: p4
+    text: '"Some will answer that a child left to herself will only find a screen."'
+responses:
+  - id: r1
+    text: 'Raises an objection'
+  - id: r2
+    text: 'Reports a view that the author will reject'
+  - id: r3
+    text: 'Concedes a point, which limits the claim'
+  - id: r4
+    text: 'Gives a reason for the main claim'
+answer:
+  p1: r2
+  p2: r4
+  p3: r3
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'Ask whose view it is, and whether it helps the thesis, limits it, or opposes it.'
+explanation: |-
+  The first and the last belong to other people: one opens the discussion, and one is answered in [4]. "Skills come with use" is half of the main reason. The swimming lessons are something that the author grants. They tell us that the thesis isn't "cancel all the classes".
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A student writes, "The author argues that children should have unplanned time because two boys built a pulley." What is the fairest comment?'
+options:
+  - id: a
+    text: 'It takes an illustration for the main reason, which is that finding things to do is a skill that needs practice.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It is accurate, but the student should have said that the story is false, since nobody could build a pulley from a bucket.'
+    feedback: 'Nothing suggests that it is false.'
+  - id: c
+    text: 'It is wrong, since the author never mentions the boys.'
+    feedback: 'They are mentioned in [2].'
+  - id: d
+    text: 'It is accurate, since the story is in the paragraph with the argument.'
+    feedback: 'Being in the paragraph doesn''t make it the reason. The first two sentences give that.'
+answer: a
+hint: 'If the story were deleted, would the argument still be there?'
+explanation: |-
+  Delete the story, and the reason ("skills come with use" and "a child who is always handed the next thing gets no practice") still stands. Delete those sentences and keep the story, and we'd have an anecdote with no general point. A fair criticism may say that one family is slight evidence. It shouldn't pretend that this is all there is.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which of these reports of the author''s view are accurate? Choose all that apply.'
+options:
+  - id: a
+    text: 'The author thinks that some children aren''t in a position to benefit, because they have no safe place.'
+  - id: b
+    text: 'The author has shown that unplanned time makes children more inventive.'
+  - id: c
+    text: 'The author accepts that a child who has a screen in reach may turn to it.'
+  - id: d
+    text: 'The author holds that planned classes stop children from being creative.'
+  - id: e
+    text: 'The author thinks that boredom is a good thing in itself.'
+answer: [a, c]
+scoring: partial
+hint: 'Check each against [3] and [4], and watch for verbs such as "has shown".'
+explanation: |-
+  "Quite possibly, if there's one in reach" and "some children have nowhere safe to be bored in" support the first two. Paragraph [3] denies the third. The fourth is stronger than anything in the text: the worry is about children who *always* have the next thing handed to them. The fifth is a judgement of success. "Argues" or "claims" would be accurate, and "has shown" isn't, since only one family is described.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  Paragraph [4] replies to the critic: "That is a reason to put the screen away for half an hour. It is no reason to book another class." What kind of reply is this?
+options:
+  - id: a
+    text: 'It changes the subject.'
+    feedback: 'It deals with the very problem that the critic raises and offers another remedy.'
+  - id: b
+    text: 'It attacks the critic''s motives.'
+    feedback: 'Nothing is said about the critic.'
+  - id: c
+    text: 'It denies the fact, by saying that children don''t look for screens on their own unless an adult has shown them how.'
+    feedback: '"Quite possibly" accepts that they may.'
+  - id: d
+    text: 'It grants the critic''s fact and denies that it supports the critic''s conclusion.'
+    feedback: 'Right: "quite possibly" grants the fact.'
+answer: d
+hint: 'What does "quite possibly" do?'
+explanation: |-
+  The critic's argument is: left alone, a child will find a screen; so fill the time. The author accepts the first part and points to another way of dealing with it. Many good replies have this form: *true, but it doesn't follow*.
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put the steps for reading a text into the order recommended in the lesson.'
+items:
+  - id: a
+    text: 'Find the question that the text is answering and the answer it gives.'
+  - id: b
+    text: 'Decide how well the premises support the conclusion.'
+  - id: c
+    text: 'Say what job each part does: states, supports, illustrates, reports, concedes, replies.'
+  - id: d
+    text: 'Write the author''s argument in standard form, marking anything that you add.'
+  - id: e
+    text: 'Check that the wording keeps the content, strength and scope of the original.'
+answer: [a, c, d, e, b]
+scoring: partial
+hint: 'Judging comes last.'
+explanation: |-
+  You can't tell what a paragraph is doing until you know what it's meant to serve. You can't assess an argument until you have it in front of you. The check on wording comes before the assessment, so that you don't end up refuting your own misreading.
+```
+
+```mcf-question
+id: p7
+type: open_response
+prompt: 'In two or three sentences, state the main argument of "The empty half hour" so that its author would accept your version. Don''t evaluate it.'
+minimum_words: 30
+hint: 'One sentence for the conclusion, one for the reason. Leave out the boys.'
+explanation: |-
+  One good version: *The author argues that children should have some unplanned time every day, even though they may complain about it. The reason is that finding something to do is a skill, and that a child who is always given the next activity never gets to practise it. The author allows that planned activities also have value.* Check yours. Is "some" there? Is the reason the general one, and not the story? Are there any words of praise or blame? The third sentence is optional, but it guards against the likeliest misreading.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: reading-charitably-check
+title: 'Check: a letter about late fines'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+Read this letter first. Every question is about it.
+
+> **[1]** The town is right to end library late fines, though not for the reason the council gave. The council said that fines "drive people away". Perhaps they do, but it offered no figures. **[2]** There's a better reason. A fine is meant to bring books back. The Elm Street branch stopped charging two years ago, and books there have come back as promptly as before. A penalty that changes nothing is only a fee for being forgetful. **[3]** Some will say that borrowers should learn responsibility. I agree. A library that won't lend you another book until the last one is back teaches it better than a forty-cent charge does.
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'What is the main conclusion of the letter about late fines?'
+options:
+  - id: a
+    text: 'Borrowers should learn responsibility.'
+    feedback: 'The writer agrees with this, but it''s part of a reply to an objection.'
+  - id: b
+    text: 'Fines drive people away from the library.'
+    feedback: 'That''s the council''s reason. The writer answers "Perhaps".'
+  - id: c
+    text: 'The Elm Street branch gets its books back promptly.'
+    feedback: 'That''s evidence for the conclusion.'
+  - id: d
+    text: 'The town is right to end late fines.'
+    feedback: 'Right.'
+answer: d
+hint: 'Which claim is all the rest there to support or defend?'
+explanation: |-
+  The first sentence states the conclusion and announces a reason of the writer's own. Paragraph [2] gives this reason, and paragraph [3] answers an objection.
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'On which reason does the writer of the letter mainly rely?'
+options:
+  - id: a
+    text: 'At the branch that dropped fines, books have come back as promptly as before, so fines don''t do their job.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The council gave no figures for its claim.'
+    feedback: 'That''s a remark on the council''s argument. It doesn''t support ending the fines.'
+  - id: c
+    text: 'Fines keep poorer people away from the library, and a public library ought to be open to everyone who lives in the town.'
+    feedback: 'The letter says nothing about poorer people. That would be your addition.'
+  - id: d
+    text: 'Forty cents is too little to matter.'
+    feedback: 'The size of the charge is mentioned in passing. The point is that charging made no difference.'
+answer: a
+hint: '"There''s a better reason." What follows?'
+explanation: |-
+  The writer states what a fine is for (bringing books back) and then gives evidence that it doesn't do so (Elm Street). An unstated premise joins them to the conclusion: a penalty that doesn't achieve its purpose should be dropped.
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'True or false: the writer of the letter claims that fines do **not** drive people away.'
+answer: false
+hint: 'What does "Perhaps they do" commit the writer to?'
+explanation: |-
+  False. The writer says that the council's claim lacks figures. To say that a claim hasn't been supported isn't to say that it is false. A report that turned the first into the second would misstate the letter.
+```
+
+```mcf-question
+id: c4
+type: multiple_select
+prompt: 'Which would be **fair** criticisms of the letter''s argument, given what it says? Choose all that apply.'
+options:
+  - id: a
+    text: 'One branch may not be typical of the others.'
+  - id: b
+    text: 'The writer has no right to an opinion without being a librarian.'
+  - id: c
+    text: 'Even if fines don''t speed up returns, they might bring in money, and the letter doesn''t mention this.'
+  - id: d
+    text: 'The writer thinks that borrowers needn''t be responsible.'
+  - id: e
+    text: 'The writer relies on the council''s unsupported claim that fines drive people away.'
+answer: [a, c]
+scoring: partial
+hint: 'Two of these attack views that aren''t in the letter, and one attacks the writer.'
+explanation: |-
+  The evidence comes from one branch, and other branches may have different users. Income is a consideration left out, so the unstated premise ("a penalty that changes nothing should go") may be too quick. The writer *agrees* that borrowers should be responsible, and expressly sets the council's reason aside. The last option is an ad hominem.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: '"A penalty that changes nothing is only a fee for being forgetful." Which restatement is the most faithful?'
+options:
+  - id: a
+    text: 'Forgetful people should never have to pay for anything.'
+    feedback: 'Far wider than the sentence.'
+  - id: b
+    text: 'The council introduced fines in order to make money from forgetful people, and it doesn''t care whether books come back.'
+    feedback: 'A claim about motives that the text doesn''t make.'
+  - id: c
+    text: 'Every fee is a penalty in disguise.'
+    feedback: 'That reverses the point and makes it general.'
+  - id: d
+    text: 'If a fine doesn''t lead to earlier returns, it just charges people who forget, without achieving its purpose.'
+    feedback: 'Right.'
+answer: d
+hint: 'Keep the "if" and the subject: penalties that don''t work.'
+explanation: |-
+  The sentence draws out what follows from the Elm Street evidence: without an effect on returns, what remains is a charge on forgetting. The other options change the scope or add a motive.
+```
+
+:::mcf-end

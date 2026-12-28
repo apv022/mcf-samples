@@ -1,0 +1,39 @@
+---
+id: sources
+title: "Sources and further reading"
+description: "Where the scope of this course comes from, and free books and problem collections to go on with."
+estimated_duration: PT10M
+---
+
+:::mcf-activity
+type: notes
+id: source-list
+title: "Sources"
+:::
+
+All explanations, examples, problems and figures in this course were written for it. The sources below were used to decide *what* to cover, and they are good places to read further. Links were checked in December 2026.
+
+## What the course covers
+
+- [SFU calendar, Spring 2027: MATH 152](https://www.sfu.ca/students/calendar/2027/spring/courses/math/152.html). The official description, units and prerequisites. Everything marked "confirmed" in the first lesson comes from here.
+- Public pages of past SFU sections, with lists of the textbook sections they covered: [Fall 2022](https://www.cecm.sfu.ca/~mmonagan/teaching/MATH152F22/), [Spring 2024](https://www.cecm.sfu.ca/personal/monaganm/teaching/MATH152S24/index.shtml), [Fall 2025](https://www.cecm.sfu.ca/~mmonagan/teaching/MATH152F25/). They followed Stewart's *Calculus*. Your section may choose differently, so read its own outline.
+
+## How the lists differ
+
+All three lists contain the core: the integral, techniques, volumes, average value, arc length, parametric curves, separable equations, all series tests except the root test, power series and Taylor polynomials. They differ at the edges. Surface area is on the Fall 2022 list, and centres of mass on the Spring 2024 and Fall 2025 lists. We found no polar coordinates, logistic equation, shells or work on them. If your time is short, start with the core.
+
+## Free textbooks
+
+- [CLP-2 Integral Calculus](https://personal.math.ubc.ca/~CLP/CLP2/) from the University of British Columbia (CC BY-NC-SA). It is close in level and spirit to first-year courses in British Columbia, with a large separate [problem book](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic_problems.pdf) that has hints, answers and solutions. The best next step if you want more exam-type problems.
+- [OpenStax Calculus Volume 2](https://openstax.org/books/calculus-volume-2/pages/5-key-equations) (CC BY-NC-SA). Clear and with many exercises. Chapter 5 is on sequences and series.
+- [Active Calculus](https://open.umn.edu/opentextbooks/textbooks/active-calculus-2-0) (CC BY-NC-SA). Short text built around activities. Good if you want to discover ideas yourself.
+
+## More practice
+
+- [Paul's Online Notes, Calculus II](https://tutorial.math.lamar.edu/Classes/CalcII/SeriesIntro.aspx). Many worked examples. Its [strategy for series](https://tutorial.math.lamar.edu/Problems/CalcII/SeriesStrategy.aspx) problems are a good supplement to our lesson *Which test?*
+
+## A word on computer algebra
+
+Programs can evaluate nearly every integral in this course, and you should use them to *check* your results. They don't help with what is hard and what exams test: setting up the integral, choosing a test and justifying it, and noticing that an answer can't be right.
+
+:::mcf-end

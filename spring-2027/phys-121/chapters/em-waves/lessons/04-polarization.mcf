@@ -1,0 +1,288 @@
+---
+id: polarization
+title: 'Polarization'
+description: 'Polarized and unpolarized light, Malus''s law, stacks of polarizers, and polarization by reflection and scattering.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: malus
+    statement: 'Calculate the intensity after one or more polarizers.'
+  - id: brewster
+    statement: 'Explain polarization by reflection and find the polarizing angle.'
+completion:
+  all:
+    - activity: polarization-notes
+      requirement: viewed
+    - activity: polarization-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: polarization-notes
+title: 'The direction of the wobble'
+:::
+
+# Polarization
+
+Hold two polarizing filters against a window. Turn one: the window goes dark. Now slide a *third* filter between the dark pair, at a slant. Light comes through again. Adding an obstacle has let more light pass. After this lesson you'll be able to say how much.
+
+## Polarized and unpolarized
+
+The electric field of a light wave is perpendicular to the direction of travel, but that leaves a whole plane of possibilities. If $\vec E$ keeps to one line, the light is **linearly polarized** along that line. A radio wave from a vertical mast is polarized vertically, because its electrons run up and down.
+
+A lamp or the Sun contains countless independent atoms, each sending short bursts with its own direction. The mixture is **unpolarized**: all directions occur equally.
+
+Longitudinal waves such as sound have no such freedom and can't be polarized. That light *can* be is direct evidence that it's transverse.
+
+## Malus's law
+
+A **polarizer** has an axis. It passes the component of $\vec E$ along the axis and absorbs the other. For polarized light with amplitude $E_0$ at angle $\theta$ to the axis, the component is $E_0\cos\theta$. Intensity goes as the square:
+
+$$
+I=I_0\cos^2\theta\qquad\text{(polarized light)}.
+$$
+
+For unpolarized light all angles are equally likely, and the average of $\cos^2\theta$ is $\frac12$:
+
+$$
+I=\tfrac12I_0\qquad\text{(unpolarized light)}.
+$$
+
+Either way, the light that comes out is **polarized along the axis of the last polarizer**. It has no memory of its earlier direction. For a stack, therefore, work through it one filter at a time, and each angle is the angle to the *previous* axis.
+
+![Unpolarized light of intensity I0 meets a first polarizer and leaves with half the intensity. The second polarizer, at angle theta to the first, lets through that times cosine squared theta.](asset:polarizers)
+
+## Example 1: two filters
+
+*Unpolarized light of $800\ \mathrm{W/m^2}$ passes two polarizers whose axes are $35.0^\circ$ apart. What comes out?*
+
+$I_1=\frac12(800)=400\ \mathrm{W/m^2}$, polarized along the first axis. $I_2=400\cos^2 35.0^\circ=268\ \mathrm{W/m^2}$, polarized along the second.
+
+**Check.** At $0^\circ$ we'd get 400 and at $90^\circ$ nothing. 268 lies between, nearer the first.
+
+## Example 2: the third filter
+
+*Two polarizers are crossed ($90^\circ$). A third is put between them at angle $\theta$ to the first. What fraction of the unpolarized light gets through, and which angle is best?*
+
+**Solve.** After the first: $\frac12I_0$. After the second: $\frac12I_0\cos^2\theta$. The angle between the second and the third is $90^\circ-\theta$:
+
+$$
+I=\tfrac12I_0\cos^2\theta\cos^2(90^\circ-\theta)=\tfrac12I_0\cos^2\theta\sin^2\theta=\tfrac18I_0\sin^2 2\theta .
+$$
+
+The largest value is $I_0/8$, at $\theta=45^\circ$. At $30^\circ$ it's $0.0938\,I_0$.
+
+**Check.** At $\theta=0$ or $90^\circ$ the extra filter is parallel to one of the others, and nothing passes, as before. The middle filter doesn't let light through that the others would have stopped. It *turns* the polarization, and that gives the last filter something to pass.
+
+A liquid-crystal display uses this. Each pixel sits between crossed polarizers, and a voltage controls how much the liquid between them turns the light.
+
+## Polarization by reflection
+
+Look at a wet road through polarizing sunglasses and tilt your head: the glare comes and goes. Reflected light is partly polarized, with $\vec E$ mostly parallel to the surface. At one angle of incidence it's completely so.
+
+![A ray meets a surface at the polarizing angle. The reflected and the refracted rays are at right angles. The reflected light has its electric field perpendicular to the page only.](asset:brewster)
+
+The reason is in the electrons of the material. They oscillate along $\vec E$ of the *refracted* wave and send out the reflected one, but an oscillating charge doesn't radiate along its own line of motion. When the reflected ray is at $90^\circ$ to the refracted ray, the component in the plane of the page would have to radiate exactly along that line. So it's missing. With $\theta_B+\theta_2=90^\circ$, Snell's law gives $n_1\sin\theta_B=n_2\sin(90^\circ-\theta_B)=n_2\cos\theta_B$, or
+
+$$
+\tan\theta_B=\frac{n_2}{n_1}\qquad\text{(Brewster's angle)}.
+$$
+
+For water, $\tan\theta_B=1.33$ and $\theta_B=53.1^\circ$. Glare from a road or a lake is polarized **horizontally**, so the axis of polarizing sunglasses is vertical.
+
+**Scattering** polarizes for the same reason. The blue sky at $90^\circ$ from the Sun is strongly polarized. Turn your sunglasses toward it and you can see it.
+
+## Common mistakes
+
+- **Measuring every angle from the first axis.** In a stack, use the angle to the *previous* polarizer.
+- **Writing $\cos\theta$ in place of $\cos^2\theta$.** The amplitude goes as $\cos\theta$ and the intensity as its square.
+- **Applying $\cos^2\theta$ to unpolarized light**, which has no angle. The first filter gives $\frac12$ at any orientation.
+- **Mixing up Brewster's angle and the critical angle.** One has a tangent and exists from either side. The other has a sine and needs $n_1>n_2$.
+
+## Recap
+
+$I=\frac12I_0$ for unpolarized light; $I=I_0\cos^2\theta$ for polarized; $\tan\theta_B=n_2/n_1$, where reflected $\perp$ refracted.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: polarization-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Unpolarized light of $120\ \mathrm{W/m^2}$ hits an ideal polarizer. What intensity gets through, in W/m²?'
+answer: 60.0
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: 'The average of $\cos^2\theta$ over all angles.'
+explanation: 'Half: $60.0\ \mathrm{W/m^2}$, whatever the filter''s orientation.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Light polarized vertically, with $50.0\ \mathrm{W/m^2}$, hits a polarizer whose axis is $60.0^\circ$ from vertical. What intensity gets through, in W/m²?'
+answer: 12.5
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: 'Malus''s law.'
+explanation: '$I=50.0\cos^2 60.0^\circ=50.0(0.250)=12.5\ \mathrm{W/m^2}$.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Two polarizers are to pass 25.0% of the unpolarized light that falls on them. What must be the angle between their axes, in degrees?'
+answer: 45.0
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'The first one takes half. What must the second one pass?'
+explanation: '$\frac12\cos^2\theta=0.250$, so $\cos^2\theta=0.500$ and $\theta=45.0^\circ$.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'What is Brewster''s angle for light in air falling on glass with $n=1.52$, in degrees?'
+answer: 56.7
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$\tan\theta_B=n_2/n_1$.'
+explanation: '$\theta_B=\tan^{-1}1.52=56.7^\circ$.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'Fishing sunglasses remove the glare from a lake. Their transmission axis is'
+options:
+  - id: a
+    text: 'horizontal.'
+    feedback: 'This would pass the glare and remove other light.'
+  - id: b
+    text: 'at $45^\circ$.'
+    feedback: 'This would pass half of the glare.'
+  - id: c
+    text: 'irrelevant, since reflected light is unpolarized.'
+    feedback: 'Light reflected at a slant is partly polarized.'
+  - id: d
+    text: 'vertical.'
+    feedback: 'Correct: the glare is polarized horizontally.'
+answer: d
+hint: 'Light reflected from a surface has $\vec E$ mainly parallel to that surface.'
+explanation: 'The lake is horizontal, so the glare''s $\vec E$ is horizontal. A vertical axis absorbs it.'
+```
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Unpolarized light of $100\ \mathrm{W/m^2}$ passes three polarizers with axes at $0^\circ$, $20.0^\circ$ and $60.0^\circ$ to the vertical. What comes out, in W/m²?'
+answer: 25.9
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: 'The second and the third are $40.0^\circ$ apart.'
+explanation: '$I=\frac12(100)\cos^2 20.0^\circ\cos^2 40.0^\circ=50.0(0.8830)(0.5868)=25.9\ \mathrm{W/m^2}$.'
+```
+```mcf-question
+id: p7
+type: multiple_choice
+prompt: 'You turn one polarizer in front of a beam. The intensity varies between $3.0$ and $9.0\ \mathrm{W/m^2}$ and never reaches zero. The beam is'
+options:
+  - id: a
+    text: 'unpolarized.'
+    feedback: 'Then the reading wouldn''t change as you turn it.'
+  - id: b
+    text: 'longitudinal.'
+    feedback: 'Light in air is transverse.'
+  - id: c
+    text: 'completely polarized.'
+    feedback: 'Then at one orientation nothing would pass.'
+  - id: d
+    text: 'a mixture of polarized and unpolarized light.'
+    feedback: 'Correct: $6.0\ \mathrm{W/m^2}$ polarized plus $6.0\ \mathrm{W/m^2}$ unpolarized gives exactly these limits.'
+answer: d
+hint: 'What would each pure case look like?'
+explanation: 'Let $I_u$ be unpolarized and $I_p$ polarized. The minimum is $\frac12I_u=3.0$, so $I_u=6.0$. The maximum is $\frac12I_u+I_p=9.0$, so $I_p=6.0\ \mathrm{W/m^2}$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: polarization-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Vertically polarized light passes a polarizer at $45.0^\circ$ to the vertical and then a horizontal one. What percentage of the original intensity comes out?'
+answer: 25.0
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: 'Two steps of $45.0^\circ$. The light was already polarized.'
+explanation: '$\cos^2 45.0^\circ\cos^2 45.0^\circ=(0.500)^2=0.250$, so 25.0%.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Light travelling in water ($n=1.33$) is reflected from a glass plate ($n=1.50$). At what angle of incidence, in degrees, is the reflected light completely polarized?'
+answer: 48.4
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'The first medium is water now.'
+explanation: '$\tan\theta_B=1.50/1.33=1.128$, so $\theta_B=48.4^\circ$.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Vertically polarized light passes 9 ideal polarizers, each turned by $10.0^\circ$ more than the one before, starting at $10.0^\circ$ from vertical. The last axis is horizontal. What fraction of the intensity comes out?'
+answer: 0.759
+tolerance:
+  relative: 0.02
+hint: 'Each filter passes the same fraction.'
+explanation: 'Each step passes $\cos^2 10.0^\circ=0.9698$. Nine steps: $(0.9698)^9=0.759$. With many small steps the polarization is turned by $90^\circ$ with very little loss.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Light in air hits water ($n=1.33$) at Brewster''s angle. What is the angle of refraction, in degrees?'
+answer: 36.9
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'What''s special about the reflected and refracted rays?'
+explanation: 'They''re perpendicular, so $\theta_2=90^\circ-53.1^\circ=36.9^\circ$. Snell agrees: $\sin53.1^\circ/1.33=0.601=\sin36.9^\circ$.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'Sound waves in air can''t be polarized because'
+options:
+  - id: a
+    text: 'the air moves back and forth along the direction of travel, so there''s no sideways direction to choose.'
+    feedback: 'Correct: only transverse waves can be polarized.'
+  - id: b
+    text: 'they''re too slow.'
+    feedback: 'Slow transverse waves, for example on a rope, can be polarized.'
+  - id: c
+    text: 'they need a medium.'
+    feedback: 'Waves on a string need one too, and can be polarized.'
+  - id: d
+    text: 'their wavelength is too long.'
+    feedback: 'Radio waves are longer still and can be polarized.'
+answer: a
+hint: 'What direction does the oscillation have?'
+explanation: 'Polarization is the direction of oscillation *within* the plane perpendicular to the travel. A longitudinal wave has no component in this plane.'
+```
+
+:::mcf-end

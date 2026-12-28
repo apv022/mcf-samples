@@ -33,7 +33,7 @@ prompt: |-
   A company surveys its *current* customers and finds that 92% are satisfied. It concludes that 92% of people who have ever bought from it were satisfied. What is the main problem?
 options:
   - id: a
-    text: 'The sample is too small.'
+    text: 'The sample is too small to say anything about a company''s buyers.'
     feedback: 'We aren''t told its size, and a larger one would have the same fault.'
   - id: b
     text: 'Satisfaction can''t be measured.'
@@ -134,7 +134,7 @@ options:
     text: 'It is a hasty generalization.'
     feedback: 'No sample is being generalized.'
   - id: d
-    text: 'Teaching has nothing in common with gardening.'
+    text: 'Teaching has nothing in common with gardening, because plants grow by themselves and students have to be taught.'
     feedback: 'It has something in common, and the arguer has said what.'
 answer: a
 hint: 'Take the source case seriously. Is the gardener never to blame?'
@@ -151,7 +151,7 @@ options:
     text: 'Neither can be right.'
     feedback: 'There is no conflict between them.'
   - id: b
-    text: 'The newspaper is wrong, since a single counterexample refutes it.'
+    text: 'The newspaper is wrong, since a single counterexample refutes it, and one was found.'
     feedback: 'That would refute "all rents fell".'
   - id: c
     text: 'The tenant is wrong, since rents fell.'
@@ -185,7 +185,7 @@ prompt: |-
   A line graph shows a patient's body temperature over a week with an axis from 36 °C to 40 °C. Someone objects that the axis should start at 0. What is the best reply?
 options:
   - id: a
-    text: 'They''re right, since 0 °C is the freezing point.'
+    text: 'They''re right, since 0 °C is the freezing point, and a graph that leaves out the freezing point can''t show whether it was cold.'
     feedback: 'It has no special meaning for body temperature.'
   - id: b
     text: 'Axes make no difference to how a graph looks.'
@@ -208,7 +208,7 @@ type: multiple_choice
 prompt: '"A poll of 1000 people carries a margin of 3 points. We polled 1000 people who visited our site, so our margin is 3 points." What is wrong?'
 options:
   - id: a
-    text: 'The margin also depends on what fraction of the population was polled.'
+    text: 'The margin also depends on what fraction of the population was polled, and the formula has left that out.'
     feedback: 'Hardly at all.'
   - id: b
     text: 'For 1000 people the margin is 10 points.'
@@ -248,7 +248,7 @@ options:
     text: 'The sample is large enough for "the swans in this park are usually white", and says little about swans elsewhere.'
     feedback: 'Right.'
   - id: c
-    text: 'It is worthless, because one black swan would refute the conclusion.'
+    text: 'It is worthless, because one black swan would refute the conclusion, and a claim that can be refuted has no support.'
     feedback: 'That a conclusion *could* be refuted doesn''t make the evidence worthless.'
   - id: d
     text: 'It is a proof, provided that enough swans were seen.'

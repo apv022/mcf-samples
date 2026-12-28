@@ -368,5 +368,25 @@
   "id": "polarizers",
   "title": "Light through two polarizers",
   "desc": "Unpolarized light loses half its intensity at the first polarizer. The second passes the fraction cos squared of the angle between the axes."
+ },
+ {
+  "id": "wave-loops",
+  "title": "Two thin loops for deriving the wave equation",
+  "desc": "Along the x axis, one narrow loop stands in the x-y plane with E along its sides, and another lies in the x-z plane with B along its sides."
+ },
+ {
+  "id": "em-spectrum",
+  "title": "The electromagnetic spectrum",
+  "desc": "Kinds of electromagnetic wave in order of falling wavelength, from radio to gamma rays. Visible light is a very narrow band."
+ },
+ {
+  "id": "brewster",
+  "title": "Polarization by reflection at Brewster's angle",
+  "desc": "At Brewster's angle the reflected and refracted rays are perpendicular, and the reflected light is polarized perpendicular to the plane of the page."
+ },
+ {
+  "id": "sail-tilt",
+  "title": "Forces on a tilted solar sail",
+  "desc": "Sunlight comes from the left. The sail's normal makes angle alpha with the light. The force on a reflecting sail points along the normal and has a part along the orbit."
  }
 ]

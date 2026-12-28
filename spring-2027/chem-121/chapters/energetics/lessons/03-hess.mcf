@@ -1,7 +1,7 @@
 ---
 id: hess-formation
 title: "\"Hess's law and enthalpies of formation\""
-estimated_duration: PT65M
+estimated_duration: PT75M
 learning_outcomes:
   - id: hess
     statement: "Combine thermochemical equations to obtain an unmeasured enthalpy change."
@@ -98,6 +98,23 @@ $$
 
 **Check.** Similar hydrocarbons have small negative values, so the size is reasonable. The result is a small difference of two large numbers, so a 0.1% error in the combustion value (4 kJ) is a 2.5% error here.
 
+## Worked example 3: comparing fuels
+
+*Compare hydrogen, methane, propane and ethanol: heat released per gram of fuel and per mole of CO₂ (water as liquid).*
+
+For propane, $\Delta H^\circ = 3(-393.5)+4(-285.8)-(-103.8) = -2219.9$ kJ/mol. Per gram that is $2219.9/44.10 = 50.3$ kJ, and per mole of CO₂ it is $2219.9/3 = 740$ kJ. In the same way:
+
+| Fuel | $\Delta H^\circ$ / kJ mol⁻¹ | kJ per gram | kJ per mol CO₂ |
+|---|---|---|---|
+| $\text{H}_2$ | −285.8 | 142 | no CO₂ |
+| $\text{CH}_4$ | −890.5 | 55.5 | 891 |
+| $\text{C}_3\text{H}_8$ | −2219.9 | 50.3 | 740 |
+| $\text{C}_2\text{H}_5\text{OH}(l)$ | −1366.8 | 29.7 | 683 |
+
+**Read it.** The same reaction enthalpy answers different questions, depending on what you divide by. Hydrogen wins by far per gram, because its atoms are so light. (Per litre of *gas* it is the worst.) Ethanol gives the least per gram: it already contains oxygen, so it is, in a sense, partly burned. Methane gives the most heat for each CO₂, because it has four H atoms per carbon.
+
+**Check.** A trend across similar substances is a good test for slips. If you had obtained 500 kJ/g for propane, the comparison with methane would show it at once.
+
 ## Common mistakes
 
 - Using $\text{H}_2\text{O}(g)$ where the product is liquid: 44 kJ/mol off each time.
@@ -118,7 +135,7 @@ title: "Practice"
 evaluation: automatic
 :::
 
-Use the enthalpies of formation in the *Reference* chapter. Those needed here (in kJ/mol): $\text{H}_2\text{O}(l)$ −285.8, $\text{H}_2\text{O}(g)$ −241.8, $\text{CO}_2$ −393.5, CO −110.5, $\text{C}_3\text{H}_8$ −103.8, $\text{Fe}_2\text{O}_3$ −824.2, $\text{Al}_2\text{O}_3$ −1676, $\text{NO}_2$ 33.2, $\text{N}_2\text{O}_4$ 11.1, $\text{C}_2\text{H}_5\text{OH}(l)$ −277.6, $\text{CaCO}_3$ −1220.0, CaO −634.9.
+Use the enthalpies of formation in the *Reference* chapter. Those needed here (in kJ/mol): $\text{H}_2\text{O}(l)$ −285.8, $\text{H}_2\text{O}(g)$ −241.8, $\text{CO}_2$ −393.5, CO −110.5, $\text{C}_3\text{H}_8$ −103.8, $\text{Fe}_2\text{O}_3$ −824.2, $\text{Al}_2\text{O}_3$ −1676, $\text{NO}_2$ 33.2, $\text{N}_2\text{O}_4$ 11.1, $\text{C}_2\text{H}_5\text{OH}(l)$ −277.6, $\text{CaCO}_3$ −1207.6, CaO −634.9.
 
 ```mcf-question
 id: h1
@@ -243,14 +260,14 @@ id: c1
 type: numeric
 prompt: |-
   Find $\Delta H^\circ$ in kJ for $\text{CaCO}_3(s)\rightarrow\text{CaO}(s)+\text{CO}_2(g)$ with the values listed in the practice section.
-answer: 191.6
+answer: 179.2
 unit: "kJ"
 tolerance:
   relative: 0.003
 hint: |-
   Products minus reactants, carefully with signs.
 explanation: |-
-  $(-634.9-393.5)-(-1220.0) = -1028.4+1220.0 = +191.6$ kJ. Endothermic, which is why lime kilns need fuel.
+  $(-634.9-393.5)-(-1207.6) = -1028.4+1207.6 = +179.2$ kJ. Endothermic, which is why lime kilns need fuel.
 ```
 
 ```mcf-question

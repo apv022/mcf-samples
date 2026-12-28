@@ -243,7 +243,7 @@ prompt: |-
   "If the shop is open, the lights are on. If the owner is in, the lights are on. The shop is not open and the owner is not in. So the lights are off." Valid?
 options:
   - id: a
-    text: 'Valid: every way for the lights to be on has been ruled out.'
+    text: 'Valid: every way for the lights to be on has been ruled out, so they must be off, and the argument says just that.'
     feedback: 'Only the ways *mentioned* have been. The premises don''t say that there are no others.'
   - id: b
     text: 'Valid: it is modus tollens twice.'
@@ -350,7 +350,7 @@ options:
     text: 'Truth tables sometimes give wrong answers about "and" and "or".'
     feedback: 'For those words they are exact.'
   - id: c
-    text: 'It is invalid.'
+    text: 'It is invalid, since any argument with a bad row in its truth table must be rejected.'
     feedback: 'There is no possible case with true premises and a false conclusion.'
   - id: d
     text: 'It is unsound.'

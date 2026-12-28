@@ -1,0 +1,344 @@
+---
+id: technical-report
+title: Reporting a computation so that others can check it
+description: 'Structure, figures, numbers with uncertainty, and what makes a computed result reproducible.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: technical-report-notes
+    requirement: viewed
+  - activity: technical-report-check
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: technical-report-notes
+title: From a result to a report
+:::
+
+# Reporting a computation so that others can check it
+
+You computed that a bracket will deflect by 3.2 mm. A colleague must decide tomorrow whether to order the part. They don't want your code; they want to know the answer, how far to trust it, and where to look if they doubt it. A technical report answers these three questions in this order.
+
+## Five sections, five questions
+
+| Section | The reader's question | Typical length for a course project |
+|---|---|---|
+| Summary | What is the answer, with number and uncertainty? | 3-5 sentences |
+| Problem and data | What was asked, with which data and limits? | a paragraph |
+| Method | How was it computed, and why this way? | half a page |
+| Results and verification | What came out, and why should I believe it? | figures, a table, a page |
+| Discussion | What does it mean, what remains uncertain? | a paragraph |
+
+The code goes in an appendix or a separate file. The report must be understandable **without** it.
+
+Write the summary last and put it first. It must contain at least one number with a unit. "The calibration was successful" says nothing. "A quadratic calibration reproduces eight independent check masses within 0.05 kg over 0 to 20 kg" can be used and can be tested.
+
+## Verification is part of the result
+
+A result without evidence is a claim. List what you did to test it, with numbers:
+
+- **a known case**: "for zero drag the program gives 40.8 m; the formula gives 40.77 m";
+- **a refinement**: "halving the step changed the range by 0.02 m";
+- **a second method**: "`trapz` and the antiderivative agree to 4 digits";
+- **a conservation law or a residual**: "the relative residual is $3\times10^{-16}$".
+
+The words matter. **Verification** asks whether the equations were solved correctly. **Validation** asks whether they were the right equations, and needs measurements.
+
+## How many digits?
+
+MATLAB offers sixteen. Your data rarely support more than three. Two rules cover most cases:
+
+1. Round the uncertainty to **one or two** significant figures.
+2. Round the value to the **same decimal place**.
+
+If a fit gives 9.7831 m/s² with a standard error of 0.0462, report $9.78\pm0.05\ \text{m/s}^2$. Say what the ± means: a standard error, a maximum error over test cases, or a manufacturer's tolerance.
+
+For $n$ repeated readings the standard error of the mean is $s/\sqrt n$. The program below turns readings into a sentence.
+
+```matlab
+g = [9.81 9.74 9.86 9.79 9.72 9.83];
+m = mean(g);
+se = std(g)/sqrt(numel(g));
+d = -floor(log10(se));               % decimals that keep one figure of se
+fprintf('g = %.*f +/- %.*f m/s^2 (standard error, n = %d)\n', d, m, d, se, numel(g))
+```
+```text
+g = 9.79 +/- 0.02 m/s^2 (standard error, n = 6)
+```
+
+The format `%.*f` takes the number of decimals from the argument list.
+
+## Figures that can stand alone
+
+A reader looks at the figures first. Each needs axis names with units, a legend if there is more than one curve, readable text, and a **caption that says what to see**. Compare:
+
+- Weak: "Figure 2. Residuals."
+- Good: "Figure 2. Residuals of the linear calibration. They follow an arch from −0.12 kg at 0 to +0.11 kg at 12.5 kg, so the sensor is not linear within its repeatability of 0.03 kg."
+
+Measured values are points, models are lines. Mention every figure in the text, and don't include one that the text doesn't use.
+
+## Reproducible means: someone else gets the same number
+
+- One script runs everything from the raw data file to the final figures. No step by hand.
+- The raw data are never edited. Cleaning happens in code, with the reason in a comment, and the report says how many values were removed.
+- Random simulations set a seed and state the number of trials.
+- State the program and version, since random sequences and solver steps differ between them.
+- Quantities have names and units at the top of the script; no unexplained numbers inside formulas.
+
+## Worked example 1: repair a summary
+
+*State.* A student writes: "The code was run and a good fit was obtained. The time constant is 6.57213 minutes. The graph shows this clearly." Improve it. Known: five readings, RMSE 0.10 °C, range 0 to 8 min.
+
+*Plan.* Answer first, sensible digits, evidence, limits.
+
+*Solve.* "The oil cools toward the ambient temperature with a time constant of 6.6 min. An exponential model fits the five readings between 0 and 8 min with a root-mean-square error of 0.10 °C, which is about the resolution of the thermometer. The value has not been tested beyond 8 min or for another starting temperature."
+
+*Check.* Every sentence holds a fact that can be checked. The unused digits are gone, and the limit is stated.
+
+## Worked example 2: a table that proves something
+
+*State.* You computed an integral with 8, 16, 32 and 64 strips. Show in the report that the result is converged.
+
+*Plan.* Show the value, the change from the row above, and the ratio of the changes. For a second-order method the ratio is near 4.
+
+*Solve.*
+
+```matlab
+f = @(x) exp(-x.^2);
+n = [8 16 32 64];
+T = zeros(size(n));
+for k = 1:numel(n)
+    x = linspace(0, 1, n(k)+1);
+    T(k) = trapz(x, f(x));
+end
+d = diff(T);
+fprintf('%4d  %.6f\n', n(1), T(1))
+fprintf('%4d  %.6f  %.1e\n', n(2), T(2), d(1))
+fprintf('%4d  %.6f  %.1e  %.2f\n', [n(3:4); T(3:4); d(2:3); d(1:2)./d(2:3)])
+```
+```text
+   8  0.745866
+  16  0.746585  7.2e-04
+  32  0.746764  1.8e-04  4.00
+  64  0.746809  4.5e-05  4.00
+```
+
+*Check.* The changes shrink by 4 each time, so the error of the last value is about a third of its last change: $1.5\times10^{-5}$. Report 0.7468.
+
+## Common mistakes and how to spot them
+
+- **A diary instead of a report.** "First I loaded the data, then I got an error..." Describe the method that worked. A failed attempt belongs in the report only if it teaches the reader something.
+- **"The error is small."** Small compared with what? Give the number and the requirement.
+- **Screenshots of code or the command window.** Use a formatted table and a typeset formula.
+- **A conclusion that the figure doesn't show.** Cover the text and ask someone what they see.
+- **Hidden cleaning.** Deleted points that aren't mentioned destroy trust in the rest.
+
+## Recap
+
+Answer first, with unit and uncertainty. Evidence next: known case, refinement, second method, residual. One or two figures in the uncertainty, the same decimal place in the value. Captions state the finding. One script from raw data to figures.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: technical-report-practice
+title: Practice
+evaluation: automatic
+:::
+
+```mcf-question
+id: te-summary
+type: multiple_choice
+prompt: Which sentence belongs in the summary of a report on a simulated projectile?
+options:
+- id: a
+  text: '"The simulation was carried out in MATLAB with the function `ode45`, as described below."'
+  feedback: 'That is method, not result.'
+- id: b
+  text: '"With drag the ball lands 96 m from the launcher, 38% less than without; halving the time step changes this by less than 0.1 m."'
+  feedback: 'Correct: result, comparison, evidence.'
+- id: c
+  text: '"The range is 96.27384 m."'
+  feedback: 'No evidence, and far more digits than the drag coefficient supports.'
+- id: d
+  text: '"The results were interesting and agreed well with expectations."'
+  feedback: 'No number, nothing to test.'
+answer: b
+hint: Which sentence could a reader use tomorrow?
+explanation: A summary needs the answer with a unit and the reason to trust it.
+```
+
+```mcf-question
+id: te-se
+type: numeric
+prompt: Five repeated readings of a length have the standard deviation 0.24 mm. What is the standard error of the mean in mm? Give 3 significant figures.
+answer: 0.107
+unit: mm
+tolerance:
+  absolute: 0.0008
+hint: '$s/\sqrt n$.'
+explanation: '$\frac{0.24}{\sqrt5}=0.107$ mm.'
+```
+
+```mcf-question
+id: te-digits
+type: multiple_choice
+prompt: A fit gives a stiffness of 1026.84 N/m with a standard error of 23.7 N/m. How should it be reported?
+options:
+- id: a
+  text: '$1000$ N/m'
+  feedback: 'Too coarse, and the uncertainty is missing.'
+- id: b
+  text: '$1030\pm20$ N/m'
+  feedback: 'Correct: uncertainty to one figure, value to the same place.'
+- id: c
+  text: '$1026.84\pm23.7$ N/m'
+  feedback: The digits after the tens place carry no information.
+- id: d
+  text: '$1026.8\pm20$ N/m'
+  feedback: Value and uncertainty end at different places.
+answer: b
+hint: Round the uncertainty first.
+explanation: '23.7 rounds to 20, a value in the tens place. The value is rounded to the tens: 1030. Writing $1027\pm24$ is also accepted practice (two figures).'
+```
+
+```mcf-question
+id: te-evidence
+type: matching
+prompt: Match each piece of evidence with what it tests.
+premises:
+- id: p1
+  text: With the drag set to zero the program reproduces the formula for a parabola
+- id: p2
+  text: 'Halving the time step changes the answer by 0.02%'
+- id: p3
+  text: The computed landing point lies within 1 m of three filmed throws
+- id: p4
+  text: 'The script gives the same figure on a colleague''s computer'
+responses:
+- id: r1
+  text: Verification by refinement
+- id: r2
+  text: Verification by a known case
+- id: r3
+  text: Validation against measurements
+- id: r4
+  text: Reproducibility
+answer:
+  p1: r2
+  p2: r1
+  p3: r3
+  p4: r4
+scoring: partial
+hint: Which one needs a measurement?
+explanation: 'Only the filmed throws say anything about whether the *model* describes reality. The first two test whether the equations were solved correctly. The last one tests neither, but without it nobody else can test anything.'
+```
+
+```mcf-question
+id: te-repro
+type: multiple_select
+prompt: Which practices make a computed result reproducible? Select all that apply.
+options:
+- id: a
+  text: Reporting ten digits so that others can compare exactly
+  feedback: 'Digits don''t replace the script, the seed and the data.'
+- id: b
+  text: Deleting two outliers in a spreadsheet before the import
+  feedback: Nobody can see or repeat that step.
+- id: c
+  text: Keeping the raw file unchanged and cleaning in the script
+- id: d
+  text: Stating program and version
+- id: e
+  text: Setting the seed of the random generator and stating the number of trials
+answer: [c, d, e]
+scoring: partial
+hint: Could a stranger repeat the step from what you hand in?
+explanation: 'The first three can be repeated. A manual edit can''t, and extra digits only suggest an accuracy that isn''t there.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: technical-report-check
+title: Check
+passing_score: 0.7
+:::
+
+```mcf-question
+id: te-order
+type: ordering
+prompt: Order the sections of a short technical report.
+items:
+- id: a
+  text: Problem and data
+- id: b
+  text: Method
+- id: c
+  text: Discussion of limits
+- id: d
+  text: Summary with the main result
+- id: e
+  text: Results and verification
+- id: f
+  text: Appendix with the code
+answer: [d, a, b, e, c, f]
+scoring: partial
+hint: The answer comes first.
+explanation: 'A busy reader may stop after the summary. A careful one follows the same path as you did, and only a few open the code.'
+```
+
+```mcf-question
+id: te-caption
+type: multiple_choice
+prompt: Which caption is best?
+options:
+- id: a
+  text: '"Plot of columns 1 and 2 of D."'
+  feedback: Describes the code.
+- id: b
+  text: '"Measured level (points) and fitted line. The level falls by 5.0 cm per minute; the missing reading at 3 min is not used."'
+  feedback: 'Correct: what is shown, the finding, the treatment of gaps.'
+- id: c
+  text: '"As one can see, the fit is very good."'
+  feedback: Gives an opinion without a number.
+- id: d
+  text: '"Level against time."'
+  feedback: It repeats the axis names.
+answer: b
+hint: A caption should make sense to somebody who reads nothing else.
+explanation: 'It says what the symbols are, gives the result and reports what was left out.'
+```
+
+```mcf-question
+id: te-richardson
+type: numeric
+prompt: 'Trapezoidal results are 1.2350 for a step $h$ and 1.2290 for $h/2$. The method is of second order. What is the estimated error of the *second* value (absolute)?'
+answer: 0.002
+tolerance:
+  absolute: 2.0e-05
+hint: 'The error falls by 4, so the change is 3 times the remaining error.'
+explanation: 'If $e(h)=4e(h/2)$, then the change is $4e-e=3e=0.0060$, so $e(h/2)=0.0020$.'
+```
+
+```mcf-question
+id: te-rewrite
+type: essay
+prompt: 'Rewrite this paragraph in at most five sentences so that an engineer could act on it: *"I made a program for the tank and it worked after I fixed the NaN thing. The rate is 5.0441 and I think it is right because the plot looks straight. There were some weird numbers that I took out."* Known facts: ten readings over nine minutes, one level reading marked −999 was excluded, the level falls from 80.2 to 34.8 cm, the straight-line fit leaves residuals below 0.5 cm.'
+evaluation: manual
+hint: 'Answer first, then evidence, then the treatment of data, then the limit.'
+explanation: 'A good version: "The tank level falls at 5.0 cm/min on average between 0 and 9 min (from 80.2 to 34.8 cm). A straight line describes the nine valid readings within 0.5 cm, so the rate is constant within that accuracy. One of the ten readings carried the sensor''s error code −999 and was excluded. The rate at levels below 35 cm was not measured." Judge it out of 6: value with unit and sensible digits (2), evidence with a number (2), reason and count of excluded readings (1), stated limit (1).'
+```
+
+:::mcf-end

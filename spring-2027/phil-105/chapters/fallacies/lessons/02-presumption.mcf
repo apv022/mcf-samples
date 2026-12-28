@@ -168,7 +168,7 @@ options:
     text: 'The premise says nearly the same as the conclusion, so it gives them no independent reason.'
     feedback: 'Right.'
   - id: b
-    text: 'Its conclusion is false.'
+    text: 'Its conclusion is false, since many people think that the state may do this.'
     feedback: 'Whether it is true is just what is in dispute.'
   - id: c
     text: 'It is invalid.'
@@ -197,7 +197,7 @@ options:
     text: '"That''s a false dilemma."'
     feedback: 'True, but it doesn''t show why. Name the missing option.'
   - id: d
-    text: '"The argument has an invalid form."'
+    text: '"The argument has an invalid form: from an ''either ... or'', nothing can ever be concluded about what we ought to do."'
     feedback: '"P or Q, not Q, so P" is valid.'
 answer: b
 hint: 'Attack the "or" premise by showing that it''s false.'
@@ -233,7 +233,7 @@ options:
     text: 'Attacked Paul''s character in order to reject his argument'
     feedback: 'Paul has given no argument.'
   - id: d
-    text: 'Shown that the generalization is true'
+    text: 'Shown that the generalization is true by finding a real member that it fits'
     feedback: 'It''s now true by redefinition only.'
 answer: b
 hint: 'Before the reply, was Paul a member?'
@@ -284,7 +284,7 @@ options:
     text: 'Proof that the final outcome would be bad'
     feedback: 'Everyone agrees that it would be. The question is whether it would happen.'
   - id: c
-    text: 'A list of many people who fear it'
+    text: 'A list of many people who fear it, together with their reasons for being afraid of it'
     feedback: 'Fear isn''t evidence for the links.'
   - id: d
     text: 'Nothing: once a first step is allowed, the rest has to follow'
@@ -304,7 +304,7 @@ options:
     text: 'Division'
     feedback: 'It goes from a part to the whole.'
   - id: b
-    text: 'Appeal to popularity'
+    text: 'Appeal to popularity, since she won by getting the most votes'
     feedback: 'The conclusion is about votes, so how many people voted for her is quite relevant.'
   - id: c
     text: 'Hasty generalization from an untypical sample'
@@ -356,7 +356,7 @@ type: multiple_choice
 prompt: '"Recycling won''t stop climate change on its own, so there is no point in doing it." What is the best criticism?'
 options:
   - id: a
-    text: 'The arguer probably doesn''t recycle.'
+    text: 'The arguer probably doesn''t recycle, and people who don''t do a thing are in no position to say whether there is any point in it.'
     feedback: 'Beside the point.'
   - id: b
     text: 'A measure can be worth doing though it isn''t a complete solution; the question is what it achieves for its cost.'

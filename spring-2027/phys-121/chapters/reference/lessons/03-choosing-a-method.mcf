@@ -1,0 +1,269 @@
+---
+id: choosing-a-method
+title: 'Choosing a method'
+description: 'Decision guides for fields, circuits, optics and induction, with a set of questions that ask only for the method.'
+estimated_duration: PT45M
+learning_outcomes:
+  - id: choose-method
+    statement: 'Recognise from the wording of a problem which principle applies, and say why.'
+---
+
+:::mcf-activity
+type: notes
+id: choosing-a-method-notes
+title: 'Which law, and how can you tell?'
+:::
+
+# Choosing a method
+
+On an exam the hard part is often the first line. These guides turn the wording of a problem into a choice. The questions afterwards ask *only* for that choice.
+
+## Electric field: four routes
+
+1. **A few point charges?** Add vectors: a sketch, components, sum.
+2. **Continuous charge with full symmetry** (ball, shell, long line, long cylinder, large sheet)? **Gauss's law.** Test: can you name a surface on which $E$ is constant, or the flux is zero, *before* you calculate?
+3. **Continuous charge without that symmetry** (finite rod, ring, arc)? Integrate $dE=k\,dq/r^2$, after symmetry has told you which component survives.
+4. **The potential is known or easy?** Then $E_x=-dV/dx$. $V$ is a sum of numbers without directions, so this is often the shortest way on an axis.
+
+In a **conductor** at equilibrium, start with $E=0$ inside. The rest follows.
+
+## Speed or energy?
+
+If the question is about *speeds at two places*, use energy: $K+qV$ is constant. Use forces when it asks for *time*, *path* or *acceleration*. A magnetic force alone never changes a speed.
+
+## Capacitors: what stays fixed?
+
+- Battery **still connected**: $V$ is fixed.
+- Battery **removed**: $Q$ is fixed.
+- Two capacitors joined: total charge is conserved, and the final voltages are equal.
+
+## Circuits
+
+1. Can you reduce it step by step to series and parallel? Do that.
+2. Two or more batteries in different branches? Kirchhoff: label currents, junctions, loops. With only two nodes, one unknown potential is quicker.
+3. "Just after" or "after a long time"? Replace, don't solve:
+
+| | Just after the switch closes | After a long time |
+|---|---|---|
+| Empty capacitor | wire | break |
+| Inductor without current | break | wire |
+
+4. "After 3 ms"? The exponential, with the $R$ that the capacitor or coil *sees* when batteries are replaced by wires.
+5. Sine-wave supply? Reactances and the impedance triangle.
+
+## Magnetic field: Ampère or Biot-Savart?
+
+**Ampère** if the field goes in circles around a long wire, or runs straight through a long solenoid. **Biot-Savart** for loops, arcs, finite pieces, and points where no path has constant $B$. Several long wires: use the known result for each, and add vectors.
+
+## Induction
+
+Ask *what changes*: field, area or angle. Then size from $\varepsilon=N\lvert d\Phi/dt\rvert$ (or $B\ell v$ if a rod moves), and direction from Lenz, separately. Then it's an ordinary circuit problem with this emf in it. If something moves at a *steady* speed, balance forces.
+
+## Light: rays or waves?
+
+- Images, focusing, bending at a surface: **rays**.
+- Fringes, colours of thin films, spread behind a slit, "just resolved": **waves**, and the question is always the path difference compared with $\lambda$.
+- Filters with axes, glare: **polarization**.
+- Watts, pressure, field amplitudes: **intensity**.
+
+For slits, check what the condition stands for: $d\sin\theta=m\lambda$ is *bright* for two or more slits, and $a\sin\theta=p\lambda$ is *dark* for one.
+
+For thin films, count flips *first*. Then choose the formula.
+
+## When you're stuck
+
+Write down what you *want*, and list the laws that contain it. Check a limit: what if the distance were huge, the resistance zero, the angle $90^\circ$? Often the special case shows the structure of the general one.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: choosing-a-method-practice
+title: 'Name the method'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'A thin rod 30 cm long carries a uniform charge. You need the field on its axis, 10 cm from its end. The right start is'
+options:
+  - id: a
+    text: 'Gauss''s law with a cylinder around the rod.'
+    feedback: 'The rod isn''t long compared with the distance, so $E$ isn''t constant on the cylinder.'
+  - id: b
+    text: '$E=2k\lambda/r$.'
+    feedback: 'That''s for a very long line, at a point beside it.'
+  - id: c
+    text: 'treat the rod as a point charge at its centre.'
+    feedback: 'Too rough at a distance comparable to the length.'
+  - id: d
+    text: 'integrate $k\,dq/r^2$ along the rod.'
+    feedback: 'Correct: all contributions point the same way, so it''s a single integral.'
+answer: d
+hint: 'Does any surface have constant $E$ here?'
+explanation: 'No symmetry makes $E$ constant on a surface, so Gauss''s law is true but useless. Direct integration gives $kQ/[a(a+L)]$.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A proton passes a point with $V=300$ V at a known speed. What is its speed at a point with $V=120$ V? The quickest way is'
+options:
+  - id: a
+    text: '$r=mv/qB$.'
+    feedback: 'There''s no magnetic field.'
+  - id: b
+    text: '$F=qE$ and constant acceleration.'
+    feedback: 'The field isn''t given and needn''t be uniform.'
+  - id: c
+    text: 'conservation of energy, $\frac12mv^2+qV$ constant.'
+    feedback: 'Correct: only two places and speeds matter.'
+  - id: d
+    text: 'Gauss''s law.'
+    feedback: 'No charge distribution is given.'
+answer: c
+hint: 'Speeds at two places.'
+explanation: 'Only the potentials at the two ends are needed, whatever the path or the field between them.'
+```
+```mcf-question
+id: p3
+type: matching
+prompt: 'Match each situation to the best starting point.'
+premises:
+  - id: p1
+    text: 'Field inside a thick, long, straight wire with uniform current'
+  - id: p2
+    text: 'Field at the centre of a three-quarter circle of wire'
+  - id: p3
+    text: 'Direction of the current in a ring as a magnet approaches'
+  - id: p4
+    text: 'Steady speed of a rod falling on conducting rails'
+  - id: p5
+    text: 'Current in a coil 5 ms after a switch is closed'
+responses:
+  - id: r1
+    text: 'Lenz''s law'
+  - id: r2
+    text: 'Ampère''s law with a circular path'
+  - id: r3
+    text: 'Magnetic force equals weight'
+  - id: r4
+    text: 'Biot-Savart'
+  - id: r5
+    text: 'Exponential with $\tau=L/R$'
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+  p5: r5
+scoring: partial
+hint: 'Look for the clue word: long, centre of an arc, direction, steady speed, time after closing.'
+explanation: 'Long and symmetric: Ampère. An arc: Biot-Savart. Direction of an induced current: Lenz. Steady speed: balanced forces. A definite time in a coil circuit: the RL exponential.'
+```
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A capacitor is charged, **disconnected** from its battery, and then a slab of plastic is pushed between its plates. Which quantity do you hold fixed?'
+options:
+  - id: a
+    text: 'the charge'
+    feedback: 'Correct: it has nowhere to go.'
+  - id: b
+    text: 'the voltage'
+    feedback: 'That''s for a capacitor that stays connected.'
+  - id: c
+    text: 'the energy'
+    feedback: 'The slab is pulled in, so the energy falls.'
+  - id: d
+    text: 'the capacitance'
+    feedback: 'That''s the thing the slab changes.'
+answer: a
+hint: 'Is there a path for charge to leave?'
+explanation: '$Q$ stays. $C$ grows by $\kappa$, so $V=Q/C$ and $U=Q^2/2C$ fall by $\kappa$.'
+```
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A thin oil film on water looks brightly coloured. What do you do **first** to find which wavelengths are strong?'
+options:
+  - id: a
+    text: 'Find the critical angle.'
+    feedback: 'Total reflection isn''t involved.'
+  - id: b
+    text: 'Apply Snell''s law.'
+    feedback: 'At perpendicular incidence nothing bends, and bending doesn''t make colours here.'
+  - id: c
+    text: 'Compare the indices at both surfaces to count phase flips.'
+    feedback: 'Correct: that decides which condition means "bright".'
+  - id: d
+    text: 'Use $2nt=m\lambda$ for bright.'
+    feedback: 'Only right with zero or two flips.'
+answer: c
+hint: '$2nt=m\lambda$ can mean bright *or* dark.'
+explanation: 'A flip occurs at a surface where light goes from a smaller to a larger index. One flip in total: $2nt=(m+\frac12)\lambda$ is bright. None or two: $2nt=m\lambda$.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A battery, a resistor and an inductor are connected in series. "What is the current **immediately** after the switch closes?" The quickest way is'
+options:
+  - id: a
+    text: 'use the impedance $\sqrt{R^2+(\omega L)^2}$.'
+    feedback: 'There''s no sine-wave supply and no $\omega$.'
+  - id: b
+    text: 'replace the inductor with a break: the current is zero.'
+    feedback: 'Correct: the current through a coil can''t jump.'
+  - id: c
+    text: 'replace the inductor with a wire.'
+    feedback: 'That''s the state after a long time.'
+  - id: d
+    text: 'solve the differential equation.'
+    feedback: 'It works, but you know the starting value without it.'
+answer: b
+hint: 'What can''t change suddenly in a coil?'
+explanation: '$I$ was zero before, and $L\,dI/dt$ stays finite, so $I=0$ just after. All of the emf is across the coil.'
+```
+```mcf-question
+id: p7
+type: multiple_select
+prompt: 'In which cases does Gauss''s law give the field in a line or two?'
+options:
+  - id: a
+    text: 'A very large flat sheet'
+  - id: b
+    text: 'A charged ring, at a point on its axis'
+  - id: c
+    text: 'A long charged pipe, at a point outside it'
+  - id: d
+    text: 'A ball whose charge density depends only on the distance from its centre'
+  - id: e
+    text: 'A charged cube, at a point near one face'
+answer: [a, c, d]
+scoring: partial
+hint: 'Spherical, cylindrical or plane symmetry.'
+explanation: 'The first three have the three classic symmetries. A ring and a cube have some symmetry, but no surface on which $E$ is constant.'
+```
+```mcf-question
+id: p8
+type: multiple_choice
+prompt: 'Light passes one narrow slit, and you''re asked where the first **dark** band is. Which condition do you use?'
+options:
+  - id: a
+    text: '$a\sin\theta=\frac12\lambda$'
+    feedback: 'That is the dark condition for *two* narrow slits, with $d$ in place of $a$.'
+  - id: b
+    text: '$\sin\theta=1.22\lambda/D$'
+    feedback: 'That is for a circular opening.'
+  - id: c
+    text: '$d\sin\theta=\lambda$'
+    feedback: 'That is a bright fringe of a double slit or grating.'
+  - id: d
+    text: '$a\sin\theta=\lambda$'
+    feedback: 'Correct: the slit''s two halves cancel in pairs.'
+answer: d
+hint: 'One slit, not two.'
+explanation: 'In the direction where the edges differ by one full wavelength, each point in the upper half has a partner in the lower half that is $\frac12\lambda$ behind, so everything cancels.'
+```
+
+:::mcf-end

@@ -1,0 +1,208 @@
+---
+id: em-waves-review
+title: 'Chapter review: Maxwell''s equations and electromagnetic waves'
+description: 'Mixed exam-style problems on displacement current, wave relations, intensity, radiation pressure and polarization.'
+estimated_duration: PT75M
+---
+
+:::mcf-activity
+type: practice
+id: em-waves-review-practice
+title: 'Mixed review problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: numeric
+prompt: 'Between circular capacitor plates of radius 3.00 cm, the magnetic field 1.00 cm from the axis is $4.00\times10^{-7}$ T. What current is charging the capacitor, in A?'
+answer: 0.180
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$B=\mu_0Ir/(2\pi R^2)$ inside.'
+explanation: '$I=\dfrac{2\pi R^2B}{\mu_0r}=\dfrac{(9.00\times10^{-4})(4.00\times10^{-7})}{(2\times10^{-7})(0.0100)}=0.180$ A.'
+```
+```mcf-question
+id: r2
+type: multiple_choice
+prompt: 'Which single change to Maxwell''s equations would make electromagnetic waves impossible?'
+options:
+  - id: a
+    text: 'Allowing magnetic charges.'
+    feedback: 'Waves in empty space would be unaffected.'
+  - id: b
+    text: 'Removing the term $\mu_0I$.'
+    feedback: 'In empty space it''s zero anyway. (It is needed for *making* waves with an antenna.)'
+  - id: c
+    text: 'Removing the term $\mu_0\varepsilon_0\,d\Phi_E/dt$.'
+    feedback: 'Correct: a changing $\vec E$ would no longer make $\vec B$, and the chain breaks.'
+  - id: d
+    text: 'Doubling $\varepsilon_0$.'
+    feedback: 'The waves would only be slower.'
+answer: c
+hint: 'A wave needs each field to make the other.'
+explanation: 'Without the displacement current, $\partial B/\partial x=0$ in empty space, and the wave equation can''t be derived.'
+```
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: 'A wave in vacuum has $\vec E=E_0\cos(kz+\omega t)\,\hat\imath$. At a moment when $\vec E$ is along $+x$, $\vec B$ is along'
+options:
+  - id: a
+    text: '$+z$.'
+    feedback: '$\vec B$ is transverse.'
+  - id: b
+    text: '$-y$.'
+    feedback: 'Correct: $\hat\imath\times(-\hat\jmath)=-\hat k$, the direction of travel.'
+  - id: c
+    text: '$+y$.'
+    feedback: 'That''s for a wave moving toward $+z$. Look at the sign in the cosine.'
+  - id: d
+    text: '$-z$.'
+    feedback: 'That''s the direction of travel.'
+answer: b
+hint: 'First: which way does it move?'
+explanation: '$kz+\omega t$ means travel toward $-z$. We need $\hat\imath\times\hat b=-\hat k$, so $\hat b=-\hat\jmath$.'
+```
+```mcf-question
+id: r4
+type: numeric
+prompt: 'A small source sends out 3.00 W of light equally in all directions. What is the amplitude of the magnetic field 2.00 m away, in T?'
+answer: 2.24e-8
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Intensity, then $E_0$, then $B_0$.'
+explanation: '$I=\dfrac{3.00}{4\pi(4.00)}=0.0597\ \mathrm{W/m^2}$. $E_0=\sqrt{2I/\varepsilon_0c}=6.71$ V/m. $B_0=E_0/c=2.24\times10^{-8}$ T.'
+```
+```mcf-question
+id: r5
+type: numeric
+prompt: 'A laser pulse of 2.00 J lasts 5.00 ns and is focused onto $1.00\ \mathrm{mm^2}$. What is the amplitude of the electric field in the focus, in V/m?'
+answer: 5.49e+8
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: 'Power is energy over time.'
+explanation: '$P=4.00\times10^{8}$ W and $I=4.00\times10^{14}\ \mathrm{W/m^2}$. $E_0=\sqrt{\dfrac{2(4.00\times10^{14})}{2.655\times10^{-3}}}=5.49\times10^{8}$ V/m. That''s nearly 200 times the field at which air breaks down, and a spark does indeed appear in the focus.'
+```
+```mcf-question
+id: r6
+type: numeric
+prompt: 'How much momentum does that 2.00 J pulse give to a black target, in kg·m/s?'
+answer: 6.67e-9
+unit: 'kg·m/s'
+tolerance:
+  relative: 0.02
+hint: '$p=U/c$ on absorption.'
+explanation: '$p=2.00/(3.00\times10^{8})=6.67\times10^{-9}$ kg·m/s, however short the pulse.'
+```
+```mcf-question
+id: r7
+type: numeric
+prompt: 'Sunlight has an intensity of $1361\ \mathrm{W/m^2}$ at Earth''s distance from the Sun. What is it at Mars, 1.52 times as far away, in W/m²?'
+answer: 589
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: '$I\propto1/r^2$.'
+explanation: '$I=1361/1.52^2=589\ \mathrm{W/m^2}$. A solar panel there gives less than half as much.'
+```
+```mcf-question
+id: r8
+type: numeric
+prompt: 'A flat coil of 20 turns, each with area $0.0500\ \mathrm{m^2}$, picks up a 1.00 MHz radio wave with $B_0=1.00\times10^{-9}$ T. The coil is turned for the best signal. What is the peak emf, in V?'
+answer: 6.28e-3
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Faraday: $\varepsilon=-N\,d\Phi/dt$ with $\Phi=B_0A\cos\omega t$. (The coil is much smaller than the wavelength.)'
+explanation: '$\varepsilon_0=NAB_0\omega=(20)(0.0500)(1.00\times10^{-9})(6.283\times10^{6})=6.28\times10^{-3}$ V.'
+```
+```mcf-question
+id: r9
+type: numeric
+prompt: 'Unpolarized light of $90.0\ \mathrm{W/m^2}$ passes two polarizers, and $15.0\ \mathrm{W/m^2}$ comes out. What is the angle between their axes, in degrees?'
+answer: 54.7
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'How much is left after the first?'
+explanation: 'After the first, $45.0\ \mathrm{W/m^2}$. $\cos^2\theta=15.0/45.0=0.333$, so $\theta=54.7^\circ$.'
+```
+```mcf-question
+id: r10
+type: numeric
+prompt: 'Light in air reflected from a polished plate is completely polarized when the angle of incidence is $58.0^\circ$. What is the plate''s index of refraction?'
+answer: 1.60
+tolerance:
+  relative: 0.02
+hint: 'Brewster''s angle.'
+explanation: '$n=\tan58.0^\circ=1.60$. This works even when the plate is opaque and Snell''s law can''t be used.'
+```
+```mcf-question
+id: r11
+type: numeric
+prompt: 'The Mars rover sends a radio signal to Earth when Mars is $2.16\times10^{11}$ m away. How long does it take for the signal to arrive **and** for an immediate answer to get back, in minutes?'
+answer: 24.0
+unit: 'min'
+tolerance:
+  relative: 0.03
+hint: 'The signal travels at $c$, both ways.'
+explanation: 'One way: $(2.16\times10^{11})/(3.00\times10^{8})=720$ s. Both ways: 1440 s $=24.0$ min.'
+```
+```mcf-question
+id: r12
+type: multiple_choice
+prompt: 'In a plane wave in vacuum, the average energy per volume in the electric field compared with that in the magnetic field is'
+options:
+  - id: a
+    text: 'larger: the ratio is $9\times10^{16}$.'
+    feedback: 'You compared $E^2$ with $B^2$ and left out $\varepsilon_0$ and $\mu_0$.'
+  - id: b
+    text: 'larger: the ratio is 2.'
+    feedback: 'The *total* is twice either part.'
+  - id: c
+    text: 'larger: the ratio is $3\times10^{8}$.'
+    feedback: 'That is $E/B$ in SI units, not an energy ratio.'
+  - id: d
+    text: 'equal: the ratio is 1.'
+    feedback: 'Correct: $B^2/2\mu_0=\frac12\varepsilon_0E^2$ when $B=E/c$.'
+answer: d
+hint: 'Write both densities, and use $B=E/c$ and $c^2=1/\mu_0\varepsilon_0$.'
+explanation: '$u_B=\dfrac{E^2}{2\mu_0c^2}=\frac12\varepsilon_0E^2=u_E$: ratio 1.'
+```
+```mcf-question
+id: r13
+type: numeric
+prompt: 'A solar panel of area $2.50\ \mathrm{m^2}$ in orbit faces the Sun ($1361\ \mathrm{W/m^2}$) and absorbs all the light. What force does the light exert on it, in N?'
+answer: 1.13e-5
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'Absorbed: $F=IA/c$.'
+explanation: '$F=\dfrac{(1361)(2.50)}{3.00\times10^{8}}=1.13\times10^{-5}$ N.'
+```
+```mcf-question
+id: r14
+type: multiple_select
+prompt: 'Which arrangements send out electromagnetic waves?'
+options:
+  - id: a
+    text: 'An alternating current in a wire'
+  - id: b
+    text: 'A charge at rest'
+  - id: c
+    text: 'A charge in uniform straight motion in vacuum'
+  - id: d
+    text: 'A charge oscillating back and forth'
+  - id: e
+    text: 'An electron going around in a circle in a magnetic field'
+answer: [a, d, e]
+scoring: partial
+hint: 'What does a charge have to do to send a kink through its field?'
+explanation: 'Accelerating charges radiate. Oscillation, alternating current and circular motion all involve acceleration. Rest and uniform motion don''t.'
+```
+
+:::mcf-end

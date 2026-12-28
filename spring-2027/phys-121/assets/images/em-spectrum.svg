@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">The electromagnetic spectrum</title>
+<desc id="d">Kinds of electromagnetic wave in order of falling wavelength, from radio to gamma rays. Visible light is a very narrow band.</desc>
+<rect width="480" height="200" fill="#ffffff"/>
+<rect x="20.0" y="60.0" width="88.0" height="50.0" fill="#e5e7eb" stroke="#1a1a2e" stroke-width="1.6"/>
+<text x="64.0" y="91.0" font-size="16" fill="#1a1a2e" text-anchor="middle">radio</text>
+<rect x="108.0" y="60.0" width="88.0" height="50.0" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="1.6"/>
+<rect x="196.0" y="60.0" width="92.4" height="50.0" fill="#fbe3df" stroke="#1a1a2e" stroke-width="1.6"/>
+<text x="242.2" y="91.0" font-size="16" fill="#1a1a2e" text-anchor="middle">infrared</text>
+<rect x="288.4" y="60.0" width="7.3" height="50.0" fill="#7bc47f" stroke="#1a1a2e" stroke-width="1.6"/>
+<rect x="295.7" y="60.0" width="46.9" height="50.0" fill="#e9dcf8" stroke="#1a1a2e" stroke-width="1.6"/>
+<text x="319.2" y="91.0" font-size="16" fill="#1a1a2e" text-anchor="middle">UV</text>
+<rect x="342.7" y="60.0" width="88.0" height="50.0" fill="#dff3e6" stroke="#1a1a2e" stroke-width="1.6"/>
+<text x="386.7" y="91.0" font-size="16" fill="#1a1a2e" text-anchor="middle">X-ray</text>
+<rect x="430.7" y="60.0" width="29.3" height="50.0" fill="#f7ecd5" stroke="#1a1a2e" stroke-width="1.6"/>
+<text x="445.3" y="91.0" font-size="16" fill="#1a1a2e" text-anchor="middle">γ</text>
+<text x="152.0" y="82.0" font-size="16" fill="#1a1a2e" text-anchor="middle">micro-</text>
+<text x="152.0" y="100.0" font-size="16" fill="#1a1a2e" text-anchor="middle">wave</text>
+<line x1="292.1" y1="58.0" x2="292.1" y2="40.0" stroke="#1a1a2e" stroke-width="1.6" stroke-linecap="round"/>
+<text x="292.1" y="32.0" font-size="16" fill="#1a1a2e" text-anchor="middle">visible, 400 to 700 nm</text>
+<line x1="20.0" y1="110.0" x2="20.0" y2="120.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<text x="20.0" y="138.0" font-size="15" fill="#1a1a2e" text-anchor="start">1 km</text>
+<line x1="108.0" y1="110.0" x2="108.0" y2="120.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<text x="108.0" y="138.0" font-size="15" fill="#1a1a2e" text-anchor="middle">1 m</text>
+<line x1="196.0" y1="110.0" x2="196.0" y2="120.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<text x="196.0" y="138.0" font-size="15" fill="#1a1a2e" text-anchor="middle">1 mm</text>
+<line x1="284.0" y1="110.0" x2="284.0" y2="120.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<text x="284.0" y="138.0" font-size="15" fill="#1a1a2e" text-anchor="middle">1 µm</text>
+<line x1="372.0" y1="110.0" x2="372.0" y2="120.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<text x="372.0" y="138.0" font-size="15" fill="#1a1a2e" text-anchor="middle">1 nm</text>
+<line x1="460.0" y1="110.0" x2="460.0" y2="120.0" stroke="#1a1a2e" stroke-width="1.8" stroke-linecap="round"/>
+<text x="460.0" y="138.0" font-size="15" fill="#1a1a2e" text-anchor="end">1 pm</text>
+<line x1="20.0" y1="162.0" x2="453.4" y2="162.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<polygon points="460.0,162.0 450.2,167.0 450.2,157.0" fill="#1a1a2e"/>
+<text x="240.0" y="186.0" font-size="16" fill="#1a1a2e" text-anchor="middle">shorter wavelength, higher frequency</text>
+</svg>

@@ -1,0 +1,329 @@
+---
+id: final-a
+title: Final-style test A
+description: 'Eighteen questions over the whole course, from tracing code to a noisy radio link.'
+estimated_duration: PT130M
+learning_outcomes:
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: final-a-notes
+    requirement: viewed
+  - activity: final-a-test
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: final-a-notes
+title: How to use this test
+:::
+
+# Final-style test A
+
+**Range:** the whole course. The mix is ours: about a third programming, a third numerical methods, a third applications. Allow two hours, with a calculator and one handwritten page of formulas if you like. Making that page is good revision in itself; compare it with the *Formula and method sheet* in the Reference chapter afterwards.
+
+When you mark the test, sort the mistakes into three heaps: *didn't know*, *knew but slipped*, *misread*. Only the first heap needs a lesson again. The second needs a check you can do in ten seconds, such as units or a limiting case.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: final-a-test
+title: Final-style test A
+passing_score: 0.7
+:::
+
+````mcf-question
+id: fa-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  A = magic(3);              % [8 1 6; 3 5 7; 4 9 2]
+  B = A;
+  B(B > 5) = 0;
+  disp(sum(max(B, [], 2)))
+  ```
+answer: 10
+tolerance:
+  absolute: 0
+hint: 'Replace first, then take the largest value of each **row**.'
+explanation: '`B = [0 1 0; 3 5 0; 4 0 2]`. The largest values of the rows are 1, 5, 4, with sum 10.'
+````
+
+````mcf-question
+id: fa-handles
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  fs = {@(x) x.^2, @(x) x + 10, @(x) -x};
+  y = 3;
+  for k = 1:numel(fs)
+      y = fs{k}(y);
+      fprintf('%d ', y)
+  end
+  ```
+answer: '9 19 -19'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: Each result goes into the next function.
+explanation: '$3^2=9$, $9+10=19$, $-19$. A cell array can hold functions, and `fs{k}(y)` calls number `k`.'
+````
+
+````mcf-question
+id: fa-recursive
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  disp(g(10))
+
+  function r = g(n)
+  if n < 2
+      r = n;
+  else
+      r = g(floor(n/2)) + mod(n,2);
+  end
+  end
+  ```
+answer: 2
+tolerance:
+  absolute: 0
+hint: 'Write `g(10) = g(5) + 0` and go on.'
+explanation: '`g(10) = g(5)+0`, `g(5) = g(2)+1`, `g(2) = g(1)+0`, `g(1) = 1`. The sum is 2: the number of ones in the binary form 1010.'
+````
+
+```mcf-question
+id: fa-float-loop
+type: multiple_choice
+prompt: 'A simulation runs `t = 0; while t < 1, t = t + 0.1; n = n + 1; end` with `n = 0` at the start and gives `n = 11` instead of 10. Why?'
+options:
+- id: a
+  text: '`n` should start at 1'
+  feedback: Then the result would be 12.
+- id: b
+  text: 'After ten additions `t` is slightly below 1, because 0.1 isn''t stored exactly'
+  feedback: Correct.
+- id: c
+  text: The loop condition is tested after the body
+  feedback: '`while` tests before each pass.'
+- id: d
+  text: '0.1 is rounded to 0 in the first pass'
+  feedback: It has 16 correct digits.
+answer: b
+hint: What is the sum of ten stored values of 0.1?
+explanation: 'The sum is 0.9999999999999999, still less than 1, so an eleventh pass runs. Count steps with an integer: `for k = 1:10, t = k*0.1; end`.'
+```
+
+```mcf-question
+id: fa-diff
+type: numeric
+prompt: 'The position of a drone is 4.10, 4.52, 5.06 m at 1.8, 2.0, 2.2 s. What is the central-difference estimate of the speed at 2.0 s?'
+answer: 2.4
+unit: m/s
+tolerance:
+  absolute: 0.005
+hint: 'Outer values, double step.'
+explanation: '$\frac{5.06-4.10}{0.4}=2.40$ m/s.'
+```
+
+```mcf-question
+id: fa-simpson
+type: numeric
+prompt: 'The width of a pond, measured every 5 m, is 0, 8, 12, 10, 0 m. Use Simpson''s rule to estimate its area.'
+answer: 160
+unit: m²
+tolerance:
+  absolute: 0.05
+hint: '$\frac h3(y_0+4y_1+2y_2+4y_3+y_4)$.'
+explanation: '$\frac53(0+32+24+40+0)=\frac53\cdot96=160$ m². The trapezoidal rule gives 150 m², less, because the shore bulges outward.'
+```
+
+```mcf-question
+id: fa-newton
+type: numeric
+prompt: 'Do one Newton step for $f(x)=\cos x-x$ from $x_0=1$ (radians). Give 4 significant figures.'
+answer: 0.7504
+tolerance:
+  absolute: 0.0002
+hint: '$f''(x)=-\sin x-1$.'
+explanation: '$f(1)=0.540302-1=-0.459698$ and $f''(1)=-1.841471$. $x_1=1-\frac{-0.459698}{-1.841471}=1-0.249636=0.7504$. The root is 0.7391.'
+```
+
+```mcf-question
+id: fa-euler
+type: numeric
+prompt: 'A tank drains according to $\dot h=-0.4\sqrt h$ with $h(0)=4$ m (time in minutes). What does Euler''s method with $\Delta t=1$ min give for $h$ after 2 minutes? Give 3 significant figures.'
+answer: 2.48
+unit: m
+tolerance:
+  absolute: 0.006
+hint: 'Two steps; the slope changes with $h$.'
+explanation: '$h_1=4-0.4\cdot2=3.2$. $h_2=3.2-0.4\sqrt{3.2}=3.2-0.7155=2.484$ m. The exact solution is $(\sqrt4-0.2t)^2=2.56$ m. Euler lies below, because it uses the larger outflow from the start of each step.'
+```
+
+```mcf-question
+id: fa-ode-state
+type: multiple_choice
+prompt: 'A mass hangs on a spring and drives a pump: $m\ddot x+c\dot x+kx=mg$. With $y=[x;\dot x]$, which handle is right?'
+options:
+- id: a
+  text: '`f = @(t,y) [y(1); g - (c*y(2) + k*y(1))/m];`'
+  feedback: 'The first entry must be $\dot x$, which is `y(2)`.'
+- id: b
+  text: '`f = @(t,y) [y(2); m*g - c*y(2) - k*y(1)];`'
+  feedback: 'This is a force, not an acceleration.'
+- id: c
+  text: '`f = @(t,y) [y(2), g - (c*y(2) + k*y(1))/m];`'
+  feedback: 'A row; `ode45` needs a column.'
+- id: d
+  text: '`f = @(t,y) [y(2); g - (c*y(2) + k*y(1))/m];`'
+  feedback: Correct.
+answer: d
+hint: 'Solve for $\ddot x$, then write the derivatives of both states in a column.'
+explanation: 'In the steady state both entries must vanish: $y_2=0$ and $k\,y_1=mg$. Insert $x=\frac{mg}k$, $\dot x=0$ into the handle to test it.'
+```
+
+```mcf-question
+id: fa-montecarlo
+type: numeric
+prompt: 'A simulation with 2500 trials finds a failure in 100 of them. Give the half-width of the 95% interval of the failure probability (1.96 standard errors), in percent. Give 2 significant figures.'
+answer: 0.77
+unit: '%'
+tolerance:
+  relative: 0.01
+hint: 'Standard error $\sqrt{\frac{p(1-p)}N}$.'
+explanation: '$p=0.04$, $\sqrt{\frac{0.04\cdot0.96}{2500}}=0.00392$, times 1.96 is $0.00768=0.77\%$. So the probability is $(4.0\pm0.8)\%$.'
+```
+
+```mcf-question
+id: fa-alias
+type: numeric
+prompt: 'A wheel turns at 23 revolutions per second and is filmed with 24 pictures per second. At which apparent frequency (in Hz, as a positive number) does a mark on the rim seem to turn?'
+answer: 1
+unit: Hz
+tolerance:
+  absolute: 0
+hint: Subtract the nearest multiple of the sampling rate.
+explanation: '$\lvert23-24\rvert=1$ Hz, and backwards, since the difference is negative: the well-known wagon wheel in films.'
+```
+
+```mcf-question
+id: fa-filter
+type: numeric
+prompt: 'A filter `b = [0.25 0.5 0.25]` is applied to `x = [0 0 4 0 0 8]` with `filter(b, 1, x)`. What is the fourth output value?'
+answer: 2
+tolerance:
+  absolute: 0.0001
+hint: '$y[4]=0.25x[4]+0.5x[3]+0.25x[2]$ with MATLAB indices.'
+explanation: '$0.25\cdot0+0.5\cdot4+0.25\cdot0=2$.'
+```
+
+```mcf-question
+id: fa-spectrum
+type: numeric
+prompt: A signal is sampled at 5000 Hz for 0.8 s. The spectrum has its highest peak at the MATLAB index 97. What is the frequency in hertz?
+answer: 120
+unit: Hz
+tolerance:
+  absolute: 0.001
+hint: '$\Delta f=\frac1T$, and index 1 belongs to 0 Hz.'
+explanation: '$\Delta f=\frac1{0.8}=1.25$ Hz; $(97-1)\cdot1.25=120$ Hz.'
+```
+
+```mcf-question
+id: fa-image
+type: multiple_choice
+prompt: '`I` is a grey image of type `uint8` with values up to 250. `J = (I + 20)*1.1` is meant to brighten it. What happens to the brightest areas?'
+options:
+- id: a
+  text: MATLAB reports an error for mixed types
+  feedback: 'Only two different *integer* types cause an error.'
+- id: b
+  text: 'They saturate at 255, and differences between bright pixels are lost'
+  feedback: Correct.
+- id: c
+  text: They wrap around and become dark
+  feedback: 'That happens in C, not in MATLAB, whose integers saturate.'
+- id: d
+  text: 'The result becomes `double` and exceeds 255'
+  feedback: '`uint8` combined with a scalar `double` stays `uint8`.'
+answer: b
+hint: Compute it for 250 and for 240.
+explanation: '250 + 20 is limited to 255, and $255\cdot1.1$ again to 255. The same happens for 240. Convert to `double`, scale so that the largest value becomes 255, then convert back.'
+```
+
+```mcf-question
+id: fa-frame
+type: numeric
+prompt: 'A camera on a robot sees a box at (3, 1) m in the robot''s frame ($x$ ahead, $y$ left). The robot is at (2, 5) m in the hall and faces 270° (along $-y$). What is the box''s $y$ coordinate in the hall?'
+answer: 2
+unit: m
+tolerance:
+  absolute: 0.0005
+hint: 'Ahead means $-y$, and left of that is $+x$.'
+explanation: '$R(270^\circ)\binom31=\binom{1}{-3}$, so the box is at $(2+1,\ 5-3)=(3,2)$.'
+```
+
+```mcf-question
+id: fa-ik
+type: numeric
+prompt: 'A two-link arm has $L_1=0.5$ m and $L_2=0.4$ m. The target is 0.6 m from the shoulder. What is $\lvert\theta_2\rvert$ in degrees? Give 3 significant figures.'
+answer: 97.2
+unit: deg
+tolerance:
+  absolute: 0.3
+hint: '$\cos\theta_2=\frac{r^2-L_1^2-L_2^2}{2L_1L_2}$.'
+explanation: '$\frac{0.36-0.25-0.16}{0.4}=-0.125$, so $\theta_2=97.2^\circ$. The angle is above 90°, which fits a target closer than $\sqrt{L_1^2+L_2^2}=0.64$ m.'
+```
+
+```mcf-question
+id: fa-ber
+type: numeric
+prompt: 'BPSK is received with $E_b/N_0=8$ dB. How many errors do you expect in one million bits? ($P_e=\frac12\operatorname{erfc}\sqrt{E_b/N_0}$) Give 2 significant figures.'
+answer: 190
+tolerance:
+  relative: 0.03
+hint: '$10^{0.8}=6.31$.'
+explanation: '$\frac12\operatorname{erfc}(2.512)=1.91\times10^{-4}$, so about 190 errors. With a standard deviation of $\sqrt{190}\approx14$, a simulation that gives 175 or 205 is in order, one that gives 400 is not.'
+```
+
+```mcf-question
+id: fa-verify
+type: ordering
+prompt: 'You receive a colleague''s program for the range of a projectile with drag. Order the checks from the cheapest to the most expensive.'
+items:
+- id: a
+  text: Compare with measured throws
+- id: b
+  text: 'Program the same model independently with Euler''s method and a small step'
+- id: c
+  text: 'Set the drag to zero and compare with $\frac{v_0^2\sin2\theta}g$'
+- id: d
+  text: 'Read the help comment: units, inputs, and limits of validity'
+- id: e
+  text: Tighten the tolerance by a factor of 100 and look at the change
+answer: [d, c, e, b, a]
+scoring: partial
+hint: 'Reading, one run, two runs, a new program, an experiment.'
+explanation: The first four are verification (are the equations solved correctly?). Only the last is validation (are they the right equations?). A cheap check that fails saves all the others.
+```
+
+:::mcf-end

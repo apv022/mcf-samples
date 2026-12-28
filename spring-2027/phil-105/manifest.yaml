@@ -12,7 +12,7 @@ keywords: [arguments, validity, soundness, truth tables, Venn diagrams, fallacie
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT60H
+estimated_duration: PT70H
 prerequisites:
   - statement: "Secondary-school arithmetic: fractions, percentages and simple averages. No previous philosophy or logic is needed."
 learning_outcomes:
@@ -191,3 +191,6 @@ chapters:
   - source: chapters/causes
   - source: chapters/probability
   - source: chapters/judgement
+  - source: chapters/writing
+  - source: chapters/cumulative
+  - source: chapters/reference

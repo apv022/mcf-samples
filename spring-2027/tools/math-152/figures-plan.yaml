@@ -1,0 +1,133 @@
+# Places where an interactive figure would teach something a still picture can't. Lesson ids and headings are those of the course source.
+course: spring-2027-math-152
+figures:
+  - id: riemann-explorer
+    lesson: riemann-sums
+    after_heading: "Riemann sums"
+    kind: adjustable plot
+    learner_changes: "number of strips n; sample point (left, midpoint, right); function from a short list"
+    notice: "Left and right sums trap the area of a monotone function, and the gap between them is |f(b)-f(a)|(b-a)/n. The midpoint sum is much closer at the same n."
+    formulas: ["S_n = sum f(x_i*) dx, dx = (b-a)/n", "|R_n - L_n| = |f(b)-f(a)| dx"]
+    parameters:
+      n: {min: 1, max: 100, step: 1, start: 4}
+      f: ["sqrt(x) on [0,4]", "x^2 on [0,3]", "12/x on [1,4]"]
+    show: "current sum, exact area, error"
+    question: "For f = x^2 on [0,3], how many strips do you need before the right-endpoint sum is within 0.5 of the exact area 9? (Answer: 28. R_n - 9 = 13.5/n + 4.5/n^2, which first drops below 0.5 at n = 28.)"
+  - id: accumulation-function
+    lesson: fundamental-theorem
+    after_heading: "An area that grows"
+    kind: two linked plots
+    learner_changes: "drag x along the axis of f; drag three points that shape f"
+    notice: "The slope of the area function A at x equals the height of f at x. Where f crosses zero, A has a maximum or minimum. Where f has a peak, A has an inflection point."
+    formulas: ["A(x) = integral from 0 to x of f(t) dt", "A'(x) = f(x)"]
+    parameters: {x: {min: 0, max: 6, step: 0.05, start: 1}, handles: "three points, height -3 to 3"}
+    question: "Shape f so that A has a maximum at x = 4. What must f do there? (Change sign from + to -.)"
+  - id: washers-3d
+    lesson: volumes-slicing
+    after_heading: "Solids of revolution: discs and washers"
+    kind: 3D view
+    learner_changes: "angle of rotation of the region (0 to 360 degrees); position of one slice; axis y = k"
+    notice: "One slice sweeps out a washer. Moving the axis away adds the same amount to both radii, and the washer's area still grows, because radii are squared."
+    formulas: ["V = pi * integral (R^2 - r^2) dx", "R = |top - k|, r = |bottom - k|"]
+    parameters: {k: {min: -2, max: 0, step: 0.25, start: 0}, slice_x: {min: 0, max: 1, step: 0.01}, region: "between y = sqrt(x) and y = x^2"}
+    question: "What is V for k = 0 and for k = -1? (3 pi/10 = 0.942 and 29 pi/30 = 3.037.)"
+  - id: shell-unroll
+    lesson: cylindrical-shells
+    after_heading: "A region that washers don't like"
+    kind: 3D view with animation
+    learner_changes: "radius of the shell; slider that cuts the shell and unrolls it into a slab"
+    notice: "The unrolled shell is nearly a flat slab: circumference by height by thickness."
+    formulas: ["dV = 2 pi x f(x) dx"]
+    parameters: {x: {min: 0, max: 1, step: 0.02}, unroll: {min: 0, max: 1, step: 0.01}, f: "x - x^3"}
+    question: "At which radius does the shell add the most volume for f = x - x^3? (Maximize x^2 - x^4: x = 1/sqrt(2) = 0.707.)"
+  - id: pumping-tank
+    lesson: work
+    after_heading: "Slicing the object: pumping problems"
+    kind: animated diagram
+    learner_changes: "tank shape (cylinder, cone point down, cone point up); water depth; height of the outlet; layer position y"
+    notice: "Two factors compete: how big a layer is and how far it rises. For the cone point down, the big layers are the cheap ones."
+    formulas: ["dW = rho g A(y) (H + d - y) dy"]
+    parameters: {H: 3, R: 2, depth: {min: 0.5, max: 3, step: 0.1}, outlet_d: {min: 0, max: 2, step: 0.25}}
+    question: "Same height, radius and full tank: which cone needs more work to empty over the top, point down or point up? (Point up, three times as much: average lift 3H/4 against H/4.)"
+  - id: trap-mid-simpson
+    lesson: numerical-rules
+    after_heading: "Which way is the error?"
+    kind: adjustable plot
+    learner_changes: "n; function (concave up, concave down, mixed)"
+    notice: "For fixed concavity the trapezoid and midpoint errors have opposite signs, and the trapezoid error is about twice as large. Doubling n divides them by 4 and Simpson's by 16."
+    formulas: ["S_2n = (2 M_n + T_n)/3"]
+    parameters: {n: {min: 2, max: 32, step: 2, start: 2}, f: ["e^x on [0,2]", "ln x on [1,3]", "cos(x^2) on [0,1]"]}
+    show: "the three errors on a logarithmic scale"
+    question: "For e^x on [0,2], by which factor does the trapezoid error shrink from n = 8 to n = 16? (About 4.)"
+  - id: p-integral-tail
+    lesson: improper-infinite
+    after_heading: "The benchmark: $p$-integrals"
+    kind: adjustable plot
+    learner_changes: "p; upper limit t on a logarithmic slider"
+    notice: "For p > 1 the area levels off at 1/(p-1). For p = 1 it grows by the same amount for each factor of 10 in t. Near p = 1 levelling off takes extremely long."
+    formulas: ["A(t) = (1 - t^(1-p))/(p-1), and ln t for p = 1"]
+    parameters: {p: {min: 0.5, max: 3, step: 0.05, start: 1}, log10_t: {min: 0, max: 8, step: 0.1}}
+    question: "For p = 1.1 the limit is 10. How large is the area at t = 10^8? (8.42.)"
+  - id: param-trace
+    lesson: parametric-slopes
+    after_heading: "Slopes"
+    kind: traced curve
+    learner_changes: "t (drag or play); which curve"
+    notice: "The velocity vector is tangent to the curve and its length is the speed. The tangent is horizontal when dy/dt = 0 and dx/dt is not 0."
+    formulas: ["slope = y'(t)/x'(t)", "speed = sqrt(x'^2 + y'^2)"]
+    parameters: {t: {min: -2.5, max: 2.5, step: 0.01}, curves: ["x = t^2 - 2, y = t^3 - 4t", "x = t - sin t, y = 1 - cos t"]}
+    question: "For the first curve, find the two slopes at the crossing point (2, 0). (+2 and -2, at t = 2 and t = -2.)"
+  - id: polar-sweep
+    lesson: polar-coordinates
+    after_heading: "Curves $r=f(\\theta)$"
+    kind: traced curve
+    learner_changes: "theta (sweep a ray); a and b in r = a + b cos(theta); n in r = cos(n theta)"
+    notice: "Where r is negative the point is drawn on the opposite side of the origin. The swept area grows by r^2/2 per radian."
+    formulas: ["A = integral of r^2/2 d(theta)"]
+    parameters: {theta: {min: 0, max: 6.283, step: 0.02}, a: {min: 0, max: 3, step: 0.1, start: 2}, b: {min: 0, max: 3, step: 0.1, start: 1}, n: {min: 2, max: 6, step: 1}}
+    question: "For which b/a does r = a + b cos(theta) get an inner loop? (b > a.)"
+  - id: slope-field-euler
+    lesson: modelling-rates
+    after_heading: "Euler's method"
+    kind: direction field with drawing
+    learner_changes: "starting point (drag); step size h; equation from a list"
+    notice: "Euler's path follows the segments and drifts off where the solution bends. Halving h roughly halves the final error."
+    formulas: ["y_next = y + h F(x, y)", "y' = x - y has the solutions y = x - 1 + C e^(-x)"]
+    parameters: {h: {min: 0.05, max: 1, step: 0.05, start: 0.5}, F: ["x - y", "y(3 - y)", "-2xy"], start: "0 <= x <= 1, -2 <= y <= 3"}
+    question: "For y' = x - y, y(0) = 1, compare Euler's y(1) for h = 0.5 and h = 0.25 with the exact 2/e = 0.7358. (0.5 and 0.6328: errors 0.236 and 0.103.)"
+  - id: logistic-dial
+    lesson: logistic-growth
+    after_heading: "Harvesting"
+    kind: phase line linked to a time plot
+    learner_changes: "harvest H; starting value P0"
+    notice: "The two equilibria move towards each other as H grows and vanish at H = kM/4. Beyond that every population dies out."
+    formulas: ["P' = kP(1 - P/M) - H", "equilibria M/2 +- sqrt(M^2/4 - HM/k)"]
+    parameters: {k: 0.5, M: 800, H: {min: 0, max: 120, step: 1, start: 0}, P0: {min: 0, max: 900, step: 10, start: 400}}
+    question: "At H = 75, which starting populations survive? (P0 of 200 or more; from above 200 they tend to 600.)"
+  - id: partial-sum-race
+    lesson: integral-test
+    after_heading: "p-series"
+    kind: dot plot
+    learner_changes: "p in the sum of 1/n^p; N on a logarithmic slider; switch the signs to alternating"
+    notice: "The terms go to 0 for every p > 0, but the partial sums level off only for p > 1. With alternating signs they level off for every p > 0."
+    formulas: ["s_N = sum of 1/n^p", "integral bounds for R_N"]
+    parameters: {p: {min: 0.5, max: 3, step: 0.05, start: 1}, N: "1 to 10^5, logarithmic"}
+    question: "For p = 1, about how much does s_N grow when N is multiplied by 10? (ln 10 = 2.30.)"
+  - id: interval-dial
+    lesson: power-series-intro
+    after_heading: "The method"
+    kind: number line linked to a dot plot
+    learner_changes: "x (drag on the number line); series from a list; number of terms"
+    notice: "Close to the centre the partial sums settle in a few steps, near the endpoint slowly, outside they explode. The two endpoints can behave differently."
+    formulas: ["sum of (x-2)^n/(n 3^n), interval [-1, 5)"]
+    parameters: {x: {min: -3, max: 7, step: 0.05, start: 3}, N: {min: 1, max: 200}, series: ["(x-2)^n/(n 3^n)", "(2x+1)^n/sqrt(n)", "x^n/n!"]}
+    question: "Compare x = -1 and x = 5 in the first series. Which endpoint belongs to the interval, and why? (x = -1: alternating harmonic.)"
+  - id: taylor-slider
+    lesson: taylor-error
+    after_heading: "Worked example 3: how far can I go?"
+    kind: adjustable plot with an error panel
+    learner_changes: "degree n; centre c; function (sin x, e^x, ln(1+x), 1/(1+x^2)); accuracy band"
+    notice: "For sin x and e^x a higher degree widens the good range without limit. For ln(1+x) and 1/(1+x^2) the good range never passes the radius of convergence."
+    formulas: ["T_n(x) = sum of f^(k)(c)/k! (x-c)^k", "|R_n| <= M|x-c|^(n+1)/(n+1)!"]
+    parameters: {n: {min: 0, max: 20, step: 1, start: 1}, c: {min: -1, max: 1, step: 0.25, start: 0}, band: [0.1, 0.01, 0.001]}
+    question: "For sin x at c = 0 with band 0.001, up to which x is degree 3 good enough? (About 0.655.)"

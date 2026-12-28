@@ -1,0 +1,119 @@
+---
+id: formula-sheet
+title: 'Formula sheet'
+description: 'The formulas of the whole course, grouped by topic, each with the condition under which it holds.'
+estimated_duration: PT30M
+---
+
+:::mcf-activity
+type: notes
+id: formula-sheet-notes
+title: 'Formulas and when they hold'
+:::
+
+# Formula sheet
+
+A formula without its condition is a trap, so each one here comes with the case it's for. Everything was derived or justified in the lesson of the same topic. If your exam provides a sheet, practise with *that* one in the last week.
+
+## Geometric optics
+
+| Formula | Holds for |
+|---|---|
+| $\theta_r=\theta_i$; $n_1\sin\theta_1=n_2\sin\theta_2$ | any smooth surface, angles from the normal |
+| $n=c/v$, $\lambda_n=\lambda_0/n$ | frequency stays the same |
+| $\sin\theta_c=n_2/n_1$ | total internal reflection, only if $n_1>n_2$ |
+| $s'=(n_2/n_1)\,s$ | apparent depth, looking nearly straight down |
+| $\dfrac1{d_o}+\dfrac1{d_i}=\dfrac1f$, $m=-\dfrac{d_i}{d_o}$ | mirrors and thin lenses, rays near the axis |
+| $f=R/2$ | spherical mirror, negative for convex |
+| $\dfrac1f=\left(\dfrac n{n_m}-1\right)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$ | thin lens in a medium $n_m$ |
+| $P=1/f$; $d_{o2}=L-d_{i1}$; $m=m_1m_2$ | power in dioptres; two lenses a distance $L$ apart |
+| $M=\dfrac{25\ \mathrm{cm}}f$; $M=-\dfrac{f_o}{f_e}$ | magnifier; telescope; both with a relaxed eye |
+
+## Wave optics
+
+| Formula | Holds for |
+|---|---|
+| $\Delta r=m\lambda$ bright, $(m+\frac12)\lambda$ dark | two waves that start in step |
+| $d\sin\theta=m\lambda$; $\Delta y=\lambda L/d$ | double slit or grating maxima; spacing at small angles |
+| $2n_ft=(m+\frac12)\lambda$ bright | thin film with **one** flip on reflection |
+| $2n_ft=m\lambda$ bright | thin film with **no** or **two** flips |
+| $a\sin\theta=p\lambda$, $p=\pm1,\pm2,\dots$ | single slit, **dark** directions |
+| $\theta_{\min}=1.22\lambda/D$ | circular opening, in radians |
+| $I=I_0\cos^2\theta$; $\frac12I_0$ | polarized light on a polarizer; unpolarized |
+| $\tan\theta_B=n_2/n_1$ | reflected light fully polarized |
+
+## Electric field and Gauss's law
+
+| Formula | Holds for |
+|---|---|
+| $F=\dfrac{k\lvert q_1q_2\rvert}{r^2}$; $E=\dfrac{k\lvert q\rvert}{r^2}$ | point charges, or outside a spherical charge |
+| $\vec E=\int k\,\dfrac{dq}{r^2}\,\hat r$ | any charge at rest |
+| $\oint\vec E\cdot d\vec A=q_\text{enc}/\varepsilon_0$ | always; useful only with symmetry |
+| $E=\dfrac{kQr}{R^3}$ | inside a uniformly charged insulating ball |
+| $E=\dfrac{2k\lambda}r$ | long straight line of charge |
+| $E=\dfrac\sigma{2\varepsilon_0}$; $\dfrac\sigma{\varepsilon_0}$ | one large sheet; just outside a conductor, or between opposite plates |
+| $E=\dfrac{kQx}{(x^2+R^2)^{3/2}}$ | axis of a charged ring |
+| $E\approx\dfrac{2kp}{x^3}$; $\tau=pE\sin\theta$; $U=-pE\cos\theta$ | dipole: far axial field; in a uniform field |
+
+## Potential and capacitance
+
+| Formula | Holds for |
+|---|---|
+| $U=\dfrac{kq_1q_2}r$; $V=\sum\dfrac{kq_i}{r_i}$ | point charges, zero at infinity, **with signs** |
+| $\Delta V=-\int\vec E\cdot d\vec s$; $E_x=-\dfrac{\partial V}{\partial x}$ | electrostatic fields |
+| $\Delta K=-q\,\Delta V$ | only electric forces do work |
+| $C=\dfrac Q{\Delta V}$; $C=\dfrac{\kappa\varepsilon_0A}d$ | any capacitor; parallel plates |
+| Series $\dfrac1C=\sum\dfrac1{C_i}$; parallel $C=\sum C_i$ | same $Q$; same $V$ |
+| $U=\frac12CV^2=\dfrac{Q^2}{2C}$; $u=\frac12\varepsilon_0E^2$ | stored energy; per volume in vacuum |
+
+## Circuits
+
+| Formula | Holds for |
+|---|---|
+| $I=neAv_d$; $R=\rho\ell/A$; $V=IR$ | uniform wire; ohmic material |
+| $R=R_0[1+\alpha(T-T_0)]$ | moderate temperature ranges |
+| $P=IV$; $I^2R=V^2/R$ | any element; resistors only |
+| Series $R=\sum R_i$; parallel $\dfrac1R=\sum\dfrac1{R_i}$ | same $I$; same $V$ |
+| $V_{AB}=\varepsilon-Ir$ | battery that is supplying current |
+| $q=C\varepsilon(1-e^{-t/\tau})$; $q=Q_0e^{-t/\tau}$; $\tau=RC$ | charging; discharging |
+
+## Magnetism
+
+| Formula | Holds for |
+|---|---|
+| $\vec F=q\vec v\times\vec B$; $r=\dfrac{mv}{\lvert q\rvert B}$; $T=\dfrac{2\pi m}{\lvert q\rvert B}$ | the last two for $\vec v\perp\vec B$ |
+| $\vec F=I\vec\ell\times\vec B$; $\tau=NIAB\sin\theta$ | straight wire; loop, $\theta$ from the **normal** |
+| $V_H=\dfrac{IB}{net}$ | strip of thickness $t$ measured along $\vec B$ |
+| $B=\dfrac{\mu_0I}{2\pi r}$; $\dfrac{\mu_0I\phi}{4\pi R}$ | long wire; centre of an arc, $\phi$ in radians |
+| $B=\dfrac{\mu_0IR^2}{2(x^2+R^2)^{3/2}}$ | axis of a loop |
+| $B=\mu_0nI$ | inside a long solenoid, $n=N/\ell$ |
+| $\dfrac FL=\dfrac{\mu_0I_1I_2}{2\pi d}$ | parallel wires; same direction attracts |
+
+## Induction and AC
+
+| Formula | Holds for |
+|---|---|
+| $\varepsilon=-N\dfrac{d\Phi}{dt}$; $\varepsilon=B\ell v$ | always; rod, field and velocity at right angles |
+| $\varepsilon=NBA\omega\sin\omega t$ | coil rotating in a uniform field |
+| $\varepsilon_L=-L\dfrac{dI}{dt}$; $U=\frac12LI^2$; $u=\dfrac{B^2}{2\mu_0}$ | inductor |
+| $I=\dfrac\varepsilon R(1-e^{-t/\tau})$, $\tau=L/R$ | current growing in an RL circuit |
+| $\omega_0=\dfrac1{\sqrt{LC}}$ | LC oscillation and RLC resonance |
+| $X_L=\omega L$; $X_C=\dfrac1{\omega C}$; $Z=\sqrt{R^2+(X_L-X_C)^2}$ | series circuit, one frequency |
+| $\tan\varphi=\dfrac{X_L-X_C}R$; $P=I_\text{rms}V_\text{rms}\cos\varphi$ | positive $\varphi$: voltage leads |
+| $\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}=\dfrac{I_1}{I_2}$ | ideal transformer |
+
+## Electromagnetic waves
+
+| Formula | Holds for |
+|---|---|
+| $I_d=\varepsilon_0\dfrac{d\Phi_E}{dt}$ | changing electric flux |
+| $c=\dfrac1{\sqrt{\mu_0\varepsilon_0}}=f\lambda$; $E=cB$ | plane wave in vacuum |
+| $\vec S=\dfrac{\vec E\times\vec B}{\mu_0}$; $I=\frac12\varepsilon_0cE_0^2=\varepsilon_0cE_\text{rms}^2$ | plane wave |
+| $I=\dfrac P{4\pi r^2}$ | source that shines equally in all directions |
+| $P_\text{rad}=\dfrac Ic$; $\dfrac{2I}c$ | absorbed; reflected, perpendicular incidence |
+
+## Measurement
+
+$\dfrac{\delta f}{\lvert f\rvert}=\sqrt{\left(\dfrac{\delta x}x\right)^2+\left(\dfrac{\delta y}y\right)^2}$ for $f=xy$ or $x/y$. For $f=x^n$: $\dfrac{\delta f}{\lvert f\rvert}=\lvert n\rvert\dfrac{\delta x}{\lvert x\rvert}$. For $f=\ln x$: $\delta f=\dfrac{\delta x}x$.
+
+:::mcf-end

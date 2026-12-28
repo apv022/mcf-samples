@@ -1,0 +1,142 @@
+---
+id: octave-differences
+title: 'Octave and MATLAB: the differences that matter here'
+description: 'Where code from this course behaves differently in GNU Octave 8, with a form that works in both.'
+estimated_duration: PT20M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+completion:
+  all:
+  - activity: octave-differences-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: octave-differences-notes
+title: 'Two programs, one language (almost)'
+:::
+
+# Octave and MATLAB: the differences that matter here
+
+GNU Octave is free software that aims at running MATLAB code. All samples of this course were run in Octave 8.4 and avoid features that only one of the two has. If your course is taught and examined in MATLAB, use MATLAB's habits; Octave accepts more than MATLAB does, and that is the main danger.
+
+## Octave accepts it, MATLAB doesn't
+
+Don't get used to these:
+
+| Works only in Octave | Write instead |
+|---|---|
+| `x += 1`, `x++` | `x = x + 1` |
+| `!=`, `!x` | `~=`, `~x` |
+| `# comment` | `% comment` |
+| `endif`, `endfor`, `endwhile`, `endfunction` | `end` |
+| `fft(x)(1:10)` (indexing a result directly) | `X = fft(x); X(1:10)` |
+| `printf(...)` | `fprintf(...)` |
+| `"a\n"` with a newline inside double quotes | `sprintf('a\n')` or `fprintf` |
+
+## Layout of files
+
+In MATLAB, functions in a script stand at the **end** of the file. In Octave they must be defined **before** the line that uses them, and a file that begins with `function` counts as a function file. So an Octave script with functions starts with another statement, usually `1;`. The solution that works in both: one function per file, with the file named like the function.
+
+## Missing in Octave 8, and a replacement
+
+| MATLAB | In Octave, or in both |
+|---|---|
+| `readmatrix(f)`, `readtable(f)` | `dlmread(f, ',', 1, 0)` |
+| `writematrix(M, f)` | `fopen`, `fprintf`, `fclose` |
+| `histogram(x, n)` | `hist(x, n)` |
+| `rms(x)` | `sqrt(mean(x.^2))` |
+| `contains(s, p)` | `~isempty(strfind(s, p))` |
+| string type `"abc"`, `strlength` | character arrays `'abc'`, `numel` |
+| `table`, `T.name` | matrix plus struct |
+| `xline`, `tiledlayout`, `exportgraphics` | `plot([a a], ylim)`, `subplot`, `print` |
+| `arguments` block | `nargin` and `error` |
+| `bandpass`, `butter`, `hann` | signal toolbox in MATLAB, `pkg load signal` in Octave; this course writes its own filters |
+| `imshow`, `imfilter`, `edge` | image toolbox in MATLAB, `pkg load image` in Octave (`imshow` is built in); here `imagesc` and `conv2` |
+
+## Same name, slightly different behaviour
+
+- **Random numbers.** The same seed gives different sequences. Compare statistics, not single values.
+- **Display.** Spacing and number of digits differ. In both, `format long` shows about 16 digits, and `fprintf` is under your control.
+- **`fprintf('%d', 2.5)`** prints `2.5` in Octave and `2.500000e+00` in MATLAB.
+- **`ode45`** chooses other steps, so the number of output rows differs; the solutions agree within the tolerance.
+- **Error messages** have other wordings: see the error guide.
+- **Speed of loops.** MATLAB translates loops into machine code while running; Octave doesn't. A loop of a million passes takes a fraction of a second in one and many seconds in the other. In Octave vectorizing pays off much more.
+
+A script can find out where it runs. This is useful if one line really must differ:
+
+```matlab
+isOctave = exist('OCTAVE_VERSION', 'builtin') > 0;
+x = [3 4 12];
+if isOctave
+    r = sqrt(mean(x.^2));
+else
+    r = rms(x);
+end
+fprintf('RMS = %.4f\n', r)
+```
+```text
+RMS = 7.5056
+```
+
+(In this case the first form works in both, so the test isn't needed. Prefer that.)
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: octave-differences-practice
+title: Portable or not?
+evaluation: automatic
+:::
+
+```mcf-question
+id: od-portable
+type: multiple_select
+prompt: 'Which lines run in **both** MATLAB and Octave 8? Select all that apply.'
+options:
+- id: a
+  text: '`if a ~= b, disp(''different''), end`'
+- id: b
+  text: '`n += 1;`'
+  feedback: Octave only.
+- id: c
+  text: '`T = readtable(''log.csv'');`'
+  feedback: MATLAB only.
+- id: d
+  text: '`X = fft(x); P = abs(X(1:5));`'
+- id: e
+  text: '`D = dlmread(''log.csv'', '','', 1, 0);`'
+- id: f
+  text: '`n = n + 1;`'
+answer: [a, d, e, f]
+scoring: partial
+hint: Look for shortcuts that only one of the two knows.
+explanation: '`+=` is an Octave extension, and Octave 8 has no `readtable`. The other four are common ground.'
+```
+
+```mcf-question
+id: od-random
+type: multiple_choice
+prompt: 'You and a friend run the same Monte Carlo script with `rng(7)` and $10^5$ trials, you in Octave, your friend in MATLAB. You get 0.3127, your friend 0.3109. What is right?'
+options:
+- id: a
+  text: The seed was ignored
+  feedback: In each program it makes its own run repeatable.
+- id: b
+  text: One of the programs has a faulty random generator
+  feedback: Two correct generators give different sequences.
+- id: c
+  text: 'With $10^5$ trials the results must agree in all four digits'
+  feedback: This would need about a thousand times as many trials.
+- id: d
+  text: 'Both can be right: the sequences differ, and the difference has the size of the standard error'
+  feedback: 'Correct: $\sqrt{0.31\cdot0.69/10^5}=0.0015$.'
+answer: d
+hint: Compute the standard error.
+explanation: 'The standard error of a difference is $\sqrt2\cdot0.0015=0.0021$, and the two values differ by 0.0018.'
+```
+
+:::mcf-end

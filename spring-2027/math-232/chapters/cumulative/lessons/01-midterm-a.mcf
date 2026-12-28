@@ -1,0 +1,237 @@
+---
+id: midterm-a
+title: "Midterm-style test 1: vectors, systems, matrices, determinants"
+description: "Fifteen quick questions and two written ones on the first four chapters."
+estimated_duration: PT80M
+completion:
+  all:
+    - {activity: test, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: rules
+title: "Before you start"
+:::
+
+# Test 1
+
+**Range:** vectors, lines and planes; linear systems; matrix algebra, inverses and $LU$; determinants.
+
+Work on paper without notes or a calculator, about 50 minutes for the test and 20 for the written part. All numbers can be done by hand. There are no hints here. The solutions appear after you answer, so finish the whole test before you read any.
+
+The length and mix are this course's own choice. They aren't a prediction of your instructor's midterm.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: test
+title: "Test"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'For which $k$ are $(k,2,-1)$ and $(3,k,10)$ perpendicular?'
+answer: 2
+tolerance: 0.005
+explanation: 'The dot product is $3k+2k-10=0$, so $k=2$. Check: $(2,2,-1)\cdot(3,2,10)=6+4-10=0$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Find the distance from $(3,1,-2)$ to the plane $2x-y+2z=4$.'
+answer: 1
+tolerance: 0.005
+explanation: '$\dfrac{\lvert2\cdot3-1+2(-2)-4\rvert}{\sqrt{4+1+4}}=\dfrac{\lvert-3\rvert}{3}=1$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'The line through $(1,0,2)$ and $(3,1,1)$ meets the plane $x+y+z=6$ at one point. Find its $x$-coordinate.'
+answer: 4
+tolerance: 0.005
+explanation: 'The line is $(1,0,2)+t(2,1,-1)$. Substitute: $(1+2t)+t+(2-t)=3+2t=6$, so $t=\frac32$ and the point is $(4,\frac32,\frac12)$. Its coordinates add to 6 ✓.'
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: |-
+  What is the solution set?
+
+  $$\begin{aligned}x_1+2x_2-x_3+x_4&=3\\2x_1+4x_2-x_3+4x_4&=8\end{aligned}$$
+options:
+  - {id: a, text: '$(5,0,2,0)+s(-2,1,0,0)+t(-3,0,-2,1)$', feedback: 'Right.'}
+  - {id: b, text: '$(5,0,2,0)+s(2,1,0,0)+t(3,0,2,1)$', feedback: 'The signs weren''t changed when the free variables moved to the other side. Test $(2,1,0,0)$ in the homogeneous system.'}
+  - {id: c, text: '$(3,0,0,0)+s(-2,1,0,0)+t(-3,0,-2,1)$', feedback: '$(3,0,0,0)$ gives $6$ in the second equation, not $8$.'}
+  - {id: d, text: '$(5,0,2,0)+s(-2,1,0,0)$', feedback: 'There are two free variables, $x_2$ and $x_4$.'}
+answer: a
+explanation: '$R_2-2R_1$ gives $x_3+2x_4=2$. Add it to the first equation: $x_1+2x_2+3x_4=5$. With $x_2=s$ and $x_4=t$: $x_1=5-2s-3t$, $x_3=2-2t$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: |-
+  For which value of $k$ does this system have **no** solution?
+
+  $$\left[\begin{array}{rrr|r}1&2&-1&1\\2&5&1&4\\1&4&k&6\end{array}\right]$$
+answer: 5
+tolerance: 0.005
+explanation: '$R_2-2R_1=(0,1,3\mid2)$ and $R_3-R_1=(0,2,k+1\mid5)$. Then $R_3-2R_2=(0,0,k-5\mid1)$. For $k=5$ the last row reads $0=1$. For every other $k$ there is exactly one solution.'
+```
+
+```mcf-question
+id: q6
+type: true_false
+prompt: 'If $A$ is $4\times5$, then $A\mathbf x=\mathbf0$ has a solution other than $\mathbf0$.'
+answer: true
+explanation: 'True. There are at most 4 pivots, one per row, and 5 unknowns. At least one variable is free.'
+```
+
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: '$A$ and $B$ are invertible **symmetric** $n\times n$ matrices. Which is always equal to $\left((AB)^{\mathsf T}\right)^{-1}$?'
+options:
+  - {id: a, text: '$B^{-1}A^{-1}$', feedback: 'That is $(AB)^{-1}$. The transpose changes the order once more.'}
+  - {id: b, text: '$AB$', feedback: 'An inverse doesn''t cancel a transpose.'}
+  - {id: c, text: '$A^{-1}B^{-1}$', feedback: 'Right.'}
+  - {id: d, text: '$(A^{-1}B^{-1})^{\mathsf T}$', feedback: 'This equals $B^{-1}A^{-1}$.'}
+answer: c
+explanation: '$(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}=BA$ by symmetry, and $(BA)^{-1}=A^{-1}B^{-1}$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Find the $(2,1)$ entry of the inverse of $\begin{bmatrix}1&0&1\\2&1&1\\1&1&1\end{bmatrix}$.'
+answer: -1
+tolerance: 0.005
+explanation: 'Expanding along row 1, $\det A=1(1-1)+1(2-1)=1$. The $(2,1)$ entry of the inverse is $C_{12}/\det A=-(2\cdot1-1\cdot1)=-1$. Row reducing $[A\mid I]$ gives the same: $A^{-1}=\begin{bmatrix}0&1&-1\\-1&0&1\\1&-1&1\end{bmatrix}$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: |-
+  Solve $LU\mathbf x=(5,0,27)$ and enter $x_2$, where
+
+  $$L=\begin{bmatrix}1&0&0\\-1&1&0\\2&3&1\end{bmatrix},\qquad U=\begin{bmatrix}2&1&-1\\0&3&1\\0&0&-2\end{bmatrix}.$$
+answer: 2
+tolerance: 0.005
+explanation: 'Forward: $y_1=5$, $y_2=0+5=5$, $y_3=27-10-15=2$. Back: $x_3=-1$, then $3x_2-1=5$ gives $x_2=2$, and $2x_1+2+1=5$ gives $x_1=1$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'Compute $\begin{vmatrix}2&1&0&0\\1&2&1&0\\0&1&2&1\\0&0&1&2\end{vmatrix}$.'
+answer: 5
+tolerance: 0.005
+explanation: 'Let $D_n$ be the $n\times n$ determinant of this pattern. Expanding along row 1 gives $D_n=2D_{n-1}-D_{n-2}$. With $D_1=2$ and $D_2=3$: $D_3=4$, $D_4=5$. Row reduction gives pivots $2,\frac32,\frac43,\frac54$, with product $5$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: '$A$ and $B$ are $3\times3$ with $\det A=2$ and $\det B=-5$. Find $\det(2A^{\mathsf T}B^{-1})$.'
+answer: -3.2
+tolerance: 0.01
+explanation: 'Taking 2 out of each of three rows gives $2^3=8$. So $8\cdot\det A\cdot\frac1{\det B}=8\cdot2\cdot\left(-\frac15\right)=-3.2$.'
+```
+
+```mcf-question
+id: q12
+type: multiple_select
+prompt: '$A$ is $3\times3$ with $\det A=0$. Which statements **must** be true?'
+options:
+  - {id: a, text: 'Some row of $A$ is a multiple of another row.', feedback: 'Not needed. A row can be a combination of the other two without being a multiple of either.'}
+  - {id: b, text: '$A\mathbf x=\mathbf0$ has infinitely many solutions.'}
+  - {id: c, text: '$A\mathbf x=\mathbf b$ has no solution for any $\mathbf b\neq\mathbf0$.', feedback: 'It is solvable for every $\mathbf b$ in the column space.'}
+  - {id: d, text: 'The columns of $A$ lie in a plane through the origin.'}
+answer: [b, d]
+scoring: partial
+explanation: 'Determinant 0 means fewer than 3 pivots. So there is a free variable (b), and the columns span at most a plane (d). For (a), the rows $(1,0,0),(0,1,0),(1,1,0)$ are a counterexample. For (c), take $\mathbf b$ to be a nonzero column of $A$.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'All amounts are in millions of dollars. Each 1.00 of output from the energy sector uses 0.20 of energy and 0.30 of steel. Each 1.00 of output from the steel sector uses 0.40 of energy and 0.10 of steel. Outside customers want 36 of energy and 27 of steel. What total output must the **energy** sector produce?'
+answer: 72
+tolerance: 0.1
+explanation: 'Total output = what the sectors use + outside demand: $e=0.2e+0.4s+36$ and $s=0.3e+0.1s+27$. So $0.8e-0.4s=36$ and $-0.3e+0.9s=27$. The determinant is $0.72-0.12=0.6$, and $e=\frac{36\cdot0.9+0.4\cdot27}{0.6}=\frac{43.2}{0.6}=72$, $s=54$. Check: $0.2\cdot72+0.4\cdot54+36=14.4+21.6+36=72$ ✓.'
+```
+
+```mcf-question
+id: q14
+type: numeric
+prompt: 'Find the area of the triangle with corners $(1,1)$, $(4,2)$, $(2,6)$.'
+answer: 7
+tolerance: 0.005
+explanation: 'The edge vectors from $(1,1)$ are $(3,1)$ and $(1,5)$. Half the absolute determinant is $\frac12\lvert15-1\rvert=7$.'
+```
+
+```mcf-question
+id: q15
+type: ordering
+prompt: 'Order the proof: if $A$ and $B$ are $n\times n$ and $AB$ is invertible, then $B$ is invertible.'
+items:
+  - {id: triv, text: '$AB$ is invertible, so $\mathbf x=\mathbf0$.'}
+  - {id: imt, text: 'So $B\mathbf x=\mathbf0$ has only the trivial solution, and by the invertible matrix theorem the square matrix $B$ is invertible.'}
+  - {id: sup, text: 'Suppose $B\mathbf x=\mathbf0$.'}
+  - {id: mul, text: 'Multiply on the left by $A$: $(AB)\mathbf x=\mathbf0$.'}
+answer: [sup, mul, triv, imt]
+scoring: partial
+explanation: 'Start from a solution of $B\mathbf x=\mathbf0$, move to $AB$, use its invertibility, and finish with the invertible matrix theorem. Writing $B^{-1}$ anywhere before the last line would assume what you want to prove.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: written
+title: "Written part"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: |-
+  Consider the system
+
+  $$\left[\begin{array}{rrr|r}1&1&1&3\\1&2&3&b\\1&3&a&5\end{array}\right].$$
+
+  Find all pairs $(a,b)$ for which it has (i) exactly one solution, (ii) none, (iii) infinitely many. In case (iii) write the general solution.
+explanation: |-
+  $R_2-R_1=(0,1,2\mid b-3)$ and $R_3-R_1=(0,2,a-1\mid2)$. Then $R_3-2R_2=(0,0,a-5\mid 8-2b)$.
+
+  - (i) $a\neq5$: three pivots, exactly one solution for every $b$.
+  - (ii) $a=5$ and $b\neq4$: the last row is $0=8-2b\neq0$, no solution.
+  - (iii) $a=5$ and $b=4$: the last row is zero and $x_3=t$ is free. Then $x_2=1-2t$ and $x_1=3-(1-2t)-t=2+t$, so $\mathbf x=(2,1,0)+t(1,-2,1)$.
+
+  **What earns the marks:** correct reduction, all three cases covered with no overlap, and the general solution checked in one original equation.
+```
+
+```mcf-question
+id: w2
+type: open_response
+prompt: 'Let $A$ be $n\times n$ with $A^2=A$. (a) Prove: if $A$ is invertible, then $A=I$. (b) Prove: if $A\neq I$, then $\det A=0$. (c) Give a $2\times2$ example with $A^2=A$ in which no entry of $A$ is 0.'
+explanation: |-
+  (a) Multiply $A^2=A$ on the left by $A^{-1}$: $A^{-1}AA=A^{-1}A$, so $A=I$.
+
+  (b) This is the contrapositive of (a). If $A\neq I$ then $A$ isn't invertible, so $\det A=0$.
+
+  (c) A projection onto a slanted line works, for example $\begin{bmatrix}\frac12&\frac12\\\frac12&\frac12\end{bmatrix}$. Its square has entries $\frac14+\frac14=\frac12$ ✓.
+
+  **A common error in (b):** from $\det(A)^2=\det A$ you get $\det A\in\{0,1\}$. That alone doesn't rule out $\det A=1$. You still need (a).
+```
+
+:::mcf-end

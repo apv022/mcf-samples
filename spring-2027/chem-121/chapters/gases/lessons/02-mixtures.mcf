@@ -1,7 +1,7 @@
 ---
 id: gas-mixtures
 title: "Partial pressures and reactions of gases"
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: dalton
     statement: "Use partial pressures and mole fractions, including gas collected over water."
@@ -85,6 +85,28 @@ $$
 **Partial pressures.** $x(\text{CO}_2) = 0.300/0.350 = 0.857$: 1.50 bar. O₂: 0.250 bar. The sum is 1.75 bar.
 
 **Check.** Before the spark it was 2.50 bar. Three moles of gas become two, so the pressure falls when the temperature is the same again.
+
+## Worked example 3: is humid air heavy?
+
+*Compare the density of dry air ($\bar M = 28.97$ g/mol) with that of air saturated with water vapour, both at 30 °C and 101.3 kPa. $P(\text{H}_2\text{O}) = 4.24$ kPa.*
+
+**Plan.** Mole fractions from partial pressures → average molar mass → density.
+
+$$
+x(\text{H}_2\text{O}) = \frac{4.24}{101.3} = 0.0419
+$$
+
+$$
+\bar M = (0.0419)(18.02)+(0.9581)(28.97) = 28.51\ \text{g/mol}
+$$
+
+$$
+\rho_\text{humid} = \frac{P\bar M}{RT} = \frac{(101.3)(28.51)}{(8.314)(303.15)} = 1.146\ \text{g/L}\qquad\rho_\text{dry} = \frac{(101.3)(28.97)}{(8.314)(303.15)} = 1.164\ \text{g/L}
+$$
+
+Humid air is about 1.6% *lighter*. Many people expect the opposite. But at a given $P$ and $T$ the number of molecules per litre is fixed. Each water molecule (18) takes the place of a heavier N₂ (28) or O₂ (32). This is one reason why warm, humid air rises and forms clouds.
+
+**General lesson.** For any mixture of ideal gases you can use $\bar M = \sum x_iM_i$ in the density formula. The averaging is by mole fraction, not by mass percent.
 
 ## Common mistakes
 

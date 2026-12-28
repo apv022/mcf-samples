@@ -1,0 +1,265 @@
+---
+id: final-b
+title: "Final-style test 2"
+description: "Nineteen questions and two written problems across the whole course."
+estimated_duration: PT150M
+completion:
+  all:
+    - {activity: test, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: rules
+title: "Before you start"
+:::
+
+# Final-style test 2
+
+The same conditions as the first one: paper, about 100 minutes plus 30, no notes. Save it for the last week. If you scored below 70% on Final-style test 1, work through the matching chapter reviews before you take this one.
+
+Questions 17 to 19 use quadratic forms and the SVD. Skip them if your outline leaves those topics out.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: test
+title: "Test"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Find the area of the triangle with corners $(1,0,0)$, $(0,2,0)$, $(0,0,2)$, to 3 significant figures.'
+answer: 2.45
+tolerance: 0.01
+explanation: 'The edges from $(1,0,0)$ are $(-1,2,0)$ and $(-1,0,2)$. Their cross product is $(4,2,2)$, with length $\sqrt{24}$. Half of it is $\sqrt6\approx2.45$.'
+```
+
+```mcf-question
+id: q2
+type: multiple_choice
+prompt: 'Which plane contains the line $(0,0,1)+t(1,2,-1)$ and the point $(1,1,1)$?'
+options:
+  - {id: a, text: '$x+2y-z=2$', feedback: 'You used the direction of the line as a normal. The line would then be perpendicular to the plane.'}
+  - {id: b, text: '$x-y-z=-1$', feedback: 'Right.'}
+  - {id: c, text: '$x-y-z=1$', feedback: 'The normal is right, but substituting $(0,0,1)$ gives $-1$.'}
+  - {id: d, text: '$x+y=2$', feedback: '$(0,0,1)$ isn''t on this plane.'}
+answer: b
+explanation: 'Two directions in the plane: $(1,2,-1)$ and $(1,1,1)-(0,0,1)=(1,1,0)$. Their cross product is $(1,-1,-1)$. With the point $(0,0,1)$: $x-y-z=-1$. The point $(1,1,1)$ also gives $-1$ ✓.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'A 12 V source is in series with a 2 Ω resistor. The current $I$ then splits into $I_1$ through a 4 Ω resistor and $I_2$ through a 2 Ω resistor, which rejoin and return to the source. Find $I_2$ in amperes.'
+answer: 2.4
+unit: A
+tolerance: 0.01
+explanation: 'The equations: $I=I_1+I_2$; around the first loop $2I+4I_1=12$; around the second loop $4I_1=2I_2$. So $I_2=2I_1$, $I=3I_1$, and $10I_1=12$. Then $I_1=1.2$ A, $I_2=2.4$ A, $I=3.6$ A. Check: $2\cdot3.6+2\cdot2.4=12$ ✓.'
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: '$R_2\to R_2-3R_1$ followed by $R_1\leftrightarrow R_2$ turns the $2\times2$ matrix $A$ into $I$. What is $A$?'
+options:
+  - {id: a, text: '$\begin{bmatrix}-3&1\\1&0\end{bmatrix}$', feedback: 'This is $A^{-1}$, the product of the elementary matrices.'}
+  - {id: b, text: '$\begin{bmatrix}1&0\\3&1\end{bmatrix}$', feedback: 'You undid only the first step.'}
+  - {id: c, text: '$\begin{bmatrix}3&1\\1&0\end{bmatrix}$', feedback: 'You undid the two steps in the wrong order.'}
+  - {id: d, text: '$\begin{bmatrix}0&1\\1&3\end{bmatrix}$', feedback: 'Right.'}
+answer: d
+explanation: 'Undo the steps backwards from $I$. Swap the rows: $\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Then $R_2\to R_2+3R_1$: $\begin{bmatrix}0&1\\1&3\end{bmatrix}$. Forwards: $R_2-3R_1=(1,0)$, and a swap gives $I$ ✓.'
+```
+
+```mcf-question
+id: q5
+type: true_false
+prompt: 'For $n\times n$ matrices, $(A+B)^2=A^2+2AB+B^2$ holds **exactly when** $AB=BA$.'
+answer: true
+explanation: 'True. $(A+B)^2=A^2+AB+BA+B^2$. This equals $A^2+2AB+B^2$ if and only if $BA=AB$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'Compute $\begin{vmatrix}1&1&1\\1&2&5\\1&4&25\end{vmatrix}$.'
+answer: 12
+tolerance: 0.01
+explanation: 'Clear column 1: $\begin{vmatrix}1&4\\3&24\end{vmatrix}=24-12=12$. Each column is $(1,x,x^2)$ for $x=1,2,5$, and the determinant is $(2-1)(5-1)(5-2)=12$.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'What is the dimension of the subspace of $P_3$ of all polynomials $p$ with $p(1)=0$ and $p(-1)=0$?'
+answer: 2
+tolerance: 0.005
+explanation: '$P_3$ has dimension 4, and the two conditions are independent linear equations in the coefficients: $4-2=2$. A basis is $t^2-1$, $t(t^2-1)$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'What is the dimension of the space of symmetric $3\times3$ matrices with trace 0?'
+answer: 5
+tolerance: 0.005
+explanation: 'A symmetric matrix is fixed by its 3 diagonal and 3 upper entries, 6 numbers in all. Trace 0 is one linear equation, so $6-1=5$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Reflect $(9,0,0)$ in the plane $x+2y+2z=0$. What is the $y$-coordinate of the image?'
+answer: -4
+tolerance: 0.005
+explanation: 'With $\mathbf n=(1,2,2)$ the reflection is $\mathbf x-2\dfrac{\mathbf x\cdot\mathbf n}{\mathbf n\cdot\mathbf n}\mathbf n=(9,0,0)-2\cdot\frac99(1,2,2)=(7,-4,-4)$. Its length is $\sqrt{49+16+16}=9$ ✓.'
+```
+
+```mcf-question
+id: q10
+type: true_false
+prompt: 'If a linear $T:\mathbb R^n\to\mathbb R^m$ sends **every** independent set to an independent set, then $T$ is one-to-one.'
+answer: true
+explanation: 'True. For $\mathbf x\neq\mathbf0$ the set $\{\mathbf x\}$ is independent, so $\{T(\mathbf x)\}$ is independent, which means $T(\mathbf x)\neq\mathbf0$. The kernel is $\{\mathbf0\}$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'A $3\times3$ matrix has trace 3 and determinant $-12$, and 3 is one of its eigenvalues. What is its smallest eigenvalue?'
+answer: -2
+tolerance: 0.005
+explanation: 'The other two have sum $3-3=0$ and product $-12/3=-4$. So they are $2$ and $-2$.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: 'A $4\times4$ matrix has characteristic polynomial $(\lambda-1)^2(\lambda-3)^2$, with $\operatorname{rank}(A-I)=2$ and $\operatorname{rank}(A-3I)=3$. What is the largest number of independent eigenvectors of $A$?'
+answer: 3
+tolerance: 0.005
+explanation: 'The eigenspaces have dimensions $4-2=2$ and $4-3=1$, together $3<4$. So $A$ isn''t diagonalizable.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'Two species satisfy $\mathbf x_{k+1}=\begin{bmatrix}0.5&0.3\\-0.2&1.2\end{bmatrix}\mathbf x_k$. For almost every positive start with growth, what value does the ratio (second species)/(first species) approach?'
+answer: 2
+tolerance: 0.01
+explanation: '$\lambda^2-1.7\lambda+0.66=(\lambda-1.1)(\lambda-0.6)$. The dominant eigenvalue is $1.1$. $A-1.1I=\begin{bmatrix}-0.6&0.3\\-0.2&0.1\end{bmatrix}$ gives $x_2=2x_1$. In the long run both grow 10% per step, in the ratio $1:2$.'
+```
+
+```mcf-question
+id: q14
+type: numeric
+prompt: 'Let $\mathbf x''=\begin{bmatrix}-1&-2\\2&-1\end{bmatrix}\mathbf x$, with $t$ in seconds. After how many seconds has $\lVert\mathbf x(t)\rVert$ fallen to half its starting value? Give 3 significant figures.'
+answer: 0.693
+unit: s
+tolerance: 0.004
+explanation: 'The eigenvalues are $-1\pm2i$. The solution rotates with angular speed 2 and shrinks by $e^{-t}$: $\lVert\mathbf x(t)\rVert=e^{-t}\lVert\mathbf x(0)\rVert$. So $e^{-t}=\frac12$ and $t=\ln2\approx0.693$ s. The rotation doesn''t change the length.'
+```
+
+```mcf-question
+id: q15
+type: numeric
+prompt: 'Fit $y=\dfrac at+bt$ by least squares to $(1,3)$, $(2,3)$, $(-1,-1)$. Find $b$ to 3 significant figures.'
+answer: 1.33
+tolerance: 0.01
+explanation: 'The columns are $1/t$ and $t$: $A=\begin{bmatrix}1&1\\0.5&2\\-1&-1\end{bmatrix}$. Then $A^{\mathsf T}A=\begin{bmatrix}2.25&3\\3&6\end{bmatrix}$ and $A^{\mathsf T}\mathbf y=(5.5,10)$. So $b=\dfrac{2.25\cdot10-3\cdot5.5}{13.5-9}=\dfrac{6}{4.5}=\dfrac43\approx1.33$, and $a=\frac23$. The residual $(1,0,1)$ is orthogonal to both columns ✓.'
+```
+
+```mcf-question
+id: q16
+type: ordering
+prompt: 'Order the proof that no real eigenvalue of $A^{\mathsf T}A$ is negative.'
+items:
+  - {id: read, text: 'The left side is $\lVert A\mathbf v\rVert^2$ and the right side is $\lambda\lVert\mathbf v\rVert^2$.'}
+  - {id: def, text: 'Let $A^{\mathsf T}A\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf0$.'}
+  - {id: div, text: 'Since $\lVert\mathbf v\rVert^2>0$, $\lambda=\lVert A\mathbf v\rVert^2/\lVert\mathbf v\rVert^2\ge0$.'}
+  - {id: mul, text: 'Multiply on the left by $\mathbf v^{\mathsf T}$: $\mathbf v^{\mathsf T}A^{\mathsf T}A\mathbf v=\lambda\mathbf v^{\mathsf T}\mathbf v$.'}
+answer: [def, mul, read, div]
+scoring: partial
+explanation: 'Turn a matrix equation into numbers by multiplying with $\mathbf v^{\mathsf T}$, recognise squared lengths, and divide. The division is allowed because an eigenvector is never $\mathbf0$.'
+```
+
+```mcf-question
+id: q17
+type: multiple_choice
+prompt: 'What type is the quadratic form $2x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_2x_3$?'
+options:
+  - {id: a, text: 'Positive definite', feedback: 'Right.'}
+  - {id: b, text: 'Positive semidefinite, not definite', feedback: 'That needs 0 as an eigenvalue. The determinant here is 4.'}
+  - {id: c, text: 'Indefinite', feedback: 'With 2 instead of 1 off the diagonal it would be indefinite. Half of each cross coefficient goes in each place.'}
+  - {id: d, text: 'Negative definite', feedback: 'At $\mathbf e_1$ the value is $2>0$.'}
+answer: a
+explanation: 'The matrix $\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix}$ has eigenvalues $2$ and $2\pm\sqrt2$, all positive. Or complete squares: the form is $x_1^2+(x_1+x_2)^2+(x_2+x_3)^2+x_3^2$, which is 0 only at $\mathbf0$.'
+```
+
+```mcf-question
+id: q18
+type: numeric
+prompt: 'Find the **smaller** singular value of $\begin{bmatrix}8&-6\\3&4\end{bmatrix}$.'
+answer: 5
+tolerance: 0.01
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}73&-36\\-36&52\end{bmatrix}$ has trace 125 and determinant 2500: $\lambda=100,25$. So $\sigma=10,5$. Quicker: the rows are orthogonal with lengths $10$ and $5$, and $A$ and $A^{\mathsf T}$ have the same nonzero singular values.'
+```
+
+```mcf-question
+id: q19
+type: numeric
+prompt: 'Find the largest singular value of the $1\times3$ matrix $\begin{bmatrix}2&3&6\end{bmatrix}$.'
+answer: 7
+tolerance: 0.005
+explanation: '$AA^{\mathsf T}=[4+9+36]=[49]$, so $\sigma_1=7$. It is the largest value of $2x_1+3x_2+6x_3$ over unit vectors, which is reached in the direction $(2,3,6)$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: written
+title: "Written part"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Let $A$ be $m\times n$ and $B$ be $n\times p$. (a) Prove that $\operatorname{Col}(AB)$ is contained in $\operatorname{Col}A$, and deduce $\operatorname{rank}(AB)\le\operatorname{rank}A$. (b) Deduce $\operatorname{rank}(AB)\le\operatorname{rank}B$ by using transposes. (c) Give $2\times2$ matrices for which both inequalities are strict.'
+explanation: |-
+  (a) A vector in $\operatorname{Col}(AB)$ has the form $(AB)\mathbf x=A(B\mathbf x)$, which is $A$ times a vector, so it is in $\operatorname{Col}A$. A subspace contained in another has dimension no larger, so $\operatorname{rank}(AB)\le\operatorname{rank}A$.
+
+  (b) $\operatorname{rank}(AB)=\operatorname{rank}\left((AB)^{\mathsf T}\right)=\operatorname{rank}(B^{\mathsf T}A^{\mathsf T})\le\operatorname{rank}B^{\mathsf T}=\operatorname{rank}B$, by (a) applied to $B^{\mathsf T}A^{\mathsf T}$.
+
+  (c) $A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$ and $B=\begin{bmatrix}0&0\\0&1\end{bmatrix}$ have rank 1, and $AB=O$ has rank 0.
+```
+
+```mcf-question
+id: w2
+type: open_response
+prompt: |-
+  A lab measures the yield $z$ at four settings of two switches $x$ and $y$:
+
+  | $x$ | $y$ | $z$ |
+  |---|---|---|
+  | 0 | 0 | 1 |
+  | 1 | 0 | 3 |
+  | 0 | 1 | 2 |
+  | 1 | 1 | 8 |
+
+  (a) Set up and solve the normal equations for $z=a+bx+cy$. (b) Find the residual vector and check that it is orthogonal to the columns of $A$. (c) Look at the pattern of the residuals. Which one extra column would make the fit exact, and what does it mean in the lab?
+explanation: |-
+  (a) The columns are $(1,1,1,1)$, $(0,1,0,1)$, $(0,0,1,1)$:
+  $$\begin{bmatrix}4&2&2\\2&2&1\\2&1&2\end{bmatrix}\begin{bmatrix}a\\b\\c\end{bmatrix}=\begin{bmatrix}14\\11\\10\end{bmatrix}.$$
+  Subtract the first row, halved, from the others: $b=11-7=4$ and $c=10-7=3$. Then $4a=14-8-6=0$. The fit is $z=4x+3y$.
+
+  (b) The predictions are $0,4,3,7$, so the residuals are $(1,-1,-1,1)$. Dot products with the columns: $1-1-1+1=0$, $-1+1=0$, $-1+1=0$ ✓.
+
+  (c) The residual is $+1$ when the switches agree and $-1$ when they differ. The column $xy=(0,0,0,1)$ is independent of the other three, so with it $A$ is $4\times4$ and invertible, and the fit is exact: $z=1+2x+y+4xy$. The two switches **interact**: together they do more than the sum of their separate effects. With four data points and four parameters, though, nothing is left to test the model.
+```
+
+:::mcf-end

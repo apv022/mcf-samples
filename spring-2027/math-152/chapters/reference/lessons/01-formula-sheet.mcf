@@ -1,0 +1,123 @@
+---
+id: formula-sheet
+title: "Formula sheet"
+description: "Every formula of the course on one page, with the condition it needs."
+estimated_duration: PT20M
+---
+
+:::mcf-activity
+type: notes
+id: formulas
+title: "Formulas, chapter by chapter"
+:::
+
+Cover the right-hand column and test yourself. Whether your exam allows a formula sheet is up to your instructor.
+
+## The definite integral
+
+| Name | Formula |
+|---|---|
+| Definition | $\int_a^bf\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x$, $\ \Delta x=\frac{b-a}n$ |
+| Sums | $\sum i=\frac{n(n+1)}2$, $\ \sum i^2=\frac{n(n+1)(2n+1)}6$, $\ \sum i^3=\left(\frac{n(n+1)}2\right)^2$ |
+| FTC 1 | $\frac{d}{dx}\int_a^{x}f(t)\,dt=f(x)$ for continuous $f$ |
+| with the chain rule | $\frac{d}{dx}\int_{h(x)}^{g(x)}f(t)\,dt=f(g)\,g'-f(h)\,h'$ |
+| FTC 2 | $\int_a^bf\,dx=F(b)-F(a)$ if $F'=f$ on all of $[a,b]$ |
+| Net change | $\int_a^bF'(t)\,dt=F(b)-F(a)$ |
+| Average value | $\frac1{b-a}\int_a^bf\,dx$ |
+
+## Antiderivatives (add $C$)
+
+| $f$ | $\int f\,dx$ | $f$ | $\int f\,dx$ |
+|---|---|---|---|
+| $x^n$, $n\ne-1$ | $\frac{x^{n+1}}{n+1}$ | $\frac1x$ | $\ln\lvert x\rvert$ |
+| $e^{ax}$ | $\frac1ae^{ax}$ | $b^x$ | $\frac{b^x}{\ln b}$ |
+| $\sin ax$ | $-\frac1a\cos ax$ | $\cos ax$ | $\frac1a\sin ax$ |
+| $\sec^2x$ | $\tan x$ | $\sec x\tan x$ | $\sec x$ |
+| $\csc^2x$ | $-\cot x$ | $\csc x\cot x$ | $-\csc x$ |
+| $\tan x$ | $\ln\lvert\sec x\rvert$ | $\cot x$ | $\ln\lvert\sin x\rvert$ |
+| $\sec x$ | $\ln\lvert\sec x+\tan x\rvert$ | $\ln x$ | $x\ln x-x$ |
+| $\frac1{x^2+a^2}$ | $\frac1a\arctan\frac xa$ | $\frac1{\sqrt{a^2-x^2}}$ | $\arcsin\frac xa$ |
+| $\frac1{\sqrt{x^2\pm a^2}}$ | $\ln\left\lvert x+\sqrt{x^2\pm a^2}\right\rvert$ | $\frac1{x^2-a^2}$ | $\frac1{2a}\ln\left\lvert\frac{x-a}{x+a}\right\rvert$ |
+
+## Techniques
+
+- **Substitution:** $\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. Change the limits.
+- **By parts:** $\int u\,dv=uv-\int v\,du$.
+- **Identities:** $\sin^2x=\frac{1-\cos2x}2$, $\cos^2x=\frac{1+\cos2x}2$, $\sin2x=2\sin x\cos x$, $\tan^2x+1=\sec^2x$.
+- **Trig substitution:** $\sqrt{a^2-x^2}$: $x=a\sin\theta$. $\sqrt{a^2+x^2}$: $x=a\tan\theta$. $\sqrt{x^2-a^2}$: $x=a\sec\theta$.
+- **Partial fractions:** degree of the top below the bottom first. $\frac A{x-r}$ for each simple factor, $\frac A{x-r}+\frac B{(x-r)^2}$ for a double one, $\frac{Ax+B}{x^2+px+q}$ for an irreducible quadratic.
+
+## Areas, volumes, work
+
+| Quantity | Formula |
+|---|---|
+| Area between curves | $\int(\text{top}-\text{bottom})\,dx$ or $\int(\text{right}-\text{left})\,dy$ |
+| Volume by slices | $\int A(x)\,dx$ |
+| Discs, washers | $\int\pi(R^2-r^2)\,dx$, slices perpendicular to the axis |
+| Shells | $\int2\pi(\text{radius})(\text{height})\,dx$, slices parallel to the axis |
+| Work | $\int F(x)\,dx$. Spring: $F=kx$. Pumping: $\int\rho g\,A(y)\,(\text{lift})\,dy$ |
+
+## Approximate and improper integrals
+
+With $\Delta x=\frac{b-a}n$, $\lvert f''\rvert\le K$ and $\lvert f^{(4)}\rvert\le K_4$ on $[a,b]$:
+
+| Rule | Formula | Error at most |
+|---|---|---|
+| Midpoint | $\Delta x\sum f(\bar x_i)$ | $\frac{K(b-a)^3}{24n^2}$ |
+| Trapezoid | $\frac{\Delta x}2(f_0+2f_1+\dots+2f_{n-1}+f_n)$ | $\frac{K(b-a)^3}{12n^2}$ |
+| Simpson, $n$ even | $\frac{\Delta x}3(f_0+4f_1+2f_2+\dots+4f_{n-1}+f_n)$ | $\frac{K_4(b-a)^5}{180n^4}$ |
+
+$\int_1^\infty\frac{dx}{x^p}$ converges for $p>1$. $\int_0^1\frac{dx}{x^p}$ converges for $p<1$.
+
+## Curves, surfaces, moments
+
+| Quantity | Formula |
+|---|---|
+| Arc length | $\int ds$ with $ds=\sqrt{1+f'(x)^2}\,dx=\sqrt{x'(t)^2+y'(t)^2}\,dt=\sqrt{r^2+r'(\theta)^2}\,d\theta$ |
+| Surface of revolution | $\int2\pi(\text{distance to the axis})\,ds$ |
+| Centroid, region under $f$ | $\bar x=\frac1A\int xf\,dx$, $\ \bar y=\frac1A\int\frac12f^2\,dx$ |
+| Pappus | $V=2\pi\bar r A$ |
+| Hydrostatic force | $\int\rho g\,h\,w(h)\,dh$ |
+| Probability | $P(a\le X\le b)=\int_a^bf\,dx$, $\ \int_{-\infty}^\infty f\,dx=1$, mean $\int xf\,dx$ |
+| Parametric slope | $\frac{dy}{dx}=\frac{y'(t)}{x'(t)}$, $\ \frac{d^2y}{dx^2}=\frac{\frac{d}{dt}(dy/dx)}{x'(t)}$ |
+| Parametric area | $\int y(t)\,x'(t)\,dt$ |
+| Polar area | $\int_\alpha^\beta\frac12r^2\,d\theta$ |
+
+## Differential equations
+
+| Equation | Solution |
+|---|---|
+| $y'=g(x)h(y)$ | $\int\frac{dy}{h(y)}=\int g(x)\,dx$, and constant solutions where $h(y)=0$ |
+| $y'=ky$ | $y=y_0e^{kt}$. Doubling time $\frac{\ln2}k$ |
+| $y'=-k(y-L)$ | $y=L+(y_0-L)e^{-kt}$ |
+| $P'=kP\left(1-\frac PM\right)$ | $P=\frac M{1+Ae^{-kt}}$, $\ A=\frac{M-P_0}{P_0}$ |
+| Tank | $S'=(\text{conc. in})(\text{flow in})-\frac SV(\text{flow out})$ |
+| Euler | $y_{n+1}=y_n+h\,F(x_n,y_n)$ |
+
+## Series
+
+| Name | Statement |
+|---|---|
+| Geometric | $\sum_{n\ge0}ar^n=\frac a{1-r}$ for $\lvert r\rvert<1$. Diverges for $\lvert r\rvert\ge1$ |
+| p-series | $\sum\frac1{n^p}$ converges for $p>1$, diverges for $p\le1$ |
+| Divergence test | $a_n\not\to0$: diverges |
+| Integral test, remainder | $\int_{n+1}^\infty f\le R_n\le\int_n^\infty f$ ($f$ positive, decreasing) |
+| Limit comparison | $0<\lim\frac{a_n}{b_n}<\infty$: same fate (positive terms) |
+| Alternating | $b_n\downarrow0$: converges, error $\le b_{n+1}$ |
+| Ratio, root | $L=\lim\left\lvert\frac{a_{n+1}}{a_n}\right\rvert$ or $\lim\sqrt[n]{\lvert a_n\rvert}$. $L<1$ converges absolutely, $L>1$ diverges |
+
+## Power series
+
+$f(x)=\sum\frac{f^{(n)}(c)}{n!}(x-c)^n$, and $\lvert R_n\rvert\le\frac{M\lvert x-c\rvert^{n+1}}{(n+1)!}$ if $\lvert f^{(n+1)}\rvert\le M$ between $c$ and $x$.
+
+| Function | Series | Interval |
+|---|---|---|
+| $\frac1{1-x}$ | $\sum x^n$ | $(-1,1)$ |
+| $e^x$ | $\sum\frac{x^n}{n!}$ | all $x$ |
+| $\sin x$ | $\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$ | all $x$ |
+| $\cos x$ | $\sum\frac{(-1)^nx^{2n}}{(2n)!}$ | all $x$ |
+| $\ln(1+x)$ | $\sum_{n\ge1}\frac{(-1)^{n+1}x^n}n$ | $(-1,1]$ |
+| $\arctan x$ | $\sum\frac{(-1)^nx^{2n+1}}{2n+1}$ | $[-1,1]$ |
+| $(1+x)^k$ | $1+kx+\frac{k(k-1)}2x^2+\dots$ | $(-1,1)$ at least |
+
+:::mcf-end

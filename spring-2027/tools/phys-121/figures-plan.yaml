@@ -1,0 +1,115 @@
+# Places where an interactive figure would really improve PHYS 121. Lesson ids and headings match the .mcf files.
+# Question answers below were computed with the constants of verify.py. SI units inside formulas unless stated.
+figures:
+  - id: snell-and-tir
+    lesson: reflection-and-refraction
+    after_heading: "Total internal reflection"
+    kind: adjustable ray diagram
+    learner_changes: {theta1: {label: "angle of incidence", unit: deg, min: 0, max: 89, step: 1, start: 30}, n1: {min: 1.0, max: 2.5, step: 0.01, start: 1.5}, n2: {min: 1.0, max: 2.5, step: 0.01, start: 1.0}}
+    formulas: ["theta2 = asin(n1*sin(theta1)/n2)", "theta_c = asin(n2/n1) only if n1 > n2", "no refracted ray if n1*sin(theta1) > n2"]
+    notice: "The refracted ray swings to 90 degrees and vanishes at the critical angle. With n1 < n2 this never happens."
+    question: {prompt: "Set n1 = 1.50 and n2 = 1.33. At what whole-degree angle does the refracted ray first disappear?", answer: 63, unit: deg, reason: "asin(1.33/1.50) = 62.5 degrees"}
+  - id: thin-lens-bench
+    lesson: thin-lenses
+    after_heading: "The thin lens equation"
+    kind: draggable geometry (object arrow and focal points on an axis, three principal rays)
+    learner_changes: {d_o: {unit: cm, min: 2, max: 60, step: 0.5, start: 30}, f: {unit: cm, min: -30, max: 30, step: 0.5, start: 10, exclude: 0}}
+    formulas: ["d_i = 1/(1/f - 1/d_o)", "m = -d_i/d_o", "dashed rays when d_i < 0"]
+    notice: "The image runs off to infinity as the object reaches F, then comes back upright on the other side. For f < 0 it always stays between F and the lens."
+    question: {prompt: "With f = 10 cm, find the object distance for which the real image is as large as the object.", answer: 20, unit: cm, reason: "d_o = 2f"}
+  - id: double-slit-fringes
+    lesson: interference
+    after_heading: "The double slit"
+    kind: intensity plot with a coloured fringe strip
+    learner_changes: {d: {unit: mm, min: 0.05, max: 0.5, step: 0.01, start: 0.25}, lambda: {unit: nm, min: 400, max: 700, step: 5, start: 635}, L: {unit: m, min: 0.5, max: 4, step: 0.1, start: 2}}
+    formulas: ["I/Imax = cos(pi*d*y/(lambda*L))^2, y from -20 mm to 20 mm", "spacing = lambda*L/d"]
+    notice: "Smaller slit separation makes wider fringes. Red fringes are wider than violet ones."
+    question: {prompt: "With wavelength 500 nm and L = 2.0 m, which d gives fringes 5.0 mm apart?", answer: 0.20, unit: mm, reason: "lambda*L/d"}
+  - id: slit-width-and-envelope
+    lesson: diffraction-and-resolution
+    after_heading: "Real double slits: both patterns at once"
+    kind: adjustable plot, with the envelope and the product as separate curves
+    learner_changes: {a: {unit: um, min: 10, max: 100, step: 5, start: 50}, d: {unit: um, min: 100, max: 400, step: 10, start: 200}}
+    formulas: ["beta = pi*a*sin(theta)/lambda", "delta = pi*d*sin(theta)/lambda", "I/I0 = (sin(beta)/beta)^2*cos(delta)^2, lambda = 600 nm", "value at theta = 0 is 1"]
+    notice: "Changing d moves the fine fringes and leaves the envelope alone. Changing a does the reverse. Orders vanish when d/a is a whole number."
+    question: {prompt: "Set d = 200 um. Which a makes the 5th order the first missing one?", answer: 40, unit: um, reason: "d/a = 5"}
+  - id: two-charge-field
+    lesson: electric-field-of-point-charges
+    after_heading: "Example 2: the dipole, near and far"
+    kind: draggable charges with a test arrow and field lines
+    learner_changes: {q1: {unit: nC, min: -10, max: 10, step: 1, start: 4}, q2: {unit: nC, min: -10, max: 10, step: 1, start: -4}, positions: "drag either charge and the test point"}
+    formulas: ["E = sum of k*q_i*(r - r_i)/|r - r_i|^3"]
+    notice: "The arrows of the two charges add as vectors. For charges of the same sign there is a zero between them; for unlike ones it lies outside, beyond the smaller."
+    question: {prompt: "Put q1 = +4 nC and q2 = +1 nC 30 cm apart. How far from q1 is the field zero?", answer: 20, unit: cm, reason: "2/x = 1/(30 - x)"}
+  - id: gaussian-sphere-radius
+    lesson: applying-gauss
+    after_heading: "Example 1: a uniformly charged ball"
+    kind: cross-section beside a linked graph of E against r
+    learner_changes: {r: {unit: cm, min: 0.5, max: 15, step: 0.5, start: 3}, R: {unit: cm, min: 2, max: 8, step: 0.5, start: 5}, shell: {type: boolean, label: "charge on the surface only", start: false}}
+    formulas: ["ball: q_enc = Q*(r/R)^3 for r < R, else Q", "shell: q_enc = 0 for r < R, else Q", "E = k*q_enc/r^2, Q = 6 nC"]
+    notice: "The shaded enclosed charge and the height of the graph change together. Outside, the ball and the shell can't be told apart."
+    question: {prompt: "For the ball with R = 5 cm, at which r outside is E the same as at r = 2 cm?", answer: 7.9, unit: cm, reason: "r = sqrt(R^3/2) = 7.9 cm"}
+  - id: potential-slope
+    lesson: potential-and-field
+    after_heading: "Example 1: reading a graph"
+    kind: two linked graphs, V(x) above and E_x(x) below, with a movable tangent
+    learner_changes: {x: {unit: m, min: 0, max: 4, step: 0.05, start: 1}, shape: {type: choice, options: ["parabola V = 5 - 2x + 4x^2", "hill V = 80*exp(-(x-2)^2)"]}}
+    formulas: ["E_x = -dV/dx", "parabola: E_x = 2 - 8x", "hill: E_x = 160*(x - 2)*exp(-(x-2)^2)"]
+    notice: "E is zero where V is flat, whatever the value of V. E points downhill."
+    question: {prompt: "On the parabola, where is the field zero?", answer: 0.25, unit: m, reason: "2 - 8x = 0"}
+  - id: rc-charge-discharge
+    lesson: rc-circuits
+    after_heading: "Charging"
+    kind: circuit with a switch and running V(t) and I(t) graphs
+    learner_changes: {R: {unit: kOhm, min: 1, max: 100, step: 1, start: 20}, C: {unit: uF, min: 10, max: 500, step: 10, start: 100}, charging: {type: boolean, start: true}}
+    formulas: ["tau = R*C", "V = 9*(1 - exp(-t/tau)) or 9*exp(-t/tau)", "I = (9/R)*exp(-t/tau), reversed on discharge"]
+    notice: "R changes the starting current and the time, never the final voltage. The start tangent always meets the final value at t = tau."
+    question: {prompt: "Set R = 20 kOhm and C = 100 uF. What is V 2.0 s after charging starts?", answer: 5.69, unit: V, reason: "one time constant: 9*(1 - 1/e)"}
+  - id: charge-in-magnetic-field
+    lesson: magnetic-force-on-charges
+    after_heading: "Circles"
+    kind: animated path with velocity and force arrows
+    learner_changes: {v: {unit: "10^5 m/s", min: 1, max: 10, step: 0.5, start: 4}, B: {unit: T, min: 0.05, max: 0.5, step: 0.05, start: 0.2}, positive: {type: boolean, start: true}}
+    formulas: ["r = m*v/(e*B), proton mass", "T = 2*pi*m/(e*B)"]
+    notice: "The force arrow always points to the centre. Doubling v doubles the circle, but the lap time stays the same. A negative charge goes around the other way."
+    question: {prompt: "With B = 0.20 T, what is the time of one lap, in microseconds, for any speed?", answer: 0.328, unit: us, reason: "2*pi*1.67e-27/(1.60e-19*0.20)"}
+  - id: lenz-loop
+    lesson: faraday-and-lenz
+    after_heading: "Lenz's law"
+    kind: loop in the page, with a slider for dB/dt and field symbols that thicken or thin
+    learner_changes: {B: {unit: T, min: -1, max: 1, step: 0.1, start: 0.5, note: "positive = out of the page"}, dBdt: {unit: T/s, min: -2, max: 2, step: 0.1, start: 1}, area: {unit: cm^2, min: 10, max: 200, step: 10, start: 100}}
+    formulas: ["emf = -A*dB/dt, positive = counter-clockwise", "arrow direction from the sign, thickness from the size"]
+    notice: "The direction of the current depends on the sign of dB/dt and not on the sign of B. At dB/dt = 0 nothing flows, however strong B is."
+    question: {prompt: "B points into the page and is getting weaker. Which way does the current flow?", answer: "clockwise", reason: "dB/dt is positive with out of the page as positive, so the emf is negative"}
+  - id: rotating-generator
+    lesson: motional-emf-and-generators
+    after_heading: "The AC generator"
+    kind: animation of a coil with linked flux and emf graphs and a time slider
+    learner_changes: {f: {unit: Hz, min: 0.2, max: 2, step: 0.1, start: 0.5}, t: "drag along the graph", N: {min: 1, max: 100, step: 1, start: 20}}
+    formulas: ["Phi = B*A*cos(omega*t)", "emf = N*B*A*omega*sin(omega*t), B = 0.5 T, A = 0.01 m^2"]
+    notice: "The emf peaks when the flux is zero. Doubling f doubles both the frequency and the height of the emf."
+    question: {prompt: "With f = 0.5 Hz and N = 20, what is the peak emf?", answer: 0.314, unit: V, reason: "20*0.5*0.01*2*pi*0.5"}
+  - id: rlc-resonance
+    lesson: oscillations-and-ac
+    after_heading: "Resonance"
+    kind: resonance curve with a linked phasor triangle
+    learner_changes: {f: {unit: Hz, min: 20, max: 200, step: 1, start: 60}, R: {unit: Ohm, min: 5, max: 100, step: 5, start: 40}}
+    formulas: ["XL = 2*pi*f*0.150", "XC = 1/(2*pi*f*25e-6)", "Z = sqrt(R^2 + (XL-XC)^2)", "I = 120/Z", "phi = atan((XL-XC)/R)"]
+    notice: "The triangle collapses to a line at resonance. R sets the height and width of the peak but doesn't move it."
+    question: {prompt: "Set R = 40 Ohm. At which frequency is the current largest, and how large is it?", answer: "82.2 Hz (82 on the slider), 3.00 A", reason: "1/(2*pi*sqrt(LC)) and 120/40"}
+  - id: em-plane-wave
+    lesson: electromagnetic-waves
+    after_heading: "What the wave looks like"
+    kind: 3D view that can be turned, with a play button
+    learner_changes: {direction: {type: choice, options: ["+x", "-x"]}, E0: {unit: V/m, min: 10, max: 100, step: 10, start: 60}, lambda: {unit: m, min: 1, max: 5, step: 0.5, start: 3}}
+    formulas: ["E_y = E0*cos(k*x -/+ omega*t)", "B_z = +/-(E0/c)*cos(k*x -/+ omega*t)", "f = c/lambda"]
+    notice: "E and B peak together. When the direction is reversed, B flips relative to E, so that E x B still points forward."
+    question: {prompt: "For a wave toward -x, where does B point at a place where E is along +y?", answer: "-z", reason: "y x (-z) = -x"}
+  - id: polarizer-stack
+    lesson: polarization
+    after_heading: "Example 2: the third filter"
+    kind: three rotatable disks with brightness behind each
+    learner_changes: {theta2: {label: "axis of the middle filter", unit: deg, min: 0, max: 90, step: 1, start: 0}, theta3: {label: "axis of the last filter", unit: deg, min: 0, max: 90, step: 1, start: 90}, middle: {type: boolean, label: "middle filter in place", start: true}}
+    formulas: ["I = 0.5*cos(theta2)^2*cos(theta3 - theta2)^2 (with the middle filter)", "I = 0.5*cos(theta3)^2 (without it)"]
+    notice: "Between crossed filters, adding a third one lets light through, most of all at 45 degrees."
+    question: {prompt: "With the last axis at 90 degrees, what largest fraction of the unpolarized light can get through?", answer: 0.125, reason: "one eighth, at 45 degrees"}

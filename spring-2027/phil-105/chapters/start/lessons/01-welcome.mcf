@@ -64,7 +64,7 @@ Notice what we did not say. We did not say the conclusion is false. The bridge w
 
 It is open to all students and lists no prerequisite. Students with credit for PHIL XX1, the number the course had before, can't take it again for credit.
 
-**Inferred, not confirmed.** The detailed Spring 2027 outline could not be read when this was written, so the following are choices based on how such courses are usually taught. An archived 2014 outline of the older [PHIL XX1](https://sfu.ca/philosophy/courses/courses_archives/1144/philxx1.html) listed deductive and inductive reasoning, causal reasoning, confirming hypotheses, probability, value and decision making, which matches this selection.
+**Inferred, not confirmed.** The department's [list for the coming term](https://www.sfu.ca/philosophy/undergraduate/courses/upcoming-term.html) shows a Spring 2027 section and links to its outline, but the outline's text could not be read when this was written (December 2026), so the following are choices based on how such courses are usually taught. An archived 2014 outline of the older [PHIL XX1](https://sfu.ca/philosophy/courses/courses_archives/1144/philxx1.html) listed deductive and inductive reasoning, causal reasoning, confirming hypotheses, probability, value and decision making, which matches this selection.
 
 - The exact order, the time spent on each topic, and the textbook.
 - How much formal logic is examined. This course includes both truth tables and Venn diagrams. Your section may use one, both, or neither.
@@ -84,7 +84,9 @@ This is independent study material. SFU did not produce it and does not endorse 
 | Language and sources; fallacies | What is distracting us, and is it really an error? |
 | Samples, causes, probability | If there is no guarantee, how strong is the support? |
 | Bias, decisions and values | How do we go wrong even with good evidence, and what should we do? |
-| Writing | How do we set all this down for a reader? |
+| Writing an analysis | How do we set all this down for a reader? Four assignments with rubrics and model answers. |
+| Cumulative tests | Can I choose the right method when nobody tells me the topic? |
+| Reference | Where do I look up a word, a form, a formula or a method? |
 
 The order matters. Later chapters use the vocabulary of the first two constantly, so make sure of *premise*, *conclusion*, *valid* and *strong* before going on. The later chapters on samples, causes and probability can be read in any order after that.
 
@@ -124,7 +126,7 @@ options:
     text: 'Nothing is wrong with it.'
     feedback: 'It relies on something you know to be false.'
   - id: d
-    text: 'The reasons are true but do not support the conclusion.'
+    text: 'The reasons are all true, but they don''t support the conclusion that it''s closed.'
     feedback: 'The first reason is out of date, so it is false. The step from reasons to conclusion is fine.'
 answer: b
 hint: 'Suppose for a moment that both reasons were true. Would the conclusion follow?'
@@ -142,7 +144,7 @@ options:
     text: 'The reasons are true, but hot weather explains both, so they do not show that ice cream causes drowning.'
     feedback: 'Right: a support problem.'
   - id: b
-    text: 'The argument is fine because both facts were checked.'
+    text: 'The argument is fine because both facts were checked, and so we should accept that eating ice cream makes people more likely to drown.'
     feedback: 'Checking the facts settles truth, not support.'
   - id: c
     text: 'The reasons must be false because the conclusion is silly.'
@@ -209,7 +211,7 @@ options:
     text: 'The phone in this case can survive at least some drops from waist height.'
     feedback: 'Right: that is about as far as one drop takes you.'
   - id: c
-    text: 'The case had nothing to do with the survival.'
+    text: 'The case had nothing to do with the survival, which must have been due to the phone alone.'
     feedback: 'Nothing in the review shows that either. We don''t know how a bare phone would have done.'
   - id: d
     text: 'The case makes phones unbreakable.'

@@ -51,7 +51,7 @@ options:
     text: 'Everyone on the team can swim, and Priya swims well but plays for no team.'
     feedback: 'Right.'
   - id: d
-    text: 'One person on the team can''t swim.'
+    text: 'One person on the team can''t swim, even though the coach has said that all of them can.'
     feedback: 'Makes a premise false.'
 answer: c
 hint: 'Both premises must stay true.'
@@ -148,7 +148,7 @@ options:
     text: 'Both.'
     feedback: 'They contradict each other.'
   - id: b
-    text: 'The classmate: invalid arguments have false conclusions.'
+    text: 'The classmate: invalid arguments have false conclusions, so the experiment can''t have worked.'
     feedback: 'They may have true ones.'
   - id: c
     text: 'Neither: the argument is invalid, and that leaves it open whether the experiment worked.'
@@ -189,7 +189,7 @@ prompt: |-
   "If the parcel had been delivered, there'd be a card in the mailbox or a box on the step. There's no card and no box. So it hasn't been delivered." Which description is right?
 options:
   - id: a
-    text: 'Denying the antecedent, invalid'
+    text: 'Denying the antecedent, invalid, because it starts from what didn''t happen'
     feedback: 'The antecedent is about delivery. The premise is about the card and the box.'
   - id: b
     text: 'Disjunctive syllogism, valid'
@@ -215,7 +215,7 @@ options:
     text: 'No problem: it is modus ponens.'
     feedback: 'Modus ponens would start from Marta''s being a student or over 65.'
   - id: b
-    text: 'Marta can''t be both.'
+    text: 'Marta can''t be both, since nobody over 65 is ever a student.'
     feedback: 'It doesn''t matter: "or" is inclusive, and the argument doesn''t say.'
   - id: c
     text: 'It denies the antecedent.'

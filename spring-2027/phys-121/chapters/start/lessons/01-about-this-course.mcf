@@ -28,9 +28,9 @@ This package is independent study material. It was not produced, reviewed or end
 
 **Inferred from typical courses of this kind, not confirmed for your section**
 
-- The exact topic list inside each part. The public calendar text doesn't list Gauss's law, RC circuits, Biot-Savart and so on by name. We include them because they are standard in calculus-based first-year courses and in the published outlines of BC colleges for equivalent courses.
-- Wave optics (interference, gratings, thin films, diffraction). Lecture notes for an older SFU offering include travelling waves, which suggests it, but your section may treat it briefly.
-- AC circuits, RLC oscillations and the Hall effect. These are the topics most often shortened or dropped.
+- The exact topic list inside each part. The public calendar text doesn't list Gauss's law, RC circuits, Biot-Savart and so on by name. We include them because they are standard in calculus-based first-year courses, and because the lecture index of an older SFU offering of PHYS 141 (2011) lists them or their equivalents: charge, Gauss's law, potential, Kirchhoff's laws, RC circuits, magnetic fields, Faraday's law, AC circuits, electromagnetic waves, mirrors, lenses, interference and diffraction. That's evidence about a sister course some years ago, not about your section.
+- Polarization, thin films, gratings and radiation pressure. They belong to the same topics in most textbooks, but any of them may be left out.
+- AC circuits, RLC oscillations and the Hall effect. AC circuits are in that 2011 index. All three are often shortened or dropped.
 - The order of topics. We put optics first, following the course title. Some instructors teach it last. Nothing in the electricity chapters depends on the optics chapters, so you can reorder them.
 
 Your section's outline decides what is examined, when, and with what weight. When it conflicts with this package, follow the outline. The last chapter lists the sources with links.

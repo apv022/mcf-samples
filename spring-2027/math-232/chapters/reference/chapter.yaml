@@ -1,0 +1,9 @@
+id: reference
+title: "Reference"
+description: "Formulas, theorems, a guide to choosing a method, notation, and sources with links."
+lessons:
+  - lessons/01-formulas.mcf
+  - lessons/02-theorems.mcf
+  - lessons/03-which-method.mcf
+  - lessons/04-notation.mcf
+  - lessons/05-sources.mcf

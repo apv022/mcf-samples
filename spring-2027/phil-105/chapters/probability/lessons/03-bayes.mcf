@@ -286,7 +286,7 @@ options:
     text: 'Keep your belief, as it was strong.'
     feedback: 'A strong prior moves slowly, but it moves.'
   - id: d
-    text: 'Drop the belief completely, since you''ve been outvoted.'
+    text: 'Drop the belief completely, since you''ve been outvoted by three people to one, and the majority is usually right about restaurants.'
     feedback: 'Evidence isn''t a vote. Weigh it.'
 answer: b
 hint: 'Three independent reports from reliable sources...'

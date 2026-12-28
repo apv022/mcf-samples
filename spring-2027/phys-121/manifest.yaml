@@ -15,7 +15,7 @@ keywords: [optics, electricity, magnetism, circuits, "Gauss's law", induction, e
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT110H
+estimated_duration: PT70H
 prerequisites:
   - statement: "A first university mechanics course (SFU calendar: PHYS 120, 125 or 140, or PHYS 101 with a B): forces, vectors, work and energy."
   - statement: "Calculus I, with Calculus II (MATH 152 or 155) taken before or at the same time."
@@ -557,6 +557,34 @@ assets:
     description: 'Unpolarized light loses half its intensity at the first polarizer. The second passes the fraction cos squared of the angle between the axes.'
     creator: Theoria course team
     license: CC-BY-4.0
+  - id: wave-loops
+    source: assets/images/wave-loops.svg
+    media_type: image/svg+xml
+    title: 'Two thin loops for deriving the wave equation'
+    description: 'Along the x axis, one narrow loop stands in the x-y plane with E along its sides, and another lies in the x-z plane with B along its sides.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: em-spectrum
+    source: assets/images/em-spectrum.svg
+    media_type: image/svg+xml
+    title: 'The electromagnetic spectrum'
+    description: 'Kinds of electromagnetic wave in order of falling wavelength, from radio to gamma rays. Visible light is a very narrow band.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: brewster
+    source: assets/images/brewster.svg
+    media_type: image/svg+xml
+    title: 'Polarization by reflection at Brewster''s angle'
+    description: 'At Brewster''s angle the reflected and refracted rays are perpendicular, and the reflected light is polarized perpendicular to the plane of the page.'
+    creator: Theoria course team
+    license: CC-BY-4.0
+  - id: sail-tilt
+    source: assets/images/sail-tilt.svg
+    media_type: image/svg+xml
+    title: 'Forces on a tilted solar sail'
+    description: 'Sunlight comes from the left. The sail''s normal makes angle alpha with the light. The force on a reflecting sail points along the normal and has a part along the orbit.'
+    creator: Theoria course team
+    license: CC-BY-4.0
   - id: lens-lab-data
     source: assets/data/lens-lab.csv
     media_type: text/csv
@@ -581,3 +609,6 @@ chapters:
   - source: chapters/circuits
   - source: chapters/magnetism
   - source: chapters/induction
+  - source: chapters/em-waves
+  - source: chapters/cumulative
+  - source: chapters/reference

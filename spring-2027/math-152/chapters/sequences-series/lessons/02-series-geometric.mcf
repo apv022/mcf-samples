@@ -1,0 +1,266 @@
+---
+id: series-geometric
+title: "Infinite series: geometric, telescoping, and the divergence test"
+description: "What it means to add infinitely many numbers, the two families we can sum exactly, and the first thing to test in any series."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: series-meaning
+    statement: "Interpret the sum of a series as the limit of its partial sums."
+  - id: series-exact
+    statement: "Recognize and sum geometric and telescoping series, and apply the divergence test correctly."
+completion:
+  all:
+    - activity: ser-notes
+      requirement: viewed
+    - activity: ser-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: ser-notes
+title: "Adding forever"
+:::
+
+## Can infinitely many positive numbers have a finite sum?
+
+Shade half of a unit square, then half of what is left, then half of what is left again. You shade $\frac12+\frac14+\frac18+\dots$ and never overflow the square. The total can only be 1.
+
+![A unit square cut into pieces of area one half, one quarter, one eighth and so on. The pieces fill the square.](asset:geometric-square)
+
+But $1+1+1+\dots$ clearly has no finite sum, and neither, as you will see, does $1+\frac12+\frac13+\frac14+\dots$, although its terms shrink to zero. So we need a definition.
+
+## Definition: a series is a limit of partial sums
+
+For $\displaystyle\sum_{n=1}^\infty a_n$ form the **partial sums**
+$$s_1=a_1,\quad s_2=a_1+a_2,\quad\dots,\quad s_N=\sum_{n=1}^Na_n .$$
+If $s_N\to S$, the series **converges** and its sum is $S$. If the sequence $\{s_N\}$ diverges, so does the series.
+
+Keep **two sequences** apart: the terms $a_n$, which you add, and the partial sums $s_N$, the running total. "The series converges" is a statement about $s_N$.
+
+## Geometric series
+
+Each term is the previous one times a fixed **ratio** $r$: $a+ar+ar^2+\dots$ Write the partial sum and $r$ times it:
+$$s_N=a+ar+\dots+ar^{N-1},\qquad rs_N=ar+\dots+ar^{N-1}+ar^N .$$
+Subtract. Everything in the middle cancels:
+$$s_N=\frac{a(1-r^N)}{1-r}\quad(r\ne1).$$
+Since $r^N\to0$ exactly when $|r|<1$,
+
+$$\boxed{\ \sum_{n=0}^\infty ar^n=\frac a{1-r}=\frac{\text{first term}}{1-\text{ratio}}\ \text{ if }|r|<1;\ \text{ it diverges if }|r|\ge1\ (a\ne0)\ }$$
+
+Remember it in words. "First term over one minus ratio" is right wherever the index starts.
+
+## Worked example 1: an index that doesn't start at 0
+
+**Problem.** Find $\displaystyle\sum_{n=2}^\infty\frac{3\cdot2^{n+1}}{5^n}$.
+
+**Solve.** Write out the start: $n=2$ gives $\frac{3\cdot8}{25}=\frac{24}{25}$. The ratio of neighbours is $\frac25$. So the sum is
+$$\frac{24/25}{1-2/5}=\frac{24}{25}\cdot\frac53=\frac85 .$$
+
+**Check.** $0.96+0.384+0.1536+0.0614+\dots\approx1.56$ after four terms, rising towards 1.6 ✓.
+
+## Worked example 2: a bouncing ball
+
+**Problem.** A ball falls from 2 m. Each rebound reaches 70 % of the previous height. How far does it travel in all?
+
+**Solve.** It falls 2 m. After that, every bounce goes up *and* down: $2(1.4)+2(0.98)+\dots$ This is geometric with first term 2.8 and ratio 0.7:
+$$2+\frac{2.8}{1-0.7}=2+9.33=11.33\text{ m}.$$
+The usual mistake is to double the first drop as well. A repeating decimal is the same kind of sum: $0.4\overline{27}=0.4+\frac{0.027}{1-0.01}=\frac4{10}+\frac{27}{990}=\frac{47}{110}$.
+
+## Telescoping series
+
+Sometimes partial fractions turn a term into a difference, and the running total collapses.
+
+## Worked example 3
+
+**Problem.** Find $\displaystyle\sum_{n=1}^\infty\frac2{n(n+2)}$.
+
+**Solve.** $\frac2{n(n+2)}=\frac1n-\frac1{n+2}$. Write out the partial sum, enough of both ends to see what survives:
+$$s_N=\left(1-\tfrac13\right)+\left(\tfrac12-\tfrac14\right)+\left(\tfrac13-\tfrac15\right)+\dots+\left(\tfrac1{N-1}-\tfrac1{N+1}\right)+\left(\tfrac1N-\tfrac1{N+2}\right).$$
+$-\frac13$ meets $+\frac13$, and so on. Left over: $1+\frac12$ at the front and $-\frac1{N+1}-\frac1{N+2}$ at the back. So $s_N\to\frac32$.
+
+Always go through $s_N$. Splitting the series into $\sum\frac1n-\sum\frac1{n+2}$ is not allowed, since each piece diverges.
+
+## The divergence test
+
+If $\sum a_n$ converges, then $a_n=s_n-s_{n-1}\to S-S=0$. Turn that around:
+
+> **Divergence test.** If $a_n\not\to0$ (or the limit doesn't exist), then $\sum a_n$ diverges.
+
+It is the first thing to check, because it takes five seconds. It can only prove **divergence**. If $a_n\to0$ it says nothing.
+
+**The standard warning: the harmonic series.** $\sum\frac1n$ has terms tending to 0, yet group them:
+$$1+\frac12+\underbrace{\frac13+\frac14}_{>\,2\cdot\frac14}+\underbrace{\frac15+\dots+\frac18}_{>\,4\cdot\frac18}+\dots$$
+Every bracket is more than $\frac12$, and there are infinitely many brackets. The partial sums pass every bound. They do so very slowly: the first million terms add up to only about 14.4.
+
+## Algebra with series
+
+If $\sum a_n$ and $\sum b_n$ **converge**, then $\sum(a_n+b_n)=\sum a_n+\sum b_n$ and $\sum ca_n=c\sum a_n$. If exactly one of the two diverges, their sum diverges. Dropping or changing finitely many terms never changes *whether* a series converges, only its value.
+
+## Common mistakes
+
+- **Mixing up $a_n$ and $s_n$.** If $a_n\to\frac12$ the series diverges. If $s_n\to\frac12$ its sum is $\frac12$.
+- **"The terms go to 0, so it converges."** The harmonic series says no.
+- **Using $a$ = the coefficient instead of the first term.** Write out the first term.
+- **Applying $\frac a{1-r}$ with $|r|\ge1$.** $1+2+4+\dots$ isn't $-1$.
+
+## Recap
+
+- $\sum a_n=\lim s_N$.
+- Geometric: first term over $1-r$, only for $|r|<1$.
+- Telescoping: partial fractions, write out $s_N$, cancel, take the limit.
+- $a_n\not\to0$ ⇒ diverges. $a_n\to0$ ⇒ no information. $\sum\frac1n$ diverges.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ser-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty6\left(-\frac14\right)^{n-1}$.'
+answer: 4.8
+tolerance: {absolute: 0.01}
+hint: 'First term 6. Mind the sign of the ratio.'
+explanation: '$\dfrac6{1-(-\frac14)}=\dfrac6{1.25}=4.8$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty\frac{2^n+3^n}{6^n}$.'
+answer: 1.5
+tolerance: {absolute: 0.01}
+hint: 'Split into two geometric series. Both start at $n=1$.'
+explanation: '$\sum\left(\frac13\right)^n+\sum\left(\frac12\right)^n=\dfrac{1/3}{2/3}+\dfrac{1/2}{1/2}=\frac12+1=1.5$. Splitting is allowed because both converge.'
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: 'For which series does the **divergence test** prove divergence?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac n{2n+1}$'}
+  - {id: b, text: '$\displaystyle\sum\frac1n$'}
+  - {id: c, text: '$\displaystyle\sum\cos\frac1n$'}
+  - {id: d, text: '$\displaystyle\sum\frac1{2^n}$'}
+  - {id: e, text: '$\displaystyle\sum\left(1+\frac1n\right)^n$'}
+answer: [a, c, e]
+scoring: partial
+hint: 'Find the limit of the terms. The test speaks only if that limit is not 0.'
+explanation: 'The terms tend to (a) $\frac12$, (c) $\cos0=1$, (e) $e$. None is 0, so those three diverge. In (b) and (d) the terms tend to 0 and the test is silent: (b) diverges for another reason, and (d) converges.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=2}^\infty\frac4{n^2-1}$.'
+answer: 3
+tolerance: {absolute: 0.01}
+hint: '$\frac4{(n-1)(n+1)}=2\left(\frac1{n-1}-\frac1{n+1}\right)$.'
+explanation: '$s_N=2\left[\left(1-\frac13\right)+\left(\frac12-\frac14\right)+\left(\frac13-\frac15\right)+\dots\right]$. What survives at the front is $2\left(1+\frac12\right)=3$, and the back end tends to 0.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'The partial sums of a series $\displaystyle\sum_{n=1}^\infty a_n$ are $s_n=\dfrac{4n-1}{2n+3}$. Find the term $a_3$, to 3 decimal places.'
+answer: 0.222
+tolerance: {absolute: 0.002}
+hint: 'What did you add to get from $s_2$ to $s_3$?'
+explanation: '$a_3=s_3-s_2=\frac{11}9-\frac77=\frac29\approx0.222$. (The sum of the series is $\lim s_n=2$.)'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'For which $x$ is $\displaystyle\sum_{n=1}^\infty x^n=3$?'
+answer: 0.75
+tolerance: {absolute: 0.002}
+hint: 'The first term is $x$, not 1.'
+explanation: '$\frac x{1-x}=3$ gives $x=3-3x$ and $x=0.75$. It satisfies $|x|<1$, so the formula was allowed.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A ball is dropped from 1.5 m onto a hard floor. Each rebound reaches 64 % of the previous height. A fall from height $h$ takes $\sqrt{2h/g}$ seconds with $g=9.8\ \text{m/s}^2$, and rising takes as long as falling. After how many seconds does the ball stop bouncing? Give 2 decimal places.'
+answer: 4.98
+unit: s
+tolerance: {absolute: 0.03}
+hint: 'Times scale with the square root of the height, so the ratio of the times is $\sqrt{0.64}$.'
+explanation: 'The first fall takes $t_0=\sqrt{3/9.8}=0.5533$ s. Later flights take $2t_0(0.8)$, $2t_0(0.8)^2,\dots$ Total: $t_0+\dfrac{2t_0(0.8)}{1-0.8}=t_0+8t_0=9t_0\approx4.98$ s. The model has infinitely many bounces in under 5 seconds.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: ser-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which fraction equals $0.1\overline{36}=0.1363636\dots$?'
+options:
+  - {id: a, text: '$\dfrac{136}{999}$', feedback: 'That is $0.\overline{136}$. Here only the 36 repeats.'}
+  - {id: b, text: '$\dfrac{4}{11}$', feedback: 'That is $0.\overline{36}$, without the leading 0.1 and shift.'}
+  - {id: c, text: '$\dfrac{3}{22}$', feedback: 'Correct.'}
+  - {id: d, text: '$\dfrac{34}{250}$', feedback: 'That is 0.136 exactly.'}
+answer: c
+explanation: '$0.1+\dfrac{0.036}{1-0.01}=\frac1{10}+\frac{36}{990}=\frac{99+36}{990}=\frac{135}{990}=\frac3{22}$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'You know only that $a_n>0$ and $a_n\to0$. What follows about $\sum a_n$?'
+options:
+  - {id: a, text: 'It converges.', feedback: '$\sum\frac1n$ is a counterexample.'}
+  - {id: b, text: 'It diverges.', feedback: '$\sum\frac1{2^n}$ is a counterexample.'}
+  - {id: c, text: 'It converges to 0.', feedback: 'The *terms* tend to 0. A sum of positive numbers is positive.'}
+  - {id: d, text: 'Nothing. More work is needed.', feedback: 'Correct.'}
+answer: d
+explanation: 'Terms tending to 0 is necessary for convergence but not sufficient. How *fast* they tend to 0 decides, and the next lessons are about that.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'What is true of $\displaystyle\sum_{n=1}^\infty\ln\frac n{n+1}$?'
+options:
+  - {id: a, text: 'It converges to 0, because $\ln\frac n{n+1}\to0$.', feedback: 'That is the limit of the terms, not of the partial sums.'}
+  - {id: b, text: 'It telescopes, and $s_N=-\ln(N+1)$, so it diverges.', feedback: 'Correct.'}
+  - {id: c, text: 'It telescopes to $\ln1=0$.', feedback: 'The back end $-\ln(N+1)$ does not tend to 0.'}
+  - {id: d, text: 'It diverges by the divergence test.', feedback: 'The terms do tend to 0, so that test is silent.'}
+answer: b
+explanation: '$\ln\frac n{n+1}=\ln n-\ln(n+1)$, so $s_N=\ln1-\ln(N+1)=-\ln(N+1)\to-\infty$. A telescoping series converges only if the back end has a limit.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=2}^\infty\frac{3^n}{4^{n+1}}$, to 4 decimal places.'
+answer: 0.5625
+tolerance: {absolute: 0.001}
+explanation: 'The first term ($n=2$) is $\frac9{64}$ and the ratio is $\frac34$. Sum: $\frac{9/64}{1/4}=\frac9{16}=0.5625$.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A city spends 40 million dollars on local wages. The people who receive money spend 75 % of it locally, the next receivers again spend 75 % of theirs, and so on. What is the total local spending, in millions of dollars, including the first 40?'
+answer: 160
+tolerance: {absolute: 0.5}
+explanation: '$40+40(0.75)+40(0.75)^2+\dots=\dfrac{40}{1-0.75}=160$ million dollars. Economists call $\frac1{1-0.75}=4$ the multiplier.'
+```
+
+:::mcf-end

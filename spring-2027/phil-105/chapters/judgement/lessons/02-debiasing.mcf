@@ -197,7 +197,7 @@ options:
     text: 'A double standard: her objection counts even more against the study that she accepted.'
     feedback: 'Right.'
   - id: c
-    text: 'A sound objection, as 60 is a small number.'
+    text: 'A sound objection, as 60 is a small number, and a study that small can never tell us anything at all.'
     feedback: 'It may be, but 40 is smaller.'
   - id: d
     text: 'Regression to the mean'
@@ -244,7 +244,7 @@ type: multiple_choice
 prompt: 'Which question is most likely to counter your own confirmation bias about a belief?'
 options:
   - id: a
-    text: '"What further examples support what I think?"'
+    text: '"What further examples support what I think, and where could I find a few more of them?"'
     feedback: 'This feeds the bias.'
   - id: b
     text: '"Do my friends agree with me?"'
@@ -267,7 +267,7 @@ type: multiple_choice
 prompt: '"I''ve dreamt of friends calling, and then they called! It has happened four times." Which information is most needed?'
 options:
   - id: a
-    text: 'Exactly what each friend said'
+    text: 'Exactly what each friend said after the call, and whether they''d be willing to sign a statement about it'
     feedback: 'It adds colour, not evidence.'
   - id: b
     text: 'How often such dreams were not followed by a call, and calls were not preceded by a dream'

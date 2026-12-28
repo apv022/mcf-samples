@@ -1,0 +1,9 @@
+id: cumulative
+title: 'Cumulative tests'
+description: 'Two midterm-style tests, two final-style tests and a mixed problem bank.'
+lessons:
+  - lessons/01-midterm-a.mcf
+  - lessons/02-midterm-b.mcf
+  - lessons/03-final-a.mcf
+  - lessons/04-final-b.mcf
+  - lessons/05-mixed-bank.mcf

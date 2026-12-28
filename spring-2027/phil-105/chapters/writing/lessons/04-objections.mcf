@@ -1,0 +1,387 @@
+---
+id: objections-replies
+title: 'Objections and replies'
+description: 'Finding the strongest objection to a view, stating it fairly, and choosing among the honest ways to answer it, including giving ground.'
+estimated_duration: PT55M
+learning_outcomes:
+  - id: find-objection
+    statement: 'Construct a strong objection aimed at a particular premise or step.'
+  - id: choose-reply
+    statement: 'Choose and write a suitable reply: deny, disarm, outweigh, distinguish, or concede and narrow.'
+completion:
+  all:
+    - activity: objections-replies-notes
+      requirement: viewed
+    - activity: objections-replies-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: objections-replies-notes
+title: 'Letting the other side speak'
+:::
+
+# What would the best critic say?
+
+A paper that never mentions a doubt doesn't look strong. It looks as if its writer hasn't noticed any. Stating a good objection and answering it does three things: it shows readers who share the doubt that you've understood them, it tests your view, and it often improves your thesis.
+
+This only works if the objection is **good**. Knocking down a silly one is a straw man, even if you've been kind enough to call it "one possible objection".
+
+## Finding it
+
+Go to your own argument in standard form and ask of each line:
+
+- *Premise*: how might this be false? What evidence points the other way?
+- *Step*: suppose that the premises are true. How could the conclusion still fail?
+- *Conclusion*: does it have consequences that a reasonable person couldn't accept? Whom would it hurt?
+- *Alternatives*: is there a better way to get the same benefit?
+
+Then choose the one that worries **you** most. An objection should come with a reason. "Some people would disagree" isn't an objection. "Some people would disagree, because the charge falls hardest on those with least money" is.
+
+## Stating it
+
+Give the objection its own paragraph or at least two full sentences. Put it as its supporters would, without *so-called*, *claim to* or exclamation marks. Say exactly what it attacks.
+
+## Five honest replies
+
+| Reply | It says | Use it when |
+|---|---|---|
+| **Deny** | "That isn't so, because..." | you have evidence against the objection's premise |
+| **Disarm** | "That's true, but it doesn't count against my claim, because..." | the objection is correct and beside the point |
+| **Outweigh** | "That's a real cost, and it's smaller than the benefit, because..." | both sides have weight, and you can compare them |
+| **Distinguish** | "The case you compare it with differs in a way that matters..." | the objection is an analogy or a counterexample |
+| **Concede and narrow** | "That's right, so my claim should be limited to..." | the objection succeeds against the wider claim |
+
+The last one isn't a defeat. "The café should charge for disposable cups, **except** for customers who can't use a reusable one" is a better thesis than the one we started with. Philosophers often call this refining a view.
+
+And sometimes the honest result is: *the objection wins*. Then change your mind, and write that paper.
+
+## Replies that aren't replies
+
+- Repeating your argument in a louder voice.
+- "Everyone's entitled to their opinion."
+- Attacking the people who raise the objection.
+- Answering a weaker version than the one you've stated.
+- "More research is needed", when your thesis depends on the answer.
+
+## Worked example 1
+
+> Thesis: "The café should charge 25 cents for disposable cups."
+>
+> Objection: "Twenty-five cents is nothing to a professor. To a student counting coins it's a real cost. So the charge is unfair."
+
+**Plan.** What does the objection attack? Which replies are open, and which are the most honest?
+
+**Solve.** It attacks the premise that the cost is *small*, and adds a principle about fairness: burdens shouldn't fall hardest on those with least.
+
+*Deny*: "Nobody is short of 25 cents." This is a claim about other people's lives without evidence. Poor. *Outweigh*: "Less waste matters more than fairness." That needs a lot of support. *Disarm, with a change to the proposal*: the café lends out cups at no charge, so that nobody has to pay.
+
+> The charge would weigh most on students with little money, and if there were no way to avoid it, this would be a serious objection. But the proposal includes free cups to borrow. A student who can't spare 25 cents can have the same coffee at the old price. What remains is a cost in effort: remembering to bring the cup back. That's a real cost too, but it isn't one that falls more heavily on people with less money.
+
+**Check.** Is the last sentence true? A student who works two jobs may find even that effort harder. A careful writer would admit it: "...or falls on them only slightly more". The reply has improved the *proposal*. Without the objection, the free cups might have looked like an optional extra.
+
+## Worked example 2
+
+> Thesis: "It is always wrong to share something that a friend told you in confidence."
+>
+> Objection: "Suppose that a friend tells you in confidence that he means to hurt someone. Surely you should tell."
+
+**Plan.** The objection is a counterexample to "always". Can the case be distinguished? If not, concede and narrow.
+
+**Solve.** The case falls squarely under the thesis: a friend, a confidence, sharing it. The verdict in it seems clear. So "always" can't stand.
+
+> The example shows that my claim was too strong. A confidence doesn't bind us to stand by while someone is seriously harmed. I'd now say that it's wrong to share a confidence *unless this is needed to prevent serious harm*. This still rules out sharing it for gossip, for advantage, or because it would be more convenient for me.
+
+**Check.** Test the narrower claim. What if the harm is only to the friend himself? "Serious harm" doesn't say to whom, so this case is covered as well. Whether that's right is a fair question for the next objection. The exception isn't *ad hoc*: it has a reason that applies to other duties too.
+
+## Where does it go?
+
+In a short paper, put the objection after your main reasons and before the close. In a longer one, answer each objection where it arises. Give it space in proportion to how serious it is.
+
+## Common mistakes
+
+- Raising an objection and walking away from it.
+- Three objections with one line each, when one was worth a paragraph.
+- "Conceding" something and then going on as if you hadn't. If you've given up "always", take it out of the introduction too.
+
+## Recap
+
+Find the objection that worries you most. Aim it at a line. State it so that its supporters would sign it. Then deny, disarm, outweigh, distinguish, or concede and narrow.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: objections-replies-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Thesis: "The town should turn the old rail line into a cycle path." Match each reply to its type.'
+premises:
+  - id: p1
+    text: '"You say that nobody would use it. A count on a similar path in the next town found 400 riders a day."'
+  - id: p2
+    text: '"It''s true that the line has a proud history. A path would neither add to that nor take it away."'
+  - id: p3
+    text: '"It would cost \$2 million. Over 20 years, that''s a small price for a safe way to school for 600 children."'
+  - id: p4
+    text: '"You''re right that the bridge section is unsafe. So I propose the path for the part north of the river only."'
+responses:
+  - id: r1
+    text: 'Deny'
+  - id: r2
+    text: 'Concede and narrow'
+  - id: r3
+    text: 'Outweigh'
+  - id: r4
+    text: 'Disarm'
+answer:
+  p1: r1
+  p2: r4
+  p3: r3
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'Does the reply reject the fact, accept it as irrelevant, accept it as a cost, or change the thesis?'
+explanation: |-
+  The first gives evidence against the objection's premise. The second grants the history and says that it doesn't count either way. The third admits a cost and weighs it. The fourth lets the objection succeed against part of the proposal and cuts that part out.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Thesis: "High schools should teach every student to cook." Which is the **strongest** objection?'
+options:
+  - id: a
+    text: 'Teachers just want an easier job.'
+    feedback: 'An attack on motives, and not even on those of the person who holds the thesis.'
+  - id: b
+    text: 'Not everyone would agree.'
+    feedback: 'It gives no reason.'
+  - id: c
+    text: 'Every hour of cooking has to come out of another subject, and many students can learn to cook at home.'
+    feedback: 'Right: it has a reason, and it attacks the step from "useful" to "should be taught to everyone".'
+  - id: d
+    text: 'Some people don''t like cooking, and a school shouldn''t make students do things that they don''t enjoy doing.'
+    feedback: 'Dislike of a subject isn''t much of a reason against teaching it.'
+answer: c
+hint: 'Which one would worry a supporter?'
+explanation: |-
+  The first grants that cooking is useful, and asks whether *school* time for *every* student is the way to go. A supporter has to answer by comparing cooking with what it would replace. That's a productive debate.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A writer states this objection: "Critics whine that a later curfew would be ''dangerous''." What is the main thing wrong with it?'
+options:
+  - id: a
+    text: 'It mocks the objection and gives none of the critics'' reasons, so there''s nothing for the reader to weigh.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It is too long.'
+    feedback: 'It''s too short, if anything.'
+  - id: c
+    text: 'It mentions critics at all.'
+    feedback: 'Mentioning them is a good idea.'
+  - id: d
+    text: 'It uses quotation marks, which are never allowed in an academic paper, whatever they are used for.'
+    feedback: 'They''re fine for quoting. Here they''re used to sneer.'
+answer: a
+hint: 'Would a critic accept this as a statement of their view?'
+explanation: |-
+  "Whine" and the scare quotes signal contempt. The reason (dangerous *how*, and on what evidence?) is missing. A fair version: "Critics worry that a later curfew would put teenagers on the road at the hours when most serious crashes happen."
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: |-
+  Thesis: "You should always finish a book that you've started." Objection: "If you've found out that a book is bad, finishing it wastes hours that you could spend on a good one." What is the best way for the writer to respond?
+options:
+  - id: a
+    text: 'Concede and narrow: "You should give a book a fair chance, perhaps fifty pages, before you put it down."'
+    feedback: 'Right: the objection beats "always", and something worth saying survives.'
+  - id: b
+    text: 'Point out that the objector probably doesn''t read much and isn''t in a position to give advice about it to people who do.'
+    feedback: 'Ad hominem.'
+  - id: c
+    text: 'Repeat that quitting is a bad habit.'
+    feedback: 'It doesn''t meet the point about wasted hours.'
+  - id: d
+    text: 'Reply that you''ve already spent hours on it, so stopping would waste them.'
+    feedback: 'That''s the sunk cost mistake.'
+answer: a
+hint: 'Does the case defeat the word "always"?'
+explanation: |-
+  The hours already spent are gone either way, and the hours still to come are better spent elsewhere. So the universal claim fails. What motivated it, not giving up too soon, can be kept in a more limited thesis.
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: |-
+  Thesis: "Our club should meet online in winter." Objection: "Members who live alone come mainly for the company, and a screen doesn't give them that." Which replies deal with the objection honestly? Choose all that apply.
+options:
+  - id: a
+    text: '"Nobody has ever proved that company matters."'
+  - id: b
+    text: '"It is a loss, but last winter ice kept a third of our members away entirely, and they lost the company too."'
+  - id: c
+    text: '"Online meetings are cheaper, as I said before."'
+  - id: d
+    text: '"That''s a real loss. We could keep one meeting a month in person for that reason."'
+  - id: e
+    text: '"People who feel lonely should find other friends."'
+answer: [b, d]
+scoring: partial
+hint: 'Which replies take the point seriously and do something with it?'
+explanation: |-
+  The first gives ground and adjusts the proposal. The second weighs the loss against one on the other side. The third repeats an earlier point. The fourth dismisses the people. The fifth demands proof of something that hardly anyone doubts, and puts the burden in the wrong place.
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: |-
+  Someone argues, "We don't make adults wear helmets on stairs, though people fall there. So we shouldn't make cyclists wear them." You think that helmets should be required. Which reply **distinguishes** the cases?
+options:
+  - id: a
+    text: '"Then perhaps we should have helmets on stairs."'
+    feedback: 'That accepts the comparison and its consequence.'
+  - id: b
+    text: '"That''s a silly comparison, and everyone who rides a bike knows it. I''m surprised that anybody would bring stairs into this."'
+    feedback: 'It doesn''t say why.'
+  - id: c
+    text: '"On a road, cyclists are hit by vehicles at speed, so a serious head injury is much more likely per hour than on stairs."'
+    feedback: 'Right: it names a difference that bears on whether a rule is justified. (It would need evidence.)'
+  - id: d
+    text: '"Stairs are indoors."'
+    feedback: 'A difference, but not one that matters by itself.'
+answer: c
+hint: 'What feature makes a helmet rule reasonable, and is it present in both cases?'
+explanation: |-
+  To distinguish, find a difference *relevant to the conclusion*. The reason for a rule would be a high risk of serious injury. If that risk is much higher on the road, the cases can be treated differently without inconsistency. Whether it is, and by how much, is a factual matter that the writer must support.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: objections-replies-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Your argument is `1 + 2 → 3, 3 + 4 → 5`. An objector accepts 1, 2 and 4 but says that 1 and 2, even if true, don''t show 3. What must a good reply do?'
+options:
+  - id: a
+    text: 'Defend the step from 1 and 2 to 3, perhaps by adding a premise that links them.'
+    feedback: 'Right: the objection is aimed at the arrow.'
+  - id: b
+    text: 'Point out that 4 is true.'
+    feedback: 'The objector agrees.'
+  - id: c
+    text: 'Show that 5 is widely believed, and that few people have ever doubted it.'
+    feedback: 'It doesn''t touch the objection.'
+  - id: d
+    text: 'Give further evidence for 1.'
+    feedback: '1 isn''t in dispute.'
+answer: a
+hint: 'What exactly is under attack?'
+explanation: |-
+  More evidence for claims that have been granted leaves the objection where it was. You need to show how 1 and 2 support 3, supply what is missing, or find another way to 3.
+```
+
+```mcf-question
+id: c2
+type: true_false
+prompt: 'True or false: conceding part of an objection and limiting your thesis makes the paper weaker as a piece of reasoning.'
+answer: false
+hint: 'Compare "always" with "unless it''s needed to prevent serious harm".'
+explanation: |-
+  False. The limited thesis claims less, and its support is better. A strong argument for a modest claim is worth more than a weak one for a grand claim. It would only be a loss if so much had been given up that nobody would deny what is left.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  Thesis: "Museums should return objects that were stolen." Objection: "If they did, many museums would be half empty." Which reply **disarms** the objection?
+options:
+  - id: a
+    text: '"Then only objects stolen in the last 50 years should be returned."'
+    feedback: 'That concedes and narrows.'
+  - id: b
+    text: '"Perhaps so, but how full a museum is has no bearing on whether it is entitled to keep what was stolen."'
+    feedback: 'Right: it grants the fact and denies its relevance.'
+  - id: c
+    text: '"That would be a loss to the public, but returning stolen things matters more."'
+    feedback: 'That outweighs it.'
+  - id: d
+    text: '"Most museums own very few stolen objects, so they wouldn''t be half empty, and most have already begun to return those few."'
+    feedback: 'That denies the fact.'
+answer: b
+hint: 'Disarm means "true, but it doesn''t count".'
+explanation: |-
+  All four are honest kinds of reply, and which is best depends on the facts and on the principles that you can defend. The first says that the objection is beside the point. A critic might come back with "surely the public's loss counts for something", and then the writer would have to move on to outweighing.
+```
+
+```mcf-question
+id: c4
+type: ordering
+prompt: 'Put these sentences into the order of a good objection-and-reply passage.'
+items:
+  - id: a
+    text: 'So far I''ve argued that the school should drop its uniform because of what it costs families.'
+  - id: b
+    text: 'A critic may reply that without one, students would feel pressure to buy expensive brands, and this might cost families more.'
+  - id: c
+    text: 'So the risk is real but probably small, and it doesn''t outweigh a cost that every family pays now.'
+  - id: d
+    text: 'The worry is reasonable, since clothes are one way in which students compare themselves with one another.'
+  - id: e
+    text: |-
+      But uniforms move the comparison to shoes and phones rather than ending it, and nearby schools without uniforms report that most students wear plain, cheap clothes.
+answer: [a, b, d, e, c]
+scoring: partial
+hint: 'Your view, the objection, why it has force, the reply, the result.'
+explanation: |-
+  The passage reminds the reader of the claim, states the objection with its reason, gives it credit, answers with specific points, and ends with a measured result. If the credit came after the reply, it would sound like taking the reply back.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  Which of these is an objection to the **inference**, and not to a premise, of this argument? "Bike thefts on campus doubled last year. So the campus has become more dangerous for students."
+options:
+  - id: a
+    text: '"Thefts didn''t double. The new online form just made them easier to report."'
+    feedback: 'That attacks the premise.'
+  - id: b
+    text: '"The campus is safer than the city."'
+    feedback: 'It''s about a different comparison.'
+  - id: c
+    text: '"The figures come from a student newspaper that often makes mistakes."'
+    feedback: 'That questions the support for the premise.'
+  - id: d
+    text: '"Even if thefts doubled, a stolen bike doesn''t put anybody in danger."'
+    feedback: 'Right: it grants the premise and denies that it supports the conclusion.'
+answer: d
+hint: 'Which one begins by granting the premise?'
+explanation: |-
+  "More dangerous" is about harm to people, and the premise is about property. Someone might bridge the gap by arguing that thieves sometimes turn violent, but that would have to be said and supported.
+```
+
+:::mcf-end

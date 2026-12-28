@@ -1,0 +1,490 @@
+---
+id: final-style-1
+title: "\"Final-style test 1: the whole course\""
+estimated_duration: PT150M
+learning_outcomes:
+  - id: final-one
+    statement: "Choose and combine methods from every part of the course in one sitting."
+---
+
+:::mcf-activity
+type: notes
+id: final-style-1-notes
+title: "Before you begin"
+:::
+
+# Final-style test 1
+
+**Range:** the whole course, laboratory included. **Time:** 2 hours 15 minutes for 20 questions. **Allowed:** a calculator, the periodic table and the *Reference* data tables.
+
+The questions are not sorted by topic, because choosing the method is part of what a final examination tests. Read all of them once in five minutes and begin with those that you recognise. The length and mix are ours. The format of your real examination is in your course outline.
+
+Useful values: $R = 8.314$ J mol⁻¹ K⁻¹ = 0.083145 L bar mol⁻¹ K⁻¹, $N_A = 6.022\times10^{23}$ mol⁻¹, $hc = 1239.8$ eV nm.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: final-style-1-test
+title: "Final test 1"
+evaluation: automatic
+passing_score: 0.6
+:::
+
+```mcf-question
+id: f1
+type: numeric
+prompt: |-
+  1.390 g of a pale green hydrate $\text{FeSO}_4\cdot x\text{H}_2\text{O}$ is dissolved in dilute acid. Its iron(II) needs 25.00 mL of 0.0400 mol/L $\text{KMnO}_4$ (5 $\text{Fe}^{2+}$ for each $\text{MnO}_4^-$). Find $x$.
+answer: 7
+tolerance:
+  absolute: 0
+hint: |-
+  Titration → moles of iron → molar mass of the hydrate → water.
+explanation: |-
+  $n(\text{Fe}) = 5\times0.02500\times0.0400 = 5.000\times10^{-3}$ mol. $M = 1.390/0.005000 = 278.0$ g/mol. $M(\text{FeSO}_4) = 151.90$. $(278.0-151.90)/18.015 = 7.00$, so $x = 7$.
+```
+
+```mcf-question
+id: f2
+type: numeric
+prompt: |-
+  In a standardisation, $m = 0.4100\pm0.0003$ g of KHP needs $V = 22.15\pm0.04$ mL of base. What is the relative uncertainty of the concentration in percent? Combine in quadrature and give at least two significant figures.
+answer: 0.195
+unit: "%"
+tolerance:
+  absolute: 0.008
+hint: |-
+  $c = m/(MV)$ is a quotient: relative uncertainties combine.
+explanation: |-
+  Mass: $0.0003/0.4100 = 0.073\%$. Volume: $0.04/22.15 = 0.181\%$. $\sqrt{0.073^2+0.181^2} = 0.195\%$, in a report about 0.2%. The buret dominates, so a more sensitive balance would not help.
+```
+
+```mcf-question
+id: f3
+type: numeric
+prompt: |-
+  A dye has the calibration line $A = (3.42\times10^3\ \text{L/mol})\,c+0.006$. 5.00 mL of a coloured solution is diluted to 100.0 mL, and then $A = 0.417$. Find the concentration of the *original* solution in mmol/L.
+answer: 2.40
+unit: "mmol/L"
+tolerance:
+  relative: 0.006
+hint: |-
+  Intercept, slope, dilution, in this order.
+explanation: |-
+  $c = (0.417-0.006)/3420 = 1.202\times10^{-4}$ mol/L in the cell. The dilution factor is $100.0/5.00 = 20.0$. $20.0\times1.202\times10^{-4} = 2.40\times10^{-3}$ mol/L, or 2.40 mmol/L.
+```
+
+```mcf-question
+id: f4
+type: numeric
+prompt: |-
+  Balance $\text{ClO}_3^-+\text{Br}^-\rightarrow\text{Cl}^-+\text{Br}_2$ in acid with the smallest whole numbers. What is the coefficient of $\text{H}^+$?
+answer: 6
+tolerance:
+  absolute: 0
+hint: |-
+  Chlorine takes up 6 electrons, and three O atoms must become water.
+explanation: |-
+  Reduction: $\text{ClO}_3^-+6\text{H}^++6e^-\rightarrow\text{Cl}^-+3\text{H}_2\text{O}$. Oxidation, three times: $2\text{Br}^-\rightarrow\text{Br}_2+2e^-$. Sum: $\text{ClO}_3^-+6\text{Br}^-+6\text{H}^+\rightarrow\text{Cl}^-+3\text{Br}_2+3\text{H}_2\text{O}$. Charge: $-1-6+6 = -1$ ✓. The coefficient is 6.
+```
+
+```mcf-question
+id: f5
+type: numeric
+prompt: |-
+  A 5.00 L steel vessel holds 0.0400 mol of ethane, $\text{C}_2\text{H}_6$, and 0.200 mol of O₂. After complete combustion to CO₂ and water the vessel is at 150 °C, and all the water is vapour. What is the total pressure in bar?
+answer: 1.83
+unit: "bar"
+tolerance:
+  relative: 0.008
+hint: |-
+  $\text{C}_2\text{H}_6+\tfrac72\text{O}_2\rightarrow2\text{CO}_2+3\text{H}_2\text{O}$. Do not forget what is left over.
+explanation: |-
+  Ethane needs $0.0400\times3.5 = 0.140$ mol of O₂, so 0.060 mol is left. Products: 0.080 mol CO₂ and 0.120 mol H₂O. Total 0.260 mol. $P = (0.260)(0.083145)(423.15)/5.00 = 1.83$ bar.
+```
+
+```mcf-question
+id: f6
+type: numeric
+prompt: |-
+  Helium at 300 K has a certain root-mean-square speed. At what temperature, in K, do $\text{N}_2$ molecules have the same rms speed? Give three significant figures.
+answer: 2100
+unit: "K"
+tolerance:
+  relative: 0.005
+hint: |-
+  $v_\text{rms} = \sqrt{3RT/M}$: which ratio must be equal?
+explanation: |-
+  $T/M$ must be equal: $T = 300\times28.014/4.0026 = 2100$ K.
+```
+
+```mcf-question
+id: f7
+type: numeric
+prompt: |-
+  In a bomb calorimeter, 0.8500 g of benzoic acid (26.43 kJ released per gram) raises the temperature by 2.214 K. In the same calorimeter 1.150 g of dry wood raises it by 2.105 K. How much energy, in kJ, does one gram of the wood release?
+answer: 18.6
+unit: "kJ/g"
+tolerance:
+  relative: 0.008
+hint: |-
+  The first run calibrates the calorimeter.
+explanation: |-
+  $C_\text{cal} = 0.8500\times26.43/2.214 = 10.147$ kJ/K. Wood: $10.147\times2.105 = 21.36$ kJ from 1.150 g: $21.36/1.150 = 18.6$ kJ/g. That is about half the value of fats, because wood already contains a good deal of oxygen.
+```
+
+```mcf-question
+id: f8
+type: numeric
+prompt: |-
+  One mole of liquid octane, $\text{C}_8\text{H}_{18}$, burns to CO₂ and liquid water with $\Delta H^\circ = -5470.5$ kJ. Find $\Delta_fH^\circ$ of octane in kJ/mol, with its sign. ($\Delta_fH^\circ[\text{CO}_2(g)] = -393.5$, $\Delta_fH^\circ[\text{H}_2\text{O}(l)] = -285.8$ kJ/mol)
+answer: -249.7
+unit: "kJ/mol"
+tolerance:
+  relative: 0.004
+hint: |-
+  The unknown is among the *reactants* of the combustion.
+explanation: |-
+  $-5470.5 = 8(-393.5)+9(-285.8)-\Delta_fH^\circ$. The products add up to $-3148.0-2572.2 = -5720.2$. $\Delta_fH^\circ = -5720.2+5470.5 = -249.7$ kJ/mol.
+```
+
+```mcf-question
+id: f9
+type: numeric
+prompt: |-
+  Find the wavelength, in nm, of the light that $\text{He}^+$ emits in the transition $n = 4\rightarrow3$. ($R_\infty = 1.0974\times10^7$ m⁻¹)
+answer: 469
+unit: "nm"
+tolerance:
+  relative: 0.005
+hint: |-
+  One electron and $Z = 2$: the energies are $Z^2 = 4$ times those of hydrogen.
+explanation: |-
+  $1/\lambda = (1.0974\times10^7)(4)\left(\tfrac19-\tfrac1{16}\right) = (4.3896\times10^7)(0.048611) = 2.134\times10^6$ m⁻¹. $\lambda = 468.7$ nm, that is 469 nm, blue light. (Hydrogen needs 1875 nm for the same pair of levels.)
+```
+
+```mcf-question
+id: f10
+type: multiple_choice
+prompt: |-
+  Which set of quantum numbers $(n,\ell,m_\ell,m_s)$ can describe a 4d electron?
+options:
+  - id: a
+    text: |-
+      $(4, 2, -1, +\tfrac12)$
+    feedback: |-
+      d means $\ell = 2$, and $m_\ell$ runs from −2 to 2.
+  - id: b
+    text: |-
+      $(4, 1, 0, +\tfrac12)$
+    feedback: |-
+      $\ell = 1$ is 4p.
+  - id: c
+    text: |-
+      $(4, 3, -1, +\tfrac12)$
+    feedback: |-
+      $\ell = 3$ is 4f.
+  - id: d
+    text: |-
+      $(4, 2, 3, -\tfrac12)$
+    feedback: |-
+      $m_\ell$ cannot exceed $\ell = 2$.
+answer: a
+hint: |-
+  Translate d into a number first.
+explanation: |-
+  d ↔ $\ell = 2$. $m_\ell\in\{-2,-1,0,1,2\}$ and $m_s = \pm\tfrac12$. Only the first set meets all conditions.
+```
+
+```mcf-question
+id: f11
+type: multiple_select
+prompt: |-
+  Which gaseous species are paramagnetic in the ground state?
+options:
+  - id: a
+    text: |-
+      $\text{Fe}^{2+}$
+    feedback: |-
+      $[\text{Ar}]3d^6$: four unpaired.
+  - id: b
+    text: |-
+      Ca
+    feedback: |-
+      $[\text{Ar}]4s^2$: paired.
+  - id: c
+    text: |-
+      V
+    feedback: |-
+      $[\text{Ar}]4s^23d^3$: three unpaired.
+  - id: d
+    text: |-
+      $\text{Zn}^{2+}$
+    feedback: |-
+      $[\text{Ar}]3d^{10}$: all paired.
+  - id: e
+    text: |-
+      $\text{Ti}^{3+}$
+    feedback: |-
+      $[\text{Ar}]3d^1$.
+  - id: f
+    text: |-
+      $\text{Cu}^+$
+    feedback: |-
+      $[\text{Ar}]3d^{10}$: all paired.
+answer: [a, c, e]
+scoring: partial
+hint: |-
+  Cations lose 4s first. Is any orbital half-filled at the end?
+explanation: |-
+  Unpaired electrons: $\text{Ti}^{3+}$ 1, V 3, $\text{Fe}^{2+}$ 4. The other three have only full subshells.
+```
+
+```mcf-question
+id: f12
+type: ordering
+prompt: |-
+  Order these species by their carbon-oxygen bond length, from the shortest to the longest.
+items:
+  - id: s1
+    text: |-
+      $\text{CH}_3\text{COO}^-$
+  - id: s2
+    text: |-
+      $\text{CO}_3^{2-}$
+  - id: s3
+    text: |-
+      CO
+  - id: s4
+    text: |-
+      $\text{CO}_2$
+  - id: s5
+    text: |-
+      $\text{CH}_3\text{OH}$
+answer: [s3, s4, s1, s2, s5]
+scoring: partial
+hint: |-
+  Work out the average bond order of each.
+explanation: |-
+  Bond orders: CO 3, $\text{CO}_2$ 2, acetate $(2+1)/2 = 1.5$, carbonate $(2+1+1)/3 = 1.33$, methanol 1. Higher order means a shorter bond.
+```
+
+```mcf-question
+id: f13
+type: multiple_choice
+prompt: |-
+  What is the shape of $\text{TeCl}_4$, and is the molecule polar?
+options:
+  - id: a
+    text: |-
+      Trigonal bipyramidal and nonpolar
+    feedback: |-
+      That is the *electron* geometry.
+  - id: b
+    text: |-
+      Square planar and nonpolar
+    feedback: |-
+      That needs two lone pairs, as in $\text{XeF}_4$ with 36 electrons.
+  - id: c
+    text: |-
+      Tetrahedral and nonpolar
+    feedback: |-
+      That ignores the lone pair.
+  - id: d
+    text: |-
+      Seesaw and polar
+    feedback: |-
+      34 valence electrons, one lone pair on Te, SN 5.
+answer: d
+hint: |-
+  $6+4(7) = 34$ valence electrons.
+explanation: |-
+  Four bonds with complete chlorines use 32 electrons, and 2 are left: one lone pair on Te in an equatorial place. Seesaw. The four bond dipoles do not cancel.
+```
+
+```mcf-question
+id: f14
+type: matching
+prompt: |-
+  In acetonitrile, $\text{CH}_3\text{–C≡N}$, and in acetamide, $\text{CH}_3\text{–CO–NH}_2$, give the hybridization of each carbon.
+premises:
+  - id: p1
+    text: |-
+      $\text{CH}_3$ carbon in acetonitrile
+  - id: p2
+    text: |-
+      CN carbon in acetonitrile
+  - id: p3
+    text: |-
+      $\text{CH}_3$ carbon in acetamide
+  - id: p4
+    text: |-
+      CO carbon in acetamide
+responses:
+  - id: r1
+    text: |-
+      sp³
+  - id: r2
+    text: |-
+      sp²
+  - id: r3
+    text: |-
+      sp
+answer:
+  p1: r1
+  p2: r3
+  p3: r1
+  p4: r2
+scoring: partial
+reuse_responses: true
+hint: |-
+  Count domains: a multiple bond is one domain.
+explanation: |-
+  Four domains: sp³ (both methyl carbons). Two domains (C–C and C≡N): sp. Three domains (C–C, C=O, C–N): sp².
+```
+
+```mcf-question
+id: f15
+type: multiple_choice
+prompt: |-
+  Potassium superoxide contains the ion $\text{O}_2^-$, potassium peroxide the ion $\text{O}_2^{2-}$. Which experiment tells the two solids apart most directly?
+options:
+  - id: a
+    text: |-
+      Test them in a magnetic field: only the superoxide is attracted
+    feedback: |-
+      $\text{O}_2^-$ has one unpaired electron, $\text{O}_2^{2-}$ none.
+  - id: b
+    text: |-
+      Test the electrical conductivity of the solids: only the peroxide conducts
+    feedback: |-
+      Both are ionic solids. Neither conducts well.
+  - id: c
+    text: |-
+      Look for a triple bond in the X-ray structure of the peroxide
+    feedback: |-
+      The bond order is 1.
+  - id: d
+    text: |-
+      Heat them: only the superoxide contains covalent bonds
+    feedback: |-
+      Both anions have an O–O covalent bond.
+answer: a
+hint: |-
+  Fill the π* orbitals.
+explanation: |-
+  $\text{O}_2^-$: three electrons in π*, one unpaired, bond order 1.5. $\text{O}_2^{2-}$: four in π*, all paired, bond order 1.
+```
+
+```mcf-question
+id: f16
+type: numeric
+prompt: |-
+  How much heat, in kJ, turns 25.0 g of ice at −15.0 °C into water at 40.0 °C? ($c_\text{ice} = 2.09$, $c_\text{water} = 4.184$ J g⁻¹ K⁻¹, $\Delta H_\text{fus} = 6.01$ kJ/mol)
+answer: 13.3
+unit: "kJ"
+tolerance:
+  relative: 0.008
+hint: |-
+  Three steps: warm, melt, warm.
+explanation: |-
+  Ice: $25.0\times2.09\times15.0 = 784$ J. Melting: $(25.0/18.015)(6.01) = 8.34$ kJ. Water: $25.0\times4.184\times40.0 = 4184$ J. Sum: $0.784+8.34+4.184 = 13.3$ kJ.
+```
+
+```mcf-question
+id: f17
+type: numeric
+prompt: |-
+  Nickel crystallises face-centred cubic with density 8.908 g/cm³. Find the radius of a nickel atom in pm, to three significant figures.
+answer: 125
+unit: "pm"
+tolerance:
+  absolute: 1.0
+hint: |-
+  Density gives the volume of the cell, the volume gives the edge, and the face diagonal is $4r$.
+explanation: |-
+  $a^3 = 4(58.693)/[(6.022\times10^{23})(8.908)] = 4.376\times10^{-23}$ cm³, so $a = 3.524\times10^{-8}$ cm = 352.4 pm. $r = \sqrt2(352.4)/4 = 124.6$ pm, rounded 125 pm.
+```
+
+```mcf-question
+id: f18
+type: numeric
+prompt: |-
+  A solution of 0.0500 mol of $\text{K}_2\text{SO}_4$ in 1.000 kg of water freezes at −0.222 °C. Find the van't Hoff factor $i$. ($K_f = 1.86$ °C kg/mol)
+answer: 2.39
+tolerance:
+  relative: 0.01
+hint: |-
+  $\Delta T_f = iK_fm$.
+explanation: |-
+  $i = 0.222/(1.86\times0.0500) = 2.39$. The ideal value is 3. Some ions move about in pairs, so fewer independent particles are present.
+```
+
+```mcf-question
+id: f19
+type: multiple_choice
+prompt: |-
+  Which sequence is in order of *increasing* boiling point?
+options:
+  - id: a
+    text: |-
+      $\text{H}_2\text{O}$ < $\text{H}_2\text{S}$ < $\text{SiH}_4$ < $\text{CH}_4$
+    feedback: |-
+      Exactly reversed.
+  - id: b
+    text: |-
+      $\text{CH}_4$ < $\text{SiH}_4$ < $\text{H}_2\text{S}$ < $\text{H}_2\text{O}$
+    feedback: |-
+      −161, −112, −60 and +100 °C.
+  - id: c
+    text: |-
+      $\text{CH}_4$ < $\text{H}_2\text{O}$ < $\text{SiH}_4$ < $\text{H}_2\text{S}$
+    feedback: |-
+      This follows molar mass and ignores the hydrogen bonds of water.
+  - id: d
+    text: |-
+      $\text{SiH}_4$ < $\text{CH}_4$ < $\text{H}_2\text{S}$ < $\text{H}_2\text{O}$
+    feedback: |-
+      Silane has more electrons than methane, so stronger dispersion.
+answer: b
+hint: |-
+  First hydrogen bonds, then polarity at similar size, then the number of electrons.
+explanation: |-
+  Water: hydrogen bonds. $\text{H}_2\text{S}$ and $\text{SiH}_4$ both have 18 electrons, but $\text{H}_2\text{S}$ is polar. Methane has only 10 electrons.
+```
+
+```mcf-question
+id: f20
+type: multiple_choice
+prompt: |-
+  In a calorimeter experiment for the heat of neutralisation, a student writes down the *highest reading* of the thermometer instead of extrapolating the cooling line to the time of mixing. What follows?
+options:
+  - id: a
+    text: |-
+      $\Delta T$ and the size of $\Delta H$ come out too large
+    feedback: |-
+      Losses lower the reading. They never raise it.
+  - id: b
+    text: |-
+      $\Delta T$ and the size of $\Delta H$ come out too small
+    feedback: |-
+      The cup had already lost heat when the maximum was read.
+  - id: c
+    text: |-
+      Nothing, because the calorimeter constant corrects for it
+    feedback: |-
+      $C_\text{cal}$ accounts for heat taken up by the cup, not for heat lost to the room.
+  - id: d
+    text: |-
+      Only the random error increases
+    feedback: |-
+      All runs are shifted in the same direction: a systematic error.
+answer: b
+hint: |-
+  What happens between mixing and the moment of the maximum?
+explanation: |-
+  During mixing and until the thermometer responds, heat already flows to the room. Extrapolation estimates the change that would have been seen with instant mixing. Without it, $\Delta H$ is less negative than the true value.
+```
+
+:::mcf-end

@@ -1,0 +1,237 @@
+---
+id: integral-test
+title: "The integral test, p-series, and remainders"
+description: "Compare a sum with an area to decide convergence and to bound the error of a partial sum."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: integral-test-use
+    statement: "Check the hypotheses of the integral test and apply it, and classify p-series at sight."
+  - id: integral-remainder
+    statement: "Bound the remainder of a series with integrals and choose how many terms a given accuracy needs."
+completion:
+  all:
+    - activity: inttest-notes
+      requirement: viewed
+    - activity: inttest-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: inttest-notes
+title: "A sum is an area in disguise"
+:::
+
+## Two series that look alike
+
+$\sum\frac1n$ diverges. What about $\sum\frac1{n^2}$? Its partial sums are $1,\ 1.25,\ 1.361,\ 1.424,\dots,\ s_{100}=1.635$. They have no simple formula, so we can't take the limit directly. But we can draw each term as a rectangle of width 1 and compare the total with the area under $y=\frac1{x^2}$, and *that* we know how to compute.
+
+## The picture
+
+![A decreasing curve y equals f of x with rectangles of width 1. On the left panel the rectangles under the curve have heights a2, a3, a4. On the right panel the rectangles above the curve have heights a1, a2, a3.](asset:integral-test)
+
+Let $f$ be **continuous, positive and decreasing** on $[1,\infty)$ with $f(n)=a_n$. Over the interval $[n,n+1]$ the curve lies between the heights $a_{n+1}$ and $a_n$. Add up:
+$$a_2+a_3+\dots+a_N\ \le\ \int_1^Nf(x)\,dx\ \le\ a_1+a_2+\dots+a_{N-1}.$$
+
+If the integral converges, the left inequality puts a ceiling on the partial sums. They increase, because the terms are positive, so by the monotone convergence theorem they converge. If the integral diverges, the right inequality pushes the partial sums to infinity. That proves:
+
+> **Integral test.** Let $f$ be continuous, positive and decreasing for $x\ge M$, with $a_n=f(n)$. Then $\sum a_n$ and $\int_M^\infty f(x)\,dx$ either both converge or both diverge.
+
+"From some point $M$ on" is enough, because finitely many terms never affect convergence.
+
+## p-series
+
+Take $f(x)=x^{-p}$. We know when $\int_1^\infty x^{-p}dx$ converges, so:
+
+$$\boxed{\ \sum_{n=1}^\infty\frac1{n^p}\ \text{ converges if }p>1\text{ and diverges if }p\le1\ }$$
+
+For $0<p\le1$ this is the integral test. For $p\le0$ the terms don't tend to 0. Together with geometric series, p-series are the yardsticks for everything that follows. Don't confuse them: in $n^{-p}$ the variable is in the base, in $r^n$ it is in the exponent.
+
+## Worked example 1: slower than any power
+
+**Problem.** Does $\displaystyle\sum_{n=2}^\infty\frac1{n\ln n}$ converge?
+
+**Check the hypotheses.** For $x\ge2$, $\frac1{x\ln x}$ is continuous and positive, and it decreases because $x\ln x$ increases.
+
+**Integrate.** With $u=\ln x$:
+$$\int_2^t\frac{dx}{x\ln x}=\ln(\ln t)-\ln(\ln2)\to\infty .$$
+The series **diverges**. It does so absurdly slowly: $\ln\ln t$ is only about 3 when $t=10^9$. A computer adding terms would never reveal this. A theorem does.
+
+## Worked example 2: hypotheses that need a derivative
+
+**Problem.** Does $\displaystyle\sum_{n=1}^\infty ne^{-n^2}$ converge?
+
+**Solve.** $f(x)=xe^{-x^2}$ has $f'(x)=(1-2x^2)e^{-x^2}<0$ for $x>\frac1{\sqrt2}$, so it is decreasing on $[1,\infty)$. It is positive and continuous. And
+$$\int_1^\infty xe^{-x^2}dx=\lim_{t\to\infty}\left(-\tfrac12e^{-t^2}+\tfrac12e^{-1}\right)=\frac1{2e}\approx0.184 .$$
+The series converges. **Its sum is not 0.184.** The test compares, it doesn't evaluate. (The sum is about 0.405.)
+
+## How good is a partial sum?
+
+Suppose the series converges to $S$ and you stop at $s_n$. The error is the **remainder** $R_n=S-s_n=a_{n+1}+a_{n+2}+\dots$ The same picture, started at $n$ instead of 1, traps it:
+
+$$\boxed{\ \int_{n+1}^\infty f(x)\,dx\ \le\ R_n\ \le\ \int_n^\infty f(x)\,dx\ }$$
+
+The right half answers "how many terms are enough?" The two halves together give an improved estimate: $S$ lies between $s_n+\int_{n+1}^\infty f$ and $s_n+\int_n^\infty f$. The midpoint of that interval is usually far better than $s_n$ alone.
+
+## Worked example 3: pin down a sum
+
+**Problem.** Use $s_{10}=1.197532$ to estimate $\displaystyle S=\sum\frac1{n^3}$. How many terms would you need if you just added terms and wanted an error below $10^{-5}$?
+
+**Solve.** $\int_n^\infty x^{-3}dx=\frac1{2n^2}$. So
+$$\frac1{2\cdot11^2}=0.004132\le R_{10}\le\frac1{2\cdot10^2}=0.005000,$$
+and $1.201664\le S\le1.202532$. The midpoint is $1.2021$, with error at most half the width, $0.0004$.
+
+By brute force: $\frac1{2n^2}<10^{-5}$ needs $n>\sqrt{50\,000}=223.6$, so 224 terms.
+
+**Check.** The true value is $1.2020569\dots$, inside the interval ✓. Ten terms plus a correction beat a much longer direct sum: to match an error of 0.0004 by brute force you would need 36 terms.
+
+## Common mistakes
+
+- **Skipping the hypotheses.** For $\frac{2+\sin n}{n^2}$ the function isn't decreasing, so this test doesn't apply (a comparison will).
+- **Saying the sum equals the integral.** $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6\approx1.645$ while $\int_1^\infty\frac{dx}{x^2}=1$.
+- **Wrong start of the error integral.** After $n$ terms, the upper bound starts at $n$, not at $n+1$.
+- **Thinking $p=1$ converges.** The harmonic series is the borderline, and it diverges.
+
+## Recap
+
+- Positive, continuous, decreasing (eventually): series and integral share their fate.
+- $\sum n^{-p}$ converges exactly for $p>1$.
+- $\int_{n+1}^\infty f\le R_n\le\int_n^\infty f$. Add the midpoint to $s_n$ for a sharper estimate.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: inttest-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: multiple_select
+prompt: 'Which series converge?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac1{n\sqrt n}$'}
+  - {id: b, text: '$\displaystyle\sum\frac1{n^{0.99}}$'}
+  - {id: c, text: '$\displaystyle\sum n^{2-\pi}$'}
+  - {id: d, text: '$\displaystyle\sum\frac3n$'}
+  - {id: e, text: '$\displaystyle\sum\frac{\sqrt n}{n^2}$'}
+answer: [a, c, e]
+scoring: partial
+hint: 'Write each as a constant times $n^{-p}$ and read off $p$.'
+explanation: '(a) $p=\frac32$. (b) $p=0.99$, diverges. (c) $p=\pi-2\approx1.14$. (d) $p=1$, diverges, and the 3 can''t help. (e) $p=2-\frac12=\frac32$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Apply the integral test to $\displaystyle\sum_{n=1}^\infty\frac n{(n^2+1)^2}$. What is the value of $\displaystyle\int_1^\infty\frac x{(x^2+1)^2}\,dx$?'
+answer: 0.25
+tolerance: {absolute: 0.002}
+hint: 'Substitute $u=x^2+1$.'
+explanation: '$\int\frac{x\,dx}{(x^2+1)^2}=-\frac1{2(x^2+1)}$, so the integral is $\frac1{2\cdot2}=0.25$. For $x\ge1$ the function is positive and decreasing, so the series converges.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'You approximate $\displaystyle\sum_{n=1}^\infty\frac1{n^4}$ by the partial sum $s_n$. What is the smallest $n$ for which the integral bound guarantees an error below $10^{-4}$?'
+answer: 15
+tolerance: {absolute: 0}
+hint: '$R_n\le\int_n^\infty x^{-4}dx=\frac1{3n^3}$.'
+explanation: '$\frac1{3n^3}<10^{-4}$ means $n^3>3333.3$, so $n>14.94$. Take $n=15$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'For $\displaystyle\sum\frac1{n^2}$, $s_{10}=1.549768$. Add the midpoint of the two integral bounds for $R_{10}$ and give the improved estimate to 3 decimal places.'
+answer: 1.645
+tolerance: {absolute: 0.0006}
+hint: 'The bounds are $\frac1{11}$ and $\frac1{10}$.'
+explanation: 'Midpoint: $\frac12(0.090909+0.1)=0.095455$. Estimate: $1.549768+0.095455=1.645223\approx1.645$. The exact sum is $\frac{\pi^2}6=1.644934$, so the error fell from 0.095 to 0.0003.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'To which series does the integral test **not** apply, because a hypothesis fails?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac1{n^2+1}$', feedback: 'Positive, continuous, decreasing. It applies.'}
+  - {id: b, text: '$\displaystyle\sum\frac{\ln n}n$', feedback: 'It decreases only for $x>e$, but "from some point on" is enough.'}
+  - {id: c, text: '$\displaystyle\sum\frac{2+\cos n}{n^2}$', feedback: 'Correct.'}
+  - {id: d, text: '$\displaystyle\sum\frac n{e^n}$', feedback: '$xe^{-x}$ decreases for $x>1$. It applies.'}
+answer: c
+hint: 'Which function is not eventually decreasing?'
+explanation: '$\frac{2+\cos x}{x^2}$ keeps rising and falling. Its derivative $\frac{-x\sin x-2(2+\cos x)}{x^3}$ is positive again and again, near $x=\frac{3\pi}2+2\pi k$. The series does converge, but you show it by comparing with $\frac3{n^2}$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the upper bound for $\displaystyle\sum_{n=2}^\infty\frac1{n(\ln n)^2}$ that you get from "first term plus integral", to 2 decimal places.'
+answer: 2.48
+tolerance: {absolute: 0.01}
+hint: '$S=a_2+R_2$ and $R_2\le\int_2^\infty\frac{dx}{x(\ln x)^2}$.'
+explanation: '$\int_2^\infty\frac{dx}{x(\ln x)^2}=\left[-\frac1{\ln x}\right]_2^\infty=\frac1{\ln2}=1.443$. The first term is $\frac1{2(\ln2)^2}=1.041$. So $S\le2.48$. The square on the logarithm is just enough to make the series converge.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: inttest-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'You add the first 5 terms of $\displaystyle\sum_{n=1}^\infty\frac1{n^5}$. What upper bound does the integral test give for the error? Give 4 decimal places.'
+answer: 0.0004
+tolerance: {absolute: 0.00003}
+explanation: '$R_5\le\int_5^\infty x^{-5}dx=\frac1{4\cdot5^4}=\frac1{2500}=0.0004$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'What does the integral test show for $\displaystyle\sum_{n=2}^\infty\frac1{n\sqrt{\ln n}}$?'
+options:
+  - {id: a, text: 'It converges, because $\sqrt{\ln n}$ makes the terms smaller than $\frac1n$.', feedback: 'Being smaller than a divergent series proves nothing.'}
+  - {id: b, text: 'It diverges, because $\int\frac{dx}{x\sqrt{\ln x}}=2\sqrt{\ln x}\to\infty$.', feedback: 'Correct.'}
+  - {id: c, text: 'It converges, because $\int\frac{dx}{x\sqrt{\ln x}}=-\frac2{\sqrt{\ln x}}\to0$.', feedback: 'With $u=\ln x$: $\int u^{-1/2}du=2u^{1/2}$.'}
+  - {id: d, text: 'Nothing, because the function is not decreasing.', feedback: '$x\sqrt{\ln x}$ increases for $x>1$, so its reciprocal decreases.'}
+answer: b
+explanation: 'The substitution $u=\ln x$ turns it into $\int u^{-1/2}du$, a p-integral with $p=\frac12$. In general $\sum\frac1{n(\ln n)^p}$ converges exactly for $p>1$.'
+```
+
+```mcf-question
+id: c3
+type: true_false
+prompt: 'Since $\int_1^\infty\frac{dx}{x^2}=1$, the integral test shows that $\displaystyle\sum_{n=1}^\infty\frac1{n^2}=1$.'
+answer: false
+explanation: 'The first term alone is 1, so the sum is larger. The test shows only that the sum is finite. The inequality gives $1\le S\le a_1+1=2$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'How many terms of $\displaystyle\sum\frac1{n^{3/2}}$ does the bound $R_n\le\int_n^\infty f$ require for an error of at most 0.01?'
+answer: 40000
+tolerance: {absolute: 1}
+explanation: '$\int_n^\infty x^{-3/2}dx=\frac2{\sqrt n}\le0.01$ needs $\sqrt n\ge200$, so $n=40\,000$. A series with $p$ close to 1 converges, but adding terms is a hopeless way to find its sum.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'The left inequality in the integral test, applied to $\frac1x$, gives $1+\frac12+\dots+\frac1N\le1+\ln N$. What upper bound does it give for the sum of the first billion ($10^9$) terms of the harmonic series? Give 1 decimal place.'
+answer: 21.7
+tolerance: {absolute: 0.06}
+explanation: '$1+\ln10^9=1+9\ln10=1+20.72=21.7$. The series diverges, but after a billion terms the total is still below 22.'
+```
+
+:::mcf-end

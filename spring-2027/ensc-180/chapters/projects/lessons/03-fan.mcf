@@ -1,0 +1,265 @@
+---
+id: project-fan-vibration
+title: 'Project 2: diagnose a fan from its vibration'
+description: 'Clean a two-second recording, compute a scaled spectrum, name every peak and judge the balance of the rotor.'
+estimated_duration: PT240M
+learning_outcomes:
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+rubrics:
+- id: fan-rubric
+  title: Fan vibration diagnosis
+  criteria:
+  - id: cleaning
+    description: Finding and repairing the spikes.
+    levels:
+    - id: full
+      description: 'Rule stated and justified from the data, exactly four samples replaced, positions listed, effect on the spectrum shown.'
+      points: 3
+    - id: some
+      description: 'Spikes removed but the rule is arbitrary, or samples are deleted so that the time axis no longer fits.'
+      points: 1
+    - id: none
+      description: Spikes ignored.
+      points: 0
+  - id: spectrum
+    description: The function amp_spectrum.
+    levels:
+    - id: full
+      description: 'Passes the listed tests, axis in hertz, amplitudes in m/s2, special treatment of 0 and Fs/2.'
+      points: 5
+    - id: most
+      description: 'Frequencies right, amplitudes wrong by a constant factor or at the ends.'
+      points: 3
+    - id: some
+      description: 'Runs, but the axis is wrong or shifted by one bin.'
+      points: 1
+    - id: none
+      description: Does not run.
+      points: 0
+  - id: diagnosis
+    description: Interpretation of the peaks.
+    levels:
+    - id: full
+      description: 'All three peaks named with a reason based on their ratios, speed given with its resolution, velocity compared with the limit.'
+      points: 5
+    - id: some
+      description: 'Peaks found; one wrongly explained, or the speed has no uncertainty.'
+      points: 3
+    - id: little
+      description: Peaks listed without explanation.
+      points: 1
+    - id: none
+      description: No diagnosis.
+      points: 0
+  - id: report
+    description: Report and figures.
+    levels:
+    - id: full
+      description: Answer first; at most three figures with units and captions that state findings; limits of the method named.
+      points: 3
+    - id: some
+      description: 'Complete but hard to use, or figures lack units.'
+      points: 1
+    - id: none
+      description: No report.
+      points: 0
+completion:
+  all:
+  - activity: project-fan-vibration-notes
+    requirement: viewed
+  - activity: project-fan-vibration-assignment
+    requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: project-fan-vibration-notes
+title: The task and its background
+:::
+
+# Project 2: diagnose a fan from its vibration
+
+A ventilation fan with **five blades** hums louder than its neighbours. Somebody clipped an accelerometer to the housing and recorded two seconds. The maintenance team asks three questions: How fast does it turn? Is the hum mechanical or electrical? Is the rotor out of balance beyond the limit of **2.5 mm/s** (root mean square of the vibration velocity at the running speed; a limit made up for this project)?
+
+## The data
+
+[fan_vibration.csv](asset:fan-vibration) has the columns `time_s,accel_mps2` and 2000 rows at 1000 samples per second. The data are made up. A loose cable produced a few spikes.
+
+If you can't download the file, this script makes a similar one. Its noise differs, so your last digits will differ from the results below.
+
+```matlab
+rng(180);  Fs = 1000;  N = 2000;  t = (0:N-1)/Fs;
+x = 0.35 + 0.42*sin(2*pi*24*t+0.4) + 0.18*sin(2*pi*120*t+1.1) + 0.25*sin(2*pi*60*t) + 0.3*randn(1,N);
+x([312 843 1208 1767]) = x([312 843 1208 1767]) + 6;
+fid = fopen('fan_similar.csv', 'w');
+fprintf(fid, 'time_s,accel_mps2\n');
+fprintf(fid, '%.3f,%.3f\n', [t; x]);
+fclose(fid);
+```
+
+(If you use the script, you know the answer already. Then the interesting part is whether your program finds it.)
+
+## Background you need
+
+**What frequencies to expect.** A rotor that is out of balance pushes once per turn, at the *running frequency* $f_r$. Each blade passes the same strut once per turn, which gives the *blade frequency* $5f_r$. In North America the mains voltage alternates at 60 Hz, and electrical pickup appears at 60 Hz and its multiples. So the *ratios* of the peaks tell their origin.
+
+**Spikes in a spectrum.** A single spike of height $h$ contains all frequencies equally. It adds up to $\frac{2h}N$ to every line of the amplitude spectrum: small for one line, but it raises the floor in which weak peaks have to be seen.
+
+**Replace, don't delete.** Removing a sample shifts all later ones in time. Replace a spike by the median of its neighbours, so that the time step stays the same.
+
+**From acceleration to velocity.** For a sinusoid $a(t)=A\sin(2\pi ft)$ the velocity has the amplitude $\frac{A}{2\pi f}$, and its root mean square is $\frac{A}{2\pi f\sqrt2}$. For example, 1 m/s² at 50 Hz gives $\frac1{2\pi\cdot50\sqrt2}=2.25$ mm/s. Balance limits are given in velocity because it is a better measure of wear than acceleration.
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: project-fan-vibration-assignment
+title: 'Assignment: clean, transform, diagnose'
+submission:
+  modes:
+  - text
+  - file
+  maximum_files: 8
+rubric: fan-rubric
+evaluation: manual
+estimated_duration: PT210M
+:::
+
+**Part A. Look.** Plot the whole signal, then 0.2 s of it. Can you see the running speed? Print the mean, minimum and maximum.
+
+**Part B. Spikes.** Compute the distance of each sample from the median of the whole signal and sort these distances. There is a clear gap between ordinary samples and spikes. Choose a threshold inside the gap and write down why. Replace each spike by the median of the samples from two before to two after it. List the times of the replaced samples.
+
+**Part C. The spectrum function.** Write `[f, A] = amp_spectrum(x, Fs)`: a one-sided amplitude spectrum with `f` in hertz. It must subtract nothing by itself, so that `A(1)` is the absolute value of the mean. Assume an even number of samples and give an error otherwise.
+
+| Test | Expected |
+|---|---|
+| `x = 3 + 2*cos(2*pi*50*t)`, `t = (0:999)/1000`, `Fs = 1000` | `A(1)` = 3; `A` at 50 Hz = 2; all others below $10^{-10}$ |
+| `x = (-1).^(0:99)`, `Fs = 100` | `A(end)` = 1 at `f(end)` = 50 |
+| `numel(f)` for 2000 samples | 1001 |
+| `amp_spectrum(1:7, 10)` | an error |
+
+**Part D. Diagnose.** Apply it to the raw and to the cleaned signal and plot both spectra. Find the three highest peaks above 0 Hz. Name the cause of each from the ratios. State the running speed in revolutions per minute together with the resolution of the method.
+
+**Part E. Judge.** Convert the peak at the running frequency to an RMS velocity in mm/s and compare it with the limit.
+
+**Part F. Report** (one to two pages) for a reader who knows machines but not Fourier transforms. Answer the three questions of the maintenance team first.
+
+Starter code:
+
+```matlab
+function [f, A] = amp_spectrum(x, Fs)
+%AMP_SPECTRUM  One-sided amplitude spectrum.
+%   x: signal with an even number of samples, Fs: sampling rate in Hz.
+%   f: frequencies 0..Fs/2 in Hz, A: amplitudes in the units of x.
+N = numel(x);
+if mod(N,2) ~= 0
+    error('amp_spectrum: the number of samples must be even.')
+end
+X = fft(x(:));
+f = ...;                    % N/2+1 values from 0 to Fs/2
+A = ...;                    % scale, then double all but the ends
+end
+```
+
+**If you get stuck.** To find the three highest peaks, sort the amplitudes in descending order and keep the index: `[~, k] = sort(A(2:end), 'descend')`. Remember that you skipped the first element, so the frequency is `f(k+1)`. A peak at 23.5 Hz instead of 24 Hz means exactly that you forgot it.
+
+**What a strong solution notices.** In the time plot nothing is visible except the spikes. 120 Hz is a multiple of 24 Hz *and* of 60 Hz, so the peak there has two possible causes: the blades or the second harmonic of the mains. The recording can't separate them. A second measurement with the fan running at another speed would: the blade peak moves and the mains peak stays. The replacement of the spikes changes the three peak heights by only a few percent, but it lowers the noise floor by more than a quarter.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: project-fan-vibration-practice
+title: Compare your results
+evaluation: automatic
+:::
+
+```mcf-question
+id: fv-spikes
+type: numeric
+prompt: How many samples lie more than 3 m/s² from the median of the raw signal?
+answer: 4
+tolerance:
+  absolute: 0
+hint: '`sum(abs(x - median(x)) > 3)`'
+explanation: 'Four samples, with distances of 5.8 to 6.5 m/s². The next largest distance is 1.56 m/s², so any threshold between about 2 and 5 finds the same four.'
+```
+
+```mcf-question
+id: fv-first-spike
+type: numeric
+prompt: 'At what time is the first spike, in seconds? Give all three decimals.'
+answer: 0.311
+unit: s
+tolerance:
+  absolute: 0.0002
+hint: 'The first sample is at $t=0$.'
+explanation: 'It is sample 312, so $t=\frac{311}{1000}=0.311$ s. If you got 0.312, you divided the index itself by the sampling rate.'
+```
+
+```mcf-question
+id: fv-speed
+type: numeric
+prompt: 'What running speed do you find, in revolutions per minute?'
+answer: 1440
+unit: rpm
+tolerance:
+  absolute: 1
+hint: 'Highest peak above 0 Hz, times 60.'
+explanation: 'The highest peak is at 24.0 Hz, and $24.0\cdot60=1440$ rpm. The resolution is $\frac{1000}{2000}=0.5$ Hz, or 30 rpm from line to line, so the speed is known within about ±15 rpm.'
+```
+
+```mcf-question
+id: fv-amp
+type: numeric
+prompt: 'What is the amplitude of that peak after the spikes have been replaced, in m/s²? Give 3 significant figures.'
+answer: 0.424
+unit: m/s²
+tolerance:
+  relative: 0.01
+hint: '`2*abs(X(k))/N`'
+explanation: '0.424 m/s² (0.431 before the replacement). The hidden recipe used 0.42; the rest is noise.'
+```
+
+```mcf-question
+id: fv-velocity
+type: numeric
+prompt: Convert this amplitude (0.424 m/s² at 24.0 Hz) to an RMS velocity in mm/s. Give 3 significant figures.
+answer: 1.99
+unit: mm/s
+tolerance:
+  relative: 0.01
+hint: '$\frac{A}{2\pi f\sqrt2}$, then metres to millimetres.'
+explanation: '$\frac{0.424}{2\pi\cdot24\cdot1.4142}=1.99\times10^{-3}$ m/s = 1.99 mm/s. The limit is 2.5 mm/s, so the rotor passes, with a margin of 20%. That is worth another measurement in some weeks.'
+```
+
+```mcf-question
+id: fv-60
+type: multiple_choice
+prompt: 'The second highest peak is at 60 Hz. Why can''t the rotation of this fan be its cause?'
+options:
+- id: a
+  text: '60 Hz is above the running frequency'
+  feedback: Blade effects are also above it.
+- id: b
+  text: '60 Hz is an alias'
+  feedback: 'With 1000 samples/s, only frequencies above 500 Hz can fold down, and nothing points to that.'
+- id: c
+  text: Its amplitude is lower than that of the first peak
+  feedback: 'The height doesn''t show the origin.'
+- id: d
+  text: '$60/24=2.5$, and mechanical effects repeat at whole multiples of the running frequency'
+  feedback: Correct. It is the frequency of the mains.
+answer: d
+hint: Compute the ratio.
+explanation: 'Forces that repeat with every turn have the frequencies $f_r,2f_r,3f_r,\dots$ 60 Hz isn''t one of them, but it is the mains frequency in North America: electrical pickup in the cable or hum of the motor.'
+```
+
+:::mcf-end

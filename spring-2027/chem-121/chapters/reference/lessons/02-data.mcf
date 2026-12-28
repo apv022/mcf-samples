@@ -1,0 +1,201 @@
+---
+id: data-tables
+title: "Data tables"
+estimated_duration: PT15M
+---
+
+:::mcf-activity
+type: notes
+id: data-tables-notes
+title: "Data tables"
+:::
+
+# Data tables
+
+These are the values used in the course. Sources are named under each table and linked in *Sources and further reading*. Another book may differ in the last digit, and sometimes by more. In an examination use the table that comes with the paper.
+
+## Constants
+
+| Quantity | Symbol | Value |
+|---|---|---|
+| Avogadro constant | $N_A$ | $6.02214076\times10^{23}$ mol⁻¹ (exact) |
+| Planck constant | $h$ | $6.62607015\times10^{-34}$ J s (exact) |
+| Speed of light | $c$ | $2.99792458\times10^{8}$ m/s (exact) |
+| Elementary charge | $e$ | $1.602176634\times10^{-19}$ C (exact) |
+| Gas constant | $R$ | 8.314463 J mol⁻¹ K⁻¹ |
+| | | 0.08314463 L bar mol⁻¹ K⁻¹ |
+| | | 0.0820574 L atm mol⁻¹ K⁻¹ |
+| Electron mass | $m_e$ | $9.10938\times10^{-31}$ kg |
+| Proton mass | $m_p$ | $1.67262\times10^{-27}$ kg |
+| Neutron mass | $m_n$ | $1.67493\times10^{-27}$ kg |
+| Atomic mass unit | u | $1.66054\times10^{-27}$ kg |
+| Rydberg constant | $R_\infty$ | $1.0973732\times10^{7}$ m⁻¹ |
+| Rydberg energy | $R_H$ | $2.180\times10^{-18}$ J = 13.606 eV = 1312 kJ/mol |
+| Bohr radius | $a_0$ | 52.918 pm |
+| | $hc$ | 1239.84 eV nm |
+| Electronvolt | 1 eV | $1.602177\times10^{-19}$ J, 96.485 kJ/mol |
+
+*Source: CODATA values, NIST. $R_H$ is rounded, so that the small correction for the mass of the nucleus does not matter.*
+
+## Periodic table
+
+![Main-group elements of periods 1 to 6 with atomic number, symbol and atomic weight. Metals are white, metalloids yellow, nonmetals blue, noble gases green. All values are also in the table below](asset:periodic-main)
+
+![Transition metals of groups 3 to 12, periods 4 to 6, with atomic number, symbol and atomic weight. All values are also in the table below](asset:periodic-d)
+
+The figures 1 to 18 above the columns are the groups. A number in brackets is the mass number of a long-lived isotope of an element without a standard atomic weight.
+
+## Data of the elements
+
+Atomic weight (in u, or g/mol), Pauling electronegativity $\chi$, first ionization energy $I_1$, covalent radius.
+
+| $Z$ | Symbol | Name | Atomic weight | $\chi$ | $I_1$ / eV | Radius / pm |
+|---|---|---|---|---|---|---|
+| 1 | H | hydrogen | 1.0080 | 2.20 | 13.598 | 31 |
+| 2 | He | helium | 4.0026 | – | 24.587 | 28 |
+| 3 | Li | lithium | 6.94 | 0.98 | 5.392 | 128 |
+| 4 | Be | beryllium | 9.0122 | 1.57 | 9.323 | 96 |
+| 5 | B | boron | 10.81 | 2.04 | 8.298 | 84 |
+| 6 | C | carbon | 12.011 | 2.55 | 11.260 | 73 |
+| 7 | N | nitrogen | 14.007 | 3.04 | 14.534 | 71 |
+| 8 | O | oxygen | 15.999 | 3.44 | 13.618 | 66 |
+| 9 | F | fluorine | 18.998 | 3.98 | 17.423 | 57 |
+| 10 | Ne | neon | 20.180 | – | 21.565 | 58 |
+| 11 | Na | sodium | 22.990 | 0.93 | 5.139 | 166 |
+| 12 | Mg | magnesium | 24.305 | 1.31 | 7.646 | 141 |
+| 13 | Al | aluminium | 26.982 | 1.61 | 5.986 | 121 |
+| 14 | Si | silicon | 28.085 | 1.90 | 8.152 | 111 |
+| 15 | P | phosphorus | 30.974 | 2.19 | 10.487 | 107 |
+| 16 | S | sulfur | 32.06 | 2.58 | 10.360 | 105 |
+| 17 | Cl | chlorine | 35.45 | 3.16 | 12.968 | 102 |
+| 18 | Ar | argon | 39.95 | – | 15.760 | 106 |
+| 19 | K | potassium | 39.098 | 0.82 | 4.341 | 203 |
+| 20 | Ca | calcium | 40.078 | 1.00 | 6.113 | 176 |
+| 21 | Sc | scandium | 44.956 | 1.36 | 6.561 | 170 |
+| 22 | Ti | titanium | 47.867 | 1.54 | 6.828 | 160 |
+| 23 | V | vanadium | 50.942 | 1.63 | 6.746 | 153 |
+| 24 | Cr | chromium | 51.996 | 1.66 | 6.767 | 139 |
+| 25 | Mn | manganese | 54.938 | 1.55 | 7.434 | 150 |
+| 26 | Fe | iron | 55.845 | 1.83 | 7.902 | 142 |
+| 27 | Co | cobalt | 58.933 | 1.88 | 7.881 | 138 |
+| 28 | Ni | nickel | 58.693 | 1.91 | 7.640 | 124 |
+| 29 | Cu | copper | 63.546 | 1.90 | 7.726 | 132 |
+| 30 | Zn | zinc | 65.38 | 1.65 | 9.394 | 122 |
+| 31 | Ga | gallium | 69.723 | 1.81 | 5.999 | 122 |
+| 32 | Ge | germanium | 72.630 | 2.01 | 7.899 | 120 |
+| 33 | As | arsenic | 74.922 | 2.18 | 9.789 | 119 |
+| 34 | Se | selenium | 78.971 | 2.55 | 9.752 | 120 |
+| 35 | Br | bromine | 79.904 | 2.96 | 11.814 | 120 |
+| 36 | Kr | krypton | 83.798 | – | 14.000 | 116 |
+| 37 | Rb | rubidium | 85.468 | 0.82 | 4.177 | 220 |
+| 38 | Sr | strontium | 87.62 | 0.95 | 5.695 | 195 |
+| 39 | Y | yttrium | 88.906 | 1.22 | 6.217 | 190 |
+| 40 | Zr | zirconium | 91.222 | 1.33 | 6.634 | 175 |
+| 41 | Nb | niobium | 92.906 | 1.60 | 6.759 | 164 |
+| 42 | Mo | molybdenum | 95.95 | 2.16 | 7.092 | 154 |
+| 43 | Tc | technetium | [98] | 2.10 | 7.119 | 147 |
+| 44 | Ru | ruthenium | 101.07 | 2.20 | 7.361 | 146 |
+| 45 | Rh | rhodium | 102.91 | 2.28 | 7.459 | 142 |
+| 46 | Pd | palladium | 106.42 | 2.20 | 8.337 | 139 |
+| 47 | Ag | silver | 107.87 | 1.93 | 7.576 | 145 |
+| 48 | Cd | cadmium | 112.41 | 1.69 | 8.994 | 144 |
+| 49 | In | indium | 114.82 | 1.78 | 5.786 | 142 |
+| 50 | Sn | tin | 118.71 | 1.96 | 7.344 | 139 |
+| 51 | Sb | antimony | 121.76 | 2.05 | 8.608 | 139 |
+| 52 | Te | tellurium | 127.60 | 2.10 | 9.010 | 138 |
+| 53 | I | iodine | 126.90 | 2.66 | 10.451 | 139 |
+| 54 | Xe | xenon | 131.29 | 2.60 | 12.130 | 140 |
+| 55 | Cs | caesium | 132.91 | 0.79 | 3.894 | 244 |
+| 56 | Ba | barium | 137.33 | 0.89 | 5.212 | 215 |
+| 57 | La | lanthanum | 138.91 | – | 5.577 | 207 |
+| 72 | Hf | hafnium | 178.49 | – | 6.825 | 175 |
+| 73 | Ta | tantalum | 180.95 | – | 7.550 | 170 |
+| 74 | W | tungsten | 183.84 | – | 7.864 | 162 |
+| 75 | Re | rhenium | 186.21 | – | 7.834 | 151 |
+| 76 | Os | osmium | 190.23 | – | 8.438 | 144 |
+| 77 | Ir | iridium | 192.22 | – | 8.967 | 141 |
+| 78 | Pt | platinum | 195.08 | – | 8.959 | 136 |
+| 79 | Au | gold | 196.97 | – | 9.226 | 136 |
+| 80 | Hg | mercury | 200.59 | – | 10.438 | 132 |
+| 81 | Tl | thallium | 204.38 | – | 6.108 | 145 |
+| 82 | Pb | lead | 207.2 | – | 7.417 | 146 |
+| 83 | Bi | bismuth | 208.98 | – | 7.286 | 148 |
+| 84 | Po | polonium | [209] | – | 8.418 | 140 |
+| 85 | At | astatine | [210] | – | 9.318 | 150 |
+| 86 | Rn | radon | [222] | – | 10.748 | 150 |
+| 87 | Fr | francium | [223] | – | 4.073 | 260 |
+| 88 | Ra | radium | [226] | – | 5.278 | 221 |
+| 92 | U | uranium | 238.03 | – | 6.194 | 196 |
+
+To convert $I_1$ to kJ/mol, multiply by 96.485.
+
+*Sources: atomic weights: CIAAW, abridged standard atomic weights. Ionization energies: NIST Atomic Spectra Database. Electronegativities and covalent radii (Cordero and others, 2008): as compiled in the open* mendeleev *database. Different scales of radii give different numbers. Compare only within one column.*
+
+## Standard enthalpies of formation at 298.15 K and 1 bar
+
+In kJ/mol. An element in its standard state has the value 0.
+
+| Substance | $\Delta_fH^\circ$ | Substance | $\Delta_fH^\circ$ |
+|---|---|---|---|
+| $\text{H}_{2}\text{O}(l)$ | −285.8 | $\text{Al}_{2}\text{O}_{3}(s)$ | −1676.0 |
+| $\text{H}_{2}\text{O}(g)$ | −241.8 | $\text{Fe}_{2}\text{O}_{3}(s)$ | −824.2 |
+| $\text{CO}_{2}(g)$ | −393.5 | $\text{CuO}(s)$ | −157.3 |
+| $\text{CO}(g)$ | −110.5 | $\text{Cu}_{2}\text{O}(s)$ | −168.6 |
+| $\text{CH}_{4}(g)$ | −74.6 | $\text{NH}_{3}(g)$ | −45.9 |
+| $\text{C}_{2}\text{H}_{2}(g)$ | 227.4 | $\text{NO}(g)$ | 91.3 |
+| $\text{C}_{2}\text{H}_{4}(g)$ | 52.4 | $\text{NO}_{2}(g)$ | 33.2 |
+| $\text{C}_{2}\text{H}_{6}(g)$ | −84.0 | $\text{N}_{2}\text{O}_{4}(g)$ | 11.1 |
+| $\text{C}_{3}\text{H}_{8}(g)$ | −103.8 | $\text{NaCl}(s)$ | −411.2 |
+| $\text{CH}_{3}\text{OH}(l)$ | −239.2 | $\text{SO}_{2}(g)$ | −296.8 |
+| $\text{C}_{2}\text{H}_{5}\text{OH}(l)$ | −277.6 | $\text{SO}_{3}(g)$ | −395.7 |
+| $\text{C}_{6}\text{H}_{6}(l)$ | 49.1 | $\text{NH}_{4}\text{NO}_{3}(s)$ | −365.6 |
+| $\text{CaO}(s)$ | −634.9 | $\text{N}_{2}\text{H}_{4}(l)$ | 50.6 |
+| $\text{CaCO}_{3}(s)$ | −1207.6 | $\text{H}_{2}\text{O}_{2}(l)$ | −187.8 |
+| $\text{Ca(OH)}_{2}(s)$ | −985.2 | $\text{H}_{2}\text{S}(g)$ | −20.6 |
+| $\text{HCl}(g)$ | −92.3 | $\text{ZnO}(s)$ | −350.5 |
+| $\text{HF}(g)$ | −273.3 | $\text{O}_{3}(g)$ | 142.7 |
+
+*Source: mainly OpenStax,* Chemistry 2e*, Appendix G, rounded to 0.1. For* $\text{CaCO}_3$ *(calcite) that table prints −1220.0. We use −1207.6, the value found in most other collections, which also agrees with the measured heat of decomposition of limestone (about 178 kJ/mol).*
+
+## Average bond energies
+
+In kJ/mol, for the gas phase.
+
+| Bond | $D$ | Bond | $D$ | Bond | $D$ |
+|---|---|---|---|---|---|
+| H–H | 436 | C–H | 415 | N–H | 390 |
+| O–H | 464 | H–F | 569 | H–Cl | 432 |
+| H–Br | 370 | H–I | 295 | C–C | 345 |
+| C=C | 611 | C≡C | 837 | C–N | 290 |
+| C=N | 615 | C≡N | 891 | C–O | 350 |
+| C=O | 741 | C=O in CO₂ | 799 | C≡O | 1080 |
+| C–F | 439 | C–Cl | 330 | C–Br | 275 |
+| C–I | 240 | N–N | 160 | N=N | 418 |
+| N≡N | 946 | O–O | 140 | O=O | 498 |
+| F–F | 160 | Cl–Cl | 243 | Br–Br | 190 |
+| I–I | 150 | S–H | 340 | S–S | 215 |
+
+*Source: OpenStax,* Chemistry 2e*, section 7.5. The value for CO₂ is half the energy needed to split CO₂ into atoms.*
+
+## Water
+
+| Property | Value |
+|---|---|
+| Specific heat: ice, liquid, steam | 2.09, 4.184, 1.86 J g⁻¹ K⁻¹ |
+| $\Delta H_\text{fus}$ at 0 °C | 6.01 kJ/mol |
+| $\Delta H_\text{vap}$ at 100 °C | 40.7 kJ/mol (44.0 at 25 °C) |
+| $K_f$, $K_b$ | 1.86 and 0.51 °C kg/mol |
+| Triple point | 0.01 °C, 0.611 kPa |
+| Critical point | 374 °C, 221 bar |
+
+| $t$ / °C | 15 | 20 | 25 | 30 | 40 | 60 | 80 | 100 |
+|---|---|---|---|---|---|---|---|---|
+| $P$ / kPa | 1.706 | 2.333 | 3.173 | 4.240 | 7.373 | 19.92 | 47.34 | 101.3 |
+
+*Source: OpenStax,* Chemistry 2e*, Appendix E, rounded. (That table gives 6.09 for the enthalpy of fusion. We use the more common 6.01.)*
+
+## Specific heat capacities
+
+In J g⁻¹ K⁻¹ near 25 °C, rounded: aluminium 0.897, iron 0.449, copper 0.385, silver 0.235, gold 0.129, lead 0.129, ethanol 2.44.
+
+:::mcf-end

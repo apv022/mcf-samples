@@ -1,0 +1,260 @@
+---
+id: absolute-ratio-root
+title: "Absolute convergence, the ratio test and the root test"
+description: "Convergence that doesn't depend on signs, and the test that will run the whole power series chapter."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: absolute-conditional
+    statement: "Classify a series as absolutely convergent, conditionally convergent or divergent."
+  - id: ratio-root
+    statement: "Apply the ratio and root tests, and recognize when they give no information."
+completion:
+  all:
+    - activity: ratio-notes
+      requirement: viewed
+    - activity: ratio-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: ratio-notes
+title: "Robust convergence"
+:::
+
+The first two parts of this lesson appear in the lecture lists of past SFU sections. The **root test** at the end isn't named there, so it may be optional in yours. It takes five minutes.
+
+## Two ways to converge
+
+$\sum\frac{(-1)^{n+1}}{n^2}$ converges even if you erase all minus signs. $\sum\frac{(-1)^{n+1}}n$ converges only thanks to them.
+
+- $\sum a_n$ is **absolutely convergent** if $\sum|a_n|$ converges.
+- $\sum a_n$ is **conditionally convergent** if it converges but $\sum|a_n|$ diverges.
+
+> **Theorem.** If $\sum|a_n|$ converges, then $\sum a_n$ converges.
+
+*Proof.* $0\le a_n+|a_n|\le2|a_n|$, so $\sum(a_n+|a_n|)$ converges by comparison. Subtract the convergent series $\sum|a_n|$. What remains is $\sum a_n$. ∎
+
+This lets you use the tests for positive terms on series with *any* pattern of signs. **Example:** $\sum\frac{\sin n}{n^2}$ isn't alternating and isn't positive. But $\left|\frac{\sin n}{n^2}\right|\le\frac1{n^2}$, so it converges absolutely.
+
+The difference is real. In an absolutely convergent series you may add the terms in any order. In a conditionally convergent one, a rearrangement can change the sum: Riemann showed that you can reach *any* number you like.
+
+## The ratio test
+
+In a geometric series $\frac{a_{n+1}}{a_n}$ is the constant $r$. In many other series this ratio isn't constant but approaches one, and then the series behaves like a geometric series far out.
+
+> **Ratio test.** Let $\displaystyle L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$.
+> - $L<1$: the series converges absolutely.
+> - $L>1$ (or $L=\infty$): it diverges.
+> - $L=1$: **no information.**
+
+*Why.* If $L<1$, pick $r$ with $L<r<1$. From some $N$ on, $|a_{n+1}|<r|a_n|$, so $|a_{N+k}|<r^k|a_N|$, and a geometric series lies above ours. If $L>1$, the sizes eventually grow, so they can't tend to 0.
+
+**Use it for factorials, for constants to the power $n$, and for products of these.** Don't use it for ratios of powers of $n$: for $\frac1{n^p}$ the limit is always 1, whatever $p$ is, although some of these converge and some don't.
+
+Simplifications to know by heart:
+$$\frac{(n+1)!}{n!}=n+1,\qquad\frac{(2n+2)!}{(2n)!}=(2n+2)(2n+1),\qquad\frac{b^{n+1}}{b^n}=b,\qquad\left(\frac{n+1}n\right)^k\to1 .$$
+
+## Worked example 1: polynomial against exponential
+
+**Problem.** Does $\displaystyle\sum(-1)^n\frac{n^3}{3^n}$ converge?
+
+$$\left|\frac{a_{n+1}}{a_n}\right|=\frac{(n+1)^3}{3^{n+1}}\cdot\frac{3^n}{n^3}=\frac13\left(\frac{n+1}n\right)^3\to\frac13<1 .$$
+It converges absolutely. The polynomial factor only changed how soon the geometric behaviour sets in.
+
+## Worked example 2: factorial against $n^n$
+
+**Problem.** Does $\displaystyle\sum\frac{n!}{n^n}$ converge?
+
+$$\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\frac{(n+1)\,n^n}{(n+1)^{n+1}}=\left(\frac n{n+1}\right)^n=\frac1{\left(1+\frac1n\right)^n}\to\frac1e<1 .$$
+It converges. **Check:** the slip here is to say $\left(\frac n{n+1}\right)^n\to1^n=1$. The base and the exponent move together.
+
+## Worked example 3: classify completely
+
+**Problem.** Is $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt n+1}$ absolutely convergent, conditionally convergent or divergent?
+
+**Absolutely?** $\frac1{\sqrt n+1}$ compared with $\frac1{\sqrt n}$ has limit 1, and $p=\frac12$ diverges. So not absolutely.
+
+**At all?** $\sqrt n+1$ increases to infinity, so the sizes decrease to 0, and the alternating series test says yes. **Conditionally convergent.**
+
+This two-step order (absolute values first, then signs) is the standard answer to "classify". The ratio test would have given 1 and wasted time.
+
+## The root test
+
+> Let $L=\displaystyle\lim_{n\to\infty}\sqrt[n]{|a_n|}$. The conclusions are the same as for the ratio test.
+
+Use it when the *whole term* is an $n$-th power. **Example:** $\displaystyle\sum\left(\frac{2n+1}{3n+4}\right)^n$ has $\sqrt[n]{a_n}=\frac{2n+1}{3n+4}\to\frac23<1$, so it converges. Remember $\sqrt[n]n\to1$, so powers of $n$ don't affect the root either. If the ratio test gives 1, the root test gives 1 too. Don't try one after the other.
+
+## Common mistakes
+
+- **Concluding something from $L=1$.**
+- **Leaving out the absolute value** and getting a "negative limit".
+- **$(2(n+1))!\ne(2n+1)!$.** Replace $n$ by $n+1$ inside brackets: $(2n+2)!$.
+- **Calling a series conditionally convergent because $\sum|a_n|$ diverges.** You still have to show that $\sum a_n$ converges.
+
+## Recap
+
+- $\sum|a_n|$ converges ⇒ $\sum a_n$ converges.
+- Conditional = converges, but not absolutely.
+- Ratio or root limit: below 1 converges absolutely, above 1 diverges, equal to 1 means use something else.
+- Ratio for factorials and exponentials, root for $n$-th powers, neither for powers of $n$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ratio-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Apply the ratio test to $\displaystyle\sum\frac{5^n}{n\,3^{2n}}$. What is $L$, to 3 decimal places?'
+answer: 0.556
+tolerance: {absolute: 0.002}
+hint: '$3^{2n}=9^n$.'
+explanation: '$\dfrac{5^{n+1}}{(n+1)9^{n+1}}\cdot\dfrac{n9^n}{5^n}=\dfrac59\cdot\dfrac n{n+1}\to\dfrac59\approx0.556<1$. It converges.'
+```
+
+```mcf-question
+id: p2
+type: matching
+prompt: 'Classify each series.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum\frac{(-1)^n}{n^{1/3}}$'}
+  - {id: m2, text: '$\displaystyle\sum\frac{(-1)^n\cos n}{n^3}$'}
+  - {id: m3, text: '$\displaystyle\sum(-1)^n\frac{3^n}{n^2}$'}
+responses:
+  - {id: r1, text: 'absolutely convergent'}
+  - {id: r2, text: 'conditionally convergent'}
+  - {id: r3, text: 'divergent'}
+answer: {m1: r2, m2: r1, m3: r3}
+scoring: partial
+hint: 'Absolute values first. For m3, do the terms tend to 0?'
+explanation: 'm1: $p=\frac13$ diverges without signs, but the sizes decrease to 0. m2: at most $\frac1{n^3}$ in absolute value. m3: the ratio tends to 3, and the terms blow up.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Apply the ratio test to $\displaystyle\sum\frac{(2n)!}{(n!)^2\,5^n}$. What is $L$?'
+answer: 0.8
+tolerance: {absolute: 0.002}
+hint: '$\frac{(2n+2)!}{(2n)!}=(2n+2)(2n+1)$ and $\frac{((n+1)!)^2}{(n!)^2}=(n+1)^2$.'
+explanation: '$\dfrac{(2n+2)(2n+1)}{5(n+1)^2}=\dfrac{2(2n+1)}{5(n+1)}\to\dfrac45=0.8$. It converges.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'What does the ratio test say about $\displaystyle\sum\frac{n+1}{n^3}$, and what is true?'
+options:
+  - {id: a, text: '$L=1$, so it diverges.', feedback: '$L=1$ is no verdict.'}
+  - {id: b, text: '$L=1$: no information. Limit comparison with $\sum\frac1{n^2}$ shows that it converges.', feedback: 'Correct.'}
+  - {id: c, text: '$L=0$, so it converges.', feedback: 'The *terms* tend to 0. The ratio of neighbours tends to 1.'}
+  - {id: d, text: '$L=1$: no information, and no test can decide it.', feedback: 'A comparison settles it in one line.'}
+answer: b
+hint: 'The ratio of two neighbouring values of any power of $n$ tends to 1.'
+explanation: '$\dfrac{(n+2)n^3}{(n+1)^3(n+1)}\to1$. The term behaves like $\frac1{n^2}$, so it converges.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Apply the root test to $\displaystyle\sum_{n=3}^\infty\left(1-\frac2n\right)^{n^2}$. What is $L$, to 3 decimal places?'
+answer: 0.135
+tolerance: {absolute: 0.001}
+hint: 'The $n$-th root of $c^{n^2}$ is $c^n$.'
+explanation: '$\left(1-\frac2n\right)^n\to e^{-2}\approx0.135<1$. It converges.'
+```
+
+```mcf-question
+id: p6
+type: multiple_select
+prompt: 'Which series converge **absolutely**?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{(-1)^n}{n\ln n}$ (from $n=2$)'}
+  - {id: b, text: '$\displaystyle\sum\frac{(-10)^n}{n!}$'}
+  - {id: c, text: '$\displaystyle\sum\frac{(-1)^nn}{n^3+2}$'}
+  - {id: d, text: '$\displaystyle\sum\frac{(-1)^n\arctan n}n$'}
+  - {id: e, text: '$\displaystyle\sum\frac{\sin(n^2)}{2^n}$'}
+answer: [b, c, e]
+scoring: partial
+hint: 'Erase the signs and use the tests for positive terms.'
+explanation: '(a) $\sum\frac1{n\ln n}$ diverges (integral test). (b) The ratio is $\frac{10}{n+1}\to0$. (c) Like $\frac1{n^2}$. (d) At least $\frac{\pi/4}n$, diverges. (e) At most $\frac1{2^n}$. Series (a) and (d) converge conditionally.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'The series $\displaystyle\sum_{n=0}^\infty\frac{(2n)!}{(n!)^2}r^n$ converges for $|r|<R$ and diverges for $|r|>R$. Find $R$.'
+answer: 0.25
+tolerance: {absolute: 0.001}
+hint: 'Use the ratio test and keep $|r|$ in the result.'
+explanation: '$\left|\dfrac{a_{n+1}}{a_n}\right|=\dfrac{(2n+2)(2n+1)}{(n+1)^2}|r|\to4|r|$. It is below 1 for $|r|<\frac14$. This is a preview of the radius of convergence.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: ratio-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Apply the ratio test to $\displaystyle\sum\frac{n^{10}}{2^n}$. What is $L$?'
+answer: 0.5
+tolerance: {absolute: 0.002}
+explanation: '$\frac12\left(\frac{n+1}n\right)^{10}\to\frac12$. It converges, although the terms grow until about $n=14$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which is the correct classification of $\displaystyle\sum_{n=1}^\infty(-1)^n\frac n{n^2+1}$?'
+options:
+  - {id: a, text: 'Absolutely convergent', feedback: 'Without signs it behaves like $\sum\frac1n$.'}
+  - {id: b, text: 'Conditionally convergent', feedback: 'Correct.'}
+  - {id: c, text: 'Divergent, because $\sum\frac n{n^2+1}$ diverges', feedback: 'That rules out *absolute* convergence only.'}
+  - {id: d, text: 'Divergent, because the ratio test gives 1', feedback: 'A ratio limit of 1 gives no information.'}
+answer: b
+explanation: '$\frac n{n^2+1}$ compared with $\frac1n$ has limit 1, so there is no absolute convergence. But $f(x)=\frac x{x^2+1}$ decreases for $x>1$ and tends to 0, so the alternating series test gives convergence.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Apply the ratio test to $\displaystyle\sum\frac{n^n}{n!\,3^n}$. What is $L$, to 3 decimal places?'
+answer: 0.906
+tolerance: {absolute: 0.002}
+explanation: '$\dfrac{(n+1)^{n+1}}{(n+1)!\,3^{n+1}}\cdot\dfrac{n!\,3^n}{n^n}=\dfrac13\left(1+\dfrac1n\right)^n\to\dfrac e3\approx0.906<1$. It converges, but slowly.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'What is true of $\displaystyle\sum\frac{(-1)^nn!}{100^n}$?'
+options:
+  - {id: a, text: 'It converges absolutely: the ratio tends to $\frac1{100}$.', feedback: 'The ratio is $\frac{n+1}{100}$. The $n+1$ does not disappear.'}
+  - {id: b, text: 'It converges conditionally by the alternating series test.', feedback: 'The sizes shrink at first, but grow again after $n=100$.'}
+  - {id: c, text: 'It diverges: the ratio tends to $\infty$.', feedback: 'Correct.'}
+  - {id: d, text: 'The ratio test gives no information.', feedback: 'That would need $L=1$.'}
+answer: c
+explanation: '$\left|\frac{a_{n+1}}{a_n}\right|=\frac{n+1}{100}\to\infty$. The first hundred terms do get smaller, which could fool a computer, but factorials always win.'
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'If $\sum a_n$ converges, then $\sum a_n^2$ converges.'
+answer: false
+explanation: 'It is true for *absolutely* convergent series, but take $a_n=\frac{(-1)^n}{\sqrt n}$. $\sum a_n$ converges by the alternating series test, while $\sum a_n^2=\sum\frac1n$ diverges.'
+```
+
+:::mcf-end

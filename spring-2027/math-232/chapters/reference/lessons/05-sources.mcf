@@ -1,0 +1,48 @@
+---
+id: ref-sources
+title: "Sources and further reading"
+estimated_duration: PT10M
+---
+
+:::mcf-activity
+type: notes
+id: sources
+title: "Where the scope comes from, and where to read more"
+:::
+
+## Official information
+
+- [SFU calendar, Spring 2027: MATH 232](https://www.sfu.ca/students/calendar/2027/spring/courses/math/232.html). Source of the topic list, the units and the prerequisites given in the first lesson. Read on 27 December 2026.
+- Your section's course outline, and what your instructor posts. They decide the textbook, exams, weights and rules, and they win over anything written here.
+
+## Older public material used to infer the usual scope
+
+- First-day handouts from past offerings: [Fall 2011](https://www.sfu.ca/~tstephen/Teaching/1117_Math232/first_day.pdf) and [Fall 2017](https://www.sfu.ca/~tstephen/Teaching/1177_Math232/first_day.pdf). They name *Contemporary Linear Algebra* by Anton and Busby. They show what was taught **then**.
+
+The explanations, examples, problems, data and figures in this course were written for it. None are taken from the sources on this page.
+
+## Free books
+
+| Book | Good for |
+|---|---|
+| [Interactive Linear Algebra](https://textbooks.math.gatech.edu/ila/), Dan Margalit and Joseph Rabinoff | Pictures you can move: spans, transformations, eigenvectors, projections. The closest match to this course's geometric side |
+| [Linear Algebra](https://hefferon.net/linearalgebra/), Jim Hefferon | Careful proofs, many exercises, and a free book with worked answers to all of them |
+| [Linear Algebra with Applications](https://lyryx.com/linear-algebra-applications), W. Keith Nicholson | A standard engineering-style text with many computational exercises |
+| [Introduction to Applied Linear Algebra](https://web.stanford.edu/~boyd/vmls/), Stephen Boyd and Lieven Vandenberghe | Least squares and data fitting in depth, after our chapter on orthogonality |
+
+## Lectures
+
+- [MIT OpenCourseWare 18.06SC Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/), Gilbert Strang. Full lectures with problem sets, solutions and exams. The order differs from ours, and row reduction is written as $A=LU$ from the start.
+
+## What to read when a chapter doesn't click
+
+| Chapter | Try |
+|---|---|
+| Linear systems, matrices | Margalit and Rabinoff, chapters on systems and matrix equations; Nicholson for more drill |
+| Subspaces, bases and dimension | Hefferon's chapter on vector spaces, with the answer book |
+| Linear transformations | The interactive figures in Margalit and Rabinoff |
+| Eigenvalues | Strang's lectures on eigenvalues, diagonalization and differential equations |
+| Least squares | Boyd and Vandenberghe, the part on least squares |
+| Symmetric matrices, SVD | Strang's lectures near the end of 18.06SC |
+
+:::mcf-end

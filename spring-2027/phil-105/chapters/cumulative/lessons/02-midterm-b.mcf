@@ -1,0 +1,414 @@
+---
+id: midterm-b
+title: 'Midterm-style test B'
+description: 'A second test on the first five teaching chapters: sixteen new questions and a written one.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: assessment
+id: midterm-b-test
+title: 'Test B: 60 minutes, no notes'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+The same scope as test A, with new problems. Use it a few days after test A, once you've gone back over what went wrong. Categorical claims are read in the modern way.
+
+```mcf-question
+id: q1
+type: multiple_choice
+prompt: 'Which passage contains an argument **by the speaker**?'
+options:
+  - id: a
+    text: '"The kiln has to reach 1200 degrees, and then it must cool for a day."'
+    feedback: 'Instructions, or a description.'
+  - id: b
+    text: '"The kiln can''t have reached full heat. The glaze is still powdery, and it melts at full heat."'
+    feedback: 'Right: two reasons for the first claim.'
+  - id: c
+    text: '"If the kiln cracks, we''ll have to use the one in the college."'
+    feedback: 'A conditional. It asserts neither part.'
+  - id: d
+    text: '"According to the potter, the kiln is too old to be worth repairing, since parts can''t be found."'
+    feedback: 'A report of the potter''s argument.'
+answer: b
+hint: 'Which one gives reasons, on the speaker''s own account, for believing a claim?'
+explanation: |-
+  The first draws a conclusion about the kiln from the state of the glaze. The reported argument belongs to the potter, and the speaker doesn't take it up. The conditional says only what would happen.
+```
+
+```mcf-question
+id: q2
+type: multiple_select
+prompt: |-
+  "Admittedly the old hall is charming. But the roof leaks, the wiring is dangerous, and repairs would cost more than a new hall. The council should build a new one." Which claims are **premises** of this argument? Choose all that apply.
+options:
+  - id: a
+    text: 'The wiring is dangerous.'
+  - id: b
+    text: 'The council should build a new hall.'
+  - id: c
+    text: 'The old hall is charming.'
+  - id: d
+    text: 'The roof leaks.'
+  - id: e
+    text: 'Repairing the hall would cost more than building a new one.'
+answer: [a, d, e]
+scoring: partial
+hint: 'What is "admittedly" doing?'
+explanation: |-
+  The three defects are the reasons. The charm of the hall is a concession, which counts against the conclusion if it counts at all. The last sentence is the conclusion.
+```
+
+```mcf-question
+id: q3
+type: multiple_choice
+prompt: |-
+  A critic of a school garden writes, "Gardens are messy, so the school should drop the plan." In fairness to the critic, which version of the unstated premise is best?
+options:
+  - id: a
+    text: 'The mess from a garden would be a bigger problem for the school than the garden is worth.'
+    feedback: 'Right: it makes the argument reasonable, and stays with the reason given.'
+  - id: b
+    text: 'School gardens cost too much money.'
+    feedback: 'A different reason, which the critic didn''t give.'
+  - id: c
+    text: 'Whatever is messy should be dropped.'
+    feedback: 'That would rule out paint, lunch and children. A critic needn''t accept anything so sweeping.'
+  - id: d
+    text: 'Some gardens are messy, especially in spring, and other schools have found this out for themselves.'
+    feedback: 'It adds nothing to what''s been said.'
+answer: a
+hint: 'Needed, faithful, and no stronger than necessary.'
+explanation: |-
+  The first version keeps the critic's reason (mess) and turns it into a comparison that could support the conclusion. It can still be challenged: how big is the mess, and what's the garden worth? That would be a useful discussion.
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: |-
+  Which story is a **counterexample** to this argument? "All of the choir's soloists can read music. Dee can read music. So Dee is one of the choir's soloists."
+options:
+  - id: a
+    text: 'Dee can''t read music, and isn''t a soloist.'
+    feedback: 'The second premise is false in this story.'
+  - id: b
+    text: 'Dee is a soloist and reads music.'
+    feedback: 'The conclusion is true here.'
+  - id: c
+    text: 'One of the soloists can''t read music, although Dee reads music and has sung with them for years.'
+    feedback: 'The first premise is false in this story.'
+  - id: d
+    text: 'Dee reads music and has never sung in the choir, and all the soloists read music.'
+    feedback: 'Right: true premises and a false conclusion.'
+answer: d
+hint: 'Both premises must be true in the story, and the conclusion false.'
+explanation: |-
+  A counterexample is a possible case with true premises and a false conclusion. The first story is one, so the argument is invalid. It treats being able to read music as sufficient for being a soloist, when the premise makes it necessary.
+```
+
+```mcf-question
+id: q5
+type: ordering
+prompt: 'Rank these premises by how strongly each supports "The next train will be late", strongest first.'
+items:
+  - id: a
+    text: 'Three of the last five trains at this hour were late.'
+  - id: b
+    text: 'Eighteen of the last twenty trains at this hour were late.'
+  - id: c
+    text: 'A friend once had a late train on this line.'
+  - id: d
+    text: 'The driver has just announced that the next train is standing at the previous station with an engine fault.'
+answer: [d, b, a, c]
+scoring: partial
+hint: 'Direct information about this train beats the record. After that, look at the rate and the number of cases.'
+explanation: |-
+  The announcement concerns this very train and comes from someone in a position to know. Then 90% of 20 cases is a higher rate, from a larger sample, than 60% of 5. One late train at some time tells us next to nothing.
+```
+
+```mcf-question
+id: q6
+type: multiple_choice
+prompt: '"You can''t get the badge unless you pass the safety course." Which conditional says the same?'
+options:
+  - id: a
+    text: 'You get the badge if and only if you pass the safety course.'
+    feedback: 'It says more than the sentence does.'
+  - id: b
+    text: 'If you don''t get the badge, you haven''t passed the safety course.'
+    feedback: 'The contrapositive of the previous one, so wrong for the same reason.'
+  - id: c
+    text: 'If you pass the safety course, you get the badge.'
+    feedback: 'That makes the course sufficient.'
+  - id: d
+    text: 'If you get the badge, you''ve passed the safety course.'
+    feedback: 'Right: passing is necessary.'
+answer: d
+hint: '"Not B unless C" is "if not C, then not B". Now contrapose.'
+explanation: |-
+  The sentence is $\neg C\to\neg B$, which is equivalent to $B\to C$. There may be other requirements, such as a fee, so passing isn't said to be enough.
+```
+
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: '"If the fossil is genuine, it contains no modern carbon. The lab found modern carbon in it. So it isn''t genuine." Which assessment is right?'
+options:
+  - id: a
+    text: 'The form is invalid, since a genuine fossil might contain modern carbon if it had been handled carelessly, and this one may have been.'
+    feedback: 'That questions the first premise and not the form.'
+  - id: b
+    text: 'The form is valid (modus tollens). A critic should ask whether the sample could have been contaminated in handling.'
+    feedback: 'Right: that attacks a premise, which is all that''s left.'
+  - id: c
+    text: 'The form is valid, so the fossil is certainly a fake.'
+    feedback: 'Only if the premises are certain.'
+  - id: d
+    text: 'The form is invalid (denying the antecedent).'
+    feedback: 'The second premise denies the *consequent*.'
+answer: b
+hint: 'Name the form first, and then ask which premise is open to doubt.'
+explanation: |-
+  From $G\to N$ and $\neg N$, infer $\neg G$. That's valid. If handling can put modern carbon into a genuine fossil, then the first premise is false as it stands, and the argument is unsound without being invalid.
+```
+
+```mcf-question
+id: q8
+type: multiple_choice
+prompt: 'Which claim is the correct denial of "The bus is late and it''s raining"?'
+options:
+  - id: a
+    text: 'The bus is late and it isn''t raining after all this evening.'
+    feedback: 'Only one of the three ways in which the original can be false.'
+  - id: b
+    text: 'The bus isn''t late and it isn''t raining.'
+    feedback: 'It denies more than is needed: the original is false if only one part is.'
+  - id: c
+    text: 'If the bus is late, it''s raining.'
+    feedback: 'A different claim, and it''s true whenever the original is.'
+  - id: d
+    text: 'The bus isn''t late or it isn''t raining (or both).'
+    feedback: 'Right, by De Morgan.'
+answer: d
+hint: '$\neg(L\land R)$ is equivalent to what?'
+explanation: '$\neg(L\land R)$ is equivalent to $\neg L\lor\neg R$. A conjunction is false as soon as one part is false.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Premises: $P\to Q$ and $Q\lor R$. Conclusion: $P\lor R$. In the eight-row truth table, how many rows have all premises true and the conclusion false?'
+answer: 1
+unit: 'rows'
+tolerance:
+  absolute: 0.01
+hint: 'What must $P$ and $R$ be for the conclusion to be false?'
+explanation: |-
+  The conclusion is false only when $P$ and $R$ are both false. Then $Q\lor R$ forces $Q$ to be true, and $P\to Q$ is true. So there is exactly one bad row ($P$ false, $Q$ true, $R$ false), and one is enough to make the argument invalid.
+```
+
+```mcf-question
+id: q10
+type: multiple_select
+prompt: 'Which of these claims are equivalent to $P\to\neg Q$? Choose all that apply.'
+options:
+  - id: a
+    text: '$\neg P\land\neg Q$'
+  - id: b
+    text: '$Q\to\neg P$'
+  - id: c
+    text: '$\neg P\lor\neg Q$'
+  - id: d
+    text: '$\neg(P\land Q)$'
+  - id: e
+    text: '$\neg P\to Q$'
+answer: [b, c, d]
+scoring: partial
+hint: 'In which row or rows is $P\to\neg Q$ false?'
+explanation: |-
+  It's false only when $P$ and $Q$ are both true: "not both". The first is its contrapositive, and the next two say "not both" directly and by De Morgan. $\neg P\to Q$ is false when both are *false*. $\neg P\land\neg Q$ is true in only one row.
+```
+
+```mcf-question
+id: q11
+type: multiple_choice
+prompt: '"No reptiles have feathers. Some of the animals in the barn have feathers. So some of the animals in the barn aren''t reptiles." Test it.'
+options:
+  - id: a
+    text: 'Valid only if there are reptiles in the barn'
+    feedback: 'The argument doesn''t need any.'
+  - id: b
+    text: 'Invalid: some animals in the barn might be reptiles, for all that we''ve been told.'
+    feedback: 'They might, and the conclusion allows it. It speaks only of *some*.'
+  - id: c
+    text: 'Invalid: a negative premise can''t give a conclusion.'
+    feedback: 'One negative premise is fine, and the conclusion is negative too.'
+  - id: d
+    text: 'Valid: the animals in the barn that have feathers can''t be reptiles.'
+    feedback: 'Right.'
+answer: d
+hint: 'S = animals in the barn, P = reptiles, M = feathered things.'
+explanation: |-
+  "No P are M" shades the overlap of P and M. "Some S are M" puts an X in the overlap of S and M, and the part inside P is shaded, so the X goes outside P. It shows an S that isn't P.
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: |-
+  "Some of the volunteers are nurses. All of the nurses have been vaccinated. So all of the volunteers have been vaccinated." What is the strongest conclusion that does follow validly?
+options:
+  - id: a
+    text: 'All of the volunteers have been vaccinated.'
+    feedback: 'Nothing is said about those who aren''t nurses.'
+  - id: b
+    text: 'Some of the volunteers have been vaccinated.'
+    feedback: 'Right: the volunteers who are nurses.'
+  - id: c
+    text: 'Some of the volunteers haven''t been vaccinated.'
+    feedback: 'That doesn''t follow either. They may all have been.'
+  - id: d
+    text: 'Everyone who has been vaccinated is a nurse.'
+    feedback: 'That converts "All nurses have been vaccinated".'
+answer: b
+hint: 'Where does the X go?'
+explanation: '"Some S are M" and "All M are P" give "Some S are P". The premises tell us about volunteers who are nurses, and nothing about the others.'
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: '"Everybody has a right to say what they like. So you''ve no right to criticize what I said." Which word or phrase shifts its meaning?'
+options:
+  - id: a
+    text: '"Right": first freedom from being prevented, and then freedom from being criticized'
+    feedback: 'Right.'
+  - id: b
+    text: '"Say": first speaking aloud, and then writing, which isn''t protected in the same way as speech is'
+    feedback: 'Nothing turns on this.'
+  - id: c
+    text: 'No word shifts. The argument is sound.'
+    feedback: 'If everyone may say what they like, that includes the critic.'
+  - id: d
+    text: '"Everybody": first all people, and then only the speaker'
+    feedback: 'It has the same meaning throughout. The speaker belongs to everybody.'
+answer: a
+hint: 'What does a right to speak protect you from?'
+explanation: |-
+  A right to speak means that others may not stop you. It doesn't mean that others may not reply, and their reply is speech as well. The conclusion follows only if "right" is quietly stretched to mean "right not to be contradicted".
+```
+
+```mcf-question
+id: q14
+type: multiple_select
+prompt: |-
+  A post claims, "Swallowing a spoonful of olive oil before a flight prevents jet lag, *doctors confirm*." Which steps would do most to find out whether to believe it? Choose all that apply.
+options:
+  - id: a
+    text: 'Search for what independent health bodies say about preventing jet lag.'
+  - id: b
+    text: 'Count how many times the post has been shared.'
+  - id: c
+    text: 'Trace the claim to its original study, if there is one, and see what was measured.'
+  - id: d
+    text: 'Find out which doctors, and whether they have studied jet lag.'
+  - id: e
+    text: 'See whether the page looks professional.'
+answer: [a, c, d]
+scoring: partial
+hint: 'Leave the page and trace the claim.'
+explanation: |-
+  "Doctors confirm" is a proof surrogate until we know who they are and how they know. Independent coverage and the original study are the two routes to the evidence. Shares measure popularity, and a professional look is cheap.
+```
+
+```mcf-question
+id: q15
+type: matching
+prompt: 'Match each argument to its main fault.'
+premises:
+  - id: p1
+    text: '"Nobody has been able to show that the well *isn''t* cursed. So it is."'
+  - id: p2
+    text: '"Our grandparents never wore bike helmets, so helmets are pointless."'
+  - id: p3
+    text: '"Should we close the plant?" "What nobody mentions is how rude the union is."'
+  - id: p4
+    text: '"I sneezed twice in that shop. It must be full of mould."'
+responses:
+  - id: r1
+    text: 'Appeal to ignorance'
+  - id: r2
+    text: 'Red herring'
+  - id: r3
+    text: 'Appeal to tradition'
+  - id: r4
+    text: 'Hasty generalization or false cause'
+answer:
+  p1: r1
+  p2: r3
+  p3: r2
+  p4: r4
+scoring: partial
+reuse_responses: false
+hint: 'Missing proof, long custom, change of subject, too little evidence.'
+explanation: |-
+  Lack of a disproof doesn't prove anything, unless a good search would have found one. That something wasn't done before doesn't show that it's useless. The union's manners don't bear on whether the plant should close. Two sneezes might have many causes, and tell us little about the shop.
+```
+
+```mcf-question
+id: q16
+type: multiple_choice
+prompt: |-
+  "If we let the café put two tables on the sidewalk, other cafés will ask for the same, since the bylaw says that all businesses must be treated alike. Six cafés on this block have already applied. With tables outside all six, a wheelchair couldn't get by. So we should settle the question of space before we let the first one go ahead." How should this be judged?
+options:
+  - id: a
+    text: 'It''s an appeal to pity for people in wheelchairs.'
+    feedback: 'Blocking the sidewalk is a relevant fact about the proposal.'
+  - id: b
+    text: 'It''s a false dilemma between tables and wheelchairs.'
+    feedback: 'The conclusion asks for a decision about space first, and leaves options open.'
+  - id: c
+    text: 'It''s a reasonable chain: each link is given support, and the conclusion is modest.'
+    feedback: 'Right.'
+  - id: d
+    text: 'It''s a slippery slope fallacy, because it starts from a small step and ends in a bad result.'
+    feedback: 'The outline is the same, but the links here have evidence.'
+answer: c
+hint: 'Check the links one at a time.'
+explanation: |-
+  The bylaw supports "others will have to be treated alike", the applications support "others will ask", and the width of the sidewalk can be measured. A slope is slippery in the bad sense when its links are only asserted. You might still question whether the city must say yes to all six at once.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: midterm-b-written
+title: 'Written question (25 minutes)'
+:::
+
+```mcf-question
+id: w1
+type: essay
+prompt: |-
+  Read this passage, and then answer (a) to (c) in 200 to 300 words.
+
+  > "People say that handwritten notes help you remember more than typed ones. I've typed my notes since first year and I graduated with honours. My roommate wrote everything by hand and failed two courses. The professors who tell us to write by hand grew up before laptops, so of course they'd say that. Type your notes."
+
+  (a) State the main conclusion and the reasons. Say which claim is reported and which are the writer's own. (b) Choose **two** faults, and explain each without relying on its name. (c) Describe evidence that would really bear on the question.
+minimum_words: 150
+hint: 'The first sentence isn''t the writer''s view. What does the third reason attack?'
+explanation: |-
+  **(a)** Conclusion: you should type your notes. Behind this lies the claim that typing is at least as good as writing by hand. Reasons: the writer typed and did well; the roommate wrote by hand and did badly; professors who recommend handwriting do so because of when they grew up. The reported claim, which the writer rejects, is that handwritten notes help you remember more.
+
+  **(b)** *Two students.* The writer and the roommate differ in many ways besides note-taking: ability, courses, hours of work, sleep. Two cases can't show that the notes made the difference. Besides, a claim that handwriting helps "more" is about a tendency, and it is quite compatible with one successful typist. *The professors.* When the professors grew up might explain why they hold the view. It doesn't show that the view is wrong. Their reasons, or any studies that they rely on, need to be looked at. (A third point would be that remembering and passing courses aren't the same thing.)
+
+  **(c)** For example: assign a large number of students at random to type or to write by hand during the same lecture, give everybody the same test a week later, marked by someone who doesn't know who did which, and compare the averages. It would also help to know whether they reviewed their notes before the test.
+
+  Give yourself 3 marks for (a), 5 for (b) (specific to this passage, and with no unexplained labels) and 2 for (c). Saying that handwriting *is* better would go beyond what your criticism shows.
+```
+
+:::mcf-end

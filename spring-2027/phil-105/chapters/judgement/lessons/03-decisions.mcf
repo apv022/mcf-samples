@@ -156,7 +156,7 @@ options:
     text: 'A comparison of what finishing will cost from now on with what it will bring from now on'
     feedback: 'Right.'
   - id: b
-    text: 'The \$2 million added to the future cost of finishing'
+    text: 'The \$2 million added to the future cost of finishing, so that the total cost can be compared with the income'
     feedback: 'It''s gone whichever option we take.'
   - id: c
     text: 'The \$2 million counted as a benefit of finishing'
@@ -251,7 +251,7 @@ options:
     text: 'It depends on the chance of rain.'
     feedback: 'A is never worse, whatever the chance.'
   - id: c
-    text: 'B, since the gap between its outcomes is smaller.'
+    text: 'B, since the gap between its outcomes is smaller, and that makes it safer.'
     feedback: 'A smaller spread isn''t worth having if the higher outcome is simply cut off.'
   - id: d
     text: 'They''re equal, since both give \$50 in rain.'
@@ -280,7 +280,7 @@ options:
     text: 'It leaves out how bad the outcomes are: the belt makes an accident much less harmful, at almost no cost.'
     feedback: 'Right.'
   - id: b
-    text: 'The two states aren''t all the possibilities.'
+    text: 'The two states aren''t all the possibilities, since a belt might also be worn only on some of your trips or by some of the passengers.'
     feedback: '"Accident or no accident" covers everything.'
   - id: c
     text: 'It is wrong to think about accidents.'
@@ -301,7 +301,7 @@ prompt: |-
   Two patients with the same illness face the same treatment: a 90% chance of cure and a 10% chance of losing some hearing. One, a pianist, declines. The other, an accountant, accepts. What should we say?
 options:
   - id: a
-    text: 'The pianist is letting emotion interfere.'
+    text: 'The pianist is letting emotion interfere with a calculation that has only one right answer.'
     feedback: 'Caring more about hearing isn''t an error.'
   - id: b
     text: 'Both should accept, since 90% is more than 10%.'

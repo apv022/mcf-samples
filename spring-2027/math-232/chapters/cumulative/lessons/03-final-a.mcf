@@ -1,0 +1,261 @@
+---
+id: final-a
+title: "Final-style test 1"
+description: "Eighteen questions and two written problems across the whole course."
+estimated_duration: PT150M
+completion:
+  all:
+    - {activity: test, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: rules
+title: "Before you start"
+:::
+
+# Final-style test 1
+
+**Range:** everything, with more weight on eigenvalues, orthogonality and least squares, because the two midterm-style tests cover the rest. Questions 16 and 17 and the last written problem use symmetric matrices. Skip them if your outline does.
+
+Allow about 100 minutes for the test and 30 for the written problems. A few answers are decimals: leave the exact form on paper and use a calculator only for the last step.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: test
+title: "Test"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Find the distance from $(5,2,1)$ to the line $(1,0,1)+t(1,1,0)$, to 3 significant figures.'
+answer: 1.41
+tolerance: 0.01
+explanation: 'The vector from $(1,0,1)$ to the point is $(4,2,0)$. Its projection on $(1,1,0)$ is $\frac62(1,1,0)=(3,3,0)$. The rest is $(1,-1,0)$, with length $\sqrt2\approx1.41$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: |-
+  This system has infinitely many solutions for exactly one pair $(k,h)$. Enter $k+10h$.
+
+  $$\left[\begin{array}{rrr|r}1&1&2&3\\1&2&k&5\\2&3&7&h\end{array}\right]$$
+answer: 85
+tolerance: 0.05
+explanation: '$R_2-R_1=(0,1,k-2\mid2)$, $R_3-2R_1=(0,1,3\mid h-6)$. Their difference is $(0,0,5-k\mid h-8)$. A zero row needs $k=5$ and $h=8$, so $k+10h=85$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: '$XA=B$ with $A=\begin{bmatrix}2&1\\5&3\end{bmatrix}$ and $B=\begin{bmatrix}1&0\\4&1\end{bmatrix}$. Find the $(2,1)$ entry of $X$.'
+answer: 7
+tolerance: 0.005
+explanation: 'Multiply by $A^{-1}$ on the **right**: $X=BA^{-1}=\begin{bmatrix}1&0\\4&1\end{bmatrix}\begin{bmatrix}3&-1\\-5&2\end{bmatrix}=\begin{bmatrix}3&-1\\7&-2\end{bmatrix}$. The other order, $A^{-1}B$, would give $3$ in that place.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'A $3\times3$ matrix with rows $\mathbf r_1,\mathbf r_2,\mathbf r_3$ has determinant 3. What is the determinant of the matrix with rows $\mathbf r_1+2\mathbf r_2,\ \mathbf r_2,\ 5\mathbf r_3-\mathbf r_1$, in that order?'
+answer: 15
+tolerance: 0.005
+explanation: 'Subtract twice row 2 from row 1, which changes nothing: the rows are $\mathbf r_1,\mathbf r_2,5\mathbf r_3-\mathbf r_1$. Add row 1 to row 3: $\mathbf r_1,\mathbf r_2,5\mathbf r_3$. Take out the 5: $5\cdot3=15$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: '$A$ is $5\times8$ and $\dim\operatorname{Nul}A^{\mathsf T}=2$. What is $\dim\operatorname{Nul}A$?'
+answer: 5
+tolerance: 0.005
+explanation: '$A^{\mathsf T}$ has 5 columns, so $\operatorname{rank}A^{\mathsf T}=5-2=3=\operatorname{rank}A$. $A$ has 8 columns, so its nullity is $8-3=5$.'
+```
+
+```mcf-question
+id: q6
+type: multiple_choice
+prompt: 'Which is a basis of the null space of $\begin{bmatrix}1&2&1&0\\1&2&2&3\end{bmatrix}$?'
+options:
+  - {id: a, text: '$(-2,1,0,0),\ (3,0,-3,1)$', feedback: 'Right.'}
+  - {id: b, text: '$(1,2,0,-3),\ (0,0,1,3)$', feedback: 'These are the rows of the RREF, a basis of the row space.'}
+  - {id: c, text: '$(-2,1,0,0),\ (-3,0,3,1)$', feedback: 'Row 1 of $A$ times the second vector is $0$, but row 2 gives $-3+6+3=6$.'}
+  - {id: d, text: '$(-2,1,0,0)$', feedback: 'There are two free variables.'}
+answer: a
+explanation: 'The RREF is $\begin{bmatrix}1&2&0&-3\\0&0&1&3\end{bmatrix}$. So $x_1=-2x_2+3x_4$ and $x_3=-3x_4$, with $x_2,x_4$ free.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'Find the imaginary part of $\dfrac{1+2i}{3-i}$.'
+answer: 0.7
+tolerance: 0.002
+explanation: '$\dfrac{(1+2i)(3+i)}{(3-i)(3+i)}=\dfrac{3+i+6i-2}{10}=\dfrac{1+7i}{10}$. The imaginary part is $0.7$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}2&-5\\1&-2\end{bmatrix}$. Find the $(1,2)$ entry of $A^{2027}$.'
+answer: 5
+tolerance: 0.005
+explanation: 'The characteristic polynomial is $\lambda^2+1$, so the eigenvalues are $\pm i$. Multiplying out, $A^2=-I$ and $A^4=I$. Since $2027=4\cdot506+3$, $A^{2027}=A^3=-A$, whose $(1,2)$ entry is $5$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'A sequence satisfies $y_{k+2}=y_{k+1}+2y_k$ with $y_0=2$, $y_1=1$. Find $y_{10}$.'
+answer: 1025
+tolerance: 0.5
+explanation: '$\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$, so $y_k=a2^k+b(-1)^k$. From $a+b=2$ and $2a-b=1$: $a=b=1$. Then $y_{10}=1024+1=1025$. Check with the rule: $y_2=1+4=5=2^2+1$ ✓.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A delivery robot moves each minute between zones 1, 2, 3 with $P=\begin{bmatrix}0.5&0.25&0\\0.5&0.5&0.5\\0&0.25&0.5\end{bmatrix}$ (columns: from, rows: to). In the long run, what fraction of the time is it in zone 2?'
+answer: 0.5
+tolerance: 0.002
+explanation: 'Row 1 of $(P-I)\mathbf q=\mathbf0$: $0.5q_1=0.25q_2$, so $q_2=2q_1$. Row 3: $q_2=2q_3$. So $\mathbf q\propto(1,2,1)$ and $\mathbf q=(0.25,0.5,0.25)$. $P^2$ has only positive entries, so $P$ is regular and this is the long-run distribution.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'Let $\mathbf x''=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}\mathbf x$ with $\mathbf x(0)=(1,0)$. Find $x_1(1)$ to 3 significant figures.'
+answer: 0.6
+tolerance: 0.004
+explanation: '$\lambda^2+3\lambda+2=0$ gives $\lambda=-1$ with $(1,-1)$ and $\lambda=-2$ with $(1,-2)$. From $c_1+c_2=1$ and $-c_1-2c_2=0$: $c_1=2$, $c_2=-1$. So $x_1(t)=2e^{-t}-e^{-2t}$ and $x_1(1)=0.7358-0.1353=0.600$.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: 'Find the distance from $\mathbf y=(4,2,0,6)$ to $W=\operatorname{span}\{(1,0,1,0),(0,1,0,1)\}$.'
+answer: 4
+tolerance: 0.005
+explanation: 'The two vectors are orthogonal, so $\operatorname{proj}_W\mathbf y=\frac42(1,0,1,0)+\frac82(0,1,0,1)=(2,4,2,4)$. The error is $(2,-2,-2,2)$, with length $\sqrt{16}=4$. It is orthogonal to both vectors ✓.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'Fit $y=a+bt$ by least squares to $(-3,1)$, $(-1,2)$, $(1,4)$, $(3,9)$. What does the line predict at $t=5$?'
+answer: 10.5
+tolerance: 0.02
+explanation: 'The $t$-values add to 0, so the normal equations separate: $4a=16$ and $20b=-3-2+4+27=26$. So $a=4$, $b=1.3$, and the prediction is $4+6.5=10.5$.'
+```
+
+```mcf-question
+id: q14
+type: true_false
+prompt: 'If the columns of a $5\times3$ matrix $Q$ are orthonormal, then $QQ^{\mathsf T}=I$.'
+answer: false
+explanation: 'False. $Q^{\mathsf T}Q=I$ ($3\times3$) is true. $QQ^{\mathsf T}$ is $5\times5$ with rank 3, so it can''t be the identity. It is the projection onto the column space of $Q$.'
+```
+
+```mcf-question
+id: q15
+type: multiple_select
+prompt: '$A$ is $n\times n$. Which statements are equivalent to "$A$ is invertible"?'
+options:
+  - {id: a, text: '0 is not an eigenvalue of $A$.'}
+  - {id: b, text: '$A$ is diagonalizable.', feedback: 'Independent of invertibility: $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ is diagonal and singular, $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ is invertible and not diagonalizable.'}
+  - {id: c, text: '$(\operatorname{Col}A)^\perp=\{\mathbf0\}$.'}
+  - {id: d, text: 'The columns of $A$ are orthogonal.', feedback: 'Orthogonal nonzero columns are enough, but not needed. And one of the columns could be $\mathbf0$.'}
+  - {id: e, text: '$A^{\mathsf T}A$ is invertible.'}
+answer: [a, c, e]
+scoring: partial
+explanation: '(a) $A\mathbf x=0\mathbf x$ has only the trivial solution. (c) The complement is $\{\mathbf0\}$ exactly when $\operatorname{Col}A=\mathbb R^n$. (e) $\operatorname{Nul}A^{\mathsf T}A=\operatorname{Nul}A$, or use $\det(A^{\mathsf T}A)=(\det A)^2$.'
+```
+
+```mcf-question
+id: q16
+type: matching
+prompt: 'Match each condition on a real matrix $A$ to what it forces on **every** eigenvalue, real or complex.'
+premises:
+  - {id: idem, text: '$A^2=A$'}
+  - {id: nil, text: '$A^2=O$'}
+  - {id: orth, text: '$A^{\mathsf T}A=I$'}
+  - {id: sym, text: '$A^{\mathsf T}=A$'}
+responses:
+  - {id: one, text: 'It has modulus 1.'}
+  - {id: real, text: 'It is real.'}
+  - {id: zo, text: 'It is 0 or 1.'}
+  - {id: z, text: 'It is 0.'}
+answer: {idem: zo, nil: z, orth: one, sym: real}
+scoring: partial
+explanation: 'If $A\mathbf x=\lambda\mathbf x$, then $A^2=A$ gives $\lambda^2=\lambda$ and $A^2=O$ gives $\lambda^2=0$. An orthogonal matrix keeps lengths, so $\lvert\lambda\rvert=1$. The last one is part of the spectral theorem.'
+```
+
+```mcf-question
+id: q17
+type: numeric
+prompt: 'Find the **smallest** value of $3x_1^2-8x_1x_2-3x_2^2$ on the circle $x_1^2+x_2^2=9$.'
+answer: -45
+tolerance: 0.05
+explanation: 'The matrix is $\begin{bmatrix}3&-4\\-4&-3\end{bmatrix}$, with $\lambda^2=25$, so $\lambda=\pm5$. On the unit circle the minimum is $-5$. The circle has radius 3, and the form grows with the square: $9\cdot(-5)=-45$.'
+```
+
+```mcf-question
+id: q18
+type: multiple_choice
+prompt: 'You want to find $\mathbf x$ that makes $\lVert\mathbf b-A\mathbf x\rVert$ smallest. $A$ is $100\times3$ with independent, nearly parallel columns. Which method is the most accurate on a computer?'
+options:
+  - {id: a, text: 'Solve $A^{\mathsf T}A\mathbf x=A^{\mathsf T}\mathbf b$ with $LU$.', feedback: 'Correct in exact arithmetic. But forming $A^{\mathsf T}A$ squares the condition number, which hurts exactly when the columns are nearly parallel.'}
+  - {id: b, text: 'Compute $A^{-1}\mathbf b$.', feedback: 'A $100\times3$ matrix has no inverse.'}
+  - {id: c, text: 'Row reduce $[A\mid\mathbf b]$ and use the first three rows.', feedback: 'With 100 equations the system is almost surely inconsistent. That would ignore 97 of the measurements.'}
+  - {id: d, text: 'Factor $A=QR$ and solve $R\mathbf x=Q^{\mathsf T}\mathbf b$.', feedback: 'Right.'}
+answer: d
+explanation: '$QR$ gives the same solution as the normal equations without ever forming $A^{\mathsf T}A$. NumPy''s `lstsq` (which uses the SVD) and MATLAB''s backslash avoid forming it too.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: written
+title: "Written part"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Let $A$ be $m\times n$ and $B$ be $n\times m$. (a) Prove that every **nonzero** eigenvalue of $AB$ is also an eigenvalue of $BA$. (b) Show with $A=\begin{bmatrix}1&2\end{bmatrix}$ and $B=\begin{bmatrix}3\\1\end{bmatrix}$ that the word "nonzero" is needed. (c) If $m=n$, does it still need to be there?'
+explanation: |-
+  (a) Let $AB\mathbf x=\lambda\mathbf x$ with $\mathbf x\neq\mathbf0$ and $\lambda\neq0$. Put $\mathbf y=B\mathbf x$. Then $\mathbf y\neq\mathbf0$, since otherwise $\lambda\mathbf x=A\mathbf y=\mathbf0$. And
+  $$BA\mathbf y=BAB\mathbf x=B(\lambda\mathbf x)=\lambda\mathbf y.$$
+  So $\lambda$ is an eigenvalue of $BA$ with eigenvector $\mathbf y$. ∎
+
+  (b) $AB=\begin{bmatrix}5\end{bmatrix}$ has the one eigenvalue 5. $BA=\begin{bmatrix}3&6\\1&2\end{bmatrix}$ has the eigenvalues 5 and 0. So 0 is an eigenvalue of one product and not of the other.
+
+  (c) For square matrices, $\det(AB)=\det(BA)$. So 0 is an eigenvalue of both or of neither, and the word isn't needed.
+
+  **What earns the marks:** saying *why* $\mathbf y\neq\mathbf0$. Without that line the proof is incomplete.
+```
+
+```mcf-question
+id: w2
+type: open_response
+prompt: |-
+  Let $A=\begin{bmatrix}3&0&4\\0&5&0\\4&0&-3\end{bmatrix}$.
+
+  (a) Find the eigenvalues and an orthonormal basis of eigenvectors, and write $A=QDQ^{\mathsf T}$. (b) Show that $\frac15A$ is a reflection in a plane, and give the plane's equation. (c) Use (b) to write down $A^{-1}$ with no further work.
+explanation: |-
+  (a) $\mathbf e_2$ is an eigenvector for 5. In the $x_1x_3$ block $\begin{bmatrix}3&4\\4&-3\end{bmatrix}$, $\lambda^2=25$. For $\lambda=5$: $(2,0,1)$. For $\lambda=-5$: $(1,0,-2)$. So
+  $$D=\operatorname{diag}(5,5,-5),\qquad Q=\begin{bmatrix}0&\frac{2}{\sqrt5}&\frac1{\sqrt5}\\1&0&0\\0&\frac1{\sqrt5}&-\frac2{\sqrt5}\end{bmatrix}.$$
+
+  (b) $\frac15A=QD_1Q^{\mathsf T}$ with $D_1=\operatorname{diag}(1,1,-1)$. It leaves every vector of the plane spanned by $\mathbf e_2$ and $(2,0,1)$ alone and reverses the normal direction $(1,0,-2)$. That is the reflection in the plane $x-2z=0$.
+
+  (c) Reflecting twice does nothing: $\left(\frac15A\right)^2=I$, so $A^2=25I$ and $A^{-1}=\frac1{25}A$. Check: the first entry of $A^2$ is $9+16=25$ ✓.
+```
+
+:::mcf-end

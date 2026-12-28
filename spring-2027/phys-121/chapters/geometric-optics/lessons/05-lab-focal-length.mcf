@@ -113,7 +113,7 @@ id: p1
 type: numeric
 prompt: 'For the row with $d_o=38.0$ cm, $d_i=25.5$ cm, what is $y=1/d_i$ in $\mathrm{cm^{-1}}$ (three significant figures)?'
 answer: 0.0392
-unit: 'cm^-1'
+unit: 'cm⁻¹'
 tolerance:
   relative: 0.02
 hint: 'A direct reciprocal.'
@@ -124,7 +124,7 @@ id: p2
 type: numeric
 prompt: 'For $d_i=23.2\pm0.3$ cm, what is the uncertainty in $1/d_i$, in $\mathrm{cm^{-1}}$ (two significant figures)?'
 answer: 0.00056
-unit: 'cm^-1'
+unit: 'cm⁻¹'
 tolerance:
   relative: 0.03
 hint: '$\delta(1/d)=\delta d/d^2$.'

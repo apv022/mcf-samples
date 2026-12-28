@@ -1,0 +1,88 @@
+---
+id: method-guide
+title: "Which method do I use?"
+description: "Decision guides for integrals, applications, differential equations and series."
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: guide
+title: "Four decision guides"
+:::
+
+These are first moves, not laws. If one fails after two minutes, go back and take the next.
+
+## Guide 1: an integral to evaluate
+
+Ask in this order.
+
+1. **Is it proper?** Look for infinite limits, zeros of denominators, logarithms of 0. If it is improper, write a limit first.
+2. **Can algebra simplify it?** Expand, split fractions, complete the square, use an identity.
+3. **Is the derivative of an inner function present,** up to a constant? Then substitute.
+4. **What type is the product?**
+
+| You see | First move |
+|---|---|
+| polynomial × $e^{ax}$, $\sin$, $\cos$ | parts, $u$ = polynomial |
+| $\ln x$, $\arctan x$, $\arcsin x$ (alone or times a power) | parts, $u$ = that function |
+| $e^{ax}\sin bx$ | parts twice, solve for the integral |
+| $\sin^mx\cos^nx$ | odd power: save one factor. Both even: half angles |
+| $\tan^mx\sec^nx$ | save $\sec^2x$ or $\sec x\tan x$ |
+| quotient of polynomials | divide if improper, then partial fractions |
+| $\sqrt{a^2-x^2}$, $\sqrt{a^2+x^2}$, $\sqrt{x^2-a^2}$ | $x=a\sin\theta$, $a\tan\theta$, $a\sec\theta$ |
+| $\sqrt x$ or $e^x$ inside something ugly | give it a name, $u=\sqrt x$ or $u=e^x$ |
+| nothing works, limits given | power series, or Simpson's rule with an error bound |
+
+5. **Differentiate your answer** or compare with a rough size.
+
+## Guide 2: a word problem or a shape
+
+1. Sketch it and choose a variable. Say where it is zero and which way it grows.
+2. Cut a slice on which everything is *nearly constant*.
+3. Write what **one slice** contributes, with units.
+4. Find the limits, integrate, check units and size.
+
+| You want | One slice contributes |
+|---|---|
+| area | (top − bottom) $dx$ |
+| volume of revolution, slice ⟂ axis | $\pi(R^2-r^2)\,dx$ |
+| volume of revolution, slice ∥ axis | $2\pi\,rh\,dx$ |
+| volume with known sections | $A(x)\,dx$ |
+| work, one body and a changing force | $F(x)\,dx$ |
+| work, many layers lifted differently | (weight of the layer) × (its lift) |
+| hydrostatic force | $\rho g\,h\cdot w(h)\,dh$ |
+| length | $ds$ |
+| mass, moment | $\rho\,dx$, $\ x\rho\,dx$ |
+
+**Discs or shells?** Decide first which way of slicing needs only *one* formula for the region, $dx$ or $dy$. The axis then tells you which of the two it is.
+
+## Guide 3: a differential equation
+
+1. **Translate:** rate of change = what comes in − what goes out.
+2. **Equilibria:** set the rate to zero. This is the long-run candidate, and it costs nothing.
+3. **Recognize:** $y'=ky$, $y'=-k(y-L)$, logistic? Then write the solution down.
+4. Otherwise **separate**, integrate, use the initial condition *immediately*, and only then solve for $y$.
+5. Not separable (like $y'=x-y$)? In this course: direction field or Euler's method.
+6. Check that the solution starts at the right value and goes to the right limit.
+
+## Guide 4: a series
+
+**What is asked?** The *sum*: geometric, telescoping, or a known power series. *Convergence only:*
+
+1. $\lim a_n\ne0$? **Diverges.** Stop.
+2. Geometric or p-series, perhaps after simplifying? Done.
+3. Factorials or $c^n$? **Ratio test.**
+4. Everything to the $n$-th power? **Root test.**
+5. Powers and roots of $n$? **Limit comparison** with $\frac1{n^p}$, dominant terms.
+6. Bounded factors like $\sin n$? **Direct comparison** of absolute values.
+7. $\ln n$ next to $\frac1n$? **Integral test,** or compare with $\frac1n$.
+8. Alternating, and not absolutely convergent? **Alternating series test:** conditional.
+
+**How good is a partial sum?** Alternating: first omitted term. Positive and decreasing: $\int_n^\infty f$. Below a geometric series: its tail. Taylor polynomial: Taylor's inequality.
+
+**A power series:** ratio test on the whole term gives $R$, then two separate tests at the endpoints. The ratio test never decides an endpoint.
+
+**A function to expand:** can it come from $\frac1{1-x}$, $e^x$, $\sin x$, $\cos x$, $\ln(1+x)$, $\arctan x$ or $(1+x)^k$ by substitution, multiplication, differentiation or integration? Only if not, compute derivatives.
+
+:::mcf-end

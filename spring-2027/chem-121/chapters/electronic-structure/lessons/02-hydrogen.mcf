@@ -1,7 +1,7 @@
 ---
 id: hydrogen-atom
 title: "\"The hydrogen spectrum and the Bohr model\""
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: levels
     statement: "Use the energy levels of hydrogen to calculate wavelengths of emission and absorption."
@@ -93,6 +93,26 @@ $n = 0.0278^{-1/2} = 6.00$. The state is $n = 6$.
 **Ionization from $n = 6$:** $13.606/36 = 0.378$ eV.
 
 **Check.** $n$ must be a whole number. If you get 5.7, something is wrong: a calculator slip or the wrong starting level.
+
+## Worked example 3: hydrogen and He⁺
+
+*A hydrogen lamp has its strongest ultraviolet line at 121.5 nm ($2\rightarrow1$). Does $\text{He}^+$ have a line at the same place?*
+
+For $\text{He}^+$ all energies are multiplied by $Z^2 = 4$:
+
+$$
+\frac1\lambda = 4R_\infty\left(\frac1{n_\text{low}^2}-\frac1{n_\text{high}^2}\right) = R_\infty\left(\frac1{(n_\text{low}/2)^2}-\frac1{(n_\text{high}/2)^2}\right)
+$$
+
+The second form shows the pattern: every $\text{He}^+$ transition between *even* levels coincides with a hydrogen transition between levels half as large. $2\rightarrow1$ in hydrogen corresponds to $4\rightarrow2$ in $\text{He}^+$:
+
+$$
+\frac1\lambda = 4(1.0974\times10^7)\left(\frac14-\frac1{16}\right) = 8.2305\times10^6\ \text{m}^{-1}
+$$
+
+This gives $\lambda = 121.5$ nm. $\text{He}^+$ has additional lines from odd levels, which hydrogen cannot have. Such a series, seen in starlight in 1896, was at first taken for a strange form of hydrogen. Bohr's formula with $Z = 2$ explained it.
+
+**Check.** The energy is $13.606\times4\times(1/4-1/16) = 10.20$ eV, the same as $13.606\times(1-1/4) = 10.20$ eV.
 
 ## Common mistakes
 

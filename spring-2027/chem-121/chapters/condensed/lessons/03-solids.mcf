@@ -1,7 +1,7 @@
 ---
 id: solids-unit-cells
 title: "Solids and unit cells"
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: solid-types
     statement: "Classify solids by their particles and predict properties."
@@ -107,6 +107,28 @@ $$
 Two atoms: **bcc**. The metal is chromium, $r = \sqrt3(288.4)/4 = 124.9$ pm.
 
 **Check.** The result has to be a whole number. That makes this a severe test of the data.
+
+## Worked example 3: how full is a crystal?
+
+*What fraction of the volume is filled by touching balls in the fcc and in the bcc structure?*
+
+**fcc.** Four balls of volume $\tfrac43\pi r^3$ in a cube with $a = 4r/\sqrt2 = 2\sqrt2\,r$:
+
+$$
+\frac{4\times\tfrac43\pi r^3}{(2\sqrt2\,r)^3} = \frac{16\pi/3}{16\sqrt2} = \frac{\pi}{3\sqrt2} = 0.740
+$$
+
+**bcc.** Two balls in a cube with $a = 4r/\sqrt3$:
+
+$$
+\frac{2\times\tfrac43\pi r^3}{(4r/\sqrt3)^3} = \frac{\sqrt3\,\pi}{8} = 0.680
+$$
+
+The radius cancels, so the result holds for every metal with that structure. Simple cubic gives $\pi/6 = 0.524$, and hardly any metal chooses it (polonium does).
+
+**What it is good for.** If a metal changed from bcc to fcc without changing the size of its atoms, its density would rise by the factor $0.740/0.680 = 1.09$. In reality the atoms adjust a little. Iron at 912 °C becomes only about 1% denser. That change still matters: steel parts warp when they pass through it.
+
+**How large is a hole?** In fcc an octahedral hole lies in the middle of each edge. There $a = 2r_\text{ball}+2r_\text{hole}$, so $r_\text{hole} = (\sqrt2-1)r_\text{ball} = 0.414\,r_\text{ball}$. In NaCl, $102/181 = 0.56$: the sodium ion is larger than the hole and pushes the chloride ions slightly apart.
 
 ## Common mistakes
 

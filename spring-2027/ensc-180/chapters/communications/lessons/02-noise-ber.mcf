@@ -76,11 +76,11 @@ theory = 0.5*erfc(sqrt(10.^(dB/10)));
 fprintf('%2d dB: %.2e  theory %.2e\n', [dB; ber; theory])
 ```
 ```text
- 0 dB: 7.86e-02  theory 7.86e-02
+ 0 dB: 7.85e-02  theory 7.86e-02
  2 dB: 3.75e-02  theory 3.75e-02
  4 dB: 1.25e-02  theory 1.25e-02
- 6 dB: 2.40e-03  theory 2.39e-03
- 8 dB: 1.94e-04  theory 1.91e-04
+ 6 dB: 2.33e-03  theory 2.39e-03
+ 8 dB: 1.95e-04  theory 1.91e-04
 ```
 
 (Your simulated values will differ in the last digits.) Plot BER curves with `semilogy`, because the values cover many powers of ten.
@@ -126,7 +126,7 @@ r = 0.2*repmat(2*b-1, Ns, 1) + 0.5*randn(Ns, N);
 fprintf('BER %.2e\n', mean((sum(r,1) > 0) ~= b))
 ```
 ```text
-BER 9.75e-04
+BER 9.15e-04
 ```
 
 *Check.* The single samples are hopeless: $Q(0.4)=0.34$, so every third one has the wrong sign. The sum of 60 is reliable to 1 in 1000. The price: a data rate 60 times lower than the sampling rate.

@@ -1,0 +1,218 @@
+---
+id: assignment-study
+title: 'Assignment 3: Evaluate a reported study'
+description: 'A press release claims that standing desks halve back trouble. Work out what the numbers show, find the rivals, and design a better study.'
+estimated_duration: PT150M
+learning_outcomes:
+  - id: evaluate-report
+    statement: 'Evaluate a reported finding by its comparison, its numbers and its rival explanations, and design a study that would do better.'
+rubrics:
+  - id: study-rubric
+    title: "Evaluating a study (24 points)"
+    criteria:
+      - id: finding
+        description: "What was found"
+        levels:
+          - {id: full, description: "States the groups, the outcome that was actually measured, and both the absolute and the relative difference, correctly computed.", points: 5}
+          - {id: partial, description: "Mostly right, with one figure or the outcome misdescribed.", points: 3}
+          - {id: none, description: "Repeats the headline as the finding, or the figures are wrong.", points: 0}
+      - id: rivals
+        description: "Rival explanations"
+        levels:
+          - {id: full, description: "Explains how self-selection could produce this result, in terms of these employees, and covers chance, including the number of outcomes examined.", points: 6}
+          - {id: good, description: "One of these is explained well and the other is only mentioned.", points: 4}
+          - {id: weak, description: "Rivals are named without saying how they'd produce the result.", points: 2}
+          - {id: none, description: "No relevant rival.", points: 0}
+      - id: pvalue
+        description: "Treatment of the p-value"
+        levels:
+          - {id: full, description: "Says correctly what it means and what it doesn't rule out.", points: 3}
+          - {id: partial, description: "Avoids the common misreading but doesn't explain it.", points: 1}
+          - {id: none, description: "Treats it as the probability that the claim is false, or ignores it.", points: 0}
+      - id: design
+        description: "The better study"
+        levels:
+          - {id: full, description: "Random assignment, a suitable control, one main outcome chosen in advance and a comment on blinding and size, each tied to a fault of the original.", points: 6}
+          - {id: good, description: "A sound design with one main element missing or not explained.", points: 4}
+          - {id: weak, description: "Mainly 'use more people'.", points: 2}
+          - {id: none, description: "No design, or one that repeats the central fault.", points: 0}
+      - id: verdict
+        description: "Verdict and advice"
+        levels:
+          - {id: full, description: "A calibrated verdict that says what may be believed now, and practical advice that fits it.", points: 4}
+          - {id: partial, description: "A reasonable verdict without reasons, or advice that doesn't follow from it.", points: 2}
+          - {id: none, description: "Claims that the desks work, or that they don't, as if it had been shown.", points: 0}
+completion:
+  all:
+    - activity: assignment-study-text
+      requirement: viewed
+    - activity: assignment-study-task
+      requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: assignment-study-text
+title: 'The press release'
+:::
+
+# The press release
+
+The company, the study and the figures are invented for this assignment.
+
+> **Standing desks cut back trouble in half**
+>
+> A new study proves that standing desks protect your back. Stanwell Office Supplies offered standing desks to all 240 employees at its head office. Ninety took up the offer, and 150 kept their ordinary desks. Over the next six months, just 9 of the 90 standing-desk users took sick leave for back pain. In the ordinary-desk group the number was 30 out of 150. The difference is statistically significant (p = 0.04), so there's only a 4% chance that the result is wrong.
+>
+> "We also looked at neck pain, headaches, mood, energy and seven other measures," said a spokesperson. "Those didn't change much, but the result on backs speaks for itself. Every employer should make the switch." Stanwell's standing desks start at \$600.
+
+## Before you write
+
+Work through the questions from the chapters on statistics and causes:
+
+1. **What was measured?** Is it the same thing as the headline claims?
+2. **What are the numbers?** Compute the risk in each group, the absolute difference, the relative difference, and the number needed to treat *if* the difference were caused by the desks.
+3. **How did people get into the groups?** What might be different about those who said yes? Could such a difference push the result in the *other* direction?
+4. **What does $p=0.04$ mean?** What does the sentence that begins "so there's only a 4% chance" get wrong?
+5. **How many outcomes were looked at?**
+6. **Who is telling us, and why?** What bearing does this have, and what bearing doesn't it have?
+7. **What study would settle it?**
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: assignment-study-warmup
+title: 'Check your numbers'
+evaluation: automatic
+:::
+
+```mcf-question
+id: w1
+type: numeric
+prompt: |-
+  In the Stanwell study, 9 of 90 standing-desk users and 30 of 150 others took sick leave for back pain. What is the **absolute** difference in risk, in percentage points?
+answer: 10
+unit: 'percentage points'
+tolerance:
+  absolute: 0.05
+hint: 'Find each group''s rate first.'
+explanation: |-
+  $9/90=10\%$ and $30/150=20\%$. The absolute difference is 10 percentage points. The relative difference is $10/20=50\%$, which is where "in half" comes from. The headline's arithmetic is correct. Its interpretation is another matter.
+```
+
+```mcf-question
+id: w2
+type: numeric
+prompt: |-
+  Suppose for the moment that the desks caused the whole difference (20% down to 10%). How many people would need a standing desk for six months to prevent **one** person from taking sick leave for back pain?
+answer: 10
+unit: 'people'
+tolerance:
+  absolute: 0.05
+hint: 'One divided by the absolute difference, written as a decimal.'
+explanation: |-
+  $1/0.10=10$. At \$600 a desk that is about \$6000 for each person spared sick leave in six months. (Desks last longer than that, so the long-run cost would be lower.) The figure means nothing if the desks weren't the cause.
+```
+
+```mcf-question
+id: w3
+type: numeric
+prompt: |-
+  The company looked at 12 outcomes in all. Suppose that standing desks had **no effect on any of them**, and treat the 12 as independent. What is the probability that at least one would reach $p<0.05$ by chance? Round to two decimal places.
+answer: 0.46
+tolerance:
+  absolute: 0.006
+hint: 'Use one minus the probability that none of them does.'
+explanation: |-
+  $1-0.95^{12} = 1-0.540 = 0.46$. So even with useless desks there would be nearly an even chance of having *some* significant result to put in a headline. Outcomes such as mood and energy aren't really independent of each other, so this is a rough figure, but the warning stands.
+```
+
+```mcf-question
+id: w4
+type: multiple_choice
+prompt: 'Which is the correct reading of $p=0.04$ here?'
+options:
+  - id: a
+    text: 'If the desks made no difference and only chance separated the groups, a difference at least this large would turn up about 4% of the time.'
+    feedback: 'Right.'
+  - id: b
+    text: '4% of the employees had back pain.'
+    feedback: 'The rates were 10% and 20%.'
+  - id: c
+    text: |-
+      There's a 96% chance that standing desks prevent back pain or make it less serious, at least for people who work in an office like this one and use the desks for six months.
+    feedback: 'The same mistake the other way round, with cause added.'
+  - id: d
+    text: 'There''s a 4% chance that the result is wrong.'
+    feedback: |-
+      This is the release's mistake. The p-value is worked out *on the assumption* that nothing is going on, so it can't be the probability of that assumption.
+answer: a
+hint: 'What is being assumed when a p-value is calculated?'
+explanation: |-
+  The p-value takes "only chance" as given and asks how surprising the data would be. It says nothing about whether the groups differed *before* the desks arrived. That's a separate rival, and here the more serious one.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: assignment-study-task
+title: 'Write your evaluation'
+evaluation: manual
+submission:
+  modes: [text, file]
+rubric: study-rubric
+:::
+
+Your employer has forwarded the press release with the note: "Should we buy these for everybody?" In **500 to 700 words**, answer in a memo that:
+
+1. says in neutral words what was found, with the absolute and the relative difference;
+2. explains the most serious rival explanations, in terms of *these* employees;
+3. says what the p-value does and doesn't tell us;
+4. describes a study that your own workplace, with a few hundred employees, could carry out to find out;
+5. ends with a verdict and a practical recommendation.
+
+You may assume that your reader is intelligent and has never taken a statistics course. If you use a technical term, explain it.
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: assignment-study-model
+title: 'Model answer with comments'
+:::
+
+# Model answer with comments
+
+> **To:** Office manager. **Subject:** Standing desks
+>
+> **Short answer:** not for everybody yet. The study gives us a reason to be curious. It doesn't show that the desks prevented any back pain. **[1]**
+>
+> **What was found.** Stanwell offered standing desks to 240 of its own employees. Of the 90 who accepted, 9 (10%) took sick leave for back pain in the next six months. Of the 150 who didn't, 30 (20%) did. That is a difference of 10 percentage points, or half in relative terms. Note that sick leave was counted, and not pain itself: someone may have a sore back and come to work. **[2]**
+>
+> **Why the difference may not be due to the desks.** The employees chose their own group. Those who accept a standing desk may be people who already exercise and look after themselves, and such people may have less back trouble anyway. If so, we'd have seen the same gap with no desks at all. It could also work the other way: people with sore backs may have been the keenest to try one, and then the desks helped more than the figures suggest. We can't tell which, and that's just the problem. When people sort themselves into groups, the groups may differ from the start. **[3]**
+>
+> Chance is a second possibility. The release gives $p=0.04$ and says that there's only a 4% chance that the result is wrong. That isn't what the figure means. It means that *if* the desks made no difference, we'd still see a gap this big about 4 times in 100 just from the luck of who fell ill. And Stanwell looked at twelve things: backs, necks, headaches, mood and so on. With twelve tries, the chance that at least one comes up "significant" by luck alone is roughly 45%. They have told us about the one that did. **[4]**
+>
+> Stanwell also sells the desks. This doesn't show that the figures are wrong. It does mean that we should want someone else to repeat the study before we rely on it. **[5]**
+>
+> **How we could find out.** Ask who would like a standing desk. Suppose that 300 of our staff would. Draw lots: 150 get one now, and the other 150 are promised one in six months if the trial goes well. As everybody in both groups wants a desk, and luck decides who gets it first, the groups should be alike on average in fitness, age, and everything else. Before we start, we write down *one* main outcome, for example days with back pain, recorded in a short weekly form. We can't hide from people which desk they have, so some may report less pain because they expect to. To limit this, we should also count sick days, and have the records analysed by someone who doesn't know which group is which. If the effect is small, 150 in each group may be too few to detect it, and we should say so in advance. **[6]**
+>
+> **Recommendation.** Don't spend \$600 a person on the strength of this release. If staff would like the desks for other reasons, buy some for those who ask, and use the lottery so that we learn something. If we find a clear difference, that would be good evidence, and we could extend the offer. **[7]**
+
+## Comments
+
+1. A memo gives its answer first.
+2. Groups, outcome, both differences, and the gap between the outcome measured and the headline ("back trouble").
+3. Self-selection is explained as a story about these people, **in both directions**. Many papers assume that a bias must favour the claim.
+4. The p-value is put into plain words, and the twelve outcomes are used. $1-0.95^{12}\approx0.46$, given as "roughly 45%" because the outcomes aren't independent.
+5. The source's interest lowers the weight of its word. It isn't treated as a refutation.
+6. Every element repairs a fault of the original: lots instead of choice; a waiting list so that both groups are keen; one outcome fixed in advance instead of twelve; the limits of blinding admitted. The remark on size is honest. To have a good chance (about 80%) of detecting a drop from 20% to 10%, one would need about 200 in each group.
+7. The recommendation follows from the verdict, and allows for other reasons to buy a desk.
+
+## If your verdict was different
+
+"The study shows nothing at all" goes too far. A difference of this kind is somewhat more likely if the desks help than if they don't, so it should raise your confidence a little. "The desks don't work" goes further still and has no support. Check that your last paragraph says *not shown*, and not *shown not*.
+
+:::mcf-end

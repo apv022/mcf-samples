@@ -113,7 +113,7 @@ options:
     text: 'The maker has since moved to a cheaper supplier for its batteries.'
     feedback: 'Right: it bears directly on how long a phone lasts.'
   - id: c
-    text: 'The new phone costs more than the old ones did.'
+    text: 'The new phone costs more than the old ones did, at least before the discount that you were given.'
     feedback: 'If anything, this may point the other way.'
   - id: d
     text: 'The new phone was bought on a different day of the week.'
@@ -171,7 +171,7 @@ options:
     text: 'A ladder is made of metal, and wifi is not.'
     feedback: 'True, with no bearing on right or wrong.'
   - id: c
-    text: 'Nobody has ever gone to jail for borrowing a ladder.'
+    text: 'Nobody has ever gone to jail for borrowing a ladder, while people have been taken to court for using a neighbour''s wifi.'
     feedback: 'The argument is about wrongness, not punishment.'
   - id: d
     text: 'While the ladder is gone the neighbour can''t use it, but light use of the wifi may leave the neighbour with all they had.'
@@ -275,7 +275,7 @@ options:
     text: 'Leases are on paper and apps are on screens.'
     feedback: 'It doesn''t matter for whether you should read them.'
   - id: d
-    text: 'Everybody clicks without reading.'
+    text: 'Everybody clicks without reading, and what everybody does can''t be unreasonable for any one person to do.'
     feedback: 'That''s an appeal to popularity.'
 answer: a
 hint: 'Why should one read a lease?'
@@ -300,7 +300,7 @@ prompt: |-
   "The nation's budget is just like a household's. A household can't spend more than it earns for years. So neither can a nation." What does a good criticism need?
 options:
   - id: a
-    text: 'A list of politicians who reject the comparison'
+    text: 'A list of politicians who reject the comparison and who have promised in their election campaigns never to use it again'
     feedback: 'Who rejects it doesn''t show why it fails.'
   - id: b
     text: 'Proof that the nation''s budget is in good order'

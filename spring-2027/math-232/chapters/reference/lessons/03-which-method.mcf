@@ -1,0 +1,136 @@
+---
+id: ref-methods
+title: "Which method do I use?"
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: methods
+title: "From question to method"
+:::
+
+Read the question for what it **asks for**, not for what the numbers look like. Most questions in the course reduce to one of five jobs: row reduce something, take a determinant, find eigenvectors, project, or quote a theorem.
+
+## By what the question says
+
+| The question says | Do this |
+|---|---|
+| "Solve", "find all solutions" | Row reduce $[A\mid\mathbf b]$ to RREF; free variables become parameters |
+| "For which $k$ is there no / one / infinitely many solutions?" | Row reduce with $k$ in place, and **split into cases** before you divide by anything with $k$. For a square $A$, start with $\det A=0$ |
+| "Is $\mathbf b$ in the span / column space?" | Is $[A\mid\mathbf b]$ consistent? |
+| "Is $\mathbf b$ in the null space?" | Just multiply: is $A\mathbf b=\mathbf0$? |
+| "Independent?" | Vectors as columns: a pivot in every column? Two vectors: multiples of each other? More vectors than entries: dependent at once |
+| "Is this set a subspace?" | Contains $\mathbf0$? Closed? Quick proof: write it as a span or a null space |
+| "Basis of the column space" | Pivot columns of the **original** $A$ |
+| "Basis of the row space" | Nonzero rows of an echelon form |
+| "Basis of the null space" | One vector for each free variable in the RREF |
+| "Dimension", "rank", "nullity" | Count pivots, then use the rank theorem |
+| "Coordinates in the basis $\mathcal B$" | Solve $P_{\mathcal B}\mathbf c=\mathbf x$. If the basis is orthogonal: $c_i=\frac{\mathbf x\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i}$ |
+| "Matrix of this transformation" | Images of $\mathbf e_1,\dots,\mathbf e_n$ as columns. If it is simple only in another basis: $A=P[T]_{\mathcal B}P^{-1}$ |
+| "One-to-one", "onto" | Pivot in every column; pivot in every row |
+| "Eigenvalues" | Triangular: read the diagonal. $2\times2$: trace and determinant. $3\times3$: expand along the row or column with the most zeros and try to keep a factor |
+| "Eigenvectors" | $\operatorname{Nul}(A-\lambda I)$. No zero row in the reduction means that $\lambda$ is wrong |
+| "Diagonalizable?" | $n$ different eigenvalues or symmetric: yes. Otherwise find the eigenspace dimension of each **repeated** eigenvalue |
+| "$A^{100}$", "in the long run", "after $k$ years" | Write $\mathbf x_0$ in eigenvectors. The largest $\lvert\lambda\rvert$ wins |
+| "Steady state" of percentages that move around | $(P-I)\mathbf q=\mathbf0$, then scale to sum 1 |
+| "$\mathbf x'=A\mathbf x$" | Eigenvalues and eigenvectors, then $\mathbf x(0)$ for the constants |
+| "Closest", "distance to a subspace", "best fit" | Projection. With data: normal equations |
+| "Orthogonal (orthonormal) basis" | Gram-Schmidt. For eigenvectors of a symmetric matrix, only inside repeated eigenspaces |
+| "Largest value on the unit circle", "principal axes", "remove the cross term" | Eigenvalues of the symmetric matrix |
+| "Area", "volume", "scale factor" | $\lvert\det\rvert$; for a triangle in space, half the cross product |
+
+## Finding a determinant
+
+1. Two equal or proportional rows, or a zero row? It is 0.
+2. Triangular, or triangular after swaps? Multiply the diagonal and mind the sign.
+3. $2\times2$ or $3\times3$ with small numbers? Use the formula.
+4. A row or column with at most two nonzero entries? Expand along it.
+5. Otherwise row reduce and keep track of swaps and scalings. For $n\ge4$ this is nearly always the fastest.
+
+## Fitting a model to data
+
+1. Write the model as a sum of (unknown number) × (known function of the data). If you can't, transform it, for example by taking logarithms of $y=ke^{at}$.
+2. One column of $A$ per unknown, one row per data point.
+3. Are the columns independent? If not, the model has a useless parameter.
+4. Solve $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$ by hand, or use $QR$ (`lstsq`, backslash) on a computer.
+5. Check that $A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf0$. Then look at the residuals for a pattern.
+
+## Which factorization?
+
+| You want | Use | Needs |
+|---|---|---|
+| Many solves with the same $A$ | $A=LU$ | Square; perhaps row swaps |
+| Least squares, an orthonormal basis | $A=QR$ | Independent columns |
+| Powers and long-run behaviour | $A=PDP^{-1}$ | $n$ independent eigenvectors |
+| Quadratic forms, principal axes | $A=QDQ^{\mathsf T}$ | Symmetric |
+| Rank, compression, conditioning | $A=U\Sigma V^{\mathsf T}$ | Nothing |
+
+## Quick checks before you hand in
+
+- **System:** substitute into every original equation.
+- **Inverse:** multiply one row of $A$ by the columns of your answer.
+- **Eigenvalues:** sum = trace, product = determinant. **Eigenvector:** compute $A\mathbf v$.
+- **Null space vector:** compute $A\mathbf v$; it must be $\mathbf0$.
+- **Projection:** the error is orthogonal to the subspace.
+- **Dimensions:** rank + nullity = number of columns. Is each basis vector the right length for the space it should live in?
+- **Orthogonal matrix:** the columns have length 1.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: choose
+title: "Choose the method, don't compute"
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each question to the first thing to do.'
+premises:
+  - {id: q1, text: 'Is $(1,2,3)$ in the null space of $A$?'}
+  - {id: q2, text: 'Is $(1,2,3)$ in the column space of $A$?'}
+  - {id: q3, text: 'How far is $(1,2,3)$ from the column space of $A$?'}
+  - {id: q4, text: 'Is $(1,2,3)$ an eigenvector of $A$?'}
+responses:
+  - {id: mult, text: 'Compute $A\mathbf v$ and compare it with $\mathbf0$'}
+  - {id: multv, text: 'Compute $A\mathbf v$ and compare it with multiples of $\mathbf v$'}
+  - {id: cons, text: 'Row reduce $[A\mid\mathbf v]$'}
+  - {id: proj, text: 'Solve $A^{\mathsf T}A\mathbf x=A^{\mathsf T}\mathbf v$'}
+answer: {q1: mult, q2: cons, q3: proj, q4: multv}
+scoring: partial
+hint: 'Two of them need only one multiplication.'
+explanation: 'To test a given vector for the null space or as an eigenvector you only multiply. Membership in a column space is a consistency question. A distance to a column space is a least squares problem.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A $3\times3$ matrix has eigenvalues $4,4,1$. What decides whether it is diagonalizable?'
+options:
+  - {id: a, text: 'Whether its determinant is nonzero', feedback: 'It is 16. That settles invertibility, which is a different question.'}
+  - {id: b, text: 'Whether $\operatorname{rank}(A-4I)=1$', feedback: 'Right.'}
+  - {id: c, text: 'Whether $\operatorname{rank}(A-I)=2$', feedback: 'This is always so: an eigenvalue of multiplicity 1 has a one-dimensional eigenspace.'}
+  - {id: d, text: 'Nothing: a repeated eigenvalue means it isn''t', feedback: '$\operatorname{diag}(4,4,1)$ is a counterexample.'}
+answer: b
+hint: 'You need two independent eigenvectors for 4.'
+explanation: 'The eigenspace for 4 has dimension $3-\operatorname{rank}(A-4I)$. It must be 2, so the rank must be 1. The eigenspace for 1 always has dimension 1.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'You must find the $(1,1)$ entry of $A^{50}$ for a real $2\times2$ matrix with eigenvalues $\pm i$. What is the quickest way?'
+options:
+  - {id: a, text: 'Find complex eigenvectors and compute $PD^{50}P^{-1}$.', feedback: 'It works, but it is far longer than necessary.'}
+  - {id: b, text: 'Multiply $A$ by itself 50 times.', feedback: 'It works in principle. The powers repeat, which is worth noticing.'}
+  - {id: c, text: 'It can''t be done, because $A$ isn''t diagonalizable.', feedback: 'It isn''t diagonalizable over the reals. It is over the complex numbers, and its powers exist in any case.'}
+  - {id: d, text: 'Use $A^2=-I$, so $A^{50}=(-I)^{25}=-I$.', feedback: 'Right.'}
+answer: d
+hint: 'What is the characteristic polynomial?'
+explanation: 'The characteristic polynomial is $\lambda^2+1$. With $A=PDP^{-1}$ and $D=\operatorname{diag}(i,-i)$, $D^2=-I$, so $A^2=-I$. The entry is $-1$.'
+```
+
+:::mcf-end

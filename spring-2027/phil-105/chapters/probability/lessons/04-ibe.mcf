@@ -137,7 +137,7 @@ options:
     text: 'The hypothesis or at least one of the assumptions used in the prediction is false.'
     feedback: 'Right.'
   - id: b
-    text: 'The thermometer is broken.'
+    text: 'The thermometer is broken, since a hypothesis can never be refuted by one reading.'
     feedback: 'That is one possibility among several.'
   - id: c
     text: 'Nothing at all.'
@@ -247,7 +247,7 @@ options:
     text: 'The speaker ought to have made a prediction first.'
     feedback: 'That isn''t the main fault.'
   - id: b
-    text: 'Lights in the sky always have an ordinary explanation.'
+    text: 'Lights in the sky always have an ordinary explanation, even if nobody ever finds it.'
     feedback: 'A bold claim, and it isn''t needed.'
   - id: c
     text: 'The argument affirms the consequent.'
@@ -310,7 +310,7 @@ options:
     text: 'A did it, because A is the best explanation.'
     feedback: 'The best of a poor lot may still be improbable.'
   - id: d
-    text: 'None of the three did it.'
+    text: 'None of the three did it, since none of the explanations is certain to be true.'
     feedback: 'Poor fit so far doesn''t show that.'
 answer: a
 hint: '"Best available" and "probably true" aren''t the same.'

@@ -1,0 +1,7 @@
+id: projects
+title: "Projects"
+description: "Three longer pieces of applied work, each with data, checkpoints and a rubric: a least squares model, a ranking by eigenvector, and picture compression by SVD."
+lessons:
+  - lessons/01-drag-model.mcf
+  - lessons/02-page-rank.mcf
+  - lessons/03-picture-compression.mcf

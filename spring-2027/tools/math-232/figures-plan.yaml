@@ -1,0 +1,129 @@
+# Interactive figures to add to MATH 232. "after" is the exact heading in the lesson's notes activity.
+course: spring-2027-math-232
+figures:
+  - id: span-explorer
+    lesson: vectors-in-rn
+    after: "Linear combinations"
+    kind: draggable geometry (2D)
+    learner_changes: "Drag the tips of u and v; move sliders c1 and c2, or drag a target b."
+    formulas: ["w = c1 u + c2 v", "c = [u v]^(-1) b when det[u v] != 0"]
+    parameters: {u: "integers or halves in [-4, 4]^2, start (2, 0.5)", v: "same, start (0.5, 1.5)", c1: "[-3, 3] step 0.25", c2: "[-3, 3] step 0.25"}
+    notice: "Every target is reached by exactly one pair of coefficients until u and v line up. Then the skew grid collapses to a line."
+    question: "Drag v until you can no longer reach (5, 4). What is det[u v] then? (0, unless (5, 4) happens to be on the line.)"
+  - id: projection-shadow
+    lesson: dot-product
+    after: "Projection onto a vector"
+    kind: draggable geometry (2D)
+    learner_changes: "Drag u and a; toggle the display of the angle and of the perpendicular part."
+    formulas: ["proj = (u.a)/(a.a) a", "comp = |u| cos(theta)"]
+    parameters: {u: "[-5, 5]^2", a: "[-5, 5]^2, not 0"}
+    notice: "Making a longer changes nothing. Past 90 degrees the projection points against a."
+    question: "With u = (3, 1), find an a for which the projection is (2, 2). Is it the only one? (Any nonzero multiple of (1, 1).)"
+  - id: three-planes
+    lesson: solution-sets
+    after: "Three views of the same problem"
+    kind: 3D view, rotatable
+    learner_changes: "Slider for one coefficient k and one constant h in the third of three plane equations."
+    formulas: ["x + y + z = 2", "y + 2z = 1", "x + 2y + (k)z = h"]
+    parameters: {k: "[0, 6] step 0.5, start 5", h: "[0, 6] step 0.5, start 3"}
+    notice: "k != 3: one common point. k = 3: a common line if h = 3, otherwise a triangular tube with no common point."
+    question: "Set k = 3. For which h do the planes share a line? (h = 3, since the third equation is then the sum of the first two.)"
+  - id: row-reduction-stepper
+    lesson: row-reduction
+    after: "The algorithm"
+    kind: step-through table
+    learner_changes: "Chooses the next row operation from a list; undo; own 3 by 4 matrix with entries -9 to 9 (exact fractions)."
+    formulas: ["R_i <-> R_j", "R_i -> c R_i, c != 0", "R_i -> R_i + c R_j"]
+    parameters: {rows: "2 to 4", cols: "3 to 5"}
+    notice: "The pivot positions come out the same whatever legal route you take, and the RREF is identical."
+    question: "Reduce the same matrix once with a swap first and once without. Which matrices agree at the end? (Only the RREF is guaranteed to.)"
+  - id: determinant-parallelogram
+    lesson: determinant-uses
+    after: "Area and volume"
+    kind: draggable geometry (2D)
+    learner_changes: "Drags the two columns of A; a unit square and a small letter F are carried along."
+    formulas: ["signed area = ad - bc"]
+    parameters: {entries: "[-4, 4] step 0.5"}
+    notice: "Sliding one column parallel to the other keeps the area. The sign flips, and the F turns to its mirror image, when the columns pass through a common line."
+    question: "Starting from columns (3, 1) and (1, 3), move only the second column so that the area doubles but the sign changes. Give one possible position. (3y - x = -16 on the grid, for example (4, -4).)"
+  - id: transformation-playground
+    lesson: standard-matrix
+    after: "A gallery in the plane"
+    kind: adjustable plot
+    learner_changes: "Presets (rotation with angle, reflection in a line, shear, scaling, projection) or free entries; button to apply a second matrix and to swap the order."
+    formulas: ["x -> A x", "ST versus TS"]
+    parameters: {theta: "[-180, 180] deg step 5", entries: "[-3, 3] step 0.1"}
+    notice: "The columns are where the two basis arrows land. Changing the order of two maps usually changes the picture."
+    question: "Find a reflection and a rotation, by neither 0 nor 180 degrees, that commute. (There are none.)"
+  - id: change-of-basis-grid
+    lesson: coordinates
+    after: "To and from standard coordinates"
+    kind: draggable geometry (2D)
+    learner_changes: "Drags b1, b2 and the point x; reads [x]_B live."
+    formulas: ["[x]_B = P^(-1) x"]
+    parameters: {b1: "start (2, 1)", b2: "start (-1, 1)", x: "[-5, 5]^2"}
+    notice: "The point stays; only its address changes. Doubling b1 halves the first coordinate."
+    question: "Double b1. What happens to the first coordinate of x? (It halves.)"
+  - id: eigen-hunt
+    lesson: eigenvalues-eigenvectors
+    after: "Definition"
+    kind: adjustable plot
+    learner_changes: "Turns a unit vector x by dragging; sees Ax beside it; changes the matrix by presets."
+    formulas: ["A x versus lambda x"]
+    parameters: {angle: "[0, 360] deg step 1", presets: "[[2,1],[1,2]], [[1,1],[0,1]], [[0,-1],[1,0]], [[3,0],[0,-1]]"}
+    notice: "For a symmetric matrix the lines where x and Ax agree are perpendicular. The shear has one line, the rotation none."
+    question: "How many eigenvector lines does each preset have? (2, 1, 0, 2.)"
+  - id: markov-mixer
+    lesson: discrete-dynamics
+    after: "Markov chains"
+    kind: simulation with bar chart and step button
+    learner_changes: "Probabilities p (Bike to Bus) and q (Bus to Bike), the start, and the number of steps; optional crowd of 200 dots that move at random."
+    formulas: ["x_(k+1) = P x_k", "steady state (q, p)/(p + q)", "error factor 1 - p - q"]
+    parameters: {p: "[0, 1] step 0.05, start 0.2", q: "[0, 1] step 0.05, start 0.3", steps: "0 to 40"}
+    notice: "The start doesn't matter in the long run, except at p = q = 0 (nothing moves) and p = q = 1 (it alternates for ever)."
+    question: "Choose p and q so that the chain is in its steady state after exactly one step from any start. (p + q = 1.)"
+  - id: phase-plane
+    lesson: linear-ode-systems
+    after: "Pictures in the plane"
+    kind: adjustable plot
+    learner_changes: "Trace and determinant sliders (or the four entries); clicks to start trajectories."
+    formulas: ["x' = A x", "lambda = (T +- sqrt(T^2 - 4D))/2", "A = [[0, 1], [-D, T]]"]
+    parameters: {T: "[-3, 3] step 0.1", D: "[-3, 5] step 0.1"}
+    notice: "The type changes only on the lines D = 0, T = 0 (with D > 0) and the parabola T^2 = 4D."
+    question: "Set T = -1. For which D do trajectories spiral? (D > 0.25.)"
+  - id: gram-schmidt-steps
+    lesson: gram-schmidt-qr
+    after: "The Gram-Schmidt process"
+    kind: 3D view, step-through
+    learner_changes: "Rotates the view; steps through: draw a1, project a2, subtract, project a3 onto the plane, subtract, normalize. Sliders for a2 and a3."
+    formulas: ["v_k = a_k - sum (a_k.v_i)/(v_i.v_i) v_i"]
+    parameters: {entries: "[-3, 3] step 0.5"}
+    notice: "The span doesn't change at any stage. When a3 enters the plane of a1 and a2, v3 shrinks to zero."
+    question: "Move a3 until v3 = 0. What does that say about the three vectors? (They are dependent.)"
+  - id: least-squares-drag
+    lesson: least-squares
+    after: "Fitting a line"
+    kind: adjustable plot
+    learner_changes: "Drags data points; moves a trial line by intercept and slope sliders; toggles the fitted line; squares drawn on the residuals."
+    formulas: ["SSE = sum (y_i - b - m t_i)^2", "normal equations"]
+    parameters: {points: "3 to 8 in [0, 10] x [0, 10]", b: "[-5, 10] step 0.1", m: "[-3, 3] step 0.05"}
+    notice: "One far point pulls the line strongly, most of all at the end of the t-range. The residuals of the fitted line always add to 0."
+    question: "Which single point moves the slope most when raised by 3: the middle one or an end one? (An end one.)"
+  - id: quadratic-form-axes
+    lesson: quadratic-forms
+    after: "Removing the cross terms"
+    kind: adjustable plot with 3D surface option
+    learner_changes: "Coefficients a, b, c of a x1^2 + 2b x1 x2 + c x2^2, and the level."
+    formulas: ["lambda = (a + c)/2 +- sqrt(((a - c)/2)^2 + b^2)", "definite when a > 0 and ac - b^2 > 0"]
+    parameters: {a: "[-5, 8] step 0.5, start 5", b: "[-5, 5] step 0.5, start 2", c: "[-5, 8] step 0.5, start 5", level: "[1, 30], start 21"}
+    notice: "The axes stay perpendicular. As ac - b^2 falls to 0 the ellipse stretches into two parallel lines, then turns into a hyperbola."
+    question: "With a = c = 5, at which b does the ellipse stop being one? (|b| = 5.)"
+  - id: svd-compressor
+    lesson: project-picture
+    after: "The test picture"
+    kind: simulation (pixel grid)
+    learner_changes: "Rank k by slider; picks a picture (scene, disc, stripes, noise) or paints a 16 by 16 grid."
+    formulas: ["A_k = sum sigma_i u_i v_i^T", "relative error sqrt(tail/total)", "k(m + n + 1) numbers"]
+    parameters: {k: "1 to 60"}
+    notice: "Stripes are exact at k = 1; noise never gets good; round and slanted edges appear last."
+    question: "Paint a picture of rank 2 that isn't made of stripes. How do you know its rank? (For example one bright rectangle on a grey ground; the singular value bar shows two nonzero values.)"

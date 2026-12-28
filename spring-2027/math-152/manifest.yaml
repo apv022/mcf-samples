@@ -12,7 +12,7 @@ keywords: [integration, applications of integration, improper integrals, numeric
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT130H
+estimated_duration: PT80H
 prerequisites:
   - statement: "First-term differential calculus: limits, derivatives and the differentiation rules, linear approximation, and curve sketching."
   - statement: "Algebra and trigonometry: factoring, rational expressions, exponent and logarithm laws, exact values and identities for sine, cosine and tangent."
@@ -42,6 +42,10 @@ chapters:
   - source: chapters/further-applications
   - source: chapters/parametric-polar
   - source: chapters/differential-equations
+  - source: chapters/sequences-series
+  - source: chapters/power-series
+  - source: chapters/cumulative
+  - source: chapters/reference
 assets:
   - id: riemann-sums
     source: assets/images/riemann-sums.svg
@@ -174,5 +178,47 @@ assets:
     media_type: image/svg+xml
     title: "Logistic growth"
     description: "Two solutions of the logistic equation: one from a small start with its inflection at M/2 and one from above M."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: seq-monotone
+    source: assets/images/seq-monotone.svg
+    media_type: image/svg+xml
+    title: "An increasing bounded sequence"
+    description: "Dots of an increasing sequence approach a dashed line at height L from below."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: geometric-square
+    source: assets/images/geometric-square.svg
+    media_type: image/svg+xml
+    title: "One half plus one quarter plus one eighth"
+    description: "A unit square divided into rectangles of area 1/2, 1/4, 1/8, 1/16, 1/32 and so on."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: integral-test
+    source: assets/images/integral-test.svg
+    media_type: image/svg+xml
+    title: "Rectangles under and over a decreasing curve"
+    description: "Two panels of a decreasing curve with unit-width rectangles: under the curve with heights a2, a3, a4 and over the curve with heights a1, a2, a3."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: alternating-band
+    source: assets/images/alternating-band.svg
+    media_type: image/svg+xml
+    title: "Partial sums of an alternating series"
+    description: "Partial sums of 1 - 1/2 + 1/3 - ... jump above and below the limit with shrinking jumps."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: convergence-interval
+    source: assets/images/convergence-interval.svg
+    media_type: image/svg+xml
+    title: "Interval of convergence"
+    description: "A number line centred at c. Between c minus R and c plus R the series converges absolutely, outside it diverges, and the two endpoints carry question marks."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: taylor-sine
+    source: assets/images/taylor-sine.svg
+    media_type: image/svg+xml
+    title: "Taylor polynomials of the sine"
+    description: "The sine curve with its Taylor polynomials of degree 1, 3, 5 and 7 at 0. Each follows the sine further out before it leaves."
     creator: "Theoria course team"
     license: CC-BY-4.0

@@ -29,7 +29,7 @@ Real data arrive in files made by other people's instruments. The first ten minu
 
 ## The example file
 
-The course includes `assets/data/tank_log.csv`. A tank drains while a sensor logs time, level and temperature. If you can't download it, copy this text into a file named `tank_log.csv`:
+The course includes [tank_log.csv](asset:tank-log). A tank drains while a sensor logs time, level and temperature. If you can't download it, copy this text into a file named `tank_log.csv`:
 
 ```text
 time_s,level_cm,temp_C

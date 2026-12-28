@@ -1,0 +1,13 @@
+id: writing
+title: 'Writing an analysis'
+description: 'How to turn an analysis into clear prose, with four full assignments, rubrics and annotated model answers.'
+lessons:
+  - lessons/01-reading.mcf
+  - lessons/02-analysis.mcf
+  - lessons/03-own-argument.mcf
+  - lessons/04-objections.mcf
+  - lessons/05-assignment-analysis.mcf
+  - lessons/06-assignment-two-sides.mcf
+  - lessons/07-assignment-study.mcf
+  - lessons/08-assignment-own.mcf
+  - lessons/09-writing-review.mcf

@@ -1,0 +1,153 @@
+---
+id: logic-sheet
+title: 'Logic sheet: forms, tables and diagrams'
+description: 'Connectives, truth tables, valid and invalid forms, translations, the four categorical forms and the Venn method on one page.'
+estimated_duration: PT30M
+---
+
+:::mcf-activity
+type: notes
+id: logic-sheet-notes
+title: 'Forms, tables, diagrams'
+:::
+
+# Logic sheet
+
+## Connectives
+
+| $P$ | $Q$ | $\neg P$ | $P\land Q$ | $P\lor Q$ | $P\to Q$ | $P\leftrightarrow Q$ |
+|---|---|---|---|---|---|---|
+| T | T | F | T | T | T | T |
+| T | F | F | F | T | F | F |
+| F | T | T | F | T | T | F |
+| F | F | T | F | F | T | T |
+
+Other notations: $\sim P$ or $-P$ for not; $P\cdot Q$ or $P\,\&\,Q$ for and; $P\supset Q$ for if-then; $P\equiv Q$ for if and only if. With $n$ letters there are $2^n$ rows.
+
+## From English
+
+| English | Symbols |
+|---|---|
+| P, but / although / yet Q | $P\land Q$ |
+| Neither P nor Q | $\neg P\land\neg Q$ |
+| Not both P and Q | $\neg(P\land Q)$ |
+| If P, Q; Q if P; Q whenever P; P is sufficient for Q | $P\to Q$ |
+| P only if Q; P requires Q; Q is necessary for P | $P\to Q$ |
+| P unless Q | $\neg Q\to P$ |
+| P if and only if Q | $P\leftrightarrow Q$ |
+
+## Equivalences worth knowing by heart
+
+- De Morgan: $\neg(P\land Q)$ is equivalent to $\neg P\lor\neg Q$, and $\neg(P\lor Q)$ to $\neg P\land\neg Q$.
+- Contraposition: $P\to Q$ is equivalent to $\neg Q\to\neg P$.
+- Conditional as "or": $P\to Q$ is equivalent to $\neg P\lor Q$.
+- Denying a conditional: $\neg(P\to Q)$ is equivalent to $P\land\neg Q$.
+
+## Argument forms
+
+| Name | Form | Valid? |
+|---|---|---|
+| Modus ponens | $P\to Q,\ P\ \therefore\ Q$ | Yes |
+| Modus tollens | $P\to Q,\ \neg Q\ \therefore\ \neg P$ | Yes |
+| Hypothetical syllogism | $P\to Q,\ Q\to R\ \therefore\ P\to R$ | Yes |
+| Disjunctive syllogism | $P\lor Q,\ \neg P\ \therefore\ Q$ | Yes |
+| Constructive dilemma | $P\lor Q,\ P\to R,\ Q\to S\ \therefore\ R\lor S$ | Yes |
+| *Reductio* | Assume the opposite of what you want to show, derive a contradiction, conclude | Yes |
+| Affirming the consequent | $P\to Q,\ Q\ \therefore\ P$ | **No** |
+| Denying the antecedent | $P\to Q,\ \neg P\ \therefore\ \neg Q$ | **No** |
+| Affirming a disjunct | $P\lor Q,\ P\ \therefore\ \neg Q$ | **No** ("or" is inclusive) |
+
+An argument in an invalid form may still be good for another reason. A successful prediction ("if H then E; E") can support H strongly when E would otherwise be surprising.
+
+## Testing with a table
+
+1. One column for each letter, each premise and the conclusion.
+2. Look for a **bad row**: every premise T, the conclusion F.
+3. A bad row means invalid, and it describes a counterexample. No bad row means valid.
+
+*Short method*: assume that the conclusion is F and all the premises are T, and fill in what this forces. If it can be done, the argument is invalid. If you're driven to a contradiction every way you go, it's valid.
+
+## Categorical claims
+
+| Form | Says | On the diagram | Contradicted by | Converts? |
+|---|---|---|---|---|
+| **A** | All S are P | Shade S outside P | O | No |
+| **E** | No S are P | Shade the overlap | I | Yes: no P are S |
+| **I** | Some S are P | X in the overlap | E | Yes: some P are S |
+| **O** | Some S are not P | X in S outside P | A | No |
+
+*Only P are S* means *All S are P*. *None but P are S* means the same. "Some" means at least one. On the modern reading, "all S are P" doesn't say that there are any S's.
+
+![Three overlapping circles S, P and M with numbered regions: 1 is S only, 2 is S and P, 3 is P only, 4 is S and M, 5 is all three, 6 is P and M, 7 is M only, 8 is outside all three](asset:venn-regions)
+
+## Testing a syllogism
+
+1. S = subject of the conclusion, P = predicate of the conclusion, M = the term that is only in the premises.
+2. Draw the **premises only**, with universal ones (shading) first.
+3. Put each X in the unshaded part. If the premises don't settle which side of a line it is on, put it **on the line**.
+4. Is the conclusion already there? Yes: valid. No: invalid.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: logic-sheet-practice
+title: 'Use the sheet'
+evaluation: automatic
+:::
+
+```mcf-question
+id: s1
+type: matching
+prompt: 'Name the form of each argument.'
+premises:
+  - id: p1
+    text: '"If it''s Tuesday, the market is open. The market isn''t open. So it isn''t Tuesday."'
+  - id: p2
+    text: '"If it''s Tuesday, the market is open. It isn''t Tuesday. So the market isn''t open."'
+  - id: p3
+    text: '"It''s in the car or in the hall. It isn''t in the car. So it''s in the hall."'
+  - id: p4
+    text: '"It''s in the car or in the hall. It''s in the car. So it isn''t in the hall."'
+responses:
+  - id: r1
+    text: 'Modus tollens'
+  - id: r2
+    text: 'Disjunctive syllogism'
+  - id: r3
+    text: 'Affirming a disjunct'
+  - id: r4
+    text: 'Denying the antecedent'
+answer:
+  p1: r1
+  p2: r4
+  p3: r2
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: 'Which part does the second premise affirm or deny?'
+explanation: |-
+  The first denies the consequent, and is valid. The second denies the antecedent, and is invalid, as the market may open on other days. The third rules out one side of an "or", and is valid. The fourth is invalid *as a form*. For a single object that can't be in two places, there is an obvious extra premise, "not both", and with it the argument is valid.
+```
+
+```mcf-question
+id: s2
+type: multiple_select
+prompt: 'Which claims are equivalent to $\neg P\to Q$? Choose all that apply.'
+options:
+  - id: a
+    text: '$P\lor Q$'
+  - id: b
+    text: '$Q\to\neg P$'
+  - id: c
+    text: '$\neg P\land Q$'
+  - id: d
+    text: '$\neg Q\to P$'
+answer: [a, d]
+scoring: partial
+hint: 'In which row is $\neg P\to Q$ false?'
+explanation: |-
+  It's false only when $P$ and $Q$ are both false, and so are $P\lor Q$ and $\neg Q\to P$ (its contrapositive). $Q\to\neg P$ is the converse, and is false when both are true. $\neg P\land Q$ is true in only one row.
+```
+
+:::mcf-end

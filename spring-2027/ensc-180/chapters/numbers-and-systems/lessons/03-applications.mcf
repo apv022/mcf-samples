@@ -109,7 +109,7 @@ fprintf('%3d deg: %6.1f %6.1f\n', [ang; F])
  35 deg:  251.0  411.1
  20 deg:  253.9  477.1
  10 deg:  266.0  524.0
-  5 deg:  275.8  549.5
+  5 deg:  275.8  549.6
 ```
 
 Several right-hand sides with the *same* matrix can be solved at once: `A\[b1 b2 b3]` returns one solution per column, and elimination is done only once.

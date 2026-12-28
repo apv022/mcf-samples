@@ -1,0 +1,345 @@
+---
+id: displacement-current-and-maxwell
+title: 'The displacement current and Maxwell''s equations'
+description: 'Why Ampère''s law needs another term, the magnetic field inside a charging capacitor, and the four laws collected.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: displacement-current
+    statement: 'Calculate the displacement current and the magnetic field it produces in a charging capacitor.'
+  - id: maxwell-meaning
+    statement: 'State what each of Maxwell''s equations says and recognise which one explains a given fact.'
+completion:
+  all:
+    - activity: displacement-current-and-maxwell-notes
+      requirement: viewed
+    - activity: displacement-current-and-maxwell-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: displacement-current-and-maxwell-notes
+title: 'The missing term'
+:::
+
+# The displacement current and Maxwell's equations
+
+Faraday showed that a changing magnetic field makes an electric field. Is the reverse true? Nobody had seen it in an experiment. James Clerk Maxwell found it in the 1860s by noticing that one of the known laws contradicted itself.
+
+## Where Ampère's law breaks
+
+Ampère's law says $\oint\vec B\cdot d\vec\ell=\mu_0I_\text{enc}$, where $I_\text{enc}$ is the current through *any* surface that has the path as its edge. For steady currents every such surface gives the same answer, because a steady current can't stop anywhere.
+
+Now charge a capacitor.
+
+![A wire leads to a capacitor plate and another leads away. Green arrows between the plates show a growing electric field. A dashed circle around the left wire is the path for Ampère's law.](asset:displacement-current)
+
+Take the dashed circle around the wire as the path.
+
+- Stretch a flat disk across it. The wire pierces the disk, so $I_\text{enc}=I$.
+- Now pull the surface out like a bag, so that it passes *between the plates*. It has the same edge, but no charge crosses it: $I_\text{enc}=0$.
+
+The left side of the law is one number. The right side is $\mu_0I$ or $0$, depending on a surface we made up. So the law must be incomplete.
+
+## The repair
+
+Something does pass through the bag: electric flux, and it's growing. With charge $q$ on plates of area $A$, the field is $E=q/(\varepsilon_0A)$, so the flux is $\Phi_E=EA=q/\varepsilon_0$, and
+
+$$
+\varepsilon_0\frac{d\Phi_E}{dt}=\frac{dq}{dt}=I .
+$$
+
+The quantity on the left has the units of a current and *exactly* the size of the current in the wire. Maxwell called it the **displacement current**, $I_d$:
+
+$$
+I_d=\varepsilon_0\frac{d\Phi_E}{dt},\qquad
+\oint\vec B\cdot d\vec\ell=\mu_0\left(I+\varepsilon_0\frac{d\Phi_E}{dt}\right).
+$$
+
+With this term, the disk and the bag agree. The name is historical. Nothing is displaced, and no charge moves between the plates. What matters is that **a changing electric field produces a magnetic field**, just as a current does.
+
+## Example 1: the field inside a charging capacitor
+
+*Circular plates of radius 4.00 cm are charged by a current of 2.50 A. Find the rate of change of the electric field between them, and the magnetic field 2.00 cm and 6.00 cm from the axis.*
+
+**Plan.** $I_d=I$ in total. Between the plates it's spread evenly over the plate area, so use a circular path like the one for the inside of a thick wire.
+
+**Solve.** $\dfrac{dE}{dt}=\dfrac{I}{\varepsilon_0A}=\dfrac{2.50}{(8.85\times10^{-12})\pi(0.0400)^2}=5.62\times10^{13}\ \mathrm{V/(m\,s)}$.
+
+For $r<R$ the path encloses the fraction $r^2/R^2$ of $I_d$:
+
+$$
+B(2\pi r)=\mu_0I\frac{r^2}{R^2}\quad\Rightarrow\quad B=\frac{\mu_0I\,r}{2\pi R^2}=\frac{(2\times10^{-7})(2.50)(0.0200)}{(0.0400)^2}=6.25\times10^{-6}\ \mathrm T .
+$$
+
+For $r>R$ all of it is enclosed: $B=\dfrac{\mu_0I}{2\pi r}=8.33\times10^{-6}$ T.
+
+**Check.** The second value is the same as beside the *wire* at that distance. That had to be so: from outside, you can't tell where the wire ends and the gap begins.
+
+## Example 2: why nobody had noticed
+
+*The same kind of capacitor, radius 5.00 cm with a gap of 2.00 mm, is connected to 170 V peak at 60.0 Hz. How large is the magnetic field at the plates' edge?*
+
+**Solve.** $C=\varepsilon_0A/d=34.8$ pF. The peak current is $\omega CV_0=(377)(3.48\times10^{-11})(170)=2.23\times10^{-6}$ A, and
+
+$$
+B=\frac{\mu_0I_d}{2\pi R}=\frac{(2\times10^{-7})(2.23\times10^{-6})}{0.0500}=8.9\times10^{-12}\ \mathrm T .
+$$
+
+**Check.** That is several million times weaker than Earth's field (about $5\times10^{-5}$ T). The effect grows with frequency. At 100 MHz it would be more than a million times larger, which is why it matters for radio and not for a wall socket.
+
+## The four laws together
+
+These are **Maxwell's equations** in vacuum. You've used every one of them already.
+
+| Law | Equation | What it says |
+|---|---|---|
+| Gauss, electric | $\oint\vec E\cdot d\vec A=\dfrac{q_\text{enc}}{\varepsilon_0}$ | Electric field lines start and end on charges. |
+| Gauss, magnetic | $\oint\vec B\cdot d\vec A=0$ | Magnetic field lines never start or end: there are no magnetic charges. |
+| Faraday | $\oint\vec E\cdot d\vec\ell=-\dfrac{d\Phi_B}{dt}$ | A changing magnetic flux makes an electric field that goes around it. |
+| Ampère-Maxwell | $\oint\vec B\cdot d\vec\ell=\mu_0I+\mu_0\varepsilon_0\dfrac{d\Phi_E}{dt}$ | A current, or a changing electric flux, makes a magnetic field that goes around it. |
+
+Add the force law $\vec F=q(\vec E+\vec v\times\vec B)$, and in principle you have the whole of classical electricity, magnetism and optics.
+
+Look at the last two in empty space, where $q=0$ and $I=0$. Each field's *change* is the source of the other. A disturbance in one makes the other, which makes the first again. The next lesson follows that thought to its end.
+
+## Common mistakes
+
+- **Counting both currents in the wire.** In the wire there's conduction current. In the gap there's displacement current. At any moment they're equal, and you use the one your surface cuts.
+- **Thinking a strong field is enough.** A steady $\vec E$, however strong, gives $I_d=0$. Only $dE/dt$ counts.
+- **Using the full current for $r<R$** between the plates. Only the part inside the path counts.
+- **Reading $I_d$ as moving charge.** The gap can be perfect vacuum.
+
+## Recap
+
+$I_d=\varepsilon_0\,d\Phi_E/dt$, equal to the wire's current; between circular plates $B=\mu_0Ir/(2\pi R^2)$ for $r<R$ and $\mu_0I/(2\pi r)$ outside; four Maxwell equations.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: displacement-current-and-maxwell-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'The electric flux between two capacitor plates grows at $4.00\times10^{11}\ \mathrm{V\,m/s}$. What is the displacement current, in A?'
+answer: 3.54
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$I_d=\varepsilon_0\,d\Phi_E/dt$.'
+explanation: '$I_d=(8.85\times10^{-12})(4.00\times10^{11})=3.54$ A.'
+```
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'A capacitor is being charged. At one instant the current in the wires is 0.50 A. The displacement current between the plates at that instant is'
+options:
+  - id: a
+    text: '0.50 A.'
+    feedback: 'Correct: $\varepsilon_0\,d\Phi_E/dt=dq/dt$.'
+  - id: b
+    text: 'impossible to tell without the plate area.'
+    feedback: 'The area cancels: $E\propto1/A$ and $\Phi_E=EA$.'
+  - id: c
+    text: '0, because no charge crosses the gap.'
+    feedback: 'That''s the conduction current. The displacement current comes from the growing field.'
+  - id: d
+    text: '1.0 A, since both plates are charging.'
+    feedback: 'The same $dq/dt$ removes charge from one plate and adds it to the other.'
+answer: a
+hint: 'Write $\Phi_E$ in terms of the charge on a plate.'
+explanation: '$\Phi_E=q/\varepsilon_0$, so $I_d=\varepsilon_0\,d\Phi_E/dt=dq/dt=0.50$ A.'
+```
+```mcf-question
+id: p3
+type: matching
+prompt: 'Match each observation to the law that explains it most directly.'
+premises:
+  - id: p1
+    text: 'Cutting a bar magnet in half gives two magnets, not an isolated north pole.'
+  - id: p2
+    text: 'A coil near a switched-on electromagnet gives a brief voltage.'
+  - id: p3
+    text: 'A steady current deflects a compass needle.'
+  - id: p4
+    text: 'There''s a magnetic field between the plates of a capacitor while it charges.'
+  - id: p5
+    text: 'The field of a point charge falls as $1/r^2$.'
+responses:
+  - id: r1
+    text: 'Gauss''s law for electricity'
+  - id: r2
+    text: 'Faraday''s law'
+  - id: r3
+    text: 'Gauss''s law for magnetism'
+  - id: r4
+    text: 'Ampère''s law, current term'
+  - id: r5
+    text: 'Ampère''s law, displacement-current term'
+answer:
+  p1: r3
+  p2: r2
+  p3: r4
+  p4: r5
+  p5: r1
+scoring: partial
+hint: 'Ask which field appears, and what its source is: charge, current, or a change.'
+explanation: 'No isolated poles: magnetic Gauss. An emf from a changing $B$: Faraday. $B$ from a current: Ampère. $B$ from a changing $E$: Maxwell''s term. A field spreading from a charge over $4\pi r^2$: electric Gauss.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Between two plates of area $10.0\ \mathrm{cm^2}$ the electric field grows at $2.00\times10^{12}\ \mathrm{V/(m\,s)}$. What is the displacement current, in A?'
+answer: 0.0177
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$\Phi_E=EA$. Convert the area.'
+explanation: '$I_d=\varepsilon_0A\,dE/dt=(8.85\times10^{-12})(1.00\times10^{-3})(2.00\times10^{12})=0.0177$ A.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Circular plates of radius 5.00 cm are charged by 1.20 A. What is the magnetic field between them, 2.00 cm from the axis, in T?'
+answer: 1.92e-6
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'The path encloses the fraction $r^2/R^2$.'
+explanation: '$B=\dfrac{\mu_0Ir}{2\pi R^2}=\dfrac{(2\times10^{-7})(1.20)(0.0200)}{(0.0500)^2}=1.92\times10^{-6}$ T.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'A capacitor has been connected to a 1000 V battery for a long time. The displacement current between its plates is'
+options:
+  - id: a
+    text: 'equal to the battery''s maximum current.'
+    feedback: 'The current stopped when the capacitor was full.'
+  - id: b
+    text: 'zero.'
+    feedback: 'Correct: the field is strong but steady.'
+  - id: c
+    text: 'equal to $\varepsilon_0EA$.'
+    feedback: 'That is the charge on a plate, not a current.'
+  - id: d
+    text: 'large, because the field is strong.'
+    feedback: 'Only the *change* of the field counts.'
+answer: b
+hint: 'What is $dE/dt$?'
+explanation: 'After a long time $E$ is constant, so $d\Phi_E/dt=0$ and $I_d=0$. The wire''s current is zero too.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'The voltage on a 200 pF capacitor rises at $3.00\times10^{8}$ V/s. What is the displacement current between its plates, in A?'
+answer: 0.0600
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$I_d=dq/dt$ and $q=CV$.'
+explanation: '$I_d=C\,dV/dt=(2.00\times10^{-10})(3.00\times10^{8})=0.0600$ A.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: displacement-current-and-maxwell-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'In a circular region of radius 10.0 cm, a uniform electric field grows at $3.00\times10^{12}\ \mathrm{V/(m\,s)}$. There are no currents. What is the magnetic field 5.00 cm from the centre, in T?'
+answer: 8.34e-7
+unit: 'T'
+tolerance:
+  relative: 0.015
+hint: '$B(2\pi r)=\mu_0\varepsilon_0\,\pi r^2\,dE/dt$.'
+explanation: '$B=\dfrac{\mu_0\varepsilon_0r}{2}\dfrac{dE}{dt}=\dfrac{(1.112\times10^{-17})(0.0500)}{2}(3.00\times10^{12})=8.34\times10^{-7}$ T.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which of the four equations would have to change if someone discovered a particle with an isolated magnetic north pole?'
+options:
+  - id: a
+    text: '$\oint\vec B\cdot d\vec A=0$'
+    feedback: 'Correct: the right side would become proportional to the magnetic charge inside. (Faraday''s law would then gain a term for moving magnetic charge as well.)'
+  - id: b
+    text: 'None: monopoles are already included.'
+    feedback: 'The zero on the right side says that there are none.'
+  - id: c
+    text: '$\oint\vec B\cdot d\vec\ell=\mu_0I$ + displacement term'
+    feedback: 'This one is about the circulation of $\vec B$ around currents.'
+  - id: d
+    text: '$\oint\vec E\cdot d\vec A=q_\text{enc}/\varepsilon_0$'
+    feedback: 'This one is about electric charge.'
+answer: a
+hint: 'Which equation counts the sources of the magnetic field?'
+explanation: 'The magnetic Gauss law states that the net magnetic flux out of any closed surface is zero. A monopole inside would give a non-zero flux.'
+```
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A 50.0 pF capacitor has a voltage of $10.0\cos(\omega t)$ V across it at 1.00 MHz. What is the peak displacement current, in mA?'
+answer: 3.14
+unit: 'mA'
+tolerance:
+  relative: 0.02
+hint: '$I_d=C\,dV/dt$, with peak value $\omega CV_0$.'
+explanation: '$\omega CV_0=(6.283\times10^{6})(5.00\times10^{-11})(10.0)=3.14\times10^{-3}$ A $=3.14$ mA.'
+```
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'Between charging circular plates of radius $R$, the magnetic field is $B_0$ at the edge, $r=R$. What is it at $r=R/2$?'
+options:
+  - id: a
+    text: '$B_0/2$'
+    feedback: 'Correct: inside, $B$ is proportional to $r$.'
+  - id: b
+    text: '$B_0$'
+    feedback: 'The field would be uniform only if the enclosed current grew in proportion to $r$.'
+  - id: c
+    text: '$B_0/4$'
+    feedback: 'A quarter of the displacement current is enclosed, but the path is also half as long.'
+  - id: d
+    text: '$2B_0$'
+    feedback: 'This uses $1/r$, which holds only outside.'
+answer: a
+hint: 'Compare the enclosed current *and* the length of the path.'
+explanation: 'Enclosed: $I_d/4$. Path: half as long. So $B=\dfrac{\mu_0(I_d/4)}{2\pi(R/2)}=\dfrac12\cdot\dfrac{\mu_0I_d}{2\pi R}=\tfrac12B_0$.'
+```
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'Why did Maxwell conclude that Ampère''s original law was incomplete?'
+options:
+  - id: a
+    text: 'It didn''t say which way the magnetic field points.'
+    feedback: 'The right-hand rule settles that.'
+  - id: b
+    text: 'For a charging capacitor, two surfaces with the same edge give different enclosed currents.'
+    feedback: 'Correct: a law can''t depend on an arbitrary choice of surface.'
+  - id: c
+    text: 'Measurements near a charging capacitor disagreed with it.'
+    feedback: 'The effect was far too small to be measured then.'
+  - id: d
+    text: 'It gave the wrong field near a steady current.'
+    feedback: 'For steady currents it''s correct.'
+answer: b
+hint: 'Think of the disk and the bag.'
+explanation: 'The flat disk is pierced by the wire''s current and the bag through the gap isn''t. The left side of the law is the same for both, so the right side has to be repaired.'
+```
+
+:::mcf-end

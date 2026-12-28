@@ -1,0 +1,170 @@
+---
+id: method-guide
+title: 'Formula and method sheet: which method do I use?'
+description: 'Decision tables for the numerical methods, their formulas, orders and checks, and the key formulas of the application chapters.'
+estimated_duration: PT35M
+learning_outcomes:
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+completion:
+  all:
+  - activity: method-guide-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: method-guide-notes
+title: Choosing a method
+:::
+
+# Formula and method sheet
+
+## Which method do I use?
+
+| You have | You want | Use | Check |
+|---|---|---|---|
+| As many equations as unknowns, linear | the unknowns | `A\b` | residual, `cond(A)`, an unused law |
+| More equations than unknowns | best compromise | `A\b` (least squares) | residual plot, new data |
+| Exact table values | values in between | `interp1`: linear, `pchip` (no overshoot), `spline` (smooth) | leave one point out and predict it |
+| Noisy data, known model | parameters | `polyfit`, design matrix, or a transformation to a line | residual plot, RMSE against instrument error |
+| A function | a zero | `fzero` with a bracket; Newton if the derivative is easy | insert the root; look at the sign on both sides |
+| A function | an integral | `integral`; Simpson by hand | halve the step; known integral |
+| Samples | an integral | `trapz` with the true x values | use every second sample and compare |
+| A function | a derivative | central difference, $h\approx10^{-5}$ | second step size |
+| Noisy samples | a derivative | smooth or fit first, then differentiate | integrate back and compare |
+| $\dot y=f(t,y)$ | y over time | `ode45`; Euler for understanding | tighter tolerance, energy, steady state |
+| Higher-order equation | y over time | write it as a system, then `ode45` | insert a state whose motion you know |
+| Uncertain inputs | uncertainty of the result | add independent errors in squares, or Monte Carlo | the two should agree for small errors |
+| Repeating motion hidden in noise | the frequency | `fft`, amplitude spectrum | a test signal with a known frequency |
+| Noise on a slow signal | a clean curve | moving average (random noise), median (spikes) | delay, sharpness of edges |
+
+## Accuracy
+
+| Method | Formula | Error for step $h$ | Halving $h$ divides the error by |
+|---|---|---|---|
+| Forward difference | $\frac{f(x+h)-f(x)}h$ | $\propto h$ | 2 |
+| Central difference | $\frac{f(x+h)-f(x-h)}{2h}$ | $\propto h^2$ | 4 |
+| Second difference | $\frac{f(x+h)-2f(x)+f(x-h)}{h^2}$ | $\propto h^2$ | 4 |
+| Linear interpolation | $y_0+\frac{x-x_0}{x_1-x_0}(y_1-y_0)$ | $\le\frac{h^2}8\max\lvert f''\rvert$ | 4 |
+| Trapezoidal rule | $\frac h2(y_0+2y_1+\dots+2y_{n-1}+y_n)$ | $\propto h^2$ | 4 |
+| Simpson's rule (n even) | $\frac h3(y_0+4y_1+2y_2+\dots+4y_{n-1}+y_n)$ | $\propto h^4$ | 16 |
+| Euler | $y_{k+1}=y_k+h\,f(t_k,y_k)$ | $\propto h$ | 2 |
+| Heun | mean of the slopes at both ends | $\propto h^2$ | 4 |
+| Classical Runge-Kutta | four slopes, weights 1, 2, 2, 1 | $\propto h^4$ | 16 |
+| Monte Carlo with N trials | mean of the trials | $\propto\frac1{\sqrt N}$ | (four times N: 2) |
+
+Error estimate without the exact answer: for order $p$, $e(h/2)\approx\dfrac{A(h/2)-A(h)}{2^p-1}$ is the *correction* to add to $A(h/2)$ (Richardson). Observed order: $p=\log_2\dfrac{e(h)}{e(h/2)}$.
+
+Bisection halves the bracket: $n\ge\log_2\frac{b-a}{\text{tol}}$. Newton: $x_{new}=x-\frac{f(x)}{f'(x)}$, and near a simple root the number of correct digits roughly doubles per step. Euler for $\dot y=-\lambda y$ is stable for $h<\frac2\lambda$ and free of oscillation for $h\le\frac1\lambda$.
+
+## Errors and systems
+
+- Relative error $\frac{\lvert\hat x-x\rvert}{\lvert x\rvert}$; doubles carry about 16 digits; spacing near $x$: `eps(x)`.
+- Subtracting nearly equal numbers loses digits. Rewrite the formula.
+- $\frac{\lVert\Delta\mathbf x\rVert}{\lVert\mathbf x\rVert}\le\operatorname{cond}(A)\frac{\lVert\Delta\mathbf b\rVert}{\lVert\mathbf b\rVert}$. Condition number $10^k$: up to $k$ digits lost.
+- Least squares: $m=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}$, $b=\bar y-m\bar x$, $R^2=1-\frac{\sum r^2}{\sum(y-\bar y)^2}$, RMSE $=\sqrt{\frac1n\sum r^2}$.
+- Straight lines: $y=Ce^{kx}$ on `semilogy`, $y=Cx^p$ on `loglog` (slope $p$).
+
+## Statistics
+
+- Standard error of a mean $\frac s{\sqrt n}$; of a proportion $\sqrt{\frac{p(1-p)}N}$; 95% interval about ±1.96 standard errors.
+- Independent errors: sums add absolute deviations in squares, products and quotients add *relative* deviations in squares.
+
+## Signals and images
+
+- Sample faster than $2f_{max}$. Alias: $\lvert f-kF_s\rvert$ with the nearest multiple $k$.
+- $\Delta f=\frac{F_s}N=\frac1T$; index $k$ in MATLAB belongs to $(k-1)\Delta f$; amplitude $\frac{2\lvert X\rvert}N$.
+- Level: $20\log_{10}\frac{A_1}{A_2}$ for amplitudes, $10\log_{10}\frac{P_1}{P_2}$ for powers. RMS of a sinusoid: $\frac A{\sqrt2}$.
+- Moving average of $M$ samples: noise divided by $\sqrt M$, delay $\frac{M-1}2$ samples, zeros at multiples of $\frac{F_s}M$.
+- Edge strength $\sqrt{G_x^2+G_y^2}$; PSNR $=10\log_{10}\frac{255^2}{MSE}$.
+
+## Robotics
+
+- $R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$, $R^{-1}=R^T$; room from robot: $\mathbf p=R\,\mathbf p_R+\mathbf t$; back: $\mathbf p_R=R^T(\mathbf p-\mathbf t)$.
+- Two-link arm: $x=L_1\cos\theta_1+L_2\cos(\theta_1+\theta_2)$, $y$ with sines; $\cos\theta_2=\frac{r^2-L_1^2-L_2^2}{2L_1L_2}$; reach $\lvert L_1-L_2\rvert\le r\le L_1+L_2$; $\det J=L_1L_2\sin\theta_2$.
+- Two wheels: $v=\frac{v_R+v_L}2$, $\omega=\frac{v_R-v_L}b$, radius $\frac v\omega$; wrap angles with `mod(e+pi,2*pi)-pi`.
+
+## Communications
+
+- $R_b=R_s\log_2M$. BPSK: $s=2b-1$, $\sigma=\frac1{\sqrt{2E_b/N_0}}$, $P_e=Q\!\left(\sqrt{2E_b/N_0}\right)$, $Q(x)=\frac12\operatorname{erfc}\frac x{\sqrt2}$.
+- Detect $d_{min}-1$, correct $\left\lfloor\frac{d_{min}-1}2\right\rfloor$ errors. Repetition by 3: $3p^2-2p^3$. Hamming (7,4): the syndrome is the position of the error.
+- Count about 100 errors for a BER with 10% uncertainty.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: method-guide-practice
+title: Which method?
+evaluation: automatic
+:::
+
+```mcf-question
+id: mg-match
+type: matching
+prompt: Match each task with the method you would try first.
+premises:
+- id: p1
+  text: The speed at which a pump curve and a pipe curve cross
+- id: p2
+  text: The energy from power readings at uneven times
+- id: p3
+  text: The time constant from noisy cooling data
+- id: p4
+  text: The rotation rate of a shaft from a noisy vibration signal
+- id: p5
+  text: The angle of a pendulum with friction over time
+responses:
+- id: r1
+  text: '`trapz` with the actual times'
+- id: r2
+  text: Cubic spline through all points
+- id: r3
+  text: '`ode45` with two states'
+- id: r4
+  text: Least-squares fit after a logarithm
+- id: r5
+  text: 'Amplitude spectrum with `fft`'
+- id: r6
+  text: Root finding on the difference
+answer:
+  p1: r6
+  p2: r1
+  p3: r4
+  p4: r5
+  p5: r3
+scoring: partial
+hint: 'Ask what is given: a function, samples, a model with unknown numbers, or a rate of change.'
+explanation: 'A crossing is a zero of the difference. Uneven samples need their true times. A known model with noise is fitted. A hidden repetition shows in the spectrum. A second-order equation becomes two first-order ones. The spline is for exact tables, and none of the five is one.'
+```
+
+```mcf-question
+id: mg-richardson
+type: multiple_choice
+prompt: 'Simpson''s rule gives 0.84200 for $h$ and 0.84185 for $h/2$. About how large is the error of the second value?'
+options:
+- id: a
+  text: '$1\times10^{-5}$'
+  feedback: 'Correct: the change divided by $2^4-1=15$.'
+- id: b
+  text: '$5\times10^{-5}$'
+  feedback: 'This divides by 3, as for a method of order 2.'
+- id: c
+  text: '$1\times10^{-16}$'
+  feedback: Rounding is far smaller than the error of the method here.
+- id: d
+  text: '$1.5\times10^{-4}$'
+  feedback: 'This is the change itself, about the error of the *first* value.'
+answer: a
+hint: Order 4.
+explanation: '$\frac{0.00015}{15}=1\times10^{-5}$.'
+```
+
+:::mcf-end

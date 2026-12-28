@@ -142,3 +142,74 @@ num(U1,'p1',F(1000,400)+F(200,400)-5); num(U1,'p2',F(500,1100)); num(U1,'c1',F(6
 assert F(7,10)*20+F(3,10)*60==32 and F(9,10)*30+F(1,10)*40==31 and F(6,10)*2000-F(4,10)*500==1000 and F(56,100)*2000-F(44,100)*500==900 and F(8,100)*400==32 and F(1,1000)*50000==50 and F(1,2)*2100000==1050000
 W='judgement-review'
 num(W,'r2',75-F(36,60)*100); num(W,'r3',F(45000,2)-F(42000,2)); num(W,'r4',F(13,29)); num(W,'r13',F(130,2)); assert round(1-.99**30,2)==.26
+# ===== writing =====
+num('own-argument','p3',(F(45,100)-F(38,100))*900); mc('own-argument','c4',f'{26-8} percentage points','over three times') if 3<F(26,8)<4 else bad.append('oa c4')
+assert (F(26,100)-F(8,100))*1200==216 and round(8*1.18,1)==9.4
+def ratio(s): return F(26,14)*(1-F(s))/F(s)
+num('assignment-two-sides','w1',ratio('0.2')); num('assignment-two-sides','w2',ratio('0.65')); assert F(26,40)==F(65,100)
+A3='assignment-study'; num(A3,'w1',(F(30,150)-F(9,90))*100); num(A3,'w2',1/(F(30,150)-F(9,90))); num(A3,'w3',1-F(95,100)**12)
+from math import erfc
+_p=F(39,240); _z=float(F(30,150)-F(9,90))/sqrt(float(_p*(1-_p))*(1/90+1/150)); assert round(erfc(_z/sqrt(2)),2)==.04 # the p-value the release prints
+assert 190<(1.96+.8416)**2*(.1*.9+.2*.8)/.1**2<205 # "about 200 in each group"
+num('writing-review','r8',(F(15,100)-F(9,100))*2500)
+# ===== cumulative =====
+def arrows(maps,dead):
+    """arrows [(tail,head)] that still work once the dead claims are gone and a sub-conclusion needs a live arrow"""
+    heads={h for _,h in maps}; live=lambda c:c not in dead and (c not in heads or any(ok(a) for a in maps if a[1]==c)); ok=lambda a:all(live(c) for c in a[0])
+    return sum(ok(a) for a in maps)
+M1='midterm-a'
+num(M1,'q5',arrows([((1,2),4),((3,),4),((4,),7),((5,6),7)],{2,5})); num(M1,'q8',sum(table('(P\\lor Q)\\to R'))); opts(M1,'q9',lambda s:valid(*seq(s)))
+mc(M1,'q7','Nothing') if not valid(['O\\to L','L'],'O') and not valid(['O\\to L','L'],'\\neg O') else bad.append('ma q7')
+vv(M1,'q10','A PM, O SM / O SP','can only go outside'); vv(M1,'q11','A PM, A SM / A SP','Invalid')
+M2='midterm-b'
+mc(M2,'q6','If you get the badge') if equiv('\\neg C\\to\\neg B','B\\to C') and not equiv('\\neg C\\to\\neg B','C\\to B') and not equiv('\\neg C\\to\\neg B','\\neg B\\to\\neg C') else bad.append('mb q6')
+mc(M2,'q7','form is valid','contaminated') if valid(['G\\to N','\\neg N'],'\\neg G') else bad.append('mb q7')
+mc(M2,'q8','or it isn') if equiv('\\neg(L\\land R)','\\neg L\\lor\\neg R') and not equiv('\\neg(L\\land R)','\\neg L\\land\\neg R') else bad.append('mb q8')
+num(M2,'q9',len(badrows(['P\\to Q','Q\\lor R'],'P\\lor R'))); assert badrows(['P\\to Q','Q\\lor R'],'P\\lor R')==[dict(P=False,Q=True,R=False)]
+opts(M2,'q10',lambda s:equiv(tex(s),'P\\to\\neg Q')); vv(M2,'q11','E PM, I SM / O SP','Valid')
+mc(M2,'q12','Some of the volunteers have been') if syl('I SM, A MP / I SP') and not any(syl('I SM, A MP / '+c) for c in('A SP','O SP')) else bad.append('mb q12')
+assert not syl('A SM, A PM / A SP') # q4: soloists and readers
+A_='final-a'
+num(A_,'q4',sum(not x for x in table('P\\leftrightarrow(Q\\land R)'))); opts(A_,'q5',lambda s:valid(*seq(s))); vv(A_,'q6','A PM, I SM / I SP','Invalid','line')
+num(A_,'q9',m(625)); num(A_,'q11',1/(F(5,100)-F(3,100))); num(A_,'q15',ppv('0.04','0.75','0.08')); num(A_,'q16',upd('0.1',6)); num(A_,'q18',F(400+300,900+300)); assert F(5-3,5)==F(40,100) and F(69-60,60)==F(15,100)
+h,j,b=joint(A_,'q13'); assert j==['Old lids']; mc(A_,'q13','Old lids')
+B_='final-b'
+mc(B_,'q4','Valid','modus tollens') if valid(['G\\to S','\\neg S'],'\\neg G') else bad.append('fb q4')
+num(B_,'q5',sum(valid(['P\\to Q','\\neg Q\\lor R'],c) for c in('P\\to R','\\neg R\\to\\neg P','R\\to P','Q\\to R')))
+num(B_,'q6',len(shaded('A SM, E MP')-{8})); assert syl('A SM, E MP / E SP'); mc(B_,'q7',f'{12+61}%')
+num(B_,'q10',F(30*72+20*62,50)); mc(B_,'q12','about 5 points',f'{53-5}% to {53+5}%') if round(m(400),6)==5 else bad.append('fb q12')
+h,j,b=joint(B_,'q14'); assert j==['Proved in the fridge overnight'] and sum(b[0][i]!=b[1][i] for i in(1,2,3))==1
+num(B_,'q16',1-F(3,10)**3); num(B_,'q17',F(48,48+32)); num(B_,'q18',upd('0.2',4,3)); assert F(60,120)==F(1,2) and round(48/108,2)==.44
+mc(B_,'q19',r'\$10 000 more') if 30000-20000==10000 else bad.append('fb q19')
+X_='mixed-bank'
+num(X_,'b2',50*F(12,10)*F(8,10)); mc(X_,'b5','Some of the juniors don') if syl('E PM, I SM / O SP') and not syl('E PM, I SM / E SP') and not syl('E PM, I SM / I SP') else bad.append('mx b5')
+num(X_,'b7',40-(22+15-7)); num(X_,'b10',F(800+4*50,500)-4); num(X_,'b15',sum(table('(P\\to Q)\\land(Q\\to\\neg P)'))); assert equiv('(P\\to Q)\\land(Q\\to\\neg P)','\\neg P') or all(parse('(P\\to Q)\\land(Q\\to\\neg P)')(v)==(not v['P']) for v in rows('P\\to Q'))
+num(X_,'b18',90-F(60,80)*100); num(X_,'b22',F(7,10)*F(6,9)); assert not syl('A SM, A PM / A SP')
+_d=[0,1,1,2,2,2,3,3,4,72]; mc(X_,'b24',f'mean is {F(sum(_d),10)}',f'median of {F(_d[4]+_d[5],2)}'); assert sum(x<=4 for x in _d)==9
+num(X_,'b28',F(5,6)**3); mc(X_,'b29','P\\land\\neg G') if equiv('\\neg(P\\to G)','P\\land\\neg G') else bad.append('mx b29')
+num(X_,'b33',ppv('0.25','0.9','0.3')*100); mc(X_,'b37','smaller',f'{F(10,20000)*10000} per 10 000',f'{F(80,200000)*10000} per 10 000')
+mc(X_,'b39','form is valid') if valid(['A\\lor B','\\neg A'],'B') else bad.append('mx b39')
+tf(X_,'b13',True); tf(X_,'b38',all((a>b_)==((1-a)<(1-b_)) for a in(F(1,5),F(1,2),F(9,10)) for b_ in(F(1,10),F(1,3),F(4,5))))
+# ===== reference: keyed answers and the tables printed on the sheets =====
+num('evidence-sheet','e1',(F(6)-F(3,2))/6*100); num('evidence-sheet','e2',upd('0.1',10)); num('evidence-sheet','e3',1-F(95,100)**8)
+assert [round(float(1-F(95,100)**k)*100) for k in(5,10,20)]==[23,40,64] and round(1/.045)==22
+assert [[round(float(upd(p,l))*100) for l in(3,10,100)] for p in('0.01','0.1','0.5')]==[[3,9,50],[25,53,92],[75,91,99]]
+assert F(8-6,8)==F(1,4) and 1/F(2,100)==50
+Z_='logic-sheet'; opts(Z_,'s2',lambda s:equiv(tex(s),'\\neg P\\to Q'))
+_txt=next(ROOT.rglob('*logic-sheet.mcf')).read_text(); _rows=re.findall(r'^\| (?!Name)[^|]+ \| \$([^$|]*therefore[^$|]*)\$ \| (\*\*No\*\*|Yes)',_txt,re.M); assert len(_rows)==8
+for f_,v_ in _rows: assert valid(*seq(f_))==(v_=='Yes'),f_
+for a_,b_ in(('P\\to Q','\\neg P\\lor Q'),('\\neg(P\\to Q)','P\\land\\neg Q'),('\\neg(P\\lor Q)','\\neg P\\land\\neg Q'),('P\\to Q','\\neg Q\\to\\neg P')): assert equiv(a_,b_)
+assert syl('A PM, O SM / O SP') and valid(['S\\to H','\\neg N\\to S','\\neg N'],'H') # decision guide d1
+# ===== figures-plan.yaml: lessons, headings and check values =====
+def figures_plan_check():
+    P_=yaml.safe_load((ROOT.parent/'tools/phil-105/figures-plan.yaml').read_text()); C={}
+    for f in P_['figures']:
+        fs=[p.read_text() for p in ROOT.rglob('*.mcf') if re.search(rf"^id: {f['lesson']}$",p.read_text(),re.M)]; assert len(fs)==1,f['id']
+        assert re.search(rf"^#+ {re.escape(f['after'])}$",fs[0],re.M),(f['id'],f['after']); C[f['id']]=f.get('check',{})
+    n=lambda a,b:abs(float(a)-float(b))<=5e-4
+    assert C['truth-table-builder']['bad_rows']==len(badrows(['P\\to Q','Q\\lor R'],'P\\lor R')) and C['venn-tester']['shaded']==len(shaded('A SM, E MP'))
+    assert n(C['sampling-dots']['biased_centre'],.5*1.5/(.5*1.5+.5)) and n(C['mean-median-drag']['mean_before'],F(413,7)) and n(C['mean-median-drag']['mean_after'],F(313,7))
+    h_=F(.9).limit_denominator()-(F(9,10)*F(8,10)+F(1,10)*F(2,10)); assert n(C['simpson-mixer']['threshold'],h_/F(6,10)) and C['regression-to-mean']['expected']==60+.5*20
+    assert C['many-tries']['k']==next(k for k in range(1,99) if 1-.95**k>.5) and n(C['base-rate-grid']['b'],.05/.95) and C['bayes-odds-slider']['m']==next(m_ for m_ in range(1,9) if upd('0.01',*[10]*m_)>F(9,10))
+    assert n(C['break-even-slider']['r'],F(1100,3500)) and n(C['missing-denominator']['s_max'],F(26,54))
+figures_plan_check()

@@ -135,7 +135,7 @@ options:
     text: 'Fallacious: one lie can''t tell us anything about another.'
     feedback: 'A previous lie about the very same thing is quite informative.'
   - id: d
-    text: 'Reasonable: it proves that the car has been in an accident.'
+    text: 'Reasonable: it proves that the car has been in an accident, and that he knew about it.'
     feedback: 'It doesn''t prove that. It lowers the value of his saying that it hasn''t.'
 answer: a
 hint: 'What are we being asked to accept, and on what basis?'
@@ -150,7 +150,7 @@ prompt: |-
   A search team with trained dogs has gone over the whole of a small island twice and found no foxes. "So there are probably no foxes on the island." How should this be judged?
 options:
   - id: a
-    text: 'An appeal to authority, because it relies on dogs.'
+    text: 'An appeal to authority, because it relies on dogs, and dogs can''t be experts in anything that has to do with islands.'
     feedback: 'The dogs are part of the method.'
   - id: b
     text: 'A strong argument: if there were foxes, the search would very probably have found signs of them.'
@@ -230,7 +230,7 @@ prompt: |-
   "Imagine an eighty-year-old waiting forty minutes in the snow because the bus was cancelled with no notice. The transit agency should send text alerts when a bus is cancelled." How should the appeal to feeling be judged?
 options:
   - id: a
-    text: 'Fallacious: any argument that raises pity is a fallacy.'
+    text: 'Fallacious: any argument that raises pity is a fallacy, because a decision should never be influenced by what people suffer.'
     feedback: 'Only if pity takes the place of a relevant reason.'
   - id: b
     text: 'Legitimate: the hardship described is just what the proposal would reduce, though cost remains an open question.'
@@ -263,7 +263,8 @@ options:
     text: '"The writer obviously hates technology."'
     feedback: 'Ad hominem.'
   - id: d
-    text: '"Screens are not causing the anxiety, because correlation is not causation."'
+    text: |-
+      "Screens are not causing the anxiety, because correlation is not causation, and since both rose together, we can be sure that neither has anything to do with the other. Anxiety has always existed, and it existed long before there were any screens at all."
     feedback: 'It draws a conclusion that isn''t supported either.'
 answer: a
 hint: 'Which one says what''s missing and what would help?'
@@ -291,7 +292,8 @@ options:
     text: 'It has some relevant evidence about how such changes spread and a cautious conclusion, though the two kinds of change may differ.'
     feedback: 'Right.'
   - id: b
-    text: 'It is a slippery slope fallacy, since it predicts further steps.'
+    text: |-
+      It is a slippery slope fallacy, since it predicts further steps and says that one province's choice will lead by small steps to a result that nobody wanted.
     feedback: 'A prediction backed by a comparable case isn''t automatically a fallacy, and no disaster is claimed.'
   - id: c
     text: 'It is a proof that others will follow.'
@@ -394,7 +396,7 @@ options:
     text: 'Proof that the restaurant is unsafe.'
     feedback: 'It isn''t proof, and the speaker doesn''t claim it.'
   - id: c
-    text: 'Post hoc fallacy, and therefore unreasonable.'
+    text: 'Post hoc fallacy, and therefore unreasonable, since coming before an illness is never any evidence of having caused it.'
     feedback: 'There''s more than timing: two people, and the meal is the only thing they shared.'
   - id: d
     text: 'Hasty generalization, and therefore unreasonable.'

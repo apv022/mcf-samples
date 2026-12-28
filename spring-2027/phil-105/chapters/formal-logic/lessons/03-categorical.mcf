@@ -249,7 +249,7 @@ options:
     text: 'The tenant misspoke; it can only mean that no lights work.'
     feedback: 'Many speakers use "all... not" for "not all".'
   - id: c
-    text: 'The caretaker misread it; it can only mean that some lights are out.'
+    text: 'The caretaker misread it; it can only mean that some lights are out, and the tenant''s meaning was perfectly clear from the words that were used.'
     feedback: 'In English it can bear both readings.'
   - id: d
     text: 'The sentence has two readings, "no lights are working" and "not all the lights are working", and each person took a different one.'
@@ -278,7 +278,7 @@ options:
     text: 'All people who deserve a medal are brave.'
     feedback: 'Right.'
   - id: b
-    text: 'All brave people deserve a medal.'
+    text: 'All brave people deserve a medal, and nobody else does.'
     feedback: 'The converse. "None but" shuts out the others without promising the brave anything.'
   - id: c
     text: 'Some brave people deserve a medal.'
@@ -358,7 +358,7 @@ options:
     text: 'The first premise may be false.'
     feedback: 'That would affect soundness, not validity.'
   - id: c
-    text: 'It never says that Ola wants the newsletter.'
+    text: 'It never says that Ola wants the newsletter, or that she would read it if she got one.'
     feedback: 'Irrelevant.'
   - id: d
     text: 'The first premise says that all who get it are paid-up, not that all paid-up members get it.'

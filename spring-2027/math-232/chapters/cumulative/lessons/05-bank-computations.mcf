@@ -1,0 +1,257 @@
+---
+id: bank-computations
+title: "Mixed bank: computations"
+description: "Twenty problems from all chapters in random order."
+estimated_duration: PT120M
+---
+
+:::mcf-activity
+type: notes
+id: about
+title: "How to use the bank"
+:::
+
+# Twenty problems, no labels
+
+The problems are in no particular order, so choosing the method is part of the work. Before you compute anything, write down in a few words what the question asks for and which tool answers it. If you can't, look at the "Which method?" lesson in the reference chapter, not at the hint.
+
+Do five at a time, on different days.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bank
+title: "Problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: 'Find the **second** entry of the point of the plane $x+y+z=0$ closest to $(3,0,6)$.'
+answer: -3
+tolerance: 0.005
+hint: 'Subtract the part along the normal.'
+explanation: 'The part along $(1,1,1)$ is $\frac93(1,1,1)=(3,3,3)$. The closest point is $(0,-3,3)$, whose entries add to 0 ✓.'
+```
+
+```mcf-question
+id: b2
+type: multiple_choice
+prompt: 'What is a direction vector of the line where $x+y-z=1$ and $2x-y+3z=4$ meet?'
+options:
+  - {id: a, text: '$(3,0,2)$', feedback: 'That is the sum of the normals.'}
+  - {id: b, text: '$(2,5,-3)$', feedback: 'The middle component of the cross product has the wrong sign. Test it: $2+5+3\neq0$.'}
+  - {id: c, text: '$(2,-5,-3)$', feedback: 'Right.'}
+  - {id: d, text: '$(1,1,-1)$', feedback: 'That is normal to the first plane, so it points out of it.'}
+answer: c
+hint: 'It is perpendicular to both normals.'
+explanation: '$(1,1,-1)\times(2,-1,3)=(3-1,\,-2-3,\,-1-2)=(2,-5,-3)$. Check: $2-5+3=0$ and $4+5-9=0$ ✓.'
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: 'A population has $j$ juveniles and $a$ adults. From one year to the next, $\begin{bmatrix}j\\a\end{bmatrix}_{k+1}=\begin{bmatrix}1&4\\0.5&0\end{bmatrix}\begin{bmatrix}j\\a\end{bmatrix}_k$. In the long run, what fraction of the population is juvenile?'
+answer: 0.8
+tolerance: 0.004
+hint: 'Find the dominant eigenvector and scale it.'
+explanation: '$\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$. For $\lambda=2$: $-j+4a=0$, so $(j,a)\propto(4,1)$ and the fraction is $\frac45=0.8$. The population doubles every year in the long run.'
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: 'The columns of $\begin{bmatrix}1&-1&2\\2&1&1\\4&-1&5\end{bmatrix}$ span a plane. A vector $(b_1,b_2,b_3)$ is in it exactly when $b_3=pb_1+qb_2$. Find $p$.'
+answer: 2
+tolerance: 0.005
+hint: 'Row reduce $[A\mid\mathbf b]$, or find how row 3 depends on rows 1 and 2.'
+explanation: 'Row 3 $=2\cdot$ row 1 $+$ row 2: $(2+2,\,-2+1,\,4+1)$ ✓. The right-hand side must satisfy the same relation: $b_3=2b_1+b_2$.'
+```
+
+```mcf-question
+id: b5
+type: numeric
+prompt: 'Compute $\begin{vmatrix}0&0&1&2\\0&0&3&4\\5&6&9&9\\7&8&9&9\end{vmatrix}$.'
+answer: 4
+tolerance: 0.005
+hint: 'Swap rows to make it block triangular.'
+explanation: 'Swap $R_1\leftrightarrow R_3$ and $R_2\leftrightarrow R_4$. Two swaps leave the sign alone. The result is block upper triangular, with determinant $\begin{vmatrix}5&6\\7&8\end{vmatrix}\begin{vmatrix}1&2\\3&4\end{vmatrix}=(-2)(-2)=4$. The nines don''t matter.'
+```
+
+```mcf-question
+id: b6
+type: numeric
+prompt: 'In $\mathbb R^4$, let $U$ be the solutions of $x_1+x_2+x_3+x_4=0$ and $W$ the solutions of $x_1=x_2,\ x_3=0$. What is the dimension of $U\cap W$?'
+answer: 1
+tolerance: 0.005
+hint: 'A vector in both satisfies all the equations.'
+explanation: 'Three equations: $x_1-x_2=0$, $x_3=0$, $x_1+x_2+x_3+x_4=0$. They are independent, so the dimension is $4-3=1$. The intersection is spanned by $(1,1,0,-2)$.'
+```
+
+```mcf-question
+id: b7
+type: numeric
+prompt: 'Two parts are weighed on an imprecise scale: the first alone 3.0 kg, the second alone 4.1 kg, both together 7.4 kg. What is the least squares estimate of the mass of the **first**, in kg?'
+answer: 3.1
+unit: kg
+tolerance: 0.01
+hint: 'Three equations, two unknowns.'
+explanation: '$A=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}$, $A^{\mathsf T}A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, $A^{\mathsf T}\mathbf b=(10.4,11.5)$. So $x=\frac{2\cdot10.4-11.5}{3}=3.1$ and $y=4.2$. The extra 0.3 kg is shared equally: every reading is off by 0.1.'
+```
+
+```mcf-question
+id: b8
+type: numeric
+prompt: 'The linear map $T:P_2\to P_2$ is $T(p)=p''+p(0)$, where $p(0)$ is a constant polynomial. What is the rank of $T$?'
+answer: 2
+tolerance: 0.005
+hint: 'Apply $T$ to $1,t,t^2$.'
+explanation: '$T(1)=0+1=1$, $T(t)=1+0=1$, $T(t^2)=2t$. The range is spanned by $1$ and $t$, so the rank is 2. The kernel is spanned by $1-t$.'
+```
+
+```mcf-question
+id: b9
+type: numeric
+prompt: 'Let $A=\begin{bmatrix}1&2\\2&1\end{bmatrix}$. Find the trace of $A^5$.'
+answer: 242
+tolerance: 0.5
+hint: 'The trace is the sum of the eigenvalues.'
+explanation: 'The eigenvalues of $A$ are $3$ and $-1$, so those of $A^5$ are $243$ and $-1$. The trace is $242$.'
+```
+
+```mcf-question
+id: b10
+type: multiple_choice
+prompt: 'What does $\begin{bmatrix}0.6&0.8\\0.8&-0.6\end{bmatrix}$ do to the plane?'
+options:
+  - {id: a, text: 'It reflects in the line spanned by $(2,1)$.', feedback: 'Right.'}
+  - {id: b, text: 'It rotates by about 53°.', feedback: 'A rotation has determinant $+1$. This one has $-1$.'}
+  - {id: c, text: 'It projects onto the line spanned by $(2,1)$.', feedback: 'A projection is singular. This matrix has determinant $-1$.'}
+  - {id: d, text: 'It reflects in the line spanned by $(1,2)$.', feedback: '$(1,2)$ goes to $(2.2,-0.4)$, so it isn''t fixed.'}
+answer: a
+hint: 'Look at the determinant, then for a fixed vector.'
+explanation: 'The columns are orthonormal and the determinant is $-0.36-0.64=-1$, so it is a reflection. The mirror is the eigenspace for 1: $-0.4x+0.8y=0$, so $x=2y$, the direction $(2,1)$.'
+```
+
+```mcf-question
+id: b11
+type: numeric
+prompt: 'Find the $(1,3)$ entry of $\begin{bmatrix}1&-2&-1\\0&1&-3\\0&0&1\end{bmatrix}^{-1}$.'
+answer: 7
+tolerance: 0.005
+hint: 'Solve $A\mathbf x=\mathbf e_3$ by back substitution.'
+explanation: 'The third column of the inverse solves $A\mathbf x=\mathbf e_3$: $x_3=1$, $x_2=3$, $x_1=2\cdot3+1=7$.'
+```
+
+```mcf-question
+id: b12
+type: multiple_choice
+prompt: 'For $\mathbf x''=\begin{bmatrix}1&2\\3&2\end{bmatrix}\mathbf x$, which start gives a solution that tends to $\mathbf0$?'
+options:
+  - {id: a, text: '$(2,3)$', feedback: 'This is the eigenvector for $\lambda=4$. The solution grows like $e^{4t}$.'}
+  - {id: b, text: 'None but $\mathbf0$', feedback: 'One eigenvalue is negative, so there is a whole line of decaying solutions.'}
+  - {id: c, text: 'Every start', feedback: 'One eigenvalue is positive.'}
+  - {id: d, text: '$(1,-1)$', feedback: 'Right.'}
+answer: d
+hint: 'Look for the eigenvector of the negative eigenvalue.'
+explanation: '$\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)$. $A(1,-1)=(-1,1)$, so $(1,-1)$ belongs to $\lambda=-1$ and the solution is $e^{-t}(1,-1)$. The origin is a saddle.'
+```
+
+```mcf-question
+id: b13
+type: numeric
+prompt: 'Write $t^2$ in the basis $\{1,\ t-1,\ (t-1)^2\}$ of $P_2$. What is the coefficient of $t-1$?'
+answer: 2
+tolerance: 0.005
+hint: 'Let $t=1+(t-1)$.'
+explanation: '$t^2=\left(1+(t-1)\right)^2=1+2(t-1)+(t-1)^2$. The coordinate vector is $(1,2,1)$. This is a Taylor polynomial about 1.'
+```
+
+```mcf-question
+id: b14
+type: numeric
+prompt: 'In $A=QR$ with positive diagonal in $R$, for $A=\begin{bmatrix}3&5\\4&10\end{bmatrix}$, find $r_{22}$.'
+answer: 2
+tolerance: 0.005
+hint: '$\lvert\det Q\rvert=1$.'
+explanation: '$r_{11}=\lVert(3,4)\rVert=5$, and $r_{11}r_{22}=\lvert\det A\rvert=30-20=10$. So $r_{22}=2$. By Gram-Schmidt: $r_{12}=\frac{15+40}5=11$ and $(5,10)-11\left(\frac35,\frac45\right)=(-1.6,1.2)$, of length 2 ✓.'
+```
+
+```mcf-question
+id: b15
+type: numeric
+prompt: 'What is the largest **integer** $k$ for which $2x_1^2+2kx_1x_2+8x_2^2$ is positive definite?'
+answer: 3
+tolerance: 0.005
+hint: 'Determinant of the symmetric matrix.'
+explanation: 'The matrix is $\begin{bmatrix}2&k\\k&8\end{bmatrix}$. We need $16-k^2>0$, so $\lvert k\rvert<4$ and the largest integer is $3$. At $k=4$ the form is $2(x_1+2x_2)^2$, which is only semidefinite.'
+```
+
+```mcf-question
+id: b16
+type: numeric
+prompt: 'A transformation of $\mathbb R^3$ turns everything by 45° about the $z$-axis and then reflects in the $xy$-plane. What is the trace of its matrix? Give 3 significant figures.'
+answer: 0.414
+tolerance: 0.003
+hint: 'The two steps act on different coordinates.'
+explanation: 'The matrix has the rotation block with trace $2\cos45°=\sqrt2$, and $-1$ in the corner. The trace is $\sqrt2-1\approx0.414$.'
+```
+
+```mcf-question
+id: b17
+type: matching
+prompt: 'Match each task to the factorization that does it best.'
+premises:
+  - {id: many, text: 'Solve $A\mathbf x=\mathbf b$ for 1000 different $\mathbf b$'}
+  - {id: power, text: 'Find a formula for $A^k$'}
+  - {id: ls, text: 'Solve a least squares problem accurately'}
+  - {id: low, text: 'Find the best rank-5 approximation of a table of data'}
+responses:
+  - {id: lu, text: '$A=LU$'}
+  - {id: qr, text: '$A=QR$'}
+  - {id: pdp, text: '$A=PDP^{-1}$'}
+  - {id: svd, text: '$A=U\Sigma V^{\mathsf T}$'}
+answer: {many: lu, power: pdp, ls: qr, low: svd}
+scoring: partial
+hint: 'What does each factor make easy?'
+explanation: 'Triangular factors make repeated solves cheap; a diagonal middle factor makes powers easy; orthonormal columns turn least squares into back substitution; ordered singular values say what to keep.'
+```
+
+```mcf-question
+id: b18
+type: numeric
+prompt: 'A plane meets the axes at $(2,0,0)$, $(0,3,0)$, $(0,0,6)$. How far is it from the origin? Give 3 significant figures.'
+answer: 1.6
+tolerance: 0.01
+hint: '$\frac x2+\frac y3+\frac z6=1$.'
+explanation: 'Multiply by 6: $3x+2y+z=6$. The distance is $\dfrac{6}{\sqrt{9+4+1}}=\dfrac6{\sqrt{14}}\approx1.60$.'
+```
+
+```mcf-question
+id: b19
+type: numeric
+prompt: 'Find the largest singular value of $\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$ to 3 significant figures.'
+answer: 2.45
+tolerance: 0.01
+hint: 'The matrix is $\mathbf a\mathbf b^{\mathsf T}$ with vectors of ones.'
+explanation: '$A^{\mathsf T}A=\begin{bmatrix}3&3\\3&3\end{bmatrix}$ has eigenvalues $6$ and $0$. So $\sigma_1=\sqrt6\approx2.45$, which is $\lVert\mathbf a\rVert\lVert\mathbf b\rVert=\sqrt3\sqrt2$.'
+```
+
+```mcf-question
+id: b20
+type: multiple_select
+prompt: 'Which matrices have at least one **non-real** eigenvalue?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&-3\\1&1\end{bmatrix}$'}
+  - {id: b, text: '$\begin{bmatrix}1&3\\1&1\end{bmatrix}$', feedback: '$(1-\lambda)^2=3$ has the real solutions $1\pm\sqrt3$.'}
+  - {id: c, text: '$\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$'}
+  - {id: d, text: '$\begin{bmatrix}5&-1&2\\-1&0&7\\2&7&-4\end{bmatrix}$', feedback: 'It is real and symmetric, so all eigenvalues are real.'}
+answer: [a, c]
+scoring: partial
+hint: 'One of them needs no calculation.'
+explanation: '(a) $(1-\lambda)^2=-3$ gives $1\pm\sqrt3\,i$. (c) $\det(C-\lambda I)=1-\lambda^3$, so the eigenvalues are the three cube roots of 1, two of which aren''t real. It is a rotation by 120°.'
+```
+
+:::mcf-end

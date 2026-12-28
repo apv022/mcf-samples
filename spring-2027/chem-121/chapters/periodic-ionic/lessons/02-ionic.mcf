@@ -1,7 +1,7 @@
 ---
 id: ionic-bonding
 title: "Ionic bonding and lattice energy"
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: coulomb
     statement: "Rank lattice energies with charges and radii."
@@ -97,6 +97,20 @@ $$
 The sum of the steps is $1880.9$, so $\Delta H_\text{lattice} = 1880.9+641.3 = 2522$ kJ/mol.
 
 **Check.** The charge product is 2 (against 1 for NaCl) and the cation is smaller: a value about three times 787 is reasonable.
+
+## Worked example 3: a lattice energy from Coulomb's law
+
+*Estimate the lattice energy of NaCl from the distance between the ions, 282 pm. For two single charges, $kN_Ae^2 = 1.389\times10^5$ kJ pm/mol.*
+
+**One mole of separate ion pairs:** $1.389\times10^5/282 = 493$ kJ/mol.
+
+**A crystal instead of pairs.** Each $\text{Na}^+$ has 6 $\text{Cl}^-$ at the distance $r$, then 12 $\text{Na}^+$ at $\sqrt2r$, then 8 $\text{Cl}^-$ at $\sqrt3r$, and so on. Attraction and repulsion alternate, and the sum converges to 1.748 times the energy of one pair (the *Madelung constant* of this structure): $1.748\times493 = 862$ kJ/mol.
+
+**Repulsion of the electron clouds.** Ions are not points. When they touch, their electron clouds repel each other, which takes away about 10%: roughly 770 kJ/mol.
+
+**Compare.** The Born-Haber cycle gave 787 kJ/mol. A model of charged balls comes within a few percent, so the ionic picture is good for NaCl. For AgCl the same estimate is about 15% too low. There the bond has a noticeable covalent share. Comparing the two routes is a *test* of whether a compound is really ionic.
+
+You do not need to remember the Madelung constant. Remember the reasoning: distance in the denominator, charges multiplied, and a factor for the crystal that is nearly the same for similar structures.
 
 ## Common mistakes
 

@@ -252,7 +252,7 @@ options:
     text: 'Nobody should trust an app that has been wrong every day this week.'
     feedback: 'Right: the question expects the answer "no one", so it works as this claim.'
   - id: c
-    text: 'No weather app can be trusted.'
+    text: 'No weather app can be trusted, whatever its record has been up to now.'
     feedback: 'Too broad. The question is about one app with a bad week.'
   - id: d
     text: 'The app will be wrong tomorrow.'

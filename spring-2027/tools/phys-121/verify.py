@@ -22,7 +22,7 @@ def val(expr):
 def nums(text):
     text = text.replace("\\,", "").replace("{,}", "").replace("−", "-"); out = []
     for m in re.finditer(r"(-?\d+(?:\.\d+)?)(?:\s*\\times\s*10\^\{?(-?\d+)\}?)?", text): out.append(float(m.group(1))*10**int(m.group(2) or 0))
-    for m in re.finditer(r"\\t?frac\{?(\d+)\}?\{?(\d+)\}?", text): out.append(int(m.group(1))/int(m.group(2)))
+    for m in re.finditer(r"\\t?frac\{?(\d+)\}?\{?(\d+)\}?", text): out += [int(m.group(1))/int(m.group(2))] if int(m.group(2)) else []
     for m in re.finditer(r"(\d+|[A-Za-z}])/([1-9]\d*)", text): out.append((int(m.group(1)) if m.group(1).isdigit() else 1)/int(m.group(2)))
     return out
 close = lambda a, b, r=0.02: abs(a-b) <= r*max(abs(a), abs(b)) or abs(a-b) < 1e-30

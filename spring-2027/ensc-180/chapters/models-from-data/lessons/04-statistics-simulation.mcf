@@ -82,7 +82,7 @@ p = mean(inside);
 fprintf('pi = %.4f +/- %.4f\n', 4*p, 4*sqrt(p*(1-p)/N))
 ```
 ```text
-pi = 3.1430 +/- 0.0016
+pi = 3.1425 +/- 0.0016
 ```
 
 (Your digits will differ.)
@@ -107,7 +107,7 @@ Vo = 9*R2./(R1 + R2);
 fprintf('mean %.3f V, std %.4f V\n', mean(Vo), std(Vo))
 ```
 ```text
-mean 3.000 V, std 0.0566 V
+mean 3.001 V, std 0.0567 V
 ```
 
 *Check.* $\frac{\partial V}{\partial R_1}=-\frac{VR_2}{(R_1+R_2)^2}=-1.0$ mV/Ω and $\sigma_1=40\ \Omega$: 0.040 V. $\frac{\partial V}{\partial R_2}=\frac{VR_1}{(R_1+R_2)^2}=2.0$ mV/Ω and $\sigma_2=20\ \Omega$: 0.040 V. Together $0.040\sqrt2=0.0566$ V. Simulation and formula agree.

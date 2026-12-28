@@ -1,0 +1,308 @@
+---
+id: midterm-b
+title: Midterm-style test B
+description: 'Sixteen questions with more weight on numerical work: rounding error, linear systems, polynomials, interpolation and fitting.'
+estimated_duration: PT85M
+learning_outcomes:
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+completion:
+  all:
+  - activity: midterm-b-notes
+    requirement: viewed
+  - activity: midterm-b-test
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: midterm-b-notes
+title: How to use this test
+:::
+
+# Midterm-style test B
+
+**Range:** everything in test A, plus *Floating-point numbers and linear systems* and, from *Models from data*, polynomials, interpolation and least squares. A calculator is enough. Allow 80 minutes.
+
+Several questions ask for a judgement, not a number: is this result trustworthy, and how do you know? In an exam such answers need a reason. Write one sentence for each before you look at the options.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: midterm-b-test
+title: Midterm-style test B
+passing_score: 0.7
+:::
+
+````mcf-question
+id: mb-trace
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  v = [5 1 4 2 8];
+  for k = numel(v):-1:2
+      if v(k) < v(k-1)
+          t = v(k); v(k) = v(k-1); v(k-1) = t;
+      end
+  end
+  disp(v(1)*100 + v(2)*10 + v(3))
+  ```
+answer: 152
+tolerance:
+  absolute: 0
+hint: The pass goes from right to left and swaps neighbours in the wrong order.
+explanation: '$k=5$: 8 and 2 are in order. $k=4$: 2 < 4, swap → 5 1 2 4 8. $k=3$: 2 and 1 in order. $k=2$: 1 < 5, swap → 1 5 2 4 8. The first three digits are 1, 5, 2.'
+````
+
+````mcf-question
+id: mb-mean-dim
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  A = [1 2 6; 3 4 8];
+  B = A - mean(A,2);
+  disp(sum(abs(B(1,:))))
+  ```
+answer: 6
+tolerance:
+  absolute: 0
+hint: '`mean(A,2)` gives one mean per row.'
+explanation: 'Row 1 has the mean 3, so the differences are −2, −1, 3 and the sum of their absolute values is 6.'
+````
+
+```mcf-question
+id: mb-relerr
+type: numeric
+prompt: A resistor of exactly 4.70 kΩ is measured as 4.63 kΩ. What is the relative error in percent? Give 3 significant figures (as a positive number).
+answer: 1.49
+unit: '%'
+tolerance:
+  relative: 0.004
+hint: Divide by the exact value.
+explanation: '$\frac{\lvert4.63-4.70\rvert}{4.70}=0.0149=1.49\%$.'
+```
+
+```mcf-question
+id: mb-compare
+type: multiple_choice
+prompt: '`x = 3*0.1;` Then `x == 0.3` gives 0 (false). Which test is right for lengths of this size?'
+options:
+- id: a
+  text: '`x - 0.3 < 1e-12`'
+  feedback: 'Without `abs`, $x=-1000$ would pass, too.'
+- id: b
+  text: '`abs(x - 0.3) < 1e-20`'
+  feedback: 'Smaller than the spacing of doubles near 0.3, so it is the same as `==`.'
+- id: c
+  text: '`abs(x - 0.3) < 1e-12`'
+  feedback: 'Correct: a tolerance far above rounding error and far below any length that matters.'
+- id: d
+  text: '`round(x) == round(0.3)`'
+  feedback: 'Both are 0; then 0.4 would also "equal" 0.3.'
+answer: c
+hint: 'The spacing of doubles near 0.3 is about $5.6\times10^{-17}$.'
+explanation: '`3*0.1 - 0.3` is $5.6\times10^{-17}$. A tolerance must lie between the rounding error and the smallest difference that matters.'
+```
+
+```mcf-question
+id: mb-cancel
+type: numeric
+prompt: 'Two calculated distances, 1500.24 m and 1500.21 m, are each uncertain by 0.01 m. What is the largest possible relative error of their difference, in percent? Give 2 significant figures.'
+answer: 67
+unit: '%'
+tolerance:
+  absolute: 0.7
+hint: The absolute errors add up; divide by the difference.
+explanation: 'The difference is 0.03 m with an uncertainty of up to 0.02 m: $\frac{0.02}{0.03}=67\%$. The inputs had 6 good digits, the result has none. This is cancellation.'
+```
+
+```mcf-question
+id: mb-solve
+type: numeric
+prompt: 'Solve $\begin{bmatrix}2&1&0\\1&3&1\\0&1&2\end{bmatrix}\mathbf x=\begin{bmatrix}4\\10\\8\end{bmatrix}$. What is $x_2$?'
+answer: 2
+tolerance:
+  absolute: 0.001
+hint: 'Express $x_1$ and $x_3$ by $x_2$ using rows 1 and 3.'
+explanation: '$x_1=\frac{4-x_2}2$ and $x_3=\frac{8-x_2}2$. Row 2: $\frac{4-x_2}2+3x_2+\frac{8-x_2}2=6+2x_2=10$, so $x_2=2$, $x_1=1$, $x_3=3$. Check with row 2: $1+6+3=10$.'
+```
+
+```mcf-question
+id: mb-cond
+type: multiple_choice
+prompt: '`A\b` returns a solution with a relative residual of $10^{-16}$. `cond(A)` is $5\times10^8$, and the entries of `b` were measured with three correct digits. What can you say about the solution?'
+options:
+- id: a
+  text: 'It is right to three digits, like the data'
+  feedback: Only for a condition number near 1.
+- id: b
+  text: 'It may have no correct digits, because the measurement errors can be amplified by up to $5\times10^8$'
+  feedback: Correct.
+- id: c
+  text: 'MATLAB should have refused, because the matrix is singular'
+  feedback: 'It is ill-conditioned, not singular; the warning comes near $10^{16}$.'
+- id: d
+  text: 'It is right to 16 digits, because the residual is tiny'
+  feedback: 'The residual only shows that the computer solved *these* equations well.'
+answer: b
+hint: 'Relative error of $x$ ≤ cond × relative error of $b$.'
+explanation: '$5\times10^8\cdot10^{-3}$ is far above 1. More digits in the computer don''t help. The measurement must be changed so that its equations are less alike.'
+```
+
+```mcf-question
+id: mb-node
+type: numeric
+prompt: 'At node $V$ three resistors meet: 2 kΩ to a 9 V source, 3 kΩ to a 3 V source and 6 kΩ to ground. What is $V$ in volts?'
+answer: 5.5
+unit: V
+tolerance:
+  absolute: 0.005
+hint: Sum of the currents that leave the node is zero.
+explanation: '$\frac{V-9}2+\frac{V-3}3+\frac V6=0$. Multiply by 6: $3V-27+2V-6+V=0$, so $6V=33$ and $V=5.5$ V. It lies between 0 and 9 V, as it must.'
+```
+
+````mcf-question
+id: mb-conv
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  p = conv([1 -2], [1 3]);
+  disp(polyval(p, [0 2]))
+  ```
+answer: '-6 0'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`p` is the product $(x-2)(x+3)$.'
+explanation: '$p=x^2+x-6$. At 0 it is −6. At 2 it is 0, because 2 is a root.'
+````
+
+```mcf-question
+id: mb-interp
+type: numeric
+prompt: The speed of sound is 337.3 m/s at 10 °C and 343.2 m/s at 20 °C. Interpolate linearly at 13 °C. Give 4 significant figures.
+answer: 339.1
+unit: m/s
+tolerance:
+  absolute: 0.06
+hint: '13 °C lies 30% of the way.'
+explanation: '$337.3+0.3\cdot5.9=339.07\approx339.1$ m/s.'
+```
+
+```mcf-question
+id: mb-slope
+type: numeric
+prompt: 'Five points have $\sum(x_i-\bar x)(y_i-\bar y)=24$, $\sum(x_i-\bar x)^2=10$, $\bar x=3$ and $\bar y=9.5$. What is the intercept $b$ of the least-squares line?'
+answer: 2.3
+tolerance:
+  absolute: 0.001
+hint: 'Slope first; the line passes through $(\bar x,\bar y)$.'
+explanation: '$m=\frac{24}{10}=2.4$, $b=9.5-2.4\cdot3=2.3$.'
+```
+
+```mcf-question
+id: mb-design
+type: multiple_choice
+prompt: 'The drag of a car is modelled as $F=c_0+c_2v^2$ (no linear term). `v` and `F` are columns. Which code fits it?'
+options:
+- id: a
+  text: '`c = polyfit(log(v), log(F), 1)`'
+  feedback: That fits a pure power law without a constant.
+- id: b
+  text: '`c = polyfit(v, F, 2)`'
+  feedback: 'This adds a linear term that the model doesn''t have.'
+- id: c
+  text: '`c = [v, v.^2] \ F`'
+  feedback: 'Without the column of ones there is no constant $c_0$, and an unwanted linear term appears.'
+- id: d
+  text: '`c = [ones(size(v)), v.^2] \ F`'
+  feedback: 'Correct: one column per term.'
+answer: d
+hint: Which columns must the matrix have?
+explanation: 'Columns: ones and $v^2$. The same result comes from `polyfit(v.^2, F, 1)`, with the coefficients in the opposite order.'
+```
+
+```mcf-question
+id: mb-exp
+type: numeric
+prompt: '`p = polyfit(t, log(N), 1)` returns `[-0.0866 6.215]` for a count `N` that decays as $N_0e^{-\lambda t}$ (t in hours). What is the half-life in hours? Give 3 significant figures.'
+answer: 8
+unit: h
+tolerance:
+  relative: 0.005
+hint: '$t_{1/2}=\frac{\ln2}\lambda$.'
+explanation: '$\lambda=0.0866$ per hour, $\frac{0.6931}{0.0866}=8.00$ h. ($N_0=e^{6.215}=500$.)'
+```
+
+```mcf-question
+id: mb-residual-plot
+type: multiple_choice
+prompt: A quadratic is fitted to 40 calibration points. The residuals are scattered randomly and have an RMSE of 0.02 V; the voltmeter is good to ±0.02 V. What should you do next?
+options:
+- id: a
+  text: Remove the points with the largest residuals and fit again
+  feedback: There is no reason to distrust them; this only makes the fit look better than it is.
+- id: b
+  text: Fit degree 6 to lower the RMSE
+  feedback: The RMSE would fall because the curve begins to follow the noise.
+- id: c
+  text: 'Go back to a straight line, because simple is better'
+  feedback: Only if its residuals are as small and show no pattern.
+- id: d
+  text: Keep the quadratic and test it on new points
+  feedback: 'Correct: the remaining misfit is no larger than the instrument''s error.'
+answer: d
+hint: Compare the RMSE with the accuracy of the instrument.
+explanation: Random residuals of the size of the measurement error are the sign that the model has taken out all the information there is.
+```
+
+```mcf-question
+id: mb-growth
+type: numeric
+prompt: 'Elimination needs about $\frac23n^3$ operations. By which factor does the work grow from $n=400$ to $n=1200$?'
+answer: 27
+tolerance:
+  absolute: 0
+hint: Only the ratio matters.
+explanation: '$\left(\frac{1200}{400}\right)^3=27$.'
+```
+
+```mcf-question
+id: mb-parsons
+type: ordering
+prompt: 'Order the lines so that they fit $y=Ce^{kx}$ to positive data and report the RMSE in the units of $y$.'
+items:
+- id: a
+  text: '`C = exp(p(2));`'
+- id: b
+  text: '`yhat = C*exp(p(1)*x);`'
+- id: c
+  text: '`p = polyfit(x, log(y), 1);`'
+- id: d
+  text: '`r = y - yhat;`'
+- id: e
+  text: '`rmse = sqrt(mean(r.^2));`'
+answer: [c, a, b, d, e]
+scoring: partial
+hint: 'Fit in the logarithm, transform back, then compute residuals.'
+explanation: 'Residuals must be formed after transforming back; otherwise the RMSE would be that of $\ln y$, which has no unit.'
+```
+
+:::mcf-end

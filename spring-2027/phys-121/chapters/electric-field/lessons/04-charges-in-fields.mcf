@@ -121,7 +121,7 @@ id: p1
 type: numeric
 prompt: 'What is the acceleration of a proton in a uniform field of 5.00 kN/C, in $\mathrm{m/s^2}$?'
 answer: 4.79e+11
-unit: 'm/s^2'
+unit: 'm/s²'
 tolerance:
   relative: 0.02
 hint: '$a=qE/m$.'

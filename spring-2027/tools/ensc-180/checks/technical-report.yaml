@@ -1,0 +1,6 @@
+samples:
+- []
+- []
+questions:
+  te-se: = 0.24/sqrt(5)
+  te-richardson: = (1.2350-1.2290)/3

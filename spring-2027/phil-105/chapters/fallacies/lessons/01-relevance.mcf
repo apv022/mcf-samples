@@ -154,7 +154,7 @@ options:
     text: 'Even if A wants votes, that doesn''t show that testing the water is a bad idea.'
     feedback: 'Right.'
   - id: b
-    text: 'B is wrong, because A isn''t running for mayor.'
+    text: 'B is wrong, because A isn''t running for mayor and so has nothing to gain from a water test.'
     feedback: 'That may be so, but the argument would be poor even if she were.'
   - id: c
     text: 'B shouldn''t be rude in meetings.'
@@ -183,7 +183,8 @@ options:
     text: '"He''s a hypocrite, so his argument about the figures fails."'
     feedback: 'Hypocrisy is no reason against an argument.'
   - id: d
-    text: '"People like you never get figures right, so your table is wrong."'
+    text: |-
+      "People like you never get figures right, so your table is wrong. I've seen this from you three times before, and I don't expect that this one will be any better."
     feedback: 'The person is the only evidence offered.'
 answer: b
 hint: 'Find the reason given for rejecting the claim.'
@@ -200,7 +201,7 @@ options:
     text: '"The limit there is already 30, and there have been no collisions in ten years."'
     feedback: 'A relevant reply.'
   - id: b
-    text: '"You drive too fast yourself."'
+    text: '"You drive too fast yourself, and everybody on Oak Street has seen you do it, so you should be the last to complain about that."'
     feedback: 'Tu quoque.'
   - id: c
     text: '"So you want everyone crawling at walking pace on every road in town? Business would collapse."'
@@ -270,7 +271,7 @@ options:
     text: 'It is a good argument: what isn''t proved harmful is safe.'
     feedback: 'By that rule every untested chemical is safe.'
   - id: d
-    text: 'It is an attack on scientists.'
+    text: 'It is an attack on scientists, and it should be set aside until the people who made the claim have apologized to the scientists concerned.'
     feedback: 'No one is attacked.'
 answer: b
 hint: 'How many studies have been done?'
@@ -294,7 +295,7 @@ options:
     text: '"I said cut back in the early grades. I don''t hold that they should never work hard."'
     feedback: 'Right: it corrects the misstatement.'
   - id: d
-    text: '"Most parents agree with me."'
+    text: '"Most parents agree with me, and so do the teachers at both of the schools in this district."'
     feedback: 'An appeal to popularity.'
 answer: c
 hint: 'Separate your view from the one that was refuted.'
@@ -328,7 +329,7 @@ options:
     text: 'A belief can be widespread for reasons, such as hope or fear, that have nothing to do with its truth.'
     feedback: 'Right.'
   - id: d
-    text: 'It attacks those who disagree.'
+    text: 'It attacks those who disagree, by suggesting that people who don''t believe in it have no culture of their own.'
     feedback: 'It doesn''t mention them.'
 answer: c
 hint: 'What would explain the agreement if the belief were false?'

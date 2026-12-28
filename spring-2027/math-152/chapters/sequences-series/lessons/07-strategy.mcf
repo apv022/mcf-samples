@@ -1,0 +1,259 @@
+---
+id: series-strategy
+title: "Which test? A strategy for series"
+description: "Reading the form of a term, choosing a test, and writing an answer that earns full marks."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: series-choose-test
+    statement: "Choose an efficient convergence test from the form of the terms and justify the conclusion completely."
+completion:
+  all:
+    - activity: strat-notes
+      requirement: viewed
+    - activity: strat-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: strat-notes
+title: "Read the term, then choose"
+:::
+
+## The real skill
+
+On an exam nobody tells you which test to use. The tests are few and each is easy. The marks are in the choice and in the write-up. You don't work down a list. You look at the **form** of $a_n$, and the form suggests the test.
+
+## The order in which to look
+
+1. **Do the terms tend to 0?** If they visibly don't, stop: it diverges.
+2. **Is it a series you know?** p-series, geometric (perhaps after rewriting $\frac{2^{3n}}{5^{n}}=\left(\frac85\right)^n$), or telescoping.
+3. **What dominates?**
+
+| The term contains | Try | Because |
+|---|---|---|
+| $n!$, $c^n$, products of them | ratio | factors cancel |
+| everything to the power $n$ | root | the root removes the power |
+| quotients of powers and roots of $n$ | limit comparison with $\frac1{n^p}$ | the ratio test gives 1 |
+| $\sin n$, $\cos n$, $\arctan n$ as a bounded factor | direct comparison, on absolute values | bounds are easy |
+| $\sin\frac1n$, $1-\cos\frac1n$, $e^{1/n}-1$, $\ln(1+\frac1n)$ | limit comparison, small-$x$ behaviour | they act like powers of $\frac1n$ |
+| $\ln n$ with $\frac1n$ | integral | $\frac1x$ is the derivative of $\ln x$ |
+| $(-1)^n$ | absolute values first, then the alternating test | absolute convergence is stronger |
+
+4. **Say the verdict you expect** before you start: "that's like $\frac1{n^{3/2}}$, converges". It keeps you from trying to prove something false.
+
+## Writing it down
+
+A complete answer has four parts: **the test**, **its hypotheses checked**, **the calculation**, **the conclusion**. For example:
+
+> Let $a_n=\frac{\sqrt n}{n^2+3}>0$ and $b_n=\frac1{n^{3/2}}>0$. Then $\frac{a_n}{b_n}=\frac{n^2}{n^2+3}\to1$, which is finite and positive. $\sum b_n$ is a p-series with $p=\frac32>1$, so it converges. By the limit comparison test, $\sum a_n$ converges.
+
+Four lines. Never write "$\sum a_n=\frac1{n^{3/2}}$", and don't confuse $a_n$, $\lim a_n$ and $\sum a_n$ in a sentence.
+
+## Six series, six decisions
+
+**(a)** $\displaystyle\sum\frac{n^2-1}{2n^2+n}$. Terms $\to\frac12$. *Divergence test: diverges.*
+
+**(b)** $\displaystyle\sum\frac{2^nn^4}{(n+1)!}$. Factorial and exponential. *Ratio:* $\frac{2(n+1)^4}{(n+2)n^4}\to0$. *Converges.*
+
+**(c)** $\displaystyle\sum\frac{\sqrt{n+1}-\sqrt n}n$. Looks like a difference, but it doesn't telescope because of the $\frac1n$. Multiply by the conjugate: $\frac1{n(\sqrt{n+1}+\sqrt n)}<\frac1{2n^{3/2}}$. *Direct comparison: converges.*
+
+**(d)** $\displaystyle\sum_{n=2}^\infty\frac{(-1)^n}{n-\ln n}$. Absolute values: at least $\frac1n$, diverges. With signs: $x-\ln x$ has derivative $1-\frac1x>0$, so the sizes decrease, and they tend to 0. *Converges conditionally.*
+
+**(e)** $\displaystyle\sum\left(\frac n{n+1}\right)^{n^2}$. A power of $n$ in the exponent. *Root:* $\left(\frac n{n+1}\right)^n\to\frac1e$. *Converges.*
+
+**(f)** $\displaystyle\sum\frac{n!}{(n+2)!}$. The factorials tempt you to use the ratio test, but simplify first: $\frac1{(n+1)(n+2)}$. *Comparison with $\frac1{n^2}$, or telescoping: converges.* The ratio test would have returned 1.
+
+## When you are stuck
+
+- **Simplify the term.** Cancel factorials, combine exponents, multiply by a conjugate, use a log law.
+- **Compute $a_1$, $a_{10}$, $a_{100}$.** If $n^2a_n$ settles down, compare with $\frac1{n^2}$.
+- **If the ratio test gave 1,** the term behaves like a power. Go to limit comparison.
+
+## Common mistakes
+
+- **Testing the integral or ratio before looking at $\lim a_n$.**
+- **Right verdict, wrong reason.** "The ratio test gives $\frac{\ln(n+1)\,n}{(n+1)\ln n}\to1$, so $\sum\frac{\ln n}n$ diverges." It does diverge, but because $\frac{\ln n}n\ge\frac1n$ for $n\ge3$.
+- **Proving convergence when the question asks for the sum.** Only geometric and telescoping series (and, later, known power series) can be summed.
+
+## Recap
+
+First $\lim a_n$, then known types, then the dominant feature. Announce the verdict you expect. Write test, hypotheses, calculation, conclusion.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: strat-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each series to the test that settles it most directly.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum\frac{7^n}{n!}$'}
+  - {id: m2, text: '$\displaystyle\sum\frac{(\ln n)^3}{n}$ via its antiderivative'}
+  - {id: m3, text: '$\displaystyle\sum\frac{n^2+1}{n^4-n+3}$'}
+  - {id: m4, text: '$\displaystyle\sum\left(\frac{3n}{4n+1}\right)^n$'}
+  - {id: m5, text: '$\displaystyle\sum\frac{(-1)^n}{\ln(n+1)}$'}
+responses:
+  - {id: r1, text: 'root test'}
+  - {id: r2, text: 'alternating series test'}
+  - {id: r3, text: 'limit comparison with $\frac1{n^2}$'}
+  - {id: r4, text: 'ratio test'}
+  - {id: r5, text: 'integral test'}
+answer: {m1: r4, m2: r5, m3: r3, m4: r1, m5: r2}
+scoring: partial
+hint: 'Look for a factorial, a logarithm over $n$, a quotient of polynomials, an $n$-th power, and signs.'
+explanation: 'm1: ratio $\frac7{n+1}\to0$. m2: $\int\frac{(\ln x)^3}xdx=\frac14(\ln x)^4\to\infty$, diverges. m3: $L=1$, converges. m4: root $\to\frac34$, converges. m5: sizes decrease to 0, converges.'
+```
+
+```mcf-question
+id: p2
+type: multiple_select
+prompt: 'Which series converge?'
+options:
+  - {id: a, text: '$\displaystyle\sum\left(\frac1n-\frac1{n^2}\right)$'}
+  - {id: b, text: '$\displaystyle\sum\frac{(n+1)!}{(n+4)!}$'}
+  - {id: c, text: '$\displaystyle\sum2^{1/n}$'}
+  - {id: d, text: '$\displaystyle\sum(-1)^n\frac{\ln n}n$'}
+  - {id: e, text: '$\displaystyle\sum\frac{\arctan n}{n^{1.2}}$'}
+answer: [b, d, e]
+scoring: partial
+hint: 'In (a), what happens when a divergent and a convergent series are combined?'
+explanation: '(a) Divergent minus convergent: diverges. (b) $\frac1{(n+2)(n+3)(n+4)}$, like $\frac1{n^3}$. (c) Terms tend to 1. (d) Alternating, with $\frac{\ln x}x$ decreasing to 0 for $x>e$. (e) Below $\frac{\pi/2}{n^{1.2}}$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'The series $\displaystyle\sum n^k\left(\sqrt{n^4+1}-n^2\right)$ converges exactly when $k$ is less than which number?'
+answer: 1
+tolerance: {absolute: 0.005}
+hint: 'Multiply by the conjugate to see how the bracket behaves.'
+explanation: '$\sqrt{n^4+1}-n^2=\dfrac1{\sqrt{n^4+1}+n^2}\approx\dfrac1{2n^2}$. The terms behave like $\frac12n^{k-2}$, which converges when $2-k>1$, so $k<1$.'
+```
+
+```mcf-question
+id: p4
+type: multiple_choice
+prompt: 'A student writes: "The ratio test gives $\lim\frac{\ln(n+1)}{\ln n}\cdot\frac n{n+1}=1$. Since this is not less than 1, $\sum\frac{\ln n}n$ diverges." What is your verdict?'
+options:
+  - {id: a, text: 'The argument is correct.', feedback: '$L=1$ gives no information, so nothing was proved.'}
+  - {id: b, text: 'The conclusion is true, but the argument proves nothing.', feedback: 'Correct.'}
+  - {id: c, text: 'The limit is wrong. It should be 0.', feedback: 'Both factors do tend to 1.'}
+  - {id: d, text: 'The series converges.', feedback: 'It lies above the harmonic series for $n\ge3$.'}
+answer: b
+hint: 'Try the same argument on $\sum\frac1{n^2}$.'
+explanation: 'The same words would "prove" that $\sum\frac1{n^2}$ diverges. A valid argument: $\frac{\ln n}n\ge\frac1n$ for $n\ge3$, and $\sum\frac1n$ diverges.'
+```
+
+```mcf-question
+id: p5
+type: ordering
+prompt: 'Put this complete solution for $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt{n+4}}$ (classify it) in a logical order.'
+items:
+  - {id: s1, text: 'So $\sum\frac1{\sqrt{n+4}}$ diverges, and the original series is not absolutely convergent.'}
+  - {id: s2, text: 'Hence the series converges by the alternating series test, and it is conditionally convergent.'}
+  - {id: s3, text: 'Consider the absolute values and compare $\frac1{\sqrt{n+4}}$ with $\frac1{\sqrt n}$: the ratio tends to 1, and $\sum\frac1{\sqrt n}$ diverges ($p=\frac12$).'}
+  - {id: s4, text: 'Now use the signs: $\frac1{\sqrt{n+4}}$ is positive, decreasing and tends to 0.'}
+answer: [s3, s1, s4, s2]
+scoring: partial
+hint: 'Absolute convergence is decided first.'
+explanation: 'First the absolute values (test, hypothesis, result), then the alternating test with both hypotheses, and at the end the classification, which needs both halves.'
+```
+
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Which comparison settles $\displaystyle\sum_{n=1}^\infty\left(e^{1/n}-1\right)^{2}$?'
+options:
+  - {id: a, text: '$\frac1n$: diverges', feedback: 'You forgot the square.'}
+  - {id: b, text: '$\frac1{n^2}$: converges', feedback: 'Correct.'}
+  - {id: c, text: '$e^{2/n}$: diverges', feedback: '$e^{1/n}-1$ tends to 0, and $e^{2/n}$ tends to 1.'}
+  - {id: d, text: '$\left(\frac1e\right)^n$: converges', feedback: 'There is no exponential decay in $n$. The exponent is $\frac1n$.'}
+answer: b
+hint: 'What is $\lim_{x\to0}\frac{e^x-1}x$?'
+explanation: '$\frac{e^{1/n}-1}{1/n}\to1$, so $\frac{(e^{1/n}-1)^2}{1/n^2}\to1$. It converges with $\sum\frac1{n^2}$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: strat-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'What is the most efficient correct first step for $\displaystyle\sum\frac{3^{2n}}{n\,8^n}$?'
+options:
+  - {id: a, text: 'Divergence test or ratio test, since the term is $\frac1n\left(\frac98\right)^n$.', feedback: 'Correct.'}
+  - {id: b, text: 'Limit comparison with $\left(\frac98\right)^n$.', feedback: 'The ratio is $\frac1n\to0$, and a limit of 0 against a *divergent* series gives no information.'}
+  - {id: c, text: 'Alternating series test.', feedback: 'All terms are positive.'}
+  - {id: d, text: 'Geometric series with ratio $\frac38$.', feedback: '$3^{2n}=9^n$, and the factor $\frac1n$ means that the series is not geometric.'}
+answer: a
+explanation: '$3^{2n}=9^n$, and $\frac1n\left(\frac98\right)^n\to\infty$ because exponentials beat powers. The series diverges.'
+```
+
+```mcf-question
+id: c2
+type: matching
+prompt: 'Classify each series.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum\frac{(-1)^nn^2}{e^n}$'}
+  - {id: m2, text: '$\displaystyle\sum\frac{(-1)^n}{\sqrt[4]{n^3}}$'}
+  - {id: m3, text: '$\displaystyle\sum(-1)^n\cos\frac1n$'}
+responses:
+  - {id: r1, text: 'divergent'}
+  - {id: r2, text: 'conditionally convergent'}
+  - {id: r3, text: 'absolutely convergent'}
+answer: {m1: r3, m2: r2, m3: r1}
+scoring: partial
+explanation: 'm1: ratio $\to\frac1e$. m2: $p=\frac34$ fails absolutely, but the sizes decrease to 0. m3: $\cos\frac1n\to1$, so the terms do not tend to 0.'
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'For which series does the ratio test give $L=1$, that is, no information?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{\sqrt n}{n^3+1}$'}
+  - {id: b, text: '$\displaystyle\sum\frac{n}{2^n}$'}
+  - {id: c, text: '$\displaystyle\sum\frac{1}{n(\ln n)^2}$'}
+  - {id: d, text: '$\displaystyle\sum\frac{n!}{(n+2)!}$'}
+  - {id: e, text: '$\displaystyle\sum\frac{(n!)^2}{(2n)!}$'}
+answer: [a, c, d]
+scoring: partial
+explanation: '(a), (c) and (d) behave like powers of $n$ (with logarithms), so $L=1$. (b) $L=\frac12$. (e) $\frac{(n+1)^2}{(2n+2)(2n+1)}\to\frac14$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'For which value of $c>0$ does the behaviour of $\displaystyle\sum\frac{c^n\,n!}{n^n}$ change from convergent to divergent? Give 3 decimal places.'
+answer: 2.718
+tolerance: {absolute: 0.003}
+explanation: '$\left|\frac{a_{n+1}}{a_n}\right|=c\left(\frac n{n+1}\right)^n\to\frac ce$. It converges for $c<e\approx2.718$ and diverges for $c>e$.'
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'Which series diverges?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{\ln n}{n^2}$', feedback: 'Below $n^{-3/2}$ for large $n$. It converges.'}
+  - {id: b, text: '$\displaystyle\sum\ln\left(1+\frac1{n^2}\right)$', feedback: '$\ln(1+x)\approx x$, so it behaves like $\frac1{n^2}$.'}
+  - {id: c, text: '$\displaystyle\sum\ln\left(1+\frac1n\right)$', feedback: 'Correct.'}
+  - {id: d, text: '$\displaystyle\sum\frac{(-1)^n}{\sqrt n}$', feedback: 'The alternating series test applies.'}
+answer: c
+explanation: '$\ln\left(1+\frac1n\right)=\ln(n+1)-\ln n$ telescopes to $s_N=\ln(N+1)\to\infty$. Limit comparison with $\frac1n$ gives the same result.'
+```
+
+:::mcf-end

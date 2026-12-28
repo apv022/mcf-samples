@@ -16,7 +16,7 @@ manifest: |
   level:
     label: undergraduate
     identifier: first-year
-  estimated_duration: PT110H
+  estimated_duration: PT70H
   prerequisites:
     - statement: "A first university mechanics course (SFU calendar: PHYS 120, 125 or 140, or PHYS 101 with a B): forces, vectors, work and energy."
     - statement: "Calculus I, with Calculus II (MATH 152 or 155) taken before or at the same time."

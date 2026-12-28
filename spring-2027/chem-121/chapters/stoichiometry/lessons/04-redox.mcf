@@ -1,7 +1,7 @@
 ---
 id: redox-basics
 title: "\"Oxidation numbers and electron-transfer reactions\""
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: oxnum
     statement: "Assign oxidation numbers and identify what is oxidized and reduced."
@@ -92,6 +92,22 @@ This reaction is its own indicator: permanganate is deep purple, $\text{Mn}^{2+}
 *$2\text{NO}_2+\text{H}_2\text{O}\rightarrow\text{HNO}_3+\text{HNO}_2$.*
 
 N is +4 in $\text{NO}_2$, +5 in $\text{HNO}_3$, +3 in $\text{HNO}_2$. One nitrogen is oxidized, another reduced: the same substance is both agents. This is called **disproportionation**.
+
+## Worked example 4: a basic solution
+
+*In basic solution $\text{MnO}_4^-$ oxidizes $\text{I}^-$ to $\text{IO}_3^-$ and is itself reduced to solid $\text{MnO}_2$. Balance the equation.*
+
+**First as if it were acidic.** Reduction (Mn from +7 to +4): $\text{MnO}_4^-+4\text{H}^++3e^-\rightarrow\text{MnO}_2+2\text{H}_2\text{O}$. Oxidation (I from −1 to +5): $\text{I}^-+3\text{H}_2\text{O}\rightarrow\text{IO}_3^-+6\text{H}^++6e^-$.
+
+Double the reduction, add, and cancel $\text{H}^+$ and water:
+
+$$2\text{MnO}_4^-+\text{I}^-+2\text{H}^+\rightarrow2\text{MnO}_2+\text{IO}_3^-+\text{H}_2\text{O}$$
+
+**Then change to base.** Add $2\text{OH}^-$ to both sides. On the left $2\text{H}^++2\text{OH}^-$ become $2\text{H}_2\text{O}$, and one of them cancels against the water on the right:
+
+$$2\text{MnO}_4^-+\text{I}^-+\text{H}_2\text{O}\rightarrow2\text{MnO}_2+\text{IO}_3^-+2\text{OH}^-$$
+
+**Check.** O: $8+1 = 9$ on the left, $4+3+2 = 9$ on the right. H: 2 and 2. Charge: $-2-1 = -3$ and $-1-2 = -3$. A basic equation must not contain $\text{H}^+$. If yours still does, the last step is missing.
 
 ## Common mistakes
 

@@ -1,0 +1,234 @@
+---
+id: midterm-test-b
+title: 'Midterm-style test B: electrostatics and circuits'
+description: 'Fifteen new questions from Coulomb''s law to RC circuits, at midterm level.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: notes
+id: midterm-test-b-notes
+title: 'How to use this test'
+:::
+
+# Midterm-style test B: electrostatics and circuits
+
+This test covers charge, field, Gauss's law, potential, capacitors and DC circuits. Allow 80 minutes. It is our own test, not a copy or a prediction of any SFU exam.
+
+Before you calculate, write one line for each question: *which principle, and why*. If you can't finish that line, no formula will rescue the question.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: midterm-test-b-test
+title: 'Test B'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'A $+2.00\ \mathrm{\mu C}$ charge is at the origin, $+3.00\ \mathrm{\mu C}$ is at $(0.300\ \mathrm m,0)$ and $-4.00\ \mathrm{\mu C}$ is at $(0,0.400\ \mathrm m)$. What is the size of the net force on the charge at the origin, in N?'
+answer: 0.749
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'The two forces are perpendicular.'
+explanation: '$F_1=k(6.00\times10^{-12})/0.0900=0.599$ N along $-x$, and $F_2=k(8.00\times10^{-12})/0.160=0.450$ N along $+y$. Net: $\sqrt{0.599^2+0.450^2}=0.749$ N.'
+```
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Charges of $+5.00$ nC and $-5.00$ nC are 6.00 cm apart. What is the size of the field at a point 4.00 cm from the line joining them, on its perpendicular bisector, in N/C?'
+answer: 21600
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Which components cancel for charges of *opposite* sign?'
+explanation: 'Each charge is 5.00 cm away and gives $k(5.00\times10^{-9})/(0.0500)^2=1.798\times10^{4}$ N/C. The components parallel to the line joining them add, each with factor $3/5$: $2(1.798\times10^4)(0.600)=2.16\times10^{4}$ N/C.'
+```
+```mcf-question
+id: q3
+type: multiple_choice
+prompt: 'A charge outside a closed surface is moved closer to it, but stays outside. The **net** flux through the surface'
+options:
+  - id: a
+    text: 'changes sign.'
+    feedback: 'The charge inside hasn''t changed.'
+  - id: b
+    text: 'increases.'
+    feedback: 'The field at the near side grows, but as much more goes in as comes out.'
+  - id: c
+    text: 'stays the same.'
+    feedback: 'Correct: only the charge inside counts.'
+  - id: d
+    text: 'decreases.'
+    feedback: 'Inward and outward parts grow equally.'
+answer: c
+hint: 'Gauss''s law.'
+explanation: '$\Phi=q_\text{enc}/\varepsilon_0$. Lines from the outside charge that enter also leave, wherever it is.'
+```
+```mcf-question
+id: q4
+type: numeric
+prompt: 'A uniformly charged insulating ball has radius $R$. At $r=R/2$ the field is $3.00\times10^3$ N/C. What is it at $r=2R$, in N/C?'
+answer: 1500
+unit: 'N/C'
+tolerance:
+  relative: 0.015
+hint: 'Go through the surface value: proportional to $r$ inside, to $1/r^2$ outside.'
+explanation: 'Surface: $2(3.00\times10^3)=6.00\times10^3$ N/C. At $2R$ it''s a quarter of that: $1.50\times10^{3}$ N/C.'
+```
+```mcf-question
+id: q5
+type: numeric
+prompt: 'A long wire with $+30.0$ nC/m runs along the axis of a long thin metal tube with $-50.0$ nC/m. What is the size of the field 10.0 cm from the axis, outside the tube, in N/C?'
+answer: 3600
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'A cylinder around both.'
+explanation: 'The enclosed charge per length is $-20.0$ nC/m, so $E=\dfrac{2k(20.0\times10^{-9})}{0.100}=3.60\times10^{3}$ N/C, pointing inward.'
+```
+```mcf-question
+id: q6
+type: numeric
+prompt: 'A proton starts from rest at a point where $V=+900$ V and is pushed by the field to a point where $V=0$. What is its speed there, in m/s?'
+answer: 415000
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$\frac12mv^2=q\,\Delta V$.'
+explanation: '$v=\sqrt{\dfrac{2(1.60\times10^{-19})(900)}{1.67\times10^{-27}}}=4.15\times10^{5}$ m/s.'
+```
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: 'A graph of $V$ against $x$ has a smooth peak of 80 V at $x=2.0$ m. At that point, $E_x$ is'
+options:
+  - id: a
+    text: '80 V/m.'
+    feedback: 'That''s the value of $V$, with the wrong unit.'
+  - id: b
+    text: '$-40$ V/m.'
+    feedback: '$-V/x$ isn''t minus the slope.'
+  - id: c
+    text: '0 V/m.'
+    feedback: 'Correct: the slope is zero at the peak.'
+  - id: d
+    text: '40 V/m.'
+    feedback: '$V/x$ isn''t the slope.'
+answer: c
+hint: '$E_x=-dV/dx$.'
+explanation: 'At a smooth maximum $dV/dx=0$, so $E_x=0$, however large $V$ is.'
+```
+```mcf-question
+id: q8
+type: numeric
+prompt: 'A metal ball of radius 5.00 cm carries $+10.0$ nC. It sits in the centre of a neutral metal shell with inner radius 10.0 cm and outer radius 12.0 cm. What is the potential of the ball, in V (zero at infinity)?'
+answer: 1650
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Work inward from infinity. Inside the metal of the shell the potential doesn''t change.'
+explanation: 'From infinity to 12 cm: $kq/0.120=749$ V. Through the metal: no change. From 10 cm to 5 cm: $kq\left(\frac1{0.0500}-\frac1{0.100}\right)=899$ V. Total: $1.65\times10^{3}$ V.'
+```
+```mcf-question
+id: q9
+type: numeric
+prompt: 'A $3.00\ \mathrm{\mu F}$ and a $6.00\ \mathrm{\mu F}$ capacitor are in series. This pair is in parallel with $6.00\ \mathrm{\mu F}$, and the whole group is in series with $8.00\ \mathrm{\mu F}$ across 12.0 V. What is the voltage across the $3.00\ \mathrm{\mu F}$ capacitor, in V?'
+answer: 4.00
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'First find the voltage across the group.'
+explanation: 'The pair is $2.00\ \mathrm{\mu F}$ and the group $8.00\ \mathrm{\mu F}$. In series with an equal $8.00\ \mathrm{\mu F}$, the group gets 6.00 V. The pair holds $(2.00)(6.00)=12.0\ \mathrm{\mu C}$, so the $3.00\ \mathrm{\mu F}$ has $12.0/3.00=4.00$ V.'
+```
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A 100 pF air capacitor stays connected to a 200 V source while a dielectric with $\kappa=3.00$ is slid in and fills the gap. How much **additional** charge flows from the source, in nC?'
+answer: 40.0
+unit: 'nC'
+tolerance:
+  relative: 0.02
+hint: '$V$ is fixed, and $C$ triples.'
+explanation: '$Q$ goes from 20.0 nC to 60.0 nC: 40.0 nC more.'
+```
+```mcf-question
+id: q11
+type: numeric
+prompt: 'A battery with emf 12.0 V and internal resistance $0.500\ \Omega$ supplies a $5.50\ \Omega$ load for 10.0 minutes. How much energy does the **load** receive, in J?'
+answer: 13200
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: 'Some of the energy stays in the battery.'
+explanation: '$I=12.0/6.00=2.00$ A. $P=I^2R=22.0$ W, and in 600 s: $1.32\times10^{4}$ J. (The battery itself warms with another 1200 J.)'
+```
+```mcf-question
+id: q12
+type: numeric
+prompt: 'Two batteries, 10.0 V and 4.00 V, each with a $2.00\ \Omega$ resistor in series, are connected in parallel (plus to plus) across a $4.00\ \Omega$ resistor. What is the current through the $4.00\ \Omega$ resistor, in A?'
+answer: 1.40
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Use the potential of the upper node as the unknown.'
+explanation: '$\dfrac{10.0-V}{2.00}+\dfrac{4.00-V}{2.00}=\dfrac V{4.00}$ gives $7.00=1.25V$, $V=5.60$ V, and $I=5.60/4.00=1.40$ A. (The 4.00 V battery is being charged with 0.80 A.)'
+```
+```mcf-question
+id: q13
+type: numeric
+prompt: 'An empty $8.00\ \mathrm{\mu F}$ capacitor is charged by a 9.00 V battery through $250\ \mathrm{k\Omega}$. When does its voltage reach 6.00 V, in s?'
+answer: 2.20
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: '$V=\varepsilon(1-e^{-t/\tau})$.'
+explanation: '$\tau=2.00$ s. $e^{-t/\tau}=1-6.00/9.00=\frac13$, so $t=2.00\ln3=2.20$ s.'
+```
+```mcf-question
+id: q14
+type: multiple_choice
+prompt: 'An ideal 12 V battery is in series with $R_1=4.0\ \Omega$ and then a parallel pair: $R_2=8.0\ \Omega$ and an empty capacitor. The battery current **just after** the switch closes is'
+options:
+  - id: a
+    text: '3.0 A'
+    feedback: 'Correct: the empty capacitor acts like a wire and bypasses $R_2$.'
+  - id: b
+    text: '0 A'
+    feedback: 'The capacitor''s branch is open only when the capacitor is full.'
+  - id: c
+    text: '1.5 A'
+    feedback: 'This leaves out $R_1$.'
+  - id: d
+    text: '1.0 A'
+    feedback: 'That''s after a long time, when the capacitor is full.'
+answer: a
+hint: 'What''s the voltage across an empty capacitor?'
+explanation: '$V_C=0$ at first, so $R_2$ has no voltage and all 12 V is across $R_1$: $I=12/4.0=3.0$ A.'
+```
+```mcf-question
+id: q15
+type: multiple_select
+prompt: 'A solid, isolated metal object has a net negative charge and is in equilibrium. Which statements are true?'
+options:
+  - id: a
+    text: 'The potential is the same everywhere in the metal.'
+  - id: b
+    text: 'The potential inside is zero because the field inside is zero.'
+  - id: c
+    text: 'The surface charge density is the same everywhere, whatever the shape.'
+  - id: d
+    text: 'Just outside, the field is perpendicular to the surface.'
+  - id: e
+    text: 'All of the excess charge is on the surface.'
+answer: [a, d, e]
+scoring: partial
+hint: 'Zero field means that the potential doesn''t *change*.'
+explanation: 'The first three follow from $\vec E=0$ inside. $\sigma$ is larger where the surface is sharply curved. The potential is constant, but here it''s negative relative to infinity, not zero.'
+```
+
+:::mcf-end

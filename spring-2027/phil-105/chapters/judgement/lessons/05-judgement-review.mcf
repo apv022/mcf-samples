@@ -121,7 +121,7 @@ options:
     text: 'The museum had 4000 visitors last year.'
     feedback: 'A factual premise that would support "hardly anyone goes".'
   - id: c
-    text: 'Nobody likes museums.'
+    text: 'Nobody likes museums, and nobody ever has liked them much.'
     feedback: 'A factual claim, and stronger than needed.'
   - id: d
     text: 'Money spent on something that few people use is wasted.'
@@ -142,7 +142,7 @@ options:
     text: 'Look for a study with the opposite result and stop there.'
     feedback: 'One-sided search.'
   - id: b
-    text: 'Point out that the researchers support the policy.'
+    text: 'Point out that the researchers support the policy, and that some of them may even have been paid for their work on it by the government.'
     feedback: 'It attacks the people and not the methods.'
   - id: c
     text: 'Accept the policy completely.'
@@ -193,7 +193,7 @@ prompt: |-
   The principle "Never treat people differently" is challenged by the case of giving a front seat to someone on crutches. Which refinement handles the case best?
 options:
   - id: a
-    text: '"Never treat people differently, except on buses."'
+    text: '"Never treat people differently, except on buses, trains and other public transport."'
     feedback: 'Ad hoc: it fits the one case and explains nothing.'
   - id: b
     text: '"Don''t treat people differently without a relevant difference between them."'
@@ -223,7 +223,7 @@ options:
     text: 'More members are added.'
     feedback: 'More people to follow the chair.'
   - id: c
-    text: 'The committee holds longer discussions.'
+    text: 'The committee holds longer discussions, with more time for each speaker.'
     feedback: 'The chair still speaks first.'
   - id: d
     text: 'Everyone writes down scores before anyone speaks.'
@@ -249,7 +249,7 @@ options:
     text: 'How bad a flood would be, what the dike costs, and how that compares with other uses of the money'
     feedback: 'Right.'
   - id: d
-    text: 'A better estimate of the risk; nothing else'
+    text: 'A better estimate of the risk; nothing else, such as whether it is 1% or 1.2% in a year; nothing else could matter'
     feedback: 'Even with an exact risk, the values are still missing.'
 answer: c
 hint: 'A probability alone never tells you what to do.'

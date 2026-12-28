@@ -1,7 +1,7 @@
 ---
 id: vsepr
 title: "\"Molecular shape: VSEPR\""
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: vsepr
     statement: "Predict electron and molecular geometry and bond angles from a Lewis structure."
@@ -82,6 +82,20 @@ $\text{ICl}_4^-$: $7+28+1 = 36$ electrons. Four bonds (8) and 12 lone pairs on C
 $\text{I}_3^-$: $21+1 = 22$ electrons. Two bonds (4), six lone pairs outside (12), 6 left: three lone pairs on the central I. SN 5, all three equatorial: **linear**, 180°.
 
 **Check.** $\text{XeF}_4$ and $\text{XeF}_2$ are isoelectronic with these and have the same shapes.
+
+## Worked example 3: a molecule with several centres
+
+*Describe the geometry of urea, $\text{(H}_2\text{N)}_2\text{C=O}$.*
+
+**Count.** $4+6+2(5)+4(1) = 24$ electrons. Bonds: 4 N–H, 2 C–N, C=O (2): 8 pairs, 16 electrons. 8 are left: two lone pairs on O, one on each N.
+
+**Carbon.** Three domains (C=O counts once), no lone pair: trigonal planar, about 120°. The double bond needs a little more room, so O–C–N is slightly larger (near 121°) and N–C–N slightly smaller (near 117°).
+
+**Nitrogen.** Three bonds and a lone pair: SN 4, trigonal pyramidal, below 109.5°. That is the prediction.
+
+**What is measured?** In solid urea the nitrogens are practically *planar*. The reason is resonance: the lone pair of N can form a second bond to carbon while the C=O pair moves to oxygen, $\text{H}_2\text{N}^+\text{=C–O}^-$. For this the lone pair must be in a p orbital, which flattens the nitrogen.
+
+**Rule.** VSEPR looks at one structure at a time. If a lone pair stands next to a double bond, expect a flatter shape than the count suggests. The same happens in amides and thus in every protein.
 
 ## Common mistakes
 

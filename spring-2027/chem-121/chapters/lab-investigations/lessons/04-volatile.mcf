@@ -229,15 +229,15 @@ explanation: |-
 id: s7
 type: numeric
 prompt: |-
-  The volume of the flask was measured as 152.4 mL, but the vapour in fact fills only 151.9 mL because of the foil. By what percentage is $M$ affected? Give the size to one significant figure.
-answer: 0.3
+  The volume of the flask was measured as 152.4 mL, but the vapour in fact fills only 151.9 mL because of the foil. By what percentage is $M$ affected? Give the size to two significant figures.
+answer: 0.33
 unit: "%"
 tolerance:
-  relative: 0.05
+  absolute: 0.01
 hint: |-
   $M\propto1/V$.
 explanation: |-
-  $0.5/152 = 0.33\% \approx 0.3\%$. $V$ too large makes $M$ slightly too *small*. That is negligible against the scatter of 1.7%.
+  $0.5/151.9 = 0.33\%$. $V$ too large makes $M$ slightly too *small*. That is negligible against the scatter of 1.7%.
 ```
 
 :::mcf-end

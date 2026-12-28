@@ -1,0 +1,10 @@
+id: reference
+title: Reference
+description: 'Syntax and formula sheets, vocabulary, method guide, Octave differences and sources.'
+lessons:
+- lessons/01-syntax.mcf
+- lessons/02-methods.mcf
+- lessons/03-errors.mcf
+- lessons/04-octave.mcf
+- lessons/05-vocabulary.mcf
+- lessons/06-sources.mcf

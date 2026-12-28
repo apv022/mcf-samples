@@ -1,0 +1,249 @@
+---
+id: taylor-error
+title: "Taylor polynomials and how wrong they are"
+description: "Cut the series off, bound the error, and choose the degree that a given accuracy needs."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: taylor-poly
+    statement: "Write the Taylor polynomial of degree n at a centre and use it to approximate values."
+  - id: taylor-bound
+    statement: "Bound the error with Taylor's inequality or the alternating series estimate, and choose the degree or the range of x for a given accuracy."
+completion:
+  all:
+    - activity: terr-notes
+      requirement: viewed
+    - activity: terr-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: terr-notes
+title: "An approximation without an error bound is a rumour"
+:::
+
+## Cutting the series off
+
+The **Taylor polynomial of degree $n$** at $c$ keeps the terms up to $(x-c)^n$:
+$$T_n(x)=f(c)+f'(c)(x-c)+\frac{f''(c)}{2!}(x-c)^2+\dots+\frac{f^{(n)}(c)}{n!}(x-c)^n .$$
+$T_1$ is the tangent line from first-term calculus, and $T_2$ the parabola that also has the right curvature. $T_n$ is the only polynomial of degree at most $n$ whose value and first $n$ derivatives at $c$ all agree with those of $f$.
+
+What we leave out is the **remainder** $R_n(x)=f(x)-T_n(x)$. The rest of this lesson is about controlling it.
+
+## Taylor's inequality
+
+> If $|f^{(n+1)}(t)|\le M$ for all $t$ between $c$ and $x$, then
+> $$|R_n(x)|\le\frac{M}{(n+1)!}\,|x-c|^{n+1}.$$
+
+It looks like the *next* term of the series, with the derivative replaced by its worst value on the interval.
+
+**Why, for $n=1$, $c=0$, $x>0$.** Suppose $|f''|\le M$. Integrate $-M\le f''(t)\le M$ from 0 to $t$: $-Mt\le f'(t)-f'(0)\le Mt$. Integrate again from 0 to $x$: $-\frac{Mx^2}2\le f(x)-f(0)-f'(0)x\le\frac{Mx^2}2$. That is the claim. For larger $n$ you integrate more often, and the factorial builds up from $\frac{x^2}2,\frac{x^3}{3\cdot2},\dots$
+
+**How to find $M$.** Take the $(n+1)$-st derivative and look for its largest size **between $c$ and $x$**. If it is monotone there, the maximum is at an end. $M$ only has to be *an* upper bound: round it up to something friendly.
+
+If the series at your $x$ alternates with decreasing terms, you may use the quicker bound "first omitted term" instead.
+
+## Worked example 1: a square root by hand
+
+**Problem.** Approximate $\sqrt{4.2}$ with $T_2$ at $c=4$ and bound the error.
+
+**Approximate.** From the previous lesson, $T_2(x)=2+\frac{x-4}4-\frac{(x-4)^2}{64}$. So $T_2(4.2)=2+0.05-0.000625=2.049375$.
+
+**Bound.** $f'''(x)=\frac38x^{-5/2}$ is positive and decreasing. On $[4,4.2]$ it is largest at 4: $M=\frac38\cdot\frac1{32}=0.01172$. Hence
+$$|R_2|\le\frac{0.01172}{3!}(0.2)^3=1.6\times10^{-5}.$$
+
+**Check.** $\sqrt{4.2}=2.0493902$. The actual error is $1.5\times10^{-5}$, just under the bound ✓.
+
+## Worked example 2: how many terms?
+
+**Problem.** Which degree is enough to compute $e^x$ for *every* $x$ in $[-1,1]$ with an error below $10^{-4}$?
+
+**Solve.** All derivatives are $e^t\le e<3$ on this interval, so take $M=3$. And $|x|\le1$. We need
+$$\frac3{(n+1)!}<10^{-4}\iff(n+1)!>30\,000 .$$
+$7!=5040$ is too small and $8!=40\,320$ is enough. So $n=7$.
+
+For instance, $e\approx T_7(1)=2.718254$, while $e=2.718282$.
+
+## Worked example 3: how far can I go?
+
+**Problem.** For which $x$ does $\sin x\approx x-\frac{x^3}6$ have an error below 0.001?
+
+**Solve.** The next term is $\frac{x^5}{120}$. The sine series alternates, and its terms decrease here, so the error is at most $\frac{|x|^5}{120}$. This is below 0.001 when $|x|<(0.12)^{1/5}=0.654$ rad, about 37°.
+
+There are always three quantities: **degree, range, accuracy**. If you fix two, you can solve for the third.
+
+## When does the Taylor series equal the function?
+
+$f(x)$ equals its Taylor series exactly when $R_n(x)\to0$ as $n\to\infty$.
+
+**For $\sin x$:** every derivative is $\pm\sin$ or $\pm\cos$, so $M=1$ for all $n$, and
+$$|R_n(x)|\le\frac{|x|^{n+1}}{(n+1)!}\to0\quad\text{for every fixed }x,$$
+because factorials beat powers. So the series really is $\sin x$, for all $x$. For $e^x$ the same works with $M=e^{|x|}$, which doesn't depend on $n$.
+
+This is not automatic. The function with $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$ has *all* derivatives equal to 0 at 0. Its Maclaurin series is $0+0+0+\dots$, which converges everywhere, to the wrong function.
+
+## Bigger degree isn't a cure for a bad x
+
+$\ln(1+x)=x-\frac{x^2}2+\dots$ at $x=2$: the polynomials give $2,\ 0,\ 2.67,\ -1.33,\ 5.07,\dots$ and get worse and worse, because $x=2$ lies outside the interval of convergence. **Stay close to the centre.** To get $\ln3$ from this series, use $\ln3=-\ln\frac13$, or change the centre.
+
+## Common mistakes
+
+- **Evaluating $M$ at the centre by habit.** It is the maximum on the whole interval between $c$ and $x$.
+- **Mismatched indices.** The bound for $T_n$ uses the derivative number $n+1$, the factorial $(n+1)!$ and the power $n+1$.
+- **Forgetting that $T_3$ and $T_4$ of the sine are the same.** The coefficient of $x^4$ is 0, so you may use the better bound with $n=4$.
+- **Degrees.** Everything is in radians.
+
+## Recap
+
+- $T_n$ = Taylor series up to degree $n$.
+- $|R_n|\le\dfrac{M|x-c|^{n+1}}{(n+1)!}$ with $M\ge|f^{(n+1)}|$ between $c$ and $x$.
+- Alternating with decreasing terms: first omitted term.
+- $f$ equals its series where $R_n\to0$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: terr-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Use the degree-2 Taylor polynomial of $\ln x$ at $c=1$ to approximate $\ln1.1$. Give 3 decimal places.'
+answer: 0.095
+tolerance: {absolute: 0.0002}
+hint: '$T_2(x)=(x-1)-\frac12(x-1)^2$.'
+explanation: '$0.1-\frac{0.01}2=0.095$. The true value is 0.09531.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Bound the error of the previous approximation ($\ln1.1$ with $T_2$ at $c=1$) with Taylor''s inequality. Use the smallest possible $M$, and give the bound to 6 decimal places.'
+answer: 0.000333
+tolerance: {absolute: 0.000003}
+hint: '$f''''''(x)=\frac2{x^3}$. Where on $[1,1.1]$ is it largest?'
+explanation: '$M=2$ (at $x=1$). $|R_2|\le\frac2{3!}(0.1)^3=0.000333$. The actual error is 0.00031.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What is the smallest degree $n$ for which Taylor''s inequality with $M=2$ guarantees that $T_n(0.5)$ for $e^x$ at $c=0$ has an error below $10^{-5}$?'
+answer: 6
+tolerance: {absolute: 0}
+hint: 'You need $\frac{2(0.5)^{n+1}}{(n+1)!}<10^{-5}$. Try $n=5$ and $n=6$.'
+explanation: '$n=5$: $\frac{2(0.015625)}{720}=4.3\times10^{-5}$, too large. $n=6$: $\frac{2(0.0078125)}{5040}=3.1\times10^{-6}$ ✓. ($M=2$ is allowed, because $e^{0.5}=1.65<2$.)'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'You use $\cos x\approx1-\dfrac{x^2}2+\dfrac{x^4}{24}$ for $|x|\le0.5$. What bound for the error does the first omitted term give at worst? Answer in units of $10^{-5}$, to 2 decimal places.'
+answer: 2.17
+tolerance: {absolute: 0.02}
+hint: 'The next term is $\frac{x^6}{720}$.'
+explanation: '$\dfrac{0.5^6}{720}=\dfrac{0.015625}{720}=2.17\times10^{-5}$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'You bound the error of $T_3$ for $f(x)=\sqrt[3]x$ at $c=8$, used at $x=7$. What is the correct $M$?'
+options:
+  - {id: a, text: 'the maximum of $|f^{(3)}|$ on $[7,8]$', feedback: 'For $T_3$ you need the next derivative, number 4.'}
+  - {id: b, text: '$|f^{(4)}(8)|$', feedback: 'The centre is convenient, but $|f^{(4)}|$ is larger at 7.'}
+  - {id: c, text: '$|f^{(4)}(7)|$, or any number above it', feedback: 'Correct.'}
+  - {id: d, text: 'the maximum of $|f^{(4)}|$ on $[0,8]$', feedback: 'That is infinite. Only the interval between $c$ and $x$ counts.'}
+answer: c
+hint: '$|f^{(4)}|$ is a constant times $x^{-11/3}$.'
+explanation: '$|f^{(4)}(x)|=\frac{80}{81}x^{-11/3}$ is decreasing, so on $[7,8]$ it is largest at the left end, $x=7$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'For which $|x|$ (in rad) does the first omitted term guarantee that $\cos x\approx1-\dfrac{x^2}2$ has an error below 0.0005? Give the upper limit to 3 decimal places.'
+answer: 0.331
+tolerance: {absolute: 0.001}
+hint: 'Solve $\frac{x^4}{24}<0.0005$.'
+explanation: '$x^4<0.012$, so $|x|<0.012^{1/4}=0.331$ rad, about 19°.'
+```
+
+```mcf-question
+id: p7
+type: ordering
+prompt: 'Put the steps of the proof that $\sin x$ equals its Maclaurin series for every $x$ in order.'
+items:
+  - {id: s1, text: 'Hence $|R_n(x)|\le\frac{|x|^{n+1}}{(n+1)!}$ for every $n$.'}
+  - {id: s2, text: 'So $R_n(x)=\sin x-T_n(x)\to0$, which means that the partial sums $T_n(x)$ converge to $\sin x$.'}
+  - {id: s3, text: 'Every derivative of $\sin$ is $\pm\sin$ or $\pm\cos$, so $M=1$ works in Taylor''s inequality for every $n$.'}
+  - {id: s4, text: 'For fixed $x$, the terms $\frac{|x|^{n+1}}{(n+1)!}$ tend to 0, because $\sum\frac{|x|^n}{n!}$ converges by the ratio test.'}
+  - {id: s5, text: 'Fix a number $x$ and let $T_n$ be the Taylor polynomial of degree $n$ at 0.'}
+answer: [s5, s3, s1, s4, s2]
+scoring: partial
+hint: 'The bound must come before its limit.'
+explanation: 'Fix $x$, bound the derivatives, apply the inequality, show that the bound tends to 0, conclude. The nice detail is that the terms of a convergent series must tend to 0.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: terr-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Approximate $\sqrt[3]{8.3}$ with the Taylor polynomial of degree 1 at $c=8$, to 3 decimal places.'
+answer: 2.025
+tolerance: {absolute: 0.0005}
+explanation: '$f''(8)=\frac13\cdot8^{-2/3}=\frac1{12}$. $T_1(8.3)=2+\frac{0.3}{12}=2.025$.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Bound the error of that approximation of $\sqrt[3]{8.3}$ with Taylor''s inequality and the smallest possible $M$. Answer in units of $10^{-4}$, to 2 decimal places.'
+answer: 3.13
+tolerance: {absolute: 0.03}
+explanation: '$f''''(x)=-\frac29x^{-5/3}$, and its size is largest at 8: $\frac2{9\cdot32}=0.006944$. $|R_1|\le\frac{0.006944}2(0.3)^2=3.125\times10^{-4}$.'
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'You want $\ln2.5$ and use $T_{20}$ of $\ln(1+x)$ at 0, with $x=1.5$. What happens?'
+options:
+  - {id: a, text: 'The result is excellent, because 20 is a high degree.', feedback: 'The size of the last term is $\frac{1.5^{20}}{20}\approx166$.'}
+  - {id: b, text: 'The result is useless, because 1.5 lies outside the interval of convergence.', feedback: 'Correct.'}
+  - {id: c, text: 'The error is at most the first omitted term, so it is small.', feedback: 'The terms grow, so the alternating estimate does not apply.'}
+  - {id: d, text: 'It would work with $T_{50}$.', feedback: 'It gets worse with every further term.'}
+answer: b
+explanation: 'The series converges only for $-1<x\le1$. A better way: $\ln2.5=-\ln0.4=-\ln(1-0.6)$, or $\ln2.5=\ln2+\ln1.25$.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'You compute $\sin1$ from the Maclaurin series with an error below $10^{-6}$, judged by the first omitted term. What is the smallest degree of the polynomial you need?'
+answer: 9
+tolerance: {absolute: 0}
+explanation: 'The sizes of the terms: $\frac1{9!}=2.8\times10^{-6}$ is still too large to omit, $\frac1{11!}=2.5\times10^{-8}$ is small enough. So you need the terms up to $x^9$.'
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'If the Taylor series of $f$ at 0 converges for all $x$, then it converges to $f(x)$ for all $x$.'
+answer: false
+explanation: 'Counterexample: $f(x)=e^{-1/x^2}$, $f(0)=0$. All its derivatives at 0 are 0, so its series is 0 everywhere, but $f(x)>0$ for $x\ne0$. You have to show that $R_n(x)\to0$.'
+```
+
+:::mcf-end

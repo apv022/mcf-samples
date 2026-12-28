@@ -1,0 +1,203 @@
+---
+id: power-series-review
+title: "Chapter review: power series"
+description: "Mixed problems: intervals, expansions, errors and applications."
+estimated_duration: PT75M
+completion:
+  all:
+    - activity: ch9-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch9-map
+title: "Three directions"
+:::
+
+Questions about power series run in three directions:
+
+1. **Series given, where does it converge?** Ratio test on the whole term, then both endpoints.
+2. **Function given, find the series.** First try to get it from a known one: factor out a constant, substitute, multiply, differentiate, integrate. Use derivatives only if that fails or if the centre isn't 0.
+3. **Series known, use it.** Limits, integrals, sums, derivatives at the centre, approximations. Say what the error is.
+
+Two reflexes save marks: write out the first three nonzero terms of everything, and check an expansion at one small value of $x$ with a calculator.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch9-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: multiple_choice
+prompt: 'What is the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(3x-6)^n}{n}$?'
+options:
+  - {id: a, text: '$\left[\frac53,\frac73\right)$', feedback: 'Correct.'}
+  - {id: b, text: '$[-1,1)$', feedback: 'That is the interval for $3x-6$. Solve for $x$.'}
+  - {id: c, text: '$[5,7)$', feedback: 'Divide the 6 by 3 as well: $3x-6=3(x-2)$.'}
+  - {id: d, text: '$\left(\frac53,\frac73\right]$', feedback: 'At $x=\frac73$ the series is $\sum\frac1n$.'}
+answer: a
+hint: '$-1<3x-6<1$.'
+explanation: '$5<3x<7$. At $x=\frac73$: harmonic, diverges. At $x=\frac53$: alternating harmonic, converges.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=0}^\infty\frac{(3n)!}{(n!)^3}x^n$, to 3 decimal places.'
+answer: 0.037
+tolerance: {absolute: 0.0005}
+hint: 'The ratio of the coefficients tends to a whole number.'
+explanation: '$\dfrac{(3n+3)(3n+2)(3n+1)}{(n+1)^3}\to27$, so $R=\frac1{27}\approx0.037$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'What is the coefficient of $x^4$ in the power series of $\dfrac{x}{(1-2x)^2}$ at 0?'
+answer: 32
+tolerance: {absolute: 0.05}
+hint: '$\frac1{(1-u)^2}=\sum_{n\ge1}nu^{n-1}$ with $u=2x$.'
+explanation: '$x\sum n(2x)^{n-1}=\sum n2^{n-1}x^n$. For $n=4$: $4\cdot8=32$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Let $f(x)=x^3e^{x^2}$. Find $f^{(7)}(0)$.'
+answer: 2520
+tolerance: {absolute: 1}
+hint: 'Find the coefficient of $x^7$.'
+explanation: '$x^3\left(1+x^2+\frac{x^4}2+\dots\right)$: $a_7=\frac12$, and $7!\cdot\frac12=2520$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Find $\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}$, to 3 decimal places.'
+answer: 0.333
+tolerance: {absolute: 0.001}
+hint: 'Expand both terms up to $x^3$.'
+explanation: '$\left(x-\frac{x^3}6\right)-\left(x-\frac{x^3}2\right)=\frac{x^3}3$ plus higher powers. The limit is $\frac13$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'Use a series to find $\displaystyle\int_0^{0.3}\cos\left(\sqrt x\right)dx$ to 4 decimal places.'
+answer: 0.2779
+tolerance: {absolute: 0.0001}
+hint: '$\cos\sqrt x=1-\frac x2+\frac{x^2}{24}-\dots$'
+explanation: '$0.3-\frac{0.09}4+\frac{0.027}{72}-\frac{0.0081}{2880}=0.3-0.0225+0.000375-0.0000028=0.27787\approx0.2779$. The series has only whole powers of $x$, although the integrand contains a root.'
+```
+
+```mcf-question
+id: q7
+type: matching
+prompt: 'Match each sum to its value.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum_{n=0}^\infty\frac{(\ln3)^n}{n!}$'}
+  - {id: m2, text: '$\displaystyle\sum_{n=1}^\infty\frac{1}{n\,2^n}$'}
+  - {id: m3, text: '$\displaystyle\sum_{n=0}^\infty\frac{(-1)^n\pi^{2n+1}}{2^{2n+1}(2n+1)!}$'}
+  - {id: m4, text: '$\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}$'}
+responses:
+  - {id: r1, text: '$1$'}
+  - {id: r2, text: '$\dfrac\pi4$'}
+  - {id: r3, text: '$3$'}
+  - {id: r4, text: '$\ln2$'}
+answer: {m1: r3, m2: r4, m3: r1, m4: r2}
+scoring: partial
+hint: 'Read the denominators.'
+explanation: 'm1: $e^{\ln3}$. m2: $-\ln\left(1-\frac12\right)$. m3: $\sin\frac\pi2$. m4: $\arctan1$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Find the coefficient of $(x-1)^3$ in the Taylor series of $x\ln x$ at $c=1$, to 4 decimal places.'
+answer: -0.1667
+tolerance: {absolute: 0.0005}
+hint: '$f''(x)=\ln x+1$. Go on from there.'
+explanation: '$f''''=\frac1x$, $f''''''=-\frac1{x^2}$, so $f''''''(1)=-1$. The coefficient is $\frac{-1}{3!}\approx-0.1667$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'You approximate $\dfrac1{\sqrt x}$ by $T_1$ at $c=1$ for $1\le x\le1.2$. Which error bound does Taylor''s inequality give with the smallest $M$ that works on the whole interval?'
+answer: 0.015
+tolerance: {absolute: 0.0002}
+hint: '$f''''(x)=\frac34x^{-5/2}$.'
+explanation: '$M=\frac34$ at $x=1$, and $|x-1|\le0.2$: $\frac{0.75}2(0.2)^2=0.015$. (The largest actual error is $\frac1{\sqrt{1.2}}-0.9=0.0129$.)'
+```
+
+```mcf-question
+id: q10
+type: multiple_choice
+prompt: 'The Maclaurin series of $f$ starts $2-3x+0x^2+4x^3+\dots$ What is true at $x=0$?'
+options:
+  - {id: a, text: '$f$ is decreasing, and $f''''''(0)=24$.', feedback: 'Correct.'}
+  - {id: b, text: '$f$ is decreasing, and $f''''''(0)=4$.', feedback: 'Multiply the coefficient by $3!$.'}
+  - {id: c, text: '$f$ has a minimum there, because $f''''(0)=0$.', feedback: '$f''(0)=-3\ne0$, so it is no extremum.'}
+  - {id: d, text: '$f$ is concave up there.', feedback: '$f''''(0)=0$. The sign changes from $-$ to $+$, so it is an inflection point.'}
+answer: a
+hint: '$f^{(n)}(0)=n!\,a_n$.'
+explanation: '$f''(0)=-3<0$ and $f''''''(0)=3!\cdot4=24$. Since $f''''$ is increasing through 0, the point is an inflection point.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'What is the smallest number of nonzero terms of $\arctan x=x-\frac{x^3}3+\frac{x^5}5-\dots$ that gives $\arctan0.2$ with an error below $10^{-6}$, judged by the first omitted term?'
+answer: 4
+tolerance: {absolute: 0}
+hint: 'Compute $\frac{0.2^7}7$ and $\frac{0.2^9}9$.'
+explanation: '$\frac{0.2^7}7=1.8\times10^{-6}$ is too large to omit. $\frac{0.2^9}9=5.7\times10^{-8}$ is fine. So keep the terms with $x,x^3,x^5,x^7$: four terms.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: 'The period of a pendulum with amplitude $\theta_0$ (in rad) is $T=T_0\left(1+\dfrac{\theta_0^2}{16}+\dots\right)$. By how many percent is the simple formula $T_0$ too small at an amplitude of 20°? Use the term shown, and give 2 decimal places.'
+answer: 0.76
+unit: "%"
+tolerance: {absolute: 0.01}
+hint: 'Convert to radians first.'
+explanation: '$\theta_0=0.3491$ rad and $\frac{0.12185}{16}=0.0076=0.76\,\%$. For a clock this is a lot: 11 minutes per day.'
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: 'What is the power series of $\ln(5-x)$ at 0?'
+options:
+  - {id: a, text: '$\ln5-\displaystyle\sum_{n=1}^\infty\frac{x^n}{n\,5^n}$', feedback: 'Correct.'}
+  - {id: b, text: '$-\displaystyle\sum_{n=1}^\infty\frac{x^n}{n\,5^n}$', feedback: 'At $x=0$ it must give $\ln5$. The constant of integration is missing.'}
+  - {id: c, text: '$\ln5+\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n\,5^n}$', feedback: 'That is $\ln(5+x)$.'}
+  - {id: d, text: '$5-\displaystyle\sum_{n=1}^\infty\frac{x^n}{n}$', feedback: 'Use $\ln(5-x)=\ln5+\ln\left(1-\frac x5\right)$.'}
+answer: a
+hint: 'Take the 5 out with a log law.'
+explanation: '$\ln5+\ln\left(1-\frac x5\right)=\ln5-\sum\frac1n\left(\frac x5\right)^n$, for $-5\le x<5$.'
+```
+
+```mcf-question
+id: q14
+type: multiple_select
+prompt: 'The series $\sum a_nx^n$ has radius of convergence 3. Which statements are certainly true?'
+options:
+  - {id: a, text: '$\sum a_n2^n$ converges absolutely.'}
+  - {id: b, text: '$\sum a_n(-3)^n$ converges.'}
+  - {id: c, text: '$\sum na_nx^{n-1}$ has radius of convergence 3.'}
+  - {id: d, text: '$\sum a_n4^n$ diverges.'}
+  - {id: e, text: '$\sum a_nx^{2n}$ has radius of convergence $\sqrt3$.'}
+answer: [a, c, d, e]
+scoring: partial
+hint: 'What does the radius say about the endpoints?'
+explanation: '(a) $2<3$, inside. (b) An endpoint: unknown. (c) Differentiation keeps the radius. (d) $4>3$. (e) $x^2<3$ means $|x|<\sqrt3$.'
+```
+
+:::mcf-end

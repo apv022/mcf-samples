@@ -1,0 +1,732 @@
+---
+id: mixed-bank
+title: "\"Mixed problem bank\""
+estimated_duration: PT180M
+learning_outcomes:
+  - id: mixed-practice
+    statement: "Recognise the type of an unlabelled problem and solve it with a method from any chapter."
+---
+
+:::mcf-activity
+type: notes
+id: mixed-bank-notes
+title: "How to use the bank"
+:::
+
+# How to use the bank
+
+Thirty-two problems in four sets. Each set covers a broad area, and inside it the topics are mixed. Do five or six at a time, spread over several days. For each problem write two things before calculating: **what is asked, with its unit**, and **which chapter's idea connects the data with it**. Most time in an examination is lost not on arithmetic but on starting in the wrong direction.
+
+If you are stuck, use the hint only after three minutes of trying to draw or list what you know.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-bank-practice
+title: "Set 1: Amounts, reactions and gases"
+evaluation: automatic
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: |-
+  Rubidium (atomic weight 85.468) consists of $^{85}\text{Rb}$ (84.912 u) and $^{87}\text{Rb}$ (86.909 u). What percentage of the atoms is $^{85}\text{Rb}$?
+answer: 72.2
+unit: "%"
+tolerance:
+  relative: 0.004
+hint: |-
+  The average lies closer to the more abundant isotope.
+explanation: |-
+  $f = (86.909-85.468)/(86.909-84.912) = 1.441/1.997 = 0.7216$, that is 72.2%.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: |-
+  Sulfuric acid is made from pyrite, $\text{FeS}_2$. All the sulfur could end up in $\text{H}_2\text{SO}_4$, but the overall yield is 88.0%. What mass of $\text{H}_2\text{SO}_4$, in kg, comes from 1.00 kg of $\text{FeS}_2$?
+answer: 1.44
+unit: "kg"
+tolerance:
+  relative: 0.008
+hint: |-
+  You need no equations: follow the sulfur atoms.
+explanation: |-
+  $1000/119.97 = 8.336$ mol of $\text{FeS}_2$ with 16.67 mol of S. $16.67\times98.07 = 1635$ g at 100%. $0.880\times1635 = 1439$ g, or 1.44 kg.
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: |-
+  30.0 mL of 0.150 mol/L $\text{Na}_2\text{SO}_4$ and 20.0 mL of 0.250 mol/L NaCl are mixed. Find the concentration of $\text{Na}^+$ in mol/L.
+answer: 0.280
+unit: "mol/L"
+tolerance:
+  relative: 0.01
+hint: |-
+  Count sodium from both solutions.
+explanation: |-
+  $30.0\times0.150\times2 = 9.00$ mmol and $20.0\times0.250 = 5.00$ mmol. $14.00/50.0 = 0.280$ mol/L. No precipitate forms.
+```
+
+```mcf-question
+id: b4
+type: numeric
+prompt: |-
+  Iron tablets have an average mass of 0.6410 g. 0.4820 g of ground tablets is dissolved, the iron is precipitated as the hydroxide and heated. 0.1240 g of $\text{Fe}_2\text{O}_3$ remains. How many milligrams of iron does *one tablet* contain?
+answer: 115
+unit: "mg"
+tolerance:
+  relative: 0.008
+hint: |-
+  First the iron in the portion that was analysed, then scale up to one tablet.
+explanation: |-
+  $0.1240/159.69 = 7.765\times10^{-4}$ mol of $\text{Fe}_2\text{O}_3$, or $1.5530\times10^{-3}$ mol of Fe: 86.73 mg in 0.4820 g. One tablet: $86.73\times0.6410/0.4820 = 115$ mg.
+```
+
+```mcf-question
+id: b5
+type: numeric
+prompt: |-
+  Brass is analysed through $2\text{Cu}^{2+}+4\text{I}^-\rightarrow2\text{CuI}+\text{I}_2$ and $\text{I}_2+2\text{S}_2\text{O}_3^{2-}\rightarrow2\text{I}^-+\text{S}_4\text{O}_6^{2-}$. A 0.2480 g sample needs 26.35 mL of 0.1008 mol/L thiosulfate. What is the mass percent of copper?
+answer: 68.1
+unit: "%"
+tolerance:
+  relative: 0.006
+hint: |-
+  How many thiosulfate ions correspond to one copper ion?
+explanation: |-
+  Two $\text{Cu}^{2+}$ give one $\text{I}_2$, which uses two $\text{S}_2\text{O}_3^{2-}$: the ratio is 1 : 1. $26.35\times0.1008 = 2.656$ mmol of Cu, or $2.656\times63.546 = 168.8$ mg. $168.8/248.0 = 0.681$, that is 68.1%.
+```
+
+```mcf-question
+id: b6
+type: numeric
+prompt: |-
+  0.1500 g of a compound of C, H and N gives 0.3469 g of CO₂ and 0.1657 g of H₂O on combustion. How many hydrogen atoms are in the *empirical* formula?
+answer: 7
+tolerance:
+  absolute: 0
+hint: |-
+  Nitrogen is found by difference, in grams.
+explanation: |-
+  C: $0.3469/44.009 = 7.882$ mmol, 94.68 mg. H: $2\times0.1657/18.015 = 18.40$ mmol, 18.54 mg. N: $150.0-94.68-18.54 = 36.8$ mg, 2.63 mmol. Ratio $3.00 : 7.00 : 1$. Empirical formula $\text{C}_3\text{H}_7\text{N}$, with 7 H.
+```
+
+```mcf-question
+id: b7
+type: numeric
+prompt: |-
+  0.5466 g of a gaseous hydrocarbon fills a 250.0 mL bulb at 25.0 °C and 100.2 kPa. Find its molar mass in g/mol.
+answer: 54.1
+unit: "g/mol"
+tolerance:
+  relative: 0.006
+hint: |-
+  $M = mRT/(PV)$.
+explanation: |-
+  $M = (0.5466)(8.314)(298.15)/[(100.2)(0.2500)] = 54.1$ g/mol. This fits $\text{C}_4\text{H}_6$ (54.09).
+```
+
+```mcf-question
+id: b8
+type: numeric
+prompt: |-
+  A rigid vessel at 500 K holds $\text{SO}_2$ at 0.80 bar and O₂ at 0.60 bar. What is the total pressure, in bar, when *half* of the $\text{SO}_2$ has reacted, $2\text{SO}_2+\text{O}_2\rightarrow2\text{SO}_3$, at the same temperature?
+answer: 1.20
+unit: "bar"
+tolerance:
+  relative: 0.01
+hint: |-
+  At constant $V$ and $T$, partial pressures can be counted like moles.
+explanation: |-
+  $\text{SO}_2$: $0.80-0.40 = 0.40$. O₂: $0.60-0.20 = 0.40$. $\text{SO}_3$: 0.40. Total: 1.20 bar.
+```
+
+```mcf-question
+id: b9
+type: numeric
+prompt: |-
+  1.000 g of a magnesium-aluminium alloy dissolves completely in acid and gives 0.0500 mol of H₂ (1 mol from each mole of Mg, 1.5 mol from each mole of Al). What is the mass percent of magnesium?
+answer: 38.7
+unit: "%"
+tolerance:
+  relative: 0.025
+hint: |-
+  One gram of Al gives 0.05559 mol of H₂, one gram of Mg 0.04114 mol.
+explanation: |-
+  With $x$ grams of Mg: $0.04114x+0.05559(1-x) = 0.0500$. $x = 0.00559/0.01445 = 0.387$, that is 38.7%. The two metals give similar amounts of gas, so small errors in the volume matter a lot here.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-bank-practice-2
+title: "Set 2: Energy, atoms and light"
+evaluation: automatic
+:::
+
+```mcf-question
+id: b10
+type: numeric
+prompt: |-
+  A camping stove burns propane ($\Delta H = -2219.9$ kJ/mol, $M = 44.10$ g/mol). Only 45.0% of the heat reaches the water. What mass of propane, in g, heats 1.50 kg of water from 15.0 °C to 100.0 °C? ($c = 4.184$ J g⁻¹ K⁻¹)
+answer: 23.5
+unit: "g"
+tolerance:
+  relative: 0.008
+hint: |-
+  The stove has to release *more* heat than the water needs.
+explanation: |-
+  Water: $1500\times4.184\times85.0 = 5.335\times10^5$ J = 533.5 kJ. Released: $533.5/0.450 = 1185$ kJ. $1185/2219.9 = 0.534$ mol, $0.534\times44.10 = 23.5$ g.
+```
+
+```mcf-question
+id: b11
+type: numeric
+prompt: |-
+  Rockets have used hydrazine with hydrogen peroxide: $\text{N}_2\text{H}_4(l)+2\text{H}_2\text{O}_2(l)\rightarrow\text{N}_2(g)+4\text{H}_2\text{O}(l)$. Find $\Delta H^\circ$ in kJ, with its sign. ($\Delta_fH^\circ$ in kJ/mol: $\text{N}_2\text{H}_4(l)$ +50.6, $\text{H}_2\text{O}_2(l)$ −187.8, $\text{H}_2\text{O}(l)$ −285.8)
+answer: -818.2
+unit: "kJ"
+tolerance:
+  relative: 0.002
+hint: |-
+  Products minus reactants, and watch the double negative.
+explanation: |-
+  $4(-285.8)-[50.6+2(-187.8)] = -1143.2-50.6+375.6 = -818.2$ kJ.
+```
+
+```mcf-question
+id: b12
+type: numeric
+prompt: |-
+  One mole of water boils at 100 °C and constant pressure, with $\Delta H = 40.7$ kJ. Find $\Delta U$ in kJ. (Treat the vapour as an ideal gas and neglect the volume of the liquid.)
+answer: 37.6
+unit: "kJ"
+tolerance:
+  relative: 0.006
+hint: |-
+  The steam pushes the atmosphere back.
+explanation: |-
+  $w = -\Delta n_\text{gas}RT = -(8.314\times10^{-3})(373.15) = -3.10$ kJ. $\Delta U = 40.7-3.10 = 37.6$ kJ. About 8% of the heat goes into expansion.
+```
+
+```mcf-question
+id: b13
+type: numeric
+prompt: |-
+  An infrared laser emits a pulse of 10.0 mJ at 1064 nm. The pulse contains $x\times10^{16}$ photons. Find $x$.
+answer: 5.36
+tolerance:
+  relative: 0.006
+hint: |-
+  Energy of the pulse divided by energy of one photon.
+explanation: |-
+  $E = hc/\lambda = (6.626\times10^{-34})(2.998\times10^8)/(1064\times10^{-9}) = 1.867\times10^{-19}$ J. $0.0100/1.867\times10^{-19} = 5.36\times10^{16}$, so $x = 5.36$.
+```
+
+```mcf-question
+id: b14
+type: numeric
+prompt: |-
+  Neutrons with a de Broglie wavelength of 180 pm are used to study crystals. How fast do they move, in km/s? ($m = 1.675\times10^{-27}$ kg)
+answer: 2.20
+unit: "km/s"
+tolerance:
+  relative: 0.008
+hint: |-
+  $\lambda = h/(mv)$.
+explanation: |-
+  $v = 6.626\times10^{-34}/[(1.675\times10^{-27})(180\times10^{-12})] = 2.20\times10^3$ m/s, or 2.20 km/s. An electron with the same wavelength would be 1800 times faster.
+```
+
+```mcf-question
+id: b15
+type: short_answer
+prompt: |-
+  Which neutral element has the ground-state configuration $[\text{Kr}]5s^14d^{10}$? Give the symbol.
+answers:
+  - "Ag"
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: |-
+  Count the electrons: krypton has 36.
+explanation: |-
+  $36+1+10 = 47$: silver, Ag. Like copper it has a complete d subshell and one s electron.
+```
+
+```mcf-question
+id: b16
+type: multiple_choice
+prompt: |-
+  Light of a certain wavelength ejects electrons from metal X but not from metal Y. What follows for certain?
+options:
+  - id: a
+    text: |-
+      The work function of Y is larger than that of X
+    feedback: |-
+      The photon energy lies between the two.
+  - id: b
+    text: |-
+      Electrons leave Y more slowly
+    feedback: |-
+      None leave at all.
+  - id: c
+    text: |-
+      The light is brighter on X
+    feedback: |-
+      Brightness changes the number of electrons, not the threshold.
+  - id: d
+    text: |-
+      X absorbs more photons than Y
+    feedback: |-
+      The number of photons does not decide whether electrons leave.
+answer: a
+hint: |-
+  What must one photon be able to do?
+explanation: |-
+  $\Phi_\text{X}\le h\nu<\Phi_\text{Y}$. More intense light of the same colour would not change the result for Y. Light of a shorter wavelength might.
+```
+
+```mcf-question
+id: b17
+type: multiple_choice
+prompt: |-
+  The elements Li, C and F are compared. Which row is right?
+options:
+  - id: a
+    text: |-
+      Largest radius Li, largest $I_1$ Li, most negative electron affinity F
+    feedback: |-
+      Lithium gives up its electron easily.
+  - id: b
+    text: |-
+      Largest radius Li, largest $I_1$ F, most negative electron affinity C
+    feedback: |-
+      Carbon (−122 kJ/mol) gains less than fluorine (−328).
+  - id: c
+    text: |-
+      Largest radius F, largest $I_1$ F, most negative electron affinity F
+    feedback: |-
+      Radius decreases across a period.
+  - id: d
+    text: |-
+      Largest radius Li, largest $I_1$ F, most negative electron affinity F
+    feedback: |-
+      $Z_\text{eff}$ grows from Li to F.
+answer: d
+hint: |-
+  All three have $n = 2$. What changes?
+explanation: |-
+  Same shell, growing effective charge: smaller atoms, more tightly held electrons, more energy released when one is added.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-bank-practice-3
+title: "Set 3: Bonds, shapes and condensed matter"
+evaluation: automatic
+:::
+
+```mcf-question
+id: b18
+type: numeric
+prompt: |-
+  How many lone pairs in total does the Lewis structure of glycine, $\text{H}_2\text{N–CH}_2\text{–COOH}$, contain?
+answer: 5
+tolerance:
+  absolute: 0
+hint: |-
+  Count valence electrons, subtract two for each bond.
+explanation: |-
+  $2(4)+5(1)+5+2(6) = 30$ electrons. Bonds: 2 N–H, N–C, 2 C–H, C–C, C=O (2), C–O, O–H: 10 pairs, 20 electrons. $10$ electrons are left: 5 lone pairs, one on N and two on each O.
+```
+
+```mcf-question
+id: b19
+type: multiple_select
+prompt: |-
+  $\text{PCl}_3\text{F}_2$ is trigonal bipyramidal. Which of these arrangements would be polar?
+options:
+  - id: a
+    text: |-
+      Both F axial
+    feedback: |-
+      The two P–F dipoles are opposite, and three equal P–Cl dipoles at 120° cancel.
+  - id: b
+    text: |-
+      Both F equatorial
+    feedback: |-
+      The axial Cl atoms cancel, but the triangle holds two F and one Cl.
+  - id: c
+    text: |-
+      One F axial, one F equatorial
+    feedback: |-
+      Neither the axial pair nor the triangle is balanced.
+answer: [b, c]
+scoring: partial
+hint: |-
+  Treat the axis and the equatorial triangle separately. Each part has to cancel by itself.
+explanation: |-
+  With both F on the axis, the axis is balanced (F opposite F) and so is the triangle (three Cl). This arrangement is nonpolar, and it is the one that is found. In the other two at least one part is unbalanced.
+```
+
+```mcf-question
+id: b20
+type: multiple_choice
+prompt: |-
+  Which three species are all trigonal planar with 24 valence electrons?
+options:
+  - id: a
+    text: |-
+      $\text{BF}_3$, $\text{NF}_3$, $\text{ClF}_3$
+    feedback: |-
+      24, 26 and 28 electrons: three different shapes.
+  - id: b
+    text: |-
+      $\text{SO}_3^{2-}$, $\text{CO}_3^{2-}$, $\text{NO}_3^-$
+    feedback: |-
+      Sulfite has 26 electrons and a lone pair on S.
+  - id: c
+    text: |-
+      $\text{BF}_3$, $\text{CO}_3^{2-}$, $\text{NO}_3^-$
+    feedback: |-
+      No lone pair on the central atom in any of them.
+  - id: d
+    text: |-
+      $\text{NH}_3$, $\text{BF}_3$, $\text{NO}_3^-$
+    feedback: |-
+      Ammonia has 8 electrons and is pyramidal.
+answer: c
+hint: |-
+  Four electrons over each outer atom: count.
+explanation: |-
+  $\text{BF}_3$: $3+21$. $\text{CO}_3^{2-}$: $4+18+2$. $\text{NO}_3^-$: $5+18+1$. All 24, SN 3. Species with the same number of atoms and valence electrons have the same shape.
+```
+
+```mcf-question
+id: b21
+type: multiple_choice
+prompt: |-
+  The CN radical has 9 valence electrons (levels as in N₂). What happens to its bond when it gains an electron and becomes $\text{CN}^-$?
+options:
+  - id: a
+    text: |-
+      It becomes stronger: the bond order rises from 2.5 to 3
+    feedback: |-
+      The electron enters the bonding $\sigma_{2p}$ orbital.
+  - id: b
+    text: |-
+      It becomes stronger: the bond order rises from 3 to 3.5
+    feedback: |-
+      Nine electrons give 2.5.
+  - id: c
+    text: |-
+      It becomes weaker: additional electrons are always antibonding
+    feedback: |-
+      Up to 10 valence electrons the levels being filled are bonding.
+  - id: d
+    text: |-
+      It does not change
+    feedback: |-
+      The orbital that is filled matters to the bond.
+answer: a
+hint: |-
+  Which level receives the tenth electron?
+explanation: |-
+  CN: $\tfrac12(7-2) = 2.5$. $\text{CN}^-$: $\tfrac12(8-2) = 3$, isoelectronic with N₂ and CO.
+```
+
+```mcf-question
+id: b22
+type: numeric
+prompt: |-
+  Ethanol has a vapour pressure of 5.95 kPa at 20.0 °C and $\Delta H_\text{vap} = 42.3$ kJ/mol. Estimate its vapour pressure at 35.0 °C in kPa.
+answer: 13.8
+unit: "kPa"
+tolerance:
+  relative: 0.01
+hint: |-
+  Use kelvins. The answer must be larger than 5.95.
+explanation: |-
+  $1/308.15-1/293.15 = -1.6605\times10^{-4}$. $\ln(P_2/P_1) = -(42300/8.314)(-1.6605\times10^{-4}) = 0.8448$. $P_2 = 5.95\times2.328 = 13.8$ kPa.
+```
+
+```mcf-question
+id: b23
+type: multiple_choice
+prompt: |-
+  A sealed steel cylinder of $\text{CO}_2$ at 20 °C shows 57 bar. Half of the contents is used, and the gauge still shows 57 bar. Why?
+options:
+  - id: a
+    text: |-
+      The gauge is defective, since pressure is proportional to $n$
+    feedback: |-
+      That holds for a gas alone, not for a gas with its liquid.
+  - id: b
+    text: |-
+      Liquid is still present, and as long as it is, the pressure is the vapour pressure at 20 °C
+    feedback: |-
+      The gauge falls only when the last liquid has evaporated. Weigh the cylinder to find out how much is left.
+  - id: c
+    text: |-
+      $\text{CO}_2$ cannot be liquid, so it must be an adsorption effect
+    feedback: |-
+      Above 5.2 bar and below 31 °C it can be liquid.
+  - id: d
+    text: |-
+      The gas has cooled by exactly the amount that compensates
+    feedback: |-
+      Then the pressure would be lower, not equal.
+answer: b
+hint: |-
+  On which line of the phase diagram are you?
+explanation: |-
+  On the liquid-gas line, $T$ fixes $P$. 20 °C is below the critical temperature of 31 °C.
+```
+
+```mcf-question
+id: b24
+type: numeric
+prompt: |-
+  In a cubic cell, rhenium sits at all corners and oxygen in the middle of all edges. The formula is $\text{ReO}_x$. Find $x$.
+answer: 3
+tolerance:
+  absolute: 0
+hint: |-
+  An edge is shared by four cells.
+explanation: |-
+  Re: $8\times\tfrac18 = 1$. O: $12\times\tfrac14 = 3$. The formula is $\text{ReO}_3$.
+```
+
+```mcf-question
+id: b25
+type: numeric
+prompt: |-
+  Silver is face-centred cubic with $a = 408.6$ pm and has density 10.50 g/cm³ and molar mass 107.87 g/mol. Use these data to calculate Avogadro's number as $x\times10^{23}$. Find $x$.
+answer: 6.02
+tolerance:
+  relative: 0.004
+hint: |-
+  Solve the density formula for $N_A$.
+explanation: |-
+  $a^3 = (4.086\times10^{-8})^3 = 6.822\times10^{-23}$ cm³. $N_A = 4(107.87)/[(10.50)(6.822\times10^{-23})] = 6.02\times10^{23}$ mol⁻¹. X-ray crystallography was in fact used to fix this constant very precisely.
+```
+
+```mcf-question
+id: b26
+type: numeric
+prompt: |-
+  How many kilograms of ethylene glycol ($\text{C}_2\text{H}_6\text{O}_2$, 62.07 g/mol, does not ionize) must be added to 4.00 kg of water so that it freezes only at −12.0 °C? ($K_f = 1.86$ °C kg/mol, treat the solution as ideal)
+answer: 1.60
+unit: "kg"
+tolerance:
+  relative: 0.008
+hint: |-
+  Molality first.
+explanation: |-
+  $m = 12.0/1.86 = 6.452$ mol/kg. $6.452\times4.00 = 25.81$ mol, $25.81\times62.07 = 1602$ g, or 1.60 kg.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-bank-practice-4
+title: "Set 4: Laboratory and combined problems"
+evaluation: automatic
+:::
+
+```mcf-question
+id: b27
+type: numeric
+prompt: |-
+  A piece of aluminium foil of 4.00 cm × 5.00 cm dissolves in acid ($2\text{Al}+6\text{H}^+\rightarrow2\text{Al}^{3+}+3\text{H}_2$) and gives 88.6 mL of *dry* hydrogen at 25 °C and 100.0 kPa. The density of aluminium is 2.70 g/cm³. How thick is the foil, in micrometres?
+answer: 11.9
+unit: "µm"
+tolerance:
+  relative: 0.01
+hint: |-
+  Gas → moles of H₂ → moles of Al → grams → cm³ → divide by the area.
+explanation: |-
+  $n(\text{H}_2) = (100.0)(0.0886)/[(8.314)(298.15)] = 3.574\times10^{-3}$ mol. Al: $\times\tfrac23 = 2.383\times10^{-3}$ mol, 0.06429 g, $0.06429/2.70 = 0.02381$ cm³. Thickness: $0.02381/20.0 = 1.19\times10^{-3}$ cm, that is 11.9 µm.
+```
+
+```mcf-question
+id: b28
+type: numeric
+prompt: |-
+  A demonstrator warns never to close dry ice in a bottle. What pressure, in bar, would 10.0 g of CO₂ reach in an evacuated 500 mL bottle at 25 °C, by the ideal gas law?
+answer: 11.3
+unit: "bar"
+tolerance:
+  relative: 0.008
+hint: |-
+  At 25 °C all of it is gas at this pressure.
+explanation: |-
+  $n = 10.0/44.009 = 0.2272$ mol. $P = (0.2272)(0.083145)(298.15)/0.500 = 11.3$ bar. In a bottle filled with air another bar is added. Ordinary bottles burst, and the flying pieces cause serious injuries.
+```
+
+```mcf-question
+id: b29
+type: numeric
+prompt: |-
+  Five determinations of nickel in a steel give 12.41, 12.47, 12.44, 12.39 and 12.44%. Find the half-width of the 95% confidence interval of the mean, in percent Ni, to two significant figures. ($t = 2.776$)
+answer: 0.038
+unit: "%"
+tolerance:
+  relative: 0.03
+hint: |-
+  Mean 12.43. Then the deviations, their squares, $N-1$.
+explanation: |-
+  Deviations: −0.02, +0.04, +0.01, −0.04, +0.01. Sum of squares 0.0038. $s = \sqrt{0.0038/4} = 0.0308$. $2.776\times0.0308/\sqrt5 = 0.038$. The result is $12.43\pm0.04$% Ni.
+```
+
+```mcf-question
+id: b30
+type: multiple_choice
+prompt: |-
+  A concentration is calculated as 0.103574 mol/L with an uncertainty of 0.00042 mol/L. Which report follows the usual rules?
+options:
+  - id: a
+    text: |-
+      $0.103574\pm0.00042$ mol/L
+    feedback: |-
+      Digits beyond the uncertainty say nothing.
+  - id: b
+    text: |-
+      $0.1036\pm0.0004$ mol/L
+    feedback: |-
+      One figure in the uncertainty, and the value rounded to the same place.
+  - id: c
+    text: |-
+      $0.1036\pm0.00042$ mol/L
+    feedback: |-
+      Value and uncertainty end at different decimal places.
+  - id: d
+    text: |-
+      $0.10\pm0.00042$ mol/L
+    feedback: |-
+      The value has been rounded much too far.
+answer: b
+hint: |-
+  Round the uncertainty first.
+explanation: |-
+  $0.00042\rightarrow0.0004$: fourth decimal place. The value is rounded to the same place: 0.1036.
+```
+
+```mcf-question
+id: b31
+type: ordering
+prompt: |-
+  Order the steps for finding the concentration of a coloured ion with a spectrophotometer.
+items:
+  - id: s1
+    text: |-
+      Measure the unknown, diluted if necessary into the range of the standards
+  - id: s2
+    text: |-
+      Calculate $c$ from the line and multiply by the dilution factor
+  - id: s3
+    text: |-
+      Record a spectrum and choose the wavelength of maximum absorbance
+  - id: s4
+    text: |-
+      Prepare a series of standards that covers the expected range
+  - id: s5
+    text: |-
+      Set the instrument to zero with the blank
+  - id: s6
+    text: |-
+      Measure the standards and fit a line to $A$ against $c$
+answer: [s3, s4, s5, s6, s1, s2]
+scoring: partial
+hint: |-
+  The wavelength decides everything else, and undoing the dilution comes last.
+explanation: |-
+  Without a fixed wavelength there is no useful set of standards. The blank comes before every measurement series. The unknown is measured under the same conditions as the standards, and only then is the calculation done.
+```
+
+```mcf-question
+id: b32
+type: multiple_choice
+prompt: |-
+  You weigh a warm crucible straight from the oven. How does the reading compare with the true mass, and why?
+options:
+  - id: a
+    text: |-
+      Correct, because mass does not depend on temperature
+    feedback: |-
+      The mass does not, but the *force* that the balance measures is disturbed.
+  - id: b
+    text: |-
+      Too large, because water condenses on the hot surface
+    feedback: |-
+      Water condenses on cold surfaces.
+  - id: c
+    text: |-
+      Too small, because warm air rising around the crucible lifts it and the pan
+    feedback: |-
+      The same crucible seems to gain mass while it cools. Cool it in a desiccator first.
+  - id: d
+    text: |-
+      Too large, because hot objects have more mass
+    feedback: |-
+      The increase by $E = mc^2$ is far below anything a balance can show.
+answer: c
+hint: |-
+  A balance measures a force. What does hot air do?
+explanation: |-
+  Convection currents and the lower density of the warm air near the pan make the reading low and drifting. "Heat to constant mass" therefore always includes cooling to room temperature in a dry atmosphere.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: mixed-bank-notes-2
+title: "Explain in words: six written questions with model answers"
+:::
+
+# Explain in words
+
+Examinations also ask for explanations in two to four sentences. Write your own answer first. Then compare: does yours name a **cause** (charge, distance, repulsion, number of particles), or does it only repeat the trend?
+
+**1. Why is the first ionization energy of sulfur lower than that of phosphorus, although sulfur has more protons?**
+
+*Model answer.* In phosphorus the three 3p electrons occupy three different orbitals. The fourth 3p electron of sulfur must share an orbital, and the repulsion of its partner raises its energy. This outweighs the effect of the additional proton, so the electron leaves more easily (1000 against 1012 kJ/mol).
+
+*Worth marks:* the shared orbital **and** repulsion. "Half-filled shells are stable" alone names no cause.
+
+**2. Ice floats on water. Relate this to the structure of the molecule.**
+
+*Model answer.* A water molecule has two H atoms on O and two lone pairs, so in ice it forms four hydrogen bonds in tetrahedral directions. This gives an open framework with cavities. When ice melts, part of the framework collapses and the molecules come closer together, so the liquid is denser.
+
+*Worth marks:* four directed hydrogen bonds, the open structure, and the comparison with the liquid.
+
+**3. Real gases deviate from the ideal gas law. Name the two causes and say how each changes the pressure.**
+
+*Model answer.* Molecules attract each other, so they hit the wall less strongly and less often: the pressure is lower than ideal. Molecules also have a volume of their own, so the space for motion is smaller than the container: the pressure is higher than ideal. The first effect dominates at moderate pressures and low temperatures, the second at very high pressures.
+
+**4. A student says: "The reaction is exothermic because bonds are broken." Correct this.**
+
+*Model answer.* Breaking bonds always needs energy. A reaction is exothermic when the bonds that form release more energy than breaking the old ones cost. In the combustion of methane, for example, strong C=O and O–H bonds replace weaker O=O and C–H bonds.
+
+**5. Why does the photoelectric effect show that light consists of photons?**
+
+*Model answer.* Below a threshold frequency no electrons leave the metal, however bright the light is, and above it they leave at once even in weak light. The maximum kinetic energy depends on the frequency and not on the brightness. This makes sense if one electron takes up the energy $h\nu$ of a single photon. A continuous wave could deliver enough energy at any frequency, given time.
+
+**6. Two students titrate the same acid. One finds 0.0982, 0.0983 and 0.0981 mol/L, the other 0.0995, 0.1008 and 0.1003 mol/L. The true value is 0.1002 mol/L. Compare their work.**
+
+*Model answer.* The first results agree within 0.0002 mol/L, so they are precise, but their mean is 2% too low: a systematic error, for instance in the standard solution. The second mean, also 0.1002 mol/L, is accurate, but the scatter is much larger, which points to random errors, for instance in judging the end point. More replicates would help the second student. The first must look for a fault in the method or the calibration.
+
+:::mcf-end

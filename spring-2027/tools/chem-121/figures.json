@@ -38,5 +38,7 @@
  "phase-water": "Phase diagram of water",
  "phase-co2": "Phase diagram of carbon dioxide",
  "unit-cells": "Simple, body-centred and face-centred cubic unit cells",
- "colligative-shift": "A solute lowers the vapour pressure and widens the liquid range"
+ "colligative-shift": "A solute lowers the vapour pressure and widens the liquid range",
+ "periodic-main": "Main-group elements, periods 1 to 6",
+ "periodic-d": "Transition metals, periods 4 to 6"
 }

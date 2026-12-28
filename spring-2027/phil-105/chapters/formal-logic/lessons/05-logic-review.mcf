@@ -176,7 +176,7 @@ type: multiple_choice
 prompt: '"No amateur is paid. Some judges are amateurs. So some judges aren''t paid." Test it.'
 options:
   - id: a
-    text: 'Invalid: the X lies on a line.'
+    text: 'Invalid: the X lies on a line, because we don''t know whether the amateurs are judges.'
     feedback: 'The shading from "no amateur is paid" settles its place.'
   - id: b
     text: 'Valid: all judges are shown to be unpaid.'
@@ -276,7 +276,7 @@ prompt: |-
   "If the thermostat is broken, the room is cold. The room is cold. The thermostat was replaced yesterday, so it isn't broken." What do these premises let you conclude about the first claim, "if the thermostat is broken, the room is cold"?
 options:
   - id: a
-    text: 'It is false, since the room is cold and the thermostat works.'
+    text: 'It is false, since the room is cold and the thermostat works, and that is a case in which its first part is true.'
     feedback: 'That is the F → T row, where the conditional is true.'
   - id: b
     text: 'It must be true, since the room is cold.'
@@ -313,7 +313,7 @@ prompt: |-
   "Anything that is worth doing is worth doing well. Cleaning the lab isn't worth doing well. So cleaning the lab isn't worth doing." What is the verdict, and where should a critic press?
 options:
   - id: a
-    text: 'Invalid; it denies the antecedent.'
+    text: 'Invalid; it denies the antecedent, since cleaning the lab is said not to be worth doing well.'
     feedback: 'The second premise denies the *consequent*.'
   - id: b
     text: 'Valid; so the conclusion must be accepted.'

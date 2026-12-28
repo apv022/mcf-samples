@@ -160,7 +160,7 @@ options:
     text: 'There''s no mistake.'
     feedback: 'Nearly everyone who buys many tickets loses.'
   - id: d
-    text: 'The conjunction fallacy'
+    text: 'The conjunction fallacy: a win together with many tickets'
     feedback: 'No "and" is being ranked.'
 answer: a
 hint: 'Out of whom, in each sentence?'
@@ -194,7 +194,7 @@ options:
     text: 'There is a 99% chance that the employee uses the drug.'
     feedback: 'This confuses P(positive | user) with P(user | positive).'
   - id: c
-    text: 'The test is useless.'
+    text: 'The test is useless when so few of the staff use the drug, so ignore the result.'
     feedback: 'It raises the probability a great deal. It isn''t enough alone.'
   - id: d
     text: 'There is a 1% chance that the employee uses the drug.'
@@ -252,7 +252,7 @@ options:
     text: 'A tests more people.'
     feedback: 'The number of people doesn''t affect the proportion.'
   - id: c
-    text: 'The test works less well at B.'
+    text: 'The test works less well at B, so more cases are being missed there.'
     feedback: 'We were told that its accuracy is the same.'
   - id: d
     text: 'The disease is more common among the people tested at A.'

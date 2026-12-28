@@ -15,7 +15,7 @@ keywords: [linear systems, matrices, determinants, vector spaces, eigenvalues, o
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT110H
+estimated_duration: PT70H
 prerequisites:
   - statement: "Calculus I (SFU calendar: MATH 150 or 151 or MACM 101 with a C- or better, or MATH 154 or 157 with a B or better)."
   - statement: "Comfortable algebra with fractions, basic trigonometry, and derivatives of exponential functions."
@@ -155,6 +155,34 @@ assets:
     description: "States Bike and Bus with transition probabilities 0.8, 0.2, 0.3 and 0.7."
     creator: "Theoria course team"
     license: CC-BY-4.0
+  - id: drag-data
+    source: assets/images/drag-data.svg
+    media_type: image/svg+xml
+    title: "Resistance data with two fits"
+    description: "Nine force readings against speed with a dashed straight line and a better-fitting curve c0 + c2 v squared."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: six-page-web
+    source: assets/images/six-page-web.svg
+    media_type: image/svg+xml
+    title: "A web of six pages"
+    description: "Pages 1 to 6 with arrows for links; page 6 has no outgoing links."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: picture-layers
+    source: assets/images/picture-layers.svg
+    media_type: image/svg+xml
+    title: "A 4 by 4 picture built from layers"
+    description: "The same picture with one, two and three SVD layers; three layers are exact."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: scene-ranks
+    source: assets/images/scene-ranks.svg
+    media_type: image/svg+xml
+    title: "A scene at three ranks"
+    description: "A scene with sky, sun, hills and a tower, shown exactly and with 1, 3 and 5 SVD layers."
+    creator: "Theoria course team"
+    license: CC-BY-4.0
 chapters:
   - source: chapters/start-here
   - source: chapters/vectors
@@ -165,3 +193,6 @@ chapters:
   - source: chapters/eigenvalues
   - source: chapters/orthogonality
   - source: chapters/symmetric-svd
+  - source: chapters/projects
+  - source: chapters/cumulative
+  - source: chapters/reference

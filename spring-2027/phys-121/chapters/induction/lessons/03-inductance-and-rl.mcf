@@ -198,7 +198,7 @@ id: p6
 type: numeric
 prompt: 'What is the energy density in the 2.00 T field of an MRI scanner, in $\mathrm{J/m^3}$ (two significant figures)?'
 answer: 1.59e+6
-unit: 'J/m^3'
+unit: 'J/m³'
 tolerance:
   relative: 0.02
 hint: '$u=B^2/(2\mu_0)$.'

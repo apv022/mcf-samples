@@ -22,7 +22,7 @@ options:
     text: 'Counsellors are themselves anxious.'
     feedback: 'It doesn''t explain why the numbers go together.'
   - id: b
-    text: 'The figures must be wrong.'
+    text: 'The figures must be wrong, or the schools would have noticed it already.'
     feedback: 'Nothing suggests this.'
   - id: c
     text: 'Schools with more anxious students hire more counsellors.'
@@ -72,7 +72,7 @@ options:
     text: 'The heat lamp is the prime suspect: every mouldy tray had it, and the one clean tray didn''t.'
     feedback: 'Right.'
   - id: c
-    text: 'Fertilizer is the prime suspect.'
+    text: 'Fertilizer is the prime suspect, since it was used in more of the trays than anything else was.'
     feedback: 'Tray 2 grew mould without it, and tray 3 had it and stayed clean.'
   - id: d
     text: 'Tap water is the prime suspect.'
@@ -99,7 +99,7 @@ options:
     text: 'A list of the topics covered'
     feedback: 'That says what was done, not what it achieved.'
   - id: d
-    text: 'The change over the same month for the best performers'
+    text: 'The change over the same month for the best performers, who might have improved as well'
     feedback: 'They will tend to regress the other way.'
 answer: a
 hint: 'They were picked for being at the bottom.'
@@ -133,7 +133,7 @@ type: multiple_choice
 prompt: '"People who finish our online course earn 20% more than people who sign up and drop out. The course raises earnings." What is the best repair?'
 options:
   - id: a
-    text: 'Ask finishers whether they think that the course raised their earnings.'
+    text: 'Ask finishers whether they think that the course raised their earnings, and count how many of them would take it again if they had the choice today.'
     feedback: 'They can''t see what would have happened otherwise.'
   - id: b
     text: 'Offer places at random to some of those who apply, and compare everyone offered a place with everyone who wasn''t.'
@@ -172,7 +172,7 @@ options:
     text: 'The improvement wasn''t due to whatever the real needles add beyond the sham treatment.'
     feedback: 'Right.'
   - id: b
-    text: 'Acupuncture made nobody feel better.'
+    text: 'Acupuncture made nobody feel better, and people who say that it helped them must have been mistaken.'
     feedback: 'Both groups improved.'
   - id: c
     text: 'The patients were pretending.'
@@ -229,7 +229,7 @@ options:
     text: 'One person was exposed and didn''t develop the effect.'
     feedback: 'This is compatible with the claim and doesn''t support it.'
   - id: b
-    text: 'Everyone who developed the effect had been exposed.'
+    text: 'Everyone who developed the effect had been exposed to it at some time in their lives before the effect was first seen.'
     feedback: 'We need to know about the exposed who didn''t, and about the unexposed.'
   - id: c
     text: 'In a randomized trial, 30% of the exposed and 20% of the unexposed develop the effect.'
@@ -269,7 +269,7 @@ options:
     text: 'The fine in one province cut litter in the other.'
     feedback: 'Possible, but nothing suggests it.'
   - id: d
-    text: 'The fine had no effect at all.'
+    text: 'The fine had no effect at all, or both provinces would have changed by the same amount.'
     feedback: 'There may be a small one, or the two provinces may differ in ways that hide a larger one.'
 answer: a
 hint: 'What would have happened without the fine?'
@@ -305,7 +305,7 @@ type: multiple_choice
 prompt: '"Shark attacks rise in the same months as sales of sunglasses. We should ban sunglasses." What does the mistake show about correlation?'
 options:
   - id: a
-    text: 'Correlated things always share a mechanism.'
+    text: 'Correlated things always share a mechanism, even when nobody has yet found out what it is.'
     feedback: 'Not a direct one.'
   - id: b
     text: 'A correlation can be good for predicting and useless for deciding what to change.'

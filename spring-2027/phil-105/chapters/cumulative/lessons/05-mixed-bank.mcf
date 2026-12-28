@@ -1,0 +1,864 @@
+---
+id: mixed-bank
+title: 'Mixed problem bank'
+description: 'Forty short problems in shuffled order, so that choosing the method is part of the work.'
+estimated_duration: PT180M
+---
+
+:::mcf-activity
+type: practice
+id: mixed-bank-one
+title: 'Set 1: problems 1 to 20'
+evaluation: automatic
+:::
+
+The problems aren't grouped by topic. Before you answer, say to yourself what *kind* of problem it is. The decision guide in the reference chapter may help.
+
+```mcf-question
+id: b1
+type: multiple_choice
+prompt: |-
+  "The violin is either a copy or worth a fortune. The label is from the wrong decade, and no genuine violin by this maker has a label from the wrong decade. So it's a copy." Which claim is a **sub-conclusion** that the argument leaves unstated?
+options:
+  - id: a
+    text: 'The violin isn''t genuine.'
+    feedback: 'Right: it follows from the label, and leads on to "it''s a copy".'
+  - id: b
+    text: 'The violin is worth a fortune.'
+    feedback: 'The argument goes the other way.'
+  - id: c
+    text: 'Labels can be forged.'
+    feedback: 'It isn''t needed.'
+  - id: d
+    text: 'The label is from the wrong decade.'
+    feedback: 'That''s stated, and it''s a premise.'
+answer: a
+hint: 'What do the two claims about the label give you together?'
+explanation: |-
+  Label from the wrong decade + no genuine one has such a label → it isn't genuine. Then "a copy or worth a fortune (that is, genuine)" and "not genuine" give "a copy". The first premise also takes it for granted that if it's worth a fortune, it's genuine.
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: 'The price of a ticket went up by 20% in May and down by 20% in June. The price in April was \$50. What was it at the end of June, in dollars?'
+answer: 48
+unit: 'dollars'
+tolerance:
+  absolute: 0.005
+hint: '20% of what, the second time?'
+explanation: 'May: $50\times1.20=60$. June: $60\times0.80=48$. The fall is 20% of a larger amount, so it more than cancels the rise.'
+```
+
+```mcf-question
+id: b3
+type: multiple_choice
+prompt: |-
+  "If the ice were safe, the club would have opened the rink. The club hasn't opened the rink. So the ice isn't safe." A friend says, "Maybe nobody was free to run it." What is the friend doing?
+options:
+  - id: a
+    text: 'Questioning the first premise, by giving a way for the ice to be safe while the rink stays closed'
+    feedback: 'Right.'
+  - id: b
+    text: 'Showing that the form is invalid, since a rink can be closed for many reasons other than the ice'
+    feedback: 'It''s modus tollens, which is valid.'
+  - id: c
+    text: 'Denying the second premise'
+    feedback: 'The friend accepts that the rink is closed.'
+  - id: d
+    text: 'Showing that the ice is safe'
+    feedback: 'The friend says nothing about whether it is.'
+answer: a
+hint: 'Is the form good? If so, what is left to attack?'
+explanation: |-
+  The form is valid, so a critic must go for a premise. "If safe, then open" fails if other things, such as staff, are needed for opening. The conclusion then loses its support, and may still be true.
+```
+
+```mcf-question
+id: b4
+type: matching
+prompt: 'Match each claim to the evidence that would refute it.'
+premises:
+  - id: p1
+    text: '"All of the wells are clean."'
+  - id: p2
+    text: '"Some of the wells are contaminated."'
+  - id: p3
+    text: '"Most of the wells are clean."'
+responses:
+  - id: r1
+    text: 'One clean well'
+  - id: r2
+    text: 'A test of every well, with all of them clean'
+  - id: r3
+    text: 'One contaminated well'
+  - id: r4
+    text: 'A test of every well, with more than half contaminated'
+answer:
+  p1: r3
+  p2: r2
+  p3: r4
+scoring: partial
+reuse_responses: false
+hint: 'What would make each false?'
+explanation: |-
+  A universal claim falls to one counterexample. "Some" is refuted only by checking them all. "Most" is a claim about more than half. One clean well refutes none of these, and it's all that many people offer against "some are contaminated".
+```
+
+```mcf-question
+id: b5
+type: multiple_choice
+prompt: 'Which conclusion follows validly from "No one who trains daily misses the final" and "Some of the juniors missed the final"?'
+options:
+  - id: a
+    text: 'Some of the juniors don''t train daily.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Everyone who made the final trains daily.'
+    feedback: 'That isn''t what the first premise says.'
+  - id: c
+    text: 'No junior trains daily.'
+    feedback: 'Only *some* juniors missed the final.'
+  - id: d
+    text: 'Some juniors train daily.'
+    feedback: 'That needn''t be so.'
+answer: a
+hint: 'M = those who missed the final.'
+explanation: '"No P are M" and "Some S are M", with S = juniors and P = daily trainers. The X goes in S and M, outside P, so some S aren''t P.'
+```
+
+```mcf-question
+id: b6
+type: multiple_select
+prompt: |-
+  A headline says, "Coffee drinkers live longer." Which findings, if true, would give reason to doubt that coffee **causes** longer life? Choose all that apply.
+options:
+  - id: a
+    text: 'Coffee drinkers in the study lived 1.2 years longer on average.'
+  - id: b
+    text: 'In this study, coffee drinkers had higher incomes on average.'
+  - id: c
+    text: 'People who are ill are often told by their doctors to stop drinking coffee.'
+  - id: d
+    text: 'The same pattern was found in five countries.'
+  - id: e
+    text: 'The study followed 100 000 people.'
+answer: [b, c]
+scoring: partial
+hint: 'Look for reverse cause and common cause.'
+explanation: |-
+  If illness leads people to give up coffee, then the causal arrow runs from health to coffee. Income could lead both to coffee drinking and to long life. The size of the study and its repetition make *chance* a poor explanation, but they do nothing about these two.
+```
+
+```mcf-question
+id: b7
+type: numeric
+prompt: 'In a class of 40, 22 play a sport, 15 play an instrument and 7 do both. How many do **neither**?'
+answer: 10
+unit: 'students'
+tolerance:
+  absolute: 0.01
+hint: 'Don''t count the 7 twice.'
+explanation: 'Either or both: $22+15-7 = 30$. Neither: $40-30 = 10$.'
+```
+
+```mcf-question
+id: b8
+type: multiple_choice
+prompt: |-
+  Two people argue about whether a tomato is a fruit. "It comes from the flower and holds the seeds, so it's a fruit." "Nobody puts it in a fruit salad, so it's a vegetable." What would settle this?
+options:
+  - id: a
+    text: 'Seeing that they use "fruit" in two senses, the botanist''s and the cook''s, and that both can be right'
+    feedback: 'Right: the dispute is verbal.'
+  - id: b
+    text: 'More research into tomatoes and how they grow, preferably by botanists who have no interest in cooking'
+    feedback: 'They agree on all the facts.'
+  - id: c
+    text: 'A vote'
+    feedback: 'Voting on a word''s meaning in botany wouldn''t change where the seeds are.'
+  - id: d
+    text: 'Nothing, since it''s a matter of opinion'
+    feedback: 'In each sense there is a clear answer.'
+answer: a
+hint: 'Do they disagree about any fact concerning tomatoes?'
+explanation: |-
+  "Fruit" is ambiguous here. Once the senses are separated, nothing is left to argue about. To find a verbal dispute, ask what each side expects to observe that the other doesn't.
+```
+
+```mcf-question
+id: b9
+type: multiple_choice
+prompt: '"The new coach has lost her first three games. She has to go." Which consideration bears **least** on whether this is a good argument?'
+options:
+  - id: a
+    text: 'Those three games were against the best teams in the league.'
+    feedback: 'Highly relevant: it explains the losses without blaming her.'
+  - id: b
+    text: 'The coach once argued with a referee.'
+    feedback: 'Right: it''s about something else.'
+  - id: c
+    text: 'Three games are few in a season of forty.'
+    feedback: 'Relevant: the sample is small.'
+  - id: d
+    text: 'The old coach lost most of his games too, with the same players.'
+    feedback: 'Relevant: it offers a comparison.'
+answer: b
+hint: 'Which one would you leave out of an analysis?'
+explanation: |-
+  The other three all concern whether three losses are a sign of bad coaching: the strength of the opponents, the baseline, and the number of games. An argument with a referee doesn't affect the inference from the results.
+```
+
+```mcf-question
+id: b10
+type: numeric
+prompt: |-
+  A raffle sells 500 tickets at \$4 each. There is one prize of \$800 and there are four prizes of \$50. What is the expected **net** gain, in dollars, of buying one ticket? (A loss is negative.)
+answer: -2
+unit: 'dollars'
+tolerance:
+  absolute: 0.005
+hint: 'Work out the average winnings per ticket, and then take off the price.'
+explanation: |-
+  Total prizes: $800+4\times50 = 1000$. Per ticket: $1000/500 = 2$. Net: $2-4=-2$ dollars. That's a poor bet if you want money. If you want to support the organizers, that's a value that the calculation leaves out.
+```
+
+```mcf-question
+id: b11
+type: multiple_choice
+prompt: '"Philosophy graduates score well on law school admission tests. So if you want to do well on the test, study philosophy." What is the main gap?'
+options:
+  - id: a
+    text: 'Some philosophy graduates score badly.'
+    feedback: 'The claim is about a tendency.'
+  - id: b
+    text: 'Law is more useful than philosophy.'
+    feedback: 'Beside the point.'
+  - id: c
+    text: 'People who are already good at careful reading may be drawn to philosophy.'
+    feedback: 'Right: self-selection would give the same pattern without any effect of the courses.'
+  - id: d
+    text: 'Not all philosophy graduates go to law school, and some go on to teach or to write instead.'
+    feedback: 'The advice is only for those who want to take the test.'
+answer: c
+hint: 'How do people get into the group "philosophy graduates"?'
+explanation: |-
+  The premise is a correlation between a chosen subject and a score. Advice needs a causal claim. We'd want to know whether scores go up *during* the degree more than in other subjects, for students who started at the same level.
+```
+
+```mcf-question
+id: b12
+type: ordering
+prompt: 'Put these steps for calculating a positive predictive value from natural frequencies into order.'
+items:
+  - id: a
+    text: 'Add the true and the false positives to find all of the positives.'
+  - id: b
+    text: 'Apply the sensitivity to the first group and the false positive rate to the second.'
+  - id: c
+    text: 'Choose a round number of cases, such as 10 000.'
+  - id: d
+    text: 'Divide the true positives by all of the positives.'
+  - id: e
+    text: 'Use the base rate to split them into those who have the condition and those who don''t.'
+answer: [c, e, b, a, d]
+scoring: partial
+hint: 'Split twice, and then divide.'
+explanation: |-
+  The base rate makes the first split, the properties of the test make the second, and the question ("given a positive result") tells you to divide by *all* the positives.
+```
+
+```mcf-question
+id: b13
+type: true_false
+prompt: 'True or false: if an argument has a valid form, then every other argument with the same form is valid too.'
+answer: true
+hint: 'What does validity depend on?'
+explanation: |-
+  True. Validity belongs to the form: no way of filling it in gives true premises and a false conclusion. That's why one parallel argument with true premises and a false conclusion is enough to show that a form is invalid.
+```
+
+```mcf-question
+id: b14
+type: multiple_choice
+prompt: 'A museum label says, "This sword may have belonged to a king." What has the label told you?'
+options:
+  - id: a
+    text: 'That the sword probably belonged to a king'
+    feedback: '"May" is weaker than "probably".'
+  - id: b
+    text: 'Very little: "may have" is compatible with there being no evidence at all, so ask what the reason is.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Something false, since nobody knows, and a museum shouldn''t print on its labels something that nobody can know'
+    feedback: '"May have" isn''t false when nobody knows.'
+  - id: d
+    text: 'That the sword belonged to a king'
+    feedback: '"May have" doesn''t say so.'
+answer: b
+hint: 'Is the hedge honest, or a weasel word?'
+explanation: |-
+  It depends on what stands behind it. "It may have belonged to a king: it was found in a royal grave" uses the hedge honestly. Without a reason, "may have" suggests something exciting while committing itself to nothing.
+```
+
+```mcf-question
+id: b15
+type: numeric
+prompt: 'In how many of the four rows of its truth table is $(P\to Q)\land(Q\to\neg P)$ true?'
+answer: 2
+unit: 'rows'
+tolerance:
+  absolute: 0.01
+hint: 'The two parts must both be true. Try $P$ true first.'
+explanation: |-
+  $P$ true: the first part needs $Q$ true, and then the second needs $\neg P$. Impossible. $P$ false: the first part is true, and so is $Q\to\neg P$. That holds for both values of $Q$, so 2 rows. The claim is equivalent to $\neg P$.
+```
+
+```mcf-question
+id: b16
+type: multiple_choice
+prompt: |-
+  "Raising the bridge toll cut traffic by 8%. So people don't like paying tolls." "So people changed how they travel." "So the air is cleaner." Which of these conclusions does the premise support **best**?
+options:
+  - id: a
+    text: 'Some people changed how, when or whether they travel by the bridge.'
+    feedback: 'Right: it''s nearly a restatement of an 8% drop, if the toll was the cause.'
+  - id: b
+    text: 'The air is cleaner than it was before the toll went up.'
+    feedback: 'Cars may have taken a longer way round.'
+  - id: c
+    text: 'All three equally.'
+    feedback: 'They go different distances beyond the premise.'
+  - id: d
+    text: 'People don''t like paying tolls.'
+    feedback: 'Plausible, but some may simply be unable to afford it.'
+answer: a
+hint: 'Which conclusion goes the least distance beyond what is given?'
+explanation: |-
+  The closer a conclusion stays to its evidence, the better it is supported. The one about feelings and the one about air both need further premises. It's often good to ask what the *nearest* conclusion is that the evidence does support.
+```
+
+```mcf-question
+id: b17
+type: multiple_choice
+prompt: 'Which question should a careful reader ask **first** about "Our shampoo leaves hair up to 40% stronger"?'
+options:
+  - id: a
+    text: 'Is the company large?'
+    feedback: 'It hardly bears on the claim.'
+  - id: b
+    text: 'Do I need stronger hair? than the hair that I have now?'
+    feedback: 'A sensible question, but later.'
+  - id: c
+    text: 'Is 40% a lot?'
+    feedback: 'It can''t be answered until we know of what.'
+  - id: d
+    text: 'Stronger than what, and how was strength measured?'
+    feedback: 'Right: without a comparison there''s no claim to test.'
+answer: d
+hint: 'Which word is missing after "stronger"?'
+explanation: |-
+  The comparison might be with unwashed hair, damaged hair or a rival's product. "Up to" adds that 40% is a maximum. A claim with no baseline can't be checked, and that is often why it is written that way.
+```
+
+```mcf-question
+id: b18
+type: numeric
+prompt: 'Someone made 80 predictions with 90% confidence, and 60 came true. By how many percentage points was the person overconfident?'
+answer: 15
+unit: 'percentage points'
+tolerance:
+  absolute: 0.05
+hint: 'What share came true?'
+explanation: '$60/80 = 75\%$ and $90-75=15$ points. To be well calibrated, the person should either say "75%" about claims of this kind or check them better.'
+```
+
+```mcf-question
+id: b19
+type: multiple_choice
+prompt: |-
+  "You say that eating meat is wrong because animals suffer. But plants are damaged when you harvest them, so you'd have to stop eating altogether!" What is the best reply?
+options:
+  - id: a
+    text: '"Plants aren''t animals."'
+    feedback: 'It''s true, but it doesn''t say why that matters.'
+  - id: b
+    text: '"The reason I gave was *suffering*. Being damaged is only the same thing if plants can feel it, and what''s your evidence for that?"'
+    feedback: 'Right: it distinguishes the cases by the feature that carries the argument.'
+  - id: c
+    text: |-
+      "Then I suppose I'll have to stop eating, or else live on fruit that has fallen from the tree by itself, since you've shown that my principle covers plants as well."
+    feedback: 'It accepts the comparison without looking at it.'
+  - id: d
+    text: '"You only say that because you like steak."'
+    feedback: 'Ad hominem.'
+answer: b
+hint: 'Which feature did the original argument rest on? Is it present in the new case?'
+explanation: |-
+  The objection is an attempted *reductio*: your principle leads to an absurd result. It works only if the principle covers plants. A principle about suffering doesn't cover what can't suffer. (Whether the original argument is a good one is a further question.)
+```
+
+```mcf-question
+id: b20
+type: multiple_select
+prompt: |-
+  You want to test whether playing music in a barn makes hens lay more eggs. You have 60 hens in one barn. Which plans would allow a **fair comparison**? Choose all that apply.
+options:
+  - id: a
+    text: 'Divide the hens by lot between two similar barns, play music in one, and count the eggs in both for two months.'
+  - id: b
+    text: 'For ten weeks, toss a coin each Monday to decide whether that week has music, and compare the weeks.'
+  - id: c
+    text: 'Play music for all 60 for a year, and see whether they lay well.'
+  - id: d
+    text: 'Play music for all 60 hens in spring, and compare with the winter before.'
+  - id: e
+    text: 'Play music for the hens that seem to enjoy it, and compare them with the rest.'
+answer: [a, b]
+scoring: partial
+hint: 'What would differ between the groups besides the music?'
+explanation: |-
+  Lots or coin tosses decide who or when, so other differences tend to balance out. In spring the days are longer, and hens lay more anyway. Hens that "seem to enjoy it" may be healthier. With no comparison, "well" means nothing. (In the first plan each barn differs in other ways too, so swapping the music half-way would be better still.)
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-bank-two
+title: 'Set 2: problems 21 to 40'
+evaluation: automatic
+:::
+
+```mcf-question
+id: b21
+type: multiple_choice
+prompt: |-
+  "The minutes say that the motion passed. But the secretary who wrote them voted against it, so if anything she'd have wanted to record that it failed. So we can trust the minutes on this point." How should this be judged?
+options:
+  - id: a
+    text: 'It''s unreasonable, since people who vote against a motion can''t be trusted on it.'
+    feedback: 'A bias would push her the other way.'
+  - id: b
+    text: 'It begs the question.'
+    feedback: 'That the motion passed isn''t assumed.'
+  - id: c
+    text: 'It''s an ad hominem against the secretary.'
+    feedback: 'Her position is used to *support* her report, and it bears on it.'
+  - id: d
+    text: 'It''s reasonable: testimony that goes against the witness''s own interest or wishes carries more weight.'
+    feedback: 'Right.'
+answer: d
+hint: 'In which direction would a bias push her report?'
+explanation: |-
+  Interests matter to testimony because they give a reason to shade it. Here any shading would have gone the other way, so the report is more credible than one from a supporter would be. She could still have made a mistake.
+```
+
+```mcf-question
+id: b22
+type: numeric
+prompt: |-
+  A pack of ten batteries contains three dead ones. You take two without looking. What is the probability that **both** work? Give a decimal rounded to two places.
+answer: 0.47
+tolerance:
+  absolute: 0.006
+hint: 'After you take one good one, what''s left?'
+explanation: |-
+  $\frac{7}{10}\times\frac{6}{9} = \frac{42}{90}\approx0.47$. Using $0.7\times0.7=0.49$ would treat the draws as independent, and they aren't, because the first isn't put back.
+```
+
+```mcf-question
+id: b23
+type: multiple_choice
+prompt: |-
+  "All of the paintings in the show were done after 1950. *Harbour* was done after 1950. So *Harbour* was in the show." Which parallel argument shows most clearly that this form is invalid?
+options:
+  - id: a
+    text: 'All cats are animals. Dogs are animals. So dogs are cats.'
+    feedback: 'Right: the same form, with premises that are plainly true and a conclusion that is plainly false.'
+  - id: b
+    text: 'All cats are fish. Dogs are fish. So dogs are cats.'
+    feedback: 'The form is right, but the premises are false, so it proves nothing.'
+  - id: c
+    text: 'All cats are animals. Tom is a cat. So Tom is an animal.'
+    feedback: 'A different form, and a valid one.'
+  - id: d
+    text: 'No cats are dogs. Rex is a dog. So Rex isn''t a cat.'
+    feedback: 'A different form, and a valid one.'
+answer: a
+hint: 'Keep the form, and make the premises obviously true and the conclusion obviously false.'
+explanation: |-
+  The form is: all S are M; X is M; so X is S. In the first parallel both premises are true and the conclusion is false, so the form doesn't guarantee its conclusion.
+```
+
+```mcf-question
+id: b24
+type: multiple_choice
+prompt: |-
+  A company says that its average employee takes 9 days of sick leave a year. The figures for its ten employees are 0, 1, 1, 2, 2, 2, 3, 3, 4 and 72. Which statement is best?
+options:
+  - id: a
+    text: 'The company has miscalculated.'
+    feedback: 'The sum is 90, and $90/10=9$.'
+  - id: b
+    text: 'The median is also 9.'
+    feedback: 'The two middle values are 2 and 2.'
+  - id: c
+    text: 'The mean is 9, but nine of the ten took four days or fewer, so the median of 2 describes a usual employee better.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The person with 72 days should be left out as a mistake, and then the mean would describe a usual employee well.'
+    feedback: 'It may be a long illness. Unusual doesn''t mean wrong.'
+answer: c
+hint: 'Put them in order, and look at the fifth and the sixth.'
+explanation: |-
+  The sum is 90, so the mean is 9. The fifth and sixth values are both 2, so the median is 2. One long absence accounts for 72 of the 90 days. For planning the total cost, the mean is the right figure. For "what is usual here?", the median is.
+```
+
+```mcf-question
+id: b25
+type: matching
+prompt: 'Match each situation to the rule of good reasoning that it breaks.'
+premises:
+  - id: p1
+    text: 'A manager reads only the reviews by satisfied customers before renewing a contract.'
+  - id: p2
+    text: 'A doctor hears that a test is "95% accurate" and tells a healthy patient with a positive result that they are 95% certain to be ill.'
+  - id: p3
+    text: 'A student stays in a course that they hate, because they''ve already bought the textbook.'
+  - id: p4
+    text: 'A coach plans the season on the assumption that nobody will get hurt.'
+responses:
+  - id: r1
+    text: 'Take the base rate into account'
+  - id: r2
+    text: 'Ignore sunk costs'
+  - id: r3
+    text: 'Look for evidence against as well as for'
+  - id: r4
+    text: 'Consider how things usually go in similar cases'
+answer:
+  p1: r3
+  p2: r1
+  p3: r2
+  p4: r4
+scoring: partial
+reuse_responses: false
+hint: 'One-sided search, forgotten base rate, money already spent, optimistic planning.'
+explanation: |-
+  Selected reviews can't show that the contract is a bad idea. The chance of illness given a positive result depends on how common the illness is. The textbook is paid for either way. Injuries happen in most seasons, so a plan should allow for them.
+```
+
+```mcf-question
+id: b26
+type: multiple_choice
+prompt: |-
+  "You can be sure that the elevator is safe. It has a certificate from March." You learn that certificates are valid for a year, and it's now October. Later you learn that the elevator was in a flood in August. How does the support change?
+options:
+  - id: a
+    text: 'Both weaken it.'
+    feedback: 'The first tells us that the certificate is still in date.'
+  - id: b
+    text: 'The flood shows that the elevator is unsafe.'
+    feedback: 'It takes away much of the reason to think it safe. That isn''t the same thing.'
+  - id: c
+    text: 'Neither makes a difference, since the certificate is still valid for several months, whatever may have happened to the building in the meantime.'
+    feedback: 'Valid on paper. The question is whether the elevator is *safe*.'
+  - id: d
+    text: 'The first fact leaves it strong, and the second weakens it, since the inspection came before the flood.'
+    feedback: 'Right.'
+answer: d
+hint: 'What was the certificate evidence of, and at what time?'
+explanation: |-
+  Inductive support can be undone by new information while the old premises stay true. The certificate tells us about March. An event since then that could have done damage means that we need a new inspection.
+```
+
+```mcf-question
+id: b27
+type: multiple_select
+prompt: 'Which of these claims need an **evaluative** premise if they are to be supported by argument? Choose all that apply.'
+options:
+  - id: a
+    text: 'More trees would lower the summer temperature downtown.'
+  - id: b
+    text: 'It was unfair to change the rules in the middle of the contest.'
+  - id: c
+    text: 'The city planted 400 trees last year.'
+  - id: d
+    text: 'Most residents think that the city should plant more trees.'
+  - id: e
+    text: 'The city ought to plant more trees.'
+answer: [b, e]
+scoring: partial
+hint: 'Look for claims about what ought to be, or what is good, bad, fair or unfair.'
+explanation: |-
+  "Ought" and "unfair" are evaluative. The third is a count. The fourth is a causal prediction. The fifth is about what people think, and a survey can support it, although the view that it reports is evaluative.
+```
+
+```mcf-question
+id: b28
+type: numeric
+prompt: 'A die is rolled three times. What is the probability of getting no six at all? Give a decimal rounded to two places.'
+answer: 0.58
+tolerance:
+  absolute: 0.006
+hint: 'What''s the probability of no six on one roll?'
+explanation: '$(5/6)^3 = 125/216\approx0.58$. So the probability of at least one six is about 0.42, and not $3\times\frac16 = 0.5$.'
+```
+
+```mcf-question
+id: b29
+type: multiple_choice
+prompt: |-
+  "It isn't true that if you pay the fee, you get in." (There's a guest list too.) What does this claim commit the speaker to, if "if" is read as in a truth table?
+options:
+  - id: a
+    text: 'You don''t get in: $\neg G$.'
+    feedback: 'Only half of it.'
+  - id: b
+    text: 'If you don''t pay the fee, you get in: $\neg P\to G$.'
+    feedback: 'Not what is being denied.'
+  - id: c
+    text: 'Someone can pay the fee and not get in: $P\land\neg G$.'
+    feedback: 'Right.'
+  - id: d
+    text: 'If you pay the fee, you don''t get in: $P\to\neg G$.'
+    feedback: 'Too strong. Those on the list may pay and get in.'
+answer: c
+hint: 'In which row is a conditional false?'
+explanation: |-
+  A conditional is false exactly when its first part is true and its second is false. So to deny "if P then G" is to say "P, and not G". A sign that you've understood this: to refute "if you pay, you get in", you'd show a person who paid and was turned away.
+```
+
+```mcf-question
+id: b30
+type: multiple_choice
+prompt: |-
+  A columnist writes: "A reader complains that I'm too hard on the mayor. That's rich, coming from someone who used to work for him." Has the columnist answered the complaint?
+options:
+  - id: a
+    text: 'Yes: the reader has been caught being inconsistent, since anyone who used to work for a person ought to be on that person''s side afterwards.'
+    feedback: 'Nothing inconsistent has been shown.'
+  - id: b
+    text: 'No: the reader''s old job may explain the complaint, but it doesn''t show that the criticism of the mayor was fair.'
+    feedback: 'Right.'
+  - id: c
+    text: 'No: columnists should never answer readers.'
+    feedback: 'It isn''t about whether to answer, but how.'
+  - id: d
+    text: 'Yes: someone who worked for the mayor can''t judge fairly.'
+    feedback: 'The complaint can be checked against the columns themselves.'
+answer: b
+hint: 'What would a relevant answer look like?'
+explanation: |-
+  The question is whether the columns were too hard on the mayor. An answer would point to what the mayor did and what the columns said. The circumstantial ad hominem changes the topic from the claim to the claimant. It's a reason to check the complaint, and no more.
+```
+
+```mcf-question
+id: b31
+type: multiple_choice
+prompt: |-
+  Four plants got 0, 1, 2 and 3 spoonfuls of a feed each week, and grew 4, 6, 9 and 11 cm. All else was kept the same. Which of Mill's methods is at work, and what's a sensible caution?
+options:
+  - id: a
+    text: 'Difference; there are only two cases.'
+    feedback: 'There are four, and the feed varies by degrees.'
+  - id: b
+    text: 'Agreement; the plants may be of different kinds, and one of them may need less light.'
+    feedback: 'The method compares amounts and not a shared feature. "All else was kept the same" deals with the caution.'
+  - id: c
+    text: 'Concomitant variation; the pattern might not go on at 6 or 10 spoonfuls.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Residues; some growth may come from water.'
+    feedback: 'Nothing has been subtracted.'
+answer: c
+hint: 'Does the effect go up and down with the suspected cause?'
+explanation: |-
+  More feed goes with more growth, step by step. That's concomitant variation. Extending the pattern beyond the range tested is a generalization that needs its own evidence: too much feed can kill a plant. With one plant at each level, chance should be ruled out as well.
+```
+
+```mcf-question
+id: b32
+type: multiple_select
+prompt: |-
+  "She has worked there for 30 years, so she must know where the fuse box is." Which replies attack the **inference** and not the premise? Choose all that apply.
+options:
+  - id: a
+    text: '"Thirty years at the front desk wouldn''t teach her where the fuse box is."'
+  - id: b
+    text: '"You''re confusing her with her sister. She has never worked there."'
+  - id: c
+    text: '"She started only 20 years ago."'
+  - id: d
+    text: '"They moved the fuse box last week."'
+answer: [a, d]
+scoring: partial
+hint: 'Which replies would still count if "30 years" were true?'
+explanation: |-
+  The first two grant the 30 years and give reasons why she still might not know. The others deny the 30 years. An answer to the first two would have to add something about what she does there, or about the last week.
+```
+
+```mcf-question
+id: b33
+type: numeric
+prompt: |-
+  A scholarship test has a sensitivity of 90% (it passes 90% of strong candidates) and also passes 30% of weak ones. If 25% of candidates are strong, what percentage of those who pass are strong?
+answer: 50
+unit: 'percent'
+tolerance:
+  absolute: 0.5
+hint: 'Take 1000 candidates.'
+explanation: |-
+  250 are strong, and 225 pass. 750 are weak, and 225 pass. So 225 of the 450 who pass are strong: 50%. The test doubles the share of strong candidates from 25% to 50%, but half of those who pass are still weak.
+```
+
+```mcf-question
+id: b34
+type: multiple_choice
+prompt: '"The museum lost money on its free days. So free days are a mistake." What is the best criticism?'
+options:
+  - id: a
+    text: 'The museum may have lost money on other days as well, since a museum has to pay its staff and heat its rooms whether or not there are any visitors.'
+    feedback: 'A small point: it doesn''t show that free days paid off.'
+  - id: b
+    text: 'It assumes that the point of free days is to make money, and it doesn''t consider what else they were meant to do.'
+    feedback: 'Right: it brings out the evaluative premise.'
+  - id: c
+    text: 'It''s an appeal to tradition.'
+    feedback: 'Nobody appeals to what has always been done.'
+  - id: d
+    text: 'Museums should never charge.'
+    feedback: 'A different and much stronger view.'
+answer: b
+hint: 'By what standard is it a "mistake"?'
+explanation: |-
+  "Mistake" is evaluative. If the aim was to bring in people who can't afford a ticket, then losing some money was expected, and the question is whether enough such people came to make it worth the cost. A fair defender of the argument would add how large the loss was, and what else could have been done with the money.
+```
+
+```mcf-question
+id: b35
+type: ordering
+prompt: |-
+  Put these explanations of a strange noise in the attic in order, from the one that is best supported to the one that is worst, given: the noise comes only at night; there are droppings; and a neighbour had squirrels in her attic in the spring.
+items:
+  - id: a
+    text: 'A family of squirrels, the same ones that were in the neighbour''s attic, is living in the attic.'
+  - id: b
+    text: 'An animal is living in the attic.'
+  - id: c
+    text: 'A burglar comes every night and brings droppings along to mislead us.'
+  - id: d
+    text: 'A family of squirrels is living in the attic.'
+answer: [b, d, a, c]
+scoring: partial
+hint: 'The more a hypothesis says, the more ways there are for it to be false. Which are parts of others?'
+explanation: |-
+  "The same squirrels" implies "squirrels", which implies "an animal". A more detailed story can't be more probable than a less detailed one that it contains. (Many squirrels are active by day, which counts a little against both squirrel stories.) The burglar fits the evidence only with odd added assumptions. A likelier rival to squirrels is mice, and a camera would tell.
+```
+
+```mcf-question
+id: b36
+type: multiple_choice
+prompt: |-
+  "Professional footballers are born more often than chance would suggest in the first months of the school year. So the stars you're born under affect your talent." What is the best response?
+options:
+  - id: a
+    text: 'Astrology is silly.'
+    feedback: 'It gives no reason.'
+  - id: b
+    text: 'Some footballers are born in other months.'
+    feedback: '"More often" already allows for that.'
+  - id: c
+    text: 'Children who are the oldest in their year are bigger and are picked for teams, so the pattern has an explanation that needs no stars.'
+    feedback: 'Right: a better explanation of the same fact.'
+  - id: d
+    text: 'The pattern must be a coincidence, since nobody has ever explained how the time of year at which you''re born could affect how you play.'
+    feedback: 'If it holds for many players, chance is a poor explanation.'
+answer: c
+hint: 'Accept the fact, and look for a rival that explains it better.'
+explanation: |-
+  The relative age explanation fits, it is simple, and it can be tested: in countries where the school year begins in another month, the pattern should move with the *school year* and not stay with the calendar. The two hypotheses disagree about this, so it makes a good test.
+```
+
+```mcf-question
+id: b37
+type: multiple_choice
+prompt: 'A town of 20 000 has 10 burglaries a year, and one of 200 000 has 80. In which is a resident''s risk of burglary greater?'
+options:
+  - id: a
+    text: 'It can''t be compared, since the towns differ in size.'
+    feedback: 'That''s just what rates are for.'
+  - id: b
+    text: 'In the larger one, since 80 is more than 10.'
+    feedback: 'It compares counts without regard to size.'
+  - id: c
+    text: 'In the smaller one: 5 per 10 000 residents, against 4 per 10 000.'
+    feedback: 'Right.'
+  - id: d
+    text: 'It''s the same in both, since the larger town is ten times as big.'
+    feedback: 'Ten times as big, but only eight times as many burglaries.'
+answer: c
+hint: 'Out of how many?'
+explanation: |-
+  $10/20\,000 = 5/10\,000$, and $80/200\,000 = 4/10\,000$. The difference is slight, and with 10 burglaries a year one or two more or fewer would change the picture. "The small town is more dangerous" would be too strong.
+```
+
+```mcf-question
+id: b38
+type: true_false
+prompt: 'True or false: if A is evidence for B, then not finding A is evidence against B.'
+answer: true
+hint: 'Think of likelihood ratios. If A is more likely when B is true, what about not-A?'
+explanation: |-
+  True. If $P(A\mid B)$ is greater than $P(A\mid\neg B)$, then $P(\neg A\mid B)$ is smaller than $P(\neg A\mid\neg B)$, so not-A has a likelihood ratio below 1. How *strong* it is can be very different: smoke from a house is strong evidence of a fire, and no visible smoke may be only weak evidence that there's none. (This supposes that you looked, and that A could have turned out either way.)
+```
+
+```mcf-question
+id: b39
+type: multiple_choice
+prompt: |-
+  A council member says, "Either my plan for the square is perfect or we should drop it. It isn't perfect. So..." What does the argument prove, if anything?
+options:
+  - id: a
+    text: 'It proves that the plan should be dropped.'
+    feedback: 'Only if there really were just two options.'
+  - id: b
+    text: 'The form is invalid, because "or" is inclusive: a plan can be perfect and dropped at the same time.'
+    feedback: 'Ruling out one side of an "or" leaves the other, on either reading.'
+  - id: c
+    text: 'The form is valid, but the first premise leaves out adopting an imperfect plan that improves on what we have.'
+    feedback: 'Right: a false dilemma with a perfect-solution standard.'
+  - id: d
+    text: 'It proves that the plan is perfect.'
+    feedback: 'The second premise denies this.'
+answer: c
+hint: 'Check the form first, and then the list of options.'
+explanation: |-
+  $A\lor B$, $\neg A$, so $B$: valid. But hardly any plan is perfect, and an imperfect plan may be better than none. The right comparison is with the other options that are really available, including leaving the square as it is.
+```
+
+```mcf-question
+id: b40
+type: multiple_choice
+prompt: 'You''ve read an argument that supports something you already believed. Which question is the most useful one to ask?'
+options:
+  - id: a
+    text: '"How can I find more arguments like it, so that I have more to say when someone disagrees with me?"'
+    feedback: 'A one-sided search.'
+  - id: b
+    text: '"Where can I share it?"'
+    feedback: 'Not before it has been checked.'
+  - id: c
+    text: '"Is the author on our side?"'
+    feedback: 'It judges the source and not the reasoning.'
+  - id: d
+    text: '"Would I find this convincing if it had come to the opposite conclusion?"'
+    feedback: 'Right: the same-standard check.'
+answer: d
+hint: 'When are you least likely to notice a gap?'
+explanation: |-
+  We examine unwelcome arguments closely and let welcome ones through. Imagining the same reasoning with the opposite conclusion makes the gaps visible. If it still looks good, you have a better reason to rely on it than before.
+```
+
+:::mcf-end

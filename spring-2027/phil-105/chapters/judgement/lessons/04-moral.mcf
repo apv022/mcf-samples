@@ -163,7 +163,7 @@ type: multiple_choice
 prompt: '"Animals can feel pain. So it''s wrong to keep hens in cages too small to turn round in." Which unstated premise fits best?'
 options:
   - id: a
-    text: 'Everything that feels pain has the same rights as a human being.'
+    text: 'Everything that feels pain has the same rights as a human being and ought to be protected by the same laws.'
     feedback: 'Far stronger than necessary.'
   - id: b
     text: 'Hens are animals.'
@@ -195,7 +195,7 @@ options:
     text: 'You never made any promise.'
     feedback: 'The principle doesn''t apply.'
   - id: d
-    text: 'A friend broke a promise to you.'
+    text: 'A friend broke a promise to you, and you''ve decided that from now on you''ll break yours to that friend as well.'
     feedback: 'It''s agreed to be wrong.'
 answer: a
 hint: 'Look for a case that it covers and where its verdict looks mistaken.'
@@ -230,7 +230,7 @@ type: multiple_choice
 prompt: '"Everyone cheats a little on their taxes, so it''s all right." Which is the best reply using consistency?'
 options:
   - id: a
-    text: '"Not everyone does."'
+    text: '"Not everyone does, and those who do cheat are often found out and fined by the tax office."'
     feedback: 'It questions the fact, and leaves the principle alone.'
   - id: b
     text: '"It''s illegal."'
@@ -263,7 +263,7 @@ type: multiple_choice
 prompt: 'Which argument is **not** missing an evaluative premise?'
 options:
   - id: a
-    text: '"The levy would raise \$3 million. So we should have it."'
+    text: '"The levy would raise \$3 million. So we should have it, and we should have it before the end of this year if the council can manage it at all."'
     feedback: 'It needs a claim about whether that is worth the cost.'
   - id: b
     text: '"Other cities have the levy. So we should."'
@@ -302,7 +302,7 @@ options:
     text: 'Some people enjoy vegetables.'
     feedback: 'Beside the point.'
   - id: c
-    text: 'Humans don''t naturally eat meat.'
+    text: 'Humans don''t naturally eat meat, as our teeth and our nearest relatives show.'
     feedback: 'A factual reply, and a doubtful one. The main weakness is the principle.'
   - id: d
     text: 'It relies on "what is natural is not wrong", and aggression is natural too.'
@@ -345,7 +345,7 @@ options:
     text: 'It sets an ideal version of one option against the real-life version of the other.'
     feedback: 'Right.'
   - id: b
-    text: 'It uses facts and not values.'
+    text: 'It uses facts and not values, and arguments about policy must never be settled by facts.'
     feedback: 'Facts are needed, and the value of less waste is shared.'
   - id: c
     text: 'It begs the question.'

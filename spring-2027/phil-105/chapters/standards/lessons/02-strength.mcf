@@ -146,7 +146,7 @@ prompt: |-
   "Of the 300 phones returned last month, 290 had a faulty charger port. This phone was returned last month. So its charger port is probably faulty." Which added fact would **weaken** the argument most while leaving both premises true?
 options:
   - id: a
-    text: 'Another store also had many faulty ports.'
+    text: 'Another store also had many faulty ports among the phones that it took back over the same period.'
     feedback: 'If anything it helps a little.'
   - id: b
     text: 'This phone was returned with a note saying "wrong colour, never opened".'
@@ -203,7 +203,7 @@ options:
     text: 'It was weak, because the conclusion was false.'
     feedback: 'Strength is judged by what the premises made likely, not by how things turned out.'
   - id: b
-    text: 'It was strong, so the tests must be wrong.'
+    text: 'It was strong, so the tests must be wrong, or the doctor would never have said it.'
     feedback: 'Strong support for something doesn''t outrank a clear test.'
   - id: c
     text: 'It was valid but unsound.'
@@ -263,7 +263,7 @@ options:
     text: 'Its conclusion must be true.'
     feedback: 'That is so for sound arguments.'
   - id: d
-    text: 'It is always valid too.'
+    text: 'It is always valid too, although it needn''t be sound.'
     feedback: 'Its support may fall short of a guarantee.'
 answer: b
 hint: 'Compare the word that goes with "strong".'
@@ -280,7 +280,7 @@ options:
     text: 'Cogent, because the count was accurate.'
     feedback: 'True premises aren''t enough.'
   - id: b
-    text: 'Strong, because nine out of ten is a high proportion.'
+    text: 'Strong, because nine out of ten is a high proportion, and the waiting room had ten people in it.'
     feedback: 'A high proportion of the wrong group tells you little about the town.'
   - id: c
     text: 'Invalid, and for that reason alone to be rejected.'
@@ -327,7 +327,7 @@ options:
     text: 'Whether the argument is valid.'
     feedback: 'It is invalid in both cases.'
   - id: c
-    text: 'How strongly the record supports the conclusion.'
+    text: 'How strongly the record supports the conclusion that the bridge won''t fail this winter.'
     feedback: 'The record is the same, and so is the support it gives, so long as both bridges resemble the 200.'
   - id: d
     text: 'How strong the support needs to be before we rely on the conclusion.'

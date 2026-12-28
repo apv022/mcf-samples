@@ -1,0 +1,415 @@
+---
+id: midterm-a
+title: 'Midterm-style test A'
+description: 'Sixteen questions and one written question on arguments, standards, formal logic, language, sources and fallacies.'
+estimated_duration: PT80M
+---
+
+:::mcf-activity
+type: assessment
+id: midterm-a-test
+title: 'Test A: 60 minutes, no notes'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+Covers the chapters from *Finding and mapping arguments* to *Fallacies, with charity*. Set a timer for 60 minutes, use scrap paper for tables and diagrams, and check your answers only when you've finished. Categorical claims are read in the modern way: "all" doesn't imply that there are any, and "some" means at least one.
+
+```mcf-question
+id: q1
+type: multiple_choice
+prompt: |-
+  "The ferry company has a second boat sitting idle all winter. Twice this month cars were left behind on the dock. It's true that fuel isn't cheap, but one more sailing a day is the least that the island is owed." What is the main conclusion?
+options:
+  - id: a
+    text: 'The ferry company should add one more sailing a day.'
+    feedback: 'Right: "is the least that the island is owed" recommends it.'
+  - id: b
+    text: 'Cars were left behind twice this month.'
+    feedback: 'A reason: it shows the need.'
+  - id: c
+    text: 'The company has a second boat that isn''t being used.'
+    feedback: 'A reason: it shows that the extra sailing is possible.'
+  - id: d
+    text: 'Fuel isn''t cheap.'
+    feedback: 'The writer grants this as a point against.'
+answer: a
+hint: 'Three of the claims are there for the sake of the fourth.'
+explanation: |-
+  The idle boat shows that the sailing could be added, and the stranded cars show why it's needed. The cost of fuel is conceded. All of it bears on the last clause, which, rewritten as a claim, says that a sailing should be added.
+```
+
+```mcf-question
+id: q2
+type: multiple_choice
+prompt: |-
+  Everyone at the bakery can see that the loaves are flat. The baker says, "They're flat because the oven door was left open for ten minutes." What is the baker offering?
+options:
+  - id: a
+    text: 'An explanation: that the loaves are flat isn''t in doubt, and she gives the cause.'
+    feedback: 'Right.'
+  - id: b
+    text: 'An argument that the loaves are flat'
+    feedback: 'Everyone can see that already.'
+  - id: c
+    text: 'An argument, because the sentence contains "because" and gives a reason in support of what it says'
+    feedback: '"Because" introduces both reasons and causes.'
+  - id: d
+    text: 'A conditional claim'
+    feedback: 'There is no "if", and she asserts both parts.'
+answer: a
+hint: 'Which claim is already accepted?'
+explanation: |-
+  The flatness is agreed on, so nobody needs convincing. What she adds is why it happened. If someone doubted that the *door* was the cause, she might then give an argument for that.
+```
+
+```mcf-question
+id: q3
+type: multiple_choice
+prompt: '"Kofi was already inside the lab when I arrived, and the door was locked. So Kofi has a key." Which unstated premise does this argument need?'
+options:
+  - id: a
+    text: 'The only way to be inside the locked lab is to have a key.'
+    feedback: 'Right, and once it''s written down you can see where to press: somebody may have let him in.'
+  - id: b
+    text: 'The lab ought to be locked.'
+    feedback: 'A claim about what ought to be the case. It doesn''t help.'
+  - id: c
+    text: 'Kofi often works in the lab.'
+    feedback: 'This might make his being there less surprising. It doesn''t get us to the key.'
+  - id: d
+    text: 'Everyone who has a key uses the lab at least once a week.'
+    feedback: 'The wrong way round: we need to get *from* being inside *to* a key.'
+answer: a
+hint: 'What would connect being inside with having a key?'
+explanation: |-
+  The premises give us "inside" and "locked". The added claim links them to "has a key", and it makes the argument valid. It's also doubtful, since the door may have been locked after he went in, or someone may have opened it for him.
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: |-
+  "(1) The bees have used up their stores. (2) A colony without stores starves in a cold week. (3) So the colony will starve in the next cold week, unless we feed it. (4) Besides, the inspector told us to feed it. (5) So we should feed it now." Which map fits best?
+options:
+  - id: a
+    text: '`1 → 3, 2 → 3, 3 → 5, 4 → 5`'
+    feedback: '1 and 2 need each other, so they are linked.'
+  - id: b
+    text: '`1 + 2 + 3 + 4 → 5`'
+    feedback: '3 is a sub-conclusion from 1 and 2, and 4 is a fresh reason.'
+  - id: c
+    text: '`1 + 2 → 3, 3 + 4 → 5`'
+    feedback: 'If the inspector had said nothing, 3 would still support 5. So 3 and 4 are independent.'
+  - id: d
+    text: '`1 + 2 → 3, 3 → 5, 4 → 5`'
+    feedback: 'Right.'
+answer: d
+hint: 'Use the deletion test on 1 and 2, and then on 3 and 4.'
+explanation: |-
+  Without 2, empty stores mean nothing. Without 1, a rule about colonies without stores doesn't apply to this one. So they are linked. "Besides" introduces a separate line of support: delete 4, and 3 still gives a reason to feed the bees.
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: |-
+  An argument has the map `1 + 2 → 4, 3 → 4, 4 → 7, 5 + 6 → 7`. Suppose that claims 2 and 5 are both shown to be false. How many of the four arrows still give support to the claim that they point at?
+answer: 2
+unit: 'arrows'
+tolerance:
+  absolute: 0.01
+hint: 'Cross out every arrow whose tail contains 2 or 5. Then ask whether 4 still has support.'
+explanation: |-
+  `1 + 2 → 4` falls with 2, and `5 + 6 → 7` falls with 5. Claim 4 still has support from 3, so `3 → 4` and `4 → 7` both stand. Two arrows remain, and the conclusion now rests on the chain `3 → 4 → 7`.
+```
+
+```mcf-question
+id: q6
+type: multiple_select
+prompt: 'Which statements are true? Choose all that apply.'
+options:
+  - id: a
+    text: 'A strong inductive argument with true premises can have a false conclusion.'
+  - id: b
+    text: 'An argument with a false premise must be invalid.'
+  - id: c
+    text: 'An invalid argument can have true premises and a true conclusion.'
+  - id: d
+    text: 'Adding a premise can turn a valid argument into an invalid one.'
+  - id: e
+    text: 'If an argument is valid and its conclusion is false, then at least one of its premises is false.'
+answer: [a, c, e]
+scoring: partial
+hint: 'Validity rules out exactly one combination.'
+explanation: |-
+  Validity rules out true premises with a false conclusion, and nothing else. That gives the third statement directly. It leaves the first open, since the truths may be unconnected. Strength makes the conclusion probable and doesn't guarantee it. A valid argument can have false premises. Adding a premise can't create a case in which the old premises are true and the conclusion false if there was none before.
+```
+
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: 'A sign says, "The pool opens only if two lifeguards are on duty." On Tuesday, two lifeguards are on duty. What follows?'
+options:
+  - id: a
+    text: 'If the pool doesn''t open, there aren''t two lifeguards.'
+    feedback: 'That is the converse in another form, and there *are* two on duty.'
+  - id: b
+    text: 'The pool opens.'
+    feedback: 'That treats a necessary condition as sufficient.'
+  - id: c
+    text: 'The pool doesn''t open.'
+    feedback: 'Nothing suggests that.'
+  - id: d
+    text: 'Nothing about whether the pool opens'
+    feedback: 'Right: two lifeguards are necessary, and the sign doesn''t say that they''re sufficient.'
+answer: d
+hint: 'Write "only if" as a plain conditional.'
+explanation: |-
+  "Opens only if two lifeguards" is $O\to L$. We're given $L$. Going from $L$ to $O$ would be affirming the consequent. The water might be too cold, for instance.
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'In how many of the eight rows of its truth table is $(P\lor Q)\to R$ **true**?'
+answer: 5
+unit: 'rows'
+tolerance:
+  absolute: 0.01
+hint: 'Count the false rows first.'
+explanation: |-
+  The conditional is false only when $P\lor Q$ is true and $R$ is false. With $R$ false there are four rows, and $P\lor Q$ is true in three of them. So 3 rows are false and $8-3=5$ are true.
+```
+
+```mcf-question
+id: q9
+type: multiple_select
+prompt: 'Which of these arguments are valid? Choose all that apply.'
+options:
+  - id: a
+    text: '$\neg P\to Q,\ \neg Q\ \therefore\ P$'
+  - id: b
+    text: '$P\to Q,\ \neg P\lor R\ \therefore\ Q\to R$'
+  - id: c
+    text: '$P\to(Q\lor R),\ Q\ \therefore\ P$'
+  - id: d
+    text: '$P\lor Q,\ P\to R\ \therefore\ R\lor Q$'
+answer: [a, d]
+scoring: partial
+hint: 'Use the short method. Make the conclusion false, and try to make all the premises true.'
+explanation: |-
+  First: with $P$ false, $\neg P\to Q$ forces $Q$, against $\neg Q$, so it's valid. Second: the conclusion is false only if $R$ and $Q$ are false. Then $P\lor Q$ forces $P$, and $P\to R$ fails, so it's valid. Third: $Q$ true, $R$ false, $P$ false makes both premises true and the conclusion false. Fourth: $P$ false and $Q$ true makes both premises true and the conclusion false.
+```
+
+```mcf-question
+id: q10
+type: multiple_choice
+prompt: |-
+  "All welders on this site are certified. Some of the night staff aren't certified. So some of the night staff aren't welders on this site." Test it with a Venn diagram.
+options:
+  - id: a
+    text: 'Invalid: the X falls on a line.'
+    feedback: 'The part of *welders* outside *certified* is shaded, so there''s only one place left for the X.'
+  - id: b
+    text: 'Invalid: night staff might be certified welders, and nothing in the premises rules this out.'
+    feedback: 'Some may be. The conclusion is only about the uncertified ones.'
+  - id: c
+    text: 'Valid, because the conclusion is true'
+    feedback: 'Truth of the conclusion isn''t the test, and we don''t know it.'
+  - id: d
+    text: 'Valid: the X for an uncertified night worker can only go outside the welders.'
+    feedback: 'Right.'
+answer: d
+hint: 'S = night staff, P = welders, M = certified. Shade first.'
+explanation: |-
+  "All P are M" shades the part of P outside M. "Some S aren't M" puts an X in S outside M. That area is split into a part inside P (shaded) and a part outside P, so the X goes into S outside P. The conclusion, "some S aren't P", is on the diagram.
+```
+
+```mcf-question
+id: q11
+type: multiple_choice
+prompt: |-
+  "Only residents may vote on the new bylaw. Everyone on the planning committee is a resident. So everyone on the planning committee may vote on the new bylaw." How does this come out?
+options:
+  - id: a
+    text: 'Valid, but unsound'
+    feedback: 'The form is at fault.'
+  - id: b
+    text: 'Invalid, because committees don''t vote on bylaws'
+    feedback: 'That''s about the facts and not the form.'
+  - id: c
+    text: 'Invalid: "only residents may vote" says that voters are residents, and not that all residents may vote.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Valid: the committee members are residents, and residents may vote, so the committee members are among those who may do so.'
+    feedback: 'That reads "only" as "all".'
+answer: c
+hint: '"Only P are S" means the same as "All S are P".'
+explanation: |-
+  With S = committee, M = residents, P = people who may vote, the premises are "All P are M" and "All S are M", and the conclusion is "All S are P". Both groups are inside the residents, and nothing puts one inside the other. Residents who are under age may be on the committee, for example.
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: |-
+  "The sign at the pond says *Danger: thin ice*. But the ice is ten centimetres thick in the middle, and that isn't thin. So the sign is lying." A friend replies, "Thin *for what*? It holds a person. It wouldn't hold a truck." What is the friend pointing out?
+options:
+  - id: a
+    text: 'The sign gives a persuasive definition.'
+    feedback: 'It doesn''t define anything.'
+  - id: b
+    text: 'The first speaker is begging the question, since it is already assumed in the first sentence that a sign which is wrong about the ice must be lying.'
+    feedback: 'The conclusion isn''t assumed. It rests on a measurement.'
+  - id: c
+    text: '"Thin" is ambiguous between two unrelated meanings, as "bank" is.'
+    feedback: 'It''s the same meaning (small in thickness) with a different standard.'
+  - id: d
+    text: '"Thin" has blurry edges and depends on a purpose, so whether the sign is right can''t be decided until the purpose is settled.'
+    feedback: 'Right.'
+answer: d
+hint: 'Is it a different meaning, or a different place to draw the line?'
+explanation: |-
+  "Thin" is vague and relative to a purpose. Settling the purpose (walking? driving?) lets us draw a line that is useful for it. The friend isn't saying that one answer is as good as another. The question needs to be completed before it can be answered.
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: 'Which is the best neutral restatement of "City Hall has finally caved in to the cycling lobby and will rip up perfectly good parking"?'
+options:
+  - id: a
+    text: 'The city is making some changes.'
+    feedback: 'Neutral, but the content has gone too.'
+  - id: b
+    text: 'City Hall has given in to cyclists and will remove parking that was in good condition, as cyclists have long wished.'
+    feedback: '"Given in" still passes judgement on the decision.'
+  - id: c
+    text: 'The city has decided to replace some parking spaces with a bike lane, which cycling groups had asked for.'
+    feedback: 'Right: the facts are kept and the verdicts are gone.'
+  - id: d
+    text: 'The city has wisely decided to replace parking with a bike lane.'
+    feedback: 'Loaded in the other direction.'
+answer: c
+hint: 'Would both a cyclist and a shopkeeper accept it as a report?'
+explanation: |-
+  "Finally caved in", "lobby", "rip up" and "perfectly good" all carry verdicts. A neutral version says what was decided and at whose request, and leaves the reader free to judge.
+```
+
+```mcf-question
+id: q14
+type: multiple_choice
+prompt: 'You want to know whether a local mushroom is safe to eat. Which source deserves the most weight?'
+options:
+  - id: a
+    text: 'A well-known heart surgeon who has seen a photo of it'
+    feedback: 'Expertise in a different field, and poor access.'
+  - id: b
+    text: 'Fifty comments under the photo, all saying "looks fine"'
+    feedback: 'We don''t know whether any of them know, and they may be copying each other.'
+  - id: c
+    text: 'A botanist who has published on the region''s fungi and has looked at your specimen'
+    feedback: 'Right: relevant expertise and direct access.'
+  - id: d
+    text: 'A shop that sells wild mushrooms and assures you that all of its products are safe'
+    feedback: 'An interested party, and it hasn''t seen yours.'
+answer: c
+hint: 'Could they know, and would they say?'
+explanation: |-
+  The botanist has competence *on this topic* and has examined the thing in question. The surgeon's expertise doesn't carry over. Fifty comments aren't fifty independent opinions. The shop's assurance is about other mushrooms, and comes with an interest.
+```
+
+```mcf-question
+id: q15
+type: matching
+prompt: 'Match each argument to the best description.'
+premises:
+  - id: p1
+    text: '"You can''t trust Pat''s figures on the budget. Pat was divorced twice."'
+  - id: p2
+    text: '"Either we build the arena or the town dies."'
+  - id: p3
+    text: '"The senator wants to review the program." "So she wants to throw sick people into the street!"'
+  - id: p4
+    text: '"The painting is a masterpiece, because great works like this one are masterpieces."'
+  - id: p5
+    text: '"Every brick in the wall weighs under 3 kg. So the wall weighs under 3 kg."'
+responses:
+  - id: r1
+    text: 'Composition'
+  - id: r2
+    text: 'Ad hominem'
+  - id: r3
+    text: 'False dilemma'
+  - id: r4
+    text: 'Straw man'
+  - id: r5
+    text: 'Begging the question'
+answer:
+  p1: r2
+  p2: r3
+  p3: r4
+  p4: r5
+  p5: r1
+scoring: partial
+reuse_responses: false
+hint: 'Person, options, distorted view, assumed conclusion, parts to whole.'
+explanation: |-
+  Pat's marriages have no bearing on the figures. Towns have other options than arenas. A review isn't an abolition. "Great works like this one" already says what is to be proved. Weight doesn't carry over from the parts to the whole; it adds up.
+```
+
+```mcf-question
+id: q16
+type: multiple_choice
+prompt: |-
+  "My accountant has just been found guilty of falsifying three clients' books. So I'm going to have my own books checked by someone else." How should this reasoning be judged?
+options:
+  - id: a
+    text: 'It is reasonable: the record bears directly on whether the work can be relied on, and the conclusion is modest.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It''s a hasty generalization from three cases to all of the work that the accountant has ever done.'
+    feedback: 'The speaker doesn''t conclude that the books are false. A check is a cautious response to three proven cases.'
+  - id: c
+    text: 'It''s an appeal to fear.'
+    feedback: 'There may be fear, but there''s also a relevant reason.'
+  - id: d
+    text: 'It''s an ad hominem fallacy, because it is about the accountant and not the books.'
+    feedback: 'The books are trusted *because* of the accountant''s honesty.'
+answer: a
+hint: 'On what does your trust in the books rest?'
+explanation: |-
+  When we rely on somebody's word or work, facts about their honesty in just that kind of work are relevant. It would be a fallacy to say, "So the figures in my books are certainly false."
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: midterm-a-written
+title: 'Written question (25 minutes)'
+:::
+
+```mcf-question
+id: w1
+type: essay
+prompt: |-
+  Read this passage, and then answer (a) to (c) in 200 to 300 words.
+
+  > "Our town should stop adding fluoride to its water. The Riverside district stopped five years ago, and its residents haven't complained. Anyway, people who want fluoride can buy toothpaste. What gets into my body ought to be my choice and nobody else's."
+
+  (a) Put the argument into standard form, with one unstated premise marked. (b) Name the step that you'd press first and explain what is missing, specifically. (c) Say in one sentence what the passage *does* support, if anything.
+minimum_words: 150
+hint: 'There are three separate lines of support. Which of them does the last sentence give?'
+explanation: |-
+  **(a)** 1. Riverside stopped adding fluoride five years ago. 2. Its residents haven't complained. 3. *(unstated)* If residents don't complain, stopping has done no serious harm. 4. People who want fluoride can get it from toothpaste. 5. What goes into a person's body should be that person's own choice. 6. So, the town should stop adding fluoride to its water. Map: `1 + 2 + 3 → 6, 4 → 6, 5 → 6`. (Some would link 4 and 5: choice is respected because toothpaste is there for those who want it. That's defensible.)
+
+  **(b)** Two good choices. *The Riverside line*: no complaints isn't the same as no harm. Tooth decay builds up slowly, and people may not connect it with the water. Figures on decay before and after, compared with similar districts that kept fluoride, would be to the point. *The principle about choice*: as stated, it would also rule out chlorine, which is added to make water safe. Either the principle needs a limit, or the writer must accept that result.
+
+  **(c)** For example: "It supports the claim that stopping doesn't cause an immediate outcry, and it raises a fair question about choice that a full argument would have to weigh against any benefit to people's teeth."
+
+  Give yourself 4 marks for (a): conclusion, all the stated premises, a suitable unstated premise, structure. Give 4 for (b): a central step, what is needed, what is missing, a specific possibility. Give 2 for (c): it is accurate, and it claims no more than that. The question is about the reasoning in this passage, and you can get full marks whatever you think about fluoride.
+```
+
+:::mcf-end

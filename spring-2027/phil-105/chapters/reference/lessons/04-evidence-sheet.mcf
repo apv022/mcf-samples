@@ -1,0 +1,144 @@
+---
+id: evidence-sheet
+title: 'Evidence sheet: statistics, causes, probability, decisions'
+description: 'Formulas and checklists for samples, risks, causal claims, experiments, base rates, Bayes'' rule and expected value.'
+estimated_duration: PT30M
+---
+
+:::mcf-activity
+type: notes
+id: evidence-sheet-notes
+title: 'Formulas and checklists'
+:::
+
+# Evidence sheet
+
+## Samples
+
+- 95% margin of error for a percentage from a simple random sample of size $n$: about $1/\sqrt n$. It's exact enough when the percentage is between about 30% and 70%, and too large (so on the safe side) outside this range.
+
+| $n$ | 100 | 400 | 1000 | 2500 | 10 000 |
+|---|---|---|---|---|---|
+| margin | 10 pts | 5 pts | 3 pts | 2 pts | 1 pt |
+
+- Four times the sample halves the margin. The size of the population hardly matters. **No size repairs a biased method.**
+- Checklist: *Of whom? Chosen how? How many replied? How many in all? How was the question worded? How strong is the conclusion?*
+
+## Percentages, averages and risks
+
+- Change in points: new − old. Percent change: $\dfrac{\text{new}-\text{old}}{\text{old}}\times100\%$.
+- Mean: the sum divided by the number. For groups of different sizes, weight each mean by the size of its group. Median: the middle value (or halfway between the two middle ones).
+- With risk $r_0$ without treatment and $r_1$ with it:
+
+| Quantity | Formula | If 8% falls to 6% |
+|---|---|---|
+| Absolute risk reduction | $r_0-r_1$ | 2 points |
+| Relative risk reduction | $\dfrac{r_0-r_1}{r_0}$ | 25% |
+| Number needed to treat | $\dfrac{1}{r_0-r_1}$ | 50 |
+
+- Graphs: check where the axis starts, what the units are, and which years are shown.
+
+## Is it a cause?
+
+| Pattern A with B | Ask |
+|---|---|
+| Chance | How many cases? How many things were tried? |
+| B causes A | Which came first? |
+| C causes both | What else differs between the groups? |
+| Selection | How did the cases get into the sample? |
+| Regression to the mean | Were they picked for being extreme? |
+| A causes B | What remains when the others are ruled out |
+
+**Mill's methods.** *Agreement*: what all cases with the effect share. *Difference*: the one thing in which two otherwise similar cases differ. *Joint*: present with, absent without. *Concomitant variation*: more goes with more. *Residues*: what the known causes leave over. They choose only from the factors that you've listed.
+
+**A good experiment.** One clear outcome, chosen in advance; a control group; random assignment; blinding where possible; enough participants; repeated by others.
+
+**p-value.** The probability of data at least this striking *if only chance is at work*. With $k$ independent tests of things that make no difference, the chance of at least one $p<0.05$ is $1-0.95^k$: 23% for 5, 40% for 10, 64% for 20.
+
+## Probability
+
+| Rule | Formula | Note |
+|---|---|---|
+| Not | $P(\text{not-}A)=1-P(A)$ | |
+| Or | $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$ | Just add if they can't both happen |
+| And | $P(A\text{ and }B)=P(A)\times P(B\mid A)$ | $P(A)\times P(B)$ only if independent |
+| Given | $P(A\mid B)=\dfrac{P(A\text{ and }B)}{P(B)}$ | $P(A\mid B)$ isn't $P(B\mid A)$ |
+| At least one | $1-P(\text{none})$ | |
+
+$P(A\text{ and }B)$ is never more than $P(A)$. Independent events have no memory.
+
+## Base rates and Bayes' rule
+
+*Tree*: take 1000 or 10 000 cases → split by the base rate → split by the test → true positives ÷ all positives.
+
+$$P(H\mid E)=\frac{P(E\mid H)\,P(H)}{P(E\mid H)\,P(H)+P(E\mid\text{not-}H)\,P(\text{not-}H)}$$
+
+*Odds*: posterior odds = prior odds × LR, where $LR=\dfrac{P(E\mid H)}{P(E\mid\text{not-}H)}$. Odds $=\dfrac{p}{1-p}$, and $p=\dfrac{\text{odds}}{1+\text{odds}}$.
+
+| Prior | after LR = 3 | after LR = 10 | after LR = 100 |
+|---|---|---|---|
+| 1% | 3% | 9% | 50% |
+| 10% | 25% | 53% | 92% |
+| 50% | 75% | 91% | 99% |
+
+## Explanations
+
+Compare rivals by *fit, scope, coherence, simplicity, testability*. Test where the rivals disagree. A failed prediction refutes the hypothesis **together with** its auxiliary assumptions.
+
+## Decisions
+
+1. Options, states, outcomes, probabilities, values.
+2. Cross out an option that is never better than another and sometimes worse.
+3. Expected value: $EV=\sum p_i v_i$, with **all** outcomes included and losses negative.
+4. Is money the right measure? Can you bear the worst case?
+5. By how much could the probabilities change before your choice would?
+6. Pay for information only if some result would change what you do.
+7. Leave out sunk costs.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: evidence-sheet-practice
+title: 'Use the sheet'
+evaluation: automatic
+:::
+
+```mcf-question
+id: e1
+type: numeric
+prompt: 'A vaccine cuts the risk of an infection from 6% to 1.5%. What is the **relative** risk reduction, in percent?'
+answer: 75
+unit: 'percent'
+tolerance:
+  absolute: 0.5
+hint: 'Divide the drop by the starting risk.'
+explanation: '$(6-1.5)/6 = 4.5/6 = 75\%$. The absolute reduction is 4.5 points, and the number needed to treat is $1/0.045\approx22$.'
+```
+
+```mcf-question
+id: e2
+type: numeric
+prompt: |-
+  Your prior probability for a hypothesis is 10%. Evidence arrives with a likelihood ratio of 10. What is your new probability? Give a decimal rounded to two places.
+answer: 0.53
+tolerance:
+  absolute: 0.006
+hint: 'Prior odds are 1 to 9.'
+explanation: '$\frac19\times10=\frac{10}{9}$, and $\dfrac{10/9}{1+10/9}=\dfrac{10}{19}\approx0.53$. The table on the sheet gives the same.'
+```
+
+```mcf-question
+id: e3
+type: numeric
+prompt: |-
+  You try eight different lucky charms, each on its own set of games. None has any effect. Treating the tests as independent, what is the probability that at least one of them gives $p<0.05$? Give a decimal rounded to two places.
+answer: 0.34
+tolerance:
+  absolute: 0.006
+hint: 'Use $1-0.95^k$.'
+explanation: |-
+  $1-0.95^8 = 1-0.663 = 0.337\approx0.34$. If you then told people about the one charm that "worked" and not about the other seven, you would mislead them.
+```
+
+:::mcf-end

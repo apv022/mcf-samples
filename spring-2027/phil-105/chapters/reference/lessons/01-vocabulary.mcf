@@ -1,0 +1,174 @@
+---
+id: vocabulary
+title: 'Vocabulary'
+description: 'The terms used in this course, each with a short definition and the confusion to avoid.'
+estimated_duration: PT30M
+---
+
+:::mcf-activity
+type: notes
+id: vocabulary-notes
+title: 'Terms and the mix-ups to avoid'
+:::
+
+# Vocabulary
+
+Terms are grouped by topic. The last column names the slip that costs most marks. Books differ in a few words, especially *cogent* and *inductive*, so use your instructor's definitions if they aren't the same.
+
+## Arguments and their structure
+
+| Term | Meaning | Don't confuse with |
+|---|---|---|
+| **Claim** (statement, proposition) | Something that is true or false | A question, a command, an exclamation |
+| **Argument** | Reasons offered in support of a claim | A quarrel; an explanation of an accepted fact |
+| **Premise** | A claim offered as a reason | A concession, which the arguer grants to the other side |
+| **Conclusion** | The claim that the reasons support | The last sentence |
+| **Sub-conclusion** | A claim supported by some premises that also supports a further claim | An independent premise |
+| **Unstated premise** | A claim that the argument needs and doesn't say | Anything else that you'd like to add |
+| **Standard form** | Numbered premises, conclusion last | A summary |
+| **Linked premises** | Premises that need one another; one arrow | Independent premises, with an arrow each |
+| **Explanation** | An account of why an accepted fact is so | An argument that it is so |
+| **Principle of charity** | Read an argument in the best form that its words allow | Repairing it until it's your own |
+
+## Standards
+
+| Term | Meaning | Don't confuse with |
+|---|---|---|
+| **Valid** | It's impossible for the premises to be true and the conclusion false | True; convincing |
+| **Sound** | Valid, with all premises true | Valid |
+| **Strong** | The premises, if true, make the conclusion probable, without guaranteeing it | Valid. Strength has degrees and can be undone by new information |
+| **Cogent** | Strong, with true premises and nothing important left out | Sound; "persuasive" |
+| **Counterexample** | To an argument: a possible case with true premises and a false conclusion. To a general claim: one case that it gets wrong | An unlikely case that breaks a premise |
+| **Necessary condition** | Without it, the other can't be. "Q only if P" makes P necessary for Q | Sufficient condition |
+| **Sufficient condition** | With it, the other must be. "If P, Q" makes P sufficient for Q | Necessary condition |
+| **Contrapositive** | Of "if P then Q": "if not Q then not P". Equivalent | The converse, "if Q then P", which isn't |
+
+## Language and sources
+
+| Term | Meaning | Don't confuse with |
+|---|---|---|
+| **Ambiguous** | Having two or more distinct meanings | Vague |
+| **Vague** | Having one meaning with a blurry edge | Ambiguous; false |
+| **Equivocation** | Changing a word's meaning in mid-argument | Using a word that merely has two meanings |
+| **Euphemism / dysphemism** | A softer / harsher word than the facts call for | Neutral description |
+| **Weasel word** | A qualifier that takes back what the sentence seems to say | An honest hedge that fits the evidence |
+| **Proof surrogate** | "Studies show", "experts agree", with no study or expert named | A real citation |
+| **Independent sources** | Sources that would have found out separately | Copies of one report |
+
+## Evidence
+
+| Term | Meaning | Don't confuse with |
+|---|---|---|
+| **Sample / population** | The cases examined / all the cases that the claim is about | |
+| **Biased sample** | One chosen in a way that favours some outcomes | A small sample |
+| **Margin of error** | How far chance alone is likely to put a random sample's result from the truth (95% level) | All possible error |
+| **Mean / median** | Sum divided by number / the middle value | One another, when there are extreme values |
+| **Confounder** (common cause) | A factor that affects both the suspected cause and the effect | A mechanism by which the cause works |
+| **Regression to the mean** | Extreme results tend to be followed by less extreme ones | An effect of the treatment |
+| **Random assignment** | Chance decides who gets the treatment | Random *sampling*, where chance decides who is studied |
+| **p-value** | The probability of data at least this striking if only chance is at work | The probability that the result is due to chance |
+| **Base rate** | How common something is before the evidence | The rate among the positives |
+| **Prior / posterior** | Your probability before / after the evidence | |
+| **Likelihood ratio** | How many times likelier the evidence is if H is true than if it's false | The probability of H |
+
+## Judgement and decision
+
+| Term | Meaning | Don't confuse with |
+|---|---|---|
+| **Fallacy** | A type of argument that is defective in support and tends to look better than it is | A false belief |
+| **Cognitive bias** | A systematic tendency to misjudge | A fallacy, which is a fault in an *argument* |
+| **Calibrated** | Right about 70% of the time when 70% sure, and so on | Being always right |
+| **Expected value** | The average result in the long run: each outcome times its probability, added up | The result to expect this time |
+| **Sunk cost** | What has been spent and can't be recovered | Costs still to come |
+| **Evaluative (normative) claim** | A claim about what is good, bad, right, fair or ought to be | A report of what people value, which is factual |
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: vocabulary-practice
+title: 'Quick check'
+evaluation: automatic
+:::
+
+```mcf-question
+id: v1
+type: matching
+prompt: 'Match each remark to the word it misuses.'
+premises:
+  - id: p1
+    text: '"Your argument is true."'
+  - id: p2
+    text: '"This claim is valid."'
+  - id: p3
+    text: '"It''s a sound argument, though one premise is false."'
+  - id: p4
+    text: '"''Tall'' is ambiguous, since there''s no exact height at which it starts."'
+responses:
+  - id: r1
+    text: 'sound: this requires all the premises to be true'
+  - id: r2
+    text: 'ambiguous: the right word is vague'
+  - id: r3
+    text: 'valid: this applies to arguments, and a claim is true or false'
+  - id: r4
+    text: 'argument: these are valid, strong or weak, and it''s claims that are true'
+answer:
+  p1: r4
+  p2: r3
+  p3: r1
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'What kind of thing does each word apply to?'
+explanation: |-
+  Truth belongs to claims. Validity and strength belong to the link between premises and conclusion. Soundness requires both validity and true premises. "Tall" has one meaning and a blurry edge.
+```
+
+```mcf-question
+id: v2
+type: multiple_choice
+prompt: '"We assigned the volunteers at random to the two groups. So our results hold for the whole country." Which two terms are being run together?'
+options:
+  - id: a
+    text: 'Prior and posterior'
+    feedback: 'No updating is going on.'
+  - id: b
+    text: 'Mean and median'
+    feedback: 'No averages are mentioned.'
+  - id: c
+    text: 'Valid and sound, in talk about an argument'
+    feedback: 'The argument is inductive.'
+  - id: d
+    text: 'Random assignment and random sampling'
+    feedback: 'Right: assignment supports a causal conclusion about these volunteers. Sampling supports a generalization.'
+answer: d
+hint: 'One supports "it caused", and the other "it''s so in general".'
+explanation: |-
+  Volunteers may differ from the rest of the country, however fairly they were split into two groups. To generalize, we'd need a sample drawn at random from the country, or a reason to think that the effect works in the same way for everyone.
+```
+
+```mcf-question
+id: v3
+type: multiple_choice
+prompt: 'Which statement confuses a **factual** claim with an **evaluative** one?'
+options:
+  - id: a
+    text: '"The survey proves that keeping orcas in tanks is wrong, since 90% of people say it is."'
+    feedback: 'Right: the survey shows what people think, and that''s a fact about people.'
+  - id: b
+    text: '"Orcas can feel pain."'
+    feedback: 'Purely factual.'
+  - id: c
+    text: '"The survey shows that 90% of people think it''s wrong to keep orcas in tanks."'
+    feedback: 'That''s just what a survey can show.'
+  - id: d
+    text: '"It''s wrong to cause pain without a good reason."'
+    feedback: 'Purely evaluative, and it doesn''t pretend to be anything else.'
+answer: a
+hint: 'What can a survey establish?'
+explanation: |-
+  "Most people think that X is wrong" is factual. "X is wrong" is evaluative. To go from the first to the second takes a further premise, such as "whatever most people think wrong is wrong", and that has counterexamples.
+```
+
+:::mcf-end

@@ -94,7 +94,7 @@ $$
 \lvert\varepsilon\rvert=\frac{\mu_0a}{2\pi}\ln(5.00)\,\frac{dI}{dt}=(2\times10^{-7})(0.100)(1.609)(80.0)=2.58\times10^{-6}\ \mathrm V.
 $$
 
-**Check.** It's tiny, because one turn near one wire is a poor transformer. With 50 Hz mains, $dI/dt$ is much larger, and long parallel cables do pick up measurable hum.
+**Check.** It's tiny, because one turn near one wire is a poor transformer. With 60 Hz mains, $dI/dt$ is much larger, and long parallel cables do pick up measurable hum.
 
 ## The induced electric field
 

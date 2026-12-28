@@ -1,0 +1,205 @@
+---
+id: series-review
+title: "Chapter review: sequences and series"
+description: "Mixed problems: limits, exact sums, choosing tests, and error bounds."
+estimated_duration: PT80M
+completion:
+  all:
+    - activity: ch8-review
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: ch8-map
+title: "The chapter on one page"
+:::
+
+| Question | Answer with |
+|---|---|
+| Does the *list* settle? | $\lim a_n$; monotone + bounded |
+| What *is* the sum? | geometric $\frac{\text{first}}{1-r}$, telescoping $\lim s_N$ |
+| Does the *sum* settle? | terms $\not\to0$: no. Then ratio, comparison, integral, alternating |
+| Does it need its signs? | test $\sum\lvert a_n\rvert$ |
+| How far off is $s_n$? | integral bounds, a comparison tail, or the first omitted term |
+
+Before you start each problem, name the question it asks. Half of the errors in this chapter are correct calculations that answer a different question.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: ch8-review
+title: "Mixed problem set"
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}\left(\frac{n+3}{n+1}\right)^{n}$, to 3 decimal places.'
+answer: 7.389
+tolerance: {absolute: 0.01}
+hint: 'Write the base as $1+\frac2{n+1}$.'
+explanation: '$\left(1+\frac2{n+1}\right)^{n+1}\cdot\left(1+\frac2{n+1}\right)^{-1}\to e^2\cdot1\approx7.389$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty\frac{5+(-2)^n}{3^{n}}$.'
+answer: 2.1
+tolerance: {absolute: 0.01}
+hint: 'Two geometric series, both starting at $n=1$.'
+explanation: '$5\cdot\dfrac{1/3}{2/3}+\dfrac{-2/3}{1+2/3}=2.5-0.4=2.1$.'
+```
+
+```mcf-question
+id: q3
+type: multiple_select
+prompt: 'Which series converge?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{n^2+3n}{n^4+7}$'}
+  - {id: b, text: '$\displaystyle\sum\frac{n}{\sqrt{n^3+2}}$'}
+  - {id: c, text: '$\displaystyle\sum\frac{(n!)^2}{(2n)!}$'}
+  - {id: d, text: '$\displaystyle\sum\left(1-\frac1n\right)^n$'}
+  - {id: e, text: '$\displaystyle\sum\frac{1+\sin n}{10^n}$'}
+answer: [a, c, e]
+scoring: partial
+hint: 'One of them fails the divergence test.'
+explanation: '(a) Like $\frac1{n^2}$. (b) Like $\frac1{\sqrt n}$, diverges. (c) Ratio $\to\frac14$. (d) Terms $\to e^{-1}\ne0$, diverges. (e) At most $\frac2{10^n}$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty\frac1{4n^2-1}$.'
+answer: 0.5
+tolerance: {absolute: 0.003}
+hint: '$\frac1{(2n-1)(2n+1)}=\frac12\left(\frac1{2n-1}-\frac1{2n+1}\right)$.'
+explanation: '$s_N=\frac12\left(1-\frac1{2N+1}\right)\to\frac12$. Here only neighbours cancel, so just one term survives at the front.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'A patient takes 80 mg of a drug every 12 hours. In 12 hours the body removes 75 % of what is present. In the long run, how many mg are in the body just **before** a dose? Give 1 decimal place.'
+answer: 26.7
+unit: mg
+tolerance: {absolute: 0.1}
+hint: 'First find the amount just after a dose.'
+explanation: 'Just after a dose: $80+80(0.25)+80(0.25)^2+\dots=\frac{80}{0.75}=106.7$ mg. Just before the next one: $25\,\%$ of that, or $106.7-80=26.7$ mg.'
+```
+
+```mcf-question
+id: q6
+type: multiple_choice
+prompt: 'Which statement about $\displaystyle\sum_{n=1}^\infty(-1)^{n}\frac{\sqrt n}{n+5}$ is right?'
+options:
+  - {id: a, text: 'It converges absolutely.', feedback: 'Without signs it behaves like $\frac1{\sqrt n}$.'}
+  - {id: b, text: 'It converges conditionally.', feedback: 'Correct.'}
+  - {id: c, text: 'It diverges, because $\frac{\sqrt n}{n+5}$ increases at first.', feedback: 'Only the behaviour from some point on matters.'}
+  - {id: d, text: 'It diverges, because $\sum\frac{\sqrt n}{n+5}$ diverges.', feedback: 'That excludes absolute convergence only.'}
+answer: b
+hint: 'Differentiate $\frac{\sqrt x}{x+5}$ to see where it decreases.'
+explanation: 'The derivative has the sign of $5-x$, so the sizes decrease for $n\ge5$, and they tend to 0. The alternating test gives convergence. Limit comparison with $\frac1{\sqrt n}$ shows that it is not absolute.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'How many terms of $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^4}$ are enough for an error below $5\times10^{-5}$, by the alternating series estimate? Give the smallest number.'
+answer: 11
+tolerance: {absolute: 0}
+hint: '$(n+1)^4>20\,000$.'
+explanation: '$11^4=14\,641$ is too small and $12^4=20\,736$ is enough. So $n+1=12$ and $n=11$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'For $\displaystyle\sum_{n=1}^\infty\frac1{n^{5/2}}$, what is the smallest $n$ for which the integral bound guarantees $R_n<0.001$?'
+answer: 77
+tolerance: {absolute: 0}
+hint: '$\int_n^\infty x^{-5/2}dx=\frac23n^{-3/2}$.'
+explanation: '$\frac2{3n^{3/2}}<0.001$ needs $n^{3/2}>666.7$, so $n>666.7^{2/3}=76.3$. Take $n=77$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Apply the ratio test to $\displaystyle\sum\frac{(3n)!}{(n!)^3\,30^n}$. What is $L$?'
+answer: 0.9
+tolerance: {absolute: 0.003}
+hint: '$\frac{(3n+3)!}{(3n)!}$ is a product of three factors.'
+explanation: '$\dfrac{(3n+3)(3n+2)(3n+1)}{30(n+1)^3}\to\dfrac{27}{30}=0.9<1$. It converges.'
+```
+
+```mcf-question
+id: q10
+type: multiple_choice
+prompt: 'The partial sums of $\sum a_n$ are $s_n=2+\dfrac{(-1)^n}{n}$. Which statement is true?'
+options:
+  - {id: a, text: 'The series diverges, because $s_n$ does not tend to 0.', feedback: 'The *terms* must tend to 0. The partial sums tend to the sum.'}
+  - {id: b, text: 'The series converges to 2, and $a_n\to0$.', feedback: 'Correct.'}
+  - {id: c, text: 'The series converges to 2, but $a_n\to2$.', feedback: '$a_n=s_n-s_{n-1}\to2-2$.'}
+  - {id: d, text: 'Nothing can be said without a formula for $a_n$.', feedback: 'The partial sums determine everything.'}
+answer: b
+hint: 'What does "the series converges" mean?'
+explanation: '$s_n\to2$, so the sum is 2. Then $a_n=s_n-s_{n-1}\to0$, as for every convergent series.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'Let $a_1=5$ and $a_{n+1}=3-\dfrac1{a_n}$. The sequence is decreasing and bounded below by 2. Find its limit to 3 decimal places.'
+answer: 2.618
+tolerance: {absolute: 0.003}
+hint: 'You get a quadratic equation. Use the bound to choose the root.'
+explanation: '$L=3-\frac1L$ gives $L^2-3L+1=0$ and $L=\frac{3\pm\sqrt5}2$. Since $L\ge2$, $L=\frac{3+\sqrt5}2\approx2.618$.'
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'You know that $\sum a_n$ converges, with $a_n>0$. Which series must **diverge**?'
+options:
+  - {id: a, text: '$\sum a_n^2$', feedback: 'For large $n$, $a_n<1$, so $a_n^2<a_n$ and this converges.'}
+  - {id: b, text: '$\sum(-1)^na_n$', feedback: 'It converges absolutely.'}
+  - {id: c, text: '$\displaystyle\sum\frac1{1+a_n}$', feedback: 'Correct.'}
+  - {id: d, text: '$\sum\sqrt{a_n}$', feedback: 'Either can happen: compare $a_n=\frac1{n^2}$ and $a_n=\frac1{n^4}$.'}
+answer: c
+hint: 'What do you know about $\lim a_n$?'
+explanation: '$a_n\to0$, so $\frac1{1+a_n}\to1\ne0$, and the divergence test applies.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'Use $s_5=1.080352$ (rounded) for $\displaystyle\sum_{n=1}^\infty\frac1{n^4}$ and the midpoint of the integral bounds for $R_5$ to estimate the sum to 3 decimal places.'
+answer: 1.082
+tolerance: {absolute: 0.001}
+hint: '$\int_n^\infty x^{-4}dx=\frac1{3n^3}$ with $n=5$ and $n=6$.'
+explanation: 'Bounds: $\frac1{3\cdot216}=0.001543$ and $\frac1{3\cdot125}=0.002667$. Midpoint 0.002105, estimate $1.082457\approx1.082$. The exact value is $\frac{\pi^4}{90}=1.082323$.'
+```
+
+```mcf-question
+id: q14
+type: matching
+prompt: 'Match each series to the reason that settles it.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum\frac{n\,4^n}{(n+1)\,3^n}$'}
+  - {id: m2, text: '$\displaystyle\sum_{n=2}^\infty\frac1{n(\ln n)^{3/2}}$'}
+  - {id: m3, text: '$\displaystyle\sum\frac{\cos(2n)}{n^2+n}$'}
+  - {id: m4, text: '$\displaystyle\sum\frac{n^{100}}{n!}$'}
+responses:
+  - {id: r1, text: 'the integral test: converges'}
+  - {id: r2, text: 'the divergence test: diverges'}
+  - {id: r3, text: 'the ratio test: converges'}
+  - {id: r4, text: 'absolute values and comparison with $\frac1{n^2}$: converges'}
+answer: {m1: r2, m2: r1, m3: r4, m4: r3}
+scoring: partial
+hint: 'Look for the dominant feature of each term.'
+explanation: 'm1: $\left(\frac43\right)^n\to\infty$. m2: $\int u^{-3/2}du$ converges. m3: $\lvert\cos\rvert\le1$. m4: the ratio is $\left(\frac{n+1}n\right)^{100}\frac1{n+1}\to0$.'
+```
+
+:::mcf-end

@@ -1,0 +1,55 @@
+---
+id: sources
+title: Sources and further reading
+description: 'Where the scope of this course comes from, and free books and official documentation for going further.'
+estimated_duration: PT15M
+completion:
+  all:
+  - activity: sources-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: sources-notes
+title: Sources and further reading
+:::
+
+# Sources and further reading
+
+All explanations, examples, problems, data and figures in this course were written for it. The sources below were used to establish the scope, or are recommended for a second explanation.
+
+## Scope
+
+- **SFU Calendar, Spring 2027, [ENSC 180: Introduction to Engineering Analysis](https://www.sfu.ca/students/calendar/2027/spring/courses/ensc/180.html).** The official description, number of units, prerequisites and corequisites. It is the only official source for the scope that we found. It names MATLAB, its engineering use, and algorithms from signal and image processing, robotics and communications; it lists no weekly topics.
+
+Everything about order, depth and choice of algorithms is our inference, as *How to use this course and what it covers* explains. For tests, deadlines and rules only your instructor's outline counts.
+
+## Official documentation
+
+- **[MATLAB documentation for `ode45`](https://mathworks.com/help/matlab/ref/ode45.html)** and, from there, every other function. The examples at the end of each page are the best part. In MATLAB, `doc ode45` opens the same page.
+- **[Choose an ODE Solver](https://mathworks.com/help/matlab/math/choose-an-ode-solver.html)** explains when `ode45` is not the right choice.
+- **[GNU Octave manual](https://docs.octave.org/latest/Defining-Functions.html)** (link to the chapter on functions; the contents list leads to the rest).
+- **[Octave FAQ](https://wiki.octave.org/Faq)** on installation and compatibility with MATLAB.
+
+## Free books
+
+| Book | Good for | Level |
+|---|---|---|
+| Allen B. Downey, [Physical Modeling in MATLAB](https://math.libretexts.org/Bookshelves/Scientific_Computing_Simulations_and_Modeling/Physical_Modeling_in_MATLAB_(Downey)) (CC BY-NC 4.0) | Programming, zero finding and differential equations, step by step, with a strong emphasis on debugging | The same as this course |
+| Cleve Moler, [Numerical Computing with MATLAB](https://www.mathworks.com/moler/chapters.html) (chapters to download) | The numerical chapters here in more depth, by the author of the first MATLAB | One step up |
+| Cleve Moler, [Experiments with MATLAB](https://www.mathworks.com/moler/exm/chapters.html) (free for individual use) | Short, playful projects | The same |
+| Allen B. Downey, [Think DSP](https://greenteapress.com/wp/think-dsp/) (CC BY-NC 3.0) | Sound, spectra, filters by programming; the code is in Python | The same |
+| Kevin M. Lynch and Frank C. Park, [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics) (free preprint) | Frames, kinematics, control, in full three-dimensional form | Two steps up |
+
+## What to read when
+
+- **You understand the lessons but can't start a program.** Downey's first five chapters, with all exercises.
+- **You want to know why the methods work.** Moler, the chapters on linear equations, zeros and integration.
+- **You liked the applications.** *Think DSP* for sound, *Modern Robotics* (its first chapters) for robots.
+
+## About these materials
+
+The course is independent and is neither produced nor endorsed by Simon Fraser University or The MathWorks. It is licensed under CC BY 4.0. The links were checked in December 2026.
+
+:::mcf-end

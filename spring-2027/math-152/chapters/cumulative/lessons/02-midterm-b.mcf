@@ -1,0 +1,166 @@
+---
+id: midterm-style-b
+title: "Midterm-style test B: approximation, geometry and differential equations"
+description: "14 new problems on approximate and improper integrals, further applications, parametric and polar curves, and differential equations."
+estimated_duration: PT90M
+completion:
+  all:
+    - activity: mtb-test
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: mtb-notes
+title: "Before you start"
+:::
+
+This test covers the next four teaching chapters: *Approximate and improper integrals*, *Further applications*, *Parametric and polar curves*, and *Differential equations*. If your section leaves out surface area, hydrostatic force, probability or polar curves, skip questions 6, 8, 9 and 11.
+
+Allow **75 minutes**, on paper, without notes. For every word problem write one sentence that says what a small slice contributes, or what the rate is made of, before you write any integral or equation.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: mtb-test
+title: "Test B"
+passing_score: 0.6
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Compute the Simpson approximation $S_4$ for $\displaystyle\int_0^2\sqrt{1+x^3}\,dx$, to 3 decimal places.'
+answer: 3.24
+tolerance: {absolute: 0.002}
+explanation: '$\Delta x=0.5$. Values: $1,\ 1.06066,\ 1.41421,\ 2.09165,\ 3$. $S_4=\frac{0.5}3\left(1+4(1.06066)+2(1.41421)+4(2.09165)+3\right)=\frac{0.5}3(19.43766)=3.240$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'On $[0,2]$ you know that $|f''''(x)|\le6$. What is the smallest $n$ for which the error bound guarantees that the trapezoidal rule $T_n$ approximates $\int_0^2f\,dx$ with error at most $0.001$?'
+answer: 64
+tolerance: {absolute: 0}
+explanation: '$\dfrac{K(b-a)^3}{12n^2}=\dfrac{6\cdot8}{12n^2}=\dfrac4{n^2}\le0.001$ needs $n^2\ge4000$, so $n\ge63.2$. Take $n=64$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\infty\frac{dx}{x^2+4x+5}$, to 3 decimal places.'
+answer: 0.464
+tolerance: {absolute: 0.001}
+explanation: 'Complete the square: $(x+2)^2+1$. $\lim_{t\to\infty}\arctan(t+2)-\arctan2=\frac\pi2-1.1071=0.464$.'
+```
+
+```mcf-question
+id: q4
+type: multiple_select
+prompt: 'Which integrals converge?'
+options:
+  - {id: a, text: '$\displaystyle\int_0^1\frac{dx}{\sqrt{x+x^3}}$'}
+  - {id: b, text: '$\displaystyle\int_1^\infty\frac{1+e^{-x}}x\,dx$'}
+  - {id: c, text: '$\displaystyle\int_0^1\frac{\ln x}x\,dx$'}
+  - {id: d, text: '$\displaystyle\int_0^\infty\frac{e^{-x}}{\sqrt x}\,dx$'}
+answer: [a, d]
+scoring: partial
+explanation: '(a) Near 0 it is below $\frac1{\sqrt x}$, $p=\frac12$. (b) Above $\frac1x$, diverges. (c) $\frac12(\ln x)^2\to\infty$ as $x\to0^+$, diverges to $-\infty$. (d) Near 0 like $\frac1{\sqrt x}$, for large $x$ below $e^{-x}$: both parts converge.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Find the length of $y=\frac13(x^2+2)^{3/2}$ for $0\le x\le3$.'
+answer: 12
+tolerance: {absolute: 0.02}
+explanation: '$y''=x\sqrt{x^2+2}$, and $1+y''^2=1+x^4+2x^2=(x^2+1)^2$. So $L=\int_0^3(x^2+1)dx=9+3=12$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'The arc $y=\sqrt{9-x^2}$, $0\le x\le2$, is rotated about the $x$-axis. Find the area of the surface to 2 decimal places.'
+answer: 37.7
+tolerance: {absolute: 0.05}
+explanation: '$y''=-\frac xy$, so $y\sqrt{1+y''^2}=\sqrt{y^2+x^2}=3$. $S=\int_0^22\pi\cdot3\,dx=12\pi\approx37.70$. The area of a zone of a sphere depends only on its width.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'Find $\bar x$ for the region under $y=\cos x$, $0\le x\le\frac\pi2$, to 3 decimal places.'
+answer: 0.571
+tolerance: {absolute: 0.002}
+explanation: 'Area: 1. Moment: $\int_0^{\pi/2}x\cos x\,dx=\left[x\sin x+\cos x\right]_0^{\pi/2}=\frac\pi2-1\approx0.571$. It is less than half of $\frac\pi2$, because more of the region lies on the left ✓.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'A vertical semicircular gate of radius 2 m has its straight edge (the diameter) at the water surface. Find the force of the water on one side in kN, to 1 decimal place. ($\rho g=9800$ N/m³)'
+answer: 52.3
+unit: kN
+tolerance: {absolute: 0.2}
+explanation: 'At depth $h$ the width is $2\sqrt{4-h^2}$. $F=9800\int_0^2h\cdot2\sqrt{4-h^2}\,dh=9800\cdot\frac23(4)^{3/2}=9800\cdot\frac{16}3\approx52\,270$ N $=52.3$ kN.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Waiting times at a counter have the density $f(t)=\frac15e^{-t/5}$ for $t\ge0$ (minutes). Which time is exceeded by exactly half of the customers? Give 2 decimal places.'
+answer: 3.47
+unit: min
+tolerance: {absolute: 0.02}
+explanation: '$P(T>m)=e^{-m/5}=\frac12$ gives the median $m=5\ln2\approx3.47$ min. It is smaller than the mean of 5 min, because a few very long waits pull the mean up.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A curve is given by $x=t^2+1$, $y=t^3-t$. Find its slope at the point $(5,6)$.'
+answer: 2.75
+tolerance: {absolute: 0.01}
+explanation: '$t^2=4$, and $y=6$ picks $t=2$ (for $t=-2$, $y=-6$). $\frac{dy}{dx}=\frac{3t^2-1}{2t}=\frac{11}4=2.75$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'Find the area enclosed by the polar curve $r=2+\cos\theta$, to 2 decimal places.'
+answer: 14.14
+tolerance: {absolute: 0.03}
+explanation: '$\frac12\int_0^{2\pi}(4+4\cos\theta+\cos^2\theta)d\theta=\frac12(8\pi+0+\pi)=\frac{9\pi}2\approx14.14$.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: 'Solve $y''=xy^2$ with $y(0)=\frac12$ and give $y(1)$, to 3 decimal places.'
+answer: 0.667
+tolerance: {absolute: 0.002}
+explanation: '$\int y^{-2}dy=\int x\,dx$ gives $-\frac1y=\frac{x^2}2-2$, so $y=\frac1{2-x^2/2}$ and $y(1)=\frac23$. The solution blows up at $x=2$.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'A drip delivers 5 mg of a drug per hour. The body removes it at a rate of 20 % of the current amount per hour. At the start there is none. After how many hours has the amount reached 90 % of its long-run value? Give 1 decimal place.'
+answer: 11.5
+unit: h
+tolerance: {absolute: 0.1}
+explanation: '$A''=5-0.2A$, with equilibrium 25 mg and $A=25(1-e^{-0.2t})$. $e^{-0.2t}=0.1$ gives $t=5\ln10\approx11.5$ h. The dose rate affects the level but not this time.'
+```
+
+```mcf-question
+id: q14
+type: numeric
+prompt: 'A population satisfies $P''=0.4P\left(1-\dfrac P{2000}\right)$, $P(0)=500$, with $t$ in years. When does it reach 1500? Give 2 decimal places.'
+answer: 5.49
+unit: years
+tolerance: {absolute: 0.02}
+explanation: '$P=\frac{2000}{1+3e^{-0.4t}}=1500$ means $3e^{-0.4t}=\frac13$, so $t=\frac{\ln9}{0.4}\approx5.49$ years. From a quarter to three quarters of $M$ always takes $\frac{\ln9}k$.'
+```
+
+:::mcf-end

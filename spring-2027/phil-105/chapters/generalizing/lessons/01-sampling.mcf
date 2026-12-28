@@ -217,7 +217,7 @@ options:
     text: '2000 volunteers who answered a "How fit are you?" quiz online'
     feedback: 'Self-selected.'
   - id: d
-    text: 'All 40 students in one kinesiology class'
+    text: 'All 40 students in one kinesiology class who had to keep an exercise diary for their course'
     feedback: 'Convenient, and not like the others.'
 answer: a
 hint: 'Method before size.'
@@ -238,7 +238,7 @@ options:
     text: 'It isn''t more convincing; one case never supports anything.'
     feedback: 'It depends on how much the members vary.'
   - id: c
-    text: 'One is a large part of a bunch.'
+    text: 'One is a large part of a bunch, so the sample is a large one.'
     feedback: 'It''s a small part, and the fraction isn''t what matters.'
   - id: d
     text: 'Grapes in one bunch ripen together, so they vary little in sourness.'
@@ -342,7 +342,7 @@ options:
     text: 'The population is badly defined.'
     feedback: '"Craftsmen then" is a bit loose, but that isn''t the main trouble.'
   - id: d
-    text: 'The sample is too small.'
+    text: 'The sample is too small, because nobody has looked at every piece from the 1700s.'
     feedback: 'There is plenty of old furniture. More of it would have the same bias.'
 answer: a
 hint: 'Which pieces are missing from what we can see today?'

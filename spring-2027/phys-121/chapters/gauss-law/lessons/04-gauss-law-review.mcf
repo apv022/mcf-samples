@@ -71,7 +71,7 @@ id: r5
 type: numeric
 prompt: 'An electron ($9.11\times10^{-31}$ kg) near a large insulating sheet accelerates toward it at $1.41\times10^{16}\ \mathrm{m/s^2}$. What is the sheet''s surface charge density, in $\mathrm{C/m^2}$?'
 answer: 1.42e-6
-unit: 'C/m^2'
+unit: 'C/m²'
 tolerance:
   relative: 0.02
 hint: '$a=eE/m$ and $E=\sigma/2\varepsilon_0$.'

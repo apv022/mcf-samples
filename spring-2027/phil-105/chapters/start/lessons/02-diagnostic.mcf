@@ -60,7 +60,7 @@ options:
     text: 'It rose by 10 percentage points, which is a 50% increase.'
     feedback: 'Right.'
   - id: b
-    text: 'It rose by 50 percentage points.'
+    text: 'It rose by 50 percentage points, which means that support is now 50% higher than it was.'
     feedback: 'That would take it to 70%.'
   - id: c
     text: 'It rose by 10%.'
@@ -168,7 +168,7 @@ options:
     text: 'At least one applicant was not accepted.'
     feedback: 'Right.'
   - id: d
-    text: 'Most applicants were rejected.'
+    text: 'Most applicants were rejected, and only a few were accepted.'
     feedback: 'It leaves the number open. Perhaps just one was.'
 answer: c
 hint: 'It denies "everyone who applied was accepted".'
@@ -213,7 +213,7 @@ options:
     text: 'Most bike owners are satisfied.'
     feedback: 'The share could be 20% against 10%.'
   - id: d
-    text: 'Owning a bike makes students satisfied.'
+    text: 'Owning a bike makes students satisfied who would otherwise have been less satisfied with the campus.'
     feedback: 'It reports that the two go together, not that one produces the other.'
 answer: b
 hint: 'Two groups are compared. What is measured in each?'

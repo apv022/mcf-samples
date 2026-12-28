@@ -1,0 +1,174 @@
+---
+id: error-guide
+title: Error messages and silent faults
+description: 'What common messages of MATLAB and Octave mean, the usual cause and the first thing to try, and the faults that give no message.'
+estimated_duration: PT30M
+learning_outcomes:
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: error-guide-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: error-guide-notes
+title: From the message to the cause
+:::
+
+# Error messages and silent faults
+
+Read the first line of the message, then go to the *last* line of your own code that is listed. Before you change anything, print the size and class of every variable in that line with `whos`. Most messages of a beginner are about sizes.
+
+## Messages
+
+The Octave texts are from version 8.4. MATLAB's wording varies a little between versions.
+
+| MATLAB | Octave | Usual cause | First thing to try |
+|---|---|---|---|
+| Unrecognized function or variable 'v0' | `'v0' undefined` | Typing error, wrong capitals, variable never set, or it lives in another function | `who`; is it an input of this function? |
+| Arrays have incompatible sizes for this operation | `operator +: nonconformant arguments (op1 is 1x3, op2 is 1x2)` | Vectors of different length, often off by one after `diff` | `size` of both |
+| Incorrect dimensions for matrix multiplication | `operator *: nonconformant arguments (op1 is 1x3, op2 is 1x3)` | `*` instead of `.*` | Do you mean element by element? |
+| Index exceeds the number of array elements | `x(4): out of bound 3` | `k+1` in the last pass, or an empty result of `find` | print `k` and `numel(x)` |
+| Array indices must be positive integers or logical values | `x(0): subscripts must be either integers 1 to (2^63)-1 or logicals` | Index 0, 2.5, or a time used as an index | how is the index computed? |
+| Not enough input arguments | `'b' undefined` | Function started with the Run button or called with too few inputs | call it with all inputs |
+| Too many input arguments | `called with too many inputs` | Wrong function of the same name, or an extra comma | `which name` |
+| Output argument "r" (and possibly others) not assigned | `'r' undefined` | A branch exists that never sets the output | set the output before the `if` |
+| Dimensions of arrays being concatenated are not consistent | `vertical dimensions mismatch (1x2 vs 1x1)` | Rows of different length in `[ ; ]`, or row and column mixed | `size` of each part; `x(:)` |
+| Unable to perform assignment because the size of the left side is 1-by-3 and the size of the right side is 1-by-2 | `=: nonconformant arguments (op1 is 1x3, op2 is 1x2)` | Target and value have different sizes | display both sides |
+| Unrecognized field name "b" | `structure has no member 'b'` or `invalid use of undefined value` | Typing error in a field name | `fieldnames(s)` |
+| Matrix is singular to working precision (warning) | `matrix singular to machine precision` | Dependent equations | `rank(A)`; did you use one equation twice? |
+| Matrix is close to singular or badly scaled (warning) | `matrix singular to machine precision`, sometimes with `rcond = ...` | Ill-conditioned system, or very different units | `cond(A)`; change units |
+| Function values at the interval endpoints must differ in sign | `fzero: not a valid initial bracketing` | No sign change in the bracket | plot the function |
+| Unable to open file / fopen returns −1 | `dlmread: unable to open file 'run.csv'` | Wrong folder or name | `pwd`, `ls` |
+| Returned function must be a column vector | (Octave may accept a row) | `ode45` function returns a row | use `;` between the derivatives |
+
+## Faults without a message
+
+These are worse, because the program runs and prints a number.
+
+| Symptom | Likely cause | A test that reveals it |
+|---|---|---|
+| A matrix appears where you expected a vector | Row and column combined by `.*` or `-` (expansion) | `size` of the result |
+| `NaN` in the result | 0/0, `Inf - Inf`, missing data | `find(isnan(x),1)` in each intermediate step |
+| Complex numbers in the result | `sqrt` or `log` of a negative number, `(-8)^(1/3)` | `isreal(y)`; use `nthroot` |
+| A plausible value, wrong by 57 | Degrees in `sin`, or radians in `sind` | `f(90)` for a case that you know |
+| A value wrong by 1000 or 3.6 | mm and m, kW and W, km/h and m/s | units in every comment; estimate the size |
+| Results of an earlier run influence the new one | Old variables in the workspace | `clear`, then run again |
+| A built-in stops working | You named a variable `sum`, `max`, `i` or `size` | `which sum`; `clear sum` |
+| A loop runs once too often or not enough | `0:0.1:1` counted by rounding, `while t < T` | count passes for a tiny case |
+| Images look too bright or flat | `uint8` arithmetic has saturated | `class(I)`; convert to `double` |
+| The fit is perfect but useless | As many coefficients as points | predict a point that you left out |
+
+Two of them, shown:
+
+```matlab
+y = (-8)^(1/3);
+fprintf('real: %d, nthroot gives %g\n', isreal(y), nthroot(-8,3))
+max = [3 9 4];                  % hides the function max
+fprintf('max(2) is %g\n', max(2))
+clear max
+fprintf('after clear: %g\n', max([3 9 4]))
+```
+```text
+real: 0, nthroot gives -2
+max(2) is 9
+after clear: 9
+```
+
+After `max = [3 9 4]`, the expression `max(2)` is an index and no longer a function call.
+
+## A first-aid routine
+
+1. Read the message; find the line.
+2. `whos`, then display the parts of the line one by one.
+3. Make the input as small as possible while the fault remains.
+4. Repair, run **all** tests, and add the case that failed as a new test.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: error-guide-practice
+title: Name the cause
+evaluation: automatic
+:::
+
+```mcf-question
+id: eg-ones
+type: multiple_choice
+prompt: '`t = 0:0.1:2; v = diff(x)./diff(t); plot(t, v)` stops with "Vectors must be the same length". What is the best repair?'
+options:
+- id: a
+  text: 'Add a zero: `plot(t, [v 0])`'
+  feedback: 'It runs, but draws a false drop to zero at the end.'
+- id: b
+  text: 'Plot against the midpoints: `plot((t(1:end-1)+t(2:end))/2, v)`'
+  feedback: 'Correct: `diff` has one element less, and each value belongs to the middle of its interval.'
+- id: c
+  text: '`plot(t(2:end-1), v)`'
+  feedback: 'This has two elements less than `t`, so it is still wrong by one.'
+- id: d
+  text: '`plot(v, t)`'
+  feedback: Swapping the axes changes nothing about the lengths.
+answer: b
+hint: 'How many elements do `t` and `diff(t)` have?'
+explanation: '`t` has 21 elements, `v` has 20. The midpoints also have 20, and they put the speed at the right time.'
+```
+
+```mcf-question
+id: eg-shadow
+type: multiple_choice
+prompt: 'After `sum = 0; for k = 1:3, sum = sum + k; end` a later line `m = sum([4 5 6])` fails with an index error. What repairs the session?'
+options:
+- id: a
+  text: '`clear sum`'
+  feedback: 'Correct: the variable is gone, and the function is visible again.'
+- id: b
+  text: '`clc`'
+  feedback: This only clears the text in the command window.
+- id: c
+  text: '`m = sum(4, 5, 6)`'
+  feedback: '`sum` is still a variable, so this is still an index.'
+- id: d
+  text: '`sum = [];`'
+  feedback: The variable still exists and still hides the function.
+answer: a
+hint: The variable hides the function.
+explanation: 'MATLAB looks for a variable of this name first and only then for a function. The lasting repair is another variable name, such as `total`.'
+```
+
+````mcf-question
+id: eg-output
+type: multiple_choice
+prompt: |-
+  A function works for positive input, but for `x = -1` MATLAB says that the output `y` was not assigned. What is the cause?
+
+  ```matlab
+  function y = half_wave(x)
+  if x > 0
+      y = x;
+  end
+  end
+  ```
+options:
+- id: a
+  text: 'No branch sets `y` when `x` is not positive'
+  feedback: 'Correct: write `y = 0;` before the `if`, or add an `else`.'
+- id: b
+  text: '`if` can''t test negative numbers'
+  feedback: It can; the condition is false.
+- id: c
+  text: 'The function needs a second `end`'
+  feedback: It has one for each block.
+- id: d
+  text: '`y` must be declared as a global variable'
+  feedback: Outputs need no declaration.
+answer: a
+hint: 'Follow the path for `x = -1`.'
+explanation: 'The condition is false, nothing happens, and the output has no value. For arrays, `y = max(x, 0)` is both shorter and right.'
+````
+
+:::mcf-end

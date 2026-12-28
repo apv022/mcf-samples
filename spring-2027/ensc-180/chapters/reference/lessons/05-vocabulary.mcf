@@ -1,0 +1,167 @@
+---
+id: vocabulary
+title: 'Vocabulary, symbols and units'
+description: 'Short definitions of the terms used in this course, the symbols of the formulas, and unit conversions that cause trouble.'
+estimated_duration: PT20M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+completion:
+  all:
+  - activity: vocabulary-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: vocabulary-notes
+title: 'Terms, symbols, units'
+:::
+
+# Vocabulary, symbols and units
+
+## Programming
+
+| Term | Meaning |
+|---|---|
+| Argument | A value given to a function in the call |
+| Assertion | A test inside the code that stops the program if it fails |
+| Breakpoint | A marked line where the program pauses so that you can look at the variables |
+| Function handle | A variable that stands for a function, `f = @(x) ...` |
+| Implicit expansion | Repeating a row, column or single value so that sizes match |
+| Linear index | One number that counts the elements of a matrix down the columns |
+| Logical array | An array of true and false, used as a condition or an index |
+| Preallocation | Creating an array in its final size before a loop fills it |
+| Scope, workspace | The set of variables that a function or script can see |
+| Script | A file of commands that works in the base workspace |
+| Vectorized | Written with whole arrays instead of a loop over the elements |
+
+## Numerical analysis
+
+| Term | Meaning |
+|---|---|
+| Truncation error | Error of the formula or method itself; shrinks with $h$ |
+| Rounding error | Error from the finite number of stored digits |
+| Cancellation | Loss of digits when nearly equal numbers are subtracted |
+| Condition number | Largest factor by which a relative error in the data can grow in the solution |
+| Residual | What is left when the result is inserted: $\mathbf b-A\mathbf x$, or measured minus predicted |
+| Order $p$ | The error is proportional to $h^p$ |
+| Convergence | The result approaches the exact value when $h\to0$ or when the iteration goes on |
+| Stability | Errors of early steps don't grow without limit |
+| Tolerance | The largest error that you accept |
+| Overfitting | A model with so many coefficients that it follows the noise |
+| Verification | Are the equations solved correctly? |
+| Validation | Are they the right equations? Needs measurements |
+
+## Signals, robots, links
+
+| Term | Meaning |
+|---|---|
+| Sampling rate $F_s$ | Samples per second |
+| Nyquist frequency | $F_s/2$, the highest frequency that can be represented |
+| Aliasing | A frequency above $F_s/2$ that appears as a lower one |
+| Quantization | Rounding of amplitudes to the steps of a converter |
+| Spectrum | Amplitude (or power) as a function of frequency |
+| Leakage | Spreading of a peak when the record doesn't hold whole periods |
+| Kernel | Small matrix of weights in an image filter |
+| Mask | Logical image that marks a region |
+| Pose | Position and orientation |
+| Forward, inverse kinematics | From joint angles to position; from position to joint angles |
+| Jacobian | Matrix that turns joint speeds into the speed of the hand |
+| Odometry | Position computed by adding up wheel motions |
+| Symbol | One of the signal shapes that a transmitter can send |
+| Bit error rate | Fraction of the bits that are received wrong |
+| Syndrome | Result of the parity checks; in the Hamming code the position of the error |
+
+## Symbols
+
+| Symbol | Meaning | Unit |
+|---|---|---|
+| $h,\ \Delta t$ | step size, time step | as $x$; s |
+| $\varepsilon$, `eps` | relative spacing of doubles, $2.2\times10^{-16}$ | none |
+| $\sigma,\ s$ | standard deviation of a population, of a sample | as the data |
+| $\tau$ | time constant | s |
+| $\omega$ | angular frequency or turning rate, $\omega=2\pi f$ | rad/s |
+| $E_b/N_0$ | energy per bit over noise density | none, or dB |
+| $\theta$ | angle | rad in formulas |
+
+## Conversions that cause trouble
+
+| From | To | Multiply by |
+|---|---|---|
+| degrees | radians | $\frac\pi{180}=0.01745$ |
+| km/h | m/s | $\frac1{3.6}=0.2778$ |
+| rpm | rad/s | $\frac{2\pi}{60}=0.1047$ |
+| rpm | Hz | $\frac1{60}$ |
+| mm² | m² | $10^{-6}$ |
+| litres | m³ | $10^{-3}$ |
+| °C | K | add 273.15 |
+| kWh | J | $3.6\times10^6$ |
+| amplitude ratio | dB | $20\log_{10}$ |
+| power ratio | dB | $10\log_{10}$ |
+
+Useful decibel values: a factor of 2 in amplitude is 6.0 dB and in power 3.0 dB; a factor of 10 in amplitude is 20 dB and in power 10 dB.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: vocabulary-practice
+title: Terms in use
+evaluation: automatic
+:::
+
+```mcf-question
+id: vc-terms
+type: matching
+prompt: Match each observation with the right term.
+premises:
+- id: p1
+  text: 'The solution changes by 30% when a measurement changes by 0.01%'
+- id: p2
+  text: Halving the step divides the error by 16
+- id: p3
+  text: 'Two numbers agree in 12 digits, and their difference has 4 good digits'
+- id: p4
+  text: With a step of 0.3 s the simulated temperature swings up and down with growing size
+- id: p5
+  text: The model passes through every point but predicts new ones badly
+responses:
+- id: r1
+  text: Overfitting
+- id: r2
+  text: Method of order 4
+- id: r3
+  text: Instability
+- id: r4
+  text: Cancellation
+- id: r5
+  text: Aliasing
+- id: r6
+  text: Ill-conditioned problem
+answer:
+  p1: r6
+  p2: r2
+  p3: r4
+  p4: r3
+  p5: r1
+scoring: partial
+hint: 'Two of the terms concern the problem or the data, the others the method.'
+explanation: 'A large condition number belongs to the *problem*; instability belongs to the *method and its step*. They look alike on the screen, but the remedies differ: another measurement in the first case, a smaller step in the second.'
+```
+
+```mcf-question
+id: vc-rpm
+type: numeric
+prompt: A motor turns at 1750 rpm. What is that in rad/s? Give 3 significant figures.
+answer: 183
+unit: rad/s
+tolerance:
+  absolute: 0.5
+hint: 'Multiply by $\frac{2\pi}{60}$.'
+explanation: '$1750\cdot0.10472=183.3\approx183$ rad/s.'
+```
+
+:::mcf-end

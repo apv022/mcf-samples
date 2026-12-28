@@ -1,0 +1,73 @@
+---
+id: sources-reading
+title: 'Sources and further reading'
+description: 'Where the scope of this course was checked, and free texts and reference works for going further.'
+estimated_duration: PT20M
+---
+
+:::mcf-activity
+type: notes
+id: sources-reading-notes
+title: 'Sources'
+:::
+
+# Where the scope comes from
+
+- **SFU calendar, Spring 2027: [PHIL 105 Critical Thinking](https://www.sfu.ca/students/calendar/2027/spring/courses/phil/105.html).** This is the source for the topics, the 3 units, the Quantitative and Breadth-Social Sciences designations, and the note about PHIL XX1. Checked in December 2026.
+- **SFU Philosophy: [courses offered in the coming term](https://www.sfu.ca/philosophy/undergraduate/courses/upcoming-term.html).** This lists the section that is being taught, with a link to its outline. When this course was written, the page showed the Spring 2027 section, but the text of the outline couldn't be read. **Read the outline yourself**: it decides the textbook, the weights, the dates and the rules.
+- **SFU Philosophy archive: [an outline for the older PHIL XX1](https://sfu.ca/philosophy/courses/courses_archives/1144/philxx1.html)** (2014). It shows the kind of topics that were covered then. It isn't evidence about how the present course is marked.
+
+What follows from the calendar and what was inferred is set out in the first lesson.
+
+# About the examples
+
+The passages, letters, studies, companies and figures in the exercises were made up for this course, unless a real event is named. Don't quote them as facts. The explanations and problems were written for this course, and none is copied from the works below.
+
+# Free textbooks
+
+- **Matthew Van Cleave, [*Introduction to Logic and Critical Thinking*](https://open.umn.edu/opentextbooks/textbooks/introduction-to-logic-and-critical-thinking)** (Creative Commons Attribution). The closest to the first half of this course: reconstructing arguments, formal tests, inductive arguments and probability fallacies, informal fallacies. It's a good place for a second explanation and more exercises.
+- **P. D. Magnus, Tim Button, Richard Zach and others, [*forall x: Calgary*](https://open.umn.edu/opentextbooks/textbooks/forall-x-calgary)** (Creative Commons Attribution). Formal logic in more depth: truth tables, and then natural deduction, which goes beyond what is needed here.
+- **[*OpenIntro Statistics*](https://www.openintro.org/book/os/)** (free PDF). Sampling, margins of error, experiments and p-values done properly, with the formulas for which this course uses rules of thumb.
+- **OpenStax, [*Introductory Statistics 2e*](https://openstax.org/books/introductory-statistics-2e/pages/preface)** (free online). Similar ground, with many worked examples.
+
+# Reference works
+
+The *Stanford Encyclopedia of Philosophy* is written by specialists and is free. Its articles are harder than this course. Read the opening sections first.
+
+- [Fallacies](https://plato.stanford.edu/entries/fallacies/): the history of the idea, and why philosophers disagree about it.
+- [Argument and Argumentation](https://plato.stanford.edu/entries/argument/): kinds of argument, and what arguing is for.
+- [Critical Thinking](https://plato.stanford.edu/entries/critical-thinking/): what it is, and whether it can be taught.
+- [Abduction](https://plato.stanford.edu/entries/abduction/): inference to the best explanation.
+- [Analogy and Analogical Reasoning](https://plato.stanford.edu/entries/reasoning-analogy/)
+- [Bayes' Theorem](https://plato.stanford.edu/entries/bayes-theorem/)
+- [Decision Theory](https://plato.stanford.edu/entries/decision-theory/)
+- [Reflective Equilibrium](https://plato.stanford.edu/entries/reflective-equilibrium/): going to and fro between principles and cases.
+
+# Evidence and sources
+
+- **Mike Caulfield, [*SIFT (The Four Moves)*](https://hapgood.us/2019/06/19/sift-the-four-moves/)**: a short, practical method for checking what you find online.
+- **Ronald Wasserstein and Nicole Lazar, ["The ASA's Statement on p-Values: Context, Process, and Purpose"](https://tandfonline.com/doi/full/10.1080/00031305.2016.1154108)**, *The American Statistician*, 2016. Statisticians on what a p-value does and doesn't mean.
+
+# Where some ideas come from
+
+Named here so that you can look them up. No text was taken from these works.
+
+- The gap between "is" and "ought": David Hume, *A Treatise of Human Nature*, Book 3, Part 1.
+- The methods of agreement, difference, residues and concomitant variation: John Stuart Mill, *A System of Logic*, Book 3.
+- Availability, representativeness and anchoring: Amos Tversky and Daniel Kahneman, "Judgment under Uncertainty: Heuristics and Biases", *Science*, 1974.
+- The card puzzle in the lesson on conditions: based on a task devised by the psychologist Peter Wason in the 1960s.
+- Reflective equilibrium: John Rawls, *A Theory of Justice*, 1971.
+
+# If your course uses different words
+
+| Here | You may also see |
+|---|---|
+| Strong, cogent | Inductively strong; inductively valid; "cogent" for any good argument |
+| Independent premises | Convergent premises |
+| Sub-conclusion | Intermediate conclusion |
+| Unstated premise | Hidden, implicit or missing premise; an argument with one is an *enthymeme* |
+| Fallacies of presumption | Fallacies of unwarranted assumption |
+| Best explanation | Abduction |
+| False cause | *Post hoc*; *cum hoc*; questionable cause |
+
+:::mcf-end

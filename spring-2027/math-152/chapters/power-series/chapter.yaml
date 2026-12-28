@@ -1,0 +1,11 @@
+id: power-series
+title: "Power series"
+description: "Functions as infinite polynomials: where they converge, how to find them, how good they are when cut off, and what they are for."
+lessons:
+  - lessons/01-radius-of-convergence.mcf
+  - lessons/02-representing-functions.mcf
+  - lessons/03-taylor-maclaurin.mcf
+  - lessons/04-taylor-error.mcf
+  - lessons/05-applications.mcf
+  - lessons/06-project-sine.mcf
+  - lessons/07-chapter-review.mcf

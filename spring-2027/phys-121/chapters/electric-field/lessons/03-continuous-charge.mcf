@@ -129,7 +129,7 @@ id: p1
 type: numeric
 prompt: 'A thin rubber sheet 20.0 cm by 30.0 cm has 150 nC spread evenly over it (count the sheet as a single surface). What is its surface charge density in $\mathrm{C/m^2}$?'
 answer: 2.5e-6
-unit: 'C/m^2'
+unit: 'C/m²'
 tolerance:
   relative: 0.02
 hint: '$\sigma=Q/A$.'

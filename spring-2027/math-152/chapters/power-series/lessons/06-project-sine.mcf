@@ -1,0 +1,154 @@
+---
+id: project-sine
+title: "Project: build a sine function for a small computer"
+description: "Design, justify and test a polynomial routine that delivers sin x to six decimals for any x."
+estimated_duration: PT3H
+completion:
+  all:
+    - activity: sine-checkpoints
+      requirement: attempted
+    - activity: sine-report
+      requirement: submitted
+rubrics:
+  - id: sine-rubric
+    title: "Sine routine design"
+    criteria:
+      - id: reduction
+        description: "Every input is reduced to a small interval with correct identities."
+        levels:
+          - {id: full, description: "Reduction formula stated, all four cases of k derived from identities, one worked input for each case.", points: 4}
+          - {id: most, description: "Reduction correct, but cases are listed without justification.", points: 3}
+          - {id: some, description: "Reduction only by multiples of 2π, or one case wrong.", points: 1}
+          - {id: none, description: "No reduction.", points: 0}
+      - id: bound
+        description: "The degrees are chosen by an error bound that holds for all inputs."
+        levels:
+          - {id: full, description: "Named theorem, hypotheses checked, worst case identified, bound computed for both polynomials, and the next smaller degree shown to fail.", points: 4}
+          - {id: most, description: "Correct bound and degrees, hypotheses or worst case not argued.", points: 3}
+          - {id: some, description: "Degrees chosen by trying a few inputs.", points: 1}
+          - {id: none, description: "No bound.", points: 0}
+      - id: testing
+        description: "The routine is tested against a trusted value and the results are compared with the bound."
+        levels:
+          - {id: full, description: "At least six inputs including a negative and a large one, errors tabulated and compared with the bound, any excess explained.", points: 4}
+          - {id: most, description: "Table of errors without comparison to the bound.", points: 3}
+          - {id: some, description: "One or two inputs tested.", points: 1}
+          - {id: none, description: "Not tested.", points: 0}
+      - id: explanation
+        description: "The limits of the design are explained clearly."
+        levels:
+          - {id: full, description: "Explains both cancellation in the raw series and the effect of a rounded π on large inputs, with numbers.", points: 3}
+          - {id: some, description: "Explains one of the two, or both without numbers.", points: 2}
+          - {id: none, description: "Not discussed.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: sine-brief
+title: "The job"
+:::
+
+A small microcontroller in a robot arm can add, subtract, multiply and round, and nothing else. It has no sine button. You are to write the recipe (on paper, as a spreadsheet, or as a short program) that turns any input $x$ in radians into $\sin x$ with an **error below $5\times10^{-7}$**, so that six decimals are right up to rounding.
+
+## Why not just use the series?
+
+$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$ converges for all $x$. In theory that finishes the job. In practice, look at $x=10$. The terms first grow to a size of thousands and then shrink, and the thousands have to cancel down to a result between $-1$ and $1$. If every number carries only 7 significant digits, the big terms are already wrong in the fourth decimal, and no later term can repair that. And $x=100$ would be hopeless.
+
+So: **keep the argument small.**
+
+## The plan
+
+**Step 1: reduce.** Let $k$ be the whole number nearest to $\dfrac x{\pi/2}$, and $r=x-k\cdot\dfrac\pi2$. Then $|r|\le\dfrac\pi4\approx0.785$, and $\sin x=\sin\left(r+k\frac\pi2\right)$ is one of $\sin r,\ \cos r,\ -\sin r,\ -\cos r$, depending on the remainder of $k$ on division by 4.
+
+**Step 2: approximate** $\sin r$ and $\cos r$ on $\left[-\frac\pi4,\frac\pi4\right]$ by Taylor polynomials $S(r)$ and $C(r)$ with degrees that are just large enough.
+
+**Step 3: evaluate cheaply.** Nested form needs few multiplications and no large powers, for example
+$$r-\frac{r^3}6+\frac{r^5}{120}=r\left(1-\frac{r^2}6\left(1-\frac{r^2}{20}\right)\right).$$
+
+**Step 4: test** against a calculator or a computer library.
+
+**Example.** $x=2$: $\frac2{\pi/2}=1.273$, so $k=1$ and $r=2-1.5707963=0.4292037$. Since $\sin\left(r+\frac\pi2\right)=\cos r$, you need $C(0.4292037)$, which should come out as $0.9092974$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: sine-checkpoints
+title: "Checkpoints"
+:::
+
+```mcf-question
+id: k1
+type: numeric
+prompt: 'How large is the largest term (in absolute value) of the raw series for $\sin10$? Round to the nearest whole number.'
+answer: 2756
+tolerance: {absolute: 1}
+hint: 'Compare $\frac{10^9}{9!}$ with its neighbours.'
+explanation: 'The terms grow as long as $\frac{100}{(m+1)(m+2)}>1$. $\frac{10^7}{7!}=1984$, $\frac{10^9}{9!}=2755.7$, $\frac{10^{11}}{11!}=2505$. The sum is only $\sin10=-0.544$.'
+```
+
+```mcf-question
+id: k2
+type: numeric
+prompt: 'What is the smallest degree of $S(r)$ for which the first omitted term is below $5\times10^{-7}$ for **every** $|r|\le\frac\pi4$?'
+answer: 7
+tolerance: {absolute: 0}
+hint: 'The worst case is $r=\frac\pi4$. Compute $\frac{(\pi/4)^m}{m!}$ for $m=5,7,9$.'
+explanation: '$m=7$: $3.7\times10^{-5}$, still needed. $m=9$: $3.1\times10^{-7}$, may be omitted. So the last term kept is $r^7$.'
+```
+
+```mcf-question
+id: k3
+type: numeric
+prompt: 'And what is the smallest degree of $C(r)$ under the same condition?'
+answer: 8
+tolerance: {absolute: 0}
+hint: 'Now the exponents are even: $m=6,8,10$.'
+explanation: '$m=8$: $\frac{(\pi/4)^8}{8!}=3.6\times10^{-6}$ is too large to omit. $m=10$: $2.5\times10^{-8}$ is fine. So keep terms up to $r^8$.'
+```
+
+```mcf-question
+id: k4
+type: numeric
+prompt: 'Reduce $x=100$ as in Step 1. What is $r$, to 4 decimal places?'
+answer: -0.531
+tolerance: {absolute: 0.0002}
+hint: '$\frac{100}{\pi/2}=63.66$. $k$ is the *nearest* whole number.'
+explanation: '$k=64$ and $r=100-32\pi=100-100.530965=-0.5310$. The remainder of 64 on division by 4 is 0, so $\sin100=\sin r=-0.5064$.'
+```
+
+```mcf-question
+id: k5
+type: numeric
+prompt: 'Someone uses $\pi\approx3.1416$ in the reduction of $x=100$. By how much is $r$ wrong, in absolute value? Give 5 decimal places.'
+answer: 0.00024
+tolerance: {absolute: 0.00001}
+hint: 'The error of $\pi$ is multiplied by 32.'
+explanation: '$32\times(3.1416-3.14159265)=32\times7.35\times10^{-6}=0.00024$. This is hundreds of times the allowed error, although the polynomial is perfect. Large inputs need many digits of $\pi$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: sine-report
+title: "Write the design note"
+evaluation: manual
+submission:
+  modes: [text, file]
+  maximum_files: 4
+  accepted_media_types: [text/plain, text/markdown, application/pdf, image/png, image/jpeg, text/csv, text/x-python]
+rubric: sine-rubric
+:::
+
+Write two to three pages (code or spreadsheet may be attached in addition).
+
+1. **Reduction.** Derive the four cases from the addition formula for the sine, and give the table "remainder of $k$ → what to compute". Work through one input for each case, one of them negative.
+2. **Polynomials.** State $S(r)$ and $C(r)$ in nested form. Prove, with a named error bound, that both errors are below $5\times10^{-7}$ on the whole interval, and that one degree step less would not be enough.
+3. **Test.** For at least six inputs, among them a negative number, one near $\frac\pi4$, and 100, tabulate your result, the trusted value and the error. Is any error larger than your bound? If so, find out why.
+4. **Limits.** Explain to a colleague, with numbers, (a) why the raw series fails for $x=10$ although it converges, and (b) for how large an $x$ your routine can be trusted if $\pi$ is stored with 10 significant digits.
+5. **Optional improvement.** The error of a Taylor polynomial is tiny near 0 and piles up at the ends of the interval. Change the last coefficient of $S$ slightly, by trial, so that the largest error on the interval gets smaller. By what factor can you reduce it?
+
+**Check yourself.** Reference values: $\sin2=0.9092974$, $\sin5=-0.9589243$, $\sin(-4)=0.7568025$, $\sin100=-0.5063656$. For part 4(b): an error $\delta$ in $\pi$ shifts $r$ by $\frac k2\delta$, with $k\approx\frac{2x}\pi$. So the shift is about $\frac{x\delta}\pi$, and it has to stay well below $5\times10^{-7}$.
+
+:::mcf-end

@@ -1,0 +1,261 @@
+---
+id: power-series-intro
+title: "Power series and where they converge"
+description: "Polynomials that never end: finding the radius and the interval of convergence, endpoints included."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: ps-radius
+    statement: "Find the radius of convergence with the ratio or root test."
+  - id: ps-endpoints
+    statement: "Test both endpoints separately and state the interval of convergence."
+completion:
+  all:
+    - activity: psint-notes
+      requirement: viewed
+    - activity: psint-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: psint-notes
+title: "One series for every x"
+:::
+
+## A series with a dial
+
+Put a variable into a geometric series:
+$$1+x+x^2+x^3+\dots=\sum_{n=0}^\infty x^n .$$
+For $x=\frac12$ it converges to 2. For $x=-0.9$ it converges to $\frac1{1.9}$. For $x=3$ it diverges. So this isn't one series but a whole family, one for each $x$, and on the set where it converges it defines a **function** of $x$. Here that function is $\frac1{1-x}$, for $-1<x<1$.
+
+A **power series centred at $c$** is
+$$\sum_{n=0}^\infty a_n(x-c)^n=a_0+a_1(x-c)+a_2(x-c)^2+\dots$$
+The coefficients $a_n$ are fixed numbers. $x$ is the dial. (At $x=c$ we read $(x-c)^0$ as 1, so every power series converges at its centre, to $a_0$.)
+
+The question of this lesson: **for which $x$ does it converge?**
+
+## The shape of the answer
+
+> **Theorem.** For a power series centred at $c$, exactly one of these happens:
+> 1. It converges only at $x=c$. ($R=0$)
+> 2. It converges for all $x$. ($R=\infty$)
+> 3. There is a number $R>0$ so that it converges absolutely for $|x-c|<R$ and diverges for $|x-c|>R$.
+
+$R$ is the **radius of convergence**. In case 3 the theorem says nothing about $x=c\pm R$: each endpoint may converge or diverge, and you have to test it. The full set of $x$ that work is the **interval of convergence**.
+
+![A number line with centre c. Between c minus R and c plus R it is marked converges, outside diverges, and at the two endpoints it says test it.](asset:convergence-interval)
+
+*Why an interval symmetric about $c$?* Suppose the series converges at some $x_0$ at distance $d$ from $c$. Then $a_nd^n\to0$, so these numbers are bounded in size by some $K$. For a closer point, at distance $q<d$,
+$$|a_n|q^n=|a_n|d^n\left(\frac qd\right)^n\le K\left(\frac qd\right)^n,$$
+a convergent geometric series. Convergence at one point forces absolute convergence at every point that is closer to the centre, on *both* sides.
+
+## The method
+
+1. Apply the ratio test to the whole term, with $x$ in it and with absolute values. You get $L=|x-c|\cdot(\text{something})$.
+2. Solve $L<1$. This gives $R$ and the open interval.
+3. Put in each endpoint. You get two ordinary series. Decide each with a test **other than the ratio test** (which gives exactly 1 there).
+
+## Worked example 1: both endpoints matter
+
+**Problem.** Find the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(x-2)^n}{n\,3^n}$.
+
+**Ratio.** $\displaystyle\left|\frac{(x-2)^{n+1}}{(n+1)3^{n+1}}\cdot\frac{n\,3^n}{(x-2)^n}\right|=\frac{|x-2|}3\cdot\frac n{n+1}\to\frac{|x-2|}3 .$
+
+It is less than 1 for $|x-2|<3$. So $R=3$, and the open interval is $(-1,5)$.
+
+**At $x=5$:** $\sum\frac{3^n}{n3^n}=\sum\frac1n$ diverges.
+
+**At $x=-1$:** $\sum\frac{(-3)^n}{n3^n}=\sum\frac{(-1)^n}n$ converges, by the alternating series test.
+
+**Interval:** $[-1,5)$.
+
+## Worked example 2: a coefficient on x
+
+**Problem.** Find the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(2x+1)^n}{\sqrt n}$.
+
+**Ratio.** $|2x+1|\sqrt{\frac n{n+1}}\to|2x+1|<1$ means $-1<2x+1<1$, so $-1<x<0$.
+
+The centre is $-\frac12$ and $R=\frac12$, not 1. To see it, write $(2x+1)^n=2^n\left(x+\frac12\right)^n$.
+
+**Endpoints.** $x=0$: $\sum\frac1{\sqrt n}$ diverges. $x=-1$: $\sum\frac{(-1)^n}{\sqrt n}$ converges. **Interval:** $[-1,0)$.
+
+## Worked example 3: the two extreme cases
+
+$\displaystyle\sum\frac{x^n}{n!}$: the ratio is $\frac{|x|}{n+1}\to0$ for *every* $x$. So $R=\infty$ and it converges on $(-\infty,\infty)$.
+
+$\displaystyle\sum n!\,x^n$: the ratio is $(n+1)|x|\to\infty$ for every $x\ne0$. So $R=0$, and it converges only at $x=0$.
+
+## When powers are skipped
+
+For $\displaystyle\sum\frac{x^{2n}}{9^n}$ the ratio is $\frac{|x|^2}9<1$, so $|x|<3$ and $R=3$, not 9. Keep the ratio of whole terms, powers of $x$ included, and this takes care of itself.
+
+## Common mistakes
+
+- **Forgetting the endpoints,** or using the ratio test there.
+- **Dropping the absolute value,** and finding $x<5$ instead of $-1<x<5$.
+- **Reading $R$ off $|2x+1|<1$ as 1.** First divide by the coefficient of $x$.
+- **Substituting the endpoint into $|x-c|$ instead of $x-c$.** At the left endpoint the sign is what makes the series alternate.
+
+## Recap
+
+- A power series converges on an interval centred at $c$ with radius $R$, $0\le R\le\infty$.
+- Ratio test on the whole term → $R$. Two separate tests → endpoints.
+- Inside the interval, convergence is absolute.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: psint-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=1}^\infty\frac{x^n}{n^2\,5^n}$.'
+answer: 5
+tolerance: {absolute: 0.01}
+hint: 'The factor $n^2$ does not affect the limit of the ratio.'
+explanation: 'The ratio tends to $\frac{|x|}5$, which is below 1 for $|x|<5$. (Both endpoints give a p-series with $p=2$ in absolute value, so the interval is $[-5,5]$.)'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'What is the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n(x-1)^n}{n\,2^n}$?'
+options:
+  - {id: a, text: '$(-1,3)$', feedback: 'Test the endpoints.'}
+  - {id: b, text: '$[-1,3)$', feedback: 'With the factor $(-1)^n$ the roles of the endpoints are swapped. Put $x=-1$ in again.'}
+  - {id: c, text: '$(-1,3]$', feedback: 'Correct.'}
+  - {id: d, text: '$[-1,3]$', feedback: 'At $x=-1$ all signs cancel. What remains?'}
+answer: c
+hint: '$R=2$. At $x=-1$, $(-1)^n(-2)^n=2^n$.'
+explanation: 'At $x=3$: $\sum\frac{(-1)^n}n$ converges. At $x=-1$: $\sum\frac{(-1)^n(-2)^n}{n2^n}=\sum\frac1n$ diverges.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=0}^\infty\frac{(n!)^2}{(2n)!}x^n$.'
+answer: 4
+tolerance: {absolute: 0.02}
+hint: 'The ratio of coefficients is $\frac{(n+1)^2}{(2n+2)(2n+1)}$.'
+explanation: '$\dfrac{(n+1)^2}{(2n+2)(2n+1)}|x|=\dfrac{n+1}{2(2n+1)}|x|\to\dfrac{|x|}4$. So $R=4$.'
+```
+
+```mcf-question
+id: p4
+type: matching
+prompt: 'Match each power series to its radius of convergence.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum n^nx^n$'}
+  - {id: m2, text: '$\displaystyle\sum\frac{(-5)^nx^n}{n!}$'}
+  - {id: m3, text: '$\displaystyle\sum\frac{(3x)^n}{n}$'}
+  - {id: m4, text: '$\displaystyle\sum\frac{x^{2n}}{9^n}$'}
+responses:
+  - {id: r1, text: '$R=3$'}
+  - {id: r2, text: '$R=\frac13$'}
+  - {id: r3, text: '$R=0$'}
+  - {id: r4, text: '$R=\infty$'}
+answer: {m1: r3, m2: r4, m3: r2, m4: r1}
+scoring: partial
+hint: 'Use the root test for m1.'
+explanation: 'm1: the root is $n|x|\to\infty$ for $x\ne0$. m2: the ratio is $\frac{5|x|}{n+1}\to0$. m3: $3|x|<1$. m4: $\frac{x^2}9<1$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_select
+prompt: 'A power series centred at $c=1$ converges at $x=4$ and diverges at $x=-5$. At which points **must** it converge?'
+options:
+  - {id: a, text: '$x=3$'}
+  - {id: b, text: '$x=-1$'}
+  - {id: c, text: '$x=-2$'}
+  - {id: d, text: '$x=6$'}
+  - {id: e, text: '$x=8$'}
+answer: [a, b]
+scoring: partial
+hint: 'Compute the distance of each point from 1. What do you know about $R$?'
+explanation: 'Convergence at distance 3 gives $R\ge3$, divergence at distance 6 gives $R\le6$. Distances 2 and 2 (a, b) are safely inside. $x=-2$ is at distance exactly 3 on the other side, so it may be a divergent endpoint. $x=6$ (distance 5) is undecided. $x=8$ (distance 7) diverges.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'The interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(4x+1)^n}{n^2}$ is a closed interval. What is its left endpoint?'
+answer: -0.5
+tolerance: {absolute: 0.002}
+hint: 'Solve $-1\le4x+1\le1$.'
+explanation: '$-2\le4x\le0$, so $-\frac12\le x\le0$. At both endpoints the terms are $\pm\frac1{n^2}$, which converges. The centre is $-\frac14$ and $R=\frac14$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'For how many whole numbers $x$ does $\displaystyle\sum_{n=1}^\infty\frac{(x+1)^n}{\sqrt n\,4^n}$ converge?'
+answer: 8
+tolerance: {absolute: 0}
+hint: 'Find the interval, endpoints included, and count.'
+explanation: '$|x+1|<4$ gives $(-5,3)$. At $x=3$: $\sum\frac1{\sqrt n}$ diverges. At $x=-5$: $\sum\frac{(-1)^n}{\sqrt n}$ converges. The interval $[-5,3)$ contains $-5,-4,\dots,2$: eight numbers.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: psint-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=1}^\infty\frac{n^3x^n}{7^n}$.'
+answer: 7
+tolerance: {absolute: 0.02}
+explanation: '$\left(\frac{n+1}n\right)^3\frac{|x|}7\to\frac{|x|}7$. So $R=7$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'What is the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(x+3)^n}{n^2\,2^n}$?'
+options:
+  - {id: a, text: '$[-5,-1]$', feedback: 'Correct.'}
+  - {id: b, text: '$(-5,-1)$', feedback: 'The endpoints give $\sum\frac{(\pm1)^n}{n^2}$.'}
+  - {id: c, text: '$[1,5]$', feedback: '$x+3=x-(-3)$. The centre is $-3$.'}
+  - {id: d, text: '$[-5,-1)$', feedback: 'At $x=-1$ you get $\sum\frac1{n^2}$, which converges.'}
+answer: a
+explanation: '$\frac{|x+3|}2<1$ gives $-5<x<-1$, and both endpoints converge absolutely because $p=2$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=1}^\infty\frac{x^{2n}}{n\,16^n}$.'
+answer: 4
+tolerance: {absolute: 0.01}
+explanation: 'The ratio tends to $\frac{x^2}{16}$. This is below 1 for $|x|<4$.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'A power series of the form $\sum a_nx^n$ can have the interval of convergence $(0,4)$.'
+answer: false
+explanation: 'Its centre is 0, so the interval must reach equally far to both sides of 0 (apart from endpoints). $(0,4)$ is centred at 2.'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(2n)!}{n!\,n^n}x^n$, to 3 decimal places.'
+answer: 0.68
+tolerance: {absolute: 0.003}
+explanation: 'The ratio of coefficients is $\dfrac{(2n+2)(2n+1)}{(n+1)}\cdot\dfrac{n^n}{(n+1)^{n+1}}=\dfrac{2(2n+1)}{n+1}\left(\dfrac n{n+1}\right)^n\to\dfrac4e$. So $R=\frac e4\approx0.680$.'
+```
+
+:::mcf-end

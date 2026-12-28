@@ -1,0 +1,223 @@
+---
+id: bank-true-false
+title: "Mixed bank: true or false, with a reason"
+description: "Twenty-one statements. The mark is in the reason."
+estimated_duration: PT75M
+---
+
+:::mcf-activity
+type: notes
+id: about
+title: "What counts as a reason"
+:::
+
+# Decide, then justify
+
+On an exam, "true" or "false" alone usually earns little. Write one or two sentences for each statement **before** you answer:
+
+- **True** needs an argument that covers *every* case. A definition, a theorem by name, or a two-line calculation with general letters will do. An example is never enough.
+- **False** needs **one** explicit counterexample, with the check that it works. A general feeling that something could go wrong isn't enough.
+
+When you are stuck, test the statement on small extreme matrices: $O$, $I$, $\begin{bmatrix}1&0\\0&0\end{bmatrix}$, $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and a rotation by 90°. They break most false statements.
+
+Then compare your reason with the solution, not only your verdict.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bank
+title: "Statements"
+evaluation: automatic
+:::
+
+```mcf-question
+id: t1
+type: true_false
+prompt: 'If $A\mathbf x=\mathbf b$ has exactly one solution for **some** $\mathbf b$, then the columns of $A$ are linearly independent.'
+answer: true
+hint: 'All solutions are $\mathbf p+\mathbf h$.'
+explanation: 'True. If $\mathbf h\neq\mathbf0$ solved $A\mathbf h=\mathbf0$, then $\mathbf p+\mathbf h$ would be a second solution. So $\operatorname{Nul}A=\{\mathbf0\}$, which says the columns are independent.'
+```
+
+```mcf-question
+id: t2
+type: true_false
+prompt: 'If two matrices are row equivalent, they have the same column space.'
+answer: false
+hint: 'Try one row operation on a matrix with a single nonzero row.'
+explanation: 'False. $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ and $\begin{bmatrix}0&0\\1&0\end{bmatrix}$ differ by a row swap, but their column spaces are the $x$-axis and the $y$-axis.'
+```
+
+```mcf-question
+id: t3
+type: true_false
+prompt: 'If two matrices are row equivalent, they have the same null space.'
+answer: true
+hint: 'What do row operations do to $A\mathbf x=\mathbf0$?'
+explanation: 'True. Row operations don''t change the solution set of $A\mathbf x=\mathbf0$. In matrix form: $B=EA$ with $E$ invertible, and $EA\mathbf x=\mathbf0$ exactly when $A\mathbf x=\mathbf0$.'
+```
+
+```mcf-question
+id: t4
+type: true_false
+prompt: 'For every square matrix $A$, $\det(-A)=-\det A$.'
+answer: false
+hint: 'How many rows change sign?'
+explanation: 'False. $\det(-A)=(-1)^n\det A$. For $A=I$ with $n=2$: $\det(-I)=1$, not $-1$. The statement is right only for odd $n$, or when $\det A=0$.'
+```
+
+```mcf-question
+id: t5
+type: true_false
+prompt: 'If $A$ is a $4\times3$ matrix, then $AA^{\mathsf T}$ is singular.'
+answer: true
+hint: 'Compare rank and size.'
+explanation: 'True. $AA^{\mathsf T}$ is $4\times4$ and its rank is at most $\operatorname{rank}A\le3$.'
+```
+
+```mcf-question
+id: t6
+type: true_false
+prompt: 'If $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$ is a set and $\mathbf v_4$ is not in its span, then $\{\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4\}$ is independent.'
+answer: false
+hint: 'Nothing is said about the first three.'
+explanation: 'False. The first three may be dependent already: $\mathbf v_1=\mathbf v_2=\mathbf v_3=(1,0)$, $\mathbf v_4=(0,1)$. The statement is true if $\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$ is independent.'
+```
+
+```mcf-question
+id: t7
+type: true_false
+prompt: 'Two 3-dimensional subspaces of $\mathbb R^5$ always share a nonzero vector.'
+answer: true
+hint: 'Put a basis of each side by side.'
+explanation: 'True. Six vectors in $\mathbb R^5$ are dependent: $\sum a_i\mathbf u_i+\sum b_i\mathbf w_i=\mathbf0$ with some coefficient nonzero. Then $\mathbf x=\sum a_i\mathbf u_i=-\sum b_i\mathbf w_i$ is in both subspaces. If $\mathbf x$ were $\mathbf0$, all $a_i$ and all $b_i$ would be 0, because each basis is independent.'
+```
+
+```mcf-question
+id: t8
+type: true_false
+prompt: 'A linear system with more unknowns than equations is always consistent.'
+answer: false
+hint: 'Two parallel planes.'
+explanation: 'False. $x+y+z=0$ and $x+y+z=1$ have no common solution. More unknowns than equations only guarantees that **if** there is a solution, there are infinitely many.'
+```
+
+```mcf-question
+id: t9
+type: true_false
+prompt: 'If a $3\times3$ matrix $A$ is diagonalizable and 1 is its only eigenvalue, then $A=I$.'
+answer: true
+hint: 'Write $A=PDP^{-1}$.'
+explanation: 'True. $D=I$, so $A=PIP^{-1}=I$. That is why a matrix like $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ can''t be diagonalizable.'
+```
+
+```mcf-question
+id: t10
+type: true_false
+prompt: '$A$ and $A^{\mathsf T}$ have the same eigenvectors.'
+answer: false
+hint: 'They have the same eigenvalues. Test a triangular matrix.'
+explanation: 'False. $A=\begin{bmatrix}1&1\\0&2\end{bmatrix}$ has eigenvector $(1,0)$, but $A^{\mathsf T}(1,0)=(1,1)$. The eigenvalues agree, because $\det(A^{\mathsf T}-\lambda I)=\det(A-\lambda I)$.'
+```
+
+```mcf-question
+id: t11
+type: true_false
+prompt: 'If $\lambda$ is an eigenvalue of $A$ and $\mu$ is an eigenvalue of $B$, then $\lambda+\mu$ is an eigenvalue of $A+B$.'
+answer: false
+hint: 'The eigenvectors may be different.'
+explanation: 'False. $A=\begin{bmatrix}1&0\\0&0\end{bmatrix}$ and $B=\begin{bmatrix}0&0\\0&1\end{bmatrix}$ both have eigenvalue 1, but $A+B=I$ doesn''t have eigenvalue 2. It would hold if the two shared an eigenvector.'
+```
+
+```mcf-question
+id: t12
+type: true_false
+prompt: 'Two $2\times2$ matrices with the same characteristic polynomial are similar.'
+answer: false
+hint: 'Compare $I$ with a shear.'
+explanation: 'False. $I$ and $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ both have $(\lambda-1)^2$. But $P^{-1}IP=I$ for every $P$, so $I$ is similar only to itself. If the two eigenvalues are different, the statement is true.'
+```
+
+```mcf-question
+id: t13
+type: true_false
+prompt: 'If $Q$ is both orthogonal and symmetric, then $Q^2=I$.'
+answer: true
+hint: 'Replace one $Q$ by $Q^{\mathsf T}$.'
+explanation: 'True. $Q^2=Q^{\mathsf T}Q=I$. Such matrices are reflections, $\pm I$ included.'
+```
+
+```mcf-question
+id: t14
+type: true_false
+prompt: 'In $\mathbb R^3$, if $\mathbf u\perp\mathbf v$ and $\mathbf v\perp\mathbf w$, then $\mathbf u\perp\mathbf w$.'
+answer: false
+hint: 'May $\mathbf u$ and $\mathbf w$ be equal?'
+explanation: 'False. Take $\mathbf v=(0,0,1)$ and $\mathbf u=\mathbf w=(1,0,0)$: $\mathbf u\cdot\mathbf w=1$.'
+```
+
+```mcf-question
+id: t15
+type: true_false
+prompt: 'If $P^2=P$, then $P$ is the matrix of an **orthogonal** projection.'
+answer: false
+hint: 'Orthogonal projections have one more property.'
+explanation: 'False. $P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$ satisfies $P^2=P$, but it projects onto the $x$-axis along the slanted direction $(1,-1)$. Orthogonal projections are the ones that are also symmetric.'
+```
+
+```mcf-question
+id: t16
+type: true_false
+prompt: 'Adding another column to $A$ can never increase the least squares error $\lVert\mathbf b-A\hat{\mathbf x}\rVert$.'
+answer: true
+hint: 'What happens to the column space?'
+explanation: 'True. The new column space contains the old one, so the closest point can only be as near or nearer. (Or give the new column the coefficient 0.) That is why a smaller error alone doesn''t prove that a bigger model is better.'
+```
+
+```mcf-question
+id: t17
+type: true_false
+prompt: 'If $A$ and $B$ are positive definite $n\times n$ matrices, then so is $A+B$.'
+answer: true
+hint: 'Use the definition, not eigenvalues.'
+explanation: 'True. $A+B$ is symmetric, and for $\mathbf x\neq\mathbf0$, $\mathbf x^{\mathsf T}(A+B)\mathbf x=\mathbf x^{\mathsf T}A\mathbf x+\mathbf x^{\mathsf T}B\mathbf x>0$.'
+```
+
+```mcf-question
+id: t18
+type: true_false
+prompt: 'If all singular values of a square matrix $A$ are 1, then $A$ is orthogonal.'
+answer: true
+hint: '$\Sigma=I$.'
+explanation: 'True. $A=UIV^{\mathsf T}=UV^{\mathsf T}$, a product of orthogonal matrices. Compare with eigenvalues: $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has all eigenvalues 1 and isn''t orthogonal.'
+```
+
+```mcf-question
+id: t19
+type: true_false
+prompt: 'If $P$ is a stochastic matrix, then so is $P^2$.'
+answer: true
+hint: 'Each column of $P^2$ is $P$ times a probability vector.'
+explanation: 'True. Column $j$ of $P^2$ is $P\mathbf p_j$. Its entries are nonnegative. Their sum is the sum over the columns of $P$, each adding to 1, weighted with the entries of $\mathbf p_j$, so it is $1$. $P^2$ holds the two-step probabilities.'
+```
+
+```mcf-question
+id: t20
+type: true_false
+prompt: 'If $A$ is $3\times3$ and $A\mathbf x=\mathbf b$ is inconsistent for some $\mathbf b$, then $A\mathbf x=\mathbf0$ has a nontrivial solution.'
+answer: true
+hint: 'Use the invertible matrix theorem.'
+explanation: 'True. The columns don''t span $\mathbb R^3$, so $A$ isn''t invertible, and then $A\mathbf x=\mathbf0$ has a nontrivial solution. This needs $A$ to be square: for a $3\times2$ matrix with independent columns it fails.'
+```
+
+```mcf-question
+id: t21
+type: true_false
+prompt: 'If $A^2$ is diagonalizable, then $A$ is diagonalizable.'
+answer: false
+hint: 'Look for a nonzero matrix with square $O$.'
+explanation: 'False. $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ isn''t diagonalizable, but $A^2=O$ is diagonal. The converse is true: $A=PDP^{-1}$ gives $A^2=PD^2P^{-1}$.'
+```
+
+:::mcf-end

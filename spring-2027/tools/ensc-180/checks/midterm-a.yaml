@@ -1,0 +1,21 @@
+samples: []
+questions:
+  ma-prec: prompt
+  ma-fprintf: prompt
+  ma-formula: 'pi_=pi;d=2;dp=3;mu=5;L=7;q=pi*d^4*dp/(128*mu*L);assert(abs(q-pi*2^4*3/128/5/7)<1e-14);assert(abs(pi*d^4*dp/128*mu*L-q)>1&&abs(pi*(d^4*dp)/(128*mu)*L-q)>1e-3&&abs((pi*d)^4*dp/(128*mu*L)-q)>1e-3)'
+  ma-index: prompt
+  ma-vector: 'T=1:40;disp(numel(T(3:end-2)))'
+  ma-expansion: prompt
+  ma-logical: prompt
+  ma-while: prompt
+  ma-function: prompt
+  ma-bug-prealloc: 'x=[2 5 1];s=zeros(size(x));s(1)=x(1);for k=2:numel(x),s(k)=s(k-1)+x(k);end;assert(isequal(s,[2 7 8])&&isequal(s,cumsum(x)))'
+  ma-parsons: |-
+    assemble
+    assert(first_above([1 5 9],4)==2); assert(first_above([1 2],4)==0); assert(first_above([],4)==0)
+  ma-if: 'T=30;assert(~(T<10)&&~(T>30)&&T>20)'
+  ma-cost: 'f=@(h)min(4*ceil(h),18);disp(f(3.2)+f(6))'
+  ma-power-law: = log10(0.05/5)/log10(100/1)
+  ma-file: 'f=fopen(''run_x.csv'',''w'');fprintf(f,''a,b\nc,d\n1,2,3\n4,5,6\n'');fclose(f);assert(isequal(dlmread(''run_x.csv'','','',2,1),[2 3;5 6]))'
+  ma-struct: prompt
+  ma-tests: 'c=@(x)min(max(x,0),1);assert(isequal(c([-1 .5 2]),[0 .5 1])&&isequal(size(c(zeros(3,1))),[3 1]))'

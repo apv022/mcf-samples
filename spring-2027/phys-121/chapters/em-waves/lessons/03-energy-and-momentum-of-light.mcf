@@ -1,0 +1,324 @@
+---
+id: energy-and-momentum-of-light
+title: 'Energy, intensity and radiation pressure'
+description: 'Energy density of a wave, the Poynting vector, intensity and field amplitudes, and the push of light.'
+estimated_duration: PT65M
+learning_outcomes:
+  - id: intensity-fields
+    statement: 'Convert between intensity, power, distance and field amplitudes.'
+  - id: radiation-pressure
+    statement: 'Calculate the force of light on absorbing and reflecting surfaces.'
+completion:
+  all:
+    - activity: energy-and-momentum-of-light-notes
+      requirement: viewed
+    - activity: energy-and-momentum-of-light-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: energy-and-momentum-of-light-notes
+title: 'Light carries, and pushes'
+:::
+
+# Energy, intensity and radiation pressure
+
+Sunlight warms your face, so light carries energy. It also pushes on your face, with about the weight of a small grain of sand. You'll never feel that, but comets do: their dust tails are swept away from the Sun by it. Both facts follow from the fields.
+
+## Energy in the wave
+
+You know the energy per volume of each field: $u_E=\frac12\varepsilon_0E^2$ and $u_B=B^2/2\mu_0$. Put $B=E/c$ and $c^2=1/\mu_0\varepsilon_0$ into the second:
+
+$$
+u_B=\frac{E^2}{2\mu_0c^2}=\tfrac12\varepsilon_0E^2=u_E .
+$$
+
+The two fields hold **equal** energy. Together
+
+$$
+u=\varepsilon_0E^2 .
+$$
+
+This energy moves at speed $c$. In a time $\Delta t$, everything in a box of length $c\,\Delta t$ passes through its end face, so the power per area is $S=uc=\varepsilon_0cE^2=EB/\mu_0$. As a vector that also shows the direction:
+
+$$
+\vec S=\frac1{\mu_0}\,\vec E\times\vec B ,
+$$
+
+the **Poynting vector**, in $\mathrm{W/m^2}$.
+
+## Intensity
+
+$S$ pulses at twice the frequency of the wave, far too fast for an eye or a detector. What we measure is the average, the **intensity** $I$. The average of $\cos^2$ is $\frac12$, so
+
+$$
+I=\tfrac12\varepsilon_0cE_0^2=\frac{E_0B_0}{2\mu_0}=\frac{cB_0^2}{2\mu_0}.
+$$
+
+This confirms what we used in wave optics without proof: intensity is proportional to the *square* of the amplitude.
+
+A source that sends power $P$ equally in all directions spreads it over spheres:
+
+$$
+I=\frac P{4\pi r^2}.
+$$
+
+So $I\propto1/r^2$, but the field amplitude falls only as $1/r$. That's the reason radio works over long distances, when the field of a static dipole falls as $1/r^3$.
+
+## Momentum and pressure
+
+Light with energy $U$ carries momentum $p=U/c$. (Why: the wave's $\vec E$ sets charges in a surface moving, and its $\vec B$ then pushes these moving charges forward with $q\vec v\times\vec B$. Working this out gives exactly $U/c$.) A surface that **absorbs** the light takes this momentum. One that **reflects** it straight back takes twice as much, like a wall hit by a ball that bounces. Force is momentum per time and pressure is force per area:
+
+$$
+P_\text{rad}=\frac Ic\ \text{(absorbed)},\qquad P_\text{rad}=\frac{2I}c\ \text{(reflected, perpendicular incidence)}.
+$$
+
+For a whole beam of power $P$ hitting a surface, $F=P/c$ or $2P/c$, whatever its area.
+
+## Example 1: a laser pointer
+
+*A 5.00 mW laser beam has a diameter of 2.00 mm. Find its intensity, field amplitudes, and its force on a black card.*
+
+**Solve.**
+
+$$
+I=\frac{5.00\times10^{-3}}{\pi(1.00\times10^{-3})^2}=1.59\times10^{3}\ \mathrm{W/m^2},\qquad
+E_0=\sqrt{\frac{2I}{\varepsilon_0c}}=\sqrt{\frac{2(1592)}{(8.85\times10^{-12})(3.00\times10^{8})}}=1.10\times10^{3}\ \mathrm{V/m}.
+$$
+
+$B_0=E_0/c=3.65\times10^{-6}$ T, and $F=P/c=1.67\times10^{-11}$ N.
+
+**Check.** The intensity is a little more than that of full sunlight ($1361\ \mathrm{W/m^2}$ above the atmosphere). That's why even "only 5 mW" mustn't go into an eye, which would focus it onto a tiny spot.
+
+## Example 2: which dust does the Sun blow away?
+
+*The Sun gives off $3.83\times10^{26}$ W and has $GM=1.33\times10^{20}\ \mathrm{m^3/s^2}$. A spherical grain with density $2000\ \mathrm{kg/m^3}$ absorbs all the light that hits it. For what radius does the push of the light balance the Sun's gravity?*
+
+**Plan.** The force of light is (pressure) × (area of the grain's shadow, $\pi a^2$). Gravity is $GMm/r^2$ with $m=\rho\frac43\pi a^3$.
+
+**Solve.**
+
+$$
+\frac{L}{4\pi r^2c}\,\pi a^2=\frac{GM}{r^2}\,\rho\,\tfrac43\pi a^3
+\quad\Rightarrow\quad
+a=\frac{3L}{16\pi c\,GM\rho}=\frac{3(3.83\times10^{26})}{16\pi(3.00\times10^8)(1.33\times10^{20})(2000)}=2.9\times10^{-7}\ \mathrm m .
+$$
+
+**Check.** The distance $r$ cancelled, because both forces fall as $1/r^2$: a grain is pushed out or pulled in everywhere alike. Light acts on area and gravity on volume, so *small* grains lose. Grains under about 0.3 µm are blown outward, and that agrees in size with the fine dust in comet tails. (At sizes near the wavelength, treating light as rays is only a rough approximation.)
+
+## Common mistakes
+
+- **Confusing peak and rms.** $I=\frac12\varepsilon_0cE_0^2=\varepsilon_0cE_\text{rms}^2$.
+- **Letting $E_0$ fall as $1/r^2$.** It falls as $1/r$, being the square root of $I$.
+- **Using $4\pi r^2$ for a beam.** A laser beam has its own cross-section. The sphere is for sources that shine in all directions.
+- **Forgetting the factor 2** for a mirror, or using it for a black surface.
+
+## Recap
+
+$u=\varepsilon_0E^2$; $\vec S=\vec E\times\vec B/\mu_0$; $I=\frac12\varepsilon_0cE_0^2$; $I=P/4\pi r^2$; $P_\text{rad}=I/c$ absorbed, $2I/c$ reflected.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: energy-and-momentum-of-light-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A 100 W transmitter radiates equally in all directions. What is the intensity 50.0 m away, in W/m²?'
+answer: 3.18e-3
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: 'The power is spread over a sphere.'
+explanation: '$I=\dfrac{100}{4\pi(50.0)^2}=3.18\times10^{-3}\ \mathrm{W/m^2}$.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Sunlight through haze has an intensity of $500\ \mathrm{W/m^2}$. What is the amplitude of its electric field, in V/m (treat it as a single plane wave)?'
+answer: 614
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: 'Solve $I=\frac12\varepsilon_0cE_0^2$ for $E_0$.'
+explanation: '$E_0=\sqrt{\dfrac{2(500)}{(8.85\times10^{-12})(3.00\times10^8)}}=\sqrt{3.766\times10^5}=614$ V/m.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'You move from 1 km to 2 km from a small broadcasting antenna. The amplitude of the electric field becomes'
+options:
+  - id: a
+    text: '1/4 of what it was.'
+    feedback: 'That''s the intensity.'
+  - id: b
+    text: '1/1.41 of what it was.'
+    feedback: 'You took the square root of the distance ratio.'
+  - id: c
+    text: '1/2 of what it was.'
+    feedback: 'Correct: $E_0\propto\sqrt I\propto1/r$.'
+  - id: d
+    text: '1/8 of what it was.'
+    feedback: 'That''s how a static dipole''s field falls, not a wave''s.'
+answer: c
+hint: '$I\propto1/r^2$, and $I\propto E_0^2$.'
+explanation: 'Twice the distance gives $\frac14$ of the intensity and so $\sqrt{1/4}=1/2$ of the amplitude.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Light of intensity $2.00\ \mathrm{kW/m^2}$ falls perpendicularly on a perfect mirror of area $3.00\ \mathrm{m^2}$. What force does it exert, in N?'
+answer: 4.00e-5
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: 'A reflecting surface feels pressure $2I/c$.'
+explanation: '$F=\dfrac{2IA}{c}=\dfrac{2(2000)(3.00)}{3.00\times10^{8}}=4.00\times10^{-5}$ N.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'How much light energy, in J, is in a 1.00 m length of a 5.00 mW laser beam?'
+answer: 1.67e-11
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: 'How long does the light take to cover 1.00 m?'
+explanation: 'The metre was filled in $t=1.00/c=3.33\times10^{-9}$ s, so $U=(5.00\times10^{-3})(3.33\times10^{-9})=1.67\times10^{-11}$ J.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'Two identical cards hang on threads in vacuum. One is black, the other a mirror. The same beam hits each. The light''s push on the mirror is'
+options:
+  - id: a
+    text: 'the same, since the beam is the same.'
+    feedback: 'The momentum *change* differs.'
+  - id: b
+    text: 'zero, because the mirror takes no energy.'
+    feedback: 'It takes almost no energy, but it does take momentum.'
+  - id: c
+    text: '2 times as large as on the black card.'
+    feedback: 'Correct: the light''s momentum is reversed, not just stopped.'
+  - id: d
+    text: '1/2 as large.'
+    feedback: 'Reversed: the bounce needs more push, not less.'
+answer: c
+hint: 'Think of a ball that sticks and one that bounces.'
+explanation: 'The momentum change is $U/c$ on absorption and $2U/c$ on reflection, so the ratio is 2.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A meter shows an **rms** electric field of 10.0 V/m near an antenna. What is the intensity, in W/m²?'
+answer: 0.266
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: '$E_0^2=2E_\text{rms}^2$.'
+explanation: '$I=\varepsilon_0cE_\text{rms}^2=(8.85\times10^{-12})(3.00\times10^{8})(100)=0.266\ \mathrm{W/m^2}$.'
+```
+```mcf-question
+id: p8
+type: numeric
+prompt: 'What is the average energy density of sunlight with an intensity of $1361\ \mathrm{W/m^2}$, in J/m³?'
+answer: 4.54e-6
+unit: 'J/m³'
+tolerance:
+  relative: 0.02
+hint: '$I=uc$.'
+explanation: '$u=I/c=1361/(3.00\times10^{8})=4.54\times10^{-6}\ \mathrm{J/m^3}$. (The same number in $\mathrm{N/m^2}$ is the pressure on a black surface.)'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: energy-and-momentum-of-light-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'A 50.0 kW station on flat ground sends its power evenly into the **half** space above. What is the intensity 10.0 km away, in W/m²?'
+answer: 7.96e-5
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: 'What is the area of a hemisphere?'
+explanation: '$I=\dfrac{P}{2\pi r^2}=\dfrac{5.00\times10^{4}}{2\pi(1.00\times10^{4})^2}=7.96\times10^{-5}\ \mathrm{W/m^2}$.'
+```
+```mcf-question
+id: c2
+type: numeric
+prompt: 'What is the amplitude of the electric field of that wave ($I=7.96\times10^{-5}\ \mathrm{W/m^2}$), in V/m?'
+answer: 0.245
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$E_0=\sqrt{2I/\varepsilon_0c}$.'
+explanation: '$E_0=\sqrt{\dfrac{2(7.96\times10^{-5})}{2.655\times10^{-3}}}=\sqrt{0.0600}=0.245$ V/m.'
+```
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: 'At one moment a wave''s electric field points **up** and its magnetic field points **west**. Energy flows toward the'
+options:
+  - id: a
+    text: 'down.'
+    feedback: 'Energy never flows along $\vec E$ in a wave.'
+  - id: b
+    text: 'west.'
+    feedback: 'Energy never flows along $\vec B$ in a wave.'
+  - id: c
+    text: 'north.'
+    feedback: 'That''s up $\times$ east.'
+  - id: d
+    text: 'south.'
+    feedback: 'Correct: up $\times$ west = south.'
+answer: d
+hint: '$\vec S=\vec E\times\vec B/\mu_0$.'
+explanation: 'With $x$ east, $y$ north and $z$ up: $\hat k\times(-\hat\imath)=-\hat\jmath$, which is south.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A tiny flat mirror of mass $1.00\times10^{-9}$ kg is to float on a vertical laser beam that it reflects straight back. What beam power is needed, in W?'
+answer: 1.47
+unit: 'W'
+tolerance:
+  relative: 0.02
+hint: '$2P/c=mg$.'
+explanation: '$P=\dfrac{mgc}{2}=\dfrac{(1.00\times10^{-9})(9.81)(3.00\times10^{8})}{2}=1.47$ W.'
+```
+```mcf-question
+id: c5
+type: multiple_select
+prompt: 'The electric amplitude of a plane wave is doubled. Which statements are right?'
+options:
+  - id: a
+    text: 'The magnetic amplitude stays the same.'
+  - id: b
+    text: 'The speed doubles.'
+  - id: c
+    text: 'The radiation pressure becomes 4 times as large.'
+  - id: d
+    text: 'The intensity becomes 4 times as large.'
+  - id: e
+    text: 'The magnetic amplitude doubles.'
+answer: [c, d, e]
+scoring: partial
+hint: 'Which quantities go as $E_0$, and which as $E_0^2$?'
+explanation: '$B_0=E_0/c$ doubles. $I$ and the pressure $I/c$ go as $E_0^2$. The speed depends only on $\mu_0$ and $\varepsilon_0$.'
+```
+
+:::mcf-end

@@ -195,7 +195,7 @@ type: multiple_choice
 prompt: 'In the concrete table, batch 3 had new sand and didn''t crack. What does this show about new sand?'
 options:
   - id: a
-    text: 'It plays no part in any cracking.'
+    text: 'It plays no part in any cracking, whatever the conditions are.'
     feedback: 'It may matter in combination with something else.'
   - id: b
     text: 'It isn''t necessary for cracking.'
@@ -225,7 +225,7 @@ options:
     text: '"Do you like toast?"'
     feedback: 'Toast has already been ruled out as necessary.'
   - id: c
-    text: '"What brand is the coffee?"'
+    text: '"What brand is the coffee, and do you make it at home or buy it on the way to work?"'
     feedback: 'Useful only once coffee is a serious suspect.'
   - id: d
     text: '"Do your friends get headaches?"'
@@ -272,7 +272,7 @@ options:
     text: 'It doesn''t need a case with the effect.'
     feedback: 'It needs one with and one without.'
   - id: c
-    text: 'It uses more cases.'
+    text: 'It uses more cases than the method of agreement does, so it is less open to chance.'
     feedback: 'It may use only two.'
   - id: d
     text: 'It never makes a mistake.'
@@ -325,7 +325,7 @@ options:
     text: 'The method needs at least five cases.'
     feedback: 'There''s no such number.'
   - id: b
-    text: 'The method can''t be used on drinks.'
+    text: 'The method can''t be used on drinks or on anything else that people take of their own free will.'
     feedback: 'It could, with a better list.'
   - id: c
     text: 'The method can only point to factors that somebody has put on the list.'

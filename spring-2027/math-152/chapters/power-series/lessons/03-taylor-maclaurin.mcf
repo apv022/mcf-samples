@@ -1,0 +1,263 @@
+---
+id: taylor-maclaurin
+title: "Taylor and Maclaurin series"
+description: "The formula that produces the power series of any smooth function, and the short list worth memorizing."
+estimated_duration: PT65M
+learning_outcomes:
+  - id: taylor-coefficients
+    statement: "Compute Taylor series from derivatives and read derivatives off a known series."
+  - id: taylor-build
+    statement: "Build new Maclaurin series from the standard ones by substitution, multiplication and the binomial series."
+completion:
+  all:
+    - activity: taylor-notes
+      requirement: viewed
+    - activity: taylor-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: taylor-notes
+title: "The coefficients are forced"
+:::
+
+## From tangent line to series
+
+The tangent line matches a function's value and its slope at one point. A parabola can match the second derivative as well. What if we match *all* derivatives?
+
+Suppose $f(x)=a_0+a_1(x-c)+a_2(x-c)^2+a_3(x-c)^3+\dots$ near $c$. Put $x=c$: $f(c)=a_0$. Differentiate, then put $x=c$: $f'(c)=a_1$. Again: $f''(c)=2a_2$. Again: $f'''(c)=3\cdot2\,a_3$. Each differentiation brings down one more factor, and at $x=c$ only the constant term survives. So the coefficients aren't a choice:
+
+$$\boxed{\ a_n=\frac{f^{(n)}(c)}{n!},\qquad f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(c)}{n!}(x-c)^n\ }$$
+
+This is the **Taylor series** of $f$ at $c$. For $c=0$ it is called the **Maclaurin series**.
+
+Two consequences:
+
+- **Uniqueness.** However you find a power series for $f$ at $c$ (geometric series, substitution, integration), it *is* the Taylor series. You never have to find it twice.
+- **Reading backwards.** If you know the series, you know every derivative at the centre: $f^{(n)}(c)=n!\,a_n$.
+
+We assumed that $f$ equals some power series. Whether the Taylor series really adds up to $f$ is a separate question. The next lesson answers it with an error bound. For all functions in the table below the answer is yes on the stated interval.
+
+## Worked example 1: three classics from the formula
+
+**$e^x$ at 0.** Every derivative is $e^x$, and equals 1 at 0. So $a_n=\frac1{n!}$ and
+$$e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots\qquad\text{for all }x .$$
+
+**$\sin x$ at 0.** The derivatives cycle $\sin,\cos,-\sin,-\cos$. At 0 they are $0,1,0,-1,0,1,\dots$ Only odd powers survive, with alternating signs:
+$$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots\qquad\text{for all }x .$$
+
+**$\cos x$.** Differentiate the sine series term by term: $\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots$
+
+The structure mirrors the functions: the sine is odd and has only odd powers, the cosine is even and has only even ones.
+
+![The sine curve and its Taylor polynomials of degree 1, 3, 5 and 7. Each polynomial follows the sine further before leaving it.](asset:taylor-sine)
+
+## Worked example 2: a centre other than 0
+
+**Problem.** Find the first four terms of the Taylor series of $\sqrt x$ at $c=4$.
+
+| $n$ | $f^{(n)}(x)$ | $f^{(n)}(4)$ | $a_n=f^{(n)}(4)/n!$ |
+|---|---|---|---|
+| 0 | $x^{1/2}$ | $2$ | $2$ |
+| 1 | $\frac12x^{-1/2}$ | $\frac14$ | $\frac14$ |
+| 2 | $-\frac14x^{-3/2}$ | $-\frac1{32}$ | $-\frac1{64}$ |
+| 3 | $\frac38x^{-5/2}$ | $\frac3{256}$ | $\frac1{512}$ |
+
+$$\sqrt x=2+\frac{x-4}4-\frac{(x-4)^2}{64}+\frac{(x-4)^3}{512}-\dots$$
+
+**Check.** At $x=5$: $2+0.25-0.015625+0.001953=2.23633$, and $\sqrt5=2.23607$ ✓. Why the centre 4? Because $\sqrt4$ and its derivatives are easy numbers. At $c=0$ the derivative doesn't even exist.
+
+## The list to memorize
+
+| Function | Series | Valid for |
+|---|---|---|
+| $\frac1{1-x}$ | $1+x+x^2+x^3+\dots$ | $-1<x<1$ |
+| $e^x$ | $1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots$ | all $x$ |
+| $\sin x$ | $x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$ | all $x$ |
+| $\cos x$ | $1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots$ | all $x$ |
+| $\ln(1+x)$ | $x-\frac{x^2}2+\frac{x^3}3-\dots$ | $-1<x\le1$ |
+| $\arctan x$ | $x-\frac{x^3}3+\frac{x^5}5-\dots$ | $-1\le x\le1$ |
+| $(1+x)^k$ | $1+kx+\frac{k(k-1)}{2!}x^2+\frac{k(k-1)(k-2)}{3!}x^3+\dots$ | $-1<x<1$ |
+
+Factorials go with $e^x$, sine and cosine. There are **no factorials** in the logarithm and the arctangent.
+
+The last line is the **binomial series**, for any real $k$. If $k$ is a positive whole number it stops, and is the usual binomial expansion.
+
+## Worked example 3: build, don't differentiate
+
+**(a)** $x^2e^{-3x}=x^2\left(1-3x+\frac{9x^2}2-\dots\right)=x^2-3x^3+\frac92x^4-\dots$
+
+**(b)** $\frac1{\sqrt{1-x^2}}$: binomial series with $k=-\frac12$ and $-x^2$ in place of $x$:
+$$1+\left(-\tfrac12\right)(-x^2)+\frac{(-\frac12)(-\frac32)}2x^4+\dots=1+\tfrac12x^2+\tfrac38x^4+\dots$$
+
+**(c)** $e^x\cos x$ up to $x^3$: multiply like polynomials and throw away everything above $x^3$:
+$$\left(1+x+\tfrac{x^2}2+\tfrac{x^3}6\right)\left(1-\tfrac{x^2}2\right)=1+x+\left(\tfrac12-\tfrac12\right)x^2+\left(\tfrac16-\tfrac12\right)x^3=1+x-\tfrac13x^3 .$$
+
+**(d)** If $f(x)=x^2e^{-3x}$, what is $f^{(4)}(0)$? From (a), $a_4=\frac92$, so $f^{(4)}(0)=4!\cdot\frac92=108$. No fourth derivative needed.
+
+## Common mistakes
+
+- **Forgetting the $n!$.** The coefficient isn't the derivative.
+- **Evaluating derivatives at $x$, not at $c$.** Coefficients are numbers.
+- **Writing powers of $x$ for a series centred at $c\ne0$.** Leave $(x-4)^n$ as it is.
+- **$\sin x^2$ and $\sin^2x$.** The first is a substitution, the second a product (or use $\frac{1-\cos2x}2$).
+
+## Recap
+
+- $a_n=\dfrac{f^{(n)}(c)}{n!}$, and it is unique.
+- Memorize seven series. Get the others by substitution, multiplication, differentiation and integration.
+- Read derivatives backwards: $f^{(n)}(c)=n!\,a_n$.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: taylor-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What is the coefficient of $x^6$ in the Maclaurin series of $\cos2x$? Give 4 decimal places.'
+answer: -0.0889
+tolerance: {absolute: 0.0003}
+hint: 'Put $2x$ into the cosine series.'
+explanation: '$-\dfrac{(2x)^6}{6!}=-\dfrac{64}{720}x^6$, and $-\frac{64}{720}=-\frac4{45}\approx-0.0889$.'
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Which is the Maclaurin series of $xe^{-x^2}$?'
+options:
+  - {id: a, text: '$\displaystyle\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{n!}$', feedback: 'Correct.'}
+  - {id: b, text: '$\displaystyle\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!}$', feedback: 'That is $\sin x$. The factorial belongs to $n$, not to the exponent.'}
+  - {id: c, text: '$\displaystyle\sum_{n=0}^\infty\frac{(-1)^nx^{n+2}}{n!}$', feedback: '$(x^2)^n=x^{2n}$. Then multiply by $x$.'}
+  - {id: d, text: '$\displaystyle\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{n!}$', feedback: 'The factor $x$ in front is missing.'}
+answer: a
+hint: 'First $e^{-x^2}$, then multiply every term by $x$.'
+explanation: '$e^{-x^2}=\sum\frac{(-x^2)^n}{n!}=\sum\frac{(-1)^nx^{2n}}{n!}$. Multiply by $x$.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Let $f(x)=x^2\sin(x^3)$. Find $f^{(5)}(0)$.'
+answer: 120
+tolerance: {absolute: 0.1}
+hint: 'Which term of the series contains $x^5$?'
+explanation: '$x^2\left(x^3-\frac{x^9}6+\dots\right)=x^5-\dots$, so $a_5=1$ and $f^{(5)}(0)=5!\cdot1=120$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Find the coefficient of $(x-2)^3$ in the Taylor series of $\dfrac1x$ at $c=2$. Give 4 decimal places.'
+answer: -0.0625
+tolerance: {absolute: 0.0002}
+hint: '$f''''''(x)=-\frac6{x^4}$. Or write $\frac1{2+(x-2)}$ as a geometric series.'
+explanation: '$\dfrac{f''''''(2)}{3!}=\dfrac{-6/16}6=-\dfrac1{16}=-0.0625$.'
+```
+
+```mcf-question
+id: p5
+type: matching
+prompt: 'Match each function to the start of its Maclaurin series.'
+premises:
+  - {id: m1, text: '$\dfrac{\sin x}x$'}
+  - {id: m2, text: '$\dfrac{\ln(1+x)}x$'}
+  - {id: m3, text: '$\sqrt{1+x}$'}
+  - {id: m4, text: '$\dfrac{e^x-1}x$'}
+responses:
+  - {id: r1, text: '$1+\frac x2+\frac{x^2}6+\dots$'}
+  - {id: r2, text: '$1-\frac{x^2}6+\frac{x^4}{120}-\dots$'}
+  - {id: r3, text: '$1-\frac x2+\frac{x^2}3-\dots$'}
+  - {id: r4, text: '$1+\frac x2-\frac{x^2}8+\dots$'}
+answer: {m1: r2, m2: r3, m3: r4, m4: r1}
+scoring: partial
+hint: 'Write out the standard series and divide by $x$. For the root use $k=\frac12$.'
+explanation: 'm1: $\frac1x\left(x-\frac{x^3}6+\frac{x^5}{120}\right)$. m2: $\frac1x\left(x-\frac{x^2}2+\frac{x^3}3\right)$. m3: $k=\frac12$, $\frac{k(k-1)}2=-\frac18$. m4: $\frac1x\left(x+\frac{x^2}2+\frac{x^3}6\right)$.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find the coefficient of $x^2$ in the binomial series of $\dfrac1{\sqrt[3]{1+x}}$, to 4 decimal places.'
+answer: 0.2222
+tolerance: {absolute: 0.0005}
+hint: '$k=-\frac13$.'
+explanation: '$\dfrac{k(k-1)}2=\dfrac{(-\frac13)(-\frac43)}2=\dfrac{4/9}2=\dfrac29\approx0.2222$.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Multiply series to find the coefficient of $x^3$ in $e^x\sin x$, to 4 decimal places.'
+answer: 0.3333
+tolerance: {absolute: 0.0005}
+hint: 'Which pairs of terms give $x^3$?'
+explanation: '$\left(1+x+\frac{x^2}2+\dots\right)\left(x-\frac{x^3}6+\dots\right)$: the products are $1\cdot\left(-\frac16\right)$ and $\frac12\cdot1$. The sum is $\frac12-\frac16=\frac13$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: taylor-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find the coefficient of $(x-\pi)^2$ in the Taylor series of $\cos x$ at $c=\pi$.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+explanation: '$f''''(x)=-\cos x$, and $f''''(\pi)=1$. The coefficient is $\frac1{2!}=\frac12$. The cosine has a minimum at $\pi$, so the parabola opens upwards ✓.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Find the exact sum $\displaystyle\sum_{n=0}^\infty\frac{(-1)^n\pi^{2n}}{9^n(2n)!}$ as a decimal.'
+answer: 0.5
+tolerance: {absolute: 0.002}
+explanation: '$\frac{\pi^{2n}}{9^n}=\left(\frac\pi3\right)^{2n}$. So this is the cosine series at $\frac\pi3$, with value $\frac12$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Let $f(x)=\cos(x^2)$. Find $f^{(8)}(0)$.'
+answer: 1680
+tolerance: {absolute: 1}
+explanation: '$\cos(x^2)=1-\frac{x^4}2+\frac{x^8}{24}-\dots$, so $a_8=\frac1{24}$ and $f^{(8)}(0)=\frac{8!}{24}=\frac{40320}{24}=1680$.'
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'A student writes the Maclaurin series of $\ln(1+x)$ as $x-\frac{x^2}{2!}+\frac{x^3}{3!}-\dots$ Which derivative at 0 shows the mistake most directly?'
+options:
+  - {id: a, text: '$f''(0)$', feedback: 'It is 1, and both series give 1.'}
+  - {id: b, text: '$f''''(0)$', feedback: 'It is $-1$, and both series give $-1$, because $2!=2$.'}
+  - {id: c, text: '$f''''''(0)$', feedback: 'Correct.'}
+  - {id: d, text: '$f(0)$', feedback: 'It is 0 in both.'}
+answer: c
+explanation: '$f''''''(x)=\frac2{(1+x)^3}$, so $f''''''(0)=2$ and $a_3=\frac2{3!}=\frac13$. The student''s series would need $f''''''(0)=1$. (The student''s series is $1-e^{-x}$.)'
+```
+
+```mcf-question
+id: c5
+type: numeric
+prompt: 'What is the coefficient of $x^4$ in the Maclaurin series of $\dfrac{1+x^2}{1-x}$?'
+answer: 2
+tolerance: {absolute: 0.002}
+explanation: '$(1+x^2)(1+x+x^2+x^3+x^4+\dots)$: $x^4$ arises as $1\cdot x^4$ and as $x^2\cdot x^2$. The coefficient is 2.'
+```
+
+:::mcf-end

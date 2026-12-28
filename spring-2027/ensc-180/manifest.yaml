@@ -26,7 +26,7 @@ keywords:
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT110H
+estimated_duration: PT80H
 prerequisites:
 - statement: 'A first programming course (SFU lists ENSC 151): variables, decisions, loops and functions in any language.'
 - statement: Differential calculus (SFU lists MATH 151 or MATH 150).
@@ -70,6 +70,9 @@ chapters:
 - source: chapters/signals-and-images
 - source: chapters/robotics
 - source: chapters/communications
+- source: chapters/projects
+- source: chapters/cumulative
+- source: chapters/reference
 assets:
 - id: fig-plot-samples
   source: assets/images/plot-samples.svg
@@ -272,5 +275,40 @@ assets:
   media_type: image/svg+xml
   title: 'Hamming (7,4) checks'
   description: 'Parity bits at positions 1, 2, 4; dots show the positions that each check covers.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: load-cell
+  source: assets/data/load_cell.csv
+  media_type: text/csv
+  title: Load cell calibration readings
+  description: '27 made-up readings: known mass in kilograms, bridge output in millivolts; -1 marks a failed reading.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: load-cell-check
+  source: assets/data/load_cell_check.csv
+  media_type: text/csv
+  title: Load cell check readings
+  description: '8 made-up readings that are not used for the fit.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: fan-vibration
+  source: assets/data/fan_vibration.csv
+  media_type: text/csv
+  title: Fan vibration recording
+  description: '2000 made-up samples at 1000 Hz: time in seconds, acceleration in metres per second squared.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: rover-drive
+  source: assets/data/rover_drive.csv
+  media_type: text/csv
+  title: Rover wheel counters
+  description: '98 made-up rows, one every 0.5 s: time in seconds, cumulative left and right encoder counts of a two-wheeled rover.'
+  creator: Theoria course team
+  license: CC-BY-4.0
+- id: rover-landmarks
+  source: assets/data/rover_landmarks.csv
+  media_type: text/csv
+  title: Rover survey points
+  description: 'Six made-up surveyed positions of the same rover: time in seconds, x and y in metres.'
   creator: Theoria course team
   license: CC-BY-4.0

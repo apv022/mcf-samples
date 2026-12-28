@@ -165,7 +165,7 @@ options:
     text: 'As a chain, because they are listed in order'
     feedback: 'No reason in the list is used to support the next.'
   - id: c
-    text: 'As linked, because they all mention typing'
+    text: 'As linked, because they all mention typing and are all about the same skill'
     feedback: 'Sharing a topic doesn''t make premises depend on one another.'
   - id: d
     text: 'As two linked reasons and one objection'
@@ -221,7 +221,7 @@ options:
     text: 'The claim that the alloy is lighter than steel'
     feedback: 'The critic doesn''t dispute it.'
   - id: b
-    text: 'The claim that the frame will be lighter'
+    text: 'The claim that the frame will be lighter if the lighter alloy is used for it'
     feedback: 'The critic explicitly agrees.'
   - id: c
     text: 'Nothing; it is a change of subject'
@@ -342,7 +342,7 @@ options:
     text: 'That one line of support fails; the conclusion may still be well supported by the other two.'
     feedback: 'Right.'
   - id: d
-    text: 'That the whole argument fails, because its premises are linked.'
+    text: 'That the whole argument fails, because its premises are linked and so they can only stand or fall together.'
     feedback: 'The question says they are independent.'
 answer: c
 hint: 'Picture two arrows still standing.'

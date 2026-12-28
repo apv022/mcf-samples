@@ -1,0 +1,229 @@
+---
+id: assignment-analysis
+title: 'Assignment 1: Analyse an argument'
+description: 'A full analysis of a short opinion piece about lecture recordings, with a rubric and an annotated model answer.'
+estimated_duration: PT150M
+learning_outcomes:
+  - id: complete-analysis
+    statement: 'Write a 400 to 600 word analysis that restates an argument faithfully and assesses its central step.'
+rubrics:
+  - id: analysis-rubric
+    title: "Argument analysis (20 points)"
+    criteria:
+      - id: restatement
+        description: "Restatement of the argument"
+        levels:
+          - {id: full, description: "The conclusion, reasons and concession are all accurate in content, strength and scope; anything added is marked as unstated.", points: 5}
+          - {id: good, description: "Accurate on the main line, with one slip in strength or scope, or an unmarked addition.", points: 3}
+          - {id: weak, description: "A main claim is distorted or missing, or the paper only lists sentences from the text.", points: 1}
+          - {id: none, description: "No restatement that could be recognized by the author.", points: 0}
+      - id: focus
+        description: "Choice of the step to discuss"
+        levels:
+          - {id: full, description: "Discusses the step on which most depends, and says why it matters to the conclusion.", points: 4}
+          - {id: partial, description: "Discusses a real weakness, but not the central one, or gives equal space to large and small points.", points: 2}
+          - {id: none, description: "Discusses the topic, or the author, in place of the argument.", points: 0}
+      - id: assessment
+        description: "Quality of the assessment"
+        levels:
+          - {id: full, description: "Says what the step needs, what is missing, and gives a rival explanation or counterexample specific to this case; no fallacy name is left unexplained.", points: 6}
+          - {id: good, description: "Sound criticism that is partly general, or a specific one whose importance is not explained.", points: 4}
+          - {id: weak, description: "Labels or slogans, with little explanation.", points: 2}
+          - {id: none, description: "No relevant criticism.", points: 0}
+      - id: verdict
+        description: "Verdict and credit"
+        levels:
+          - {id: full, description: "The verdict matches what has been shown, and the paper says what the argument does support or what evidence would help.", points: 3}
+          - {id: partial, description: "The verdict is reasonable but vague, or nothing is credited.", points: 1}
+          - {id: none, description: "The verdict goes beyond the criticism, for example by calling the conclusion false.", points: 0}
+      - id: writing
+        description: "Organization and clarity"
+        levels:
+          - {id: full, description: "The opening gives the verdict; each paragraph has one job; the sentences are clear and exact.", points: 2}
+          - {id: partial, description: "Understandable, but the reader has to work out the order.", points: 1}
+          - {id: none, description: "Hard to follow.", points: 0}
+completion:
+  all:
+    - activity: assignment-analysis-text
+      requirement: viewed
+    - activity: assignment-analysis-task
+      requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: assignment-analysis-text
+title: 'The text'
+:::
+
+# The text for this assignment
+
+This opinion piece was written for the assignment. The department and the figures are invented.
+
+> **Stop recording the lectures**
+>
+> Two years ago our department began to post a recording of every lecture. Since then, attendance has fallen from about 80 percent to about 55 percent. Over the same two years, the average on the final exam in the first-year course has dropped from 71 to 66. The conclusion is hard to avoid: the recordings are costing students marks.
+>
+> It isn't difficult to see why. A lecture watched at double speed on a bus isn't a lecture attended. Nobody can put up a hand and ask a recording to explain.
+>
+> I know that some students depend on the recordings because of illness or work. They should be able to ask for them, and get them without fuss. But for everyone else, the department should switch the recordings off. We do students no kindness by making it easy not to learn.
+
+## Before you write
+
+Work through these on paper. They are the notes for your essay.
+
+1. Standardize the argument. Separate the **factual** claims, the **causal** claim and the **recommendation**.
+2. Draw the map. Which claim does the most depend on?
+3. For the causal claim, list the rivals from the chapter on causes: chance, reverse cause, common cause, something else that changed. Make each *specific to this department*.
+4. What would you want to know that the author doesn't tell you?
+5. Suppose that the causal claim is right. Does the recommendation follow?
+
+The short questions below check your notes. After them comes the assignment, then the model answer. Don't open the model before you've finished your own draft: comparing your paper with it is where most of the learning happens.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: assignment-analysis-warmup
+title: 'Check your notes'
+evaluation: automatic
+:::
+
+```mcf-question
+id: w1
+type: multiple_choice
+prompt: 'Which claim in "Stop recording the lectures" is the main **causal** claim?'
+options:
+  - id: a
+    text: 'Attendance has fallen from about 80 to about 55 percent.'
+    feedback: 'That''s a reported fact.'
+  - id: b
+    text: 'The department should switch the recordings off.'
+    feedback: 'That''s the recommendation.'
+  - id: c
+    text: 'Posting the recordings has lowered students'' exam marks.'
+    feedback: 'Right: "the recordings are costing students marks".'
+  - id: d
+    text: 'Some students depend on the recordings.'
+    feedback: 'That''s a concession.'
+answer: c
+hint: 'Look for a word for bringing about.'
+explanation: |-
+  "Costing students marks" says that one thing brings about another. It stands between the figures, which are offered as evidence for it, and the recommendation, which is based on it.
+```
+
+```mcf-question
+id: w2
+type: multiple_choice
+prompt: 'Suppose that the fall in attendance was caused by the recordings. What would still be needed to show that the recordings lowered the marks?'
+options:
+  - id: a
+    text: 'Evidence that attendance fell by exactly 25 points, and that it fell in the same two years as the marks did'
+    feedback: 'We already have the figures, and their exact size isn''t the issue.'
+  - id: b
+    text: 'Evidence that lectures are recorded in other departments'
+    feedback: 'Not needed, although a comparison with them might help.'
+  - id: c
+    text: 'Evidence that students who attend less *because of the recordings* do worse than they would have done otherwise'
+    feedback: 'Right.'
+  - id: d
+    text: 'Nothing, since attendance and marks both fell'
+    feedback: 'Falling together is where the question begins.'
+answer: c
+hint: 'The author''s chain is recordings → less attendance → lower marks. Which arrow is left?'
+explanation: |-
+  The second arrow is an assumption. A student who watches the recording, pauses it and takes notes might learn as much as one in the room, or more. The author gives a reason to doubt this (double speed, no questions), but no evidence of how students in fact use the recordings.
+```
+
+```mcf-question
+id: w3
+type: multiple_select
+prompt: 'Which are rival explanations of the fall in the exam average that are specific to this case? Choose all that apply.'
+options:
+  - id: a
+    text: 'Seventy-one isn''t a very good average.'
+  - id: b
+    text: 'The course admitted more students with a weaker background over those two years.'
+  - id: c
+    text: 'The exam was harder, or set by a different instructor.'
+  - id: d
+    text: 'Correlation is not causation.'
+  - id: e
+    text: 'Another change came in at the same time, such as fewer tutorials.'
+answer: [b, c, e]
+scoring: partial
+hint: 'A rival explanation has to say what *did* lower the marks.'
+explanation: |-
+  Each of the first three would lower the average whether or not lectures were recorded, and each could be checked in the department's own files. The fourth is a reminder and doesn't explain anything. The fifth is about the starting level and not about the drop.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: assignment-analysis-task
+title: 'Write your analysis'
+evaluation: manual
+submission:
+  modes: [text, file]
+rubric: analysis-rubric
+:::
+
+Write an analysis of "Stop recording the lectures" in **400 to 600 words** for a reader who hasn't seen the piece.
+
+Your analysis should:
+
+- state the author's conclusion, main reasons and concession fairly;
+- make clear how the claims support one another, and mark any unstated premise that you rely on;
+- concentrate on the one or two steps on which the case depends most;
+- say what the evidence does support, and what further evidence would settle the matter;
+- end with a verdict that matches what you've shown.
+
+You aren't asked whether *you* want lectures to be recorded. If you name a fallacy, explain it in terms of this case.
+
+When you've finished, read only the first sentence of each paragraph. Then mark your paper with the rubric before you look at the model answer.
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: assignment-analysis-model
+title: 'Model answer with comments'
+:::
+
+# Model answer with comments
+
+One good answer among many. Yours may choose a different emphasis. The numbers in brackets refer to the comments below.
+
+> The author of "Stop recording the lectures" argues that a department should stop posting lecture recordings, except for students who need them because of illness or work. The main ground is that marks have fallen since the recordings began. I'll argue that the figures are a reason to look into the matter, but that they don't show that the recordings are to blame, and that the recommendation needs more support than it is given. **[1]**
+>
+> The argument runs as follows. In the two years since recordings were introduced, attendance has dropped from about 80 to about 55 percent, and the first-year exam average has dropped from 71 to 66. The author concludes that the recordings have lowered marks, and suggests how: watching at double speed or on a bus is a poor substitute for being there, and a recording can't answer questions. From this, together with the unstated premise that a department shouldn't provide something that lowers its students' marks, the author concludes that the recordings should be switched off for most students. **[2]**
+>
+> Everything depends on the causal claim. Without it, the falling marks give no reason to touch the recordings. **[3]** To support it, the author would have to show that marks wouldn't have fallen if the recordings hadn't been posted. The passage offers only the timing. In two years a good deal else may have changed: the exam may have been harder, a new instructor may have marked more strictly, or the course may have taken in students with a weaker background. Any of these would lower the average with or without recordings. Nor are we told whether marks were steady before the recordings began, or whether averages often move by five points from one year to the next. **[4]**
+>
+> The suggested mechanism helps a little. It's plausible that someone who half-watches a lecture on a bus learns less than someone who attends. But the same recordings can be paused, replayed, and used for revision by students who were in the room as well. Whether the harm outweighs the help is just what we need to know, and the author doesn't say how students actually use them. **[5]** The department could find out. If the students whose marks were low were mainly those who had stopped attending and relied on the recordings, the case would be stronger, though even then weaker or busier students might be the ones who stay away. Comparing first-year courses that post recordings with similar ones that don't would be better still. **[6]**
+>
+> Suppose, finally, that the recordings do lower the average. It still wouldn't follow that they should be switched off for everyone who hasn't asked for them. The author sensibly makes an exception for illness and work, but there may be remedies that keep the benefit, such as posting recordings only before the exam. **[7]**
+>
+> The author has pointed to a worrying change and offered a possible explanation. That is good reason for the department to examine its own records. It isn't yet good reason to conclude that the recordings are costing students marks. **[8]**
+
+## Comments
+
+1. **Opening.** Who, what, why and the verdict, in three sentences. The exception for illness and work appears at once, so nobody can say that the author's view has been exaggerated.
+2. **Restatement.** The strength is kept ("about"), the mechanism is included, and the unstated premise is marked and modest. There's no criticism here yet.
+3. **Focus.** One sentence tells the reader why this step was chosen.
+4. **Claim, need, gap.** Three specific rivals. The last sentence adds the point about variation from year to year, which covers chance and regression to the mean without naming them.
+5. **Credit where due.** The best part of the author's case is stated and weighed. This isn't padding: a critic who ignored it would leave the author an easy reply.
+6. **What would help.** It proposes evidence, and notices that even this could mislead, because the students who stay away may differ from the others to begin with.
+7. **A second step**, treated briefly, since less hangs on it.
+8. **Verdict.** It doesn't say that recordings are harmless. It says what has been shown and what hasn't.
+
+## Marking it
+
+By the rubric: restatement 5, focus 4, assessment 6, verdict 3, writing 2. Compare this with a paper that says, "The author commits the post hoc fallacy. Correlation isn't causation. Also, recordings are useful for students with disabilities, so the author is wrong." The label is right, but it isn't explained, so assessment gets 2. The exception that the author made is overlooked, so restatement gets 1. The verdict goes beyond the criticism, so it gets 0. With 2 for focus and 1 for writing, that is 6 out of 20, for a paper whose main idea was correct.
+
+## A question to take further
+
+The author's last line says that recordings "make it easy not to learn". Is that a further reason, or the same claim in stronger words? If you wrote about it, check that you didn't count it as separate support.
+
+:::mcf-end

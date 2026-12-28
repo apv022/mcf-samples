@@ -183,7 +183,7 @@ options:
     text: 'Outside the hours on the sign, parking isn''t restricted here.'
     feedback: 'Right.'
   - id: d
-    text: 'Parking is always free in the evening everywhere.'
+    text: 'Parking is always free in the evening everywhere, whatever any sign says.'
     feedback: 'Stronger than needed.'
 answer: c
 hint: 'How do we get from "limit 9 to 6" to "allowed after 6"?'
@@ -237,7 +237,7 @@ options:
     text: 'Leave it out, since hints can''t be claims.'
     feedback: 'The hint is carrying the letter''s main point.'
   - id: b
-    text: 'The council is corrupt.'
+    text: 'The council is corrupt and has already decided to sell the land under the skate park to a friend.'
     feedback: 'A much stronger accusation than the words carry.'
   - id: c
     text: 'The council intends to close or restrict the skate park, marked as your interpretation of a hint.'
@@ -300,7 +300,7 @@ options:
     text: 'Neither: hidden premises should never mention housing.'
     feedback: 'The editorial is about rooms.'
   - id: d
-    text: 'The first: hidden premises should be as general as possible.'
+    text: 'The first: hidden premises should be as general as possible, so that they cover every possible case.'
     feedback: 'Extra generality makes them easier to refute and less faithful.'
 answer: a
 hint: 'Apply the three tests: needed, faithful, no stronger than necessary.'

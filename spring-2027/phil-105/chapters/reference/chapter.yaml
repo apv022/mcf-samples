@@ -1,0 +1,10 @@
+id: reference
+title: 'Reference'
+description: 'Vocabulary, forms and formulas, a guide to choosing a method, and sources.'
+lessons:
+  - lessons/01-vocabulary.mcf
+  - lessons/02-logic-sheet.mcf
+  - lessons/03-fallacy-guide.mcf
+  - lessons/04-evidence-sheet.mcf
+  - lessons/05-decision-guide.mcf
+  - lessons/06-sources.mcf

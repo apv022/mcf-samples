@@ -1,11 +1,11 @@
 samples: []
 questions:
-  'trace-while': 'n=40;c=0;while n>3,n=n/2;c=c+1;end,disp(c)'
+  trace-while: 'n=40;c=0;while n>3,n=n/2;c=c+1;end,disp(c)'
   demorgan: 'T=[10 20 50 80 90]; assert(isequal(~(T>20&T<80), T<=20|T>=80)); assert(~isequal(~(T>20&T<80), T<20|T>80))'
   decibel: '= 10*log10(50)'
   matvec: 'b=[2 -1;0 3]*[4;5];disp(b(1))'
-  'time-constant': '= 60*exp(-2)'
+  time-constant: '= 60*exp(-2)'
   composite: '= 3*16-2'
-  'freq': '= 500/(2*pi)'
+  freq: '= 500/(2*pi)'
   product-size: 'assert(isequal(size(ones(2,3)*ones(3,1)),[2 1]))'
   slope: = (exp(2e-6)-exp(-2e-6))/2e-6

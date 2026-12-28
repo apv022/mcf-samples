@@ -21,7 +21,7 @@ options:
     text: 'It is circular.'
     feedback: 'The conclusion isn''t assumed by either premise.'
   - id: b
-    text: '"Perfection" is vague.'
+    text: '"Perfection" is vague, so the first premise can''t be true or false.'
     feedback: 'Perhaps, but making it exact doesn''t repair the argument.'
   - id: c
     text: 'The conclusion is gloomy.'
@@ -102,7 +102,7 @@ options:
     text: '"The route would cross 4 km of farmland and is expected to shorten the average trip to the hospital by nine minutes."'
     feedback: 'Right: checkable facts from both sides.'
   - id: d
-    text: '"The route would finally unlock a neglected region at the cost of some fields."'
+    text: '"The route would finally unlock a neglected region at the cost of some fields of land that nobody much needs, and every family will be better off."'
     feedback: '"Finally unlock", "neglected" and "some fields" lean the other way.'
 answer: c
 hint: 'Which one leaves the weighing to the reader?'
@@ -126,7 +126,7 @@ options:
     text: 'It can''t be judged without knowing the price.'
     feedback: 'Price has nothing to do with speed.'
   - id: d
-    text: 'No: it says that this one is faster than all the others.'
+    text: 'No: it says that this one is faster than all the others, which the test shows to be false.'
     feedback: 'That''s what it suggests, not what it says.'
 answer: b
 hint: 'Compare "no other is faster than X" with "X is faster than any other".'
@@ -150,7 +150,8 @@ options:
     text: 'Pointed out that "equal" can mean *the same amount* or *enough to reach the same standard*, and that the conclusion needs the first.'
     feedback: 'Right.'
   - id: d
-    text: 'Used a persuasive definition, and therefore has no point.'
+    text: |-
+      Used a persuasive definition, and therefore has no point, since anyone who defines a word so as to win an argument has thereby lost it and can be ignored.
     feedback: 'It identifies a real second meaning. Which one *should* guide a school is a fair further debate.'
 answer: c
 hint: 'How many readings of "equal education" are in play?'
@@ -189,7 +190,7 @@ prompt: |-
   "I don't want to alarm anyone, but have you noticed that the fires started just after the new tenant moved in?" What should a careful listener do first?
 options:
   - id: a
-    text: 'Ignore it, since no claim was made.'
+    text: 'Ignore it, since no claim was made in so many words, and a question can''t be answered by anything except another question.'
     feedback: 'A claim was made by innuendo, and it can hurt someone.'
   - id: b
     text: 'Reply that the speaker is alarming people.'
@@ -228,7 +229,7 @@ options:
     text: 'Policies can''t affect injuries.'
     feedback: 'They can.'
   - id: c
-    text: 'The numbers are certainly wrong.'
+    text: 'The numbers are certainly wrong, since they are so close to one another.'
     feedback: 'Nothing suggests that.'
   - id: d
     text: '38 is greater than 40.'
@@ -249,7 +250,8 @@ options:
     text: 'Look up "loud" in a dictionary to settle the matter.'
     feedback: 'A dictionary won''t draw the line for this club.'
   - id: b
-    text: 'Decide that the rule means nothing, since "loud" is vague.'
+    text: |-
+      Decide that the rule means nothing, since "loud" is vague, and that nobody can break it, because there is no exact volume at which music starts to be loud.
     feedback: 'A stadium speaker at midnight would clearly break it.'
   - id: c
     text: 'Point out that "loud" is ambiguous and choose one of its two meanings.'

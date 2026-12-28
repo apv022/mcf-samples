@@ -1,0 +1,265 @@
+---
+id: sequences
+title: "Sequences and their limits"
+description: "What an infinite list converges to, how to compute the limit, and how to prove a limit exists when you can't compute it first."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: seq-limits
+    statement: "Compute limits of sequences with algebra, L'Hôpital's rule, squeezing and growth rates."
+  - id: seq-monotone
+    statement: "Use the monotone convergence theorem to show that a recursively defined sequence converges, then find its limit."
+completion:
+  all:
+    - activity: seq-notes
+      requirement: viewed
+    - activity: seq-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: seq-notes
+title: "Does the list settle down?"
+:::
+
+## A dose every day
+
+A patient takes 100 mg of a drug every morning. By the next morning the body has removed 60 % of whatever was there. Right after the first dose there are 100 mg in the body, after the second $0.4(100)+100=140$ mg, then 156, 162.4, 164.96, ... Does the amount grow without limit, or does it level off, and where?
+
+That list of numbers is a **sequence**. The question is about its **limit**. This lesson answers both.
+
+## Definition
+
+A **sequence** $\{a_n\}$ is a function whose inputs are whole numbers: one number $a_n$ for each $n=1,2,3,\dots$ (or starting at 0). It can be given by a formula, $a_n=\frac n{n+1}$, or by a **recursion**, $a_1=100,\ a_{n+1}=0.4a_n+100$.
+
+$\displaystyle\lim_{n\to\infty}a_n=L$ means that $a_n$ is as close to $L$ as we like for all large enough $n$. Precisely: for every $\varepsilon>0$ there is an $N$ so that $|a_n-L|<\varepsilon$ whenever $n>N$. If such a number $L$ exists the sequence **converges**. Otherwise it **diverges**, either by running off to $\pm\infty$ or by never settling, like $(-1)^n$.
+
+The word *all* matters. The sequence $1,0,1,0,\dots$ is close to 1 infinitely often, but not from some point on, so 1 isn't its limit.
+
+## How to compute limits
+
+**1. The limit laws** for sums, products and quotients work as before. For a ratio of powers, divide top and bottom by the largest power in the denominator.
+
+**2. Replace $n$ by $x$.** If $f(n)=a_n$ and $\lim_{x\to\infty}f(x)=L$, then $a_n\to L$. This is how you may use L'Hôpital's rule: you can differentiate $f(x)$, but you can't differentiate a list. The converse fails: $\sin(\pi n)=0$ for every $n$, although $\sin(\pi x)$ has no limit.
+
+**3. Squeeze.** If $b_n\le a_n\le c_n$ and both outer sequences tend to $L$, so does $a_n$. A useful special case: **if $|a_n|\to0$ then $a_n\to0$.** (This works only for the limit zero.)
+
+**4. Continuous functions pass through.** If $a_n\to L$ and $f$ is continuous at $L$, then $f(a_n)\to f(L)$.
+
+**5. Know the growth ladder.** For any $p>0$ and $b>1$, each of these beats everything on its left by a factor that tends to infinity:
+$$\ln n\ \ll\ n^p\ \ll\ b^n\ \ll\ n!\ \ll\ n^n .$$
+
+Three standard limits are worth remembering:
+$$r^n\to\begin{cases}0&|r|<1\\1&r=1\\\text{diverges}&\text{otherwise}\end{cases}\qquad\left(1+\frac cn\right)^n\to e^c\qquad\sqrt[n]{n}\to1 .$$
+The second comes from logarithms: $n\ln(1+\frac cn)=\dfrac{\ln(1+c/n)}{1/n}\to c$ by L'Hôpital's rule.
+
+## Worked example 1: four quick limits
+
+**(a)** $\displaystyle a_n=\frac{3n^2-2n}{5n^2+4}=\frac{3-2/n}{5+4/n^2}\to\frac35$.
+
+**(b)** $\displaystyle a_n=\frac{(-1)^n\,n}{n^2+1}$. Its absolute value is $\frac n{n^2+1}<\frac1n\to0$, so $a_n\to0$. Without the squeeze, "the sign keeps changing" might tempt you to say it diverges.
+
+**(c)** $\displaystyle a_n=\frac{(-1)^n\,n}{n+1}$. Now $|a_n|\to1$, not 0. The even terms approach 1 and the odd terms approach $-1$, so the sequence diverges.
+
+**(d)** $\displaystyle a_n=\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn$. Every factor is at most 1 and the first is $\frac1n$, so $0<a_n\le\frac1n$ and $a_n\to0$. This proves the last step of the ladder.
+
+## When you can't guess the limit: monotone and bounded
+
+A sequence is **increasing** if $a_{n+1}\ge a_n$ for all $n$, **decreasing** if $a_{n+1}\le a_n$, and **monotone** if it is one or the other. It is **bounded** if all terms lie between two fixed numbers.
+
+> **Monotone convergence theorem.** Every bounded monotone sequence converges.
+
+![Dots of an increasing sequence climb towards a dashed line at height L and stay below it. After some index N all dots lie in a narrow band just below the line.](asset:seq-monotone)
+
+The picture makes it believable: an increasing sequence that can't pass a ceiling has to pile up somewhere at or below that ceiling. It rests on a basic property of the real numbers (they have no gaps), which you will meet in an analysis course.
+
+The theorem says *that* a limit exists. It doesn't say what the limit is. The recursion then supplies the value.
+
+## Worked example 2: a recursion
+
+**Problem.** Let $a_1=1$ and $a_{n+1}=\sqrt{6+a_n}$. Show that the sequence converges, and find the limit.
+
+**Plan.** Compute a few terms: $1,\ 2.646,\ 2.940,\ 2.990,\dots$ They seem to increase towards 3. Prove two things by induction, then take limits.
+
+**Bounded by 3.** $a_1=1<3$. If $a_n<3$ then $a_{n+1}=\sqrt{6+a_n}<\sqrt9=3$. So every term is below 3.
+
+**Increasing.** $a_2=\sqrt7>1=a_1$. If $a_{n+1}>a_n$, then $\sqrt{6+a_{n+1}}>\sqrt{6+a_n}$, which says $a_{n+2}>a_{n+1}$.
+
+**Limit.** The theorem gives a limit $L$. As $n\to\infty$, both $a_n$ and $a_{n+1}$ tend to $L$, so $L=\sqrt{6+L}$, that is $L^2-L-6=0$, and $L=3$ or $-2$. All terms are positive, so $L=3$. ✓
+
+**Why the first two steps matter.** The equation for $L$ alone proves nothing. For $a_1=2,\ a_{n+1}=2a_n-1$, solving $L=2L-1$ gives $L=1$, but the terms $2,3,5,9,\dots$ run away.
+
+## Worked example 3: the daily dose
+
+**Problem.** For $a_1=100$, $a_{n+1}=0.4a_n+100$, find the long-run amount and the first day on which the amount after the dose is within 1 mg of it.
+
+**Solve.** A limit must satisfy $L=0.4L+100$, so $L=\frac{100}{0.6}=166.\overline6$ mg. Subtract the two equations: $a_{n+1}-L=0.4(a_n-L)$. The gap shrinks by the factor 0.4 every day, so $a_n-L=0.4^{\,n-1}(100-L)\to0$. This proves convergence with no theorem at all, and gives the speed: we need $66.67\,(0.4)^{n-1}<1$, or $n-1>\frac{\ln66.67}{\ln2.5}=4.58$. The first such day is $n=6$.
+
+**Check.** The values are 100, 140, 156, 162.4, 164.96, 165.98. Day 5 misses by 1.7 and day 6 by 0.68 ✓.
+
+## Common mistakes
+
+- **"Bounded, so it converges."** $(-1)^n$ is bounded. You need monotone *and* bounded.
+- **Using $|a_n|\to L$ to conclude $a_n\to L$ when $L\ne0$.** Example 1(c).
+- **Reading $\left(1+\frac cn\right)^n$ as $1^\infty=1$.** The base tends to 1 while the power grows. The race ends at $e^c$.
+- **Solving $L=f(L)$ before knowing that a limit exists.**
+- **Splitting $\infty-\infty$.** $\sqrt{n^2+n}-n$ tends to $\frac12$, not 0. Multiply by the conjugate.
+
+## Recap
+
+- $a_n\to L$ when *all* late terms are close to $L$.
+- Tools: divide by the top power, L'Hôpital on $f(x)$, squeeze, growth ladder.
+- $r^n\to0$ exactly when $|r|<1$. $\left(1+\frac cn\right)^n\to e^c$.
+- Monotone + bounded ⇒ convergent. Then find $L$ from the recursion.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: seq-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}\frac{7n^2-4}{2n^2+9n}$.'
+answer: 3.5
+tolerance: {absolute: 0.005}
+hint: 'Divide top and bottom by $n^2$.'
+explanation: '$\dfrac{7-4/n^2}{2+9/n}\to\dfrac72=3.5$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}\left(1+\frac{2}{5n}\right)^{n}$, to 3 decimal places.'
+answer: 1.492
+tolerance: {absolute: 0.002}
+hint: 'Write it as $\left(1+\frac cn\right)^n$. What is $c$?'
+explanation: '$c=\frac25$, so the limit is $e^{0.4}\approx1.492$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_select
+prompt: 'Which sequences converge?'
+options:
+  - {id: a, text: '$\dfrac{(-1)^n}{\sqrt n}$'}
+  - {id: b, text: '$\dfrac{(-1)^n(n+1)}{n}$'}
+  - {id: c, text: '$1.01^n$'}
+  - {id: d, text: '$\dfrac{5^n}{n!}$'}
+  - {id: e, text: '$\cos(n\pi)$'}
+  - {id: f, text: '$n\sin\dfrac1n$'}
+answer: [a, d, f]
+scoring: partial
+hint: 'Look at the absolute value first. For (f), put $x=\frac1n$.'
+explanation: '(a) The absolute value tends to 0. (b) Terms approach $\pm1$ alternately. (c) $r>1$, grows without bound. (d) Factorials beat exponentials, limit 0. (e) This is $(-1)^n$. (f) $\frac{\sin(1/n)}{1/n}\to1$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Let $a_1=3$ and $a_{n+1}=\frac12\left(a_n+\frac{10}{a_n}\right)$. You may assume that the sequence converges. Find its limit to 3 decimal places.'
+answer: 3.162
+tolerance: {absolute: 0.002}
+hint: 'Put $L$ on both sides.'
+explanation: '$L=\frac12\left(L+\frac{10}L\right)$ gives $2L^2=L^2+10$, so $L^2=10$. The terms are positive, so $L=\sqrt{10}\approx3.162$. This is Newton''s method for $x^2=10$: already $a_3$ is right to 5 decimals.'
+```
+
+```mcf-question
+id: p5
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}\left(\sqrt{n^2+8n}-n\right)$.'
+answer: 4
+tolerance: {absolute: 0.005}
+hint: 'Multiply and divide by $\sqrt{n^2+8n}+n$.'
+explanation: '$\dfrac{8n}{\sqrt{n^2+8n}+n}=\dfrac8{\sqrt{1+8/n}+1}\to\dfrac82=4$.'
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'For $a_1=1$, $a_{n+1}=\sqrt{2a_n}$, put the steps of a complete proof that $a_n\to2$ in order.'
+items:
+  - {id: s1, text: 'So the sequence is increasing and bounded above by 2, and it has a limit $L$ by the monotone convergence theorem.'}
+  - {id: s2, text: 'Taking limits in $a_{n+1}^2=2a_n$ gives $L^2=2L$, so $L=0$ or $L=2$.'}
+  - {id: s3, text: 'By induction, $1\le a_n<2$ for all $n$.'}
+  - {id: s4, text: 'Since $a_n\ge1$ for all $n$, $L\ge1$, so $L=2$.'}
+  - {id: s5, text: 'From $0<a_n<2$ it follows that $a_{n+1}^2=2a_n>a_n^2$, so $a_{n+1}>a_n$.'}
+answer: [s3, s5, s1, s2, s4]
+scoring: partial
+hint: 'The proof that the sequence increases uses the bound.'
+explanation: 'Bound first, because monotonicity needs $a_n<2$. Then the theorem, which gives a limit. Only then may you take limits in the recursion, and at the end you discard the false root.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'The sequence $a_n=\dfrac{3n+1}{2n+5}$ has limit $\frac32$. What is the smallest $n$ with $\left|a_n-\frac32\right|<0.01$?'
+answer: 323
+tolerance: {absolute: 0}
+hint: 'Combine $a_n-\frac32$ into one fraction.'
+explanation: '$a_n-\frac32=\dfrac{2(3n+1)-3(2n+5)}{2(2n+5)}=\dfrac{-13}{4n+10}$. We need $4n+10>1300$, so $n>322.5$. The smallest whole number is 323. This is the $N$ of the definition, for $\varepsilon=0.01$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: seq-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}\bigl(\ln(6n+1)-\ln(2n+5)\bigr)$, to 3 decimal places.'
+answer: 1.099
+tolerance: {absolute: 0.002}
+explanation: '$\ln\frac{6n+1}{2n+5}\to\ln3\approx1.099$, because the logarithm is continuous at 3.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which statement is true for every sequence?'
+options:
+  - {id: a, text: 'If it is bounded, it converges.', feedback: '$(-1)^n$ is bounded.'}
+  - {id: b, text: 'If it converges, it is bounded.', feedback: 'Correct.'}
+  - {id: c, text: 'If $a_{n+1}-a_n\to0$, it converges.', feedback: 'Take $a_n=\ln n$. The steps shrink to 0, but the terms grow without bound.'}
+  - {id: d, text: 'If it is increasing, it converges.', feedback: 'Take $a_n=n$.'}
+answer: b
+explanation: 'From some $N$ on, all terms lie within 1 of $L$. The finitely many earlier terms have a largest and a smallest value. So the whole sequence is bounded.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'Each year a lake loses 20 % of the phosphorus in it, and then 30 tonnes are washed in. In the long run, how many tonnes does the lake hold just after the yearly inflow?'
+answer: 150
+unit: t
+tolerance: {absolute: 0.5}
+explanation: '$a_{n+1}=0.8a_n+30$. The limit satisfies $0.2L=30$, so $L=150$ t. The gap to 150 is multiplied by 0.8 each year, so the sequence does converge, whatever the start.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}\frac{4\cdot3^n+2^{2n+1}}{4^n+3^n}$.'
+answer: 2
+tolerance: {absolute: 0.005}
+explanation: '$2^{2n+1}=2\cdot4^n$. Divide by $4^n$: $\dfrac{4(3/4)^n+2}{1+(3/4)^n}\to2$.'
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'If $|a_n|\to5$, then the sequence $\{a_n\}$ converges to $5$ or to $-5$.'
+answer: false
+explanation: 'It may alternate: $a_n=5(-1)^n$ has $|a_n|=5$ for all $n$ and diverges. The shortcut from $|a_n|$ to $a_n$ works only when the limit is 0.'
+```
+
+:::mcf-end

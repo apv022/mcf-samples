@@ -256,7 +256,7 @@ type: multiple_choice
 prompt: '"Have you told your parents yet that you wasted the money?" What makes this a **loaded** question?'
 options:
   - id: a
-    text: 'It uses emotional language.'
+    text: 'It uses emotional language in order to make you feel ashamed.'
     feedback: 'Mostly plain words. "Wasted" is where the assumption hides.'
   - id: b
     text: 'It can be answered "yes" or "no".'
@@ -282,7 +282,7 @@ options:
     text: 'Two checkable reasons for doubting the plan: no budget, and a closed terminal.'
     feedback: 'Right.'
   - id: b
-    text: 'A proof that the plan will fail.'
+    text: 'A proof that the plan will fail, because a plan with no budget line can never succeed.'
     feedback: 'Good reasons for doubt, but the money and the terminal could still be provided.'
   - id: c
     text: 'Nothing, as the post is only mockery.'
@@ -306,7 +306,7 @@ options:
     text: 'Literally true and misleading: it suggests that they prefer this brand to others.'
     feedback: 'Right.'
   - id: b
-    text: 'Fine, because the figure is accurate.'
+    text: 'Fine, because the figure is accurate, and nothing that it suggests could be misleading.'
     feedback: 'Accuracy isn''t the whole of honesty.'
   - id: c
     text: 'False, because dentists can''t recommend several brands.'

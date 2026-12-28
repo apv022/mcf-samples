@@ -1,7 +1,7 @@
 ---
 id: electron-configurations
 title: "Many-electron atoms and electron configurations"
-estimated_duration: PT65M
+estimated_duration: PT75M
 learning_outcomes:
   - id: order
     statement: "Explain with shielding and penetration why subshell energies split."
@@ -84,6 +84,18 @@ Valence electrons: $4s^24p^4$ = 6. The filled $3d^{10}$ is not counted. **Check:
 Co: $[\text{Ar}]4s^23d^7$. Remove 4s: $3d^7$ → ↑↓ ↑↓ ↑ ↑ ↑: three unpaired. ✓.
 
 If instead two 3d electrons had been lost, $4s^23d^5$ would have five. The measurement decides for the first.
+
+## Worked example 3: backwards from the ion
+
+*(a) An ion $\text{M}^{3+}$ has the configuration $[\text{Ar}]3d^5$. Which element is M? (b) An ion $\text{X}^{2-}$ has the configuration of krypton. Which element is X? (c) A neutral atom has the configuration $1s^22s^22p^63s^13p^1$. What is it?*
+
+**(a)** The ion has $18+5 = 23$ electrons, the atom three more: $Z = 26$, iron. The atom lost its two 4s electrons and *one* 3d electron: $[\text{Ar}]4s^23d^6\rightarrow[\text{Ar}]3d^5$. The half-filled subshell without any pair helps to explain why iron(III) is so common.
+
+**(b)** Krypton has 36 electrons. X has two fewer protons than electrons: $Z = 34$, selenium.
+
+**(c)** 12 electrons: magnesium, but not in the ground state, which is $3s^2$. One electron has been lifted from 3s to 3p, an **excited state**. It does not break the Pauli principle, so it is allowed. It simply does not last: after some nanoseconds the electron falls back and the atom emits light.
+
+**Three different verdicts** are therefore possible for a configuration that somebody writes down: *ground state*, *excited state* (allowed but not lowest), and *impossible* (three electrons in an s orbital, or a 2d subshell).
 
 ## Common mistakes
 

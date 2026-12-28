@@ -1,0 +1,464 @@
+---
+id: final-style-2
+title: "\"Final-style test 2: the whole course\""
+estimated_duration: PT150M
+learning_outcomes:
+  - id: final-two
+    statement: "Solve longer, combined problems from every part of the course and judge results critically."
+---
+
+:::mcf-activity
+type: notes
+id: final-style-2-notes
+title: "Before you begin"
+:::
+
+# Final-style test 2
+
+**Range:** the whole course, laboratory included. **Time:** 2 hours 15 minutes for 20 questions. **Allowed:** a calculator, the periodic table and the *Reference* data tables.
+
+This test is somewhat harder than the first one: more questions need two ideas in sequence. Take it after you have repaired what the first test showed you, and leave at least two days between them. As before, the length and mix are ours, not the course's.
+
+At the end spend ten minutes on checks: signs, units, significant figures, and one estimate in your head for each calculation.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: final-style-2-test
+title: "Final test 2"
+evaluation: automatic
+passing_score: 0.6
+:::
+
+```mcf-question
+id: g1
+type: numeric
+prompt: |-
+  An antacid tablet contains $\text{CaCO}_3$ and inert material. 0.6520 g of powder is dissolved in 50.00 mL of 0.2500 mol/L HCl, and the solution is boiled to drive off CO₂. The leftover acid needs 11.80 mL of 0.2000 mol/L NaOH. What is the mass percent of $\text{CaCO}_3$?
+answer: 77.8
+unit: "%"
+tolerance:
+  relative: 0.006
+hint: |-
+  Added acid minus leftover acid is the acid used. Two $\text{H}^+$ for each carbonate.
+explanation: |-
+  Added: 12.50 mmol. Left: $11.80\times0.2000 = 2.36$ mmol. Used: 10.14 mmol, so 5.07 mmol of $\text{CaCO}_3$. Mass: $5.07\times100.09 = 507.4$ mg. $507.4/652.0 = 0.778$, that is 77.8%.
+```
+
+```mcf-question
+id: g2
+type: multiple_choice
+prompt: |-
+  In the antacid analysis of the previous question the solution was *not* boiled, and dissolved CO₂ used up some of the NaOH. How does this change the result?
+options:
+  - id: a
+    text: |-
+      No change, since CO₂ is a product
+    feedback: |-
+      The product reacts with the titrant here.
+  - id: b
+    text: |-
+      The percentage comes out too high
+    feedback: |-
+      Follow the difference: used = added − left.
+  - id: c
+    text: |-
+      The percentage of $\text{CaCO}_3$ comes out too low
+    feedback: |-
+      More NaOH looks like more leftover acid, and so less acid seems to have been used.
+  - id: d
+    text: |-
+      The end point can no longer be seen
+    feedback: |-
+      It can, but it comes late.
+answer: c
+hint: |-
+  Which recorded number is wrong, and in which direction?
+explanation: |-
+  $V(\text{NaOH})$ is too large → "left" is too large → "used" is too small → the mass of $\text{CaCO}_3$ is too small.
+```
+
+```mcf-question
+id: g3
+type: numeric
+prompt: |-
+  1.50 g of aluminium sulfate, $\text{Al}_2(\text{SO}_4)_3$, contains $x\times10^{22}$ oxygen atoms. Find $x$.
+answer: 3.17
+tolerance:
+  relative: 0.008
+hint: |-
+  How many O atoms are in one formula unit?
+explanation: |-
+  $1.50/342.13 = 4.384\times10^{-3}$ mol. Each formula unit has 12 O: 0.05261 mol, or $0.05261\times6.022\times10^{23} = 3.17\times10^{22}$ atoms. $x = 3.17$.
+```
+
+```mcf-question
+id: g4
+type: numeric
+prompt: |-
+  2.000 g of a mixture of only NaCl and KCl is dissolved, and excess $\text{AgNO}_3$ precipitates 4.481 g of AgCl. What is the mass percent of NaCl in the mixture? ($M$: NaCl 58.44, KCl 74.55, AgCl 143.32 g/mol)
+answer: 60.0
+unit: "%"
+tolerance:
+  relative: 0.02
+hint: |-
+  Two unknown masses, two equations: total mass and total chloride.
+explanation: |-
+  Chloride: $4.481/143.32 = 0.031266$ mol. With $m$ grams of NaCl: $m/58.44+(2.000-m)/74.55 = 0.031266$. $0.026828+m(0.017112-0.013414) = 0.031266$, so $m = 0.004438/0.003698 = 1.200$ g, that is 60.0%. **Check:** pure NaCl would give 4.905 g and pure KCl 3.845 g of AgCl. The measured mass lies between.
+```
+
+```mcf-question
+id: g5
+type: numeric
+prompt: |-
+  An airbag is filled with nitrogen from $2\text{NaN}_3(s)\rightarrow2\text{Na}(l)+3\text{N}_2(g)$. What mass of $\text{NaN}_3$, in g, gives 65.0 L of N₂ at 25 °C and 1.30 bar?
+answer: 148
+unit: "g"
+tolerance:
+  relative: 0.006
+hint: |-
+  Gas law first, then the ratio 2 : 3.
+explanation: |-
+  $n(\text{N}_2) = (1.30)(65.0)/[(0.083145)(298.15)] = 3.409$ mol. $\text{NaN}_3$: $3.409\times\tfrac23 = 2.272$ mol. $2.272\times65.01 = 148$ g.
+```
+
+```mcf-question
+id: g6
+type: numeric
+prompt: |-
+  1.000 L of air at 30 °C and a total pressure of 100.0 kPa is saturated with water vapour (4.240 kPa). All the water is removed. What volume, in L, does the dry air occupy at the same temperature and total pressure?
+answer: 0.958
+unit: "L"
+tolerance:
+  relative: 0.006
+hint: |-
+  What was the partial pressure of the dry air before?
+explanation: |-
+  Dry air: $100.0-4.240 = 95.76$ kPa in 1.000 L. At constant $n$ and $T$: $V = 95.76\times1.000/100.0 = 0.958$ L.
+```
+
+```mcf-question
+id: g7
+type: numeric
+prompt: |-
+  $\text{Zn}(s)+2\text{H}^+(aq)\rightarrow\text{Zn}^{2+}(aq)+\text{H}_2(g)$ has $\Delta H = -153.9$ kJ at 298.15 K. Find $\Delta U$ in kJ to four significant figures.
+answer: -156.4
+unit: "kJ"
+tolerance:
+  relative: 0.003
+hint: |-
+  $\Delta H = \Delta U+\Delta n_\text{gas}RT$.
+explanation: |-
+  One mole of gas forms: $\Delta n_\text{gas}RT = (8.314\times10^{-3})(298.15) = 2.48$ kJ. $\Delta U = -153.9-2.48 = -156.4$ kJ. Part of the energy is spent on pushing back the atmosphere, so less is available as heat at constant pressure.
+```
+
+```mcf-question
+id: g8
+type: numeric
+prompt: |-
+  60.0 mL of 0.800 mol/L HCl and 40.0 mL of 1.00 mol/L NaOH, both at 21.5 °C, are mixed in a well-insulated cup. $\Delta H = -55.8$ kJ per mole of water formed. The solution has mass 101 g and $c = 4.18$ J g⁻¹ K⁻¹. Neglect the cup. What is the final temperature in °C?
+answer: 26.8
+unit: "°C"
+tolerance:
+  relative: 0.005
+hint: |-
+  Which reactant limits?
+explanation: |-
+  HCl: 0.0480 mol. NaOH: 0.0400 mol, limiting. $q = 0.0400\times55.8 = 2.232$ kJ. $\Delta T = 2232/(101\times4.18) = 5.29$ K. $21.5+5.29 = 26.8$ °C.
+```
+
+```mcf-question
+id: g9
+type: numeric
+prompt: |-
+  Estimate $\Delta H$ in kJ, with its sign, for $\text{CH}_4(g)+4\text{F}_2(g)\rightarrow\text{CF}_4(g)+4\text{HF}(g)$ from these bond energies in kJ/mol: C–H 415, F–F 160, C–F 439, H–F 569.
+answer: -1732
+unit: "kJ"
+tolerance:
+  relative: 0.01
+hint: |-
+  Eight bonds break and eight form.
+explanation: |-
+  Broken: $4(415)+4(160) = 2300$. Formed: $4(439)+4(569) = 4032$. $\Delta H\approx2300-4032 = -1732$ kJ. The weak F–F bond and the strong bonds to fluorine explain why fluorine reacts so violently.
+```
+
+```mcf-question
+id: g10
+type: numeric
+prompt: |-
+  How much energy, in eV, must a hydrogen atom in the state $n = 2$ absorb to reach $n = 4$?
+answer: 2.55
+unit: "eV"
+tolerance:
+  relative: 0.005
+hint: |-
+  $E_n = -13.606/n^2$ eV.
+explanation: |-
+  $E_2 = -3.4015$, $E_4 = -0.8504$ eV. Difference: 2.55 eV. (As light: 486 nm.)
+```
+
+```mcf-question
+id: g11
+type: multiple_choice
+prompt: |-
+  In a sodium atom the 3s orbital lies lower in energy than the 3p orbital. In a hydrogen atom the two are equal. Why?
+options:
+  - id: a
+    text: |-
+      The 3p orbital has more nodes in total
+    feedback: |-
+      Both have $n-1 = 2$ nodes.
+  - id: b
+    text: |-
+      The 3s orbital is on average farther from the nucleus and therefore less repelled
+    feedback: |-
+      Distance alone would raise its energy, not lower it.
+  - id: c
+    text: |-
+      Sodium has more protons, and protons attract only s electrons
+    feedback: |-
+      The nucleus attracts all electrons. Inner electrons *shield* it to different degrees.
+  - id: d
+    text: |-
+      A 3s electron penetrates the inner shells more, so it feels a larger effective nuclear charge
+    feedback: |-
+      In hydrogen there are no inner electrons, so penetration makes no difference.
+answer: d
+hint: |-
+  What does a hydrogen atom not have?
+explanation: |-
+  3s has some probability density close to the nucleus, inside the $n = 1$ and $n = 2$ shells. There it feels nearly the full charge. 3p, with a node at the nucleus, penetrates less and is better shielded.
+```
+
+```mcf-question
+id: g12
+type: multiple_select
+prompt: |-
+  Which statements are correct?
+options:
+  - id: a
+    text: |-
+      Iodine is more electronegative than chlorine
+    feedback: |-
+      Electronegativity decreases down a group.
+  - id: b
+    text: |-
+      $\text{Mg}^{2+}$ is smaller than $\text{Na}^+$
+    feedback: |-
+      Same number of electrons, more protons.
+  - id: c
+    text: |-
+      MgO has a larger lattice energy than NaF
+    feedback: |-
+      Charge product 4 instead of 1, at a similar distance.
+  - id: d
+    text: |-
+      The first ionization energy of oxygen is larger than that of nitrogen
+    feedback: |-
+      The paired 2p electron of oxygen leaves more easily.
+  - id: e
+    text: |-
+      The second ionization energy of sodium is larger than that of magnesium
+    feedback: |-
+      The second electron of Na comes from the core.
+answer: [b, c, e]
+scoring: partial
+hint: |-
+  Test each with $Z_\text{eff}$, $n$ and charge.
+explanation: |-
+  $I_2$: Na 4562, Mg 1451 kJ/mol. $I_1$: N 1402, O 1314 kJ/mol. $\chi$: Cl 3.16, I 2.66.
+```
+
+```mcf-question
+id: g13
+type: numeric
+prompt: |-
+  The chlorite ion, $\text{ClO}_2^-$, is drawn with two single bonds and complete octets on all atoms. What is the formal charge of chlorine in this drawing? (Enter a number without a plus sign.)
+answer: 1
+tolerance:
+  absolute: 0.001
+hint: |-
+  $7+2(6)+1 = 20$ valence electrons. How many are left for chlorine as lone pairs?
+explanation: |-
+  Two bonds use 4 electrons, three lone pairs on each O use 12, and 4 are left: two lone pairs on Cl. FC $= 7-4-2 = +1$. (Each O has −1, sum −1 ✓. The ion is bent.)
+```
+
+```mcf-question
+id: g14
+type: multiple_choice
+prompt: |-
+  Which statement about $\text{BeCl}_2$, $\text{SCl}_2$ and $\text{XeF}_2$ is correct?
+options:
+  - id: a
+    text: |-
+      $\text{BeCl}_2(g)$ and $\text{XeF}_2$ are linear and nonpolar, $\text{SCl}_2$ is bent and polar
+    feedback: |-
+      SN 2, SN 5 with three lone pairs, and SN 4 with two.
+  - id: b
+    text: |-
+      All three are linear, because all have the formula $\text{AX}_2$
+    feedback: |-
+      The formula says nothing about lone pairs.
+  - id: c
+    text: |-
+      Only $\text{BeCl}_2$ is linear, because lone pairs always bend a molecule
+    feedback: |-
+      Three equatorial lone pairs on Xe leave the axial places for F.
+  - id: d
+    text: |-
+      $\text{SCl}_2$ is bent and nonpolar
+    feedback: |-
+      Two bond dipoles at an angle add up.
+answer: a
+hint: |-
+  Count the electron domains on each central atom.
+explanation: |-
+  Be: 2 domains. S: 2 bonds + 2 lone pairs. Xe: 2 bonds + 3 lone pairs, all equatorial.
+```
+
+```mcf-question
+id: g15
+type: matching
+prompt: |-
+  Match each substance with the main attraction that must be overcome when it melts or boils.
+premises:
+  - id: p1
+    text: |-
+      $\text{CBr}_4$
+  - id: p2
+    text: |-
+      $\text{CH}_3\text{NH}_2$
+  - id: p3
+    text: |-
+      $\text{CaF}_2$
+  - id: p4
+    text: |-
+      Ti
+  - id: p5
+    text: |-
+      SiC
+responses:
+  - id: r1
+    text: |-
+      attraction between ions
+  - id: r2
+    text: |-
+      hydrogen bonds
+  - id: r3
+    text: |-
+      attraction between cations and mobile electrons
+  - id: r4
+    text: |-
+      covalent bonds
+  - id: r5
+    text: |-
+      dispersion only
+answer:
+  p1: r5
+  p2: r2
+  p3: r1
+  p4: r3
+  p5: r4
+scoring: partial
+reuse_responses: false
+hint: |-
+  What kind of particles does the solid or liquid consist of?
+explanation: |-
+  $\text{CBr}_4$ is a nonpolar molecule. $\text{CH}_3\text{NH}_2$ has H on N. $\text{CaF}_2$ is ionic, titanium metallic, SiC a covalent network.
+```
+
+```mcf-question
+id: g16
+type: numeric
+prompt: |-
+  The valve of a pressure cooker holds the pressure at 200 kPa. At what temperature does water boil inside, in °C? ($\Delta H_\text{vap} = 40.7$ kJ/mol, normal boiling point 100.0 °C at 101.3 kPa.)
+answer: 120
+unit: "°C"
+tolerance:
+  relative: 0.012
+hint: |-
+  Solve Clausius-Clapeyron for $1/T_2$. Use kelvins and J/mol.
+explanation: |-
+  $\ln(200/101.3) = 0.6802$. $1/T_2 = 1/373.15-(8.314/40700)(0.6802) = 2.6799\times10^{-3}-1.390\times10^{-4} = 2.5409\times10^{-3}$. $T_2 = 393.6$ K, about 120 °C. A higher pressure gives a higher boiling point ✓.
+```
+
+```mcf-question
+id: g17
+type: numeric
+prompt: |-
+  Caesium chloride has a cubic cell with edge 412.3 pm, $\text{Cl}^-$ at the corners and $\text{Cs}^+$ in the centre. Find its density in g/cm³. ($M = 168.36$ g/mol)
+answer: 3.99
+unit: "g/cm³"
+tolerance:
+  relative: 0.006
+hint: |-
+  How many formula units are in one cell?
+explanation: |-
+  One: $8\times\tfrac18 = 1$ $\text{Cl}^-$ and 1 $\text{Cs}^+$. $\rho = 168.36/[(6.022\times10^{23})(4.123\times10^{-8})^3] = 168.36/42.21 = 3.99$ g/cm³. Counting two units, as for a bcc *metal*, would give 7.98.
+```
+
+```mcf-question
+id: g18
+type: numeric
+prompt: |-
+  A 0.0100 mol/L solution of $\text{CaCl}_2$ behaves with $i = 2.70$. What is its osmotic pressure, in bar, at 25 °C?
+answer: 0.669
+unit: "bar"
+tolerance:
+  relative: 0.008
+hint: |-
+  $\Pi = icRT$.
+explanation: |-
+  $\Pi = (2.70)(0.0100)(0.083145)(298.15) = 0.669$ bar. That equals the pressure of a column of water almost 7 m high, for a rather dilute solution.
+```
+
+```mcf-question
+id: g19
+type: multiple_choice
+prompt: |-
+  Three students standardise the same NaOH solution and find 0.1012, 0.1013 and 0.1011 mol/L. A fourth, who did not rinse the buret with NaOH after washing it with water, reports 0.0987 mol/L. How should the class treat this value?
+options:
+  - id: a
+    text: |-
+      Keep it, because results must never be left out
+    feedback: |-
+      A result with a known procedural fault may be left out if this is documented.
+  - id: b
+    text: |-
+      Leave it out, because it lies far from the others, without comment
+    feedback: |-
+      Distance alone is not a reason, and hiding data is misconduct.
+  - id: c
+    text: |-
+      Leave it out of the mean, and state the known cause
+    feedback: |-
+      Water in the buret diluted the base. More volume was needed, so $c = n/V$ came out too low.
+  - id: d
+    text: |-
+      Change it to 0.1012, since the cause is known
+    feedback: |-
+      Never invent or repair a measured value.
+answer: c
+hint: |-
+  Is there a *reason* besides the distance from the other values?
+explanation: |-
+  The direction of the error agrees with the known cause: the diluted base needs a larger volume. The value stays in the notebook with a remark and is not used in the mean.
+```
+
+```mcf-question
+id: g20
+type: numeric
+prompt: |-
+  In the previous question the three good values are 0.1012, 0.1013 and 0.1011 mol/L. What is their *relative* standard deviation in percent, to two significant figures?
+answer: 0.10
+unit: "%"
+tolerance:
+  relative: 0.05
+hint: |-
+  Divide by $N-1$, then by the mean.
+explanation: |-
+  Deviations: 0, +0.0001, −0.0001. $s = \sqrt{2(0.0001)^2/2} = 0.0001$ mol/L. $0.0001/0.1012 = 0.10\%$. That is as good as a buret with ±0.02 mL allows.
+```
+
+:::mcf-end

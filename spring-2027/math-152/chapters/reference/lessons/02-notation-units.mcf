@@ -1,0 +1,69 @@
+---
+id: notation-units
+title: "Notation, vocabulary and units"
+description: "What the symbols and words mean, and how units check an integral for you."
+estimated_duration: PT15M
+---
+
+:::mcf-activity
+type: notes
+id: notation
+title: "Symbols, words, units"
+:::
+
+## Symbols
+
+| Symbol | Read it as | Remember |
+|---|---|---|
+| $\int_a^bf(x)\,dx$ | a **number**: signed area, net change | $x$ is a dummy variable |
+| $\int f(x)\,dx$ | a **family of functions** | needs $+C$ |
+| $\Delta x$, $dx$ | width of a strip, its limit | carries the unit of $x$ |
+| $x_i^*$ | any sample point in strip $i$ | left, right, midpoint |
+| $F(x)\Big\vert_a^b$ | $F(b)-F(a)$ | upper minus lower |
+| $L_n,R_n,M_n,T_n,S_n$ | left, right, midpoint, trapezoid, Simpson sums | $S_n$ needs an even $n$ |
+| $\bar x,\ \bar y$ | centroid | a point of balance |
+| $\{a_n\}$ | the sequence, a list | has a *limit* |
+| $\sum a_n$ | the series, a sum | has a *sum*, $\lim s_n$ |
+| $s_n$ | the $n$-th partial sum | not the $n$-th term |
+| $R_n$ | remainder: exact minus approximation | after a sum, a right-endpoint sum is also called $R_n$; the context decides |
+| $n!$ | $1\cdot2\cdots n$, with $0!=1$ | $(n+1)!=(n+1)\,n!$ |
+| $R$ | radius of convergence | can be $0$ or $\infty$ |
+| $T_n(x)$ | Taylor polynomial | a trapezoidal sum has the same name but no $x$ |
+| $f^{(n)}$ | the $n$-th derivative | $f^n$ is a power |
+
+## Words that sound alike
+
+- **Displacement** $\int v\,dt$, **distance** $\int\lvert v\rvert\,dt$.
+- **Improper integral:** an infinite interval or an infinite integrand. An **indefinite** integral is something else: an antiderivative.
+- **Converges:** the limit exists and is finite. "Diverges" doesn't have to mean "is infinite": $\sum(-1)^n$ diverges by oscillating.
+- **Absolutely convergent:** $\sum\lvert a_n\rvert$ converges. **Conditionally convergent:** $\sum a_n$ converges, but $\sum\lvert a_n\rvert$ doesn't.
+- **General solution:** contains a constant. **Particular solution:** the constant is fixed by an initial condition.
+- **Equilibrium:** a constant solution. **Stable** if neighbouring solutions move towards it.
+- **Proportional to** $y$: $ky$. **Inversely proportional:** $\frac ky$.
+
+## Units do half of the checking
+
+$\int_a^bf(x)\,dx$ has the unit of $f$ **times** the unit of $x$, because every slice is a product.
+
+| Integrand | Variable | Integral |
+|---|---|---|
+| speed, m/s | time, s | distance, m |
+| force, N | distance, m | work, N·m = J |
+| cross-section, m² | height, m | volume, m³ |
+| $\rho g\,h\,w$, N/m² × m = N/m | depth, m | force, N |
+| linear density, kg/m | length, m | mass, kg |
+| power, W | time, s | energy, J |
+| concentration × flow, (kg/L)(L/min) | time, min | mass, kg |
+| probability density, 1/min | time, min | probability, no unit |
+
+Three more rules:
+
+- What stands in an exponent, a logarithm, a sine or a power series has **no unit**. In $e^{-kt}$ the unit of $k$ is 1 over the unit of $t$.
+- In a differential equation each term has the unit of the left side. In $S'=c\,q-\frac SVq$ all are kg/min.
+- Angles are in **radians** in every derivative, integral and series formula of this course.
+
+## Values used in the problems
+
+$g=9.8$ m/s², water $\rho=1000$ kg/m³, so $\rho g=9800$ N/m³. $1$ kPa·L $=1$ J. $1$ L $=10^{-3}$ m³ and $1$ mL $=1$ cm³. Any other value is given in the question.
+
+:::mcf-end

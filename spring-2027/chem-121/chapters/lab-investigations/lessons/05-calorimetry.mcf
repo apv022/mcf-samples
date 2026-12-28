@@ -178,15 +178,15 @@ explanation: |-
 id: s6
 type: numeric
 prompt: |-
-  The literature value is −601.6 kJ/mol. How large is the percent error of −600.8 kJ/mol (size only, one decimal)?
-answer: 0.1
+  The literature value is −601.6 kJ/mol. How large is the percent error of −600.8 kJ/mol ? Give the size only, to two significant figures.
+answer: 0.13
 unit: "%"
 tolerance:
-  absolute: 0.06
+  absolute: 0.01
 hint: |-
   Difference over literature value.
 explanation: |-
-  $0.8/601.6 = 0.13\% \approx 0.1\%$. That is better than the method deserves: a single $\Delta T$ is uncertain by ±0.1 K, which is 0.8%, or about 4 kJ/mol in $\Delta H_1$. Good agreement is partly luck, and a report should say so.
+  $601.6-600.8 = 0.8$ kJ/mol, and $0.8/601.6 = 0.0013 = 0.13\%$. That is better than the method deserves: a single $\Delta T$ is uncertain by ±0.1 K, which is 0.8%, or about 4 kJ/mol in $\Delta H_1$. Good agreement is partly luck, and a report should say so.
 ```
 
 ```mcf-question
@@ -199,7 +199,7 @@ options:
     text: |-
       It would be less negative, since $\Delta H_1$ is reduced more than $\Delta H_2$
     feedback: |-
-      About −456 and −145 instead of −463 and −148.
+      About −456 and −147 instead of −463 and −148.
   - id: b
     text: |-
       It would be correct, because the errors cancel completely

@@ -1,0 +1,236 @@
+---
+id: assignment-two-sides
+title: 'Assignment 2: Weigh two sides'
+description: 'Two letters disagree about a night-time ban on rental scooters. Assess both by the same standard and say where the disagreement really lies.'
+estimated_duration: PT150M
+learning_outcomes:
+  - id: compare-fairly
+    statement: 'Assess opposed arguments by the same standard and identify what they disagree about.'
+rubrics:
+  - id: two-sides-rubric
+    title: "Weighing two arguments (24 points)"
+    criteria:
+      - id: fairness
+        description: "Fair statement of both arguments"
+        levels:
+          - {id: full, description: "Both writers would accept the restatement; the strongest reason on each side is given.", points: 5}
+          - {id: partial, description: "One side is stated less accurately or less strongly than its text allows.", points: 3}
+          - {id: weak, description: "One side or both are caricatured or left out.", points: 0}
+      - id: numbers
+        description: "Use of the figures"
+        levels:
+          - {id: full, description: "Explains that the share of injuries at night must be compared with the share of rides at night, and shows with a calculation or clear example how the conclusion depends on it.", points: 5}
+          - {id: partial, description: "Sees that a comparison is missing, without showing what difference it makes.", points: 3}
+          - {id: none, description: "Accepts or rejects the figures without examining them, or misreads them.", points: 0}
+      - id: standards
+        description: "The same standard for both sides"
+        levels:
+          - {id: full, description: "The main weakness on each side is explained specifically, and equal faults are treated equally.", points: 5}
+          - {id: partial, description: "Sound points, but one side is examined much more closely than the other without a reason.", points: 3}
+          - {id: none, description: "One side gets only criticism and the other only praise.", points: 0}
+      - id: disagreement
+        description: "Where they really disagree"
+        levels:
+          - {id: full, description: "Separates factual from evaluative disagreement and says what would settle the factual part.", points: 4}
+          - {id: partial, description: "Mentions facts and values without sorting this dispute into them.", points: 2}
+          - {id: none, description: "Not addressed.", points: 0}
+      - id: judgement
+        description: "Your own judgement"
+        levels:
+          - {id: full, description: "A clear position, or a reasoned suspension of judgement, that follows from the assessment and has suitable strength.", points: 3}
+          - {id: partial, description: "A position that is only loosely tied to the assessment.", points: 1}
+          - {id: none, description: "No position, or one that contradicts the assessment.", points: 0}
+      - id: writing
+        description: "Organization and clarity"
+        levels:
+          - {id: full, description: "Easy to follow; it's always plain whose view is being stated.", points: 2}
+          - {id: partial, description: "Mostly clear, with some confusion over whose view is whose.", points: 1}
+          - {id: none, description: "Hard to follow.", points: 0}
+completion:
+  all:
+    - activity: assignment-two-sides-text
+      requirement: viewed
+    - activity: assignment-two-sides-task
+      requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: assignment-two-sides-text
+title: 'The two letters'
+:::
+
+# The two letters
+
+A town council is considering a ban on rental electric scooters between 10 p.m. and 5 a.m. The town, the clinic and the figures are invented.
+
+> **Letter A: Ban them at night**
+>
+> Last year the town clinic treated 40 people for injuries from rental scooters. Twenty-six of them, or 65 percent, were hurt after ten at night. Night riding is plainly far more dangerous than day riding, and a ban from ten to five would cut scooter injuries by nearly two thirds. Riders can walk, or take a taxi. The council has a duty to protect people, including pedestrians, from a danger that is so easy to remove.
+
+> **Letter B: Leave them alone**
+>
+> I've ridden a rental scooter home from my late shift for two years and I've never had so much as a scratch. The last bus leaves at eleven. For kitchen staff, cleaners and nurses who finish after that, a scooter is the only cheap way home, and a taxi costs an hour's wages. A ban would punish thousands of careful riders for the mistakes of a careless few. And if scooters are banned at night this year, it will be bicycles next year, and then we'll all be told when we may leave our houses.
+
+## Before you write
+
+1. Put each argument into standard form. Give each side its **best** version.
+2. Look at the 65 percent. *Of what?* What would you have to know before you could say that night riding is more dangerous **per ride**?
+3. Which parts of Letter B are strong? Which are weak?
+4. Which of their disagreements are about facts, and which about what matters most?
+5. Are there options that neither letter mentions?
+
+## A tool for question 2
+
+Risk per ride is injuries divided by rides. If a fraction $s$ of all $N$ rides take place at night, then
+
+$$\frac{\text{night risk}}{\text{day risk}}=\frac{26/(sN)}{14/\big((1-s)N\big)}=\frac{26}{14}\times\frac{1-s}{s}.$$
+
+$N$ cancels, so you need only the share $s$. Try some values. The questions below will check your arithmetic.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: assignment-two-sides-warmup
+title: 'Check your notes'
+evaluation: automatic
+:::
+
+```mcf-question
+id: w1
+type: numeric
+prompt: |-
+  Of the 40 injuries, 26 happened at night and 14 by day. Suppose that **20%** of rides are at night. How many times as risky is a night ride as a day ride? Round to one decimal place.
+answer: 7.4
+unit: 'times'
+tolerance:
+  absolute: 0.06
+hint: 'Put $s=0.20$ into the formula.'
+explanation: |-
+  $\dfrac{26}{14}\times\dfrac{0.80}{0.20} = 1.857\times4 \approx 7.4$. With few rides at night and most of the injuries, night riding would be far more dangerous, as Letter A says.
+```
+
+```mcf-question
+id: w2
+type: numeric
+prompt: 'Same injuries (26 at night, 14 by day). Suppose now that **65%** of rides are at night. How many times as risky is a night ride as a day ride?'
+answer: 1
+unit: 'times'
+tolerance:
+  absolute: 0.01
+hint: 'What do you get when the share of injuries equals the share of rides?'
+explanation: |-
+  $\dfrac{26}{14}\times\dfrac{0.35}{0.65} = 1.857\times0.5385 = 1.00$. If 65% of rides are at night, then 65% of injuries at night is just what we'd expect if night and day were equally risky. The clinic's figure alone can't tell this case from the last one.
+```
+
+```mcf-question
+id: w3
+type: multiple_choice
+prompt: 'Letter A says that a ban "would cut scooter injuries by nearly two thirds". Grant that all riders obey it. What does the claim still overlook?'
+options:
+  - id: a
+    text: 'Clinics never keep accurate records.'
+    feedback: 'There''s no reason to say so.'
+  - id: b
+    text: 'Twenty-six out of forty isn''t nearly two thirds.'
+    feedback: 'It is: 65%, against 66.7%.'
+  - id: c
+    text: |-
+      Nothing, since injuries on scooters at night would fall to zero from the first night of the ban, and that is the whole of what the council would like to bring about in the town.
+    feedback: 'Scooter injuries *at night* would. The council''s aim is to protect people.'
+  - id: d
+    text: 'Some people would ride before ten, or go home in other ways that carry risks too, such as walking on dark roads or driving when tired.'
+    feedback: 'Right: what matters is the change in all injuries.'
+answer: d
+hint: 'What will the riders do instead?'
+explanation: |-
+  A ban removes night scooter injuries by definition if everyone obeys. But some trips move to other hours and others to other means of travel, so the drop in *total* harm may be smaller than the drop in scooter injuries. Compare the proposal with what would really happen, and not with staying at home.
+```
+
+```mcf-question
+id: w4
+type: multiple_choice
+prompt: 'Which is the **strongest** part of Letter B?'
+options:
+  - id: a
+    text: 'The writer has never been hurt in two years.'
+    feedback: 'One rider''s record says very little about the risk.'
+  - id: b
+    text: 'Bicycles will be next, and then a curfew.'
+    feedback: 'No evidence is given for either step.'
+  - id: c
+    text: 'Late-shift workers have no cheap alternative after the last bus.'
+    feedback: 'Right: it''s a specific cost of the ban, and Letter A''s remark about taxis doesn''t meet it.'
+  - id: d
+    text: 'A ban punishes careful riders for the faults of careless ones.'
+    feedback: 'It has some weight, but many safety rules bind careful people too. It needs the first point to show how heavy the burden is.'
+answer: c
+hint: 'Which part would still trouble you if you favoured the ban?'
+explanation: |-
+  A fair reader finds the best point and gives it the most space. The burden on late workers can be checked (when the last bus leaves, what a taxi costs) and it bears directly on whether a ban is justified.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: assignment-two-sides-task
+title: 'Write your comparison'
+evaluation: manual
+submission:
+  modes: [text, file]
+rubric: two-sides-rubric
+:::
+
+In **500 to 700 words**, assess the two letters and explain how far each supports its conclusion.
+
+Your paper should:
+
+- state each argument in a form that its writer would accept;
+- examine the figure of 65 percent, using at least one worked value from the warm-up or one of your own;
+- identify the main weakness **and** the main strength on each side, holding both to the same standard;
+- say which parts of the disagreement are factual and which are evaluative, and what evidence would settle the factual ones;
+- end with your own judgement, at a strength that your assessment supports. "We can't tell yet, and here is what we'd need" is allowed if you've earned it.
+
+**A check for fairness:** before you hand it in, swap the sides in your mind. If Letter B had offered a bare percentage and Letter A a personal story, would you have said the same about each?
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: assignment-two-sides-model
+title: 'Model answer with comments'
+:::
+
+# Model answer with comments
+
+> Letter A wants rental scooters banned from ten at night until five in the morning. Letter B opposes the ban. Each contains one consideration that the council should take seriously, and each rests a good deal on something that can't carry the weight. I'll argue that neither shows what the council should do, and that one missing figure would take us a long way. **[1]**
+>
+> Letter A argues from safety. Sixty-five percent of last year's scooter injuries, 26 out of 40, happened after ten at night. So night riding is far more dangerous than riding by day, and a ban would remove nearly two thirds of the injuries. Since riders have other ways to get home, and since the council should protect people from dangers that are easy to remove, it should bring in the ban. **[2]**
+>
+> The step from "65 percent of injuries happen at night" to "night riding is far more dangerous" needs a further fact: what share of *rides* are at night. If it is 20 percent, then a night ride is about seven times as risky as a day ride, and the letter is right. If it is 65 percent, night riding is no riskier than day riding, and the figure shows only that people ride a lot at night. **[3]** The rental company will have records that settle this, but the letter doesn't mention them. Nor would every injury disappear with the scooters. Some riders would walk along dark roads or drive while tired, and some of them would be hurt. **[4]**
+>
+> Letter B argues from the burden that a ban would place on people. Its best point is that for workers who finish after the last bus at eleven, a scooter is the only cheap way home. Letter A's reply, that they could take a taxi, doesn't meet this if a taxi costs an hour's wages. **[5]** But the letter also leans on a personal record of two years without injury. That tells us almost nothing. Even if night riding were quite dangerous, most riders would go two years unharmed. It's the same fault as in Letter A: a true fact that doesn't measure the risk. **[6]** The final claim, that bicycles will be next and then our freedom to leave the house, gives no evidence for either step and can be set aside.
+>
+> What divides the two? Partly facts: how risky night riding is, how many people depend on it, and what they'd do instead. The company's records and a short survey of late riders would answer much of this. Partly values: how much inconvenience to careful people is justified by preventing injuries to others. Even if they agreed on every figure, the writers might still weigh those differently. **[7]**
+>
+> As things stand, I don't think that a full ban has been justified. It would place a definite and heavy cost on one group for a benefit that hasn't been measured. **[8]** If the records show that the risk per ride at night is several times as high, that would change matters. Even then the council should first consider measures that neither letter mentions, such as a lower speed limit after ten or a later bus. **[9]**
+
+## Comments
+
+1. Even-handed, and yet it says something. "Both sides have good points" would not.
+2. The letter's own words are tidied up and not weakened. "Plainly" is left out, because it's emphasis and not a claim.
+3. **The heart of the paper.** Two values of the missing figure lead to opposite conclusions. That *shows* that the figure matters. It doesn't merely say so. The values are $\frac{26}{14}\times\frac{0.8}{0.2}\approx7.4$ and $\frac{26}{14}\times\frac{0.35}{0.65}=1$.
+4. A second gap, dealt with in two sentences.
+5. The best point on the other side gets as much respect, and is set against Letter A's reply.
+6. The same standard for both sides. This sentence is what the "swap" check is meant to bring out.
+7. Facts and values are separated for *this* dispute, with a source of evidence for the facts.
+8. The judgement rests on a principle that could be questioned: that a definite burden shouldn't be imposed for an unmeasured benefit. A reader who thinks that the council should play safe could disagree here, and the paper has made it easy to see where.
+9. It says what would change the writer's mind. That is a good sign in any paper.
+
+## Could a good paper come out the other way?
+
+Yes. For example: *"Forty injuries is a small number, but 26 of them fell in seven hours of the day. Unless about two thirds of all rides are at night, which seems unlikely in a small town, the risk per ride must be higher. That is enough to justify a one-year trial, with an exemption for shift workers."* This writer is explicit about what is being assumed, limits the proposal, and answers the best point on the other side. It would score as well as the model. What the rubric rewards is the reasoning and not the side.
+
+:::mcf-end

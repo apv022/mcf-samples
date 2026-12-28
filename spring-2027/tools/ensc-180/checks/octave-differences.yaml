@@ -1,0 +1,4 @@
+samples:
+- []
+questions:
+  od-random: 'assert(abs(sqrt(.31*.69/1e5)-.0015)<5e-5)'

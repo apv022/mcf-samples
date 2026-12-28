@@ -1,0 +1,240 @@
+---
+id: alternating-series
+title: "Alternating series and their error"
+description: "Cancellation can rescue a series, and it comes with the simplest error bound in the course."
+estimated_duration: PT55M
+learning_outcomes:
+  - id: ast-use
+    statement: "Check both hypotheses of the alternating series test and apply it."
+  - id: ast-error
+    statement: "Bound the size and give the sign of the error of a partial sum of an alternating series."
+completion:
+  all:
+    - activity: alt-notes
+      requirement: viewed
+    - activity: alt-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: alt-notes
+title: "Two steps forward, one step back"
+:::
+
+## Harmonic, with signs
+
+$1+\frac12+\frac13+\frac14+\dots$ is infinite. Now change every second sign:
+$$1-\frac12+\frac13-\frac14+\frac15-\dots$$
+Add and look at the running total: $1,\ 0.5,\ 0.833,\ 0.583,\ 0.783,\ 0.617,\dots$ It jumps back and forth, but each jump is smaller than the last. It seems to close in on something near 0.69.
+
+## The test
+
+An **alternating series** has the form $\sum(-1)^{n}b_n$ or $\sum(-1)^{n+1}b_n$ with $b_n>0$. So $b_n$ is the *size* of the term, and the sign flips every time.
+
+> **Alternating series test (AST).** If, from some point on,
+> 1. $b_{n+1}\le b_n$ (the sizes decrease), and
+> 2. $\displaystyle\lim_{n\to\infty}b_n=0$,
+>
+> then the series converges.
+
+![Partial sums s1 to s7 plotted against n. Odd ones lie above a dashed line at S and come down, even ones lie below it and go up. The gap between neighbours shrinks.](asset:alternating-band)
+
+**Why it works.** Suppose the first term is positive. The odd partial sums go down, because $s_3=s_1-(b_2-b_3)\le s_1$. The even ones go up, because $s_4=s_2+(b_3-b_4)\ge s_2$. Every even one is below every odd one. Both sequences are monotone and bounded, so both have limits. The gap between them is $b_{2k+1}\to0$, so the two limits are the same number $S$. ∎
+
+Look at where each hypothesis was used: decreasing sizes make the two sequences monotone, and $b_n\to0$ closes the gap.
+
+## Worked example 1: check, don't assume
+
+**Problem.** Does $\displaystyle\sum_{n=1}^\infty(-1)^n\frac n{n^2+4}$ converge?
+
+**Limit.** $\frac n{n^2+4}\to0$ ✓.
+
+**Decreasing.** This isn't obvious, because top and bottom both grow. Let $f(x)=\frac x{x^2+4}$. Then $f'(x)=\frac{4-x^2}{(x^2+4)^2}<0$ for $x>2$. So the sizes decrease from $n=2$ on ✓, and that is enough. The series **converges**.
+
+**If $b_n\not\to0$**, the terms don't tend to 0 and the series diverges by the *divergence test*. For instance $\sum(-1)^n\frac n{3n+1}$. Don't say "it fails the AST, so it diverges": a test that doesn't apply gives no verdict.
+
+## Signs in disguise
+
+$\cos(n\pi)=(-1)^n$, and $\sin\left(\frac{(2n+1)\pi}2\right)=(-1)^n$. But $\sin n$ and $\cos n$ (radians, no $\pi$) do *not* alternate: their signs go $+,+,+,-,-,-,+,\dots$ The AST can't be used for them.
+
+## The error estimate
+
+The figure shows more: $S$ lies between any two neighbouring partial sums. So from $s_n$, the distance to $S$ is less than the next jump.
+
+> **Alternating series estimation.** If the hypotheses hold (from $n+1$ on), then
+> $$|S-s_n|\le b_{n+1},$$
+> and the error has the sign of the first omitted term.
+
+In words: **the error is at most the first term you leave out.** No integral is needed. If the first omitted term is positive, $s_n$ is too small, and if it is negative, $s_n$ is too large.
+
+## Worked example 2: a guaranteed decimal
+
+**Problem.** Find $\displaystyle S=\sum_{n=0}^\infty\frac{(-1)^n}{n!}$ with an error below 0.0005.
+
+**Plan.** $b_n=\frac1{n!}$ decreases to 0. Look for the first term smaller than 0.0005: $\frac1{6!}=0.00139$ is too big, $\frac1{7!}=0.000198$ is small enough. So stop after $n=6$.
+
+**Compute.** $1-1+0.5-0.166667+0.041667-0.008333+0.001389=0.368056$.
+
+The first omitted term ($n=7$) is negative, so 0.368056 is slightly too large, and $0.367857\le S\le0.368056$. So $S=0.368$ to 3 decimals.
+
+**Check.** You will soon see that $S=e^{-1}=0.367879\dots$ ✓. Compare with the alternating harmonic series: an error below 0.0005 there needs $\frac1{n+1}<0.0005$, about 2000 terms. The speed of a series depends on $b_n$, not on the alternation.
+
+## Why "decreasing" can't be dropped
+
+Take $b_n=\frac1n$ for odd $n$ and $b_n=\frac1{n^2}$ for even $n$. Then $b_n\to0$. But $1-\frac14+\frac13-\frac1{16}+\frac15-\dots$ adds the odd part of the harmonic series (infinite) and subtracts something finite. It diverges. Condition 2 alone isn't enough.
+
+## Common mistakes
+
+- **Showing only $b_n\to0$.** Say in one line why the sizes decrease. For $\frac1{\sqrt n}$, "because $\sqrt n$ increases" is enough.
+- **Off by one in the error bound.** The bound uses the first *omitted* term. If a sum starts at $n=0$ and stops at $n=6$, it has 7 terms, and the first omitted one has $n=7$.
+- **Using this error bound on a series that doesn't alternate.** For positive terms the remainder is usually much bigger than the next term.
+
+## Recap
+
+- Sizes decreasing to 0 + strictly alternating signs ⇒ convergent.
+- $|S-s_n|\le b_{n+1}$, with the sign of the first omitted term.
+- $b_n\not\to0$ ⇒ divergent, by the divergence test.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: alt-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'For $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^2}$, compute the partial sum $s_4$ to 4 decimal places.'
+answer: 0.7986
+tolerance: {absolute: 0.0003}
+hint: '$1-\frac14+\frac19-\frac1{16}$.'
+explanation: '$1-0.25+0.11111-0.0625=0.7986$. The first omitted term is $+\frac1{25}$, so $S$ lies between 0.7986 and 0.8386. (In fact $S=\frac{\pi^2}{12}=0.8225$.)'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What is the smallest number of terms of $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^3}$ for which the alternating series estimate guarantees an error below 0.0005?'
+answer: 12
+tolerance: {absolute: 0}
+hint: 'You need $\frac1{(n+1)^3}<\frac1{2000}$.'
+explanation: '$(n+1)^3>2000$. $12^3=1728$ is too small and $13^3=2197$ is enough, so $n+1=13$ and $n=12$ terms.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'What is the right conclusion, with the right reason, for $\displaystyle\sum_{n=1}^\infty(-1)^n\frac n{3n+1}$?'
+options:
+  - {id: a, text: 'It converges by the alternating series test.', feedback: '$b_n\to\frac13$, so the second hypothesis fails.'}
+  - {id: b, text: 'It converges to $\frac13$.', feedback: 'That is the limit of the sizes $b_n$, not of the partial sums.'}
+  - {id: c, text: 'It diverges, because the terms do not tend to 0.', feedback: 'Correct.'}
+  - {id: d, text: 'It diverges, because a series that fails the alternating series test always diverges.', feedback: 'The conclusion is true, but the reason is false. A failed hypothesis gives no verdict. The divergence test does.'}
+answer: c
+hint: 'Compute $\lim b_n$ first.'
+explanation: 'The terms approach $\pm\frac13$ alternately, so they have no limit, and in particular not 0. The divergence test applies.'
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: 'Which series satisfy both hypotheses of the alternating series test (from some $n$ on)?'
+options:
+  - {id: a, text: '$\displaystyle\sum(-1)^n\frac{\ln n}n$'}
+  - {id: b, text: '$\displaystyle\sum\frac{\cos(n\pi)}{\sqrt n}$'}
+  - {id: c, text: '$\displaystyle\sum\frac{\cos n}{\sqrt n}$'}
+  - {id: d, text: '$\displaystyle\sum(-1)^n\sin\frac1n$'}
+  - {id: e, text: '$\displaystyle\sum(-1)^n\sqrt[n]2$'}
+answer: [a, b, d]
+scoring: partial
+hint: 'Three questions: strictly alternating? sizes decreasing? limit 0?'
+explanation: '(a) $\frac{\ln x}x$ decreases for $x>e$, limit 0. (b) $\cos(n\pi)=(-1)^n$. (c) The signs of $\cos n$ do not alternate. (d) $\sin\frac1n$ decreases to 0. (e) $2^{1/n}\to1$, so the series diverges.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'You stop $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}n$ after 6 terms. What can you say about $s_6$?'
+options:
+  - {id: a, text: 'It is too small, by at most $\frac17$.', feedback: 'Correct.'}
+  - {id: b, text: 'It is too large, by at most $\frac17$.', feedback: 'The next term is $+\frac17$. The sum still has to go up.'}
+  - {id: c, text: 'It is too small, by more than $\frac17$.', feedback: 'After $+\frac17$ comes $-\frac18$, so the sum never climbs that far.'}
+  - {id: d, text: 'It is too large, by at most $\frac16$.', feedback: 'Look at the sign of term 7.'}
+answer: a
+hint: 'Which sign does the seventh term have?'
+explanation: 'Term 7 is $+\frac17$, so $s_6<S<s_6+\frac17$. With $s_6=0.6167$: $S$ lies between 0.6167 and 0.7595. (It is $\ln2=0.6931$.)'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{(2n)!}$ correct to 4 decimal places.'
+answer: 0.5403
+tolerance: {absolute: 0.00006}
+hint: 'The terms are $1-\frac12+\frac1{24}-\frac1{720}+\dots$ Stop when the next one is below 0.00005.'
+explanation: '$1-0.5+0.0416667-0.0013889=0.5402778$. The next term is $\frac1{40320}=0.0000248$, so $S$ is between 0.540278 and 0.540303. Both round to 0.5403.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'For $\displaystyle\sum(-1)^n\frac{n^2}{n^3+500}$ the sizes first rise and then fall. For which whole number $n$ is the size largest, so that it decreases from there on?'
+answer: 10
+tolerance: {absolute: 0}
+hint: 'Differentiate $f(x)=\frac{x^2}{x^3+500}$.'
+explanation: '$f''(x)=\dfrac{2x(x^3+500)-3x^4}{(x^3+500)^2}=\dfrac{x(1000-x^3)}{(x^3+500)^2}$, which is negative for $x>10$. The sizes also tend to 0, so the series converges.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: alt-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'You add the first 9 terms of $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{\sqrt n}$. What bound does the alternating series estimate give for the error? Give 3 decimal places.'
+answer: 0.316
+tolerance: {absolute: 0.002}
+explanation: 'The first omitted term has $n=10$ and size $\frac1{\sqrt{10}}\approx0.316$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'Which statement about $\displaystyle\sum_{n=2}^\infty\frac{\cos(n\pi)}{\ln n}$ is right?'
+options:
+  - {id: a, text: 'It converges: $\cos(n\pi)=(-1)^n$ and $\frac1{\ln n}$ decreases to 0.', feedback: 'Correct.'}
+  - {id: b, text: 'It diverges, because $\frac1{\ln n}>\frac1n$.', feedback: 'That shows that the series of *absolute values* diverges. The signs matter here.'}
+  - {id: c, text: 'The alternating series test does not apply, because the cosine is not of the form $(-1)^n$.', feedback: 'Compute $\cos2\pi,\cos3\pi,\cos4\pi$.'}
+  - {id: d, text: 'It converges by comparison with $\sum\frac1{n^2}$.', feedback: '$\frac1{\ln n}$ is far larger than $\frac1{n^2}$.'}
+answer: a
+explanation: 'It is $\frac1{\ln2}-\frac1{\ln3}+\frac1{\ln4}-\dots$ Both hypotheses hold. It converges extremely slowly.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'You want $\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{n!\,2^n}$ with an error below $10^{-4}$. According to the alternating series estimate, how many terms (counting the one with $n=0$) are enough? Give the smallest number.'
+answer: 6
+tolerance: {absolute: 0}
+explanation: 'The sizes for $n=4,5,6$ are $\frac1{384}=0.0026$, $\frac1{3840}=0.00026$, $\frac1{46080}=0.000022$. The first one below $10^{-4}$ has $n=6$, so keep $n=0,\dots,5$: six terms.'
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'If $b_n>0$ and $b_n\to0$, then $\sum(-1)^nb_n$ converges.'
+answer: false
+explanation: 'The sizes must also decrease from some point on. With $b_n=\frac1n$ for odd $n$ and $\frac1{n^2}$ for even $n$, the series diverges although $b_n\to0$.'
+```
+
+:::mcf-end

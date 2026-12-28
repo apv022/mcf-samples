@@ -166,7 +166,7 @@ options:
     text: 'Vague words can lack a sharp boundary and still mark a real difference between clear cases.'
     feedback: 'Right.'
   - id: b
-    text: 'The boundary must be somewhere exact; we just haven''t found it.'
+    text: 'The boundary must be somewhere exact; we just haven''t found it, and measuring more carefully would show where it is.'
     feedback: 'Perhaps, but the reply doesn''t need this, and it''s a disputed claim.'
   - id: c
     text: 'The argument is sound, so we should stop using the words.'
@@ -208,7 +208,7 @@ prompt: |-
   "Freedom means being able to do what you want. Laws stop us doing what we want. So a free society would have no laws. But we call Canada a free society." What is the clearest diagnosis?
 options:
   - id: a
-    text: '"Free" is vague, so nothing can be concluded about freedom.'
+    text: '"Free" is vague, so nothing can be concluded about freedom or about laws, in the first sentence or in the last.'
     feedback: 'It is vague, but the trouble here is two different meanings.'
   - id: b
     text: '"Free" is used in the last sentence for political freedom, not for the absence of all limits as defined in the first.'
@@ -264,7 +264,7 @@ options:
     text: 'Weak: stipulated definitions can never be criticized.'
     feedback: 'They can, for instance when they don''t suit their purpose.'
   - id: d
-    text: 'Strong: a definition with any borderline case is useless.'
+    text: 'Strong: a definition with any borderline case is useless, because the borderline cases are the only ones that matter.'
     feedback: 'Then no definition of a vague word would do.'
 answer: b
 hint: 'What is the definition for?'
@@ -292,7 +292,7 @@ options:
     text: '"Nothing" works differently in the two premises.'
     feedback: 'Right.'
   - id: b
-    text: 'The second premise is false.'
+    text: 'The second premise is false, since a stale biscuit is worse than nothing.'
     feedback: 'Read naturally, it is quite acceptable.'
   - id: c
     text: '"Better" is vague.'
@@ -386,7 +386,8 @@ options:
     text: '"Unlimited" is only vague, so the customers can''t complain.'
     feedback: 'There are two distinct readings.'
   - id: c
-    text: 'The ad is a plain lie, as no reading makes it true.'
+    text: |-
+      The ad is a plain lie, as no reading makes it true, and the company must have known that no plan can ever be without some kind of limit on the data that it includes.
     feedback: 'The amount really is uncapped.'
   - id: d
     text: 'The ad is fine, because it is true on one reading.'

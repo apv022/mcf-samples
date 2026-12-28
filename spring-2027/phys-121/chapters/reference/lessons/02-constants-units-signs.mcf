@@ -1,0 +1,106 @@
+---
+id: constants-units-signs
+title: 'Constants, units and sign conventions'
+description: 'Constants used in the answers, units with their equivalents, symbols that mean two things, and every sign convention in one place.'
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: constants-units-signs-notes
+title: 'Constants, units and signs'
+:::
+
+# Constants, units and sign conventions
+
+## Constants used in every answer
+
+| Constant | Value used here |
+|---|---|
+| Speed of light, $c$ | $3.00\times10^{8}\ \mathrm{m/s}$ |
+| Coulomb constant, $k=1/4\pi\varepsilon_0$ | $8.99\times10^{9}\ \mathrm{N\,m^2/C^2}$ |
+| Permittivity of vacuum, $\varepsilon_0$ | $8.85\times10^{-12}\ \mathrm{C^2/(N\,m^2)}$ (the same as F/m) |
+| Permeability of vacuum, $\mu_0$ | $4\pi\times10^{-7}\ \mathrm{T\,m/A}$ |
+| Elementary charge, $e$ | $1.60\times10^{-19}\ \mathrm C$ |
+| Electron mass; proton mass | $9.11\times10^{-31}$ kg; $1.67\times10^{-27}$ kg |
+| Atomic mass unit, u | $1.66\times10^{-27}$ kg |
+| Electronvolt, eV | $1.60\times10^{-19}$ J |
+| Free-fall acceleration, $g$ | $9.81\ \mathrm{m/s^2}$ |
+
+## Units
+
+| Quantity | Unit | Also equal to |
+|---|---|---|
+| Electric field | N/C | V/m |
+| Electric flux | $\mathrm{N\,m^2/C}$ | V·m |
+| Potential | V | J/C |
+| Capacitance | F | C/V |
+| Resistance, reactance, impedance | Ω | V/A |
+| Magnetic field | T | N/(A·m), $\mathrm{Wb/m^2}$ |
+| Magnetic flux | Wb | $\mathrm{T\,m^2}$, V·s |
+| Inductance | H | Wb/A, V·s/A |
+| Intensity | $\mathrm{W/m^2}$ | $\mathrm{J/(s\,m^2)}$ |
+| Lens power | D | $\mathrm{m^{-1}}$ |
+
+Two products worth remembering: $RC$ and $L/R$ are both in seconds. If a time constant doesn't come out in seconds, a prefix is wrong.
+
+**Prefixes:** p $10^{-12}$, n $10^{-9}$, µ $10^{-6}$, m $10^{-3}$, c $10^{-2}$, k $10^{3}$, M $10^{6}$, G $10^{9}$. Areas and volumes need the factor squared or cubed: $1\ \mathrm{cm^2}=10^{-4}\ \mathrm{m^2}$ and $1\ \mathrm{mm^2}=10^{-6}\ \mathrm{m^2}$.
+
+## Symbols that mean two things
+
+| Symbol | Meanings |
+|---|---|
+| $\varepsilon$ | emf in volts. With the subscript 0, $\varepsilon_0$, the permittivity. |
+| $\lambda$ | wavelength, or charge per length |
+| $\rho$ | resistivity, charge per volume, or mass density (in the sail memo: reflectivity) |
+| $\sigma$ | charge per area (in the sail memo: mass per area) |
+| $\Phi$ | electric or magnetic flux |
+| $\tau$ | time constant or torque |
+| $n$ | refractive index, turns per length, or charge carriers per volume |
+| $C$ | capacitance, while C (upright) is the coulomb |
+| $P$ | power, lens power, or pressure ($P_\text{rad}$) |
+| $T$ | period or temperature, while T (upright) is the tesla |
+
+The unit check settles nearly every mix-up.
+
+## Sign conventions
+
+| Topic | Positive | Negative |
+|---|---|---|
+| Focal length | concave mirror, converging lens | convex mirror, diverging lens |
+| Image distance | real image | virtual image |
+| Object distance | the usual case | virtual object (light converging toward a point behind the lens) |
+| Magnification | upright | inverted |
+| Lens surface radius | centre of curvature on the far side | centre on the side the light comes from |
+| Electric flux, closed surface | outward | inward |
+| $U$ of two charges | like charges | unlike charges |
+| Crossing a battery, $-$ to $+$ | $+\varepsilon$ | (from $+$ to $-$: $-\varepsilon$) |
+| Crossing a resistor | against the current: $+IR$ | with the current: $-IR$ |
+| A calculated current | along the arrow you drew | opposite to the arrow |
+| AC phase $\varphi$ | voltage leads (inductive) | current leads (capacitive) |
+
+## Directions
+
+- $\vec F=q\vec v\times\vec B$: fingers along $\vec v$, curl toward $\vec B$, thumb is $\vec F$ for a **positive** charge. Reverse it for an electron.
+- Wire: thumb along $I$, fingers curl along $\vec B$.
+- Loop or solenoid: fingers along $I$, thumb along $\vec B$ inside, and along $\vec\mu$.
+- Induction: induced field against the *change* of flux, then the loop rule.
+- Wave: $\vec E\times\vec B$ points along the direction of travel.
+- Cycle to remember: $\hat\imath\times\hat\jmath=\hat k$, $\hat\jmath\times\hat k=\hat\imath$, $\hat k\times\hat\imath=\hat\jmath$. Swapping the factors changes the sign.
+
+## Is my answer possible?
+
+| Quantity | Typical size |
+|---|---|
+| Visible wavelength | 400 to 700 nm |
+| Charge from rubbing | nC to µC |
+| Field at which air sparks | $3\times10^{6}$ V/m |
+| Capacitors on a circuit board | pF to mF |
+| Drift speed in a copper wire | around 0.1 mm/s |
+| Earth's magnetic field | $5\times10^{-5}$ T |
+| Fridge magnet; hospital MRI | about $10^{-2}$ T; 1.5 to 3 T |
+| Sunlight above the atmosphere | $1361\ \mathrm{W/m^2}$, $E_0\approx1000$ V/m |
+
+A charge of 3 C on a small sphere, a refractive index below 1, or an electron faster than $3\times10^{8}$ m/s means that something has gone wrong.
+
+:::mcf-end

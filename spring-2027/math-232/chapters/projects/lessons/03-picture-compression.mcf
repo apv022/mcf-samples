@@ -1,0 +1,200 @@
+---
+id: project-picture
+title: "Project: storing a picture in a few vectors"
+description: "Compress a picture with the SVD, measure the damage, and find out which pictures resist."
+estimated_duration: PT3H30M
+learning_outcomes:
+  - {id: layers, statement: "Interpret the terms of an SVD as layers of a picture and compute the error of dropping some."}
+  - {id: decide, statement: "Choose a rank from the singular values and defend the choice."}
+completion:
+  all:
+    - {activity: checkpoints, requirement: attempted}
+    - {activity: report, requirement: submitted}
+rubrics:
+  - id: picture-rubric
+    title: "Picture compression report"
+    criteria:
+      - id: theory
+        description: "The mathematics is explained and proved where asked."
+        levels:
+          - {id: full, description: "The layer sum, the storage count and the error formula are derived correctly, with orthonormality used where it is needed.", points: 4}
+          - {id: most, description: "Correct with one unjustified step.", points: 3}
+          - {id: some, description: "Formulas quoted only.", points: 1}
+          - {id: none, description: "Missing or wrong.", points: 0}
+      - id: work
+        description: "The computation is correct and can be repeated."
+        levels:
+          - {id: full, description: "Code runs, reproduces the checkpoints, and gives a labelled plot of singular values and pictures at several ranks.", points: 4}
+          - {id: some, description: "Mostly correct, with missing labels or steps.", points: 2}
+          - {id: none, description: "Does not run or is missing.", points: 0}
+      - id: choice
+        description: "The chosen rank is defended."
+        levels:
+          - {id: full, description: "Uses the numbers and what the eye sees, names what is lost first, and says for which purpose the choice is good enough.", points: 4}
+          - {id: some, description: "A threshold is applied without judging the result.", points: 2}
+          - {id: none, description: "No reason given.", points: 0}
+      - id: test
+        description: "A second kind of picture is tested and explained."
+        levels:
+          - {id: full, description: "A clear comparison of singular values, with an explanation of why one picture compresses and the other doesn't.", points: 3}
+          - {id: some, description: "Tested, not explained.", points: 2}
+          - {id: none, description: "Not done.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: brief
+title: "Pictures as matrices"
+:::
+
+# How many numbers does a picture need?
+
+A grey-scale picture is a matrix: one number per pixel, from 0 (black) to 1 (white). Rows next to each other are usually nearly the same, so the columns are nearly dependent, and the matrix is close to one of low rank. The SVD finds the best low-rank stand-in.
+
+## A picture you can do by hand
+
+Take this $4\times4$ picture, with brightness from 0 to 10:
+
+$$
+B=\begin{bmatrix}8&6&4&2\\6&8&2&4\\4&2&8&6\\2&4&6&8\end{bmatrix}.
+$$
+
+Let $\mathbf a=(1,1,1,1)$, $\mathbf b=(1,1,-1,-1)$, $\mathbf c=(1,-1,1,-1)$. These are orthogonal, and you can check entry by entry that
+
+$$
+B=5\,\mathbf a\mathbf a^{\mathsf T}+2\,\mathbf b\mathbf b^{\mathsf T}+1\,\mathbf c\mathbf c^{\mathsf T}.
+$$
+
+Each of the three vectors has length 2, so with unit vectors the coefficients become $5\cdot4$, $2\cdot4$ and $1\cdot4$. That sum of rank-one terms with orthonormal vectors **is** the SVD. No characteristic polynomial was needed.
+
+![Three pictures. With one layer all 16 pixels are 5. With two layers there are bright 2 by 2 blocks of 7 on the diagonal and dark blocks of 3. With three layers the picture is exact, with values 2, 4, 6 and 8](asset:picture-layers)
+
+The first layer is the average brightness, the second is a coarse block pattern, and the third adds fine detail. Real pictures behave the same way: large singular values carry broad structure, small ones carry detail and noise.
+
+## The error of leaving layers out
+
+Measure the size of a matrix by the square root of the sum of its squared entries, $\lVert A\rVert_F$ (the **Frobenius norm**). Two facts, which you will prove in the report:
+
+$$
+\lVert A\rVert_F^2=\sigma_1^2+\sigma_2^2+\dots+\sigma_r^2,\qquad
+\text{relative error of }A_k=\frac{\lVert A-A_k\rVert_F}{\lVert A\rVert_F}=\sqrt{\frac{\sigma_{k+1}^2+\dots+\sigma_r^2}{\sigma_1^2+\dots+\sigma_r^2}}.
+$$
+
+For an $m\times n$ picture, $A_k$ needs $k(m+n+1)$ numbers instead of $mn$.
+
+## The test picture
+
+The code draws a $60\times80$ scene from formulas, so everyone has the same matrix and no file is needed.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+i, j = np.mgrid[0:60, 0:80]                      # row and column numbers
+S = 0.90 - 0.006 * i                             # sky, darker towards the bottom
+S[(i - 18)**2 + (j - 58)**2 <= 81] = 1.0         # sun
+S[i >= 42 + 6 * np.sin(j / 12)] = 0.25           # hills
+S[(j >= 12) & (j < 20) & (i >= 22)] = 0.05       # tower
+
+U, s, Vt = np.linalg.svd(S, full_matrices=False)
+print(s[:8].round(2))                            # 45.4  6.65  4.15  2.16 ...
+k = 5
+Sk = (U[:, :k] * s[:k]) @ Vt[:k]                 # the first k layers
+print(np.linalg.norm(S - Sk) / np.linalg.norm(S))
+plt.imshow(Sk, cmap='gray', vmin=0, vmax=1); plt.show()
+```
+
+In MATLAB use `[U,S1,V] = svd(S,'econ')` and `U(:,1:k)*S1(1:k,1:k)*V(:,1:k)'`.
+
+![The scene at four stages: the original with sky, sun, hills and a tower; one layer, showing only blurred bands and a faint tower; three layers with a clear tower and a square sun; five layers with recognisable hills and a sun with slightly square edges](asset:scene-ranks)
+
+The tower is sharp after three layers, but the round sun is still a square. Straight horizontal and vertical edges have low rank. Curves and diagonals don't.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: checkpoints
+title: "Checkpoints"
+evaluation: automatic
+:::
+
+```mcf-question
+id: k1
+type: numeric
+prompt: 'What is the second singular value of the $4\times4$ picture $B$?'
+answer: 8
+tolerance: 0.005
+hint: '$2\,\mathbf b\mathbf b^{\mathsf T}$ with $\lVert\mathbf b\rVert=2$. Pull the lengths out.'
+explanation: '$2\,\mathbf b\mathbf b^{\mathsf T}=2\cdot2\cdot2\,\hat{\mathbf b}\hat{\mathbf b}^{\mathsf T}=8\,\hat{\mathbf b}\hat{\mathbf b}^{\mathsf T}$. The singular values are $20,8,4,0$. Check: $20^2+8^2+4^2=480$, and the squared entries of $B$ add to $4(64+36+16+4)=480$.'
+```
+
+```mcf-question
+id: k2
+type: numeric
+prompt: 'What is the relative error $\lVert B-B_2\rVert_F/\lVert B\rVert_F$ of the two-layer version of $B$, to 3 decimal places?'
+answer: 0.183
+tolerance: 0.001
+hint: 'Only $\sigma_3=4$ is left out.'
+explanation: '$\sqrt{16/480}=\sqrt{1/30}=0.183$. Directly: every pixel of $B_2$ is off by 1, so $\lVert B-B_2\rVert_F=\sqrt{16}=4$.'
+```
+
+```mcf-question
+id: k3
+type: numeric
+prompt: 'For the $60\times80$ scene, what is the largest $k$ for which $A_k$ needs **fewer** numbers than the picture itself?'
+answer: 34
+tolerance: 0.4
+hint: '$k(60+80+1)<4800$.'
+explanation: '$4800/141=34.04$, so $k\le34$. At $k=34$ you store 4794 numbers.'
+```
+
+```mcf-question
+id: k4
+type: numeric
+prompt: 'Run the code. What is the smallest $k$ for which the relative error of the scene is below $5\%$?'
+answer: 5
+tolerance: 0.01
+hint: 'Print the error for $k=1,2,3,\dots$'
+explanation: 'The relative errors are $0.185,\,0.115,\,0.072,\,0.055,\,0.046,\dots$ The first one below $0.05$ is at $k=5$, which needs $5\cdot141=705$ numbers, about 15% of 4800.'
+```
+
+```mcf-question
+id: k5
+type: multiple_choice
+prompt: 'Which $60\times80$ picture has rank 1?'
+options:
+  - {id: a, text: 'A white disc on black', feedback: 'The rows through the disc have white stretches of different lengths, so they aren''t multiples of one row.'}
+  - {id: b, text: 'Independent random grey values', feedback: 'Random columns are independent with probability 1. The rank is 60.'}
+  - {id: c, text: 'Vertical stripes of any widths and grey levels', feedback: 'Right.'}
+  - {id: d, text: 'A white diagonal line on black', feedback: 'Each row has its white pixel in another place, so the rows are independent.'}
+answer: c
+hint: 'In a rank-one matrix all rows are multiples of one row.'
+explanation: 'With vertical stripes every row is the same, so the matrix is $\mathbf 1\,\mathbf r^{\mathsf T}$. The disc, the diagonal and the noise need many layers.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: report
+title: "Write the report"
+evaluation: manual
+submission:
+  modes: [text, file]
+  maximum_files: 6
+  accepted_media_types: [text/plain, text/markdown, text/x-python, application/pdf, image/png, image/jpeg]
+rubric: picture-rubric
+:::
+
+Write two to three pages with pictures, plus your code.
+
+1. **Theory.** Prove that $\lVert A\rVert_F^2$ is the sum of the squared singular values. (Start from: $\lVert A\rVert_F^2$ is the trace of $A^{\mathsf T}A$, and the trace is the sum of the eigenvalues.) Deduce the formula for the relative error of $A_k$. Derive the storage count.
+2. **Compute.** Plot the singular values of the scene on a logarithmic scale. Show the scene at four ranks of your choice, each labelled with $k$, the storage in percent and the relative error.
+3. **Choose.** Pick a rank for (a) a small preview and (b) a version where nobody should notice a difference. Defend each choice with numbers **and** with what you see. What disappears first, and why is the relative error a poor guide to it? (Compare the size of the first layer with the rest. What happens if you subtract the average brightness before the SVD?)
+4. **Test another picture.** Use a photo of your own that shows no identifiable people, or one made by code: a disc, diagonal stripes, or text. Compare its singular values with those of the scene, and explain the difference with the idea of rank.
+5. **Go further (choose one).** (a) Add random noise with `S + np.random.default_rng(232).normal(0, 0.05, S.shape)` and find the $k$ for which $A_k$ is closest to the *clean* scene. Why is keeping everything worse? (b) Cut the scene into $20\times20$ blocks and compress each block separately with the same total storage. Is it better or worse?
+
+**Check yourself.** The scene has rank exactly 20, although it is $60\times80$. In the noise experiment the best rank is around 8, with an error of about 5.0% against 7.5% for the full noisy picture.
+
+:::mcf-end

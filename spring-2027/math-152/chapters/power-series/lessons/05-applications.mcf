@@ -1,0 +1,238 @@
+---
+id: series-applications
+title: "What power series are for"
+description: "Limits, integrals without antiderivatives, exact sums, and the approximations that physics and engineering live on."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: series-use
+    statement: "Use power series to evaluate limits, approximate definite integrals with an error bound, and recognize exact sums."
+  - id: series-model
+    statement: "Simplify a formula for a small parameter by keeping leading terms, and estimate the size of what was dropped."
+completion:
+  all:
+    - activity: psapp-notes
+      requirement: viewed
+    - activity: psapp-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: psapp-notes
+title: "Four uses"
+:::
+
+## 1. Limits: see the leading term
+
+L'Hôpital's rule can take three or four rounds. A series shows the answer at once, because near 0 the lowest power wins.
+
+## Worked example 1
+
+**Problem.** Find $\displaystyle\lim_{x\to0}\frac{e^{x}-1-x-\frac{x^2}2}{x-\sin x}$.
+
+**Solve.** Top: $\frac{x^3}6+\frac{x^4}{24}+\dots$ Bottom: $x-\left(x-\frac{x^3}6+\frac{x^5}{120}-\dots\right)=\frac{x^3}6-\frac{x^5}{120}+\dots$ Divide both by $x^3$:
+$$\frac{\frac16+\frac x{24}+\dots}{\frac16-\frac{x^2}{120}+\dots}\to1 .$$
+**How many terms do you need?** Enough so that the leading terms don't cancel completely. If you get $\frac00$, you stopped too early.
+
+## 2. Integrals without an antiderivative
+
+$e^{-x^2}$ governs measurement errors, heat flow and diffusion, and it has no elementary antiderivative. Term by term it is easy.
+
+## Worked example 2
+
+**Problem.** Find $\displaystyle\int_0^1e^{-x^2}dx$ with an error below 0.0001.
+
+**Expand.** Put $-x^2$ into the exponential series: $e^{-x^2}=\sum\frac{(-1)^nx^{2n}}{n!}$, for all $x$.
+
+**Integrate.** $\displaystyle\int_0^1e^{-x^2}dx=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)\,n!}=1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}-\frac1{1320}+\frac1{9360}-\frac1{75600}+\dots$
+
+**Bound.** It alternates with decreasing terms. $\frac1{9360}=0.000107$ is slightly too big to omit, $\frac1{75600}=0.000013$ is fine. Add the terms $n=0,\dots,6$: **0.74684**.
+
+**Check.** Simpson's rule with 10 strips gives 0.746825 ✓. Two independent methods agree.
+
+## 3. Recognizing sums
+
+If you know the table by heart, some infinite sums are just values of functions:
+$$\sum_{n=0}^\infty\frac{(-1)^n}{n!}=e^{-1},\qquad\sum_{n=1}^\infty\frac{(-1)^{n+1}}n=\ln2,\qquad\sum_{n=0}^\infty\frac{2^n}{n!}=e^2 .$$
+Look at the denominator. $n!$ suggests $e^x$; $(2n)!$ or $(2n+1)!$ with alternating signs, cosine or sine; $n$, a logarithm; $2n+1$ without a factorial, the arctangent.
+
+## 4. Small parameters in physics and engineering
+
+This is where series earn their keep. A formula that is too complicated to think about becomes simple when one quantity is **small compared with another**.
+
+**The routine.** (1) Write the formula with a *dimensionless* small number $\varepsilon$ (a ratio like $\frac vc$, $\frac hR$, $\frac dr$). (2) Expand, usually with the binomial series. (3) Keep the first term that doesn't cancel. (4) Use the next term to say how good that is.
+
+## Worked example 3: where does $\frac12mv^2$ come from?
+
+**Problem.** Relativity gives the kinetic energy $K=mc^2\left(\frac1{\sqrt{1-v^2/c^2}}-1\right)$. Show that it becomes $\frac12mv^2$ at low speed, and find the error at 10 % of the speed of light.
+
+**Solve.** The small number is $\varepsilon=\frac{v^2}{c^2}$. Binomial series with $k=-\frac12$: $(1-\varepsilon)^{-1/2}=1+\frac12\varepsilon+\frac38\varepsilon^2+\dots$ So
+$$K=mc^2\left(\frac12\frac{v^2}{c^2}+\frac38\frac{v^4}{c^4}+\dots\right)=\frac12mv^2\left(1+\frac34\frac{v^2}{c^2}+\dots\right).$$
+At $v=0.1c$ the correction is $\frac34(0.01)=0.75\,\%$. For a satellite at 8 km/s it is about $5\times10^{-10}$. The old formula isn't wrong. It is the first term.
+
+## Worked example 4: two charges that almost cancel
+
+**Problem.** Charges $+q$ and $-q$ sit a distance $d$ apart. On the line through them, at distance $r$ from the positive one and $r+d$ from the negative one, the field is $E=kq\left(\frac1{r^2}-\frac1{(r+d)^2}\right)$. How does it behave far away, for $r\gg d$?
+
+**Solve.** $\frac1{(r+d)^2}=\frac1{r^2}\left(1+\frac dr\right)^{-2}=\frac1{r^2}\left(1-\frac{2d}r+\frac{3d^2}{r^2}-\dots\right)$. The 1 cancels:
+$$E\approx\frac{kq}{r^2}\cdot\frac{2d}r=\frac{2kqd}{r^3}.$$
+"The field is zero because the charges cancel" would be the zeroth-order answer. Series tell you what is left: a field that falls off like $\frac1{r^3}$, faster than for one charge.
+
+## Common mistakes
+
+- **Expanding in something that isn't small,** such as $v^2$ instead of $\frac{v^2}{c^2}$. "Small" has no meaning for a quantity with units.
+- **Truncating too early.** If everything cancels, go one order further.
+- **Mixing orders.** If you drop $\varepsilon^2$ in one factor, drop it everywhere.
+- **Integrating beyond the radius of convergence.**
+
+## Recap
+
+- Limits at 0: compare leading terms.
+- $\int$: expand, integrate, use the first omitted term as the error.
+- Sums: read the denominator.
+- Models: dimensionless small number, binomial series, first surviving term, next term as the error.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: psapp-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'Find $\displaystyle\lim_{x\to0}\frac{x-\arctan x}{x^3}$, to 3 decimal places.'
+answer: 0.333
+tolerance: {absolute: 0.001}
+hint: '$\arctan x=x-\frac{x^3}3+\dots$'
+explanation: '$x-\left(x-\frac{x^3}3+\frac{x^5}5-\dots\right)=\frac{x^3}3-\dots$, so the limit is $\frac13$.'
+```
+
+```mcf-question
+id: p2
+type: numeric
+prompt: 'Find $\displaystyle\lim_{x\to0}\frac{\cos x-1+\frac{x^2}2}{x^4}$, to 4 decimal places.'
+answer: 0.0417
+tolerance: {absolute: 0.0002}
+hint: 'You need the cosine series up to $x^4$.'
+explanation: 'The top is $\frac{x^4}{24}-\frac{x^6}{720}+\dots$, so the limit is $\frac1{24}\approx0.0417$. L''Hôpital''s rule would need four rounds.'
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: 'Use a series to find $\displaystyle\int_0^1\sin(x^2)\,dx$ to 4 decimal places.'
+answer: 0.3103
+tolerance: {absolute: 0.0001}
+hint: '$\sin(x^2)=x^2-\frac{x^6}6+\frac{x^{10}}{120}-\dots$'
+explanation: '$\frac13-\frac1{7\cdot6}+\frac1{11\cdot120}-\frac1{15\cdot5040}=0.333333-0.023810+0.000758-0.000013=0.31027\approx0.3103$.'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'Recognize and evaluate $\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{2^{2n+1}(2n+1)!}$, to 4 decimal places.'
+answer: 0.4794
+tolerance: {absolute: 0.0005}
+hint: 'Odd factorials with alternating signs.'
+explanation: 'It is $\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$ with $x=\frac12$, so $\sin0.5\approx0.4794$.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'A wire ring carries charge, and on its axis at distance $z$ the potential is $V=\dfrac{kQ}{\sqrt{z^2+a^2}}$. What is the best two-term approximation for $z\gg a$?'
+options:
+  - {id: a, text: '$\dfrac{kQ}z\left(1-\dfrac{a^2}{2z^2}\right)$', feedback: 'Correct.'}
+  - {id: b, text: '$\dfrac{kQ}z\left(1+\dfrac{a^2}{2z^2}\right)$', feedback: 'The exponent is $-\frac12$. The potential is smaller than that of a point charge at distance $z$.'}
+  - {id: c, text: '$\dfrac{kQ}a\left(1-\dfrac{z^2}{2a^2}\right)$', feedback: 'That is the expansion for $z\ll a$, near the centre.'}
+  - {id: d, text: '$\dfrac{kQ}{z}\left(1-\dfrac{a}{z}\right)$', feedback: '$\sqrt{z^2+a^2}\ne z+a$.'}
+answer: a
+hint: 'Factor $z^2$ out of the root. The small number is $\frac{a^2}{z^2}$.'
+explanation: '$\dfrac{kQ}z\left(1+\dfrac{a^2}{z^2}\right)^{-1/2}\approx\dfrac{kQ}z\left(1-\dfrac{a^2}{2z^2}\right)$. Far away the ring looks like a point charge, as it should.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'At height $h$ the acceleration of gravity is $\dfrac g{(1+h/R)^2}$, with $R=6371$ km. Use the first-order term to estimate by how many percent it is smaller at $h=10$ km than at the ground. Give 2 decimal places.'
+answer: 0.31
+unit: "%"
+tolerance: {absolute: 0.01}
+hint: '$(1+\varepsilon)^{-2}\approx1-2\varepsilon$.'
+explanation: '$\varepsilon=\frac{10}{6371}=0.00157$, so the drop is $2\varepsilon=0.00314=0.31\,\%$. The next term, $3\varepsilon^2=7\times10^{-6}$, doesn''t matter here.'
+```
+
+```mcf-question
+id: p7
+type: numeric
+prompt: 'Use a series to find $\displaystyle\int_0^{0.5}\frac{\ln(1+x^2)}x\,dx$ to 3 decimal places.'
+answer: 0.118
+tolerance: {absolute: 0.0006}
+hint: 'Expand $\ln(1+x^2)$, divide by $x$, integrate.'
+explanation: '$\frac{\ln(1+x^2)}x=x-\frac{x^3}2+\frac{x^5}3-\dots$ Integrated: $\frac{x^2}2-\frac{x^4}8+\frac{x^6}{18}-\frac{x^8}{32}$ at 0.5: $0.125-0.007813+0.000868-0.000122=0.1179$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: psapp-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'Find $\displaystyle\lim_{x\to0}\frac{e^{2x}-1-2x}{x\ln(1+x)}$.'
+answer: 2
+tolerance: {absolute: 0.005}
+explanation: 'Top: $\frac{(2x)^2}2+\dots=2x^2+\dots$ Bottom: $x\left(x-\frac{x^2}2+\dots\right)=x^2-\dots$ The limit is 2.'
+```
+
+```mcf-question
+id: c2
+type: numeric
+prompt: 'Use a series to find $\displaystyle\int_0^1\frac{1-\cos x}{x^2}\,dx$ to 4 decimal places.'
+answer: 0.4864
+tolerance: {absolute: 0.0002}
+explanation: '$\frac{1-\cos x}{x^2}=\frac12-\frac{x^2}{24}+\frac{x^4}{720}-\dots$ Integrated: $\frac12-\frac1{72}+\frac1{3600}-\frac1{282240}=0.48639$.'
+```
+
+```mcf-question
+id: c3
+type: numeric
+prompt: 'A cable of half-length $L=50$ m is pulled sideways by $d=0.5$ m in the middle, so each half becomes $\sqrt{L^2+d^2}$ long. Use the leading term to estimate how much longer each half gets, in millimetres.'
+answer: 2.5
+unit: mm
+tolerance: {absolute: 0.02}
+explanation: '$\sqrt{L^2+d^2}-L=L\left(\sqrt{1+\frac{d^2}{L^2}}-1\right)\approx\frac{d^2}{2L}=\frac{0.25}{100}=0.0025$ m $=2.5$ mm. Your calculator loses digits when it subtracts 50 from 50.0025. The series doesn''t.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'Evaluate $\displaystyle\sum_{n=1}^\infty\frac{3^n}{n!}$, to 2 decimal places.'
+answer: 19.09
+tolerance: {absolute: 0.02}
+explanation: 'The exponential series at $x=3$ without its $n=0$ term: $e^3-1\approx19.09$.'
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: 'For small $x$, which expression is the best approximation of $\sqrt{1+x}-\sqrt{1-x}$?'
+options:
+  - {id: a, text: '$0$', feedback: 'The ones cancel, but go one order further.'}
+  - {id: b, text: '$x$', feedback: 'Correct.'}
+  - {id: c, text: '$\frac x2$', feedback: 'Both roots contribute $\frac x2$.'}
+  - {id: d, text: '$-\frac{x^2}4$', feedback: 'The quadratic terms are equal, so they cancel in the difference.'}
+answer: b
+explanation: '$\left(1+\frac x2-\frac{x^2}8\right)-\left(1-\frac x2-\frac{x^2}8\right)=x$. The next term is $\frac{x^3}8$.'
+```
+
+:::mcf-end

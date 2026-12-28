@@ -1,0 +1,149 @@
+---
+id: bank-proofs
+title: "Mixed bank: short proofs"
+description: "Eight proofs of exam length, with model solutions and what a grader looks for."
+estimated_duration: PT120M
+---
+
+:::mcf-activity
+type: notes
+id: about
+title: "Starting a proof"
+:::
+
+# The first line is usually forced
+
+Most short proofs in this course begin with the definition of what you must show. Learn these openings:
+
+| To prove | First line | Last line |
+|---|---|---|
+| $S$ is a subspace | "$\mathbf0$ is in $S$ because..." then "Let $\mathbf u,\mathbf v$ be in $S$ and $c$ a scalar." | "So $\mathbf u+\mathbf v$ and $c\mathbf u$ are in $S$." |
+| $\mathbf v_1,\dots,\mathbf v_k$ are independent | "Suppose $c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf0$." | "So all $c_i=0$." |
+| $A$ (square) is invertible | "Suppose $A\mathbf x=\mathbf0$." | "So $\mathbf x=\mathbf0$, and by the invertible matrix theorem..." |
+| $B=A^{-1}$ | "Compute $AB$." | "So $AB=I$." |
+| $\lambda$ is an eigenvalue of $M$ | "Let $\mathbf v\neq\mathbf 0$ be..." | "So $M\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf0$." |
+| Two sets are equal | "Let $\mathbf x$ be in the first." | "...so it is in the second", then the same the other way round |
+| A statement about lengths | "Write $\lVert\mathbf x\rVert^2=\mathbf x\cdot\mathbf x$." | |
+
+Write your own proof in full before you open the solution. Then ask of each of your lines: which definition, theorem or hypothesis allows this? A line without an answer is where marks are lost.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bank
+title: "Proofs"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Let $\{\mathbf v_1,\dots,\mathbf v_n\}$ be a basis of $\mathbb R^n$ and $A$ an invertible $n\times n$ matrix. Prove that $\{A\mathbf v_1,\dots,A\mathbf v_n\}$ is a basis of $\mathbb R^n$.'
+hint: 'There are $n$ of them, so independence is enough.'
+explanation: |-
+  Suppose $c_1A\mathbf v_1+\dots+c_nA\mathbf v_n=\mathbf0$. Then $A(c_1\mathbf v_1+\dots+c_n\mathbf v_n)=\mathbf0$. Since $A$ is invertible, $c_1\mathbf v_1+\dots+c_n\mathbf v_n=\mathbf0$. Since the $\mathbf v_i$ are independent, all $c_i=0$. So the $n$ vectors $A\mathbf v_i$ are independent, and $n$ independent vectors in $\mathbb R^n$ form a basis. ∎
+
+  **Shorter:** with $V=[\mathbf v_1\cdots\mathbf v_n]$, the new vectors are the columns of $AV$, a product of invertible matrices.
+
+  **Grader looks for:** where invertibility is used, and the sentence that $n$ independent vectors in $\mathbb R^n$ also span.
+```
+
+```mcf-question
+id: w2
+type: open_response
+prompt: 'A square matrix is **skew-symmetric** if $A^{\mathsf T}=-A$. Prove that a skew-symmetric $n\times n$ matrix with $n$ **odd** is singular. Give a $2\times2$ skew-symmetric matrix that is invertible.'
+hint: 'Take determinants.'
+explanation: |-
+  $\det A=\det A^{\mathsf T}=\det(-A)=(-1)^n\det A=-\det A$, since $n$ is odd. So $2\det A=0$ and $\det A=0$. ∎
+
+  For $n=2$: $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has determinant 1.
+
+  **Grader looks for:** $\det(-A)=(-1)^n\det A$, not $-\det A$. That is the only place where "odd" matters.
+```
+
+```mcf-question
+id: w3
+type: open_response
+prompt: 'Let $A$ be $n\times n$ with $A^2=O$. Prove that $\operatorname{rank}A\le\frac n2$.'
+hint: 'First show that the column space lies inside the null space.'
+explanation: |-
+  Let $\mathbf y$ be in $\operatorname{Col}A$, so $\mathbf y=A\mathbf x$ for some $\mathbf x$. Then $A\mathbf y=A^2\mathbf x=\mathbf0$, so $\mathbf y$ is in $\operatorname{Nul}A$. So $\operatorname{Col}A$ is contained in $\operatorname{Nul}A$, and $\operatorname{rank}A\le\dim\operatorname{Nul}A$.
+
+  By the rank theorem $\dim\operatorname{Nul}A=n-\operatorname{rank}A$. So $\operatorname{rank}A\le n-\operatorname{rank}A$, which gives $2\operatorname{rank}A\le n$. ∎
+
+  Equality is possible: $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ has $n=2$ and rank 1.
+```
+
+```mcf-question
+id: w4
+type: open_response
+prompt: 'Prove for all $\mathbf u,\mathbf v$ in $\mathbb R^n$ that $\lVert\mathbf u+\mathbf v\rVert^2+\lVert\mathbf u-\mathbf v\rVert^2=2\lVert\mathbf u\rVert^2+2\lVert\mathbf v\rVert^2$. What does it say about a parallelogram? Then prove: the diagonals of a parallelogram have equal length exactly when it is a rectangle.'
+hint: 'Expand with $\lVert\mathbf x\rVert^2=\mathbf x\cdot\mathbf x$.'
+explanation: |-
+  $\lVert\mathbf u\pm\mathbf v\rVert^2=\lVert\mathbf u\rVert^2\pm2\,\mathbf u\cdot\mathbf v+\lVert\mathbf v\rVert^2$. Adding the two versions cancels the middle terms and gives the formula. ∎
+
+  The vectors $\mathbf u+\mathbf v$ and $\mathbf u-\mathbf v$ are the diagonals of the parallelogram with sides $\mathbf u$ and $\mathbf v$. So the squares of the diagonals add to the squares of the four sides.
+
+  **Subtracting** instead gives $\lVert\mathbf u+\mathbf v\rVert^2-\lVert\mathbf u-\mathbf v\rVert^2=4\,\mathbf u\cdot\mathbf v$. So the diagonals are equally long exactly when $\mathbf u\cdot\mathbf v=0$, that is, when the sides are perpendicular. ∎
+```
+
+```mcf-question
+id: w5
+type: open_response
+prompt: 'Let $A$ be a positive definite $m\times m$ matrix and $B$ an $m\times n$ matrix with independent columns. Prove that $B^{\mathsf T}AB$ is positive definite. Where do you use the independence?'
+hint: 'Put $\mathbf y=B\mathbf x$ in $\mathbf x^{\mathsf T}B^{\mathsf T}AB\mathbf x$.'
+explanation: |-
+  **Symmetric:** $(B^{\mathsf T}AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}B=B^{\mathsf T}AB$.
+
+  **Positive:** let $\mathbf x\neq\mathbf0$ in $\mathbb R^n$ and $\mathbf y=B\mathbf x$. Since the columns of $B$ are independent, $\mathbf y\neq\mathbf0$. Then $\mathbf x^{\mathsf T}(B^{\mathsf T}AB)\mathbf x=\mathbf y^{\mathsf T}A\mathbf y>0$, because $A$ is positive definite. ∎
+
+  Without independence some $\mathbf x\neq\mathbf0$ has $B\mathbf x=\mathbf0$, and the form is 0 there: only semidefinite. With $A=I$ this shows that $B^{\mathsf T}B$ is positive definite, so the normal equations have a unique solution when the columns are independent.
+```
+
+```mcf-question
+id: w6
+type: open_response
+prompt: 'Let $U$ and $W$ be subspaces of $\mathbb R^n$ with $U\cap W=\{\mathbf0\}$. Prove that $\dim U+\dim W\le n$.'
+hint: 'Show that a basis of $U$ and a basis of $W$ together are independent.'
+explanation: |-
+  Let $\{\mathbf u_1,\dots,\mathbf u_p\}$ and $\{\mathbf w_1,\dots,\mathbf w_q\}$ be bases of $U$ and $W$. Suppose
+  $$a_1\mathbf u_1+\dots+a_p\mathbf u_p+b_1\mathbf w_1+\dots+b_q\mathbf w_q=\mathbf0.$$
+  Put $\mathbf x=a_1\mathbf u_1+\dots+a_p\mathbf u_p$. This is in $U$. It also equals $-(b_1\mathbf w_1+\dots+b_q\mathbf w_q)$, so it is in $W$. By hypothesis $\mathbf x=\mathbf0$. Since the $\mathbf u_i$ are independent, all $a_i=0$. Since the $\mathbf w_j$ are independent, all $b_j=0$.
+
+  So these $p+q$ vectors in $\mathbb R^n$ are independent, and therefore $p+q\le n$. ∎
+
+  (If one of the subspaces is $\{\mathbf0\}$, its basis is empty and the claim is clear.)
+```
+
+```mcf-question
+id: w7
+type: open_response
+prompt: 'Suppose **every** nonzero vector in $\mathbb R^n$ is an eigenvector of $A$. Prove that $A=cI$ for some number $c$.'
+hint: 'First $A\mathbf e_i=\lambda_i\mathbf e_i$. Then use $\mathbf e_1+\mathbf e_2$.'
+explanation: |-
+  Each $\mathbf e_i$ is an eigenvector, so $A\mathbf e_i=\lambda_i\mathbf e_i$. This says that $A$ is diagonal with entries $\lambda_1,\dots,\lambda_n$.
+
+  For $i\neq j$ the vector $\mathbf e_i+\mathbf e_j$ is an eigenvector too, with some eigenvalue $\mu$:
+  $$\lambda_i\mathbf e_i+\lambda_j\mathbf e_j=A(\mathbf e_i+\mathbf e_j)=\mu\mathbf e_i+\mu\mathbf e_j.$$
+  Compare the entries $i$ and $j$: $\lambda_i=\mu=\lambda_j$. So all diagonal entries are equal, and $A=cI$. ∎
+
+  **Grader looks for:** the possibility, stated openly, that the eigenvalues could be different at first. Writing "$A\mathbf x=c\mathbf x$ for all $\mathbf x$" in line one assumes the result.
+```
+
+```mcf-question
+id: w8
+type: open_response
+prompt: 'Let $A$ and $B$ be $n\times n$ with $AB=BA$, and suppose $A$ has $n$ different real eigenvalues. Prove that every eigenvector of $A$ is also an eigenvector of $B$. What follows about diagonalizing $A$ and $B$?'
+hint: 'Compute $A(B\mathbf v)$.'
+explanation: |-
+  Let $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf0$. Then $A(B\mathbf v)=BA\mathbf v=\lambda(B\mathbf v)$. So $B\mathbf v$ is in the eigenspace of $A$ for $\lambda$.
+
+  Since $A$ has $n$ different eigenvalues, each eigenspace is one-dimensional. So $B\mathbf v$ is a multiple of $\mathbf v$: $B\mathbf v=\mu\mathbf v$ for some $\mu$, possibly 0. That says $\mathbf v$ is an eigenvector of $B$. ∎
+
+  Take $n$ independent eigenvectors of $A$ as the columns of $P$. The same $P$ diagonalizes both: $P^{-1}AP$ and $P^{-1}BP$ are diagonal.
+
+  **Grader looks for:** the reason why the eigenspace is a line. Without "$n$ different eigenvalues" the claim fails: take $A=I$ and any $B$.
+```
+
+:::mcf-end

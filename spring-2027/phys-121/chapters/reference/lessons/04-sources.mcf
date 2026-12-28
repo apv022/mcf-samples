@@ -1,0 +1,58 @@
+---
+id: sources-and-further-reading
+title: 'Sources and further reading'
+description: 'What was checked against which source, open textbooks by chapter, and the data behind the examples.'
+estimated_duration: PT15M
+---
+
+:::mcf-activity
+type: notes
+id: sources-and-further-reading-notes
+title: 'Sources'
+:::
+
+# Sources and further reading
+
+The explanations, examples, problems and figures in this package are original. The sources below were used to settle the scope and check facts, and they're good places for a second explanation.
+
+## The course itself
+
+- [SFU calendar, Spring 2027, PHYS 121](https://www.sfu.ca/students/calendar/2027/spring/courses/phys/121.html): title, units, description, prerequisites, corequisites. Read on December 27, 2026.
+- [SFU Physics, 100-level courses in Spring 2027](https://www.sfu.ca/physics/undergraduate/courses/1271/100-level.html): list of the sections offered. It links to the section outlines.
+- [Lecture index of an older SFU offering of PHYS 141](https://www.sfu.ca/phys/141/1111/Lectures) (Spring 2011), the combined lecture and lab version with the same subject. Its units are charge, Gauss's law, potential, DC circuits, RC circuits, magnetic fields, error propagation, Faraday's law, AC circuits, electromagnetic waves, mirrors, refraction and lenses, and interference and diffraction. That list supports the choice of topics here. It doesn't prove what your section covers.
+- [Alexander College, PHYS 142 curriculum guide](https://alexandercollege.ca/files/course-outlines/ALEX%20PHYS%20142%20-%20Curriculum%20Guide.pdf): a BC college course aimed at transfer to PHYS 141, with a similar list (electrostatics, magnetism, induction, circuits with resistors, capacitors and inductors, electromagnetic radiation, ray optics).
+
+**We did not see the outline of your section.** SFU's detailed course outline pages couldn't be read for this package. Get yours from SFU's outline site or from Canvas, and let it overrule us on topics, weights and dates.
+
+## Open textbooks
+
+| Topic | OpenStax *University Physics* (Ling, Moebs and Sanny) |
+|---|---|
+| Charge and field; Gauss's law | Volume 2, chapters 5 and 6 |
+| Potential; capacitance | Volume 2, chapters 7 and 8 |
+| Current; DC circuits | Volume 2, chapters 9 and 10 |
+| Magnetic forces; sources of field | Volume 2, chapters 11 and 12 |
+| Induction; inductance; AC circuits | Volume 2, chapters 13 to 15 |
+| Electromagnetic waves | Volume 2, chapter 16 |
+| Light, images, interference, diffraction | Volume 3, chapters 1 to 4 |
+
+- [Volume 2](https://openstax.org/books/university-physics-volume-2/pages/preface) and [Volume 3](https://openstax.org/books/university-physics-volume-3/pages/preface), free online. Volume 2 states the licence CC BY-NC-SA 4.0. No text, problem or figure from either book was copied into this package.
+- [MIT OpenCourseWare 8.02, Electricity and Magnetism](https://www.ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/pages/class-slides): slides of a full course, somewhat harder than ours in places.
+
+## Simulations
+
+[PhET, University of Colorado Boulder](https://phet.colorado.edu/en/search?q=Circuits): free simulations. The circuit kit and the Faraday's law one fit this course well.
+
+## Constants and data
+
+- [NIST, CODATA constants, 2022 values (PDF)](https://www.physics.nist.gov/cuu/pdf/wallet_2022.pdf). We round them to three digits. Since the 2019 revision of the SI, $e$ is exact and $\mu_0$ is measured, but $4\pi\times10^{-7}$ is still right to more digits than you'll ever need here.
+- [IKAROS, Wikipedia](https://en.wikipedia.org/wiki/IKAROS): sail size (14 m by 14 m), launch mass (310 kg) and the thrust of 1.12 mN reported by the Japanese space agency, used in the sail memo.
+- [NASA's Advanced Composite Solar Sail System, technical overview (PDF)](https://ntrs.nasa.gov/api/citations/20205011395/downloads/Wilkie_SciTech_2021_ACS3_overview_20201209_rev_0_for_review.pdf): further reading on how a real sail's booms and film are designed.
+
+The data sets of both labs and the design values of the sail films are synthetic and say so where they're used.
+
+## If something here is wrong
+
+Check the units, then a limiting case, then a second source from this page. If a formula here disagrees with your lecture, look at the sign convention or the definition of the angle first: these account for most apparent contradictions.
+
+:::mcf-end

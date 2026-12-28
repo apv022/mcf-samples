@@ -196,7 +196,7 @@ type: multiple_choice
 prompt: 'A theory predicts that a comet will return in 2031. It does. A rival theory predicted the same. What has been gained?'
 options:
   - id: a
-    text: 'Refutation of the rival'
+    text: 'Refutation of the rival, since a prediction that comes true for one theory can''t at the same time come true for another'
     feedback: 'It was right as well.'
   - id: b
     text: 'Proof of the first theory'
@@ -235,7 +235,7 @@ options:
     text: 'As evidence from absence: a stranger would very probably have made it bark.'
     feedback: 'Right.'
   - id: c
-    text: 'As an appeal to ignorance'
+    text: 'As an appeal to ignorance: that nobody heard a bark proves nothing'
     feedback: 'Silence *is* informative here, as barking was to be expected.'
   - id: d
     text: 'As a valid argument'

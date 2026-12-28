@@ -1,0 +1,39 @@
+samples:
+- []
+questions:
+  cx-swap: prompt
+  cx-nested-idx: prompt
+  cx-break: prompt
+  cx-cumsum: prompt
+  cx-mod-count: prompt
+  cx-purpose: 'm=@(x)(x(floor((numel(x)+1)/2))+x(ceil((numel(x)+1)/2)))/2;assert(m(sort([9 1 5 3]))==median([9 1 5 3])&&m(sort([9 1 5]))==5)'
+  cx-while-int: prompt
+  cx-struct-loop: prompt
+  cx-shape: prompt
+  cx-off-by-one: 'assert(max(abs(diff([1 4 2 9])))==7)'
+  cx-silent: 'v=[36 72 900]/3.6;w=v;w(w>=50)=0;assert(abs(mean(w)-10)<1e-12);v(v>=50)=[];assert(abs(mean(v)-15)<1e-12)'
+  cx-euler-read: prompt
+  cx-recursion: prompt
+  cx-string-build: prompt
+  pz-newton: |-
+    assemble
+    assert(abs(newton(@(x)x^2-2,@(x)2*x,1,1e-12)-sqrt(2))<1e-10)
+  pz-movavg: |-
+    assemble-with t=0:.01:10;x=5+sin(2*pi*5*t);
+    assert(max(abs(y(100:900)))<1.2)
+  pz-trapz: |-
+    assemble
+    assert(abs(trap_table([0 1 3],[2 4 0])-trapz([0 1 3],[2 4 0]))<1e-12)
+  pz-read: |-
+    assemble
+    assert(sum(ok)==9)
+  pz-hist: |-
+    assemble
+    assert(abs(p-0.1138)<0.006)
+  pz-ode: assemble
+  pz-mask: |-
+    assemble-with I=uint8(zeros(5));I(2,3)=200;I(2,5)=200;
+    assert(cx==4&&cy==2)
+  pz-odometry: |-
+    assemble-with dL=0.1;dR=0.3;b=0.2;k=1;p=[0 0 0];
+    assert(norm(p-[0.2*cos(.5) 0.2*sin(.5) 1])<1e-12)

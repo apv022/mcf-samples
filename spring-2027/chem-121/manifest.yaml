@@ -12,7 +12,7 @@ keywords: [general chemistry, stoichiometry, gases, thermochemistry, electronic 
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT110H
+estimated_duration: PT70H
 prerequisites:
   - statement: "Chemistry 12 with a grade of B or better, or SFU CHEM 111, or CHEM 110 and 115 (SFU calendar). In practice: naming, the mole, balancing equations and basic algebra."
   - statement: "Logarithms, exponentials, rearranging formulas and reading straight-line graphs."
@@ -270,6 +270,18 @@ assets:
     title: "A solute lowers the vapour pressure and widens the liquid range"
     creator: "Theoria course team"
     license: CC-BY-4.0
+  - id: periodic-main
+    source: assets/images/periodic-main.svg
+    media_type: image/svg+xml
+    title: "Main-group elements, periods 1 to 6"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
+  - id: periodic-d
+    source: assets/images/periodic-d.svg
+    media_type: image/svg+xml
+    title: "Transition metals, periods 4 to 6"
+    creator: "Theoria course team"
+    license: CC-BY-4.0
 chapters:
   - source: chapters/start
   - source: chapters/lab-foundations
@@ -282,3 +294,5 @@ chapters:
   - source: chapters/bonding-theories
   - source: chapters/condensed
   - source: chapters/lab-investigations
+  - source: chapters/tests
+  - source: chapters/reference

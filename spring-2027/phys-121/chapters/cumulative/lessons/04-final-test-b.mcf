@@ -1,0 +1,268 @@
+---
+id: final-test-b
+title: 'Final-style test B'
+description: 'Twenty new questions on the whole course in mixed order, at final-exam level.'
+estimated_duration: PT150M
+---
+
+:::mcf-activity
+type: notes
+id: final-test-b-notes
+title: 'How to use this test'
+:::
+
+# Final-style test B
+
+Two and a half hours, whole course, in mixed order. It is our own test, not a copy or a prediction of any SFU exam. The mixing is on purpose: half the difficulty of a real exam is deciding which chapter a question belongs to.
+
+Leave at least a day between test A and this one. Your score on A tells you what you know right after studying, and this one tells you what stayed.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: final-test-b-test
+title: 'Final test B'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'A flat coil has 50 turns of area $4.00\ \mathrm{cm^2}$ and a total circuit resistance of $10.0\ \Omega$. It lies perpendicular to a field of 0.500 T and is quickly turned over by $180^\circ$. How much charge flows in total, in C?'
+answer: 2.00e-3
+unit: 'C'
+tolerance:
+  relative: 0.02
+hint: '$q=\int I\,dt=N\,\lvert\Delta\Phi\rvert/R$. How much does the flux change when the coil is turned over?'
+explanation: '$\Delta\Phi=2BA$, since it goes from $+BA$ to $-BA$. $q=\dfrac{50(2)(0.500)(4.00\times10^{-4})}{10.0}=2.00\times10^{-3}$ C, whatever the speed of the turn.'
+```
+```mcf-question
+id: q2
+type: numeric
+prompt: 'A concave mirror has a radius of curvature of 60.0 cm. Your face is 20.0 cm in front of it. What is the magnification (with sign)?'
+answer: 3.00
+tolerance:
+  relative: 0.02
+hint: '$f=R/2$.'
+explanation: '$f=30.0$ cm. $\dfrac1{d_i}=\dfrac1{30.0}-\dfrac1{20.0}=-\dfrac1{60.0}$, so $d_i=-60.0$ cm and $m=+3.00$: upright and enlarged.'
+```
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Along the $x$ axis the potential is $V=A/x^2$ with $A=50.0\ \mathrm{V\,m^2}$. What is $E_x$ at $x=2.00$ m, in V/m?'
+answer: 12.5
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$E_x=-dV/dx$.'
+explanation: '$-\dfrac{d}{dx}\left(Ax^{-2}\right)=\dfrac{2A}{x^3}=\dfrac{100}{8.00}=12.5$ V/m, toward $+x$ (downhill).'
+```
+```mcf-question
+id: q4
+type: numeric
+prompt: 'A hollow metal sphere with inner radius 8.00 cm and outer radius 10.0 cm has a net charge of $-3.00$ nC. A point charge of $+5.00$ nC sits at its centre. What is the size of the field 20.0 cm from the centre, in N/C?'
+answer: 450
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'What is the total charge inside a sphere of radius 20 cm?'
+explanation: '$+5.00-3.00=+2.00$ nC, so $E=k(2.00\times10^{-9})/(0.200)^2=450$ N/C, outward.'
+```
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Unpolarized light of $1000\ \mathrm{W/m^2}$ passes one ideal polarizer and hits a second whose axis is at $50.0^\circ$ to the first. How much intensity does the **second** polarizer absorb, in W/m²?'
+answer: 293
+unit: 'W/m²'
+tolerance:
+  relative: 0.02
+hint: 'What arrives at the second minus what leaves it.'
+explanation: '$500\ \mathrm{W/m^2}$ arrives and $500\cos^2 50.0^\circ=207\ \mathrm{W/m^2}$ leaves. The difference, $500\sin^2 50.0^\circ=293\ \mathrm{W/m^2}$, heats the filter.'
+```
+```mcf-question
+id: q6
+type: numeric
+prompt: 'Singly ionized magnesium atoms of masses 24.0 u and 26.0 u, all moving at $3.00\times10^{5}$ m/s, enter a field of 0.500 T at right angles. After half a circle they hit a detector. How far apart do the two isotopes land, in cm? ($1\ \mathrm u=1.66\times10^{-27}$ kg)'
+answer: 2.49
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'The distance from the entry point is the *diameter*.'
+explanation: '$2\Delta r=\dfrac{2\,\Delta m\,v}{qB}=\dfrac{2(2.00)(1.66\times10^{-27})(3.00\times10^{5})}{(1.60\times10^{-19})(0.500)}=0.0249$ m $=2.49$ cm.'
+```
+```mcf-question
+id: q7
+type: numeric
+prompt: 'A glass block with $n=1.66$ lies under water ($n=1.33$). What is the critical angle for light trying to leave the glass, in degrees?'
+answer: 53.2
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$\sin\theta_c=n_2/n_1$. The outside isn''t air.'
+explanation: '$\sin\theta_c=1.33/1.66=0.801$, so $\theta_c=53.2^\circ$.'
+```
+```mcf-question
+id: q8
+type: numeric
+prompt: 'An electric kettle boils a litre of water in 5.00 minutes at 120 V. How long does it take at 110 V, in minutes? (Constant resistance, no heat losses.)'
+answer: 5.95
+unit: 'min'
+tolerance:
+  relative: 0.01
+hint: 'The energy needed is the same.'
+explanation: '$P=V^2/R$, so $t\propto1/V^2$: $t=5.00(120/110)^2=5.95$ min.'
+```
+```mcf-question
+id: q9
+type: numeric
+prompt: 'A closed loop consists of a semicircle of radius 10.0 cm and a semicircle of radius 5.00 cm with the same centre, on opposite sides of it, joined by two straight pieces that point at the centre. The current is 6.00 A. What is the field at the centre, in T?'
+answer: 5.65e-5
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: 'Straight pieces that point at the centre give nothing. Do the two arcs help or oppose each other?'
+explanation: 'The current goes around the centre in the same sense in both arcs, so the fields add. $B=\dfrac{\mu_0I}{4}\left(\dfrac1a+\dfrac1b\right)=\dfrac{(4\pi\times10^{-7})(6.00)}{4}(10.0+20.0)=5.65\times10^{-5}$ T.'
+```
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A thin rod is bent into a semicircle of radius 5.00 cm. One half of it (a quarter circle) has $+10.0$ nC/m, and the other half $-10.0$ nC/m. What is the size of the field at the centre, in N/C?'
+answer: 3600
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'A quarter circle gives components $k\lambda/R$ along each of its two bounding radii. Which ones cancel here?'
+explanation: 'The components along the axis of symmetry cancel, because the signs are opposite. The components from the positive to the negative side add: $E=2\dfrac{k\lambda}{R}=\dfrac{2(8.99\times10^9)(1.00\times10^{-8})}{0.0500}=3.60\times10^{3}$ N/C.'
+```
+```mcf-question
+id: q11
+type: numeric
+prompt: 'The spectrum of a grating shows the third-order maximum of 450 nm light. Which **other** wavelength between 400 and 700 nm has a maximum in the same direction? Answer in nm.'
+answer: 675
+unit: 'nm'
+tolerance:
+  relative: 0.02
+hint: '$d\sin\theta$ is the same for both.'
+explanation: '$m\lambda=3(450)=1350$ nm. $1350/2=675$ nm (second order). $1350/1$ and $1350/4=338$ nm aren''t visible.'
+```
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'A strong magnet falls through a long vertical copper pipe that it doesn''t touch. Copper isn''t magnetic. The magnet'
+options:
+  - id: a
+    text: 'falls freely, because copper isn''t magnetic.'
+    feedback: 'Copper conducts, and a moving magnet drives currents in it.'
+  - id: b
+    text: 'stops and hangs in the pipe.'
+    feedback: 'At rest there would be no change of flux, no current and no force.'
+  - id: c
+    text: 'soon falls at a constant, low speed.'
+    feedback: 'Correct: the currents it induces in the pipe oppose the motion, and the push grows with speed.'
+  - id: d
+    text: 'falls faster than freely.'
+    feedback: 'That would create energy, against Lenz''s law.'
+answer: c
+hint: 'What happens in a ring of the pipe that the magnet approaches? And in one that it leaves?'
+explanation: 'Rings ahead repel the magnet, and rings behind attract it. Both forces point up and grow with the speed until they balance the weight.'
+```
+```mcf-question
+id: q13
+type: numeric
+prompt: 'An air capacitor of 20.0 pF has half of its plate **area** filled with a slab with $\kappa=4.00$ that reaches from plate to plate. What is the capacitance now, in pF?'
+answer: 50.0
+unit: 'pF'
+tolerance:
+  relative: 0.02
+hint: 'Treat it as two capacitors side by side.'
+explanation: 'In parallel: $\frac12(20.0)+4.00\cdot\frac12(20.0)=10.0+40.0=50.0$ pF.'
+```
+```mcf-question
+id: q14
+type: numeric
+prompt: 'What voltage is needed to stop electrons that move at $2.00\times10^{6}$ m/s, in V?'
+answer: 11.4
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$eV=\frac12mv^2$.'
+explanation: '$V=\dfrac{(9.11\times10^{-31})(2.00\times10^{6})^2}{2(1.60\times10^{-19})}=11.4$ V.'
+```
+```mcf-question
+id: q15
+type: numeric
+prompt: 'A rectangular coil of 100 turns, 4.00 cm by 5.00 cm, carries 0.500 A in a field of 0.300 T. The **normal** of the coil makes $30.0^\circ$ with the field. What is the torque, in N·m?'
+answer: 0.0150
+unit: 'N·m'
+tolerance:
+  relative: 0.02
+hint: '$\tau=NIAB\sin\theta$.'
+explanation: '$\tau=(100)(0.500)(2.00\times10^{-3})(0.300)(0.500)=0.0150$ N·m.'
+```
+```mcf-question
+id: q16
+type: numeric
+prompt: 'In an ideal LC circuit, $C=5.00\ \mathrm{\mu F}$, $L=20.0$ mH and the largest charge on the capacitor is $1.00\times10^{-4}$ C. What is the current at a moment when the energy is shared **equally** between capacitor and coil, in A?'
+answer: 0.224
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: '$\frac12LI^2$ is half of the total, so $I=I_{\max}/\sqrt2$.'
+explanation: '$\omega_0=1/\sqrt{(0.0200)(5.00\times10^{-6})}=3162$ rad/s, $I_{\max}=\omega_0Q_0=0.316$ A, and $I=0.316/\sqrt2=0.224$ A.'
+```
+```mcf-question
+id: q17
+type: numeric
+prompt: 'A circuit has an ideal battery and a total resistance of $3.50\ \Omega$. You insert an ammeter with a resistance of $0.500\ \Omega$. By what percentage is the reading lower than the original current?'
+answer: 12.5
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: 'Compare $V/3.50$ with $V/4.00$.'
+explanation: 'The ratio is $3.50/4.00=0.875$, so the reading is $12.5\%$ low. The meter reads correctly the current that flows *now*. It has changed the circuit.'
+```
+```mcf-question
+id: q18
+type: numeric
+prompt: 'A telescope has an objective with a focal length of 1.20 m and an eyepiece with one of 25.0 mm. What is the size of its angular magnification for a relaxed eye?'
+answer: 48.0
+tolerance:
+  relative: 0.02
+hint: '$\lvert M\rvert=f_o/f_e$.'
+explanation: '$1200/25.0=48.0$. The tube is $f_o+f_e=1.225$ m long.'
+```
+```mcf-question
+id: q19
+type: numeric
+prompt: 'Light passes through a slit exactly four wavelengths wide. At what angle from the centre is the first dark direction, in degrees?'
+answer: 14.5
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$a\sin\theta=\lambda$. The angle isn''t small enough for a shortcut in radians.'
+explanation: '$\sin\theta=1/4$, so $\theta=14.5^\circ$.'
+```
+```mcf-question
+id: q20
+type: multiple_choice
+prompt: 'Two long parallel wires carry equal currents in **opposite** directions. At a point exactly midway between them, the magnetic field is'
+options:
+  - id: a
+    text: 'perpendicular to the plane of the wires and twice as large as one wire''s.'
+    feedback: 'Correct: between opposite currents the two fields point the same way.'
+  - id: b
+    text: 'in the plane of the wires, pointing toward one of them.'
+    feedback: 'A wire''s field circles it, so in their plane it is perpendicular to that plane.'
+  - id: c
+    text: 'parallel to the wires.'
+    feedback: 'A wire''s field has no component along the wire.'
+  - id: d
+    text: 'zero.'
+    feedback: 'That''s for currents in the *same* direction.'
+answer: a
+hint: 'Use the right-hand rule on each wire at the midpoint.'
+explanation: 'One wire has its current up and the point on its right: into the page. The other has it down and the point on its left: also into the page. They add.'
+```
+
+:::mcf-end

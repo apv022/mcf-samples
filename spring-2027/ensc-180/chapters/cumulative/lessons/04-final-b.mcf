@@ -1,0 +1,325 @@
+---
+id: final-b
+title: Final-style test B
+description: 'Eighteen questions over the whole course, with longer chains of steps and more questions about choosing and judging methods.'
+estimated_duration: PT130M
+learning_outcomes:
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+completion:
+  all:
+  - activity: final-b-notes
+    requirement: viewed
+  - activity: final-b-test
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: final-b-notes
+title: How to use this test
+:::
+
+# Final-style test B
+
+**Range:** the whole course. This test has more questions in which two ideas meet: a filter *and* its delay, an estimate *and* its error. Allow two hours.
+
+Before you compute, note for each question which chapter it comes from and which method you will use. If you can do that for all eighteen in five minutes, you know the course well; the rest is care.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: final-b-test
+title: Final-style test B
+passing_score: 0.7
+:::
+
+````mcf-question
+id: fb-trace-2d
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  M = zeros(2,3);
+  for k = 1:6
+      M(k) = k^2;
+  end
+  disp(M(2,2) - M(1,3))
+  ```
+answer: -9
+tolerance:
+  absolute: 0
+hint: 'With one index, `M` is filled down the columns.'
+explanation: '`M = [1 9 25; 4 16 36]`. $M_{22}-M_{13}=16-25=-9$.'
+````
+
+````mcf-question
+id: fb-text
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  w = 'engine';
+  u = unique(w);
+  fprintf('%s-%d\n', u, sum(w == 'n'))
+  ```
+answer: egin-2
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`unique` sorts and removes repeats.'
+explanation: 'The letters are e, g, i, n in alphabetical order; `n` occurs twice.'
+````
+
+```mcf-question
+id: fb-parsons-count
+type: ordering
+prompt: Order the lines of a function that returns how often a signal crosses zero from below.
+items:
+- id: a
+  text: '`for k = 2:numel(x)`'
+- id: b
+  text: '`        n = n + 1;`'
+- id: c
+  text: '`end % for`'
+- id: d
+  text: '`    end % if`'
+- id: e
+  text: '`function n = up_crossings(x)`'
+- id: f
+  text: '`n = 0;`'
+- id: g
+  text: '`    if x(k-1) < 0 && x(k) >= 0`'
+- id: h
+  text: '`end % function`'
+answer: [e, f, a, g, b, d, c, h]
+scoring: partial
+hint: Each pass compares a sample with the one before it.
+explanation: 'Start at 2, since `x(0)` doesn''t exist. Without a loop: `n = sum(x(1:end-1) < 0 & x(2:end) >= 0)`. Divided by the duration it estimates the frequency.'
+```
+
+```mcf-question
+id: fb-choose
+type: multiple_choice
+prompt: You have 200 noisy readings of a cooling curve and want the time constant. Which plan is best?
+options:
+- id: a
+  text: 'Interpolate with a cubic spline and read off where it reaches 37%'
+  feedback: 'The spline follows the noise, and one reading decides the result.'
+- id: b
+  text: Use only the first and the last reading
+  feedback: 'This throws away 198 readings, and the last one is mostly noise.'
+- id: c
+  text: 'Subtract the ambient temperature, drop points near the noise level, fit a line to the logarithm, and look at the residuals'
+  feedback: Correct.
+- id: d
+  text: Fit a polynomial of degree 8 and differentiate it
+  feedback: 'It has no parameter that means "time constant".'
+answer: c
+hint: 'Model known, parameters unknown, noise present.'
+explanation: 'A known model with noisy data calls for a fit. The logarithm turns the exponential into a line, but only after the ambient temperature has been subtracted, and it magnifies the noise of small values.'
+```
+
+```mcf-question
+id: fb-system
+type: numeric
+prompt: 'Three pipes supply a tank. Alone, A+B deliver 14 L/s, B+C deliver 17 L/s and A+C deliver 11 L/s. What does pipe B deliver, in L/s?'
+answer: 10
+unit: L/s
+tolerance:
+  absolute: 0.001
+hint: Add all three equations first.
+explanation: '$2(A+B+C)=42$, so $A+B+C=21$ and $B=21-11=10$ L/s. ($A=4$, $C=7$.) In MATLAB: `[1 1 0; 0 1 1; 1 0 1]\[14; 17; 11]`.'
+```
+
+```mcf-question
+id: fb-cond-meaning
+type: multiple_choice
+prompt: 'Two test rigs measure the same unknowns. Rig 1 has `cond(A) = 40`, rig 2 has `cond(A) = 90000`. Both have readings good to 0.1%. Which statement is right?'
+options:
+- id: a
+  text: 'Rig 2 is better, because a high number means more information'
+  feedback: A high condition number means nearly equal equations.
+- id: b
+  text: The condition number matters only for large matrices
+  feedback: 'It describes the geometry of the equations, also for 2×2.'
+- id: c
+  text: 'Both give 0.1%'
+  feedback: Only for a condition number of 1.
+- id: d
+  text: 'Rig 1 gives the unknowns within about 4%; for rig 2 nothing useful is guaranteed'
+  feedback: Correct.
+answer: d
+hint: Multiply.
+explanation: '$40\cdot0.1\%=4\%$; $90\,000\cdot0.1\%=9000\%$. These are upper bounds, but a design shouldn''t rely on luck.'
+```
+
+```mcf-question
+id: fb-lsq
+type: numeric
+prompt: 'Fit $y=cx^2$ (one coefficient) to the points $(1, 2.2)$, $(2, 7.8)$, $(3, 18.3)$ by least squares. What is $c$? Give 4 significant figures.'
+answer: 2.021
+tolerance:
+  absolute: 0.0015
+hint: 'With one column $a_i=x_i^2$: $c=\frac{\sum a_iy_i}{\sum a_i^2}$.'
+explanation: '$\frac{1\cdot2.2+4\cdot7.8+9\cdot18.3}{1+16+81}=\frac{198.1}{98}=2.021$.'
+```
+
+```mcf-question
+id: fb-trap-error
+type: numeric
+prompt: '$T(h)=4.7360$ and $T(h/2)=4.7280$ are trapezoidal estimates of an integral. Use Richardson''s idea to give an improved value. Give 5 significant figures.'
+answer: 4.7253
+tolerance:
+  absolute: 0.0001
+hint: '$\frac{4T(h/2)-T(h)}3$.'
+explanation: '$\frac{4\cdot4.7280-4.7360}{3}=\frac{14.1760}3=4.7253$. The estimated error of $T(h/2)$ is 0.0027.'
+```
+
+```mcf-question
+id: fb-bisect
+type: numeric
+prompt: A root lies between 2 and 3. How many bisection steps are needed until the bracket is at most 0.001 wide?
+answer: 10
+tolerance:
+  absolute: 0
+hint: '$2^{-n}\le10^{-3}$.'
+explanation: '$2^{10}=1024\ge1000$ and $2^9=512$ is not enough: 10 steps.'
+```
+
+```mcf-question
+id: fb-stability
+type: numeric
+prompt: 'A heater obeys $\dot T=-\frac1\tau(T-T_a)$ with $\tau=0.08$ s. What is the largest Euler step in **milliseconds** for which the numerical solution approaches $T_a$ without changing sides?'
+answer: 80
+unit: ms
+tolerance:
+  absolute: 0.01
+hint: 'The factor per step is $1-\frac h\tau$ and must not become negative.'
+explanation: '$1-\frac h\tau\ge0$ gives $h\le\tau=80$ ms. Between 80 and 160 ms it oscillates but decays; above 160 ms it grows.'
+```
+
+```mcf-question
+id: fb-order
+type: multiple_choice
+prompt: 'The error of a solver is $1.6\times10^{-3}$ for $h=0.1$ and $1.0\times10^{-4}$ for $h=0.05$. Which order does it have, and which method of the course fits?'
+options:
+- id: a
+  text: 'Order 1: Euler'
+  feedback: Then the ratio would be 2.
+- id: b
+  text: Order 16
+  feedback: 'The ratio is $2^p=16$, so $p=4$.'
+- id: c
+  text: 'Order 4: Simpson''s rule or classical Runge-Kutta'
+  feedback: 'Correct: the ratio is 16.'
+- id: d
+  text: 'Order 2: trapezoidal rule or Heun'
+  feedback: Then the ratio would be 4.
+answer: c
+hint: '$\frac{e_1}{e_2}=2^p$.'
+explanation: '$\frac{1.6\times10^{-3}}{1.0\times10^{-4}}=16=2^4$.'
+```
+
+```mcf-question
+id: fb-delay
+type: numeric
+prompt: 'A tone is hidden in a signal sampled at 800 Hz. A symmetric 17-point average smooths it. By how many milliseconds is the filtered signal late if you use `filter`?'
+answer: 10
+unit: ms
+tolerance:
+  absolute: 0.001
+hint: '$\frac{M-1}2$ samples.'
+explanation: '$\frac{17-1}2=8$ samples, $\frac8{800}=0.010$ s = 10 ms. With `conv(x,b,''same'')` the delay disappears, because the output is centred.'
+```
+
+```mcf-question
+id: fb-design-rec
+type: numeric
+prompt: 'You must tell a 49.5 Hz from a 50.0 Hz component and see frequencies up to 400 Hz. What is the smallest number of samples (sampling at exactly twice the highest frequency, record as short as possible)?'
+answer: 1600
+tolerance:
+  absolute: 0
+hint: 'Two separate conditions: one for the record length, one for the rate.'
+explanation: '$T\ge\frac1{0.5}=2$ s; $F_s=2\cdot400=800$ Hz; $N=1600$. In practice one takes a higher rate and a longer record than these limits.'
+```
+
+````mcf-question
+id: fb-threshold-area
+type: numeric
+prompt: |-
+  What does this display? It counts bright pixels in a small image and converts the count to an area.
+
+  ```matlab
+  I = uint8([ 20 200 210; 30 190  40; 25 220 215]);
+  mask = I > 128;
+  fprintf('%.2f\n', sum(mask(:))*0.4^2)
+  ```
+answer: 0.8
+tolerance:
+  absolute: 0.001
+hint: One pixel is 0.4 × 0.4.
+explanation: 'Five pixels are above 128 (200, 210, 190, 220, 215), and $5\cdot0.16=0.80$.'
+````
+
+```mcf-question
+id: fb-robot
+type: numeric
+prompt: 'A robot with the track width 0.40 m starts at the origin facing 0°. For 2 s it drives with $v_L=0.4$ and $v_R=0.6$ m/s. What is its heading at the end, in degrees? Give 3 significant figures.'
+answer: 57.3
+unit: deg
+tolerance:
+  absolute: 0.1
+hint: '$\omega=\frac{v_R-v_L}b$.'
+explanation: '$\omega=\frac{0.2}{0.4}=0.5$ rad/s; in 2 s it turns 1 rad = 57.3°. The radius is $\frac{0.5}{0.5}=1$ m.'
+```
+
+```mcf-question
+id: fb-code-gain
+type: numeric
+prompt: 'A link has $p=0.02$ per bit. With Hamming (7,4), what is the probability that a 7-bit word contains more than one error? Give 3 significant figures.'
+answer: 0.00786
+tolerance:
+  relative: 0.01
+hint: '$1-(1-p)^7-7p(1-p)^6$.'
+explanation: '$0.98^7=0.868126$, $7\cdot0.02\cdot0.98^6=0.124018$. $1-0.868126-0.124018=0.00786$. Unprotected, 4 bits have an error with probability $1-0.98^4=0.0776$, about ten times as often.'
+```
+
+```mcf-question
+id: fb-db
+type: numeric
+prompt: An amplifier raises the amplitude of a signal by a factor of 25 and then loses 6 dB in a cable. By how many decibels has the level changed in all? Give 3 significant figures.
+answer: 22
+unit: dB
+tolerance:
+  absolute: 0.05
+hint: 'Amplitudes: $20\log_{10}$. Decibels add.'
+explanation: '$20\log_{10}25=27.96$ dB; $27.96-6=21.96\approx22.0$ dB.'
+```
+
+```mcf-question
+id: fb-judge
+type: essay
+prompt: 'A colleague reports: "I simulated the braking distance of the delivery robot with Euler''s method, $\Delta t=0.5$ s. It is 1.8734 m, so the 1.9 m safety zone is sufficient." The robot brakes from 1.5 m/s within about 1.5 s. Write 5 to 8 sentences: which doubts do you have, which checks do you ask for, and how should the result be stated?'
+evaluation: manual
+hint: Step size against duration; digits; model; margin.
+explanation: 'Points of a full answer (one point each). (1) The step is a third of the whole process, so three or four steps describe the stop; the error of Euler''s method is then easily 10% or more, larger than the margin of 0.03 m. (2) Checks: halve the step several times and watch the change; compare with a case that has a formula, such as constant deceleration, where $d=\frac{v^2}{2a}$ (for 1.5 m/s and 1.0 m/s² it is 1.125 m). (3) The model must be validated: reaction time, load, wet floor and wheel slip lengthen the distance; measure real stops. (4) Statement: a value with an uncertainty and conditions, for example "1.9 ± 0.1 m on a dry floor with 20 kg load", and a safety zone that contains the upper limit with a margin. Five digits suggest an accuracy that doesn''t exist.'
+points: 4
+```
+
+:::mcf-end

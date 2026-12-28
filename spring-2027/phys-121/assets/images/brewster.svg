@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Polarization by reflection at Brewster&#x27;s angle</title>
+<desc id="d">At Brewster&#x27;s angle the reflected and refracted rays are perpendicular, and the reflected light is polarized perpendicular to the plane of the page.</desc>
+<rect width="480" height="270" fill="#ffffff"/>
+<rect x="20.0" y="130.0" width="440.0" height="130.0" fill="#dbe9fb" stroke="#fff" stroke-width="0"/>
+<line x1="20.0" y1="130.0" x2="460.0" y2="130.0" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="230.0" y1="16.0" x2="230.0" y2="250.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polyline points="88.6,35.7 230.0,130.0" fill="none" stroke="#a85500" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="166.4,87.6 156.4,86.4 161.5,78.8" fill="#a85500"/>
+<polyline points="230.0,130.0 371.4,35.7" fill="none" stroke="#c0392b" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="307.8,78.1 302.9,86.8 297.9,79.3" fill="#c0392b"/>
+<polyline points="230.0,130.0 307.7,246.5" fill="none" stroke="#a85500" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="272.7,194.1 264.0,189.2 271.6,184.1" fill="#a85500"/>
+<polyline points="230.0,84.0 228.9,84.0 227.7,84.1 226.6,84.1 225.5,84.2 224.4,84.3 223.2,84.5 222.1,84.7 221.0,84.9 219.9,85.1 218.8,85.4 217.7,85.7 216.6,86.0 215.6,86.3 214.5,86.7 213.4,87.1 212.4,87.5 211.3,88.0 210.3,88.4 209.3,88.9 208.3,89.4 207.3,90.0 206.3,90.6 205.4,91.1 204.4,91.8 203.5,92.4 202.6,93.1 201.7,93.8 200.8,94.5 199.9,95.2 199.1,95.9 198.3,96.7 197.5,97.5 196.7,98.3 195.9,99.1 195.1,100.0 194.4,100.8 193.7,101.7 193.0,102.6 192.4,103.5 191.7,104.5" fill="none" stroke="#1a1a2e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200.0" y="78.0" font-size="18" fill="#1a1a2e" text-anchor="middle">θ<tspan dy="5.0" font-size="13.7">B</tspan></text>
+<polyline points="268.3,104.5 267.6,103.5 267.0,102.6 266.3,101.7 265.6,100.8 264.9,100.0 264.1,99.1 263.3,98.3 262.5,97.5 261.7,96.7 260.9,95.9 260.1,95.2 259.2,94.5 258.3,93.8 257.4,93.1 256.5,92.4 255.6,91.8 254.6,91.1 253.7,90.6 252.7,90.0 251.7,89.4 250.7,88.9 249.7,88.4 248.7,88.0 247.6,87.5 246.6,87.1 245.5,86.7 244.4,86.3 243.4,86.0 242.3,85.7 241.2,85.4 240.1,85.1 239.0,84.9 237.9,84.7 236.8,84.5 235.6,84.3 234.5,84.2 233.4,84.1 232.3,84.1 231.1,84.0 230.0,84.0" fill="none" stroke="#1a1a2e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260.0" y="78.0" font-size="18" fill="#1a1a2e" text-anchor="middle">θ<tspan dy="5.0" font-size="13.7">B</tspan></text>
+<polyline points="245.0,120.0 255.0,135.0 240.0,145.0" fill="none" stroke="#1a1a2e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="280.0" y="156.0" font-size="17" fill="#1a1a2e" text-anchor="start">90°</text>
+<circle cx="289.4" cy="90.4" r="4.5" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="170.6" cy="90.4" r="4.5" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="340.3" cy="56.4" r="4.5" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<circle cx="119.7" cy="56.4" r="4.5" fill="#1a1a2e" stroke="#1a1a2e" stroke-width="1"/>
+<line x1="180.4" y1="112.5" x2="194.8" y2="90.9" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="95.5" y1="55.9" x2="109.9" y2="34.3" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+<text x="462.0" y="24.0" font-size="15" fill="#c0392b" text-anchor="end">reflected: E ⟂ page only</text>
+<text x="26.0" y="24.0" font-size="15" fill="#a85500" text-anchor="start">both directions</text>
+<text x="32.0" y="246.0" font-size="16" fill="#1a1a2e" text-anchor="start">glass or water, n<tspan dy="4.5" font-size="12.2">2</tspan></text>
+<text x="32.0" y="122.0" font-size="16" fill="#1a1a2e" text-anchor="start">air, n<tspan dy="4.5" font-size="12.2">1</tspan></text>
+</svg>

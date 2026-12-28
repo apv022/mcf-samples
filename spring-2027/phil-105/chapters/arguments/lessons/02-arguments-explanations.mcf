@@ -154,7 +154,7 @@ type: multiple_choice
 prompt: '"The dinosaurs died out because an asteroid struck the Earth." A museum guide says this to a group of visitors. What is it most likely to be?'
 options:
   - id: a
-    text: 'An argument that an asteroid struck the Earth'
+    text: 'An argument that an asteroid struck the Earth, with the end of the dinosaurs as the evidence'
     feedback: 'The strike comes after "because" and no evidence is given for it.'
   - id: b
     text: 'An explanation, because the visitors already accept that the dinosaurs died out'
@@ -231,7 +231,7 @@ options:
     text: 'Part of the explanation of why mosses stay small'
     feedback: 'Right.'
   - id: d
-    text: 'A conclusion supported by evidence'
+    text: 'A conclusion supported by evidence in the passage that has just been given'
     feedback: 'No evidence is offered for it. It is used to account for size.'
 answer: c
 hint: '"That is why" points back at a cause.'
@@ -261,7 +261,7 @@ options:
     text: 'The listener can''t see the gate and doubts that it is open; the speaker knows the ranger leaves it open when leaving early.'
     feedback: 'Right: now the ranger''s leaving is evidence for something in doubt.'
   - id: c
-    text: 'The gate has been open every day this month.'
+    text: 'The gate has been open every day this month, and both speaker and listener have walked through it and talked about how useful that has been.'
     feedback: 'That gives a different reason, but it doesn''t tell us how the sentence is being used.'
   - id: d
     text: 'The listener is standing at the open gate and asks what happened.'
@@ -313,7 +313,7 @@ prompt: |-
   "Why are there so many wasps this year? The winter was mild, and a mild winter lets more queens survive. We should check the eaves before we paint." How is this passage put together?
 options:
   - id: a
-    text: 'It is only an explanation.'
+    text: 'It is only an explanation of why there are so many wasps, and it contains no argument of any kind.'
     feedback: 'The last sentence recommends something, on the strength of what came before.'
   - id: b
     text: 'It is an argument that the winter was mild.'

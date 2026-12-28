@@ -165,7 +165,7 @@ id: p4
 type: numeric
 prompt: 'What is the energy density, in $\mathrm{J/m^3}$, of an electric field of $3.00\times10^6$ V/m in air (the largest possible before sparking)?'
 answer: 39.8
-unit: 'J/m^3'
+unit: 'J/m³'
 tolerance:
   relative: 0.02
 hint: '$u=\frac12\varepsilon_0E^2$.'

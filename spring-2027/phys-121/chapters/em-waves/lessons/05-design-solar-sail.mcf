@@ -1,0 +1,247 @@
+---
+id: design-solar-sail
+title: 'Design memo: sizing a solar sail'
+description: 'Size a sail from radiation pressure, compare two films, check the model against a real spacecraft, and defend a recommendation in a memo.'
+estimated_duration: PT150M
+learning_outcomes:
+  - id: sail-model
+    statement: 'Build and use a simple force model for a real design decision.'
+  - id: sail-judgement
+    statement: 'State the assumptions of a model and test it against a measured value.'
+rubrics:
+  - id: sail-memo-rubric
+    title: Solar sail design memo
+    criteria:
+      - id: model
+        description: Physical model
+        levels:
+          - {id: full, description: "Force derived from intensity and momentum with the reflectivity in it; mass includes payload, film and booms; every symbol defined; assumptions listed.", points: 6}
+          - {id: part, description: "Correct formula used, but not derived, or one mass term or key assumption missing.", points: 3}
+          - {id: none, description: "Force or mass model wrong.", points: 0}
+      - id: calculation
+        description: Sizing and performance
+        levels:
+          - {id: full, description: "Required side for both films, at the start and after three years; tilt angle justified; speed change per year; units and significant figures sensible.", points: 6}
+          - {id: good, description: "All results present, with one numerical slip that is carried through consistently.", points: 4}
+          - {id: part, description: "Only one film or only the starting condition is calculated.", points: 2}
+          - {id: none, description: "No usable sizes.", points: 0}
+      - id: validation
+        description: Test against IKAROS
+        levels:
+          - {id: full, description: "Predicts the thrust, compares it with the reported value as a ratio, gives at least two physical reasons for the difference, and applies the lesson to the recommendation.", points: 4}
+          - {id: part, description: "Comparison made, but not explained or not used.", points: 2}
+          - {id: none, description: "No comparison.", points: 0}
+      - id: recommendation
+        description: Recommendation and writing
+        levels:
+          - {id: full, description: "Opens with a clear choice of film and side with a margin; reasons follow from the numbers; states what could change the decision; readable by someone who doesn't know the physics.", points: 4}
+          - {id: part, description: "A choice is made, but the reason isn't tied to the numbers or the margin is unexplained.", points: 2}
+          - {id: none, description: "No clear recommendation.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: design-solar-sail-notes
+title: 'The problem and the model'
+:::
+
+# Design memo: sizing a solar sail
+
+Rockets push by throwing mass away, and when the fuel is gone, it's over. A sail pushes on sunlight and never runs out. The force is tiny. Is it any use? In this project you decide for one particular spacecraft.
+
+**Your task.** A small observatory with a mass of 25.0 kg (without sail) is to reach an acceleration of at least $1.00\times10^{-4}\ \mathrm{m/s^2}$ from sunlight at Earth's distance from the Sun, and still have it after three years. Choose a sail film and a side length, and defend your choice in a one-to-two-page memo.
+
+## Force on a real film
+
+Sunlight at Earth's distance has intensity $I=1361\ \mathrm{W/m^2}$. The pressure on a perfect absorber is
+
+$$
+P_0=\frac Ic=\frac{1361}{3.00\times10^8}=4.54\times10^{-6}\ \mathrm{N/m^2}.
+$$
+
+A film with reflectivity $\rho$ turns back a fraction $\rho$ of the light and absorbs the rest. (We assume that it lets none through and reflects like a mirror.) The reflected part counts twice, so facing the Sun
+
+$$
+F=(1+\rho)P_0A .
+$$
+
+## Tilting the sail
+
+To climb away from the Sun, pushing *outward* isn't enough. You must push *along the orbit* to gain orbital energy. That means tilting the sail.
+
+![Sunlight from the left strikes a sail tilted by alpha. The force points along the sail's normal. Its component along the orbit is F sin alpha.](asset:sail-tilt)
+
+Tilted by $\alpha$, the sail catches less light (a factor $\cos\alpha$), and only the normal part of the momentum is reversed (another $\cos\alpha$). For a good reflector the force is close to $F=F_0\cos^2\alpha$ along the normal, with $F_0$ the force at $\alpha=0$. Its component along the orbit is
+
+$$
+F_t=F_0\cos^2\alpha\,\sin\alpha .
+$$
+
+Setting the derivative to zero gives $\tan^2\alpha=\frac12$, so $\alpha=35.3^\circ$ is the best angle, and there $F_t=0.385F_0$.
+
+## Mass
+
+The sail is a square of side $s$ held by four booms from the centre to the corners. Their total length is two diagonals, $2\sqrt2\,s$. With film mass per area $\sigma$ and boom mass per length $\mu$:
+
+$$
+m=m_0+\sigma s^2+2\sqrt2\,\mu s .
+$$
+
+The acceleration is $a=(1+\rho)P_0s^2/m$. Asking for a given $a$ leads to a quadratic equation for $s$:
+
+$$
+\big[(1+\rho)P_0-\sigma a\big]s^2-2\sqrt2\,\mu a\,s-m_0a=0 .
+$$
+
+Look at the first bracket. If it's negative, *no* sail is big enough, because each extra square metre weighs more than it can push. That sets the limit $a_{\max}=(1+\rho)P_0/\sigma$ for the bare film.
+
+## Design data
+
+These values are **made up for this exercise**, in a range that is realistic for thin aluminized plastic films.
+
+| Quantity | Film A | Film B |
+|---|---|---|
+| Mass per area $\sigma$ | $5.0\ \mathrm{g/m^2}$ | $3.0\ \mathrm{g/m^2}$ |
+| Reflectivity when new | 0.88 | 0.80 |
+| Reflectivity after three years in space | 0.84 | 0.70 |
+| Tear resistance | good | poor |
+
+Booms: $\mu=0.100$ kg/m. The largest sail that fits the launch container has $s=22.0$ m.
+
+## A real sail to test the model
+
+In 2010 the Japanese spacecraft IKAROS became the first to fly on sunlight between planets. Its sail was 14 m by 14 m. The space agency JAXA reported a measured thrust of 1.12 mN. The spacecraft had a mass of about 310 kg at launch, nearly all of it not sail. (Source: see the last chapter.)
+
+## A worked start
+
+*Before the real calculation, test the size of things: what acceleration does a 10.0 m sail of film A give the 25.0 kg craft?*
+
+$F=1.88(4.537\times10^{-6})(100)=8.53\times10^{-4}$ N. $m=25.0+0.50+2\sqrt2(0.100)(10.0)=28.3$ kg. $a=3.01\times10^{-5}\ \mathrm{m/s^2}$.
+
+That's a third of the target. The film barely weighs anything here, so $a$ grows almost as $s^2$, and we expect about $\sqrt{3.3}$ times the side, some 18 to 20 m. Any exact answer far from that contains a mistake.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: design-solar-sail-practice
+title: 'Check your numbers before you write'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'What side does a sail of **film A** need, when new, to give $a=1.00\times10^{-4}\ \mathrm{m/s^2}$? Answer in m.'
+answer: 19.5
+unit: 'm'
+tolerance:
+  relative: 0.01
+hint: 'Solve the quadratic equation. Watch the unit of $\sigma$: $5.0\times10^{-3}\ \mathrm{kg/m^2}$.'
+explanation: 'In units of $10^{-6}$: $(8.529-0.500)s^2-28.28s-2500=0$. So $s=\dfrac{28.28+\sqrt{28.28^2+4(8.029)(2500)}}{2(8.029)}=\dfrac{28.28+284.8}{16.06}=19.5$ m.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'What side does **film B** need *after three years* ($\rho=0.70$), in m?'
+answer: 20.4
+unit: 'm'
+tolerance:
+  relative: 0.01
+hint: 'The same equation with $\sigma=3.0\times10^{-3}\ \mathrm{kg/m^2}$.'
+explanation: '$(7.712-0.300)s^2-28.28s-2500=0$, so $s=\dfrac{28.28+\sqrt{800+74\,120}}{14.82}=\dfrac{28.28+273.7}{14.82}=20.4$ m.'
+```
+```mcf-question
+id: p3
+type: numeric
+prompt: 'What force does this model predict for IKAROS at Earth''s distance from the Sun, if its sail reflected perfectly and faced the Sun? Answer in mN.'
+answer: 1.78
+unit: 'mN'
+tolerance:
+  relative: 0.015
+hint: '$A=196\ \mathrm{m^2}$ and $\rho=1$.'
+explanation: '$F=2P_0A=2(4.537\times10^{-6})(196)=1.78\times10^{-3}$ N $=1.78$ mN. The reported value was 1.12 mN.'
+```
+```mcf-question
+id: p4
+type: numeric
+prompt: 'A sail tilted at the best angle gives a tangential acceleration of $0.385\times1.00\times10^{-4}\ \mathrm{m/s^2}$. By how much does that alone change the speed budget ($a_t\times$ time) in one year of $3.156\times10^{7}$ s, in km/s?'
+answer: 1.22
+unit: 'km/s'
+tolerance:
+  relative: 0.02
+hint: '$\Delta v=a_tt$.'
+explanation: '$\Delta v=(3.85\times10^{-5})(3.156\times10^{7})=1.215\times10^{3}$ m/s, about 1.22 km/s, every year, with no fuel.'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'What is the largest acceleration that **bare** film A (new, no payload, no booms) could reach facing the Sun at this distance, in m/s²?'
+answer: 1.71e-3
+unit: 'm/s²'
+tolerance:
+  relative: 0.02
+hint: '$a_{\max}=(1+\rho)P_0/\sigma$. The area cancels.'
+explanation: '$a_{\max}=\dfrac{1.88(4.537\times10^{-6})}{5.0\times10^{-3}}=1.71\times10^{-3}\ \mathrm{m/s^2}$. The target is 17 times smaller, so the payload, not the film, dominates this design.'
+```
+```mcf-question
+id: p6
+type: multiple_choice
+prompt: 'The craft moves to twice its present distance from the Sun. The sail''s acceleration becomes'
+options:
+  - id: a
+    text: '1/16 as large.'
+    feedback: 'Pressure is proportional to $I$, not to $I^2$.'
+  - id: b
+    text: '1/4 as large.'
+    feedback: 'Correct: $I\propto1/r^2$. The Sun''s gravity falls by the same factor, so their ratio stays the same.'
+  - id: c
+    text: '1/2 as large.'
+    feedback: 'That is how the field amplitude falls. Pressure goes with the intensity.'
+  - id: d
+    text: 'the same, i.e. 1 times.'
+    feedback: 'The light gets weaker with distance.'
+answer: b
+hint: 'Pressure is $I/c$.'
+explanation: 'Twice the distance gives $\frac14$ of the intensity, and so 1/4 of the pressure, force and acceleration.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: design-solar-sail-assignment
+title: 'Memo: which sail should we build?'
+evaluation: manual
+rubric: sail-memo-rubric
+submission:
+  modes: [text, file]
+  maximum_files: 2
+:::
+
+# Your task
+
+Write a memo of one to two pages to the project manager, who is an engineer but not a physicist.
+
+1. **Recommendation first**: film, side length, and the margin you've added, in two or three sentences.
+2. **Model.** Derive $F=(1+\rho)P_0A$ from the momentum of light in a few lines. Give the mass model. List your assumptions: flat sail, facing the Sun, mirror-like reflection, no transmission.
+3. **Results table**: the required side for both films, new and after three years. The predicted acceleration of your chosen sail in both states.
+4. **Orbit raising**: why tilt the sail, by how much, and what speed change per year that gives.
+5. **Test of the model** against IKAROS. Calculate the ratio of the reported thrust to the prediction. Give at least two physical reasons why it's less than 1. Then say what this means for *your* sail: is your margin big enough?
+6. **What could change the decision**: name one measurement you'd ask for before building.
+
+Mark it with the rubric before you read on.
+
+**Reference results.** The model gives these sides:
+
+| | New | After three years |
+|---|---|---|
+| Film A | 19.5 m | 19.7 m |
+| Film B | 19.7 m | 20.4 m |
+
+
+The films are nearly equal when new: B is lighter, but reflects less. Ageing and tear resistance decide for A. At the largest size that fits, 22.0 m, film A gives $1.23\times10^{-4}\ \mathrm{m/s^2}$ when new and $1.20\times10^{-4}$ after three years, a margin of about 20%.
+
+IKAROS got $1.12/1.78=0.63$ of the ideal prediction. Reasons to consider: part of its sail was covered with solar cells and other devices that reflect less; the film isn't a perfect mirror; the sail wasn't perfectly flat or facing the Sun exactly; and the distance to the Sun wasn't exactly Earth's. If your sail also reached only 63% of its *ideal* value, it would miss the target even at 22 m. The reflectivity is already in your model, so not all of that factor applies to you, but an honest memo says that a 20% margin may be too small and names the test that would settle it, such as measuring the reflectivity and flatness of a deployed sample. A shorter list of instruments, and so a smaller $m_0$, is a legitimate alternative.
+
+:::mcf-end

@@ -1,0 +1,309 @@
+---
+id: mixed-bank
+title: "Mixed problem bank"
+description: "24 problems from all chapters in random order, with hints and full solutions."
+estimated_duration: PT3H30M
+completion:
+  all:
+    - activity: bank-set
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: bank-notes
+title: "Why random order"
+:::
+
+In a chapter you know that every integral is by parts. Here you don't, and that is the point: choosing the method is a skill of its own, and you only practise it when the problems are shuffled.
+
+Do five or six at a time. For each, write down your choice of method *before* you look at the hint. If the hint names another method, ask what in the problem should have told you.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: bank-set
+title: "The bank"
+:::
+
+```mcf-question
+id: b1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^4\frac{dx}{1+\sqrt x}$, to 3 decimal places.'
+answer: 1.803
+tolerance: {absolute: 0.003}
+hint: 'Put $x=u^2$.'
+explanation: '$\int_0^2\frac{2u}{1+u}du=2\int_0^2\left(1-\frac1{1+u}\right)du=4-2\ln3\approx1.803$.'
+```
+
+```mcf-question
+id: b2
+type: numeric
+prompt: 'A start triangle has area 1. In every step, small triangles are added to the figure: 3 triangles of area $\frac19$ in the first step, then in every further step 4 times as many as before, each with $\frac19$ of the previous area. What is the total area of the final figure?'
+answer: 1.6
+tolerance: {absolute: 0.005}
+hint: 'Write down the area added in steps 1, 2 and 3.'
+explanation: 'Added: $\frac39$, then $\frac39\cdot\frac49$, and so on: geometric with ratio $\frac49$. $1+\dfrac{1/3}{1-4/9}=1+\dfrac35=1.6$. The boundary of this snowflake is infinitely long, but its area is finite.'
+```
+
+```mcf-question
+id: b3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/4}\tan^4x\,dx$, to 4 decimal places.'
+answer: 0.1187
+tolerance: {absolute: 0.0005}
+hint: '$\tan^4x=\tan^2x(\sec^2x-1)$.'
+explanation: '$\int\tan^2x\sec^2x\,dx-\int\tan^2x\,dx=\frac{\tan^3x}3-\tan x+x$. At $\frac\pi4$: $\frac13-1+\frac\pi4\approx0.1187$.'
+```
+
+```mcf-question
+id: b4
+type: matching
+prompt: 'Match each quantity to the integral that computes it.'
+premises:
+  - {id: m1, text: 'work to lift a hanging chain of density $\rho$ N/m and length $L$ completely to the top'}
+  - {id: m2, text: 'volume when the region under $y=f(x)$, $0\le x\le L$, is rotated about the $y$-axis'}
+  - {id: m3, text: 'length of the curve $y=f(x)$, $0\le x\le L$'}
+  - {id: m4, text: 'volume when the region under $y=f(x)$, $0\le x\le L$, is rotated about the $x$-axis'}
+responses:
+  - {id: r1, text: '$\displaystyle\int_0^L\sqrt{1+f''(x)^2}\,dx$'}
+  - {id: r2, text: '$\displaystyle\int_0^L\rho\,x\,dx$'}
+  - {id: r3, text: '$\displaystyle\int_0^L\pi f(x)^2\,dx$'}
+  - {id: r4, text: '$\displaystyle\int_0^L2\pi x\,f(x)\,dx$'}
+answer: {m1: r2, m2: r4, m3: r1, m4: r3}
+scoring: partial
+hint: 'Ask of each integrand: what is one small piece worth?'
+explanation: 'm1: a piece $dx$ at depth $x$ weighs $\rho\,dx$ and rises $x$. m2: a shell of radius $x$ and height $f(x)$. m3: a small hypotenuse. m4: a disc of radius $f(x)$.'
+```
+
+```mcf-question
+id: b5
+type: numeric
+prompt: 'A function $f$ has a continuous derivative, $f(0)=1$, $f(2)=5$ and $\displaystyle\int_0^2f(x)\,dx=7$. Find $\displaystyle\int_0^2x\,f''(x)\,dx$.'
+answer: 3
+tolerance: {absolute: 0.01}
+hint: 'You don''t know $f$, but you can integrate by parts.'
+explanation: '$xf(x)\Big|_0^2-\int_0^2f\,dx=2\cdot5-7=3$. The value $f(0)$ isn''t needed.'
+```
+
+```mcf-question
+id: b6
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\infty\frac{dx}{1+e^x}$, to 3 decimal places.'
+answer: 0.693
+tolerance: {absolute: 0.001}
+hint: 'Multiply top and bottom by $e^{-x}$.'
+explanation: '$\int\frac{e^{-x}}{e^{-x}+1}dx=-\ln(1+e^{-x})$. From 0 to $\infty$: $0+\ln2\approx0.693$.'
+```
+
+```mcf-question
+id: b7
+type: numeric
+prompt: 'A stone pyramid has a square base of side 20 m and height 10 m. The stone has density 2400 kg/m³ and is lifted from ground level. What is the least work needed to build it, in megajoules? Use $g=9.8$ m/s² and give 1 decimal place.'
+answer: 78.4
+unit: MJ
+tolerance: {absolute: 0.3}
+hint: 'A layer at height $y$ is a square with side $20\left(1-\frac y{10}\right)$, lifted by $y$.'
+explanation: '$W=2400(9.8)\int_0^{10}400\left(1-\frac y{10}\right)^2y\,dy$. The integral: $400\left[\frac{y^2}2-\frac{y^3}{15}+\frac{y^4}{400}\right]_0^{10}=400(50-66.67+25)=3333.3$. $W=23520\cdot3333.3=7.84\times10^7$ J $=78.4$ MJ. Check: volume $\frac{4000}3$ m³ times $\rho g$ times the centroid height 2.5 m gives the same.'
+```
+
+```mcf-question
+id: b8
+type: ordering
+prompt: 'Order these sequences from slowest to fastest growth as $n\to\infty$.'
+items:
+  - {id: s1, text: '$1.1^n$'}
+  - {id: s2, text: '$n^2$'}
+  - {id: s3, text: '$(\ln n)^5$'}
+  - {id: s4, text: '$n!$'}
+  - {id: s5, text: '$\sqrt n$'}
+answer: [s3, s5, s2, s1, s4]
+scoring: partial
+hint: 'Logarithms, powers, exponentials, factorials.'
+explanation: 'Any power of $\ln n$ loses to any positive power of $n$, those lose to any exponential with base above 1, and that loses to $n!$. "Slowest" is about large $n$: at $n=100$, $(\ln n)^5\approx2071$ is still far above $\sqrt n=10$.'
+```
+
+```mcf-question
+id: b9
+type: numeric
+prompt: 'A train''s speed was read every 5 s: 0, 12, 20, 24, 25 m/s at $t=0,5,10,15,20$ s. Estimate the distance with the trapezoidal rule, in metres.'
+answer: 342.5
+unit: m
+tolerance: {absolute: 0.5}
+hint: 'The two end values count half.'
+explanation: '$5\left(\frac02+12+20+24+\frac{25}2\right)=5(68.5)=342.5$ m. The speed graph is concave down, so this is probably an underestimate.'
+```
+
+```mcf-question
+id: b10
+type: multiple_choice
+prompt: 'What is true of $\displaystyle\int_0^\infty\frac{dx}{\sqrt x+x^2}$?'
+options:
+  - {id: a, text: 'It diverges at 0.', feedback: 'Near 0, $\sqrt x$ dominates $x^2$, so the integrand is about $x^{-1/2}$.'}
+  - {id: b, text: 'It diverges at $\infty$.', feedback: 'For large $x$ the integrand is about $x^{-2}$.'}
+  - {id: c, text: 'It converges.', feedback: 'Correct.'}
+  - {id: d, text: 'It diverges at both ends.', feedback: 'Find the dominant term of the denominator at each end.'}
+answer: c
+hint: 'Two bad ends: split at 1. Which term of the denominator wins at each end?'
+explanation: 'On $(0,1]$ it is below $\frac1{\sqrt x}$ ($p=\frac12<1$). On $[1,\infty)$ it is below $\frac1{x^2}$ ($p=2>1$). Both pieces converge.'
+```
+
+```mcf-question
+id: b11
+type: numeric
+prompt: 'Find the coefficient of $x^3$ in the Maclaurin series of $\tan x$, to 4 decimal places.'
+answer: 0.3333
+tolerance: {absolute: 0.0005}
+hint: 'Write $\tan x=ax+bx^3+\dots$ (why only odd powers?) and use $\tan x\cos x=\sin x$.'
+explanation: '$(ax+bx^3)\left(1-\frac{x^2}2\right)=x-\frac{x^3}6$. So $a=1$ and $b-\frac12=-\frac16$, $b=\frac13$.'
+```
+
+```mcf-question
+id: b12
+type: numeric
+prompt: 'For the curve $x=t^2$, $y=t^3-t$, find $\dfrac{d^2y}{dx^2}$ at $t=1$.'
+answer: 1
+tolerance: {absolute: 0.005}
+hint: 'Differentiate $\frac{dy}{dx}$ with respect to $t$, then divide by $\frac{dx}{dt}$ once more.'
+explanation: '$\frac{dy}{dx}=\frac{3t^2-1}{2t}=\frac32t-\frac1{2t}$. Its $t$-derivative is $\frac32+\frac1{2t^2}=2$ at $t=1$. Divide by $\frac{dx}{dt}=2$: 1.'
+```
+
+```mcf-question
+id: b13
+type: numeric
+prompt: 'Solve $y''=y(\cos x-1)$ with $y(0)=1$. What is $y(\pi)$, to 4 decimal places?'
+answer: 0.0432
+tolerance: {absolute: 0.0003}
+hint: 'It is separable.'
+explanation: '$\ln y=\sin x-x$, so $y=e^{\sin x-x}$ and $y(\pi)=e^{-\pi}\approx0.0432$.'
+```
+
+```mcf-question
+id: b14
+type: numeric
+prompt: 'A skydiver''s speed satisfies $v''=9.8-0.0049v^2$ (SI units). What speed do they approach in the long run, in m/s? Give 1 decimal place.'
+answer: 44.7
+unit: m/s
+tolerance: {absolute: 0.1}
+hint: 'You don''t have to solve the equation.'
+explanation: 'In equilibrium $v''=0$: $v^2=\frac{9.8}{0.0049}=2000$, so $v\approx44.7$ m/s. Below this speed $v''>0$, above it $v''<0$, so the equilibrium is stable.'
+```
+
+```mcf-question
+id: b15
+type: multiple_choice
+prompt: 'What is the flaw in this argument? "$\displaystyle\sum_{n=1}^\infty\frac1{n(n+1)}=\sum\frac1n-\sum\frac1{n+1}$. Both series on the right diverge, so the left one diverges."'
+options:
+  - {id: a, text: 'The partial fractions are wrong.', feedback: '$\frac1n-\frac1{n+1}=\frac1{n(n+1)}$ is right.'}
+  - {id: b, text: '$\sum\frac1{n+1}$ converges.', feedback: 'It is the harmonic series without its first term.'}
+  - {id: c, text: 'A series may be split only if both parts converge. $\infty-\infty$ has no meaning.', feedback: 'Correct.'}
+  - {id: d, text: 'Nothing is wrong. The series diverges.', feedback: 'Compare it with $\sum\frac1{n^2}$.'}
+answer: c
+hint: 'Which conditions does the sum rule for series have?'
+explanation: 'Work with partial sums: $s_N=1-\frac1{N+1}\to1$. The series converges, although both pieces diverge.'
+```
+
+```mcf-question
+id: b16
+type: numeric
+prompt: 'The arc $y=x^3$, $0\le x\le1$, is rotated about the $x$-axis. Find the surface area to 2 decimal places.'
+answer: 3.56
+tolerance: {absolute: 0.01}
+hint: '$S=\int2\pi x^3\sqrt{1+9x^4}\,dx$. Look for a derivative.'
+explanation: '$u=1+9x^4$, $du=36x^3dx$: $\frac{2\pi}{36}\cdot\frac23u^{3/2}\Big|_1^{10}=\frac\pi{27}\left(10^{3/2}-1\right)\approx3.56$.'
+```
+
+```mcf-question
+id: b17
+type: numeric
+prompt: 'How many terms of $\displaystyle\sum_{n=0}^\infty\frac{(-1)^n}{n^2+1}$, starting with $n=0$, are needed for an error below 0.01, judged by the first omitted term?'
+answer: 10
+tolerance: {absolute: 0}
+hint: 'Find the first $n$ with $\frac1{n^2+1}<0.01$.'
+explanation: '$n^2+1>100$ first holds for $n=10$. So the first omitted term may be $n=10$, and you keep $n=0,\dots,9$: ten terms.'
+```
+
+```mcf-question
+id: b18
+type: numeric
+prompt: 'The temperature in a greenhouse is $T(t)=15+8\sin\frac{\pi t}{12}$ °C, $t$ hours after 6:00. What is its average from 6:00 to 18:00, to 1 decimal place?'
+answer: 20.1
+unit: °C
+tolerance: {absolute: 0.06}
+hint: 'Average value over $[0,12]$.'
+explanation: '$15+\frac8{12}\int_0^{12}\sin\frac{\pi t}{12}dt=15+\frac8{12}\cdot\frac{24}\pi=15+\frac{16}\pi\approx20.1$ °C.'
+```
+
+```mcf-question
+id: b19
+type: numeric
+prompt: 'What is the length of the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(5x)^n}{n^3}$?'
+answer: 0.4
+tolerance: {absolute: 0.002}
+hint: '$|5x|<1$.'
+explanation: '$R=\frac15$, so the interval $\left[-\frac15,\frac15\right]$ has length $0.4$. Both endpoints converge, but that doesn''t change the length.'
+```
+
+```mcf-question
+id: b20
+type: multiple_choice
+prompt: 'What is true of $\displaystyle\sum_{n=2}^\infty\left(\sqrt[n]n-1\right)$?'
+options:
+  - {id: a, text: 'It converges, because $\sqrt[n]n\to1$.', feedback: 'That shows only that the terms tend to 0.'}
+  - {id: b, text: 'It converges by the root test.', feedback: 'The root test needs a term that is an $n$-th power. This one is not.'}
+  - {id: c, text: 'It diverges by comparison with $\sum\frac{\ln n}n$.', feedback: 'Correct.'}
+  - {id: d, text: 'It diverges by the divergence test.', feedback: 'The terms tend to 0.'}
+answer: c
+hint: '$\sqrt[n]n=e^{(\ln n)/n}$, and $e^u-1\approx u$.'
+explanation: 'With $u=\frac{\ln n}n\to0$, $\frac{e^u-1}u\to1$. So the terms behave like $\frac{\ln n}n\ge\frac1n$ (for $n\ge3$), and the series diverges.'
+```
+
+```mcf-question
+id: b21
+type: numeric
+prompt: 'Use a power series to find $\displaystyle\int_0^1x\cos(x^3)\,dx$ to 3 decimal places.'
+answer: 0.44
+tolerance: {absolute: 0.001}
+hint: '$\cos u=1-\frac{u^2}2+\frac{u^4}{24}-\dots$ with $u=x^3$.'
+explanation: '$\int_0^1\left(x-\frac{x^7}2+\frac{x^{13}}{24}-\frac{x^{19}}{720}\right)dx=\frac12-\frac1{16}+\frac1{336}-\frac1{14400}=0.4404$.'
+```
+
+```mcf-question
+id: b22
+type: numeric
+prompt: 'A disc of radius 2 with its centre at $(5,0)$ is rotated about the $y$-axis. Find the volume of the ring, to the nearest whole number.'
+answer: 395
+tolerance: {absolute: 1}
+hint: 'Pappus''s theorem, or washers in $y$.'
+explanation: 'Area $4\pi$ times the path of the centroid, $2\pi\cdot5$: $40\pi^2\approx395$.'
+```
+
+```mcf-question
+id: b23
+type: numeric
+prompt: 'A chord across an arc of angle $\theta$ (rad) of a circle with radius $R$ has length $2R\sin\frac\theta2$. Use a series to find by how many percent it is shorter than the arc $R\theta$ when $\theta=0.2$. Give 3 decimal places.'
+answer: 0.167
+unit: "%"
+tolerance: {absolute: 0.002}
+hint: 'Expand $\sin\frac\theta2$ up to the cubic term.'
+explanation: '$2R\left(\frac\theta2-\frac{\theta^3}{48}\right)=R\theta\left(1-\frac{\theta^2}{24}\right)$. The relative difference is $\frac{0.04}{24}=0.00167=0.167\,\%$.'
+```
+
+```mcf-question
+id: b24
+type: multiple_select
+prompt: 'Which statements are true?'
+options:
+  - {id: a, text: 'If $\int_1^\infty f(x)\,dx$ converges and $f$ is positive and decreasing, then $\sum f(n)$ converges.'}
+  - {id: b, text: 'If $\sum a_n$ converges and $\sum b_n$ diverges, then $\sum(a_n+b_n)$ diverges.'}
+  - {id: c, text: 'If $a_n>0$ and $\frac{a_{n+1}}{a_n}<1$ for all $n$, then $\sum a_n$ converges.'}
+  - {id: d, text: 'If $\sum a_nx^n$ converges at $x=5$, then it converges at $x=-4$.'}
+  - {id: e, text: 'Every solution of $y''=ky$ is a multiple of $e^{kx}$.'}
+answer: [a, b, d, e]
+scoring: partial
+hint: 'For the false one, think of the harmonic series.'
+explanation: '(a) Integral test. (b) Otherwise $\sum b_n=\sum(a_n+b_n)-\sum a_n$ would converge. (c) False: $\frac n{n+1}<1$ for the harmonic series. The *limit* has to be below 1. (d) $|-4|<5\le R$. (e) $\frac{d}{dx}\left(ye^{-kx}\right)=0$.'
+```
+
+:::mcf-end

@@ -1,0 +1,405 @@
+---
+id: midterm-a
+title: Midterm-style test A
+description: 'Seventeen questions on MATLAB basics, arrays, programs, plots and files. Paper first, 75 minutes.'
+estimated_duration: PT80M
+learning_outcomes:
+- id: matlab-core
+  statement: 'Write, read and predict the result of MATLAB expressions, scripts and formatted output.'
+- id: array-thinking
+  statement: 'Create, index, reshape and combine arrays, and replace loops with vectorized or logical-index code where that is clearer.'
+- id: structured-programs
+  statement: 'Build programs from functions, decisions and loops with clear inputs, outputs and stopping rules.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: midterm-a-notes
+    requirement: viewed
+  - activity: midterm-a-test
+    requirement: passed
+    minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: midterm-a-notes
+title: How to use this test
+:::
+
+# Midterm-style test A
+
+**Range:** *MATLAB as a calculator and a language*, *Arrays*, *Programs you can trust*, *Data and plots*. The range and the length are our choice; your instructor decides what a real test covers.
+
+Work on paper with a simple calculator and without MATLAB for 75 minutes. Tracing by hand is what these questions train. Then enter your answers. For every question you missed, run the code, change one thing in it and predict the new result before you run it again.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: midterm-a-test
+title: Midterm-style test A
+passing_score: 0.7
+:::
+
+````mcf-question
+id: ma-prec
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  a = 4; b = -3;
+  x = -a^2/2 + b*2^-1*4;
+  disp(x)
+  ```
+answer: -14
+tolerance:
+  absolute: 0
+hint: 'Powers first (also `2^-1`), then the minus sign and products from left to right.'
+explanation: '`-a^2/2` is $-(16)/2=-8$. `b*2^-1*4` is $-3\cdot0.5\cdot4=-6$. Together −14.'
+````
+
+````mcf-question
+id: ma-fprintf
+type: short_answer
+prompt: |-
+  Write exactly what this prints (one line, single spaces).
+
+  ```matlab
+  r = [1.5 2.25 10];
+  fprintf('%.1f ', 2*r), fprintf('| %d\n', numel(r))
+  ```
+answer: '3.0 4.5 20.0 | 3'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: The first format is recycled for every element.
+explanation: '`2*r` is `[3 4.5 20]`, each printed with one decimal and a space. Then the bar and the count.'
+````
+
+```mcf-question
+id: ma-formula
+type: multiple_choice
+prompt: 'Which statement computes $q=\dfrac{\pi d^4\,\Delta p}{128\,\mu L}$?'
+options:
+- id: a
+  text: '`q = pi*d^4*dp/(128*mu*L);`'
+  feedback: Correct.
+- id: b
+  text: '`q = pi*d^4*dp/128*mu*L;`'
+  feedback: 'This multiplies by $\mu L$ instead of dividing.'
+- id: c
+  text: '`q = pi*(d^4*dp)/(128*mu)*L;`'
+  feedback: '$L$ ends up in the numerator.'
+- id: d
+  text: '`q = (pi*d)^4*dp/(128*mu*L);`'
+  feedback: '$\pi$ is raised to the fourth power, too.'
+answer: a
+hint: A division sign acts only on the next factor.
+explanation: 'Everything in the denominator must be inside one pair of parentheses. A test with $L$ doubled shows it: $q$ must be halved.'
+```
+
+````mcf-question
+id: ma-index
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  A = reshape(1:12, 3, 4);
+  A(2,:) = [];
+  disp(A(end, 1:2:end))
+  ```
+answer: '3 9'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`reshape` fills column by column; `[]` removes the row.'
+explanation: '`A` is `[1 4 7 10; 2 5 8 11; 3 6 9 12]`. Without row 2 the last row is `[3 6 9 12]`, and columns 1 and 3 give 3 and 9.'
+````
+
+```mcf-question
+id: ma-vector
+type: numeric
+prompt: 'A row vector `T` has 40 temperatures. What does `numel(T(3:end-2))` return?'
+answer: 36
+tolerance:
+  absolute: 0
+hint: Which indices does the range hold?
+explanation: 'Indices 3 to 38: $38-3+1=36$.'
+```
+
+````mcf-question
+id: ma-expansion
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  u = [1 2 3];
+  w = [10; 20];
+  M = w - u;
+  disp(sum(M(:)))
+  ```
+answer: 78
+tolerance:
+  absolute: 0
+hint: The column and the row expand to a 2×3 matrix.
+explanation: '`M = [9 8 7; 19 18 17]`; the sums of the rows are 24 and 54, together 78.'
+````
+
+````mcf-question
+id: ma-logical
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  p = [3 8 -1 6 0 9];
+  k = p > 2 & mod(p,3) == 0;
+  disp(sum(p(k)))
+  ```
+answer: 18
+tolerance:
+  absolute: 0
+hint: Which elements meet both conditions?
+explanation: 'Greater than 2: 3, 8, 6, 9. Of these, 3, 6 and 9 are divisible by 3. Their sum is 18.'
+````
+
+````mcf-question
+id: ma-while
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  n = 20; c = 0;
+  while n ~= 1
+      if mod(n,2) == 0
+          n = n/2;
+      else
+          n = 3*n + 1;
+      end
+      c = c + 1;
+  end
+  disp(c)
+  ```
+answer: 7
+tolerance:
+  absolute: 0
+hint: 'Write down the values of `n` in a row.'
+explanation: '20 → 10 → 5 → 16 → 8 → 4 → 2 → 1: seven steps.'
+````
+
+````mcf-question
+id: ma-function
+type: numeric
+prompt: |-
+  What does this display?
+
+  ```matlab
+  [p, q] = split(17, 5);
+  disp(10*q + p)
+
+  function [a, b] = split(x, d)
+  b = floor(x/d);
+  a = x - b*d;
+  end
+  ```
+answer: 32
+tolerance:
+  absolute: 0
+hint: 'Outputs are assigned by position, not by name.'
+explanation: 'Inside, $b=3$ and $a=2$. The first output is `a`, so `p = 2` and `q = 3`. The result is $30+2=32$.'
+````
+
+````mcf-question
+id: ma-bug-prealloc
+type: multiple_choice
+prompt: |-
+  This should store the running total of `x`. For `x = [2 5 1]` it should give `[2 7 8]`, but it stops with an error. What is the cause?
+
+  ```matlab
+  s = zeros(size(x));
+  for k = 1:numel(x)
+      s(k) = s(k-1) + x(k);
+  end
+  ```
+options:
+- id: a
+  text: 'The loop must run to `numel(x)-1`'
+  feedback: 'Then the last total would be missing, and the error would stay.'
+- id: b
+  text: 'For `k = 1` it reads `s(0)`, which doesn''t exist'
+  feedback: 'Correct. Set `s(1) = x(1)` and start the loop at 2.'
+- id: c
+  text: '`zeros(size(x))` makes a matrix'
+  feedback: 'It has the size of `x`, as it should.'
+- id: d
+  text: '`s` can''t be read and written in the same line'
+  feedback: That is allowed.
+answer: b
+hint: 'Insert the first value of `k`.'
+explanation: 'MATLAB indices start at 1. The repaired version gives `[2 7 8]`, the same as `cumsum(x)`.'
+````
+
+```mcf-question
+id: ma-parsons
+type: ordering
+prompt: 'Order the lines of a function that returns the position of the first element of `v` that is larger than `lim`, or 0 if there is none.'
+items:
+- id: a
+  text: '`end % if`'
+- id: b
+  text: '`while k <= numel(v) && v(k) <= lim`'
+- id: c
+  text: '`    k = k + 1;`'
+- id: d
+  text: '`function k = first_above(v, lim)`'
+- id: e
+  text: '`end % while`'
+- id: f
+  text: '`if k > numel(v)`'
+- id: g
+  text: '`k = 1;`'
+- id: h
+  text: '`end % function`'
+- id: i
+  text: '`    k = 0;`'
+answer: [d, g, b, c, e, f, i, a, h]
+scoring: partial
+hint: The loop moves on as long as nothing was found. Afterwards decide which of the two reasons ended it.
+explanation: 'The order of the conditions in the `while` matters, too: `k <= numel(v)` is tested first and prevents reading past the end.'
+```
+
+````mcf-question
+id: ma-if
+type: multiple_choice
+prompt: |-
+  For which value of `T` does this display `warm`?
+
+  ```matlab
+  if T < 10
+      disp('cold')
+  elseif T > 30
+      disp('hot')
+  elseif T > 20
+      disp('warm')
+  else
+      disp('mild')
+  end
+  ```
+options:
+- id: a
+  text: '10'
+  feedback: '10 is not less than 10, and no other condition holds: `mild`.'
+- id: b
+  text: '31'
+  feedback: 'The second branch already applies: `hot`.'
+- id: c
+  text: '20'
+  feedback: '20 isn''t greater than 20: `mild`.'
+- id: d
+  text: '30'
+  feedback: 'Correct: 30 isn''t greater than 30, but it is greater than 20.'
+answer: d
+hint: Go through the conditions in order and stop at the first true one.
+explanation: '`warm` appears for $20<T\le30$.'
+````
+
+```mcf-question
+id: ma-cost
+type: numeric
+prompt: |-
+  A parking garage charges 4 dollars for each hour *or part of an hour*, at most 18 dollars. What does `f(3.2) + f(6)` give for the following function handle?
+
+  `f = @(h) min(4*ceil(h), 18);`
+answer: 34
+tolerance:
+  absolute: 0
+hint: '`ceil(3.2)` is 4.'
+explanation: '$f(3.2)=\min(16,18)=16$ and $f(6)=\min(24,18)=18$. The sum is 34.'
+```
+
+```mcf-question
+id: ma-power-law
+type: numeric
+prompt: 'A power law $y=Cx^p$ is plotted on loglog axes. The line passes through $(1,\ 5)$ and $(100,\ 0.05)$. What is $p$?'
+answer: -1
+tolerance:
+  absolute: 0.001
+hint: 'Slope: change of the exponent of 10 in $y$ over that in $x$.'
+explanation: 'From $x=1$ to 100: 2 decades. From 5 to 0.05: −2 decades. So $p=-1$ and $C=5$.'
+```
+
+```mcf-question
+id: ma-file
+type: multiple_choice
+prompt: '`D = dlmread(''run.csv'', '','', 2, 1);` reads which part of the file?'
+options:
+- id: a
+  text: It skips two rows and the first column
+  feedback: 'Correct: the offsets count from zero.'
+- id: b
+  text: It starts in row 2 and column 1
+  feedback: That would be true for a count from one.
+- id: c
+  text: It skips one row and two columns
+  feedback: Row comes first.
+- id: d
+  text: It reads two rows and one column
+  feedback: 'The numbers are offsets, not sizes.'
+answer: a
+hint: 'Offsets answer the question "how many are skipped?".'
+explanation: 'So for a file with two header lines and a text label in column 1, this reads exactly the numbers.'
+```
+
+````mcf-question
+id: ma-struct
+type: short_answer
+prompt: |-
+  What does this display? Separate the numbers with single spaces.
+
+  ```matlab
+  s(1).name = 'motor'; s(1).mass = 4;
+  s(2).name = 'gear';  s(2).mass = 7;
+  m = [s.mass];
+  [~, k] = max(m);
+  fprintf('%s %d\n', s(k).name, sum(m))
+  ```
+answer: gear 11
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`[s.mass]` collects the field from all elements.'
+explanation: '`m = [4 7]`. The largest is element 2 with the name `gear`, and the sum is 11.'
+````
+
+```mcf-question
+id: ma-tests
+type: multiple_select
+prompt: 'You wrote `y = clamp01(x)`, which should limit every element of an array to the range 0 to 1. Which tests could reveal a typical fault? Select all that apply.'
+options:
+- id: a
+  text: '`isequal(clamp01([0 1]), [0 1])`'
+- id: b
+  text: '`isequal(clamp01(0.5), clamp01(0.5))`'
+  feedback: 'It compares the function with itself and can never fail, however wrong the function is.'
+- id: c
+  text: '`isequal(clamp01([-1 0.5 2]), [0 0.5 1])`'
+- id: d
+  text: '`numel(clamp01(5)) > 0`'
+  feedback: 'Any returned number passes, right or wrong.'
+- id: e
+  text: '`isequal(size(clamp01(zeros(3,1))), [3 1])`'
+answer: [a, c, e]
+scoring: partial
+hint: Can the test fail if the function is wrong?
+explanation: 'The first checks the values, the second the shape, the third the boundaries. A test is only worth something if a wrong program fails it.'
+```
+
+:::mcf-end

@@ -1,0 +1,405 @@
+---
+id: argument-analysis
+title: 'Writing an argument analysis'
+description: |-
+  Turning notes into a short paper that states an argument, finds the step that matters most, assesses it, and reaches a verdict no stronger than its reasons.
+estimated_duration: PT60M
+learning_outcomes:
+  - id: choose-focus
+    statement: 'Choose the step of an argument that most deserves discussion, and say why.'
+  - id: write-verdict
+    statement: 'Word a verdict so that it matches what the criticism has shown.'
+  - id: structure-analysis
+    statement: 'Organize an analysis so that a reader can follow the argument and the assessment separately.'
+completion:
+  all:
+    - activity: argument-analysis-notes
+      requirement: viewed
+    - activity: argument-analysis-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: argument-analysis-notes
+title: 'From notes to a paper'
+:::
+
+# What is an analysis for?
+
+Your reader wants to know two things: *what is the argument, and how good is it?* They don't mainly want to know whether you agree with the conclusion. An analysis that says "I also think that tuition is too high" has changed the subject. An analysis that says "this gives us little reason to think that tuition is too high, because..." is doing the job, whatever its writer thinks about tuition.
+
+## A shape that works
+
+For a paper of 300 to 600 words:
+
+1. **Opening** (2 or 3 sentences). Who argues what, on what grounds, and your verdict. There should be no suspense.
+2. **The argument** (about a quarter). A faithful restatement with the structure made plain: which claims support which, and what is unstated. Use numbers if you'll refer back to them.
+3. **The step that matters** (about half). Pick the *one or two* places where the argument is most open to question. For each, say what is claimed, what would be needed, what is missing, and what difference this makes.
+4. **Credit** (short). What the argument does support, or how it could be repaired.
+5. **Close** (1 or 2 sentences). The verdict again, now earned.
+
+The order of 3 and 4 may be switched. What mustn't happen is that your criticism starts before the reader knows what is being criticized.
+
+## Choosing the step
+
+You'll usually find five or six things to say. Rank them with two questions:
+
+- **How much hangs on it?** Look at the map. A fault in a premise on which everything rests outranks a fault in one of three independent reasons.
+- **How sure am I that it is a fault?** Prefer a clear gap in a central step to a doubtful one.
+
+Then drop the small ones, or put them in one sentence. A paper that makes one point well beats a list of six.
+
+## The four-part criticism
+
+> **Claim → Need → Gap → Consequence**
+>
+> *The argument claims that...* For this to follow, *we would need...* But *the passage gives us only...*, and *it could just as well be that...* So *what has been shown is at most...*
+
+The rival has to be **specific to the case**. "There could be other factors" can be said about anything. "The meeting in March was about closing the pool, which would fill any room" can't.
+
+## Matching the verdict to the finding
+
+| What you've shown | What you may say | What you may *not* say |
+|---|---|---|
+| A premise is false | "The argument is unsound" (or "not cogent"); "the conclusion loses this support" | "The conclusion is false" |
+| A premise is unsupported | "We've been given no reason to accept..." | "It isn't true that..." |
+| The inference is invalid | "The conclusion doesn't follow" | "The premises are false" |
+| A strong rival explanation exists | "The evidence doesn't favour X over Y" | "Y is the real cause" |
+| One of several independent reasons fails | "This reason fails; the others need separate discussion" | "The case collapses" |
+| The evidence supports less than was claimed | "It supports the weaker claim that..." | "There's no evidence at all" |
+
+## Sentences that do some work
+
+- Use verbs of argument with care. An author *claims, argues, assumes, suggests, concedes*. An author *shows* or *proves* only if you agree that they've done it.
+- Put the reader in the picture: "The weak point is the step from 2 to 3."
+- Cut openings such as "Since the dawn of time" and "This is a very interesting topic".
+- Keep "I" for your own judgements ("I'll argue that...") if your instructor allows it. Don't hide behind "it is felt that".
+
+## Worked example 1: revising a paragraph
+
+The argument: *"When council meetings went online in March, about 90 people logged in. At the meetings in the hall last year, about 15 came. So online meetings let far more residents take part in the town's decisions."*
+
+A first draft:
+
+> This argument is a hasty generalization and also correlation is not causation. The author doesn't consider other factors. Also many old people can't use computers. In conclusion online meetings are not better.
+
+**Plan.** Diagnose, choose the central step, rebuild with claim, need, gap, consequence.
+
+**Solve.** *Diagnosis.* Two labels with no explanation. "Other factors" with no factor named. A new topic (old people) with no evidence. A verdict (online isn't better) that goes far beyond the criticism.
+
+*What is central?* The step from *logged in* to *take part in decisions*. A second gap: is the comparison like with like? The rebuilt version:
+
+> The figures show that many more people logged in to the March meeting than came to a typical meeting last year. The conclusion is about something else: *taking part* in the town's decisions. Someone who has a meeting open on a laptop while making supper has logged in, but hasn't necessarily spoken, asked a question or voted on anything. We'd need to know how many of the 90 did. There's also a question about the comparison, since one online meeting is set beside a whole year of ordinary ones. If the March agenda was unusually controversial, the hall might have been full as well. So the evidence gives some support to the claim that online meetings draw a larger audience. It doesn't yet show that they give more residents a say.
+
+**Check.** Is the restatement fair? Yes: it credits the numbers. Is each rival specific? Yes. Does the verdict match the finding? It grants a weaker claim and withholds the stronger one. No fallacy was named, and none was needed.
+
+## Worked example 2: planning a whole analysis
+
+> "Our city should copy Harbourview and ban leaf blowers. Since Harbourview's ban, noise complaints there have dropped by 40%. People have a right to quiet, and rakes work just as well."
+
+**Plan.** Standardize, map, rank the possible criticisms, then outline.
+
+**Solve.**
+
+> 1. Harbourview banned leaf blowers, and noise complaints then dropped by 40%.
+> 2. *(unstated)* The ban caused the drop, and a ban here would have a similar effect.
+> 3. People have a right to quiet.
+> 4. Rakes work just as well as leaf blowers.
+> 5. So, our city should ban leaf blowers.
+
+Map: `1 + 2 → 5, 3 → 5`, with 4 answering an expected objection (that a ban would make the work too hard).
+
+*Ranking.* Premise 2 carries the evidence, and there are clear rivals: did complaints about *leaf blowers* fall, or complaints of all kinds? Were other noise rules brought in? Premise 4 is doubtful for large grounds, and a good deal hangs on it, since it is the only thing said about costs. Premise 3 is plausible but too general: a right to quiet would also count against lawnmowers and children, so it needs a limit. A sensible paper would spend most of its length on 2, give a few sentences to 4, and mention 3 in one.
+
+*Verdict sentence.* "The Harbourview figure is a reason to look seriously at a ban, but without knowing which complaints fell, and what it cost to do without the machines, the letter doesn't show that we should copy it."
+
+**Check.** Could a supporter of the ban agree with that verdict? Yes. It's about the strength of this letter, not about leaf blowers.
+
+## Common mistakes
+
+- Spending two-thirds of the paper on summary.
+- Arguing about the topic and forgetting the argument.
+- Listing many small faults without saying which one matters.
+- A verdict in the last line that is stronger than anything in the body.
+- Writing "the author fails to consider" about something that wouldn't change anything.
+
+## Recap
+
+Verdict first, then the argument, then the step on which most hangs. Claim, need, gap, consequence. Name rivals that belong to *this* case. Give credit. End with a verdict that your reasons support.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: argument-analysis-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which opening for an analysis of the leaf-blower letter is best?'
+options:
+  - id: a
+    text: '"I hate leaf blowers too, so I agree with the author."'
+    feedback: 'It reports a preference and says nothing about how good the reasoning is.'
+  - id: b
+    text: |-
+      "The writer argues that our city should ban leaf blowers, mainly because complaints fell after a ban in Harbourview. I'll argue that this figure gives only weak support, since we aren't told which complaints fell or why."
+    feedback: 'Right: conclusion, main reason, verdict and its ground.'
+  - id: c
+    text: '"In this essay I will summarize the letter, then discuss it, and then give a conclusion."'
+    feedback: 'It describes any essay whatever.'
+  - id: d
+    text: |-
+      "Noise has troubled people for centuries. In today's modern world, leaf blowers are everywhere and in nearly every season, and so this is a topic that affects all of us in many different ways, whether we live in a city or in the country."
+    feedback: 'Nothing about the argument, and nothing that a reader could disagree with.'
+answer: b
+hint: 'After reading the opening, would you know what is argued and what the writer thinks of it?'
+explanation: |-
+  A good opening tells the reader who argues what, on what grounds, and how strong the case is found to be. The others delay, describe the format, or answer a different question.
+```
+
+```mcf-question
+id: p2
+type: matching
+prompt: 'Match each finding to a verdict that it supports.'
+premises:
+  - id: p1
+    text: 'The survey that the author relies on was answered only by the author''s subscribers.'
+  - id: p2
+    text: 'The author says that all of the city''s bridges were inspected, but two weren''t.'
+  - id: p3
+    text: 'The conclusion says "will", and the evidence points to a modest increase in the chance.'
+  - id: p4
+    text: 'One of the author''s three separate reasons turns out to be irrelevant.'
+responses:
+  - id: r1
+    text: '"The case now rests on the two reasons that remain."'
+  - id: r2
+    text: '"The evidence supports a weaker claim than the one stated."'
+  - id: r3
+    text: '"A premise is false, so the argument isn''t sound as it stands."'
+  - id: r4
+    text: '"The conclusion is false."'
+  - id: r5
+    text: '"The evidence doesn''t let us say anything about the public as a whole."'
+answer:
+  p1: r5
+  p2: r3
+  p3: r2
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'One verdict is left over because none of these findings supports it.'
+explanation: |-
+  A biased sample limits what can be generalized. A false premise makes an argument unsound. An overstated conclusion can be scaled down. Losing one independent reason leaves the others. None of the four shows that the conclusion itself is false.
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: |-
+  An argument has the map `1 + 2 → 3, 3 → 5, 4 → 5`. You've found a serious doubt about 1, a spelling mistake in 2, and a small doubt about 4. What should be the focus of a 400-word analysis?
+options:
+  - id: a
+    text: 'The spelling mistake, since it''s certain'
+    feedback: 'It''s certain and it doesn''t matter.'
+  - id: b
+    text: 'All three, with equal space for each'
+    feedback: 'The spelling mistake has no bearing on the argument, and the doubt about 4 is small.'
+  - id: c
+    text: 'The doubt about 1, explaining that 3 depends on it and that 4 is then the only support left for 5'
+    feedback: 'Right.'
+  - id: d
+    text: 'The doubt about 4, since it is directly connected to 5 on the map, and a doubt that is close to the conclusion is always the most serious one'
+    feedback: 'Being close to the conclusion on the map doesn''t make a doubt more serious.'
+answer: c
+hint: 'How much hangs on each, and how sure is the fault?'
+explanation: |-
+  1 and 2 are linked, so without 1 the whole line through 3 is gone, and 5 rests on 4 alone. That is what the reader most needs to know. The small doubt about 4 can take a sentence, because it's now all that is holding up the conclusion.
+```
+
+```mcf-question
+id: p4
+type: multiple_select
+prompt: |-
+  Here is a draft: "The author proves that the new timetable is better, but he commits an ad populum, and anyway there could be other factors. Therefore the new timetable is worse." Which problems does it have? Choose all that apply.
+options:
+  - id: a
+    text: 'Its last sentence doesn''t follow from the criticisms made.'
+  - id: b
+    text: 'It names a fallacy without saying what in the argument is at fault.'
+  - id: c
+    text: '"Other factors" isn''t tied to anything in the case.'
+  - id: d
+    text: 'It mentions the author''s conclusion.'
+  - id: e
+    text: 'It says "proves", though the writer goes on to criticize the argument.'
+answer: [a, b, c, e]
+scoring: partial
+hint: 'Go through it verb by verb.'
+explanation: |-
+  "Proves" grants success, and then the rest denies it. "Ad populum" needs an explanation: whose approval was appealed to, and why doesn't it bear on the matter here? "Other factors" should be named. A weak argument for "better" isn't an argument for "worse". Mentioning the conclusion is just what an analysis should do.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'The argument: "Since the bakery started opening at six, its daily sales have gone up by \$300. So opening early pays off." Which criticism is best?'
+options:
+  - id: a
+    text: '"There may be other factors that the author hasn''t thought of."'
+    feedback: 'True of nearly any argument. Which factors, and why here?'
+  - id: b
+    text: '"Correlation is not causation, so opening early doesn''t pay off."'
+    feedback: 'A slogan, and then a conclusion that hasn''t been supported.'
+  - id: c
+    text: |-
+      "Six o'clock is too early for most people to be buying bread, and the baker would do better to stay in bed and open at eight, as bakeries in most other towns have always done."
+    feedback: 'It argues about the topic, and the sales figure suggests that some people do come.'
+  - id: d
+    text: |-
+      "We're told about sales and not about the added cost. If two more hours of staff and power cost more than \$300 worth of sales brings in, opening early loses money."
+    feedback: 'Right: it says what "pays off" needs, and names the gap.'
+answer: d
+hint: 'What does "pays off" mean, and what have we been told?'
+explanation: |-
+  "Pays off" is about profit: the extra income must be greater than the extra cost. Only sales are reported. (A question about the cause is fair too, for example whether sales went up in the later hours as well. It would need to be put as specifically as this one is.)
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put these sentences into the order of a well-built criticism (claim, need, gap, consequence).'
+items:
+  - id: a
+    text: 'So the first month tells us very little either way, although a full year without an accident would begin to mean something.'
+  - id: b
+    text: 'The letter claims that the new crossing has made the street safer, because there were no accidents in its first month.'
+  - id: c
+    text: 'But the letter doesn''t say how many accidents there used to be, and if there were two a year, most months had none.'
+  - id: d
+    text: 'To support this, one month without accidents would have to be unusual for that street.'
+answer: [b, d, c, a]
+scoring: partial
+hint: 'State it before you test it.'
+explanation: |-
+  The claim is reported first, with its reason. Then comes what would have to be true for the reason to count, followed by what's missing and a specific possibility. The consequence is limited to what has been shown, and it adds what evidence would help.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: argument-analysis-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Your analysis has shown that an author''s only study was too small to show anything. Which closing sentence is justified?'
+options:
+  - id: a
+    text: '"So the question remains open, and a larger study would be needed to settle it."'
+    feedback: 'Right.'
+  - id: b
+    text: '"So the treatment doesn''t work."'
+    feedback: 'A study too small to detect an effect doesn''t show that there isn''t one.'
+  - id: c
+    text: '"So the author has misled the public on purpose in order to sell more of the treatment."'
+    feedback: 'Nothing has been said about intentions.'
+  - id: d
+    text: '"So no study could ever settle the matter."'
+    feedback: 'A larger one might.'
+answer: a
+hint: 'What does "too small to show anything" tell us about the treatment itself?'
+explanation: 'Removing the support takes us back to where we were before the argument. It doesn''t move us to the opposite conclusion.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: '"Visitors to the museum rate it 4.8 out of 5. So the city should double its grant." Which is the most important gap to discuss?'
+options:
+  - id: a
+    text: 'The rating may have been rounded up from 4.75.'
+    feedback: 'True or not, it would change nothing.'
+  - id: b
+    text: 'Museums aren''t as popular as cinemas, and most people would rather see a film than an exhibition on a free evening.'
+    feedback: 'The argument doesn''t say that they are.'
+  - id: c
+    text: 'Some visitors gave a rating lower than 4.8.'
+    feedback: 'That''s how averages work.'
+  - id: d
+    text: 'Nothing links satisfied visitors with a need for more money, or shows what the extra money would do.'
+    feedback: 'Right: the central step has nothing under it.'
+answer: d
+hint: 'Grant the premise completely. How far is it still to the conclusion?'
+explanation: |-
+  Even with perfect ratings, it wouldn't follow that a grant should be doubled. We'd need to know what the money is for, and what it would otherwise be used for. When granting the premise leaves you no closer to the conclusion, the inference is the place to press.
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'Which sentences could belong in the part of an analysis that **restates** the argument? Choose all that apply.'
+options:
+  - id: a
+    text: '"Unfortunately, she knows nothing about business."'
+  - id: b
+    text: '"I''d use a repair shop myself."'
+  - id: c
+    text: '"She seems to assume that people would use such a shop if there were one, though she doesn''t say so."'
+  - id: d
+    text: '"This is a weak reason, because most broken goods aren''t worth repairing."'
+  - id: e
+    text: '"The writer''s main reason is that repair shops keep goods out of the landfill."'
+answer: [c, e]
+scoring: partial
+hint: 'Restating reports, without judging and without adding your own preferences.'
+explanation: |-
+  The first reports a reason, and the second reports an assumption and marks it as unstated. The third is a personal attack. The fourth may be a good point, and it belongs in the assessment. The fifth isn't about the argument.
+```
+
+```mcf-question
+id: c4
+type: true_false
+prompt: 'True or false: an analysis should say whether its writer agrees with the conclusion of the argument.'
+answer: false
+hint: 'What two things does the reader want to know?'
+explanation: |-
+  False. The reader wants to know what the argument is and how well its reasons support its conclusion. You may believe the conclusion and still find the argument poor, or the reverse. Some assignments also ask for your own position. Then give reasons for it, in a separate part.
+```
+
+```mcf-question
+id: c5
+type: multiple_choice
+prompt: |-
+  Which rival explanation is worded best for a criticism of this argument? "Since the school moved its start to 9 a.m., fewer students have been late. Teenagers just need more sleep."
+options:
+  - id: a
+    text: '"Teenagers don''t need more sleep. They need less screen time, more exercise and a proper breakfast before they leave for school in the morning."'
+    feedback: 'It denies the conclusion without giving a reason.'
+  - id: b
+    text: '"There could be many other reasons."'
+    feedback: 'Which?'
+  - id: c
+    text: '"A later start also gives slow buses more time to arrive, so fewer late students doesn''t show that they were sleeping more."'
+    feedback: 'Right: it accounts for the same fact in a different way, in this case.'
+  - id: d
+    text: '"Correlation doesn''t imply causation."'
+    feedback: 'The change of time probably *did* cause the drop in lateness. The question is how.'
+answer: c
+hint: 'The change of time may well be the cause. What is doubtful is the part about sleep.'
+explanation: |-
+  The premise supports "the later start reduced lateness". The conclusion is about *why*. The bus explanation fits the same evidence without any change in sleep. A survey of bedtimes, or lateness figures for those who walk, would help to tell the two apart.
+```
+
+:::mcf-end

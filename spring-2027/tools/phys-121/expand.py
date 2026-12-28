@@ -1,5 +1,5 @@
 """One-way helper: turns the authors' shorthand drafts into MCF 1.1 lessons and collects the answer checks.
-Usage: python3 expand.py DRAFTS_DIR PACKAGE_DIR. After the first release edit the .mcf files directly (see HANDOFF.md)."""
+Usage: python3 expand.py DRAFTS_DIR PACKAGE_DIR. After the first release edit the .mcf files directly (see README.md)."""
 import sys, re, os, glob, random, hashlib, json, yaml
 D, P = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +44,7 @@ def question(raw, lesson, where):
         o += f"answer: {key[0]}\n" if kind == "mc" else f"answer: [{', '.join(key)}]\nscoring: partial\n"
     elif kind == "num":
         o += f"answer: {number(rest[0])}\n"
-        u = rest[1] if len(rest) > 1 else "-"
+        u = (rest[1] if len(rest) > 1 else "-").replace("^2", "²").replace("^3", "³").replace("^-1", "⁻¹").replace("^-3", "⁻³")
         if u != "-": o += f"unit: '{u}'\n"
         rel, ab = 0.02, None
         for r in rest[2:]:

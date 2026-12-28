@@ -285,7 +285,7 @@ options:
     text: 'The three should be added, which gives 3 in 10.'
     feedback: 'For "and" we multiply, using *conditional* probabilities.'
   - id: c
-    text: 'Probabilities have no place in court.'
+    text: 'Probabilities have no place in court, because a person either was in the car or wasn''t, whatever the numbers may say.'
     feedback: 'They can be used, with care.'
   - id: d
     text: 'The answer should be 1 in 100.'

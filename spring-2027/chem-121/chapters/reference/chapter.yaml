@@ -1,0 +1,9 @@
+id: reference
+title: "Reference"
+description: "Formula sheet, data tables, method guide and sources."
+lessons:
+  - lessons/01-formulas.mcf
+  - lessons/02-data.mcf
+  - lessons/03-ions-notation.mcf
+  - lessons/04-methods.mcf
+  - lessons/05-sources.mcf

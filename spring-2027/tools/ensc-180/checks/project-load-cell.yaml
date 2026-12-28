@@ -1,0 +1,10 @@
+samples:
+- []
+- - norun
+questions:
+  lc-row: 'D=dlmread(''load_cell.csv'','','',1,0);disp(find(D(:,2)==-1))'
+  lc-line-max: 'D=dlmread(''load_cell.csv'','','',1,0);D(14,:)=[];disp(max(abs(D(:,1)-polyval(polyfit(D(:,2),D(:,1),1),D(:,2)))))'
+  lc-quad-rmse: 'D=dlmread(''load_cell.csv'','','',1,0);D(14,:)=[];disp(sqrt(mean((D(:,1)-polyval(polyfit(D(:,2),D(:,1),2),D(:,2))).^2)))'
+  lc-repeat: 'D=dlmread(''load_cell.csv'','','',1,0);D(14,:)=[];s=0;for k=unique(D(:,1))'',w=D(D(:,1)==k,2);s=s+sum((w-mean(w)).^2);end;disp(sqrt(s/17))'
+  lc-decision: 'D=dlmread(''load_cell.csv'','','',1,0);D(14,:)=[];C=dlmread(''load_cell_check.csv'','','',1,0);e=@(n)max(abs(C(:,1)-polyval(polyfit(D(:,2),D(:,1),n),C(:,2))));assert(e(1)>.12&&e(1)<.135&&e(2)>.045&&e(2)<.06)'
+  lc-extrapolate: 'D=dlmread(''load_cell.csv'','','',1,0);assert(max(D(:,2))<10.7)'

@@ -1,0 +1,722 @@
+# Interactive figures and code exercises to add to ENSC 180. "after" is the exact "## " heading in the lesson's notes activity.
+# code_exercises use the fields of the MCF 1.2 `code` question (language, starter, solution, tests). In each test `input` is a
+# script that runs after the learner's code, and `expected` is what it prints. verify_exercises.py runs all of them in Octave.
+course: spring-2027-ensc-180
+figures:
+  - id: loop-stepper
+    lesson: loops
+    after: "`while`: repeat until something is true"
+    kind: step-through table
+    learner_changes: "Steps forward and back through Heron's method; chooses the number S and the start value."
+    formulas: ["x_new = (x + S/x)/2", "stop when |x_new - x| <= tol*|x_new|"]
+    parameters: {S: "[1, 100] step 1, start 20", x0: "[0.5, 50] step 0.5, start 5", tol: "choice 1e-2, 1e-4, 1e-8"}
+    notice: "The number of correct digits roughly doubles per pass, and a bad start costs only a few extra passes."
+    question: "With S = 20, x0 = 5 and tol = 1e-4: how many passes are needed? (3: 4.5, 4.47222, 4.47214.)"
+  - id: float-ruler
+    lesson: floating-point
+    after: "The gap between neighbours: `eps`"
+    kind: number line with zoom
+    learner_changes: "Number of mantissa bits m and the point x; the marks show all storable numbers."
+    formulas: ["gap = 2^(floor(log2(x)) - m)"]
+    parameters: {m: "[2, 8] step 1, start 3", x: "[0.5, 16] step 0.05, start 1.3"}
+    notice: "The gap doubles at every power of two, and the relative rounding error stays below 2^-(m+1)."
+    question: "With m = 3, which stored number is nearest to 5.3? (5.5: the gap between 4 and 8 is 0.5.)"
+  - id: crossing-lines
+    lesson: linear-systems
+    after: "Check 2: the condition number"
+    kind: adjustable plot (2D)
+    learner_changes: "Angle between two lines, and a small shift of one of them."
+    formulas: ["line 1: y = 0", "line 2: y = tan(a) (x - 1) + s", "crossing x = 1 - s/tan(a)", "cond of unit normals = cot(a/2)"]
+    parameters: {a: "[1, 90] degrees step 1, start 60", s: "[-0.1, 0.1] step 0.01, start 0"}
+    notice: "The same shift s moves the crossing point by s/tan(a): hardly at 60 degrees, and by several units at 1 degree."
+    question: "s = 0.05. For which angle does the crossing move by 1? (tan(a) = 0.05: about 2.9 degrees.)"
+  - id: runge-nodes
+    lesson: interpolation
+    after: "One polynomial through everything?"
+    kind: adjustable plot
+    learner_changes: "Number of points n; choice of polynomial, linear or cubic spline."
+    formulas: ["f(x) = 1/(1 + 25 x^2) on [-1, 1]", "equally spaced nodes x_i = -1 + 2 i/(n - 1)"]
+    parameters: {n: "[3, 15] step 2, start 5", method: "choice polynomial, linear, spline"}
+    notice: "More points make the polynomial worse near the ends; the spline and the broken line improve."
+    question: "For the polynomial: does the largest error fall or rise from n = 9 to n = 13? (It rises.)"
+  - id: drag-the-line
+    lesson: least-squares
+    after: "Residuals and the least-squares idea"
+    kind: draggable plot
+    learner_changes: "Slope m and intercept b of the line; one data point can be dragged up and down."
+    formulas: ["S = sum (y_i - m x_i - b)^2", "data (0,0.1) (2,2.1) (4,3.8) (6,6.2) (8,7.8)", "best line m = 0.975, b = 0.100, S = 0.115"]
+    parameters: {m: "[0, 2] step 0.025, start 0.5", b: "[-2, 3] step 0.05, start 1", y5: "[4, 14] step 0.2, start 7.8"}
+    notice: "S is shown as squares on the residuals. One wild point pulls the best line toward itself."
+    question: "Raise the last point to 13.8 (6 mm too much). By how much does the best slope change? (By 6*4/40 = 0.6.)"
+  - id: v-curve
+    lesson: differentiation
+    after: "Why not take $h=10^{-15}$?"
+    kind: adjustable log-log plot
+    learner_changes: "Step size h; forward or central difference; point x."
+    formulas: ["f = sin", "forward error ~ h/2 |f''| + 2 eps/h", "central error ~ h^2/6 |f'''| + eps/h", "eps = 1.1e-16"]
+    parameters: {log10h: "[-15, 0] step 0.25, start -3", method: "choice forward, central", x: "[0.2, 1.4] step 0.1, start 1"}
+    notice: "The error falls with slope 1 or 2 until rounding takes over and it rises with slope -1."
+    question: "Which exponent gives the smallest error for the forward difference? (About -8; for the central difference about -5.)"
+  - id: newton-tangents
+    lesson: root-finding
+    after: "Newton's method: fast and risky"
+    kind: adjustable plot with stepper
+    learner_changes: "Start value x0; next step; function."
+    formulas: ["x_new = x - f(x)/f'(x)", "f1 = x^2 - 3", "f2 = x^3 - 2x + 2 (cycle 0, 1, 0, ...)", "f3 = atan(x) (diverges for |x0| > 1.39)"]
+    parameters: {x0: "[-3, 3] step 0.05, start 1 (for f1 skip 0, where the tangent is flat)", f: "choice f1, f2, f3"}
+    notice: "The same method converges, cycles or runs away, depending only on the start."
+    question: "For f3, find the largest start (to 0.05) from which the iteration still converges. (1.35; the limit is 1.392.)"
+  - id: euler-step
+    lesson: euler-method
+    after: "Stability: when a large step explodes"
+    kind: simulation plot
+    learner_changes: "Step h and rate lambda; exact curve as a background."
+    formulas: ["y' = -lambda y, y(0) = 1", "y_(k+1) = (1 - lambda h) y_k", "exact exp(-lambda t)"]
+    parameters: {lambda: "[1, 10] step 0.5, start 4", h: "[0.01, 0.6] step 0.01, start 0.1", t_end: "3 (fixed)"}
+    notice: "h < 1/lambda: smooth but too low. Between 1/lambda and 2/lambda: zigzag that dies out. Above: growth."
+    question: "lambda = 4. At which h does the zigzag neither grow nor shrink? (0.5.)"
+  - id: alias-wheel
+    lesson: sampling-sound
+    after: "How fast must you sample?"
+    kind: adjustable plot
+    learner_changes: "Signal frequency f and sampling rate Fs; toggle the alias curve."
+    formulas: ["samples sin(2 pi f n/Fs)", "alias = |f - Fs*round(f/Fs)|"]
+    parameters: {f: "[0.5, 20] Hz step 0.5, start 3", Fs: "[5, 40] Hz step 1, start 10"}
+    notice: "The dots never change when f grows by Fs. Above Fs/2 the apparent frequency runs backwards."
+    question: "Fs = 10 Hz. Which three other frequencies below 20 Hz look like 3 Hz? (7, 13 and 17 Hz.)"
+  - id: average-length
+    lesson: filtering
+    after: "The moving average"
+    kind: adjustable plot
+    learner_changes: "Number of points M and noise level; centred or causal filter."
+    formulas: ["y[n] = (1/M) sum x[n-k], k = 0..M-1", "noise sigma/sqrt(M)", "delay (M-1)/2 samples"]
+    parameters: {M: "[1, 41] step 2, start 5", sigma: "[0, 1] step 0.05, start 0.4", centred: "boolean"}
+    notice: "Noise falls with the square root of M, while the edge becomes M samples wide."
+    question: "How large must M be to halve the noise of M = 5? (20; with odd values 21.)"
+  - id: edge-pixels
+    lesson: image-filters
+    after: "Convolution with a kernel"
+    kind: clickable grid
+    learner_changes: "Clicks a pixel of an 8 by 8 image; chooses the kernel (box, Sobel x, sharpen); edits pixel values."
+    formulas: ["out = sum over the 3 by 3 window of weight*pixel"]
+    parameters: {pixels: "0 to 255, start: left half 20, right half 200", kernel: "choice box, sobel_x, sharpen"}
+    notice: "The nine products are shown. Flat areas give 0 for Sobel and the original value for box and sharpen."
+    question: "What does Sobel x give beside the edge? ((200 - 20)*4 = 720.)"
+  - id: arm-drag
+    lesson: arm-kinematics
+    after: "Inverse kinematics with the cosine rule"
+    kind: draggable geometry (2D)
+    learner_changes: "Drags the target or moves the two joint sliders; elbow up or down."
+    formulas: ["cos t2 = (r^2 - L1^2 - L2^2)/(2 L1 L2)", "t1 = atan2(y,x) - atan2(L2 sin t2, L1 + L2 cos t2)", "det J = L1 L2 sin t2"]
+    parameters: {L1: "[0.3, 0.8] step 0.05, start 0.5", L2: "[0.2, 0.6] step 0.05, start 0.4", target: "disc of radius 1.4"}
+    notice: "Two solutions inside the ring, one on its edge, none outside; near the edge a small motion of the target needs large joint motion."
+    question: "L1 = 0.5, L2 = 0.4: at which distance r is the elbow at a right angle? (sqrt(0.41) = 0.64.)"
+  - id: robot-drive
+    lesson: mobile-robots
+    after: "Steering to a goal"
+    kind: simulation (2D)
+    learner_changes: "Gain k, start heading, goal position; error in the assumed track width for the odometry ghost."
+    formulas: ["omega = k*wrap(atan2(yg-y, xg-x) - theta)", "v = min(0.8 d, 0.5)", "ghost: d_theta = (sR - sL)/b_assumed"]
+    parameters: {k: "[0.5, 5] 1/s step 0.25, start 2", theta0: "[-180, 180] deg step 15, start 90", b_error: "[-10, 10] % step 1, start 0"}
+    notice: "A small gain makes a wide arc. With a track-width error the ghost leaves the true path only after turns."
+    question: "Set b_error to 5% and drive straight ahead (goal in the direction of the heading). How far apart are robot and ghost? (0: straight driving doesn't use the track width.)"
+  - id: ber-link
+    lesson: noise-ber
+    after: "Signal-to-noise ratio"
+    kind: adjustable plot with counter
+    learner_changes: "Eb/N0 in dB; button that sends 1000 more bits."
+    formulas: ["sigma = 1/sqrt(2*10^(dB/10))", "Pe = 0.5*erfc(sqrt(10^(dB/10)))", "relative standard error 1/sqrt(errors)"]
+    parameters: {dB: "[-4, 10] step 0.5, start 4", bits_per_click: "1000"}
+    notice: "The two bell curves separate, the shaded tail shrinks, and the counted BER settles only after many errors."
+    question: "At 4 dB (theory 0.0125), how many bits give about 100 errors? (8000.)"
+code_exercises:
+  - id: ex-parallel
+    title: "Parallel resistors"
+    lesson: expressions
+    after: "Recap"
+    language: matlab
+    prompt: 'Three resistors `R1`, `R2`, `R3` (in ohms) are connected in parallel. Their total is $R=\dfrac{1}{\frac1{R_1}+\frac1{R_2}+\frac1{R_3}}$. Complete the function so that it returns this value.'
+    starter: |
+      function R = parallel3(R1, R2, R3)
+      R = 1/R1 + 1/R2 + 1/R3;
+      end
+    solution: |
+      function R = parallel3(R1, R2, R3)
+      R = 1/(1/R1 + 1/R2 + 1/R3);
+      end
+    hint: "The starter computes the denominator only. The total of a parallel circuit is smaller than the smallest resistor."
+    tests:
+      - {description: "Three equal resistors give a third", input: "disp(parallel3(6,6,6))", expected: "2"}
+      - {description: "A mixed case", input: "fprintf('%.4f\\n', parallel3(10,20,30))", expected: "5.4545"}
+      - {description: "A huge third resistor changes nothing", input: "fprintf('%.3f\\n', parallel3(3,6,1e12))", expected: "2.000"}
+  - id: ex-table-print
+    title: "Print a table without a loop"
+    lesson: scripts-output
+    after: "Worked example 1: a table with no loop"
+    language: matlab
+    prompt: |-
+      Write `print_table(t, v)`, which prints one line per sample: the time with one decimal, a comma, a space, the speed with two decimals. `t` and `v` may be rows or columns. Don't use a loop.
+    starter: |
+      function print_table(t, v)
+      fprintf('%.1f, %.2f\n', t, v)
+      end
+    solution: |
+      function print_table(t, v)
+      M = [t(:)'; v(:)'];          % one column per line of output
+      fprintf('%.1f, %.2f\n', M)
+      end
+    hint: "`fprintf` takes values down the columns of its arguments. Which matrix has the pair (t, v) in each column?"
+    tests:
+      - {description: "Row vectors", input: "print_table([0 0.5 1], [0 2.25 4])", expected: "0.0, 0.00\n0.5, 2.25\n1.0, 4.00"}
+      - {description: "Column vectors", input: "print_table([1; 2], [10; 20.5])", expected: "1.0, 10.00\n2.0, 20.50"}
+  - id: ex-checkerboard
+    title: "A checkerboard matrix"
+    lesson: creating-arrays
+    after: "Worked example 2: a structured matrix"
+    language: matlab
+    prompt: |-
+      Return an `n`-by-`n` matrix of zeros and ones in a checkerboard pattern with a 1 at position (1, 1). It must work for odd and even `n`.
+    starter: |
+      function B = board(n)
+      B = zeros(n);
+      B(1:2:end, 1:2:end) = 1;
+      end
+    solution: |
+      function B = board(n)
+      B = zeros(n);
+      B(1:2:end, 1:2:end) = 1;
+      B(2:2:end, 2:2:end) = 1;
+      end
+    hint: "The starter fills the odd rows. Which positions of the even rows are still missing?"
+    tests:
+      - {description: "Size 3", input: "disp(board(3))", expected: "1 0 1\n0 1 0\n1 0 1"}
+      - {description: "Size 4: the sum is half of 16", input: "B = board(4); fprintf('%d %d %d\\n', sum(B(:)), B(4,4), B(4,3))", expected: "8 1 0"}
+      - {description: "Size 1", input: "disp(board(1))", expected: "1"}
+  - id: ex-longest-run
+    title: "Longest run above a limit"
+    lesson: loops
+    after: "Loop or vector?"
+    language: matlab
+    prompt: |-
+      A cooling system is in danger if the temperature stays above a limit for many samples *in a row*. Return the length of the longest unbroken run of samples with `T(k) > lim`.
+    starter: |
+      function best = longest_run(T, lim)
+      best = 0; run = 0;
+      for k = 1:numel(T)
+          if T(k) > lim
+              run = run + 1;
+          end
+          best = max(best, run);
+      end
+      end
+    solution: |
+      function best = longest_run(T, lim)
+      best = 0; run = 0;
+      for k = 1:numel(T)
+          if T(k) > lim
+              run = run + 1;
+          else
+              run = 0;             % the run is broken
+          end
+          best = max(best, run);
+      end
+      end
+    hint: "The starter counts all samples above the limit. What must happen when a sample is not above it?"
+    tests:
+      - {description: "Runs of 1, 3 and 2", input: "disp(longest_run([9 5 9 9 9 1 9 9], 8))", expected: "3"}
+      - {description: "Equal to the limit doesn't count", input: "disp(longest_run([8 8 8], 8))", expected: "0"}
+      - {description: "Empty input", input: "disp(longest_run([], 8))", expected: "0"}
+      - {description: "Run at the end", input: "disp(longest_run([1 9 1 9 9], 8))", expected: "2"}
+  - id: ex-fare
+    title: "A fare with zones"
+    lesson: decisions
+    after: "Worked example 2: boundaries of a tariff"
+    language: matlab
+    prompt: |-
+      A made-up bus fare: 3.00 dollars up to and including 5 km, 4.50 up to and including 12 km, 6.00 beyond. Riders under 13 pay half. A negative distance is an error with the text `fare: distance must not be negative`. Complete the function.
+    starter: |
+      function c = fare(km, age)
+      if km < 5
+          c = 3;
+      elseif km < 12
+          c = 4.5;
+      else
+          c = 6;
+      end
+      end
+    solution: |
+      function c = fare(km, age)
+      if km < 0
+          error('fare: distance must not be negative')
+      elseif km <= 5
+          c = 3;
+      elseif km <= 12
+          c = 4.5;
+      else
+          c = 6;
+      end
+      if age < 13
+          c = c/2;
+      end
+      end
+    hint: "Test the boundaries 5 and 12 exactly. The reduction applies to every zone, so it needs its own `if`."
+    tests:
+      - {description: "Boundaries for adults", input: "fprintf('%.2f ', fare(5,30), fare(12,30), fare(12.1,30))", expected: "3.00 4.50 6.00"}
+      - {description: "Children", input: "fprintf('%.2f ', fare(4,12), fare(8,12), fare(8,13))", expected: "1.50 2.25 4.50"}
+      - {description: "Invalid input", input: "try, fare(-1,20), catch e, disp(e.message), end", expected: "fare: distance must not be negative"}
+  - id: ex-normalize
+    title: "Scale each column"
+    lesson: elementwise
+    after: "Compatible sizes"
+    language: matlab
+    prompt: |-
+      Scale every column of `A` to the range 0 to 1: subtract the smallest value of the column and divide by its range. A constant column becomes all zeros. No loops.
+    starter: |
+      function B = scale_columns(A)
+      B = (A - min(A(:)))/(max(A(:)) - min(A(:)));
+      end
+    solution: |
+      function B = scale_columns(A)
+      lo = min(A, [], 1);
+      r = max(A, [], 1) - lo;
+      r(r == 0) = 1;               % constant column: 0/1 = 0
+      B = (A - lo)./r;
+      end
+    hint: "`min(A,[],1)` is a row with one value per column, and it expands when you subtract it."
+    tests:
+      - {description: "Two columns of different size", input: "disp(scale_columns([0 100; 5 300; 10 200]))", expected: "0 0\n0.5000 1.0000\n1.0000 0.5000"}
+      - {description: "Constant column", input: "disp(scale_columns([7 1; 7 3]))", expected: "0 0\n0 1"}
+  - id: ex-replace-outliers
+    title: "Remove impossible readings"
+    lesson: logical-indexing
+    after: "A logical array as an index"
+    language: matlab
+    prompt: |-
+      Humidity must lie between 0 and 100 (both allowed). Return the valid values of `h` in their original order and the number of rejected ones. No loops.
+    starter: |
+      function [good, nbad] = clean_humidity(h)
+      good = h(h > 0 & h < 100);
+      nbad = 0;
+      end
+    solution: |
+      function [good, nbad] = clean_humidity(h)
+      ok = h >= 0 & h <= 100;
+      good = h(ok);
+      nbad = sum(~ok);
+      end
+    hint: "Store the condition in a variable and use it twice. Check the two limits."
+    tests:
+      - {description: "Typical", input: "[g,n] = clean_humidity([45 -999 60 101 0]); disp(g), disp(n)", expected: "45 60 0\n2"}
+      - {description: "Limits are valid", input: "[g,n] = clean_humidity([0 100]); disp(g), disp(n)", expected: "0 100\n0"}
+      - {description: "NaN is rejected", input: "[g,n] = clean_humidity([NaN 50]); disp(g), disp(n)", expected: "50\n1"}
+  - id: ex-debug-median
+    title: "Find the fault: a sliding maximum"
+    lesson: debug-verify
+    after: "Worked example 1: find the fault"
+    language: matlab
+    prompt: |-
+      `slide_max(x, w)` should return, for each window of `w` neighbouring values, the largest one. So the result has `numel(x)-w+1` elements. The code has **two** faults. Write a small test case with a known answer, find both and repair them.
+    starter: |
+      function m = slide_max(x, w)
+      n = numel(x) - w;
+      m = zeros(1, n);
+      for k = 1:n
+          m(k) = max(x(k:k+w));
+      end
+      end
+    solution: |
+      function m = slide_max(x, w)
+      n = numel(x) - w + 1;
+      m = zeros(1, n);
+      for k = 1:n
+          m(k) = max(x(k:k+w-1));
+      end
+      end
+    hint: "How many elements does `k:k+w` have? With `w = 1` the function must return `x` itself."
+    tests:
+      - {description: "Windows of 2", input: "disp(slide_max([3 1 4 1 5], 2))", expected: "3 4 4 5"}
+      - {description: "Windows of 1 return x", input: "disp(slide_max([3 1 2], 1))", expected: "3 1 2"}
+      - {description: "One window", input: "disp(slide_max([3 7 2], 3))", expected: "7"}
+  - id: ex-clean-csv
+    title: "Mean and count from a file"
+    lesson: files
+    after: "Cleaning"
+    language: matlab
+    prompt: |-
+      Write `[m, n] = column_mean(file, col)`. It reads a CSV file with one header line and returns the mean of the valid values in column `col` and their number. The code −999 marks a missing value. Test it with `tank_log.csv`.
+    starter: |
+      function [m, n] = column_mean(file, col)
+      D = dlmread(file, ',', 1, 0);
+      m = mean(D(:,col));
+      n = size(D,1);
+      end
+    solution: |
+      function [m, n] = column_mean(file, col)
+      D = dlmread(file, ',', 1, 0);
+      v = D(:,col);
+      v = v(v ~= -999);
+      m = mean(v);
+      n = numel(v);
+      end
+    hint: "Print the smallest value of the column first. Then select, then average."
+    tests:
+      - {description: "Level", input: "[m,n] = column_mean('tank_log.csv', 2); fprintf('%.2f %d\\n', m, n)", expected: "56.49 9"}
+      - {description: "Temperature", input: "[m,n] = column_mean('tank_log.csv', 3); fprintf('%.3f %d\\n', m, n)", expected: "18.833 9"}
+      - {description: "A column without gaps", input: "[m,n] = column_mean('tank_log.csv', 1); fprintf('%g %d\\n', m, n)", expected: "270 10"}
+  - id: ex-quadratic
+    title: "Roots without cancellation"
+    lesson: floating-point
+    after: "Worked example 2: a quadratic with a trap"
+    language: matlab
+    prompt: |-
+      Return both real roots of $x^2+bx+c=0$ in a row, the one with the larger absolute value first, for $b\ne0$ and a positive discriminant. The small root must be accurate even for `b = -1e9`, `c = 1`.
+    starter: |
+      function r = safe_roots(b, c)
+      d = sqrt(b^2 - 4*c);
+      r = [(-b + d)/2, (-b - d)/2];
+      end
+    solution: |
+      function r = safe_roots(b, c)
+      d = sqrt(b^2 - 4*c);
+      q = -(b + sign(b)*d)/2;      % both terms have the same sign: no cancellation
+      r = [q, c/q];                % the product of the roots is c
+      end
+    hint: "Compute the large root with the sign that adds, then use $x_1x_2=c$."
+    tests:
+      - {description: "Easy case", input: "disp(safe_roots(-3, 2))", expected: "2 1"}
+      - {description: "The trap", input: "r = safe_roots(-1e9, 1); fprintf('%.6e\\n', r(2))", expected: "1.000000e-09"}
+      - {description: "Positive b", input: "disp(safe_roots(5, 6))", expected: "-3 -2"}
+  - id: ex-rod
+    title: "Temperatures along a rod"
+    lesson: linear-systems
+    after: "Worked example 2: temperatures along a rod"
+    language: matlab
+    prompt: |-
+      The `n` interior points of a rod obey $-T_{i-1}+2T_i-T_{i+1}=0$; the ends are held at `Ta` and `Tb`. Build the matrix and the right-hand side and return the `n` temperatures as a column. It must also work for `n = 1`.
+    starter: |
+      function T = rod(n, Ta, Tb)
+      A = 2*eye(n);                % the neighbours are missing
+      b = zeros(n,1);
+      b(1) = Ta;
+      b(n) = Tb;
+      T = A\b;
+      end
+    solution: |
+      function T = rod(n, Ta, Tb)
+      A = 2*eye(n);
+      for i = 1:n-1
+          A(i,i+1) = -1;
+          A(i+1,i) = -1;
+      end
+      b = zeros(n,1);
+      b(1) = b(1) + Ta;
+      b(n) = b(n) + Tb;            % for n = 1 both ends act on the same point
+      T = A\b;
+      end
+    hint: "Without heat sources the temperatures lie on a straight line between the ends. This is your test."
+    tests:
+      - {description: "Three points", input: "fprintf('%.2f ', rod(3, 0, 100))", expected: "25.00 50.00 75.00"}
+      - {description: "One point is the mean of the ends", input: "fprintf('%.2f\\n', rod(1, 20, 60))", expected: "40.00"}
+      - {description: "Equal ends", input: "fprintf('%.1f ', rod(4, 15, 15))", expected: "15.0 15.0 15.0 15.0"}
+  - id: ex-power-fit
+    title: "Fit a power law"
+    lesson: least-squares
+    after: "Models that become linear"
+    language: matlab
+    prompt: |-
+      Fit $y=Cx^p$ to positive data by least squares on the logarithms. Return `C`, `p` and the RMSE in the units of `y`.
+    starter: |
+      function [C, p, rmse] = power_fit(x, y)
+      q = polyfit(log(x), log(y), 1);
+      p = q(1);
+      C = q(2);
+      rmse = sqrt(mean((log(y) - polyval(q, log(x))).^2));
+      end
+    solution: |
+      function [C, p, rmse] = power_fit(x, y)
+      q = polyfit(log(x), log(y), 1);
+      p = q(1);
+      C = exp(q(2));
+      rmse = sqrt(mean((y - C*x.^p).^2));
+      end
+    hint: "Create data with known C and p and see which outputs are wrong."
+    tests:
+      - {description: "Exact data are recovered", input: "x = 1:5; [C,p,e] = power_fit(x, 3*x.^2); fprintf('%.4f %.4f %d\\n', C, p, e < 1e-9)", expected: "3.0000 2.0000 1"}
+      - {description: "Falling power law", input: "x = [1 2 4 8]; [C,p] = power_fit(x, 10./x); fprintf('%.4f %.4f\\n', C, p)", expected: "10.0000 -1.0000"}
+      - {description: "Slightly noisy data", input: "[C,p,e] = power_fit([1 2 3 4], [2.1 7.8 18.4 31.5]); fprintf('%.3f %.3f %.3f\\n', C, p, e)", expected: "2.073 1.964 0.275"}
+  - id: ex-dice
+    title: "Simulate a system with a spare part"
+    lesson: statistics-simulation
+    after: "Estimating by counting"
+    language: matlab
+    prompt: |-
+      A pump station needs at least 2 of its 3 pumps. Each pump works on a given day with probability `p`, independently. Estimate the probability that the station works, with `N` simulated days, and return the standard error as well. (Exact: $3p^2-2p^3$.)
+    starter: |
+      function [P, se] = station(p, N)
+      up = rand(1, N) < p;         % only one pump
+      P = mean(up);
+      se = 0;
+      end
+    solution: |
+      function [P, se] = station(p, N)
+      up = rand(3, N) < p;         % one column per day
+      works = sum(up, 1) >= 2;
+      P = mean(works);
+      se = sqrt(P*(1-P)/N);
+      end
+    hint: "Three rows, N columns; count the working pumps in each column."
+    tests:
+      - {description: "p = 0.9 agrees with 0.972", input: "rng(1); P = station(0.9, 2e5); disp(abs(P - 0.972) < 0.003)", expected: "1"}
+      - {description: "p = 0.5 agrees with 0.5", input: "rng(2); P = station(0.5, 2e5); disp(abs(P - 0.5) < 0.008)", expected: "1"}
+      - {description: "Limits", input: "disp([station(0, 100), station(1, 100)])", expected: "0 1"}
+      - {description: "Standard error", input: "rng(3); [~, se] = station(0.9, 1e4); disp(abs(se - 0.00165) < 0.0003)", expected: "1"}
+  - id: ex-simpson-table
+    title: "Order of a method from three results"
+    lesson: integration
+    after: "How do you know the error without the exact answer?"
+    language: matlab
+    prompt: |-
+      Three results `A1`, `A2`, `A3` were computed with the steps $h$, $h/2$ and $h/4$. Return the observed order $p=\log_2\frac{A_1-A_2}{A_2-A_3}$ and the improved value $A_3+\frac{A_3-A_2}{2^p-1}$.
+    starter: |
+      function [p, A] = observed_order(A1, A2, A3)
+      p = (A1 - A2)/(A2 - A3);
+      A = A3;
+      end
+    solution: |
+      function [p, A] = observed_order(A1, A2, A3)
+      p = log2((A1 - A2)/(A2 - A3));
+      A = A3 + (A3 - A2)/(2^p - 1);
+      end
+    hint: "Test it with invented results $A(h)=5+3h^2$: the order must be 2 and the improved value 5."
+    tests:
+      - {description: "Exact second order", input: "g = @(h) 5 + 3*h^2; [p,A] = observed_order(g(1), g(0.5), g(0.25)); fprintf('%.4f %.4f\\n', p, A)", expected: "2.0000 5.0000"}
+      - {description: "Trapezoidal rule for sin from 0 to pi", input: "T = @(n) trapz(linspace(0,pi,n+1), sin(linspace(0,pi,n+1))); [p,A] = observed_order(T(16), T(32), T(64)); fprintf('%.2f %.5f\\n', p, A)", expected: "2.00 2.00000"}
+      - {description: "First order", input: "g = @(h) 1 - 0.2*h; p = observed_order(g(1), g(0.5), g(0.25)); fprintf('%.4f\\n', p)", expected: "1.0000"}
+  - id: ex-bisect
+    title: "Bisection with a safety check"
+    lesson: root-finding
+    after: "Bisection: slow and certain"
+    language: matlab
+    prompt: |-
+      Complete `bisect(f, a, b, tol)`. It must stop with the error `bisect: no sign change` if `f(a)` and `f(b)` have the same sign, and return the midpoint of a bracket that is no wider than `tol`.
+    starter: |
+      function c = bisect(f, a, b, tol)
+      while b - a > tol
+          c = (a + b)/2;
+          if f(c) > 0
+              b = c;
+          else
+              a = c;
+          end
+      end
+      end
+    solution: |
+      function c = bisect(f, a, b, tol)
+      if f(a)*f(b) > 0
+          error('bisect: no sign change')
+      end
+      while b - a > tol
+          c = (a + b)/2;
+          if f(a)*f(c) <= 0        % the root is in the left half
+              b = c;
+          else
+              a = c;
+          end
+      end
+      c = (a + b)/2;
+      end
+    hint: "The starter works only for functions that rise. Compare the sign at the middle with the sign at `a`."
+    tests:
+      - {description: "Rising function", input: "fprintf('%.6f\\n', bisect(@(x) x^2-2, 0, 2, 1e-9))", expected: "1.414214"}
+      - {description: "Falling function", input: "fprintf('%.6f\\n', bisect(@(x) cos(x)-x, 0, 1, 1e-9))", expected: "0.739085"}
+      - {description: "No sign change", input: "try, bisect(@(x) x^2+1, 0, 1, 1e-3), catch e, disp(e.message), end", expected: "bisect: no sign change"}
+  - id: ex-euler-system
+    title: "Euler's method for any system"
+    lesson: euler-method
+    after: "Worked example 2: a second-order equation as a system"
+    language: matlab
+    prompt: |-
+      Write `[t, Y] = euler_sys(f, t0, t1, y0, n)`. `f(t,y)` returns a column, `y0` is a column of any length. `t` is a column with `n+1` times, and row `k` of `Y` holds the state at `t(k)`.
+    starter: |
+      function [t, Y] = euler_sys(f, t0, t1, y0, n)
+      h = (t1 - t0)/n;
+      t = t0 + (0:n)'*h;
+      Y = zeros(n+1, numel(y0));
+      Y(1,:) = y0';
+      % the loop is missing
+      end
+    solution: |
+      function [t, Y] = euler_sys(f, t0, t1, y0, n)
+      h = (t1 - t0)/n;
+      t = t0 + (0:n)'*h;
+      Y = zeros(n+1, numel(y0));
+      Y(1,:) = y0';
+      for k = 1:n
+          Y(k+1,:) = Y(k,:) + h*f(t(k), Y(k,:)')';
+      end
+      end
+    hint: "Rows are stored, but `f` wants a column and returns one. So transpose twice."
+    tests:
+      - {description: "Growth by 10 steps of 10%", input: "[t,Y] = euler_sys(@(t,y) y, 0, 1, 1, 10); fprintf('%.5f\\n', Y(end))", expected: "2.59374"}
+      - {description: "Constant acceleration, two states", input: "[t,Y] = euler_sys(@(t,y) [y(2); 2], 0, 2, [0; 1], 2); disp(Y)", expected: "0 1\n1 3\n4 5"}
+      - {description: "Sizes", input: "[t,Y] = euler_sys(@(t,y) -y, 0, 1, [1;2;3], 5); disp([size(t) size(Y)])", expected: "6 1 6 3"}
+  - id: ex-spectrum-peak
+    title: "The strongest frequency"
+    lesson: spectra
+    after: "Reading the output of `fft`"
+    language: matlab
+    prompt: |-
+      Return the frequency (Hz) and the amplitude of the strongest component of `x` above 0 Hz. `x` has an even number of samples taken at `Fs` hertz. The strongest component lies below `Fs/2`.
+    starter: |
+      function [f, A] = main_tone(x, Fs)
+      X = abs(fft(x));
+      [A, k] = max(X);
+      f = k*Fs/numel(x);
+      end
+    solution: |
+      function [f, A] = main_tone(x, Fs)
+      N = numel(x);
+      X = abs(fft(x - mean(x)));
+      [m, k] = max(X(1:N/2));      % only the first half
+      f = (k-1)*Fs/N;              % index 1 is 0 Hz
+      A = 2*m/N;
+      end
+    hint: "There are three faults: the mean, the index and the scaling."
+    tests:
+      - {description: "Large offset", input: "t = (0:999)/1000; [f,A] = main_tone(5 + 0.8*sin(2*pi*60*t), 1000); fprintf('%.1f %.3f\\n', f, A)", expected: "60.0 0.800"}
+      - {description: "Two tones", input: "t = (0:499)/250; [f,A] = main_tone(cos(2*pi*10*t) + 3*cos(2*pi*42.5*t), 250); fprintf('%.1f %.3f\\n', f, A)", expected: "42.5 3.000"}
+  - id: ex-box-blur
+    title: "Blur an image by hand"
+    lesson: image-filters
+    after: "Convolution with a kernel"
+    language: matlab
+    prompt: |-
+      Write a 3×3 box blur with loops, without `conv2`. Pixels on the border keep their value. Input and output are `double`. Be careful to read from the original image, not from the one that you are changing.
+    starter: |
+      function J = blur3(I)
+      J = I;
+      for r = 2:size(I,1)-1
+          for c = 2:size(I,2)-1
+              J(r,c) = mean(mean(J(r-1:r+1, c-1:c+1)));
+          end
+      end
+      end
+    solution: |
+      function J = blur3(I)
+      J = I;
+      for r = 2:size(I,1)-1
+          for c = 2:size(I,2)-1
+              w = I(r-1:r+1, c-1:c+1);
+              J(r,c) = sum(w(:))/9;
+          end
+      end
+      end
+    hint: "Two neighbouring pixels show the difference: the second one must not use the blurred value of the first."
+    tests:
+      - {description: "One bright pixel, two results", input: "I = zeros(3,4); I(2,2) = 9; J = blur3(I); disp(J(2,2:3))", expected: "1 1"}
+      - {description: "A flat image stays flat", input: "disp(isequal(blur3(5*ones(4)), 5*ones(4)))", expected: "1"}
+      - {description: "Agrees with conv2 inside", input: "I = magic(5); J = blur3(I); K = conv2(I, ones(3)/9, 'valid'); disp(max(max(abs(J(2:4,2:4) - K))) < 1e-12)", expected: "1"}
+  - id: ex-to-robot-frame
+    title: "From the room frame to the robot frame"
+    lesson: frames-rotations
+    after: "From the robot frame to the room frame"
+    language: matlab
+    prompt: |-
+      A robot has the pose `[x y theta]` (metres, **degrees**). `P` is a 2×n matrix of points in the room. Return the points in the robot's frame ($x$ ahead, $y$ to the left).
+    starter: |
+      function Q = to_robot(pose, P)
+      a = pose(3);
+      R = [cosd(a) -sind(a); sind(a) cosd(a)];
+      Q = R*P - pose(1:2)';
+      end
+    solution: |
+      function Q = to_robot(pose, P)
+      a = pose(3);
+      R = [cosd(a) -sind(a); sind(a) cosd(a)];
+      Q = R'*(P - pose(1:2)');     % shift first, then rotate back
+      end
+    hint: "The robot's own position must become (0, 0), whatever its heading."
+    tests:
+      - {description: "Own position is the origin", input: "disp(abs(to_robot([3 4 70], [3; 4]))' < 1e-12)", expected: "1 1"}
+      - {description: "Facing up: a point above is ahead", input: "fprintf('%.3f ', to_robot([1 1 90], [1; 5]))", expected: "4.000 0.000"}
+      - {description: "Two points at once", input: "Q = round(1000*to_robot([0 0 180], [1 0; 0 2]))/1000 + 0; disp(Q)", expected: "-1 0\n0 -2"}
+  - id: ex-goal-angle
+    title: "Turn the short way"
+    lesson: mobile-robots
+    after: "Steering to a goal"
+    language: matlab
+    prompt: |-
+      Return the angle in degrees by which a robot at `[x y theta]` (theta in degrees) must turn to face the goal `[xg yg]`: positive to the left, in the range −180 (included) to 180 (excluded).
+    starter: |
+      function e = turn_angle(pose, goal)
+      d = goal - pose(1:2);
+      e = atand(d(2)/d(1)) - pose(3);
+      end
+    solution: |
+      function e = turn_angle(pose, goal)
+      d = goal - pose(1:2);
+      e = atan2(d(2), d(1))*180/pi - pose(3);
+      e = mod(e + 180, 360) - 180;
+      end
+    hint: "Two repairs: the right quadrant, and the wrapping."
+    tests:
+      - {description: "Goal behind and to the left", input: "fprintf('%.1f\\n', turn_angle([0 0 0], [-1 1]))", expected: "135.0"}
+      - {description: "Across the 180 degree line", input: "fprintf('%.1f\\n', turn_angle([0 0 170], [-cosd(10) -sind(10)]))", expected: "20.0"}
+      - {description: "Straight up", input: "fprintf('%.1f\\n', turn_angle([2 1 45], [2 5]))", expected: "45.0"}
+  - id: ex-bpsk-link
+    title: "A link in five lines"
+    lesson: noise-ber
+    after: "Simulating the BER"
+    language: matlab
+    prompt: |-
+      Simulate BPSK with `N` random bits at `dB` decibels of $E_b/N_0$ and return the bit error rate. The starter has two faults in the noise. Compare with the theory, $\frac12\operatorname{erfc}\sqrt{E_b/N_0}$.
+    starter: |
+      function ber = bpsk_ber(dB, N)
+      EbN0 = 10^(dB/20);
+      sigma = 1/sqrt(2*EbN0);
+      b = randi([0 1], 1, N);
+      r = 2*b - 1 + sigma*rand(1, N);
+      ber = mean((r > 0) ~= b);
+      end
+    solution: |
+      function ber = bpsk_ber(dB, N)
+      EbN0 = 10^(dB/10);
+      sigma = 1/sqrt(2*EbN0);
+      b = randi([0 1], 1, N);
+      r = 2*b - 1 + sigma*randn(1, N);
+      ber = mean((r > 0) ~= b);
+      end
+    hint: "Energies: 10, not 20. And which random generator makes a bell curve around 0?"
+    tests:
+      - {description: "0 dB: theory 0.0786", input: "rng(1); disp(abs(bpsk_ber(0, 2e5) - 0.0786) < 0.004)", expected: "1"}
+      - {description: "5 dB: theory 0.00595", input: "rng(2); disp(abs(bpsk_ber(5, 4e5) - 0.00595) < 0.0008)", expected: "1"}
+      - {description: "Almost no noise", input: "disp(bpsk_ber(30, 1000))", expected: "0"}
+  - id: ex-syndrome
+    title: "Repair a Hamming word"
+    lesson: error-control
+    after: "The Hamming (7,4) code"
+    language: matlab
+    prompt: |-
+      Write `[c, pos] = ham_fix(r)`. `r` is a received row of 7 bits with parity bits at the positions 1, 2 and 4 (even parity). Return the corrected word and the position of the error, 0 if there is none.
+    starter: |
+      function [c, pos] = ham_fix(r)
+      H = [1 0 1 0 1 0 1; 0 1 1 0 0 1 1; 0 0 0 1 1 1 1];
+      s = H*r';
+      pos = [1 2 4]*s;
+      c = r;
+      end
+    solution: |
+      function [c, pos] = ham_fix(r)
+      H = [1 0 1 0 1 0 1; 0 1 1 0 0 1 1; 0 0 0 1 1 1 1];
+      s = mod(H*r', 2);
+      pos = [1 2 4]*s;
+      c = r;
+      if pos > 0
+          c(pos) = 1 - c(pos);
+      end
+      end
+    hint: "The checks are sums modulo 2. Don't use index 0."
+    tests:
+      - {description: "No error", input: "[c,p] = ham_fix([0 1 1 0 0 1 1]); fprintf('%d', c), fprintf(' %d\\n', p)", expected: "0110011 0"}
+      - {description: "Error in position 6", input: "[c,p] = ham_fix([0 1 1 0 0 0 1]); fprintf('%d', c), fprintf(' %d\\n', p)", expected: "0110011 6"}
+      - {description: "All seven positions", input: "g = [0 1 1 0 0 1 1]; ok = true; for k = 1:7, r = g; r(k) = 1-r(k); [c,p] = ham_fix(r); ok = ok && isequal(c,g) && p == k; end, disp(ok)", expected: "1"}

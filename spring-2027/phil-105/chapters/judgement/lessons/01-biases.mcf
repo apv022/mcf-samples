@@ -223,7 +223,7 @@ options:
     text: 'Anchoring'
     feedback: 'There''s no starting number.'
   - id: c
-    text: 'The gambler''s fallacy'
+    text: 'The gambler''s fallacy: after a run of slow drivers, a fast one is due'
     feedback: 'There are no random trials.'
   - id: d
     text: 'Availability'
@@ -250,7 +250,7 @@ type: multiple_choice
 prompt: 'What is the main difference between a bias and a fallacy?'
 options:
   - id: a
-    text: 'A bias is always deliberate; a fallacy is always accidental.'
+    text: 'A bias is always deliberate; a fallacy is always accidental on the part of the person who commits it.'
     feedback: 'Biases are mostly unnoticed, and fallacies may be either.'
   - id: b
     text: 'There''s no difference; they''re two names for the same thing.'
@@ -280,7 +280,7 @@ options:
     text: 'Regression to the mean'
     feedback: 'No one was selected for being extreme.'
   - id: c
-    text: 'The conjunction fallacy'
+    text: 'The conjunction fallacy of a price and a quality'
     feedback: 'No probabilities are compared.'
   - id: d
     text: 'Anchoring on the first amount shown'
@@ -314,7 +314,7 @@ options:
     text: 'Give up on estimating.'
     feedback: 'The record makes a decent estimate possible.'
   - id: c
-    text: 'Add a week to be safe.'
+    text: 'Add a week to be safe, which is a normal allowance for a job of about this size, and don''t look back.'
     feedback: 'Better than nothing, but far short of what the record suggests.'
   - id: d
     text: 'Expect about 16 weeks unless there''s a specific reason to think this one is different.'

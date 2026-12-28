@@ -5,7 +5,7 @@ checks.py holds one line per question: lesson id, question id, a Python expressi
 prompt and the data tables below, and (for non-numeric questions) the number that must appear in the keyed answer.
 Exit status is non-zero on any mismatch, unknown question, or numeric question without a check.
 """
-import glob, math, os, re, sys
+import difflib, glob, math, os, re, sys
 import numpy as np, yaml
 from checks import CHECKS
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,7 +62,7 @@ def mo(n, sp_mixing=True):
         c = min(n, 2*deg); n -= c; b += c*(k=='b'); a += c*(k=='a'); u += c if c <= deg else 2*deg-c
     return (b-a)/2, u
 HF = {'H2O(l)':-285.8,'H2O(g)':-241.8,'CO2(g)':-393.5,'CO(g)':-110.5,'CH4(g)':-74.6,'C2H2(g)':227.4,'C2H4(g)':52.4,'C2H6(g)':-84.0,'C3H8(g)':-103.8,
-      'CH3OH(l)':-239.2,'C2H5OH(l)':-277.6,'C6H6(l)':49.1,'CaO(s)':-634.9,'CaCO3(s)':-1220.0,'Ca(OH)2(s)':-985.2,'HCl(g)':-92.3,'HF(g)':-273.3,
+      'CH3OH(l)':-239.2,'C2H5OH(l)':-277.6,'C6H6(l)':49.1,'CaO(s)':-634.9,'CaCO3(s)':-1207.6,'Ca(OH)2(s)':-985.2,'HCl(g)':-92.3,'HF(g)':-273.3,
       'Al2O3(s)':-1676.0,'Fe2O3(s)':-824.2,'CuO(s)':-157.3,'Cu2O(s)':-168.6,'NH3(g)':-45.9,'NO(g)':91.3,'NO2(g)':33.2,'N2O4(g)':11.1,'NaCl(s)':-411.2,
       'SO2(g)':-296.8,'SO3(g)':-395.7,'NH4NO3(s)':-365.6,'N2H4(l)':50.6,'H2O2(l)':-187.8,'H2S(g)':-20.6,'ZnO(s)':-350.5,'O3(g)':142.7}
 def dH(prod, reac): 
@@ -87,9 +87,106 @@ def mean(x): return float(np.mean(x))
 def mix(*ts): 
     """final temperature: (m*c, T) pairs"""
     return sum(a*t for a, t in ts)/sum(a for a, _ in ts)
+def dom(f, charge=0, H=False):
+    """(steric number, lone pairs) of the central atom, written first in f. Outer atoms take 8 electrons each, hydrogens 2."""
+    d = comp(f); first = re.match('[A-Z][a-z]?', f).group(0); d[first] -= 1
+    nH = d.get('H', 0); n = sum(d.values()); left = ve(f, charge)-8*(n-nH)-2*nH
+    if left < 0: left = 0      # multiple bonds make up the octets of the outer atoms
+    lp = math.ceil(left/2); return n+lp, lp
+SHAPES = {(2,0):'linear',(3,0):'trigonal planar',(3,1):'bent',(4,0):'tetrahedral',(4,1):'trigonal pyramidal',(4,2):'bent',(5,0):'trigonal bipyramidal',
+          (5,1):'seesaw',(5,2):'T-shaped',(5,3):'linear',(6,0):'octahedral',(6,1):'square pyramidal',(6,2):'square planar'}
+def shape(f, charge=0): return SHAPES[dom(f, charge)]
+ONE = {'NH4','Na','K','Li','Rb','Cs','H'}
+def soluble(cat, an):
+    """The solubility rules of the course for a cation and an anion given without charges."""
+    if cat in ONE or an in ('NO3','CH3COO','ClO4','ClO3'): return True
+    if an in ('Cl','Br','I'): return cat not in ('Ag','Pb','Hg2')
+    if an == 'SO4': return cat not in ('Ba','Sr','Pb','Ca')
+    if an == 'OH': return cat in ('Ca','Sr','Ba')
+    return False               # carbonate, phosphate, sulfide, chromate, oxalate
+def ox(f, el, charge=0, **known):
+    """oxidation number of el in f; H +1, O -2, halogens -1 and group 1/2 unless given"""
+    st = dict(H=1, O=-2, F=-1, Cl=-1, Br=-1, I=-1, Na=1, K=1, Li=1, Mg=2, Ca=2, Ba=2, Al=3); st.update(known)
+    d = comp(f); return (charge-sum(st[e]*n for e, n in d.items() if e != el))/d[el]
+IE = dict(H=13.598,He=24.587,Li=5.392,Be=9.323,B=8.298,C=11.260,N=14.534,O=13.618,F=17.423,Ne=21.565,Na=5.139,Mg=7.646,Al=5.986,Si=8.152,P=10.487,S=10.360,
+          Cl=12.968,Ar=15.760,K=4.341,Ca=6.113,Br=11.814,Kr=14.000,Rb=4.177,Sr=5.695,I=10.451,Xe=12.130,Cs=3.894,Ba=5.212)   # eV, NIST ASD
 NS = {k: v for k, v in globals().items() if not k.startswith('__')}
 from math import sqrt, pi, exp, log, log10, sin, cos, radians
 NS.update(sqrt=sqrt, pi=pi, exp=exp, log=log, log10=log10, sin=sin, cos=cos, radians=radians)
+
+def structure(Q):
+    """Form of every question, and no two questions with nearly the same prompt."""
+    bad = 0
+    def say(k, m):
+        nonlocal bad; print(f'{k[0]}/{k[1]}: {m}'); bad += 1
+    for k, q in Q.items():
+        if q['type'] in ('essay', 'open_response'): continue
+        if not q.get('hint') or not q.get('explanation'): say(k, 'hint or explanation missing')
+        if q['type'] in ('multiple_choice', 'multiple_select'):
+            if len({re.sub(r'\s', '', o['text']) for o in q['options']}) != len(q['options']): say(k, 'two equal options')
+            if not all(o.get('feedback') for o in q['options']): say(k, 'option without feedback')
+        if q['type'] == 'numeric':
+            t = q.get('tolerance'); t = t if isinstance(t, dict) else {'absolute': t or 0}
+            if t.get('relative', 0) > 0.05 and abs(q['answer']) >= 0.1: say(k, 'tolerance above 5%')
+    P = [(k, re.sub(r'[\s$\\{}]|text|times', '', q['prompt'])) for k, q in Q.items() if q['type'] == 'numeric']
+    for i, (a, p) in enumerate(P):
+        for b, r in P[i+1:]:
+            if min(len(p), len(r)) < 90: continue      # short prompts that differ only in the molecule are separate exercises
+            m = difflib.SequenceMatcher(None, p, r, autojunk=False)
+            if m.real_quick_ratio() > 0.90 and m.quick_ratio() > 0.90 and m.ratio() > 0.90: say(a, 'almost the same prompt as '+'/'.join(b))
+    return bad
+def tables():
+    """The data tables printed in the reference chapter are the numbers used here, and values quoted in lessons agree with them."""
+    bad = 0; files = glob.glob(os.path.join(COURSE, 'chapters/*/lessons/*.mcf')); T = {}
+    for f in files: T[re.search(r'^id: (\S+)', open(f, encoding='utf8').read(), re.M).group(1)] = open(f, encoding='utf8').read()
+    num = lambda x: float(x.replace('−', '-').replace('\u00a0', '').replace(' ', ''))
+    t = T.get('data-tables', '')
+    if t:
+        cells = {}
+        for l in t.split('\n'):
+            if l.startswith('|'):
+                c = [x.strip() for x in l.strip('|\n ').split('|')]
+                for i in range(len(c)-1): cells.setdefault(c[i], []).append(c[i+1])
+        def need(name, val, tol):
+            nonlocal bad
+            got = [x for x in cells.get(name, []) if re.fullmatch(r'[-−+]?[\d. ]+', x)]
+            if not any(abs(num(g)-val) <= tol for g in got): print(f'data-tables: {name} should be {val}, table has {got}'); bad += 1
+        els = {}
+        for l in t.split('\n'):
+            m = re.match(r'\| *(\d+) *\| *([A-Z][a-z]?) *\| *([a-z]+) *\| *([\d.]+) *\|', l)
+            if m: els[m.group(2)] = (int(m.group(1)), float(m.group(4)), [x.strip() for x in l.strip('| \n').split('|')])
+        for e, w in AW.items():
+            if e not in els or abs(els[e][1]-w) > 1e-9: print('data-tables: atomic weight of', e, w, els.get(e)); bad += 1
+        for e, (z, _, row) in els.items():
+            if e in SYM and Z(e) != z: print('data-tables: atomic number', e, z); bad += 1
+            if e in IE and abs(num(row[5])-IE[e]) > 0.006: print('data-tables: ionization energy', e, row[5], IE[e]); bad += 1
+        for s, v in HF.items():
+            b, st = re.match(r'(.*)\((\w+)\)$', s).groups()
+            lab = r'$\text{'+re.sub(r'(\d+)', r'}_{\1}\\text{', b)+'}('+st+')$'
+            lab = lab.replace(r'\text{}', ''); need(lab, v, 0.051)
+        lab = {'HH':'H–H','CH':'C–H','NH':'N–H','OH':'O–H','HF':'H–F','HCl':'H–Cl','HBr':'H–Br','CC':'C–C','CN':'C–N','CO':'C–O','CO2':'C=O in CO₂','CF':'C–F','CCl':'C–Cl','CBr':'C–Br',
+               'NN':'N–N','OO':'O–O','FF':'F–F','ClCl':'Cl–Cl','BrBr':'Br–Br'}
+        for k, v in BE.items(): need(lab.get(k, k.replace('#', '≡')), v, 0)
+        row = re.search(r'\| \$P\$ / kPa \|(.*)', t).group(1); got = [float(x) for x in row.strip('| ').split('|')]
+        if got != list(PW.values()): print('data-tables: water vapour', got); bad += 1
+    for lid, t in T.items():
+        for m in re.finditer(r'(?<!\d)\\Delta_fH\^\\circ(?:\[|\(|\\!)*\\text\{([A-Za-z0-9_()]+)\}(?:_(\d))?(?:\\text\{([A-Za-z]+)\})?(?:_(\d))?(?:\((\w+)\))?\)*(?:\]|\))?\s*=\s*([-−+]?[\d.]+)', t):
+            b = ''.join(x or '' for x in m.groups()[:4]).replace('_', ''); v = num(m.group(6))
+            cand = [w for s, w in HF.items() if s.startswith(b+'(')]
+            if cand and not any(abs(w-v) < 0.51 for w in cand): print(f'{lid}: quotes formation enthalpy of {b} as {v}, table {cand}'); bad += 1
+    return bad
+def figures():
+    bad = 0; man = yaml.safe_load(open(os.path.join(COURSE, 'manifest.yaml'), encoding='utf8')); used = {}
+    for f in glob.glob(os.path.join(COURSE, 'chapters/*/lessons/*.mcf')):
+        for alt, a in re.findall(r'!\[([^\]]*)\]\(asset:([a-z0-9-]+)\)', open(f, encoding='utf8').read()):
+            used.setdefault(a, []).append(alt)
+            if len(alt) < 20: print('short alternative text for', a); bad += 1
+    have = {a['id']: a['source'] for a in man['assets']}
+    for a in set(have)-set(used): print('unused figure', a); bad += 1
+    for a in set(used)-set(have): print('missing figure', a); bad += 1
+    disk = {os.path.basename(p) for p in glob.glob(os.path.join(COURSE, 'assets/images/*'))}
+    for x in disk ^ {os.path.basename(s) for s in have.values()}: print('image file and manifest differ:', x); bad += 1
+    print(f'{len(have)} figures, all used' if not bad else f'{bad} figure problem(s)'); return bad
 
 def main():
     Q = {}
@@ -116,9 +213,13 @@ def main():
             else: txt = q.get('explanation', '')
             plain = re.sub(r'\\,|[{}\s]', '', txt).replace('−', '-')
             if want.lstrip('+-') not in plain: print(f'{lid}/{qid}: {want} not in keyed text: {txt[:80]}'); bad += 1
-            if abs(v-float(want)) > max(0.01*abs(v), 1e-9): print(f'{lid}/{qid}: text says {want}, computed {v:.6g}'); bad += 1
+            dec = len(want.split('.')[1]) if '.' in want and 'e' not in want else 0
+            if abs(v-float(want)) > max(0.01*abs(v), 0.5000001*10.0**-dec if abs(v) >= 1 else 0, 1e-9): print(f'{lid}/{qid}: text says {want}, computed {v:.6g}'); bad += 1
+    bad += structure(Q)+tables()+figures()
     num = {k for k, q in Q.items() if q['type'] == 'numeric'}
     for k in sorted(num-seen): print('numeric question without a check', *k); bad += 1
+    rest = [q for k, q in Q.items() if q['type'] != 'numeric']; cov = sum(k in seen for k, q in Q.items() if q['type'] != 'numeric')
+    print(f'non-numeric questions: {len(rest)}, of which {cov} also have a computed check')
     print(f'{len(Q)} questions, {len(num)} numeric, {len(CHECKS)} recomputed, {bad} problem(s)')
     return 1 if bad else 0
 if __name__ == '__main__': sys.exit(main())

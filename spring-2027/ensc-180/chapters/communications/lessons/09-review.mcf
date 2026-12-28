@@ -1,0 +1,230 @@
+---
+id: communications-review
+title: 'Chapter review: communications'
+description: 'Mixed problems on bits, symbols, noise, bit error rate and codes.'
+estimated_duration: PT60M
+learning_outcomes:
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+---
+
+:::mcf-activity
+type: practice
+id: communications-review-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: cr-photo
+type: numeric
+prompt: 'A weather station sends 1200 readings of 12 bits each with BPSK at 9600 symbols/s, using a code of rate $\frac34$. How long does the transmission take?'
+answer: 2
+unit: s
+tolerance:
+  absolute: 0.001
+hint: Divide the useful bits by the code rate first.
+explanation: '$1200\cdot12=14\,400$ data bits; $\frac{14\,400}{0.75}=19\,200$ sent bits. BPSK carries one bit per symbol, so the time is $\frac{19\,200}{9600}=2.0$ s.'
+```
+
+````mcf-question
+id: cr-trace-bits
+type: short_answer
+prompt: |-
+  What does this display?
+
+  ```matlab
+  b = [0 1 1 0 1];
+  s = 2*b - 1;
+  x = kron(s, [1 1 1]);
+  y = sum(reshape(x, 3, []), 1);
+  fprintf('%d ', y(1:3)), fprintf('\n')
+  ```
+answer: '-3 3 3'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: '`kron` repeats each symbol three times; `reshape` puts the three copies in one column.'
+explanation: 'The symbols are −1, 1, 1, −1, 1. The sum of three copies is three times the symbol: −3, 3, 3 for the first three.'
+````
+
+```mcf-question
+id: cr-qam-samples
+type: numeric
+prompt: A 16-QAM signal is generated with 8 samples per symbol. How many samples are needed for 1000 bits?
+answer: 2000
+tolerance:
+  absolute: 0
+hint: How many bits does one symbol carry?
+explanation: '$\log_216=4$ bits per symbol, so 250 symbols and $250\cdot8=2000$ samples.'
+```
+
+```mcf-question
+id: cr-ber-level
+type: numeric
+prompt: 'A receiver sees the levels $\pm0.6$ V with Gaussian noise of $\sigma=0.24$ V. What bit error rate do you expect? Give 3 significant figures. ($Q(x)=\frac12\operatorname{erfc}(x/\sqrt2)$)'
+answer: 0.00621
+tolerance:
+  relative: 0.006
+hint: How many standard deviations separate a level from the threshold at 0?
+explanation: '$\frac{0.6}{0.24}=2.5$, and $Q(2.5)=6.21\times10^{-3}=0.00621$.'
+```
+
+```mcf-question
+id: cr-ns
+type: numeric
+prompt: One sample per bit gives a ratio of level to noise of 0.8. How many samples per bit must be added to raise this ratio to at least 4?
+answer: 25
+tolerance:
+  absolute: 0
+hint: 'The ratio grows with $\sqrt{N_s}$.'
+explanation: '$0.8\sqrt{N_s}\ge4$ gives $\sqrt{N_s}\ge5$, so $N_s=25$. The BER falls from $Q(0.8)=0.21$ to $Q(4)=3.2\times10^{-5}$.'
+```
+
+````mcf-question
+id: cr-sigma-bug
+type: multiple_choice
+prompt: |-
+  A simulated BPSK curve lies far below theory at every $E_b/N_0$: the link looks too good. Which line is the likely fault?
+
+  ```matlab
+  EbN0 = 10^(dB/10);              % A
+  sigma = 1/(2*EbN0);             % B
+  b = randi([0 1], 1, N);         % C
+  r = 2*b - 1 + sigma*randn(1,N); % D
+  ber = mean((r > 0) ~= b);       % E
+  ```
+options:
+- id: a
+  text: 'Line E: it should compare with the symbols'
+  feedback: Decisions are bits and are compared with bits.
+- id: b
+  text: 'Line B: the square root is missing'
+  feedback: 'Correct: $\sigma=1/\sqrt{2E_b/N_0}$. The line computes the variance.'
+- id: c
+  text: 'Line C: the bits should be ±1'
+  feedback: The bits are 0 and 1; line D makes the symbols.
+- id: d
+  text: 'Line A: it should be $10^{\mathrm{dB}/20}$'
+  feedback: '$E_b/N_0$ is a ratio of energies, so 10 is right.'
+answer: b
+hint: 'Compare the value of `sigma` at 6 dB with the right one.'
+explanation: 'At 6 dB, $E_b/N_0=3.98$. Right: $\sigma=0.354$. The code uses 0.126, almost three times too little noise, so hardly any error occurs.'
+````
+
+```mcf-question
+id: cr-errors-needed
+type: numeric
+prompt: 'You want the BER of a link that is expected to be near $5\times10^{-5}$ with a relative standard error of 5%. How many **million** bits should you simulate?'
+answer: 8
+tolerance:
+  absolute: 0.01
+hint: 'The relative error is $1/\sqrt{\text{number of errors}}$.'
+explanation: '5% needs $\frac1{0.05^2}=400$ errors, so $N=\frac{400}{5\times10^{-5}}=8\times10^6$ bits: 8 million.'
+```
+
+```mcf-question
+id: cr-parity-undetected
+type: numeric
+prompt: 'A byte with one parity bit (9 bits) crosses a channel with $p=0.01$. What is the probability that *exactly two* bits are wrong, so that parity notices nothing? Give 3 significant figures.'
+answer: 0.00336
+tolerance:
+  relative: 0.005
+hint: 'Binomial: $\binom92p^2(1-p)^7$.'
+explanation: '$36\cdot10^{-4}\cdot0.99^7=36\cdot10^{-4}\cdot0.93207=0.003355\approx0.00336$.'
+```
+
+```mcf-question
+id: cr-hamming-decode
+type: short_answer
+prompt: 'The word 1 0 1 1 1 0 1 is received (Hamming (7,4), parity bits at positions 1, 2, 4). Assuming at most one error, which four data bits were sent? Write them without spaces.'
+answer: '1101'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Do the three checks first: (1,3,5,7), (2,3,6,7), (4,5,6,7).'
+explanation: 'Check 1: $1+1+1+1=4$, passes. Check 2: $0+1+0+1=2$, passes. Check 4: $1+1+0+1=3$, fails. The syndrome is 4: only parity bit 4 is wrong, and the data bits at positions 3, 5, 6, 7 are untouched: 1, 1, 0, 1.'
+```
+
+```mcf-question
+id: cr-dmin
+type: numeric
+prompt: 'A code consists of the four words 00000, 01011, 10101 and 11110. What is its smallest Hamming distance?'
+answer: 3
+tolerance:
+  absolute: 0
+hint: Compare all six pairs.
+explanation: 'The distances from 00000 are 3, 3 and 4. Then 01011 and 10101 differ in 4 positions, 01011 and 11110 in 3, 10101 and 11110 in 3. So $d_{min}=3$, and one error can be corrected.'
+```
+
+```mcf-question
+id: cr-link-order
+type: ordering
+prompt: 'Order the lines of a complete test: text to bits, BPSK, noise, detection, text.'
+items:
+- id: a
+  text: '`B = dec2bin(double(msg), 8) - ''0'';`'
+- id: b
+  text: '`M = reshape(bits, 8, [])'';`'
+- id: c
+  text: '`s = 2*reshape(B'', 1, []) - 1;`'
+- id: d
+  text: '`bits = r > 0;`'
+- id: e
+  text: '`r = s + 0.1*randn(size(s));`'
+- id: f
+  text: '`out = char(bin2dec(char(M + ''0'')))'';`'
+answer: [a, c, e, d, b, f]
+scoring: partial
+hint: Each line uses a variable made by the line before it.
+explanation: 'With $\sigma=0.1$ the levels are ten standard deviations from the threshold, so `out` equals `msg`. Raise $\sigma$ to 0.5 and letters begin to change.'
+```
+
+```mcf-question
+id: cr-tradeoff
+type: multiple_choice
+prompt: 'At fixed transmit power, a link must also use the rate-$\frac13$ repetition code while still delivering the same number of data bits per second. Which comparison is fair?'
+options:
+- id: a
+  text: 'Give each transmitted bit one third of the energy, and compare the BER after decoding with the uncoded link at the same energy per *data* bit'
+  feedback: Correct.
+- id: b
+  text: Keep the noise per transmitted bit the same and compare the BERs
+  feedback: That gives the coded link three times the energy per data bit.
+- id: c
+  text: 'Compare only $3p^2-2p^3$ with $p$'
+  feedback: '$p$ itself is larger in the coded link, because each bit has less energy.'
+- id: d
+  text: Compare the BER before decoding in both links
+  feedback: The code only shows its use after decoding.
+answer: a
+hint: 'What is spent, and what is delivered?'
+explanation: 'At $E_b/N_0=6$ dB, uncoded BPSK has $P_e=2.4\times10^{-3}$. With a third of the energy per bit, $p=0.052$, and majority decision gives $7.8\times10^{-3}$: worse than no code at all. Adding the three soft values before deciding would just give back the uncoded result.'
+```
+
+```mcf-question
+id: cr-link-checks
+type: multiple_select
+prompt: 'Which results are what a *correct* BPSK simulation must show? Select all that apply.'
+options:
+- id: a
+  text: At 0 dB the BER is close to 0.079.
+- id: b
+  text: Doubling the number of bits halves the BER.
+  feedback: It only narrows the uncertainty of the estimate.
+- id: c
+  text: With very large noise the BER approaches 0.5.
+- id: d
+  text: 'At $-20$ dB the BER is close to 1.'
+  feedback: 'A BER of 1 would mean that every bit is inverted, which is perfect information. Pure guessing gives 0.5.'
+- id: e
+  text: 'With `sigma = 0` there are no errors.'
+answer: [a, c, e]
+scoring: partial
+hint: 'Think of the limiting cases of $Q(\sqrt{2E_b/N_0})$.'
+explanation: '$Q(\infty)=0$, $Q(\sqrt2)=0.0786$ and $Q(0)=0.5$. These three cases test the whole program before you trust any other point.'
+```
+
+:::mcf-end

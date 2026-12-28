@@ -1,0 +1,10 @@
+samples:
+- - noout
+- - norun
+questions:
+  fv-spikes: 'D=dlmread(''fan_vibration.csv'','','',1,0);x=D(:,2);disp(sum(abs(x-median(x))>3))'
+  fv-first-spike: 'D=dlmread(''fan_vibration.csv'','','',1,0);x=D(:,2);disp(D(find(abs(x-median(x))>3,1),1))'
+  fv-speed: 'D=dlmread(''fan_vibration.csv'','','',1,0);x=D(:,2);X=abs(fft(x-mean(x)));[~,k]=max(X(1:1001));disp((k-1)*0.5*60)'
+  fv-amp: 'D=dlmread(''fan_vibration.csv'','','',1,0);x=D(:,2);for k=find(abs(x-median(x))>3)'',x(k)=median(x(k-2:k+2));end;X=abs(fft(x-mean(x)));disp(max(X(1:1001))*2/2000)'
+  fv-velocity: '= 0.424/(2*pi*24*sqrt(2))*1000'
+  fv-60: 'D=dlmread(''fan_vibration.csv'','','',1,0);x=D(:,2);X=abs(fft(x-mean(x)));[~,k]=sort(X(1:1001),''descend'');assert(isequal((k(1:3)-1)''/2,[24 60 120]))'

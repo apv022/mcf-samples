@@ -1,0 +1,12 @@
+id: sequences-series
+title: "Sequences and series"
+description: "Limits of lists, sums of infinitely many terms, the convergence tests, and how far a partial sum can be from the truth."
+lessons:
+  - lessons/01-sequences.mcf
+  - lessons/02-series-geometric.mcf
+  - lessons/03-integral-test.mcf
+  - lessons/04-comparison-tests.mcf
+  - lessons/05-alternating-series.mcf
+  - lessons/06-absolute-ratio-root.mcf
+  - lessons/07-strategy.mcf
+  - lessons/08-chapter-review.mcf

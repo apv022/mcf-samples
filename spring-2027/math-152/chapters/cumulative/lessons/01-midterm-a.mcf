@@ -1,0 +1,169 @@
+---
+id: midterm-style-a
+title: "Midterm-style test A: integrals and their applications"
+description: "14 new problems on the definite integral, areas, volumes and work, and integration techniques."
+estimated_duration: PT90M
+completion:
+  all:
+    - activity: mta-test
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: mta-notes
+title: "Before you start"
+:::
+
+This test covers the first three teaching chapters: *The definite integral*, *Areas, volumes and work*, and *Integration techniques*. The range is our choice. Check your own syllabus for what your midterm covers.
+
+Allow **75 minutes**, on paper, without notes. Write full solutions, because a real exam gives most of its marks for the setup and the steps. Enter the results at the end, then compare your work with the explanations line by line. Use a calculator only for the final decimal.
+
+Sort every lost point into one of three boxes: *setup* (wrong integral), *technique* (wrong antiderivative), *arithmetic*. The box with the most points tells you which chapter to open next.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: mta-test
+title: "Test A"
+passing_score: 0.6
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Evaluate $\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac{2}{n}\cdot\frac{1}{1+\frac{2i}n}$, to 3 decimal places.'
+answer: 1.099
+tolerance: {absolute: 0.002}
+explanation: 'With $\Delta x=\frac2n$ and $x_i=1+\frac{2i}n$ this is $\int_1^3\frac{dx}x=\ln3\approx1.099$. (Or $x_i=\frac{2i}n$ and $\int_0^2\frac{dx}{1+x}$, with the same value.)'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Let $g(x)=\displaystyle\int_0^{x^2}e^{-t^2}\,dt$. Find $g''(1)$, to 3 decimal places.'
+answer: 0.736
+tolerance: {absolute: 0.002}
+explanation: '$g''(x)=e^{-(x^2)^2}\cdot2x=2xe^{-x^4}$, so $g''(1)=2e^{-1}\approx0.736$. The factor $2x$ is the chain rule.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/2}\sin x\,e^{\cos x}\,dx$, to 3 decimal places.'
+answer: 1.718
+tolerance: {absolute: 0.003}
+explanation: '$u=\cos x$, $du=-\sin x\,dx$, limits $1\to0$: $\int_0^1e^u\,du=e-1\approx1.718$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^4\sqrt x\,\ln x\,dx$, to 3 decimal places.'
+answer: 4.282
+tolerance: {absolute: 0.005}
+explanation: 'By parts with $u=\ln x$, $dv=\sqrt x\,dx$: $\frac23x^{3/2}\ln x-\frac23\int x^{1/2}dx=\frac23x^{3/2}\ln x-\frac49x^{3/2}$. From 1 to 4: $\frac{16}3\ln4-\frac49(8-1)=7.3936-3.1111=4.282$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/3}\sin^3x\,dx$, to 4 decimal places.'
+answer: 0.2083
+tolerance: {absolute: 0.0005}
+explanation: '$\sin^3x=(1-\cos^2x)\sin x$. With $u=\cos x$: $\int_{1/2}^1(1-u^2)du=\left(1-\frac13\right)-\left(\frac12-\frac1{24}\right)=\frac5{24}\approx0.2083$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{5x+7}{x^2+3x+2}\,dx$, to 3 decimal places.'
+answer: 2.603
+tolerance: {absolute: 0.004}
+explanation: '$\frac{5x+7}{(x+1)(x+2)}=\frac2{x+1}+\frac3{x+2}$ (cover-up at $-1$ and $-2$). The integral is $2\ln2+3\ln\frac32=1.3863+1.2164=2.603$.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{5/2}\sqrt{25-x^2}\,dx$, to 2 decimal places.'
+answer: 11.96
+tolerance: {absolute: 0.02}
+explanation: '$x=5\sin\theta$, $0\le\theta\le\frac\pi6$: $25\int_0^{\pi/6}\cos^2\theta\,d\theta=\frac{25}2\left(\frac\pi6+\frac12\cdot\frac{\sqrt3}2\right)=12.5(0.5236+0.4330)=11.96$. Geometry check: a sector of area $\frac12\cdot25\cdot\frac\pi6=6.54$ plus a triangle of area $\frac12\cdot2.5\cdot4.330=5.41$ ✓.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Find the area of the region enclosed by $y=x^2$ and $y=2-\lvert x\rvert$, to 3 decimal places.'
+answer: 2.333
+tolerance: {absolute: 0.005}
+explanation: 'For $x\ge0$ the curves meet where $x^2=2-x$, at $x=1$. By symmetry the area is $2\int_0^1(2-x-x^2)dx=2\left(2-\frac12-\frac13\right)=\frac73$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'The region under $y=\dfrac1{1+x^2}$ for $0\le x\le2$ is rotated about the $y$-axis. Find the volume to 2 decimal places.'
+answer: 5.06
+tolerance: {absolute: 0.01}
+explanation: 'Shells: $V=\int_0^22\pi x\cdot\frac1{1+x^2}dx=\pi\ln(1+x^2)\Big|_0^2=\pi\ln5\approx5.06$. With discs you would need two pieces and the inverse function.'
+```
+
+```mcf-question
+id: q10
+type: multiple_choice
+prompt: 'The region between $y=\sqrt x$ and $y=x^2$ is rotated about the line $y=-1$. Which integral is the volume?'
+options:
+  - {id: a, text: '$\displaystyle\pi\int_0^1\left[(\sqrt x+1)^2-(x^2+1)^2\right]dx$', feedback: 'Correct.'}
+  - {id: b, text: '$\displaystyle\pi\int_0^1\left[(\sqrt x-1)^2-(x^2-1)^2\right]dx$', feedback: 'The distance from $y$ to $-1$ is $y-(-1)=y+1$.'}
+  - {id: c, text: '$\displaystyle\pi\int_0^1(\sqrt x-x^2+1)^2\,dx$', feedback: 'A washer is a difference of squares, not the square of a difference.'}
+  - {id: d, text: '$\displaystyle2\pi\int_0^1(x+1)(\sqrt x-x^2)\,dx$', feedback: 'That is the shell integral for the vertical line $x=-1$.'}
+answer: a
+explanation: 'A vertical slice sweeps out a washer with outer radius $\sqrt x+1$ and inner radius $x^2+1$, because $\sqrt x\ge x^2$ on $[0,1]$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'A bowl has the shape of $y=x^2$ rotated about the $y$-axis for $0\le y\le4$ (metres). It is full of oil with density 900 kg/m³. How much work, in kJ, pumps all the oil to the level of the rim? Use $g=9.8$ m/s² and round to the nearest whole number.'
+answer: 296
+unit: kJ
+tolerance: {absolute: 1}
+explanation: 'A layer at height $y$ has radius $x=\sqrt y$ and volume $\pi y\,dy$. It rises $4-y$. $W=900(9.8)\pi\int_0^4y(4-y)dy=8820\pi\cdot\frac{32}3\approx2.956\times10^5$ J $\approx296$ kJ.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: 'Find the average value of $f(x)=xe^{-x}$ on $[0,2]$, to 3 decimal places.'
+answer: 0.297
+tolerance: {absolute: 0.001}
+explanation: '$\int_0^2xe^{-x}dx=\left[-(x+1)e^{-x}\right]_0^2=1-3e^{-2}=0.5940$. Divide by the length 2: $0.297$.'
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: 'A continuous function $f$ is positive and decreasing on $[0,5]$. What is true of $g(x)=\displaystyle\int_0^xf(t)\,dt$ on $(0,5)$?'
+options:
+  - {id: a, text: 'Increasing and concave up', feedback: '$g''=f$ is positive but decreasing.'}
+  - {id: b, text: 'Increasing and concave down', feedback: 'Correct.'}
+  - {id: c, text: 'Decreasing and concave down', feedback: '$g$ gains area as $x$ grows, since $f>0$.'}
+  - {id: d, text: 'Decreasing and concave up', feedback: 'That describes some positive decreasing $f$, not $g$.'}
+answer: b
+explanation: '$g''(x)=f(x)>0$, so $g$ increases. $g''=f$ decreases, so $g$ is concave down: area is still added, but ever more slowly.'
+```
+
+```mcf-question
+id: q14
+type: numeric
+prompt: 'A particle has velocity $v(t)=12-3t^2$ m/s for $0\le t\le3$ s. Find the total distance it travels, in metres.'
+answer: 23
+unit: m
+tolerance: {absolute: 0.05}
+explanation: '$v$ changes sign at $t=2$. $\int_0^2(12-3t^2)dt=24-8=16$ and $\int_2^3=(36-27)-16=-7$. Distance: $16+7=23$ m. (The displacement is 9 m.)'
+```
+
+:::mcf-end

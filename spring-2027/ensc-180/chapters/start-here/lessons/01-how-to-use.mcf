@@ -1,6 +1,6 @@
 ---
 id: how-to-use
-'title': How to use this course and what it covers
+title: How to use this course and what it covers
 description: 'What is confirmed about ENSC 180, what is inferred, how the lessons work, and a set-up test for MATLAB or GNU Octave.'
 estimated_duration: PT35M
 completion:
@@ -10,9 +10,9 @@ completion:
 ---
 
 :::mcf-activity
-'type': 'notes'
+type: notes
 id: how-to-use-notes
-'title': 'Scope, set-up and method'
+title: 'Scope, set-up and method'
 :::
 
 # Start here
@@ -78,18 +78,18 @@ If you see those two lines, you are ready. If you see an error, read its first l
 :::mcf-end
 
 :::mcf-activity
-'type': practice
+type: practice
 id: how-to-use-practice
-'title': Set-up practice
+title: Set-up practice
 evaluation: automatic
 :::
 
 ```mcf-question
 id: setup-sum
-'type': 'numeric'
+type: numeric
 prompt: 'Change the set-up script so that `k = 1:20`. What value of `s` does it print?'
 answer: 2870
-'tolerance':
+tolerance:
   absolute: 0
 hint: 'Only the first line changes. Run it, or use $\sum_{k=1}^{n}k^2 = \frac{n(n+1)(2n+1)}{6}$.'
 explanation: 'With $n=20$: $\frac{20\cdot 21\cdot 41}{6} = 2870$. Checking code against a formula you trust is your first *verification*.'
@@ -97,21 +97,21 @@ explanation: 'With $n=20$: $\frac{20\cdot 21\cdot 41}{6} = 2870$. Checking code 
 
 ```mcf-question
 id: setup-name
-'type': multiple_choice
-prompt: 'You save a script and MATLAB refuses to run it by name. Which file name is legal?'
-'options':
+type: multiple_choice
+prompt: You save a script and MATLAB refuses to run it by name. Which file name is legal?
+options:
 - id: a
-  'text': '`lab1_part2.m`'
-  'feedback': 'Correct: letters, digits and underscores, starting with a letter.'
+  text: '`lab1_part2.m`'
+  feedback: 'Correct: letters, digits and underscores, starting with a letter.'
 - id: b
-  'text': '`1lab_part2.m`'
-  'feedback': 'A name can''t start with a digit.'
+  text: '`1lab_part2.m`'
+  feedback: 'A name can''t start with a digit.'
 - id: c
-  'text': '`lab1-part2.m`'
-  'feedback': 'The hyphen is read as a minus sign: `lab1 - part2`.'
+  text: '`lab1-part2.m`'
+  feedback: 'The hyphen is read as a minus sign: `lab1 - part2`.'
 - id: d
-  'text': '`lab1 part2.m`'
-  'feedback': A space splits the name into two words.
+  text: '`lab1 part2.m`'
+  feedback: A space splits the name into two words.
 answer: a
 hint: A script name follows the same rules as a variable name.
 explanation: 'Script, function and variable names must start with a letter and may contain only letters, digits and underscores. So `lab1_part2.m` is the only legal one.'
@@ -119,21 +119,21 @@ explanation: 'Script, function and variable names must start with a letter and m
 
 ```mcf-question
 id: scope-confirmed
-'type': multiple_select
+type: multiple_select
 prompt: 'According to the notes, which statements about ENSC 180 are confirmed by the SFU calendar rather than inferred? Select all that apply.'
-'options':
+options:
 - id: a
-  'text': It includes algorithms used in robotics and communications engineering.
+  text: It includes algorithms used in robotics and communications engineering.
 - id: b
-  'text': It includes algorithms used in signal and image processing.
+  text: It includes algorithms used in signal and image processing.
 - id: c
-  'text': Its final exam is open book.
-  'feedback': 'The calendar says nothing about exam format. Check your outline.'
+  text: Its final exam is open book.
+  feedback: The calendar says nothing about exam format. Check your outline.
 - id: d
-  'text': It introduces MATLAB and its use in engineering.
+  text: It introduces MATLAB and its use in engineering.
 - id: e
-  'text': It spends exactly two weeks on differential equations.
-  'feedback': 'No week-by-week plan is published in the calendar.'
+  text: It spends exactly two weeks on differential equations.
+  feedback: No week-by-week plan is published in the calendar.
 answer: [a, b, d]
 scoring: partial
 hint: Look at the two-part official description.

@@ -22,7 +22,7 @@ options:
     text: 'Her defeat makes her an unreliable witness, so the reply is fair.'
     feedback: 'She isn''t asking to be believed. She''s pointing to the text.'
   - id: b
-    text: 'The reply shows that the bylaw is well drafted.'
+    text: 'The reply shows that the bylaw is well drafted, since nobody who lost a seat could find a real fault in it.'
     feedback: 'It says nothing about the drafting.'
   - id: c
     text: 'Her defeat gives her a motive, but whether section 4 contradicts section 9 can be checked by reading them.'
@@ -44,7 +44,7 @@ options:
     text: '"Safer" is used in two different meanings.'
     feedback: 'The meaning stays the same, and that is the trouble.'
   - id: b
-    text: 'The premises are irrelevant.'
+    text: 'The premises are irrelevant, because dangers have nothing to do with how safe a route is.'
     feedback: 'They''re as relevant as can be.'
   - id: c
     text: 'The premise restates the conclusion in other words, so it gives no independent reason.'
@@ -112,7 +112,7 @@ options:
     text: 'Appeal to popularity'
     feedback: 'The jurors aren''t just a crowd. They were placed to judge.'
   - id: d
-    text: 'Appeal to authority by people who aren''t experts'
+    text: 'Appeal to authority by people who aren''t experts in the law of negligence'
     feedback: 'Jurors needn''t be experts for their careful finding on evidence to count.'
 answer: b
 hint: 'Were those who agree well placed to know, and independent?'
@@ -130,7 +130,8 @@ options:
     text: 'B''s reply is wholly irrelevant and contains nothing worth answering.'
     feedback: 'Access on Water Street on Sundays is a fair question.'
   - id: b
-    text: 'A has committed a slippery slope.'
+    text: |-
+      A has committed a slippery slope by proposing to close Water Street on Sundays when that would obviously lead to closing the whole of downtown for good.
     feedback: 'A proposes one thing and predicts nothing.'
   - id: c
     text: 'B''s reply defeats the proposal.'
@@ -185,7 +186,7 @@ type: multiple_choice
 prompt: '"No vaccine is 100% effective. So vaccines don''t work." Which comment is best?'
 options:
   - id: a
-    text: 'The conclusion follows, but it is unpopular.'
+    text: 'The conclusion follows, but it is unpopular, and people don''t like to hear that something doesn''t work.'
     feedback: 'It doesn''t follow.'
   - id: b
     text: 'The premise is false; some vaccines are 100% effective.'
@@ -209,7 +210,7 @@ prompt: |-
   "I failed the first quiz, changed my pen, and passed the second. The pen made the difference." Which piece of evidence would best **test** the claim about the pen?
 options:
   - id: a
-    text: 'A friend who says that new pens help him too'
+    text: 'A friend who says that new pens help him too, and says that they always have'
     feedback: 'Another story of the same kind.'
   - id: b
     text: 'Results from several quizzes, with the pen chosen by coin toss each time'
@@ -242,7 +243,8 @@ options:
     text: '"The reason is about what students usually want. It doesn''t touch the reasons they gave here, such as two exams set for the same hour."'
     feedback: 'Right.'
   - id: d
-    text: '"Students don''t always want fewer exams, so their proposal is right."'
+    text: |-
+      "Students don't always want fewer exams, so their proposal is right, and the schedule should be changed at once in the way that the students have asked for."
     feedback: 'The conclusion doesn''t follow.'
 answer: c
 hint: 'Which one says why the reason misses the point?'
@@ -273,7 +275,7 @@ options:
     text: 'Both are straw men.'
     feedback: 'The first speaker isn''t restating anyone''s view.'
   - id: c
-    text: 'The reply shows that the analogy fails.'
+    text: 'The reply shows that the analogy fails, since parents and pilots have nothing in common.'
     feedback: 'It doesn''t discuss the likeness at all.'
   - id: d
     text: 'The analogy is open to question, and the reply attacks a stronger proposal than was made.'
@@ -309,7 +311,7 @@ type: multiple_choice
 prompt: '"If the defendant were innocent, he would have testified. He didn''t testify. So he''s guilty." What are the logical form and the best objection?'
 options:
   - id: a
-    text: 'The form is valid, so he is guilty.'
+    text: 'The form is valid, so he is guilty, and nobody could reasonably doubt it once the form has been checked.'
     feedback: 'Only if both premises are true.'
   - id: b
     text: 'The form is invalid (denying the antecedent), so no objection to the premises is needed.'

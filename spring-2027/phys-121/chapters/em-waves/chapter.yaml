@@ -1,0 +1,10 @@
+id: em-waves
+title: 'Maxwell''s equations and electromagnetic waves'
+description: 'The displacement current, Maxwell''s equations together, and the waves they predict, with a design memo.'
+lessons:
+  - lessons/01-displacement-current-and-maxwell.mcf
+  - lessons/02-electromagnetic-waves.mcf
+  - lessons/03-energy-and-momentum-of-light.mcf
+  - lessons/04-polarization.mcf
+  - lessons/05-design-solar-sail.mcf
+  - lessons/06-em-waves-review.mcf

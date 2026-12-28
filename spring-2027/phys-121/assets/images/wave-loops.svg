@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif">
+<title id="t">Two thin loops for deriving the wave equation</title>
+<desc id="d">Along the x axis, one narrow loop stands in the x-y plane with E along its sides, and another lies in the x-z plane with B along its sides.</desc>
+<rect width="480" height="260" fill="#ffffff"/>
+<line x1="20.0" y1="130.0" x2="459.4" y2="130.0" stroke="#1a1a2e" stroke-width="2" stroke-linecap="round"/>
+<polygon points="466.0,130.0 456.2,135.0 456.2,125.0" fill="#1a1a2e"/>
+<text x="460.0" y="154.0" font-size="18" fill="#1a1a2e" text-anchor="middle">x</text>
+<rect x="110.0" y="40.0" width="46.0" height="90.0" fill="#fbe3df" stroke="#1a1a2e" stroke-width="2"/>
+<line x1="110.0" y1="122.0" x2="110.0" y2="68.6" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="110.0,62.0 115.0,71.8 105.0,71.8" fill="#c0392b"/>
+<line x1="156.0" y1="122.0" x2="156.0" y2="52.6" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="156.0,46.0 161.0,55.8 151.0,55.8" fill="#c0392b"/>
+<text x="98.0" y="84.0" font-size="17" fill="#c0392b" text-anchor="end">E(x)</text>
+<text x="166.0" y="72.0" font-size="17" fill="#c0392b" text-anchor="start">E(x+dx)</text>
+<text x="133.0" y="152.0" font-size="16" fill="#1a1a2e" text-anchor="middle">dx</text>
+<text x="133.0" y="28.0" font-size="15" fill="#1a1a2e" text-anchor="middle">loop in the xy plane (Faraday)</text>
+<polygon points="320.0,130.0 366.0,130.0 330.0,206.0 284.0,206.0" fill="#dbe9fb" stroke="#1a1a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="317.0" y1="137.0" x2="295.9" y2="181.0" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="293.0,187.0 292.7,176.0 301.7,180.3" fill="#1f5fbf"/>
+<line x1="363.0" y1="137.0" x2="335.3" y2="195.0" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="332.5,201.0 332.2,190.0 341.2,194.3" fill="#1f5fbf"/>
+<text x="290.0" y="164.0" font-size="17" fill="#1f5fbf" text-anchor="end">B(x)</text>
+<text x="360.0" y="180.0" font-size="17" fill="#1f5fbf" text-anchor="start">B(x+dx)</text>
+<text x="343.0" y="120.0" font-size="16" fill="#1a1a2e" text-anchor="middle">dx</text>
+<text x="310.0" y="236.0" font-size="15" fill="#1a1a2e" text-anchor="middle">loop in the xz plane (Ampère-Maxwell)</text>
+</svg>

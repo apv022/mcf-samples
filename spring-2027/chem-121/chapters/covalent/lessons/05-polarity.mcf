@@ -1,7 +1,7 @@
 ---
 id: molecular-polarity
 title: "Molecular polarity"
-estimated_duration: PT40M
+estimated_duration: PT50M
 learning_outcomes:
   - id: dipole
     statement: "Decide from shape and bond polarity whether a molecule has a dipole moment."
@@ -63,6 +63,24 @@ The same formula and the same bonds, but only one feels an electric field. As ex
 Full transfer: $4.80\times1.27 = 6.10$ D. Ratio: $1.08/6.10 = 0.18$. The bond is about 18% ionic.
 
 **Check.** $\Delta\chi = 0.96$, moderately polar. HF (1.83 D, 92 pm) gives 41%: more polar, as expected from $\Delta\chi = 1.78$.
+
+## Worked example 3: from the molecule back to the bond
+
+*Water has $\mu = 1.85$ D and a bond angle of 104.5°. How large is the dipole moment of one O–H bond? What would $\mu$ be if the angle were 180°?*
+
+The two bond dipoles are equal and make an angle of $104.5°/2 = 52.25°$ with the axis of the molecule. The components along the axis add, and those across it cancel:
+
+$$
+\mu = 2\mu_\text{OH}\cos52.25^\circ\quad\Rightarrow\quad\mu_\text{OH} = \frac{1.85}{2(0.6122)} = 1.51\ \text{D}
+$$
+
+At 180° the cosine is $\cos90^\circ = 0$, and the molecule would be nonpolar with exactly the same bonds. Water would then be a gas at room temperature, and hardly any salt would dissolve in it. (The value 1.51 D assigns the effect of the lone pairs to the bonds as well. It is a useful share, not a separately measured quantity.)
+
+## Worked example 4: why is NF₃ less polar than NH₃?
+
+*$\text{NH}_3$ has 1.47 D, $\text{NF}_3$ only 0.23 D, although N–F has a larger $\Delta\chi$ (0.94) than N–H (0.84).*
+
+Both are trigonal pyramids with a lone pair on N. The lone pair adds a dipole that points from the nucleus *outward to the lone pair*. In $\text{NH}_3$ the bonds are negative at N, so the bond dipoles point the same way as that of the lone pair: they add. In $\text{NF}_3$ the bonds are negative at F, on the opposite side: they nearly cancel the lone pair. So $\Delta\chi$ alone does not rank molecules. You have to consider directions, those of lone pairs included.
 
 ## Common mistakes
 

@@ -1,7 +1,7 @@
 ---
 id: limiting-yield
 title: "Equations, limiting reactants and yield"
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: limiting
     statement: "Identify a limiting reactant and calculate product and leftover amounts."
@@ -107,6 +107,23 @@ m(\text{TiO}_2) = 27.33\times79.865 = 2183\ \text{g}\qquad m(\text{ore}) = \frac
 $$
 
 **Check.** With perfect yields and pure ore: $79.865/47.867 = 1.67$ kg. The losses must make it larger, so *dividing* by the fractions was right.
+
+## Worked example 3: finding the ratio by experiment
+
+*The equation can be unknown. Then the limiting reactant helps to find it. Solutions of A and B, both 0.100 mol/L, are mixed in different proportions, always 60.0 mL in total. The dried precipitate is weighed:*
+
+| $V$(A) / mL | 10.0 | 20.0 | 30.0 | 40.0 | 50.0 |
+|---|---|---|---|---|---|
+| $V$(B) / mL | 50.0 | 40.0 | 30.0 | 20.0 | 10.0 |
+| mass / g | 0.31 | 0.62 | 0.47 | 0.31 | 0.16 |
+
+**Left of the maximum** the mass grows in proportion to $V$(A): A is limiting. **Right of it** the mass grows in proportion to $V$(B): B is limiting. From 30.0 to 20.0 mL of B it falls by a third, from 0.47 to 0.31 g.
+
+**At the maximum** both are used up completely. Here it lies at 20.0 mL of A and 40.0 mL of B. The concentrations are equal, so the mole ratio is $40.0/20.0 = 2$: the reaction is $\text{A}+2\text{B}$, and the solid is $\text{AB}_2$.
+
+**The molar mass follows as well.** $n(\text{A}) = 0.100\times0.0200 = 2.00\times10^{-3}$ mol gives 0.62 g, so $M = 0.62/2.00\times10^{-3} = 310$ g/mol.
+
+**Check.** At 10.0 mL of A there is 1.00 mmol of A, which should give 0.31 g. It does. This is the *method of continuous variation*. It works for anything that measures the amount of product: mass, temperature rise, volume of gas or absorbance.
 
 ## Common mistakes
 

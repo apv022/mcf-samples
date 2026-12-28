@@ -1,0 +1,256 @@
+---
+id: final-test-a
+title: 'Final-style test A'
+description: 'Nineteen new questions on the whole course, at final-exam level.'
+estimated_duration: PT150M
+---
+
+:::mcf-activity
+type: notes
+id: final-test-a-notes
+title: 'How to use this test'
+:::
+
+# Final-style test A
+
+Two and a half hours, whole course. It is our own test, not a copy or a prediction of any SFU exam. The questions run roughly in course order here. In test B they're mixed.
+
+Do the ones you see through first. For the rest, draw, write down the principle, and give the answer in symbols before you put in numbers. When you mark it, note the chapter of every question you missed. Two misses in one chapter mean that its review lesson is worth doing again.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: final-test-a-test
+title: 'Final test A'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'A ray enters one of the short faces of a $45^\circ$-$45^\circ$-$90^\circ$ glass prism at right angles and hits the long face from inside. What is the smallest index of the glass for which the ray is totally reflected there (air outside)?'
+answer: 1.41
+tolerance:
+  relative: 0.02
+hint: 'At what angle does the ray meet the long face?'
+explanation: 'It meets the long face at $45^\circ$ to the normal. Total reflection needs $n\sin45^\circ\ge1$, so $n\ge\sqrt2=1.41$. Binoculars rely on this.'
+```
+```mcf-question
+id: q2
+type: numeric
+prompt: 'A converging lens forms a sharp image of a small lamp on a wall 1.25 m from the lamp. The image is 4.00 times as large as the lamp. What is the focal length, in cm?'
+answer: 20.0
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'The image is real. $d_o+d_i=1.25$ m and $d_i=4d_o$.'
+explanation: '$5d_o=1.25$ m, so $d_o=0.250$ m and $d_i=1.00$ m. $\dfrac1f=4.00+1.00=5.00$ D, so $f=0.200$ m $=20.0$ cm.'
+```
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Two flat glass plates touch along one edge. A hair keeps them apart at the opposite edge, so that the air between them is a thin wedge. In light of 589 nm from above there''s a dark fringe where they touch, and the 120th dark fringe after that one lies exactly at the hair. How thick is the hair, in µm?'
+answer: 35.3
+unit: 'µm'
+tolerance:
+  relative: 0.02
+hint: 'From one dark fringe to the next, the light''s extra path grows by one wavelength.'
+explanation: 'One of the two reflections flips the phase, so dark fringes are at $2t=m\lambda$. $t=\dfrac{120(589\ \mathrm{nm})}{2}=3.53\times10^{4}$ nm $=35.3\ \mathrm{\mu m}$.'
+```
+```mcf-question
+id: q4
+type: numeric
+prompt: 'At what angle, in degrees, is the second-order maximum of 450 nm light from a grating with 600 lines per millimetre?'
+answer: 32.7
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: '$d=1/600$ mm.'
+explanation: '$\sin\theta=\dfrac{2(4.50\times10^{-7})}{1.667\times10^{-6}}=0.540$, so $\theta=32.7^\circ$.'
+```
+```mcf-question
+id: q5
+type: numeric
+prompt: 'An oil drop of mass $4.90\times10^{-15}$ kg hangs motionless in a vertical field of $6.00\times10^{4}$ N/C. How many excess electrons does it have?'
+answer: 5
+tolerance:
+  absolute: 0.15
+hint: 'Electric force = weight.'
+explanation: '$q=\dfrac{(4.90\times10^{-15})(9.81)}{6.00\times10^{4}}=8.01\times10^{-19}$ C, which is 5 elementary charges.'
+```
+```mcf-question
+id: q6
+type: numeric
+prompt: 'An insulating ball of radius 10.0 cm has a charge density that grows with distance from the centre: $\rho=(2.00\times10^{-4}\ \mathrm{C/m^4})\,r$. What is the field at $r=5.00$ cm, in N/C?'
+answer: 14100
+unit: 'N/C'
+tolerance:
+  relative: 0.02
+hint: 'Integrate the charge in shells: $dq=\rho\,4\pi r^2dr$.'
+explanation: '$q(r)=\int_0^r\alpha r''\,4\pi r''^2dr''=\pi\alpha r^4$. Then $E=\dfrac{\pi\alpha r^4}{4\pi\varepsilon_0r^2}=\dfrac{\alpha r^2}{4\varepsilon_0}=\dfrac{(2.00\times10^{-4})(0.0500)^2}{4(8.85\times10^{-12})}=1.41\times10^{4}$ N/C.'
+```
+```mcf-question
+id: q7
+type: numeric
+prompt: '$+3.00$ nC is fixed at the origin and $-5.00$ nC at $(0.300\ \mathrm m,0)$. How much work must you do to bring $+2.00$ nC slowly from far away to $(0.300\ \mathrm m,\,0.400\ \mathrm m)$? Answer in J, with sign.'
+answer: -1.17e-7
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: '$W=qV$ at the final point.'
+explanation: 'The distances are 0.500 m and 0.400 m. $V=k\left(\dfrac{3.00}{0.500}-\dfrac{5.00}{0.400}\right)\times10^{-9}=-58.4$ V. $W=(2.00\times10^{-9})(-58.4)=-1.17\times10^{-7}$ J. Negative: the charge is pulled in and you have to hold it back.'
+```
+```mcf-question
+id: q8
+type: numeric
+prompt: 'A $4.00\ \mathrm{\mu F}$ capacitor is charged to 100 V and a $6.00\ \mathrm{\mu F}$ one to 50.0 V. They are disconnected from their sources and joined, plus to plus and minus to minus. What is the final voltage, in V?'
+answer: 70.0
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: 'Total charge is conserved, and the voltages become equal.'
+explanation: '$Q=400+300=700\ \mathrm{\mu C}$, shared by $10.0\ \mathrm{\mu F}$: $V=70.0$ V.'
+```
+```mcf-question
+id: q9
+type: numeric
+prompt: 'An ideal 12.0 V battery feeds $R_1=6.00\ \Omega$ in series with a parallel pair, $R_2=12.0\ \Omega$ and an unknown $R_3$. The battery current is 1.20 A. What is $R_3$, in Ω?'
+answer: 6.00
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: 'Total resistance first.'
+explanation: '$R_\text{tot}=12.0/1.20=10.0\ \Omega$, so the pair has $4.00\ \Omega$. $\dfrac1{R_3}=\dfrac1{4.00}-\dfrac1{12.0}=\dfrac1{6.00}$: $R_3=6.00\ \Omega$.'
+```
+```mcf-question
+id: q10
+type: numeric
+prompt: 'A capacitor discharges with $\tau=3.00$ s. After what time does it hold only 10.0% of its initial **energy**, in s?'
+answer: 3.45
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: 'Energy goes as $V^2$.'
+explanation: '$e^{-2t/\tau}=0.100$, so $t=\frac\tau2\ln10=1.50(2.303)=3.45$ s.'
+```
+```mcf-question
+id: q11
+type: numeric
+prompt: 'An electron with a kinetic energy of 500 eV moves perpendicular to a field of 2.00 mT. What is the radius of its path, in m?'
+answer: 0.0377
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: '$r=mv/qB$ and $mv=\sqrt{2mK}$.'
+explanation: '$K=8.00\times10^{-17}$ J, $mv=\sqrt{2(9.11\times10^{-31})(8.00\times10^{-17})}=1.207\times10^{-23}$ kg·m/s, $r=\dfrac{1.207\times10^{-23}}{(1.60\times10^{-19})(2.00\times10^{-3})}=0.0377$ m.'
+```
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'A proton moves toward the east in a magnetic field that points vertically **up**. The magnetic force on it points'
+options:
+  - id: a
+    text: 'west.'
+    feedback: 'A magnetic force can''t slow a charge down.'
+  - id: b
+    text: 'down.'
+    feedback: 'The force is perpendicular to $\vec B$.'
+  - id: c
+    text: 'south.'
+    feedback: 'Correct: east $\times$ up = south.'
+  - id: d
+    text: 'north.'
+    feedback: 'That would be right for an electron.'
+answer: c
+hint: 'Fingers east, curl up. Where''s the thumb?'
+explanation: 'With $x$ east, $y$ north, $z$ up: $\hat\imath\times\hat k=-\hat\jmath$, south.'
+```
+```mcf-question
+id: q13
+type: numeric
+prompt: 'A long horizontal wire is fixed and carries 100 A. A second, parallel wire above it carries 25.0 A in the opposite direction and has a mass of 2.00 g per metre. At what height above the first does it float, in cm?'
+answer: 2.55
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Opposite currents repel. Balance forces *per metre*.'
+explanation: '$\dfrac{\mu_0I_1I_2}{2\pi d}=\lambda g$, so $d=\dfrac{(2\times10^{-7})(100)(25.0)}{(2.00\times10^{-3})(9.81)}=0.0255$ m $=2.55$ cm. It''s stable against moving up or down: closer means more repulsion.'
+```
+```mcf-question
+id: q14
+type: numeric
+prompt: 'A long solenoid has 2000 turns per metre. Its current falls steadily from 3.00 A to zero in 0.100 s. A coil of 50 turns, each of area $1.50\ \mathrm{cm^2}$, sits inside it on the same axis. What is the size of the emf in the coil, in V?'
+answer: 5.65e-4
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$B=\mu_0nI$, then Faraday.'
+explanation: '$\dfrac{dB}{dt}=(4\pi\times10^{-7})(2000)(30.0)=0.0754$ T/s. $\varepsilon=(50)(1.50\times10^{-4})(0.0754)=5.65\times10^{-4}$ V.'
+```
+```mcf-question
+id: q15
+type: numeric
+prompt: 'A horizontal rod of mass 20.0 g and length 0.250 m slides down two vertical rails without friction. The rails are joined at the top by $0.500\ \Omega$, and a horizontal field of 0.800 T is perpendicular to the plane of the rails. What steady speed does the rod reach, in m/s?'
+answer: 2.45
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: 'At steady speed the magnetic force equals the weight.'
+explanation: '$\dfrac{B^2\ell^2v}{R}=mg$ gives $v=\dfrac{(0.0200)(9.81)(0.500)}{(0.800)^2(0.250)^2}=2.45$ m/s.'
+```
+```mcf-question
+id: q16
+type: numeric
+prompt: 'A 9.00 V battery is connected to a 0.300 H coil with resistance $15.0\ \Omega$. How fast is the current growing at the moment when it is 0.200 A, in A/s?'
+answer: 20.0
+unit: 'A/s'
+tolerance:
+  relative: 0.02
+hint: 'Loop rule: $\varepsilon-IR-L\,dI/dt=0$.'
+explanation: '$\dfrac{dI}{dt}=\dfrac{9.00-3.00}{0.300}=20.0$ A/s.'
+```
+```mcf-question
+id: q17
+type: numeric
+prompt: 'What is the impedance, in Ω, at 50.0 Hz of $100\ \Omega$, 0.500 H and $10.0\ \mathrm{\mu F}$ in series?'
+answer: 190
+unit: 'Ω'
+tolerance:
+  relative: 0.02
+hint: '$\omega=2\pi f$ first.'
+explanation: '$X_L=157.1\ \Omega$, $X_C=318.3\ \Omega$. $Z=\sqrt{100^2+161.2^2}=190\ \Omega$. The circuit is capacitive at this frequency.'
+```
+```mcf-question
+id: q18
+type: numeric
+prompt: 'A navigation satellite sends 20.0 W from a height of $2.02\times10^{7}$ m. Treat it as an isotropic source. What is the amplitude of the electric field on the ground, in V/m?'
+answer: 1.71e-6
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: 'Intensity first, then $E_0=\sqrt{2I/\varepsilon_0c}$.'
+explanation: '$I=\dfrac{20.0}{4\pi(2.02\times10^{7})^2}=3.90\times10^{-15}\ \mathrm{W/m^2}$. $E_0=\sqrt{\dfrac{2(3.90\times10^{-15})}{2.655\times10^{-3}}}=1.71\times10^{-6}$ V/m. A phone still finds its position from that.'
+```
+```mcf-question
+id: q19
+type: multiple_select
+prompt: 'Which statements about fields that change in time are correct?'
+options:
+  - id: a
+    text: 'A changing electric field makes a magnetic field.'
+  - id: b
+    text: 'An induced electric field can be described by a potential $V$ in the same way as an electrostatic one.'
+  - id: c
+    text: 'A constant electric field between capacitor plates makes a magnetic field.'
+  - id: d
+    text: 'A changing magnetic flux makes an electric field even where there''s no wire.'
+  - id: e
+    text: 'The field lines of an induced electric field can form closed loops.'
+answer: [a, d, e]
+scoring: partial
+hint: 'Walk once around a closed path. Is the work done by the field zero?'
+explanation: '$\oint\vec E\cdot d\vec\ell=-d\Phi_B/dt$ isn''t zero, so no single-valued potential exists, and the lines can close on themselves. By symmetry, a *changing* $\vec E$ makes $\vec B$. A constant one doesn''t.'
+```
+
+:::mcf-end

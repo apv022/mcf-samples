@@ -1,0 +1,485 @@
+---
+id: final-a
+title: 'Final-style test A'
+description: 'Twenty questions and one written question across the whole course.'
+estimated_duration: PT150M
+---
+
+:::mcf-activity
+type: assessment
+id: final-a-test
+title: 'Test A: 100 minutes'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+Covers every chapter. Use a calculator and scrap paper. The rule of thumb for a 95% margin of error is $1/\sqrt n$. Categorical claims are read in the modern way.
+
+```mcf-question
+id: q1
+type: multiple_choice
+prompt: |-
+  "Some gardeners swear by coffee grounds. I doubt that they do much good. In the plots where I spread them last spring the lettuces grew no better than in the plots without, although the soil and the watering were the same." What is the main conclusion?
+options:
+  - id: a
+    text: 'Coffee grounds probably don''t do much good.'
+    feedback: 'Right: "I doubt that they do much good" is the view that the comparison supports.'
+  - id: b
+    text: 'The soil and the watering were the same in both.'
+    feedback: 'That strengthens the evidence, by ruling out rivals.'
+  - id: c
+    text: 'The lettuces grew no better in the plots with coffee grounds.'
+    feedback: 'That''s the evidence.'
+  - id: d
+    text: 'Coffee grounds are good for gardens.'
+    feedback: 'That''s the view of "some gardeners", which is reported and doubted.'
+answer: a
+hint: 'Whose view is in the first sentence?'
+explanation: |-
+  The first sentence reports a view, the second gives the speaker's own, and the third supports it with a comparison. The strength is modest ("I doubt", "much"), and a good restatement keeps it so.
+```
+
+```mcf-question
+id: q2
+type: multiple_choice
+prompt: |-
+  "Nearly all the parcels sent by this courier arrive within two days. My parcel was sent by this courier four days ago. So it has probably arrived." Which added information would **weaken** the argument most?
+options:
+  - id: a
+    text: 'The courier has been in business for 20 years, and it has won prizes for its service.'
+    feedback: 'It hardly bears on this parcel.'
+  - id: b
+    text: 'A few parcels have taken three days.'
+    feedback: '"Nearly all" already allows for this, and four days have gone by.'
+  - id: c
+    text: 'The parcel contains a book.'
+    feedback: 'Irrelevant unless books are handled differently.'
+  - id: d
+    text: 'There has been a snowstorm on the route for the last four days.'
+    feedback: 'Right: it makes this parcel unlike the ones behind "nearly all".'
+answer: d
+hint: 'What would make *this* parcel untypical?'
+explanation: |-
+  The argument applies a general rate to one case. It's weakened by a relevant way in which that case differs. The storm explains why the usual record may not apply, although every premise stays true. That can happen with inductive support, and never with validity.
+```
+
+```mcf-question
+id: q3
+type: multiple_choice
+prompt: '"For a loan of the telescope it''s necessary, but not sufficient, to have taken the training." Which report is consistent with this rule?'
+options:
+  - id: a
+    text: 'Ana took the training and was refused. Ben didn''t take it and was refused.'
+    feedback: 'Right: neither case breaks the rule.'
+  - id: b
+    text: 'Everybody who takes the training gets the telescope, and Ana took it.'
+    feedback: 'That would make the training sufficient.'
+  - id: c
+    text: 'Ana took the training and was refused. Ben didn''t take it and got the telescope.'
+    feedback: 'Ben breaks "necessary".'
+  - id: d
+    text: 'Ben got the telescope and never took the training.'
+    feedback: 'It breaks "necessary".'
+answer: a
+hint: 'Necessary: no loan without it. Not sufficient: it doesn''t guarantee a loan.'
+explanation: |-
+  The rule says that everyone who gets a loan has taken the training, and that some people with training might not get one. Ana's refusal shows that training isn't sufficient, and Ben's refusal is what "necessary" requires.
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'In how many of the eight rows of its truth table is $P\leftrightarrow(Q\land R)$ **false**?'
+answer: 4
+unit: 'rows'
+tolerance:
+  absolute: 0.01
+hint: 'Take the rows with $P$ true, and then the rows with $P$ false.'
+explanation: |-
+  $Q\land R$ is true in one of the four combinations of $Q$ and $R$. With $P$ true, the two sides differ when $Q\land R$ is false: 3 rows. With $P$ false, they differ when $Q\land R$ is true: 1 row. Total $3+1=4$.
+```
+
+```mcf-question
+id: q5
+type: multiple_select
+prompt: 'Which of these arguments are valid? Choose all that apply.'
+options:
+  - id: a
+    text: '$P\to Q,\ R\to Q\ \therefore\ P\to R$'
+  - id: b
+    text: '$P\lor Q,\ Q\ \therefore\ \neg P$'
+  - id: c
+    text: '$\neg(P\land Q),\ P\ \therefore\ \neg Q$'
+  - id: d
+    text: '$P\to Q,\ R\to\neg Q\ \therefore\ P\to\neg R$'
+answer: [c, d]
+scoring: partial
+hint: 'Make the conclusion false, and look for a way to keep the premises true.'
+explanation: |-
+  First: the conclusion is false when $P$ and $R$ are true, and then $Q$ and $\neg Q$ would both be needed. Valid. Second: with $P$ and $Q$ both true, $\neg(P\land Q)$ is false. Valid. Third: $P$ and $Q$ true, $R$ false makes both premises true and the conclusion false. Fourth: "or" is inclusive, so both may be true.
+```
+
+```mcf-question
+id: q6
+type: multiple_choice
+prompt: |-
+  "All of the club's founders are over seventy. Some of the club's board members are over seventy. So some of the club's board members are founders." Test it with a Venn diagram.
+options:
+  - id: a
+    text: 'Valid, provided that there are some founders'
+    feedback: 'Even so, none of them need be on the board.'
+  - id: b
+    text: 'Invalid, because the first premise shades everything'
+    feedback: 'It shades only founders who aren''t over seventy.'
+  - id: c
+    text: 'Invalid: the X for board members over seventy sits on the line between founders and others.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Valid: both groups include people over seventy, so there must be somebody who belongs to both.'
+    feedback: 'Two groups can share a feature and have no members in common.'
+answer: c
+hint: 'S = board members, P = founders, M = over seventy.'
+explanation: |-
+  "All P are M" shades P outside M. "Some S are M" puts an X in S and M, but whether inside or outside P isn't settled. The premises are true if the board members over seventy joined later, and then the conclusion can be false.
+```
+
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: 'Someone defines a *bridge* as "a structure that carries a road over water". What is the best assessment?'
+options:
+  - id: a
+    text: 'It''s a persuasive definition made to win approval.'
+    feedback: 'It doesn''t try to win approval for anything.'
+  - id: b
+    text: 'It''s circular.'
+    feedback: 'The word "bridge" isn''t used in the definition.'
+  - id: c
+    text: 'It is both too narrow and too broad.'
+    feedback: 'Right: a footbridge over a railway is left out, and a causeway or a ferry''s car deck gets in, depending on how "structure" is read.'
+  - id: d
+    text: 'It is only too broad.'
+    feedback: 'A railway bridge over a valley is a bridge, and the definition leaves it out.'
+answer: c
+hint: 'Look for a bridge that it excludes, and then for a non-bridge that it lets in.'
+explanation: |-
+  *Too narrow*: footbridges, railway bridges, and bridges over roads. *Too broad*: a solid causeway or a dam with a road on top carries a road over (or through) water and isn't usually called a bridge. A definition can fail in both directions at once.
+```
+
+```mcf-question
+id: q8
+type: matching
+prompt: 'Match each argument to the best verdict.'
+premises:
+  - id: p1
+    text: '"The alarm log shows no entries for the night, and it records every opening of the door. So nobody came in by the door."'
+  - id: p2
+    text: '"I''ve never heard of anyone being locked out, so the lock must be reliable."'
+  - id: p3
+    text: '"The mechanic who took the engine apart says that the gasket has failed. So it probably has."'
+  - id: p4
+    text: '"The champion swimmer in the ad says that this bank is the safest. So it probably is."'
+responses:
+  - id: r1
+    text: 'Poor appeal to authority'
+  - id: r2
+    text: 'Good appeal to a person who knows'
+  - id: r3
+    text: 'Absence of evidence that counts'
+  - id: r4
+    text: 'Absence of evidence that counts for little'
+answer:
+  p1: r3
+  p2: r4
+  p3: r2
+  p4: r1
+scoring: partial
+reuse_responses: false
+hint: 'Would we expect to have heard, if it were so? Is the person placed to know?'
+explanation: |-
+  The log would almost certainly show an entry if the door had been opened. You might well not hear of a neighbour being locked out. The mechanic has the training and has seen the gasket. A swimmer has no special knowledge of banks, and is being paid to appear.
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'A simple random sample of 625 residents is asked a yes-or-no question. Using $1/\sqrt n$, what is the 95% margin of error, in percentage points?'
+answer: 4
+unit: 'percentage points'
+tolerance:
+  absolute: 0.05
+hint: 'What is $\sqrt{625}$?'
+explanation: |-
+  $1/\sqrt{625} = 1/25 = 0.04$, or 4 percentage points. It covers the luck of the draw only, and not a badly worded question or people who refuse to answer.
+```
+
+```mcf-question
+id: q10
+type: multiple_choice
+prompt: |-
+  To learn what its customers think, a phone company interviews 3000 people who have called its complaints line. 71% are dissatisfied. What is the main problem with concluding that most of its customers are dissatisfied?
+options:
+  - id: a
+    text: 'People who call a complaints line are much likelier to be dissatisfied than customers in general.'
+    feedback: 'Right: the selection is biased, whatever the size.'
+  - id: b
+    text: '71% is too close to 50%.'
+    feedback: 'It''s far outside any margin of error here.'
+  - id: c
+    text: '3000 is too few for a large company.'
+    feedback: 'For a random sample it would give a margin of about 2 points.'
+  - id: d
+    text: 'People may be dissatisfied for different reasons, so they shouldn''t all be counted together in one figure as if they had the same complaint.'
+    feedback: 'True, and it isn''t an objection to "most are dissatisfied".'
+answer: a
+hint: 'How did these people get into the sample?'
+explanation: |-
+  Selection comes before size. A larger sample from the same source would give a more exact answer to the wrong question. A random sample from the list of customers, with a good rate of response, would do better.
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: |-
+  Without a railing, 5% of visitors to a steep trail are injured each season. With one, 3% are. If the railing causes the whole difference, how many visitors have to use the trail with the railing for **one** injury to be prevented?
+answer: 50
+unit: 'visitors'
+tolerance:
+  absolute: 0.05
+hint: 'One over the absolute reduction.'
+explanation: |-
+  The absolute reduction is $5\%-3\% = 2$ percentage points, that is 0.02, and $1/0.02 = 50$. (The relative reduction is $2/5 = 40\%$. Both figures are correct, and both should be reported.)
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: |-
+  A city puts speed cameras at the ten crossings that had the most accidents last year. This year those ten have 30% fewer. What must be ruled out before the cameras get the credit?
+options:
+  - id: a
+    text: 'Crossings that were picked for an unusually bad year would tend to have fewer accidents the next year anyway.'
+    feedback: 'Right: regression to the mean.'
+  - id: b
+    text: 'Drivers may slow down because of the cameras, and drivers who slow down at a camera often speed up again as soon as they''ve got past it.'
+    feedback: 'That''s how cameras are supposed to work, and not a rival.'
+  - id: c
+    text: 'Ten is an even number.'
+    feedback: 'Irrelevant.'
+  - id: d
+    text: 'The cameras may have been expensive.'
+    feedback: 'It bears on whether they''re worth it, and not on whether they work.'
+answer: a
+hint: 'How were the crossings chosen?'
+explanation: |-
+  The ten worst include some that simply had bad luck last year, and luck doesn't usually repeat. To separate this from a real effect, choose twenty bad crossings, put cameras at ten of them picked by lot, and compare.
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: |-
+  Four batches of jam were made.
+
+  | Batch | Copper pot | Old lids | Less sugar | Went mouldy? |
+  |---|---|---|---|---|
+  | 1 | yes | yes | no | yes |
+  | 2 | no | yes | yes | yes |
+  | 3 | yes | no | yes | no |
+  | 4 | no | no | no | no |
+
+  Which factor does the joint method pick out?
+options:
+  - id: a
+    text: 'Less sugar'
+    feedback: 'Batch 3 had less sugar and kept well, and batch 1 went mouldy without that change.'
+  - id: b
+    text: 'Old lids'
+    feedback: 'Right: present in both mouldy batches and absent from both sound ones.'
+  - id: c
+    text: 'Copper pot'
+    feedback: 'Batch 3 used it and kept well, and batch 2 went mouldy without it.'
+  - id: d
+    text: 'Copper pot together with less sugar'
+    feedback: 'Batch 3 had both and kept well.'
+answer: b
+hint: 'Find the column that matches the last one.'
+explanation: |-
+  Old lids: yes, yes, no, no. Mould: yes, yes, no, no. The other columns each fail twice. The method picks from the factors in the table, so something that isn't listed (a warm shelf, perhaps) could still be the cause.
+```
+
+```mcf-question
+id: q14
+type: multiple_select
+prompt: 'A school wants to know whether a ten-minute walk before a test improves scores. Which features would strengthen the study? Choose all that apply.'
+options:
+  - id: a
+    text: 'Drawing lots to decide which students walk'
+  - id: b
+    text: 'Letting students choose whether to walk, so that they are motivated'
+  - id: c
+    text: 'Choosing the test and the way of comparing scores before the study begins'
+  - id: d
+    text: 'Comparing this year''s walkers with last year''s students, who sat a different test'
+  - id: e
+    text: 'Having the tests marked by someone who doesn''t know who walked'
+answer: [a, c, e]
+scoring: partial
+hint: 'Which features make the groups alike, and keep the measurement honest?'
+explanation: |-
+  Chance balances the groups. Blind marking keeps expectations out of the scores. A plan fixed in advance stops anyone from picking the most flattering comparison. Letting students choose brings back self-selection. Last year's students had another test and another year.
+```
+
+```mcf-question
+id: q15
+type: numeric
+prompt: |-
+  Of the parts made by a machine, 4% are cracked. A scanner flags 75% of the cracked parts and 8% of the sound ones. A part is flagged. What is the probability that it is cracked? Give a decimal rounded to two places.
+answer: 0.28
+tolerance:
+  absolute: 0.006
+hint: 'Imagine 10 000 parts.'
+explanation: |-
+  Of 10 000 parts, 400 are cracked and 300 of them are flagged. Of the 9600 sound ones, 768 are flagged. So $300/(300+768) = 300/1068 \approx 0.28$. Most flagged parts are sound, because sound parts are so much more common.
+```
+
+```mcf-question
+id: q16
+type: numeric
+prompt: |-
+  You think that there's a 10% chance that a used laptop has a hidden fault. The seller declines to let you run a test on it, and you judge that this is six times as likely if there's a hidden fault as if there isn't. What should your probability of a fault be now? Give a decimal.
+answer: 0.4
+tolerance:
+  absolute: 0.005
+hint: 'Turn 10% into odds, multiply, and turn back.'
+explanation: |-
+  Prior odds: $0.1/0.9 = 1/9$. Multiply by 6: $6/9 = 2/3$. Probability: $\dfrac{2/3}{1+2/3} = \dfrac25 = 0.4$. The refusal raises your suspicion a good deal. It doesn't make a fault more likely than not.
+```
+
+```mcf-question
+id: q17
+type: multiple_choice
+prompt: |-
+  The office plants on the south side are wilting, and those on the north side aren't. All are watered by the same person on the same days. Which hypothesis explains this best, and which test would check it best?
+options:
+  - id: a
+    text: 'The south side is hotter and drier: move two plants from each side to the other, and see which wilt.'
+    feedback: 'Right: it fits the difference, and the test varies just that.'
+  - id: b
+    text: 'All the plants have a disease: wait and see, and if the north side doesn''t wilt within a month, it isn''t a disease.'
+    feedback: 'It doesn''t explain the difference between the sides, and waiting won''t separate the hypotheses.'
+  - id: c
+    text: 'The south side is unlucky: buy new plants.'
+    feedback: '"Unlucky" doesn''t explain anything or lead to a test.'
+  - id: d
+    text: 'The person forgets to water: ask them.'
+    feedback: 'It doesn''t explain why only one side is wilting.'
+answer: a
+hint: 'The explanation must account for the *difference*. The test should be one on which the rivals disagree.'
+explanation: |-
+  What is shared (the waterer, the schedule) can't by itself explain a difference. The side of the building can. Swapping plants separates "it's the place" from "it's the plants": if the ones that were moved to the south wilt and those moved north recover, the place is to blame.
+```
+
+```mcf-question
+id: q18
+type: numeric
+prompt: |-
+  A market stall can be set up outdoors, which earns \$900 on a dry day and **loses** \$300 on a wet one, or indoors, which earns \$400 in any weather. At what probability of a dry day do the two have the same expected earnings? Round to two decimal places.
+answer: 0.58
+tolerance:
+  absolute: 0.006
+hint: 'Set $900p-300(1-p)$ equal to 400.'
+explanation: |-
+  $900p-300+300p=400$, so $1200p=700$ and $p=7/12\approx0.58$. With a forecast above 58% dry, outdoors has the higher expected earnings. Someone who can't afford to lose \$300 might still choose indoors.
+```
+
+```mcf-question
+id: q19
+type: matching
+prompt: 'Match each remark to the tendency that it best illustrates.'
+premises:
+  - id: p1
+    text: '"I knew all along that the merger would fail." (She said nothing at the time.)'
+  - id: p2
+    text: '"He cut me off because he''s a selfish driver. I cut her off because I was late."'
+  - id: p3
+    text: '"The renovation will take three weeks." (The last four took between six and nine.)'
+  - id: p4
+    text: '"She''s a brilliant pianist, so she''d make a good treasurer."'
+responses:
+  - id: r1
+    text: 'Fundamental attribution error'
+  - id: r2
+    text: 'Halo effect'
+  - id: r3
+    text: 'Hindsight bias'
+  - id: r4
+    text: 'Planning fallacy'
+answer:
+  p1: r3
+  p2: r1
+  p3: r4
+  p4: r2
+scoring: partial
+reuse_responses: false
+hint: 'After the event, character against circumstances, one''s own projects, one good quality.'
+explanation: |-
+  What is known now seems to have been obvious then. We explain others by their character and ourselves by our situation. The record of similar projects is ignored. Skill in one thing colours our view of another.
+```
+
+```mcf-question
+id: q20
+type: multiple_choice
+prompt: |-
+  "Most people would steal bread if their children were starving. So it isn't wrong to steal bread when your children are starving." Which is the best criticism of **this argument**?
+options:
+  - id: a
+    text: 'Stealing is always wrong.'
+    feedback: 'It denies the conclusion without looking at the argument.'
+  - id: b
+    text: 'The conclusion is obviously true, so the argument is good.'
+    feedback: 'A true conclusion doesn''t make an argument good.'
+  - id: c
+    text: 'It goes from what most people would do to what is permissible, and people often do what they themselves think is wrong.'
+    feedback: 'Right: it names the missing evaluative premise and puts pressure on it.'
+  - id: d
+    text: 'Most people wouldn''t steal, whatever happened, and those who say that they would are only trying to sound like devoted parents.'
+    feedback: 'It disputes the premise without evidence, and leaves the main gap alone.'
+answer: c
+hint: 'The premise says what people *would do*. What does the conclusion say?'
+explanation: |-
+  The hidden premise is "what most people would do in a situation isn't wrong in it", and this has counterexamples. The conclusion may well be true. A better argument would appeal to how much weight a child's life has against a small loss of property.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: final-a-written
+title: 'Written question (40 minutes)'
+:::
+
+```mcf-question
+id: w1
+type: essay
+prompt: |-
+  Read this passage, and write an analysis of 300 to 450 words. State the argument, assess the step on which most depends, use at least one of the figures, and finish with a verdict that fits what you've shown.
+
+  > "Since Marlow Secondary banned phones two years ago, the share of its students who meet the provincial standard in mathematics has gone from 60% to 69%. That's an increase of 15%. Teachers there say that lessons are calmer than they've ever been. Other schools claim that they can't do without phones, but they said the same about calculators and slide rules. Every school in the district should ban phones this fall."
+minimum_words: 220
+hint: 'Check the 15%. What else may have changed at Marlow in two years? How far is it from one school to "every school"?'
+explanation: |-
+  **A model answer.** *The writer argues that every school in the district should ban phones, mainly because mathematics results rose at one school after it did so. The rise is worth attention, but the passage doesn't show that the ban caused it, or that other schools would see the same.*
+
+  *The figures need a word first. The share of students meeting the standard rose from 60% to 69%, which is 9 percentage points. The "15%" is the relative increase (9 out of 60). It isn't wrong, but it sounds larger, and a reader who sees only that number may be misled.*
+
+  *The most important step is from "results rose after the ban" to "the ban raised results". For this we'd need reason to think that they wouldn't have risen otherwise. In two years a school can change its mathematics teachers, its timetable or its intake of students, and the test itself may change. If other schools in the district without a ban also rose by 9 points, the ban would deserve none of the credit. The passage says nothing about them, though the figures must exist. The teachers' report of calmer lessons does give some support, since it suggests how a ban might work. But teachers who were in favour of the ban may be inclined to see an improvement, and calm isn't the same as learning.*
+
+  *Even if the ban worked at Marlow, "every school" is a big step from one. Marlow may have had more trouble with phones than most. The remark about calculators and slide rules doesn't help: that some schools were wrong to resist change before doesn't show that they are wrong now, and in this case it's the ban that is the change.*
+
+  *The passage supports a modest conclusion: phone bans are promising enough to be tried in several more schools, preferably chosen by lot, with results compared to schools that wait a year. It doesn't support a ban in every school this fall.*
+
+  **Marking (20).** Restatement 4; figures (9 points, 15% relative, or a missing comparison) 3; central step with a rival specific to schools 6; a second point such as one school to all 3; verdict and credit 2; clarity 2. A paper that says "phone bans don't work" loses the marks for the verdict.
+```
+
+:::mcf-end

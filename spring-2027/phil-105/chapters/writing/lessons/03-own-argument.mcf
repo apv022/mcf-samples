@@ -1,0 +1,381 @@
+---
+id: own-argument
+title: 'Building an argument of your own'
+description: 'From a question to a thesis that can be defended, the premises that it needs, evidence that fits, and paragraphs that each do one job.'
+estimated_duration: PT60M
+learning_outcomes:
+  - id: sharpen-thesis
+    statement: 'Turn a topic into a thesis that is specific, open to disagreement and possible to support.'
+  - id: build-first
+    statement: 'Build the argument in standard form before writing any paragraphs, including its evaluative premise.'
+  - id: calibrate-claims
+    statement: 'Give each claim the strength that its evidence can support.'
+completion:
+  all:
+    - activity: own-argument-notes
+      requirement: viewed
+    - activity: own-argument-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: own-argument-notes
+title: 'Build it, then write it'
+:::
+
+# A topic isn't a thesis
+
+"My paper is about disposable cups." Fine, but what do you *say* about them? Until there's a claim that someone could deny, there is nothing to argue for.
+
+A good way to think of a short paper: it is an argument in standard form, with each step explained. So build the argument first. The writing then goes much faster.
+
+## Step 1: from topic to question to thesis
+
+- *Topic*: disposable cups on campus.
+- *Question*: Should the campus café charge extra for a disposable cup?
+- *Thesis*: The campus café should charge 25 cents for each disposable cup, and use the money to lend out reusable ones.
+
+Test a thesis with four questions.
+
+1. **Could a reasonable person disagree?** "Waste is bad" fails.
+2. **Is it specific?** Who should do what? "Something should be done about cups" fails.
+3. **Can you support it in the space you have?** "Single-use products are destroying civilization" fails.
+4. **Is it as strong as you need, and no stronger?** "Would probably cut cup use noticeably" is easier to defend than "would end waste", and it's enough to support the proposal.
+
+## Step 2: write the argument in standard form
+
+If the thesis says that something *should* be done, you need at least one **evaluative** premise (what is worth having, or what we owe to people) as well as factual ones (what would happen).
+
+> 1. The café hands out a large number of disposable cups that are thrown away after one use. *(factual)*
+> 2. A small charge would lead a noticeable share of customers to bring or borrow a cup. *(factual, causal)*
+> 3. Reducing waste is worth a small cost or inconvenience to customers. *(evaluative)*
+> 4. The charge would be a small cost, and nobody would be left without a drink because of it. *(factual, with a judgement about "small")*
+> 5. So, the café should charge for disposable cups.
+
+Now treat it as if somebody else had written it. Is anything missing? Which premise would a critic go for? Here it's surely 2, and then 4.
+
+## Step 3: give each premise what it needs
+
+| Kind of premise | What it needs |
+|---|---|
+| Common ground ("cups get thrown away") | Nothing more, or one clause |
+| A fact that isn't obvious | A source or data, and a word about why it can be relied on |
+| A causal claim | A comparison: what happens with and without it? Which rival explanations are ruled out? |
+| An evaluative claim | A reason, or a clear case that the reader will probably judge as you do |
+| A term that carries weight | A definition |
+
+Ten sources for a premise that nobody doubts are wasted. So is a beautiful paragraph on why waste is bad, when your reader's doubt is about whether a charge *works*.
+
+**Be honest with evidence.** Report what you found against your view as well (the requirement of total evidence). A reader who finds it out alone won't trust the rest.
+
+## Step 4: one job per paragraph
+
+A useful paragraph has a first sentence that states its claim, support for that claim, and some sign of how it bears on the thesis. To test your draft, read only the first sentences of the paragraphs. They should form a summary of your argument.
+
+Good order for a short paper: thesis and overview; background or definitions only if needed; the reasons, with the most important getting the most space; the best objection and your reply (that's the next lesson); a close that says what has been established *and what hasn't*.
+
+## Step 5: calibrate
+
+Go through the draft and look at every *all, never, proves, clearly, everyone, must*. Either support it at that strength or turn it down. Then look at every *might, perhaps, it could be argued that*, and turn it **up** if you have the evidence. Hedging everything is as unhelpful as hedging nothing.
+
+## Worked example 1: sharpening
+
+> Draft thesis: "Social media has many effects on students."
+
+**Plan.** Run the four tests, then narrow it.
+
+**Solve.** Nobody disagrees, it isn't specific, it can't be covered in 600 words, and it's so weak that it says almost nothing. Choose one effect, one group and one claim that could be false: *"First-year students who want to read more should take social media apps off their phones for the length of the term, and shouldn't rely on time limits."* It's now clear what has to be shown: that removing apps works better than limits for this purpose, and that the cost (missed messages, say) isn't too great.
+
+**Check.** Could someone disagree? Yes: "Limits are enough", or "Group chats are how study groups work". Can it be supported? Partly, and only if there's evidence comparing the two methods. If you can't find any, change the thesis. Don't pretend.
+
+## Worked example 2: from premise to paragraph
+
+Suppose that there has been a trial. For one month the campus's smaller café charged 25 cents for a disposable cup. The share of drinks sold in a customer's own cup went from 8% to 26%. The main café sells about 1200 drinks a day.
+
+**Plan.** State the claim, give the evidence, say what it would mean for the main café, admit the limit.
+
+**Solve.** The change is $26-8 = 18$ percentage points. If the main café saw the same change, that would be $0.18\times1200 = 216$ fewer disposable cups a day.
+
+> Even a small charge changes what people do. When the smaller café charged 25 cents for a disposable cup, the share of drinks sold in customers' own cups rose from 8% to 26% within a month. The main café sells about 1200 drinks a day, so a change of the same size there would save roughly 200 cups daily. One month in one café isn't conclusive. The effect may fade as people get used to paying, and that month's customers may have been unusually willing. But the change was large, and it happened as soon as the charge was brought in. It is good reason to expect some reduction, even if not one of exactly this size.
+
+**Check.** Does the first sentence state the claim? Yes. Are the figures reported as points and not "an 18% increase"? The paragraph gives both shares, which avoids the trap. Is the last sentence as strong as the evidence allows? "Some reduction" is safe. "216 fewer cups a day" as a flat prediction wouldn't be.
+
+## Common mistakes
+
+- Discovering your thesis in the last paragraph and leaving it there. Move it to the top and revise the rest.
+- A paper that reports what several people think and never argues.
+- Leaving the evaluative premise unstated because it seems obvious.
+- Emphasis in place of support: *clearly, obviously, undeniably*.
+- Three thin reasons where one developed reason would do more.
+
+## Recap
+
+Question, thesis, standard form, evidence, paragraphs, calibration, in that order. Spend words where a reasonable reader will have doubts.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: own-argument-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: multiple_choice
+prompt: 'Which is the best thesis for a 600-word paper?'
+options:
+  - id: a
+    text: 'The city should let residents park free for the first 30 minutes near the clinic, because most visits are short and patients often can''t walk far.'
+    feedback: 'Right: specific, open to disagreement, and small enough to defend.'
+  - id: b
+    text: |-
+      The city should abolish parking fees everywhere, since charging for space is always unjust wherever it is done and whoever has to pay, and always has been, in every city in the world.
+    feedback: 'A 600-word paper can''t support "everywhere" and "always".'
+  - id: c
+    text: 'Parking is an important issue in many cities today.'
+    feedback: 'Nobody would disagree.'
+  - id: d
+    text: 'This paper will discuss parking near the clinic.'
+    feedback: 'It announces a topic and makes no claim.'
+answer: a
+hint: 'Try the four tests on each.'
+explanation: |-
+  The first says who should do what and gives the grounds in brief. A critic can object that drivers would abuse it or that the city would lose income, which shows that there's something to argue about.
+```
+
+```mcf-question
+id: p2
+type: multiple_choice
+prompt: 'Thesis: "The university should put recordings of public lectures online for free." Which set of premises is best suited to support it?'
+options:
+  - id: a
+    text: 'Other universities post their lectures; other universities are respected.'
+    feedback: 'It needs a premise saying that we should do what respected universities do.'
+  - id: b
+    text: 'Knowledge should be free; everything should be free; the university is rich.'
+    feedback: 'The second is far too strong, and the third isn''t clearly relevant.'
+  - id: c
+    text: 'Many people who''d like to attend can''t; the lectures are recorded already; the recordings are of good quality.'
+    feedback: 'All factual. Nothing says that the university *ought* to do anything.'
+  - id: d
+    text: 'Many people who''d like to attend can''t; posting recordings costs little; a public university should share knowledge when it can do so cheaply.'
+    feedback: 'Right: two factual premises and the evaluative one that links them to "should".'
+answer: d
+hint: 'Which set includes a modest evaluative premise?'
+explanation: |-
+  A "should" in the conclusion calls for an evaluative premise. The first set has one, and limits it ("when it can do so cheaply"), which the factual premise about cost then satisfies.
+```
+
+```mcf-question
+id: p3
+type: numeric
+prompt: |-
+  A pilot at one school cut the share of students arriving by car from 45% to 38%. If the same change happened at a school with 900 students, how many fewer would arrive by car?
+answer: 63
+unit: 'students'
+tolerance:
+  absolute: 0.5
+hint: 'Find the change in percentage points first.'
+explanation: |-
+  The change is $45-38 = 7$ percentage points, and $0.07\times900 = 63$ students. In your paper you'd write "about 60, if the effect is the same", because another school's circumstances will differ.
+```
+
+```mcf-question
+id: p4
+type: matching
+prompt: 'You are defending a proposal for later library hours. Match each premise to the kind of support that it most needs.'
+premises:
+  - id: p1
+    text: 'The library closes at 9 p.m.'
+  - id: p2
+    text: 'Later hours would cause more students to use the library.'
+  - id: p3
+    text: 'The university should give weight to students who work during the day.'
+  - id: p4
+    text: 'An "underused" evening is one with fewer than 20 visitors.'
+responses:
+  - id: r1
+    text: 'A reason, or a case that readers will judge the same way'
+  - id: r2
+    text: 'None beyond stating it; readers can check it at once'
+  - id: r3
+    text: 'A word on why the line is drawn there'
+  - id: r4
+    text: 'A comparison, such as figures from a term when the hours were longer'
+answer:
+  p1: r2
+  p2: r4
+  p3: r1
+  p4: r3
+scoring: partial
+reuse_responses: false
+hint: 'Obvious fact, causal claim, value, definition.'
+explanation: |-
+  The closing time is common ground. The causal claim needs evidence about what happens with and without longer hours. The evaluative claim needs a reason. The definition is stipulated, and it's fair to ask whether 20 is a sensible line.
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: |-
+  Your evidence is one well-run study of 200 students, in which those who quizzed themselves remembered more a week later than those who reread. Which sentence is calibrated best?
+options:
+  - id: a
+    text: '"It has been proved that rereading is useless."'
+    feedback: 'Remembering less isn''t the same as remembering nothing, and one study isn''t proof.'
+  - id: b
+    text: '"Every student should give up rereading and quiz themselves on every chapter from now on."'
+    feedback: 'A recommendation for everybody, from a comparison of averages.'
+  - id: c
+    text: '"Self-quizzing probably helps students remember more than rereading does, at least over a week."'
+    feedback: 'Right: it gives the result its due weight and keeps its scope.'
+  - id: d
+    text: '"It could perhaps be argued that quizzing might possibly have some effect."'
+    feedback: 'It hides a clear result under four hedges.'
+answer: c
+hint: 'Which one would you still be comfortable with if a critic had read the study?'
+explanation: |-
+  A well-run experiment supports "probably", and the study's own limits supply "over a week". Overclaiming makes you easy to refute. Too much hedging gives up something that you've earned.
+```
+
+```mcf-question
+id: p6
+type: ordering
+prompt: 'Put these stages into a sensible order for writing a short argumentative paper.'
+items:
+  - id: a
+    text: 'Find evidence for the premises that a reader would doubt, and note what counts against you.'
+  - id: b
+    text: 'Check the strength of every claim against its support.'
+  - id: c
+    text: 'Write the argument in standard form, including the evaluative premise.'
+  - id: d
+    text: 'Draft the paragraphs, each with one job.'
+  - id: e
+    text: 'Turn the topic into a question that has more than one reasonable answer.'
+  - id: f
+    text: 'State a specific thesis.'
+answer: [e, f, c, a, d, b]
+scoring: partial
+hint: 'The skeleton comes before the prose.'
+explanation: |-
+  You can't choose evidence until you know which premises need it, and you can't tell which premises you need without a thesis. Calibration comes last because it checks the wording that you've actually used. In practice you'll go back and forth: poor evidence at stage four should send you back to stage two.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: own-argument-check
+title: 'Check'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: multiple_choice
+prompt: 'Which premise is missing? "Shuttle buses would let students without cars reach the co-op fair. So the university should run shuttle buses to it."'
+options:
+  - id: a
+    text: 'Some students don''t have cars.'
+    feedback: 'The premise already takes this for granted.'
+  - id: b
+    text: 'The university must give students everything that they want in order to find a job.'
+    feedback: 'Much stronger than needed, and false.'
+  - id: c
+    text: 'The co-op fair takes place in October.'
+    feedback: 'It has no bearing on the step.'
+  - id: d
+    text: 'The university should help students to reach the co-op fair when the cost is reasonable.'
+    feedback: 'Right: an evaluative link, stated modestly.'
+answer: d
+hint: 'From "would" to "should".'
+explanation: |-
+  The premise says what the buses would do. To get to "should", we need a claim that the result is worth the university's effort. "When the cost is reasonable" keeps it modest, and also shows what has to be supported next: what the buses would cost.
+```
+
+```mcf-question
+id: c2
+type: multiple_select
+prompt: 'You read only the first sentence of each paragraph in your draft. Which of these are signs that the draft needs reorganizing? Choose all that apply.'
+options:
+  - id: a
+    text: 'The thesis appears for the first time in the last one.'
+  - id: b
+    text: 'One of them states a fact with no visible connection to the thesis.'
+  - id: c
+    text: 'Two of them make the same claim.'
+  - id: d
+    text: 'One of them states an objection.'
+  - id: e
+    text: 'They can be read as a summary of the argument.'
+answer: [a, b, c]
+scoring: partial
+hint: 'The first sentences ought to outline your case.'
+explanation: |-
+  Two paragraphs with the same claim should be merged. A stray fact needs a job, or must go. The thesis belongs at the start. A paragraph that opens with an objection is normal, and first sentences that form a summary are the goal.
+```
+
+```mcf-question
+id: c3
+type: multiple_choice
+prompt: |-
+  While researching a paper in favour of a four-day school week, you find a careful study in which reading scores fell slightly after the change. What should you do with it?
+options:
+  - id: a
+    text: 'Mention that there''s a study, without saying what it found or whether it was well done.'
+    feedback: 'That''s leaving it out with an extra step.'
+  - id: b
+    text: 'Report it, and explain why the case still holds or adjust the thesis to take account of it.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Change your thesis to the opposite.'
+    feedback: 'One study with a slight effect may not outweigh everything else. Weigh it.'
+  - id: d
+    text: 'Leave it out, since your job is to defend your thesis.'
+    feedback: 'That breaks the requirement of total evidence and misleads the reader.'
+answer: b
+hint: 'What would you think of an author who had hidden this from you?'
+explanation: |-
+  The evidence belongs in the paper. You might argue that the fall was small and that other benefits outweigh it, or limit your thesis ("for schools that keep the same hours of reading"). An argument that has met the evidence against it is stronger than one that hopes nobody will find it.
+```
+
+```mcf-question
+id: c4
+type: multiple_choice
+prompt: 'In a trial at one café, the share of customers with their own cup rose from 8% to 26%. Which report is accurate?'
+options:
+  - id: a
+    text: 'The share rose by 18 percentage points, to a little over three times what it had been.'
+    feedback: 'Right: $26-8=18$ and $26/8=3.25$.'
+  - id: b
+    text: 'The share rose by 18%, and the rest of the customers went on just as before.'
+    feedback: 'An 18% rise from 8% would give about 9.4%.'
+  - id: c
+    text: 'The share more than quadrupled.'
+    feedback: '$26/8$ is 3.25.'
+  - id: d
+    text: 'The charge caused 26% of customers to bring a cup.'
+    feedback: '8% did so already.'
+answer: a
+hint: 'Keep points and percent apart, and remember the baseline.'
+explanation: |-
+  The difference is 18 percentage points. The ratio is $26/8 = 3.25$. At most the extra 18 points can be credited to the charge, and only if nothing else had changed.
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'True or false: adding a second, weaker reason to an argument that already has one good, independent reason always makes the paper more convincing.'
+answer: false
+hint: 'Think of what happens when a critic refutes the weaker reason. And where do the words come from?'
+explanation: |-
+  False. The weak reason uses space that the good one needs, and it gives critics an easy target. Logically it does no harm if it's independent, but readers may judge the whole paper by its poorest part.
+```
+
+:::mcf-end

@@ -207,4 +207,57 @@ for x,l in ((140,'Bike'),(340,'Bus')): f.raw(f'<circle cx="{x}" cy="110" r="42" 
 def arc(d,tip,t,lab,at,c=BLUE):
     f.raw(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="3"/>'); p=[tip]+[(tip[0]-11*math.cos(t+q),tip[1]-11*math.sin(t+q)) for q in (.42,-.42)]; f.raw(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a,b in p)}" fill="{c}"/>'); f.text(at,lab,c,19,px=True,b=True)
 arc('M172 82 Q240 40 304 78',(309,81),math.radians(32),'0.2',(240,46)); arc('M308 138 Q240 180 176 142',(171,139),math.radians(212),'0.3',(240,190)); arc('M106 85 C40 40 40 180 101 139',(106,135),math.radians(-38),'0.8',(36,116),GREEN); arc('M374 85 C440 40 440 180 379 139',(374,135),math.radians(218),'0.7',(446,116),GREEN); f.save()
+
+# 19 project: rolling-resistance data with two fits
+from project_data import V, FORCE, scene
+import numpy as np
+f = Fig('drag-data', 480, 360); X = lambda v: 60 + v * 37; Y = lambda F: 310 - F * 6.6
+for k in range(0, 45, 10): f.line((60, Y(k)), (450, Y(k)), '#e4e7eb', 1, px=True); f.text((50, Y(k) + 6), k, INK, 16, 'end', px=True)
+for k in range(0, 11, 2): f.text((X(k), 330), k, INK, 16, px=True)
+f.line((60, 310), (450, 310), GREY, 1.5, px=True); f.line((60, 310), (60, 30), GREY, 1.5, px=True)
+v1 = np.array(V); one = np.ones(9); F1 = np.array(FORCE)
+l = np.linalg.lstsq(np.stack([one, v1], 1), F1, rcond=None)[0]; q = np.linalg.lstsq(np.stack([one, v1 ** 2], 1), F1, rcond=None)[0]
+f.line((X(.7), Y(l[0] + l[1] * .7)), (X(10.3), Y(l[0] + l[1] * 10.3)), RED, 2.5, '7 5', px=True)
+f.poly([(X(t), Y(q[0] + q[1] * t * t)) for t in np.linspace(0, 10.3, 60)], c=BLUE, w=2.5, close=False, px=True)
+for a, b in zip(V, FORCE): f.dot((X(a), Y(b)), INK, 5, px=True)
+f.text((62, 22), 'force (N)', INK, 17, 'start', px=True); f.text((450, 352), 'speed (m/s)', INK, 17, 'end', px=True)
+f.text((X(6.2), Y(29)), 'c₀ + c₂v²', BLUE, 19, px=True, b=True, dx=60, dy=-28); f.text((X(4.6), Y(8)), 'c₀ + c₁v', RED, 19, px=True, b=True, dx=95, dy=0); f.save()
+
+# 20 project: a six-page web
+f = Fig('six-page-web', 480, 360); pos = {1: (90, 80), 2: (90, 270), 3: (230, 175), 4: (360, 80), 5: (420, 200), 6: (360, 310)}
+links = {1: [2, 3], 2: [3], 3: [1], 4: [1, 3, 5], 5: [4, 6]}
+for a, ts in links.items():
+    for b in ts:
+        (x1, y1), (x2, y2) = pos[a], pos[b]; d = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / d, (y2 - y1) / d
+        o = 7 if a in links.get(b, []) else 0; px, py = -uy * o, ux * o
+        f.arrow((x1 + 28 * ux + px, y1 + 28 * uy + py), (x2 - 28 * ux + px, y2 - 28 * uy + py), BLUE, 2.2, px=True)
+for k, p in pos.items():
+    f.dot(p, INK, 25, px=True, fill=PALE if k != 6 else SAND); f.text(p, k, INK, 22, px=True, dy=8, b=True)
+f.text((200, 335), 'Page 6 has no links out', INK, 17, px=True); f.save()
+
+# 21 project: a 4 by 4 picture built from three layers
+def grey(v): c = round(255 * v); return f'#{c:02x}{c:02x}{c:02x}'
+f = Fig('picture-layers', 480, 200); a = np.array([1, 1, 1, 1]); b = np.array([1, 1, -1, -1]); c = np.array([1, -1, 1, -1])
+stages = [('k = 1', 5 * np.outer(a, a)), ('k = 2', 5 * np.outer(a, a) + 2 * np.outer(b, b)), ('k = 3 (exact)', 5 * np.outer(a, a) + 2 * np.outer(b, b) + np.outer(c, c))]
+for n, (t, M) in enumerate(stages):
+    x0 = 14 + n * 158
+    for i in range(4):
+        for j in range(4):
+            v = int(M[i, j]); f.raw(f'<rect x="{x0 + 34 * j}" y="{36 + 34 * i}" width="34" height="34" fill="{grey(v / 10)}"/>')
+            f.text((x0 + 34 * j + 17, 36 + 34 * i + 23), v, '#ffffff' if v < 5 else '#000000', 17, px=True)
+    f.raw(f'<rect x="{x0}" y="36" width="136" height="136" fill="none" stroke="{INK}" stroke-width="1.5"/>'); f.text((x0 + 68, 25), t, INK, 17, px=True, b=True)
+f.save()
+
+# 22 project: the scene at three ranks (2 by 2 pixel averages, 26 grey levels, equal neighbours merged)
+f = Fig('scene-ranks', 500, 410); f.raw('<g shape-rendering="crispEdges">'); S = scene(); U, s, Vt = np.linalg.svd(S, full_matrices=False)
+for n, (t, k) in enumerate([('original', 60), ('k = 1 (2.9% of the numbers)', 1), ('k = 3 (8.8%)', 3), ('k = 5 (14.7%)', 5)]):
+    M = np.clip((U[:, :k] * s[:k]) @ Vt[:k], 0, 1); M = np.round(M.reshape(30, 2, 40, 2).mean((1, 3)) * 25) / 25
+    x0, y0, z = 6 + 248 * (n % 2), 28 + 205 * (n // 2), 6; f.text((x0 + 120, y0 - 8), t, INK, 17, px=True, b=True)
+    for i in range(30):
+        j = 0
+        while j < 40:
+            e = j
+            while e < 40 and M[i, e] == M[i, j]: e += 1
+            f.raw(f'<rect x="{x0 + z * j}" y="{y0 + 5.8 * i:.1f}" width="{z * (e - j)}" height="6" fill="{grey(M[i, j])}"/>'); j = e
+f.raw('</g>'); f.save()
 print(len(list(OUT.glob('*.svg'))), 'figures')

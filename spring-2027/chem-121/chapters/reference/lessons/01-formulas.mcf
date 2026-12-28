@@ -1,0 +1,112 @@
+---
+id: formula-sheet
+title: "Formula sheet"
+estimated_duration: PT20M
+---
+
+:::mcf-activity
+type: notes
+id: formula-sheet-notes
+title: "Formula sheet"
+:::
+
+# Formula sheet
+
+Every formula of the course with the condition under which it holds. Most examinations give fewer formulas than this, or a sheet of their own. Find out which one you get, and practise with it.
+
+## Laboratory
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| Density | $\rho = m/V$ | mass by difference |
+| Sum or difference | $u_y = \sqrt{u_a^2+u_b^2}$ | absolute uncertainties |
+| Product or quotient | $\dfrac{u_y}{y} = \sqrt{\left(\dfrac{u_a}{a}\right)^2+\left(\dfrac{u_b}{b}\right)^2}$ | relative uncertainties |
+| Mean, standard deviation | $\bar x = \dfrac{\sum x_i}{N},\quad s = \sqrt{\dfrac{\sum(x_i-\bar x)^2}{N-1}}$ | $N-1$, not $N$ |
+| Confidence interval | $\bar x\pm ts/\sqrt N$ | $t$ (95%): 12.71, 4.303, 3.182, 2.776, 2.571 for $N$ = 2 to 6 |
+| Percent error | $\dfrac{\text{found}-\text{accepted}}{\text{accepted}}\times100$ | the sign carries information |
+| Absorbance | $A = -\log_{10}T = \varepsilon bc$ | $T$ as a fraction, not in percent |
+| Calibration | $c = (A-b_0)/m$, then multiply by the dilution factor | inside the range of the standards |
+| Dilution | $c_1V_1 = c_2V_2$ | *not* for titrations |
+
+## Amounts and reactions
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| Amount | $n = m/M = N/N_A = cV$ | $V$ of the solution, in L |
+| Average atomic mass | $\bar m = \sum f_im_i$ | fractions add up to 1 |
+| Mass percent | $w = m_\text{part}/m_\text{total}\times100$ | |
+| Limiting reactant | smallest $n_i/\nu_i$ | this is $\xi$ |
+| Product, leftover | $\nu\xi$, $\quad n_i-\nu_i\xi$ | |
+| Percent yield | actual / theoretical × 100 | theoretical from the limiting reactant |
+| Oxidation numbers | sum = charge | $\text{O}$ −2, $\text{H}$ +1 as a rule |
+| Back titration | used = added − left | |
+
+## Gases
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| Ideal gas | $PV = nRT$ | $T$ in K. kPa × L = J |
+| Two states | $\dfrac{P_1V_1}{n_1T_1} = \dfrac{P_2V_2}{n_2T_2}$ | cancel what is constant |
+| Density, molar mass | $\rho = \dfrac{PM}{RT},\quad M = \dfrac{mRT}{PV}$ | |
+| Mixture | $P_i = x_iP_\text{total}$ | over water: subtract $P(\text{H}_2\text{O})$ |
+| Kinetic energy | $\bar E_k = \tfrac32RT$ per mole | the same for all gases |
+| rms speed | $v_\text{rms} = \sqrt{3RT/M}$ | $M$ in kg/mol |
+| Effusion | $\dfrac{r_1}{r_2} = \sqrt{\dfrac{M_2}{M_1}}$ | times have the inverse ratio |
+| van der Waals | $\left(P+\dfrac{an^2}{V^2}\right)(V-nb) = nRT$ | $a$: attraction, $b$: size |
+| Compressibility | $Z = PV/(nRT)$ | below 1: attraction dominates |
+
+## Energy
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| First law | $\Delta U = q+w$ | sign from the system's side |
+| Expansion work | $w = -P_\text{ext}\Delta V$ | 1 L bar = 100 J |
+| Enthalpy | $\Delta H = q_P,\quad\Delta H = \Delta U+\Delta n_\text{gas}RT$ | |
+| Heating | $q = mc\Delta T$ | no phase change |
+| Phase change | $q = n\Delta H$ | constant temperature |
+| Foam cup | $\Delta H = -(mc+C_\text{cal})\Delta T/\xi$ | $m$ = mass of the *solution* |
+| Bomb | $\Delta U = -C_\text{cal}\Delta T/\xi$ | |
+| Formation enthalpies | $\Delta_rH^\circ = \sum\nu\Delta_fH^\circ(\text{products})-\sum\nu\Delta_fH^\circ(\text{reactants})$ | elements in the standard state: 0 |
+| Bond energies | $\Delta H\approx\sum D_\text{broken}-\sum D_\text{formed}$ | all substances as gases, an estimate |
+
+## Atoms and light
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| Light | $c = \lambda\nu,\quad E = h\nu = hc/\lambda$ | $E/\text{eV} = 1239.8/(\lambda/\text{nm})$ |
+| Photoelectrons | $E_{k,\text{max}} = h\nu-\Phi$ | |
+| One-electron atom | $E_n = -13.606\,Z^2/n^2$ eV | H, He⁺, Li²⁺ only |
+| Lines | $\dfrac1\lambda = R_\infty Z^2\left(\dfrac1{n_\text{low}^2}-\dfrac1{n_\text{high}^2}\right)$ | |
+| de Broglie | $\lambda = h/(mv)$ | |
+| Uncertainty | $\Delta x\,\Delta(mv)\ge h/(4\pi)$ | |
+| Nodes | radial $n-\ell-1$, angular $\ell$ | total $n-1$ |
+| Orbitals | $2\ell+1$ per subshell, $n^2$ per shell | twice as many electrons |
+| Shielding | $Z_\text{eff} = Z-S$, with 0.35 / 0.85 / 1.00 | for an outer s or p electron |
+
+## Bonds
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| Lattice energy | grows with $\lvert Q_1Q_2\rvert/r$ | charge first, then size |
+| Born-Haber | $\Delta_fH^\circ$ = sum of all steps from elements to gaseous ions − $\Delta H_\text{lattice}$ | our lattice energies are positive |
+| Formal charge | valence electrons − lone-pair electrons − bonds | adds up to the charge |
+| Average bond order | bonds / equivalent positions | resonance |
+| Steric number | bonded atoms + lone pairs | multiple bond = one domain |
+| Ionic character | $\mu/(er)\times100\%$ | $e$ × 100 pm = 4.80 D |
+| MO bond order | $\tfrac12(\text{bonding}-\text{antibonding})$ | order of levels changes between N₂ and O₂ |
+
+## Liquids, solids, solutions
+
+| Quantity | Formula | Remember |
+|---|---|---|
+| Clausius-Clapeyron | $\ln\dfrac{P_2}{P_1} = -\dfrac{\Delta H_\text{vap}}{R}\left(\dfrac1{T_2}-\dfrac1{T_1}\right)$ | K, and J with $R = 8.314$ |
+| Cubic cells | $a = 2r$ (sc), $\sqrt3a = 4r$ (bcc), $\sqrt2a = 4r$ (fcc) | 1, 2, 4 atoms |
+| Density of a crystal | $\rho = Z_\text{cell}M/(N_Aa^3)$ | $a$ in cm |
+| Bragg | $n\lambda = 2d\sin\theta$ | |
+| Molality | $m = n_\text{solute}/\text{kg solvent}$ | not kg of solution |
+| Raoult | $P = x_\text{solvent}P^\circ$ | |
+| Freezing, boiling | $\Delta T_f = iK_fm,\quad\Delta T_b = iK_bm$ | subtract, add |
+| Osmosis | $\Pi = icRT$ | |
+| Henry | $c = k_HP_\text{gas}$ | *partial* pressure |
+
+:::mcf-end

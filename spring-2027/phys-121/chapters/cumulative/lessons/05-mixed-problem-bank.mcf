@@ -1,0 +1,382 @@
+---
+id: mixed-problem-bank
+title: 'Mixed problem bank'
+description: 'Twenty-four more problems from every chapter in random order, several joining two chapters.'
+estimated_duration: PT150M
+---
+
+:::mcf-activity
+type: notes
+id: mixed-problem-bank-notes
+title: 'How to use the bank'
+:::
+
+# Mixed problem bank
+
+These problems aren't timed and aren't in any order. Take five at a time. Before you reach for a formula, say out loud what *kind* of problem it is. The decision guide in the reference chapter lists the clues.
+
+Several of them join two chapters: a magnet problem that ends as a circuit, or a spectrum that needs an error estimate. If you're stuck, ask what quantity you'd *like* to know, and which law gives it.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-problem-bank-practice
+title: 'Problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: b1
+type: matching
+prompt: 'Match each quantity to its SI unit.'
+premises:
+  - id: p1
+    text: 'Magnetic flux'
+  - id: p2
+    text: 'Inductance'
+  - id: p3
+    text: 'Capacitance'
+  - id: p4
+    text: 'Electric field'
+  - id: p5
+    text: 'Displacement current'
+  - id: p6
+    text: 'Intensity'
+responses:
+  - id: r1
+    text: 'ampere'
+  - id: r2
+    text: 'farad (C/V)'
+  - id: r3
+    text: 'watt per square metre'
+  - id: r4
+    text: 'weber (T·m²)'
+  - id: r5
+    text: 'volt per metre'
+  - id: r6
+    text: 'henry (V·s/A)'
+answer:
+  p1: r4
+  p2: r6
+  p3: r2
+  p4: r5
+  p5: r1
+  p6: r3
+scoring: partial
+hint: 'Use the defining equation of each: $\Phi=BA$, $\varepsilon=-L\,dI/dt$, $C=Q/V$, $E=-dV/dx$.'
+explanation: '$\Phi=BA$ gives T·m². $L=\varepsilon/(dI/dt)$ gives V·s/A. $C=Q/V$ gives C/V. $E$ is volts per metre (the same as N/C). $I_d$ adds to a current, so it''s in amperes. Intensity is power per area.'
+```
+```mcf-question
+id: b2
+type: numeric
+prompt: 'A convex security mirror has a focal length of $-60.0$ cm. A person 1.80 m tall stands 5.00 m from it. How tall is the image, in cm?'
+answer: 19.3
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Image distance, then magnification.'
+explanation: '$\dfrac1{d_i}=-\dfrac1{60.0}-\dfrac1{500}$ gives $d_i=-53.6$ cm. $m=53.6/500=0.107$, so the image is $0.107(180)=19.3$ cm tall.'
+```
+```mcf-question
+id: b3
+type: numeric
+prompt: 'An optical fibre has a core with $n=1.48$ and a cladding with $n=1.46$. What is the critical angle at their boundary, in degrees?'
+answer: 80.6
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'Both sides are glass.'
+explanation: '$\sin\theta_c=1.46/1.48=0.9865$, so $\theta_c=80.6^\circ$. Only rays nearly parallel to the fibre are kept.'
+```
+```mcf-question
+id: b4
+type: numeric
+prompt: 'Two radio masts 300 m apart send out the same 1.00 MHz signal in step. At what smallest angle from the direction perpendicular to the line joining them does a distant listener hear nothing? Answer in degrees.'
+answer: 30.0
+unit: 'deg'
+tolerance:
+  relative: 0.02
+hint: 'Two sources, like a double slit.'
+explanation: '$\lambda=300$ m. The first cancellation: $d\sin\theta=\frac12\lambda$, so $\sin\theta=150/300$ and $\theta=30.0^\circ$.'
+```
+```mcf-question
+id: b5
+type: numeric
+prompt: 'A very long wire with $+5.00$ nC/m passes through the middle of a cube of side 20.0 cm, perpendicular to two of its faces. What is the flux through **one** of the four side faces, in N·m²/C?'
+answer: 28.2
+unit: 'N·m²/C'
+tolerance:
+  relative: 0.02
+hint: 'Total flux from Gauss, then symmetry. What about the two faces that the wire passes through?'
+explanation: 'The field is perpendicular to the wire, so there''s no flux through the two end faces. $\Phi_\text{tot}=\dfrac{(5.00\times10^{-9})(0.200)}{8.85\times10^{-12}}=113\ \mathrm{N\,m^2/C}$, and a quarter of it is 28.2.'
+```
+```mcf-question
+id: b6
+type: numeric
+prompt: 'A metal ball of radius 15.0 cm is charged to 200 kV. How much energy is stored in its field, in J?'
+answer: 0.334
+unit: 'J'
+tolerance:
+  relative: 0.02
+hint: 'What is the capacitance of a single sphere?'
+explanation: '$C=Q/V=R/k=1.67\times10^{-11}$ F. $U=\frac12CV^2=\frac12(1.669\times10^{-11})(2.00\times10^{5})^2=0.334$ J: a painful spark, but not a deadly one.'
+```
+```mcf-question
+id: b7
+type: numeric
+prompt: 'A defibrillator''s capacitor stores 360 J at 5.00 kV and discharges through a chest with a resistance of $50.0\ \Omega$. What is the time constant, in ms?'
+answer: 1.44
+unit: 'ms'
+tolerance:
+  relative: 0.015
+hint: 'Capacitance from the energy.'
+explanation: '$C=2U/V^2=720/(2.50\times10^{7})=28.8\ \mathrm{\mu F}$. $\tau=RC=(50.0)(28.8\times10^{-6})=1.44\times10^{-3}$ s $=1.44$ ms.'
+```
+```mcf-question
+id: b8
+type: numeric
+prompt: 'A town takes 10.0 MW from a power line whose total resistance is $4.00\ \Omega$. If the power is sent at 25.0 kV, what percentage of it is lost in the line? (Use 10.0 MW as the power sent.)'
+answer: 6.40
+unit: '%'
+tolerance:
+  relative: 0.02
+hint: 'Current first. The line isn''t connected *across* 25 kV: only its own $IR$ is.'
+explanation: '$I=(1.00\times10^{7})/(2.50\times10^{4})=400$ A. Loss: $I^2R=6.40\times10^{5}$ W $=6.40\%$. At 250 kV it would be 100 times less, which is why transformers matter.'
+```
+```mcf-question
+id: b9
+type: multiple_choice
+prompt: 'Two equal resistors give off a total power $P$ when connected in parallel to a battery with negligible internal resistance. Connected in **series** to the same battery, they give off'
+options:
+  - id: a
+    text: '$P/2$'
+    feedback: 'This compares the pair in series with *one* resistor.'
+  - id: b
+    text: '$P/4$'
+    feedback: 'Correct: the total resistance goes from $R/2$ to $2R$, four times as large.'
+  - id: c
+    text: '$P$'
+    feedback: 'The voltage is the same, but the current isn''t.'
+  - id: d
+    text: '$4P$'
+    feedback: 'Upside down. More resistance at a fixed voltage means less power.'
+answer: b
+hint: '$P=V^2/R_\text{tot}$.'
+explanation: '$\dfrac{V^2}{2R}\div\dfrac{V^2}{R/2}=\dfrac14$.'
+```
+```mcf-question
+id: b10
+type: numeric
+prompt: 'How many times per second does a proton circle in a field of 1.20 T, in Hz?'
+answer: 1.83e+7
+unit: 'Hz'
+tolerance:
+  relative: 0.02
+hint: 'The period doesn''t depend on the speed.'
+explanation: '$f=\dfrac{qB}{2\pi m}=\dfrac{(1.60\times10^{-19})(1.20)}{2\pi(1.67\times10^{-27})}=1.83\times10^{7}$ Hz.'
+```
+```mcf-question
+id: b11
+type: numeric
+prompt: 'A long straight wire carries 8.00 A. A round loop of radius 3.00 cm lies in the same plane, and its centre is 6.00 cm from the wire. What current in the loop makes the total field at its centre zero, in A?'
+answer: 1.27
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Set $\mu_0I_w/2\pi d$ equal to $\mu_0I/2R$.'
+explanation: '$I=\dfrac{I_wR}{\pi d}=\dfrac{(8.00)(0.0300)}{\pi(0.0600)}=1.27$ A, going around so that its field is opposite to the wire''s.'
+```
+```mcf-question
+id: b12
+type: numeric
+prompt: 'An aircraft with a wingspan of 60.0 m flies level at 250 m/s where the **vertical** part of Earth''s field is $5.00\times10^{-5}$ T. What emf appears between the wing tips, in V?'
+answer: 0.750
+unit: 'V'
+tolerance:
+  relative: 0.02
+hint: '$\varepsilon=B\ell v$, with the field component perpendicular to both.'
+explanation: '$\varepsilon=(5.00\times10^{-5})(60.0)(250)=0.750$ V. It can''t light a lamp in the cabin: the lamp''s wires cut the same field and get the same emf.'
+```
+```mcf-question
+id: b13
+type: ordering
+prompt: 'A magnet''s south pole is pulled quickly **away** from a coil. Order the reasoning that gives the direction of the current.'
+items:
+  - id: s1
+    text: 'As the magnet leaves, this flux decreases.'
+  - id: s2
+    text: 'The magnet''s field through the coil points toward the south pole.'
+  - id: s3
+    text: 'The thumb of the right hand along the induced field, the fingers give the current.'
+  - id: s4
+    text: 'So the induced field inside the coil points the same way, toward the south pole.'
+answer: [s2, s1, s4, s3]
+scoring: partial
+hint: 'Field, change, induced field, current.'
+explanation: 'Lines enter a south pole, so the field at the coil points toward the magnet. The flux decreases, and the induced field supports it by pointing the same way. The right-hand rule then gives the current. (The coil''s near side acts as a north pole and pulls the magnet back.)'
+```
+```mcf-question
+id: b14
+type: numeric
+prompt: 'A coil with $L=0.200$ H and $R=5.00\ \Omega$ is connected to a battery. How long does it take for the **energy** in its field to reach half of its final value, in s?'
+answer: 0.0491
+unit: 's'
+tolerance:
+  relative: 0.02
+hint: 'Half the energy means what fraction of the final current?'
+explanation: '$I/I_\infty=1/\sqrt2=0.7071$. $1-e^{-t/\tau}=0.7071$, so $t=-\tau\ln0.2929=1.228\tau$. With $\tau=0.0400$ s: $t=0.0491$ s.'
+```
+```mcf-question
+id: b15
+type: numeric
+prompt: 'A resistor of $1.60\ \mathrm{k\Omega}$ and a capacitor of $0.100\ \mathrm{\mu F}$ are in series. At what frequency do they have equal voltage amplitudes, in Hz?'
+answer: 995
+unit: 'Hz'
+tolerance:
+  relative: 0.02
+hint: 'Same current, so equal voltages mean $X_C=R$.'
+explanation: '$f=\dfrac1{2\pi RC}=\dfrac1{2\pi(1600)(1.00\times10^{-7})}=995$ Hz. Below it, the capacitor takes most of the voltage. Above it, the resistor does. That''s an audio filter.'
+```
+```mcf-question
+id: b16
+type: numeric
+prompt: 'A phone sends 0.800 W. Treat it as an isotropic point source. What is the **rms** electric field 5.00 cm away, in V/m?'
+answer: 97.9
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$I=\varepsilon_0cE_\text{rms}^2$.'
+explanation: '$I=\dfrac{0.800}{4\pi(0.0500)^2}=25.5\ \mathrm{W/m^2}$. $E_\text{rms}=\sqrt{\dfrac{25.46}{2.655\times10^{-3}}}=97.9$ V/m. (So near an antenna, the plane-wave formula is only an estimate.)'
+```
+```mcf-question
+id: b17
+type: multiple_select
+prompt: 'Which of these can change the **speed** of a free electron?'
+options:
+  - id: a
+    text: 'The magnetic field near a permanent magnet at rest'
+  - id: b
+    text: 'A steady, uniform magnetic field'
+  - id: c
+    text: 'The electric field between charged plates'
+  - id: d
+    text: 'The electric field induced by a changing magnetic field'
+answer: [c, d]
+scoring: partial
+hint: 'Which forces can do work?'
+explanation: 'The magnetic force is always perpendicular to $\vec v$, so it does no work. Any electric field, electrostatic or induced, can.'
+```
+```mcf-question
+id: b18
+type: matching
+prompt: 'Match each quantity to the way it changes with distance $r$.'
+premises:
+  - id: p1
+    text: 'Field inside a uniformly charged insulating ball'
+  - id: p2
+    text: 'Potential inside a charged metal ball'
+  - id: p3
+    text: 'Magnetic field around a long straight wire'
+  - id: p4
+    text: 'Intensity of a small lamp'
+  - id: p5
+    text: 'Field on the axis of a dipole, far away'
+responses:
+  - id: r1
+    text: 'proportional to $1/r^3$'
+  - id: r2
+    text: 'constant'
+  - id: r3
+    text: 'proportional to $1/r^2$'
+  - id: r4
+    text: 'proportional to $1/r$'
+  - id: r5
+    text: 'proportional to $r$'
+answer:
+  p1: r5
+  p2: r2
+  p3: r4
+  p4: r3
+  p5: r1
+scoring: partial
+hint: 'Think about how the area or path you use grows with $r$, and what is inside it.'
+explanation: 'Ball: the enclosed charge grows as $r^3$ and the area as $r^2$. Metal: no field, so no change of $V$. Wire: the path length grows as $r$. Lamp: the area grows as $r^2$. Dipole: two nearly cancelling $1/r^2$ fields leave $1/r^3$.'
+```
+```mcf-question
+id: b19
+type: numeric
+prompt: 'A microscope''s objective forms a real image 40.0 times as large as the specimen. The eyepiece has a focal length of 25.0 mm and is used with a relaxed eye (near point 25.0 cm). What is the size of the total magnification?'
+answer: 400
+tolerance:
+  relative: 0.02
+hint: 'The eyepiece is a magnifier.'
+explanation: '$\lvert M\rvert=40.0\times\dfrac{250}{25.0}=400$.'
+```
+```mcf-question
+id: b20
+type: numeric
+prompt: 'A glass contains 10.0 cm of water ($n=1.33$) with 4.00 cm of oil ($n=1.47$) floating on it. Looking straight down, how far below the **oil''s** surface does the bottom appear to be, in cm?'
+answer: 10.2
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Each layer appears thinner by its own factor.'
+explanation: '$\dfrac{10.0}{1.33}+\dfrac{4.00}{1.47}=7.52+2.72=10.2$ cm.'
+```
+```mcf-question
+id: b21
+type: numeric
+prompt: 'You find a wavelength from $\lambda=d\,\Delta y/L$. The independent uncertainties are 1.0% in $d$, 2.0% in $\Delta y$ and 0.50% in $L$. What is the uncertainty of $\lambda$, in percent (two significant figures)?'
+answer: 2.3
+unit: '%'
+tolerance:
+  relative: 0.03
+hint: 'Relative uncertainties of factors add in quadrature.'
+explanation: '$\sqrt{1.0^2+2.0^2+0.50^2}=\sqrt{5.25}=2.3\%$. The fringe spacing dominates: measuring across more fringes helps, and a better value of $L$ hardly does.'
+```
+```mcf-question
+id: b22
+type: multiple_choice
+prompt: 'An electron is placed **at rest** in a steady, uniform magnetic field, with no other fields. It'
+options:
+  - id: a
+    text: 'moves in a circle.'
+    feedback: 'It needs a speed first.'
+  - id: b
+    text: 'accelerates along the field lines.'
+    feedback: 'That''s what a positive charge would do in an *electric* field.'
+  - id: c
+    text: 'accelerates against the field lines.'
+    feedback: 'That''s what it would do in an *electric* field.'
+  - id: d
+    text: 'stays at rest.'
+    feedback: 'Correct: with $v=0$ the magnetic force is zero.'
+answer: d
+hint: '$\vec F=q\vec v\times\vec B$.'
+explanation: 'The magnetic force needs motion. $v=0$ gives $F=0$.'
+```
+```mcf-question
+id: b23
+type: numeric
+prompt: 'A square loop of side 10.0 cm and resistance $0.0800\ \Omega$ is pulled at 0.500 m/s out of a region with a uniform field of 0.200 T perpendicular to it. What current flows while one side is still in the field, in A?'
+answer: 0.125
+unit: 'A'
+tolerance:
+  relative: 0.02
+hint: 'Only one side cuts the field.'
+explanation: '$\varepsilon=B\ell v=(0.200)(0.100)(0.500)=0.0100$ V, and $I=0.0100/0.0800=0.125$ A.'
+```
+```mcf-question
+id: b24
+type: numeric
+prompt: 'How large a force is needed to keep pulling that loop (0.125 A, side 10.0 cm, 0.200 T) out at a steady speed, in N?'
+answer: 2.50e-3
+unit: 'N'
+tolerance:
+  relative: 0.02
+hint: '$F=I\ell B$ on the side that is still in the field.'
+explanation: '$F=(0.125)(0.100)(0.200)=2.50\times10^{-3}$ N. Check with power: $Fv=1.25\times10^{-3}$ W, and $I^2R=(0.125)^2(0.0800)=1.25\times10^{-3}$ W.'
+```
+
+:::mcf-end

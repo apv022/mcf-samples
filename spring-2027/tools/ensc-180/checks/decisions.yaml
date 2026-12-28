@@ -14,3 +14,4 @@ questions:
   tariff: '= 15*(6.4-2)'
   nested-if: prompt
   strcmp-choice: 'e=0; try, ''inch''==''mm''; catch, e=1; end; assert(e==1); assert(~strcmp(''inch'',''mm''))'
+  boundary-tests: 'f=@(x)(x>=10&x<=50).*(x+5)+(x>50)*40;g=@(x)(x>10&x<=50).*(x+5)+(x>50)*40;h=@(x)(x>=10&x<50).*(x+5)+(x>=50)*40;assert(isequal(f([5 10 50 60]),[0 15 55 40])&&f(10)~=g(10)&&f(50)~=h(50)&&isequal(f([5 30 60]),g([5 30 60]))&&isequal(f([5 30 60]),h([5 30 60])))'

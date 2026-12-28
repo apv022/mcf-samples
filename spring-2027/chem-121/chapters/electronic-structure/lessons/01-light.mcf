@@ -1,7 +1,7 @@
 ---
 id: light-photons
 title: "Light as waves and photons"
-estimated_duration: PT60M
+estimated_duration: PT70M
 learning_outcomes:
   - id: wave
     statement: "Convert between wavelength, frequency and photon energy."
@@ -93,6 +93,24 @@ For 250 nm: $184\times650/250 = 478$ kJ/mol.
 **Speed.** $v = \sqrt{2E_k/m_e} = \sqrt{\dfrac{2(1.08\times10^{-19})}{9.109\times10^{-31}}} = 4.9\times10^5$ m/s.
 
 **Check.** The threshold wavelength is $1239.8/2.28 = 544$ nm (green). 420 nm is shorter, so electrons are expected, and the speed is well below $c$.
+
+## Worked example 3: Planck's constant from two measurements
+
+*On a clean metal, light of 400.0 nm gives electrons with at most 0.82 eV, light of 300.0 nm electrons with at most 1.85 eV. Find $h$ and $\Phi$.*
+
+**Frequencies.** $\nu_1 = 2.998\times10^8/(400.0\times10^{-9}) = 7.495\times10^{14}$ Hz and $\nu_2 = 2.998\times10^8/(300.0\times10^{-9}) = 9.993\times10^{14}$ Hz.
+
+**Slope.** Subtracting the two equations $E_k = h\nu-\Phi$ removes the unknown $\Phi$:
+
+$$
+h = \frac{1.85-0.82}{9.993\times10^{14}-7.495\times10^{14}} = 4.12\times10^{-15}\ \text{eV s}
+$$
+
+In joules: $(4.12\times10^{-15})(1.602\times10^{-19}) = 6.60\times10^{-34}$ J s.
+
+**Intercept.** $\Phi = h\nu_1-E_k = (4.12\times10^{-15})(7.495\times10^{14})-0.82 = 3.09-0.82 = 2.27$ eV.
+
+**Check.** The accepted value of $h$ is $6.626\times10^{-34}$ J s: within 0.4%. The work function fits sodium (2.28 eV). With more than two points you would fit a line, exactly as in Beer's law. That is how Millikan tested Einstein's equation, in order to refute it, and confirmed it instead.
 
 ## Common mistakes
 

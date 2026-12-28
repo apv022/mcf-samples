@@ -1,0 +1,19 @@
+samples: []
+questions:
+  fa-trace: prompt
+  fa-handles: prompt
+  fa-recursive: prompt
+  fa-float-loop: 't=0;n=0;while t<1,t=t+.1;n=n+1;end;assert(n==11)'
+  fa-diff: = (5.06-4.10)/0.4
+  fa-simpson: '= 5/3*(4*8+2*12+4*10)'
+  fa-newton: = 1-(cos(1)-1)/(-sin(1)-1)
+  fa-euler: 'h=4;for k=1:2,h=h-.4*sqrt(h);end;disp(h)'
+  fa-ode-state: 'm=2;c=3;k=50;g=9.81;f=@(t,y)[y(2);g-(c*y(2)+k*y(1))/m];assert(norm(f(0,[m*g/k;0]))<1e-12)'
+  fa-montecarlo: '= 196*sqrt(.04*.96/2500)'
+  fa-alias: = abs(23-24)
+  fa-filter: 'disp(filter([.25 .5 .25],1,[0 0 4 0 0 8])(4))'
+  fa-spectrum: = 96/0.8
+  fa-image: 'I=uint8([240 250]);J=(I+20)*1.1;assert(isequal(J,uint8([255 255]))&&isa(J,''uint8''))'
+  fa-frame: 'p=[cosd(270) -sind(270);sind(270) cosd(270)]*[3;1]+[2;5];disp(p(2))'
+  fa-ik: = acosd((.36-.25-.16)/.4)
+  fa-ber: '= 1e6*0.5*erfc(sqrt(10^.8))'

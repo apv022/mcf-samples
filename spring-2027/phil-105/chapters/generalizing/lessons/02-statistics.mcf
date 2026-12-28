@@ -151,7 +151,7 @@ prompt: |-
   Seven employees earn, in thousands of dollars: 38, 40, 41, 42, 45, 47, 160. An ad says: "Our staff earn an average of \$59 000." What is the fairest comment?
 options:
   - id: a
-    text: 'It''s fine, because the mean is the correct average.'
+    text: 'It''s fine, because the mean is the correct average, and any other figure for what the employees earn would be a mistake.'
     feedback: '"Correct" depends on the question, and applicants want to know about typical pay.'
   - id: b
     text: 'It''s false, because the average is \$42 000.'
@@ -192,7 +192,7 @@ options:
     text: 'The injury figures must be wrong.'
     feedback: 'They are quite believable.'
   - id: c
-    text: 'Home injuries are less serious.'
+    text: 'Home injuries are less serious than those at a construction site, so they shouldn''t be counted.'
     feedback: 'Perhaps, but the comparison would be bad even if they weren''t.'
   - id: d
     text: 'It uses the mean instead of the median.'
@@ -263,7 +263,7 @@ options:
     text: '4 times, though sales rose by only about 3%'
     feedback: 'Right.'
   - id: d
-    text: 'About 1.03 times, matching the sales'
+    text: 'About 1.03 times, matching the sales, since the bars show the sales'
     feedback: 'It would, if the axis began at 0.'
 answer: c
 hint: 'Measure each bar from 97.'
@@ -292,7 +292,7 @@ options:
     text: 'Reported the benefit as a relative change and the harm as an absolute one, although each is one patient in 100'
     feedback: 'Right.'
   - id: b
-    text: 'Hidden the side effects'
+    text: 'Hidden the side effects by leaving out how many of the patients had them at all'
     feedback: 'They''re mentioned, in the form that sounds smaller.'
   - id: c
     text: 'Reported a false benefit'

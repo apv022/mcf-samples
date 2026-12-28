@@ -1,0 +1,360 @@
+---
+id: electromagnetic-waves
+title: 'Electromagnetic waves'
+description: 'How Maxwell''s equations give waves at speed c, the relations between E, B and direction, and the electromagnetic spectrum.'
+estimated_duration: PT70M
+learning_outcomes:
+  - id: wave-speed
+    statement: 'Explain how the field equations lead to a wave with speed one over the square root of mu-nought epsilon-nought.'
+  - id: wave-relations
+    statement: 'Relate wavelength, frequency, field amplitudes and direction of travel of a plane wave.'
+completion:
+  all:
+    - activity: electromagnetic-waves-notes
+      requirement: viewed
+    - activity: electromagnetic-waves-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: electromagnetic-waves-notes
+title: 'Light from two constants'
+:::
+
+# Electromagnetic waves
+
+Measure the force between two charged plates and you get $\varepsilon_0$. Measure the force between two current-carrying wires and you get $\mu_0$. Neither experiment has anything to do with light. Now calculate
+
+$$
+\frac{1}{\sqrt{\mu_0\varepsilon_0}}=\frac1{\sqrt{(4\pi\times10^{-7})(8.85\times10^{-12})}}=3.00\times10^{8}\ \mathrm{m/s}.
+$$
+
+That is the speed of light. This lesson shows why it isn't a coincidence.
+
+## From the equations to a wave
+
+Take empty space, with $\vec E$ along $y$ and $\vec B$ along $z$, each depending only on $x$ and $t$. We don't know yet whether such fields can exist without charges nearby. Maxwell's equations decide.
+
+![Two thin rectangular loops along the x axis. One stands in the x-y plane, with E along its two vertical sides. The other lies in the x-z plane, with B along its two sides.](asset:wave-loops)
+
+**Faraday's law** around the thin loop of width $dx$ and height $h$ in the $xy$ plane. Only the two vertical sides contribute, and they have slightly different fields:
+
+$$
+\big[E(x+dx)-E(x)\big]h=-\frac{\partial B}{\partial t}\,h\,dx
+\quad\Rightarrow\quad
+\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}.
+$$
+
+**The Ampère-Maxwell law** around the thin loop in the $xz$ plane, with no current, in the same way:
+
+$$
+\frac{\partial B}{\partial x}=-\mu_0\varepsilon_0\frac{\partial E}{\partial t}.
+$$
+
+In words: where $E$ varies in space, $B$ varies in time, and the reverse. Differentiate the first with respect to $x$, the second with respect to $t$, and eliminate $B$:
+
+$$
+\frac{\partial^2E}{\partial x^2}=\mu_0\varepsilon_0\frac{\partial^2E}{\partial t^2}.
+$$
+
+This is the **wave equation**. Try $E=E_0\cos(kx-\omega t)$. The left side gives $-k^2E$ and the right side $-\mu_0\varepsilon_0\omega^2E$, so it's a solution as long as
+
+$$
+c=\frac\omega k=\frac1{\sqrt{\mu_0\varepsilon_0}} .
+$$
+
+Without the displacement current the right side would be zero, and there would be no waves.
+
+## What the wave looks like
+
+![A wave moving along x. The electric field oscillates vertically and the magnetic field horizontally, both zero at the same places and largest at the same places. One wavelength is marked.](asset:em-wave)
+
+Put the wave into $\partial E/\partial x=-\partial B/\partial t$ and you get $kE_0=\omega B_0$. So:
+
+- $\vec E$ and $\vec B$ are **perpendicular** to each other and to the direction of travel: the wave is **transverse**.
+- They're **in phase**, and at every point and moment
+
+$$
+E=cB .
+$$
+
+- The wave travels in the direction of $\vec E\times\vec B$. Right hand: fingers along $\vec E$, curl toward $\vec B$, and the thumb shows the direction.
+- As for any wave, $c=f\lambda$, $k=2\pi/\lambda$ and $\omega=2\pi f$.
+
+**Reading a formula.** $\cos(kx-\omega t)$ moves toward $+x$. $\cos(kx+\omega t)$ moves toward $-x$. To stay on a crest as $t$ grows, the phase has to stay constant.
+
+Where do waves come from? From charges that **accelerate**. A charge at rest has a static field, and one in steady motion only carries its field along. Shake it, and a kink in the field runs outward at speed $c$. In a radio mast it's the electrons in the antenna that are shaken.
+
+In a transparent material the speed is lower: $v=c/\sqrt{\kappa}=c/n$, with the dielectric constant $\kappa$ taken *at the frequency of the wave*. The frequency stays the same and the wavelength shrinks, as in the optics chapters.
+
+## The spectrum
+
+![A bar divided into radio, microwave, infrared, visible, ultraviolet, X-ray and gamma, with wavelength falling from a kilometre to a picometre.](asset:em-spectrum)
+
+| Kind | Wavelength (rough limits) | Typical source or use |
+|---|---|---|
+| Radio | over 1 m | Broadcast antennas |
+| Microwave | 1 mm to 1 m | Wi-Fi, radar, ovens |
+| Infrared | 700 nm to 1 mm | Warm objects, remote controls |
+| Visible | 400 to 700 nm | Lamps, the Sun |
+| Ultraviolet | 10 to 400 nm | The Sun, very hot gas |
+| X-ray | 0.01 to 10 nm | Fast electrons hitting metal |
+| Gamma | under 0.01 nm | Nuclei |
+
+The names are ours, and the borders overlap. It's one kind of wave with one speed in vacuum.
+
+## Example 1: a radio wave
+
+*An FM station transmits at 101 MHz. Where you are, the amplitude of the electric field is 0.0450 V/m, it points along $\pm y$, and the wave travels along $+x$. Find the wavelength and the magnetic amplitude, and write the fields.*
+
+**Solve.** $\lambda=c/f=(3.00\times10^8)/(1.01\times10^8)=2.97$ m. $B_0=E_0/c=1.50\times10^{-10}$ T.
+
+$k=2\pi/\lambda=2.12\ \mathrm{m^{-1}}$ and $\omega=2\pi f=6.35\times10^{8}$ rad/s:
+
+$$
+\vec E=(0.0450\ \mathrm{V/m})\cos(2.12x-6.35\times10^8t)\,\hat\jmath,\qquad
+\vec B=(1.50\times10^{-10}\ \mathrm T)\cos(2.12x-6.35\times10^8t)\,\hat k .
+$$
+
+**Check.** Direction: $\hat\jmath\times\hat k=\hat\imath$, along $+x$ as required. Speed: $\omega/k=3.00\times10^8$ m/s.
+
+## Example 2: reading a wave backwards
+
+*A wave in vacuum has* $\vec B=(2.00\times10^{-7}\ \mathrm T)\cos(1.05\times10^{7}y+3.15\times10^{15}t)\,\hat k$ *(SI units). Find its wavelength, direction of travel and electric field.*
+
+**Solve.** $\lambda=2\pi/k=598$ nm, orange light. The plus sign means that it moves toward $-y$. The amplitude is $E_0=cB_0=60.0$ V/m.
+
+For the direction of $\vec E$ we need (direction) $\times\,\hat k=-\hat\jmath$. Since $\hat\imath\times\hat k=-\hat\jmath$, $\vec E$ is along $+x$ when $\vec B$ is along $+z$:
+
+$$
+\vec E=(60.0\ \mathrm{V/m})\cos(1.05\times10^{7}y+3.15\times10^{15}t)\,\hat\imath .
+$$
+
+**Check.** $\omega/k=3.15\times10^{15}/1.05\times10^{7}=3.00\times10^{8}$ m/s. If it hadn't been $c$, the wave wouldn't have been in vacuum.
+
+## Common mistakes
+
+- **Putting $E$ and $B$ a quarter period apart**, as in an LC circuit. In a travelling wave they peak together.
+- **Saying $B$ "is negligible" because its number is small.** Teslas and volts per metre are different units. The two fields carry equal energy (next lesson).
+- **Taking the direction from the letter in $\vec E$'s unit vector.** The variable *inside the cosine* gives the line of travel, and the sign gives the way along it.
+- **Changing the frequency in a material.** Only $\lambda$ and $v$ change.
+
+## Recap
+
+$c=1/\sqrt{\mu_0\varepsilon_0}=f\lambda=\omega/k$; $E=cB$, in phase; travel along $\vec E\times\vec B$; $v=c/n$ in matter.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: electromagnetic-waves-practice
+title: 'Practice'
+evaluation: automatic
+:::
+
+```mcf-question
+id: p1
+type: numeric
+prompt: 'A microwave oven works at 2.45 GHz. What is the wavelength in vacuum, in m?'
+answer: 0.122
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: '$\lambda=c/f$.'
+explanation: '$\lambda=(3.00\times10^{8})/(2.45\times10^{9})=0.122$ m.'
+```
+```mcf-question
+id: p2
+type: numeric
+prompt: 'The electric field of a light wave has amplitude 600 V/m. What is the amplitude of its magnetic field, in T?'
+answer: 2.00e-6
+unit: 'T'
+tolerance:
+  relative: 0.02
+hint: '$E=cB$.'
+explanation: '$B_0=600/(3.00\times10^{8})=2.00\times10^{-6}$ T.'
+```
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'A wave travels horizontally toward the north. At one instant the electric field at some point is straight **up**. The magnetic field there points'
+options:
+  - id: a
+    text: 'west.'
+    feedback: 'Up $\times$ west = south, so that wave would go the other way.'
+  - id: b
+    text: 'east.'
+    feedback: 'Correct: up $\times$ east = north.'
+  - id: c
+    text: 'north.'
+    feedback: '$\vec B$ must be perpendicular to the direction of travel.'
+  - id: d
+    text: 'down.'
+    feedback: '$\vec B$ must be perpendicular to $\vec E$.'
+answer: b
+hint: 'Fingers of the right hand up. Curl them so that the thumb ends up pointing north.'
+explanation: 'With $x$ east, $y$ north and $z$ up: $\hat k\times\hat\imath=\hat\jmath$. So $\vec B$ is along $+x$, east.'
+```
+```mcf-question
+id: p4
+type: ordering
+prompt: 'Order these from the **shortest** to the **longest** wavelength.'
+items:
+  - id: s1
+    text: 'Green light'
+  - id: s2
+    text: 'Infrared from a remote control'
+  - id: s3
+    text: 'Ultraviolet light that tans skin'
+  - id: s4
+    text: 'An X-ray in a hospital'
+  - id: s5
+    text: 'An AM radio broadcast'
+  - id: s6
+    text: 'Microwaves in an oven'
+answer: [s4, s3, s1, s2, s6, s5]
+scoring: partial
+hint: 'Look at the spectrum figure.'
+explanation: 'X-ray (about 0.05 nm), ultraviolet (about 300 nm), green (about 530 nm), infrared (about 940 nm), microwave (12 cm), AM radio (hundreds of metres).'
+```
+```mcf-question
+id: p5
+type: numeric
+prompt: 'A light wave in vacuum has $E=40\cos(1.26\times10^{7}x-\omega t)$ in SI units. What is its frequency in Hz?'
+answer: 6.02e+14
+unit: 'Hz'
+tolerance:
+  relative: 0.02
+hint: '$\omega=ck$ and $f=\omega/2\pi$.'
+explanation: '$\omega=(3.00\times10^8)(1.26\times10^7)=3.78\times10^{15}$ rad/s, so $f=6.02\times10^{14}$ Hz. (Here $\lambda=499$ nm: blue-green.)'
+```
+```mcf-question
+id: p6
+type: multiple_select
+prompt: 'Which statements hold for every electromagnetic plane wave in vacuum?'
+options:
+  - id: a
+    text: 'Radio waves are slower than light because their wavelength is longer.'
+  - id: b
+    text: 'Its electric and magnetic fields reach their peaks at the same place and time.'
+  - id: c
+    text: 'It needs no material to travel through.'
+  - id: d
+    text: 'Its electric field points along the direction of travel.'
+  - id: e
+    text: 'It moves at the same speed whatever its frequency.'
+answer: [b, c, e]
+scoring: partial
+hint: 'Only two of Maxwell''s constants enter the speed.'
+explanation: '$c=1/\sqrt{\mu_0\varepsilon_0}$ contains no frequency. $E=cB$ holds at every moment, so they peak together. The wave is transverse, and for radio waves the larger $\lambda$ is balanced by a smaller $f$.'
+```
+```mcf-question
+id: p7
+type: numeric
+prompt: 'A radar pulse sent to the Moon comes back after 2.56 s. How far away is the Moon, in m?'
+answer: 3.84e+8
+unit: 'm'
+tolerance:
+  relative: 0.02
+hint: 'The pulse goes there *and* back.'
+explanation: '$d=\tfrac12ct=\tfrac12(3.00\times10^{8})(2.56)=3.84\times10^{8}$ m.'
+```
+```mcf-question
+id: p8
+type: numeric
+prompt: 'At optical frequencies a glass has a dielectric constant of 2.25. How fast does light travel in it, in m/s?'
+answer: 2.00e+8
+unit: 'm/s'
+tolerance:
+  relative: 0.02
+hint: '$n=\sqrt\kappa$.'
+explanation: '$n=\sqrt{2.25}=1.50$, so $v=(3.00\times10^8)/1.50=2.00\times10^{8}$ m/s.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: electromagnetic-waves-check
+title: 'Check'
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The magnetic amplitude of a wave is $4.00\times10^{-8}$ T. What is its electric amplitude, in V/m?'
+answer: 12.0
+unit: 'V/m'
+tolerance:
+  relative: 0.02
+hint: '$E=cB$.'
+explanation: '$E_0=(3.00\times10^{8})(4.00\times10^{-8})=12.0$ V/m.'
+```
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'A wave travels along $+x$. At one point $\vec E$ is along $-z$. There, $\vec B$ is along'
+options:
+  - id: a
+    text: '$-x$.'
+    feedback: '$\vec B$ can''t be along the direction of travel.'
+  - id: b
+    text: '$+y$.'
+    feedback: 'Correct: $(-\hat k)\times\hat\jmath=+\hat\imath$.'
+  - id: c
+    text: '$-y$.'
+    feedback: '$(-\hat k)\times(-\hat\jmath)=-\hat\imath$: that wave goes toward $-x$.'
+  - id: d
+    text: '$+z$.'
+    feedback: '$\vec B$ is perpendicular to $\vec E$, not opposite to it.'
+answer: b
+hint: 'Remember $\hat\jmath\times\hat k=\hat\imath$, and that swapping the factors changes the sign.'
+explanation: '$\hat k\times\hat\jmath=-\hat\imath$, so $(-\hat k)\times\hat\jmath=+\hat\imath$.'
+```
+```mcf-question
+id: c3
+type: ordering
+prompt: 'Put the steps in order for showing that light is an electromagnetic wave.'
+items:
+  - id: s1
+    text: 'Differentiate both and eliminate $B$ to get an equation for $E$ alone.'
+  - id: s2
+    text: 'Apply Faraday''s law to a thin loop: $\partial E/\partial x=-\partial B/\partial t$.'
+  - id: s3
+    text: 'Apply the Ampère-Maxwell law to a thin loop at right angles to the first: $\partial B/\partial x=-\mu_0\varepsilon_0\,\partial E/\partial t$.'
+  - id: s4
+    text: 'Recognise the wave equation and read off the speed $1/\sqrt{\mu_0\varepsilon_0}$.'
+  - id: s5
+    text: 'Put in the measured constants and compare with the measured speed of light.'
+answer: [s2, s3, s1, s4, s5]
+scoring: partial
+hint: 'You need both first-order relations, and Faraday''s was derived first in the notes.'
+explanation: 'Two relations between $E$ and $B$ come first (Faraday, then Ampère-Maxwell, as in the notes), then elimination, then the speed in symbols, and only then numbers.'
+```
+```mcf-question
+id: c4
+type: numeric
+prompt: 'A wave has $E=30.0\sin(kx-\omega t)$ V/m with $k=2.00\ \mathrm{m^{-1}}$. What is the largest value of $\lvert\partial B/\partial t\rvert$, in T/s?'
+answer: 60.0
+unit: 'T/s'
+tolerance:
+  relative: 0.02
+hint: 'Use $\partial E/\partial x=-\partial B/\partial t$.'
+explanation: '$\partial E/\partial x=kE_0\cos(kx-\omega t)$, with largest value $(2.00)(30.0)=60.0\ \mathrm{V/m^2}=60.0$ T/s. That sounds like a lot, but it reverses about $10^8$ times per second, so $B$ itself stays at $10^{-7}$ T.'
+```
+```mcf-question
+id: c5
+type: numeric
+prompt: 'A simple phone antenna is a quarter of a wavelength long. How long is it, in cm, for 900 MHz?'
+answer: 8.33
+unit: 'cm'
+tolerance:
+  relative: 0.02
+hint: 'Wavelength first.'
+explanation: '$\lambda=(3.00\times10^8)/(9.00\times10^8)=0.333$ m, and a quarter of it is $0.0833$ m $=8.33$ cm.'
+```
+
+:::mcf-end

@@ -1,0 +1,312 @@
+---
+id: project-rover
+title: 'Project 3: where is the rover?'
+description: 'Rebuild a rover''s path from its wheel counters, calibrate it, and track down an error with the help of six survey points.'
+estimated_duration: PT270M
+learning_outcomes:
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+rubrics:
+- id: rover-rubric
+  title: Rover odometry
+  criteria:
+  - id: odometry
+    description: The function odometry.
+    levels:
+    - id: full
+      description: 'Passes all listed tests, uses differences of the cumulative counts and the midpoint heading, starts at the given pose.'
+      points: 5
+    - id: most
+      description: 'Right for straight lines and turns on the spot, but with a small systematic error in curves.'
+      points: 3
+    - id: some
+      description: Only straight driving works.
+      points: 1
+    - id: none
+      description: Does not run.
+      points: 0
+  - id: calibration
+    description: Track width from the spin test.
+    levels:
+    - id: full
+      description: 'Derived and computed correctly, compared with the data sheet, uncertainty from the counting step discussed.'
+      points: 3
+    - id: some
+      description: Correct value without derivation or comparison.
+      points: 2
+    - id: none
+      description: Data sheet value used throughout.
+      points: 0
+  - id: fault
+    description: Finding the fault in the drive.
+    levels:
+    - id: full
+      description: 'Fault located in time by an argument from the data, explained physically, corrected with a stated assumption, and the correction tested on landmarks that were not used for it.'
+      points: 6
+    - id: most
+      description: 'Located and explained, but the correction is not tested independently.'
+      points: 4
+    - id: some
+      description: Notices that the error jumps after a certain landmark.
+      points: 2
+    - id: none
+      description: Not noticed.
+      points: 0
+  - id: report
+    description: Report and figures.
+    levels:
+    - id: full
+      description: 'Path plot with equal axis scaling, landmarks and all versions; error table; answer first.'
+      points: 3
+    - id: some
+      description: Correct but incomplete.
+      points: 1
+    - id: none
+      description: No report.
+      points: 0
+completion:
+  all:
+  - activity: project-rover-notes
+    requirement: viewed
+  - activity: project-rover-assignment
+    requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: project-rover-notes
+title: The task and its background
+:::
+
+# Project 3: where is the rover?
+
+A small rover with two driven wheels delivers parts in a workshop. It drove one round along a rectangle with rounded corners. While it drove, it logged the counters of its two wheel encoders. At six moments a surveyor measured its true position. You will compute the path from the counters. Then you will find out that improving the calibration makes part of the path *worse*, and why.
+
+## The data
+
+The files are made up for this project.
+
+- [rover_drive.csv](asset:rover-drive): `time_s,left_counts,right_counts`, one row every 0.5 s, 98 rows. The counters are cumulative and start at 0.
+- [rover_landmarks.csv](asset:rover-landmarks): `time_s,x_m,y_m`, the six surveyed positions, accurate to about ±5 mm.
+
+| Time (s) | x (m) | y (m) |
+|---|---|---|
+| 10.0 | 2.496 | −0.004 |
+| 20.0 | 3.496 | 1.714 |
+| 26.0 | 2.569 | 2.502 |
+| 32.0 | 1.071 | 2.497 |
+| 40.0 | −0.504 | 1.851 |
+| 48.0 | −0.134 | 0.013 |
+
+**Facts about the rover.** Wheel radius 50.0 mm; 360 counts per wheel turn; the distance between the wheels is 250 mm according to the data sheet. The drive starts at $(0,0)$ facing along $+x$.
+
+**Spin test before the drive.** The rover turned on the spot exactly five times to the left. The counters changed by −4719 (left) and +4713 (right).
+
+If you can't download the drive file, this script makes a similar one:
+
+```matlab
+v = 0.25;  b = 0.262;  c = 360/(2*pi*0.05);  dt = 0.001;
+seg = [3 0; pi/4 2; 1.5 0; pi/4 2; 3 0; pi/4 2; 1.5 0; pi/4 2];   % length, curvature
+ends = cumsum(seg(:,1));
+t = 0:dt:ends(end)/v;
+k = arrayfun(@(s) seg(min(sum(s >= ends)+1, 8), 2), v*t);
+sL = [0 cumsum((v - v*k*b/2)*dt)];
+sR = [0 cumsum((v + v*k*b/2)*dt)];
+sL(2:end) = sL(2:end) + 0.06*min(max((t - 27)/0.5, 0), 1);        % something happens here
+i = 1:500:numel(t);
+fid = fopen('rover_similar.csv', 'w');
+fprintf(fid, 'time_s,left_counts,right_counts\n');
+fprintf(fid, '%.1f,%d,%d\n', [t(i); round(sL(i)*c); round(sR(i)*c)]);
+fclose(fid);
+```
+
+## Background you need
+
+**Counts to distance.** One count is $\frac{2\pi r}{360}$. With $r=0.050$ m that is 0.873 mm.
+
+**Track width from a spin.** On the spot, each wheel runs along a circle of diameter $b$. In $n$ turns the right wheel covers $n\pi b$ forward and the left one the same backward. So
+$$b=\frac{s_R-s_L}{2\pi n}.$$
+Check it with an easy case: one turn with $b=1/\pi$ m needs 1 m per wheel, and $\frac{1-(-1)}{2\pi}=\frac1\pi$.
+
+**Why the heading matters most.** The heading is $\frac{s_R-s_L}b$. An error of 1% in $b$ gives an error of 1% in every angle turned: 3.6° after a full round. Over the next metres that is much more than any error in distance.
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: project-rover-assignment
+title: 'Assignment: odometry, calibration, fault finding'
+submission:
+  modes:
+  - text
+  - file
+  maximum_files: 8
+rubric: rover-rubric
+evaluation: manual
+estimated_duration: PT240M
+:::
+
+**Part A. The function.** Write `P = odometry(sL, sR, b, p0)`. `sL` and `sR` are the cumulative distances of the wheels in metres (columns), `b` is the track width, `p0 = [x y theta]` the start pose. `P` has one row `[x y theta]` per sample, the first equal to `p0`. Use the midpoint heading in each step.
+
+| Test | Expected last row |
+|---|---|
+| `odometry([0;1;2], [0;1;2], 0.3, [0 0 0])` | `[2 0 0]` |
+| `odometry([0;1], [0;1], 0.3, [1 1 pi/2])` | `[1 2 pi/2]` |
+| `odometry([0;-0.1], [0;0.1], 0.2, [0 0 0])` | `[0 0 1]` |
+| quarter circle of radius 1 m to the left with `b = 0.2`, in 100 equal steps | `[1 1 pi/2]` within $10^{-4}$ |
+
+For the last test the wheels run $0.9\cdot\frac\pi2$ and $1.1\cdot\frac\pi2$ metres.
+
+**Part B. First path.** Compute the path with the track width from the data sheet. Plot it together with the landmarks. Tabulate the distance between the computed position and each landmark.
+
+**Part C. Calibrate.** Compute the track width from the spin test. Repeat Part B with it. Which landmarks are now closer, and which are farther away?
+
+**Part D. Find the fault.** The new calibration is right, and yet the end of the path got worse. Something happened during the drive. Between which two landmarks? Use the counters: compute the speed of the robot's centre and its turning rate for each interval of 0.5 s, plot both, and find what doesn't fit a robot that drives at a constant speed. State what probably happened to which wheel.
+
+**Part E. Correct it.** Estimate how many counts are wrong, from the neighbouring intervals only. Correct the counters from that moment on and compute the path again. Test the correction with the landmarks *after* the event.
+
+**Part F. Report** (one to two pages): how well does the odometry locate the rover, and what should the team change on the rover? Show the three paths in one plot with `axis equal`, and one table of errors.
+
+Starter code:
+
+```matlab
+function P = odometry(sL, sR, b, p0)
+%ODOMETRY  Path of a two-wheeled robot from cumulative wheel distances (m).
+n = numel(sL);
+P = zeros(n, 3);
+P(1,:) = p0;
+for k = 2:n
+    dL = sL(k) - sL(k-1);
+    dR = sR(k) - sR(k-1);
+    ds = ...;   dth = ...;
+    thm = P(k-1,3) + dth/2;         % heading in the middle of the step
+    P(k,:) = P(k-1,:) + [...];
+end
+end
+```
+
+**If you get stuck.** To find the row for a landmark time, use `round(t/0.5) + 1`. For Part D, `diff` on the counters gives one value per interval. A straight stretch has equal counts left and right, about 143 per interval. Look for the interval that belongs neither to a straight stretch nor to one of the left curves.
+
+**What a strong solution notices.** With the data sheet value, two errors partly cancel: the wrong track width turns the path too far to the left, and the fault turns it to the right. That is why the uncorrected path looks better at the end than the calibrated one. *Agreement at one point doesn't prove a model; errors can compensate.* After both corrections every landmark is met within 1 cm. And the recommendation: a wheel that slips can't be detected by its own counter. A gyroscope, a third passive wheel with an encoder, or landmarks on the way would show it.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: project-rover-practice
+title: Compare your results
+evaluation: automatic
+:::
+
+```mcf-question
+id: rv-count
+type: numeric
+prompt: How many millimetres does a wheel roll per count? Give 3 significant figures.
+answer: 0.873
+unit: mm
+tolerance:
+  relative: 0.003
+hint: Circumference divided by 360.
+explanation: '$\frac{2\pi\cdot50.0}{360}=0.873$ mm.'
+```
+
+```mcf-question
+id: rv-track
+type: numeric
+prompt: 'What track width follows from the spin test, in mm? Give 3 significant figures.'
+answer: 262
+unit: mm
+tolerance:
+  absolute: 0.8
+hint: '$b=\frac{s_R-s_L}{2\pi n}$ with $n=5$.'
+explanation: '$s_R-s_L=(4713+4719)\cdot0.87266=8231$ mm, and $\frac{8231}{10\pi}=262.0$ mm: 5% more than in the data sheet. One count more or less changes $b$ by only 0.03 mm, so the counting step doesn''t limit the accuracy. Whether the rover stopped after *exactly* five turns matters far more: 5° too much would be 0.3%.'
+```
+
+```mcf-question
+id: rv-sheet-error
+type: numeric
+prompt: 'With the data sheet value (250 mm), how far is the computed position from the surveyed one at $t=26$ s, in m? Give 2 significant figures.'
+answer: 0.21
+unit: m
+tolerance:
+  absolute: 0.006
+hint: Row 53 of the path.
+explanation: 'Computed (2.391, 2.386), surveyed (2.569, 2.502): the distance is 0.21 m.'
+```
+
+```mcf-question
+id: rv-end-error
+type: numeric
+prompt: 'With the calibrated track width but without any other correction, what is the distance to the last landmark (48 s), in m? Give 2 significant figures.'
+answer: 0.82
+unit: m
+tolerance:
+  absolute: 0.015
+hint: Row 97.
+explanation: 'Computed $(-0.671,0.631)$, surveyed $(-0.134,0.013)$: 0.82 m. With the data sheet value it was only 0.25 m, although that value is wrong.'
+```
+
+```mcf-question
+id: rv-slip-time
+type: numeric
+prompt: 'At what time does the unusual interval begin, in seconds?'
+answer: 27
+unit: s
+tolerance:
+  absolute: 0.01
+hint: '`diff` of the left counter: which value stands out on a straight stretch?'
+explanation: 'Between 27.0 and 27.5 s the left counter grows by 212 instead of 143, while the right one grows by 143. Taken literally, the rover would have sped up and turned right for half a second in the middle of a straight line, exactly once.'
+```
+
+```mcf-question
+id: rv-slip-counts
+type: numeric
+prompt: 'How many counts too many did the left counter collect in that interval, judged by the interval before it?'
+answer: 69
+tolerance:
+  absolute: 2
+hint: Difference between the unusual step and a normal one.
+explanation: '$212-143=69$ counts, or 60 mm. The heading then is wrong by $\frac{0.060}{0.262}=0.23$ rad $=13°$ for the rest of the drive.'
+```
+
+```mcf-question
+id: rv-final
+type: numeric
+prompt: 'After subtracting 69 counts from the left counter for all later samples, what is the largest distance to any of the six landmarks, in mm? Give the nearest millimetre.'
+answer: 9
+unit: mm
+tolerance:
+  absolute: 1
+hint: Only the rows after 27.0 s are changed.
+explanation: 'The six distances are 6, 9, 5, 7, 3 and 4 mm, all of the size of the survey''s accuracy. The last three landmarks weren''t used for the correction, so they confirm it.'
+```
+
+```mcf-question
+id: rv-lesson
+type: multiple_choice
+prompt: The path with the wrong track width ended closer to the last landmark than the path with the right one. What follows?
+options:
+- id: a
+  text: 'Two errors partly cancelled, so a good result at a single point doesn''t prove a model right'
+  feedback: Correct.
+- id: b
+  text: The last landmark was surveyed wrongly
+  feedback: 'After the slip is corrected, all six fit within 1 cm.'
+- id: c
+  text: The spin test was carried out wrongly
+  feedback: The first three landmarks confirm it.
+- id: d
+  text: The data sheet value is better after all
+  feedback: At 20 s and 26 s the calibrated path is off by less than 1 cm and the other by 11 and 21 cm.
+answer: a
+hint: 'Compare the errors at *all* landmarks.'
+explanation: 'Calibrate with one experiment, test with others, and look where along the path the error begins to grow.'
+```
+
+:::mcf-end

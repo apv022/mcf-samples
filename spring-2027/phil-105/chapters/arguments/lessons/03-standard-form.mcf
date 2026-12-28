@@ -161,7 +161,7 @@ options:
     text: 'Nobody ever makes spelling mistakes in reports.'
     feedback: 'Absurd, and the speaker need not believe it.'
   - id: c
-    text: 'If the report is full of mistakes, then Ravi didn''t write it.'
+    text: 'If the report is full of mistakes, then Ravi didn''t write it, and if Ravi wrote it, it isn''t.'
     feedback: 'This only restates the step. It doesn''t show the idea behind it.'
   - id: d
     text: 'Reports with spelling mistakes are bad reports.'
@@ -210,7 +210,7 @@ options:
     text: 'The critic read in a much stronger conclusion than the words support, which breaks the principle of charity.'
     feedback: 'Right.'
   - id: c
-    text: 'The critic failed to notice that the first speaker gave no reason at all.'
+    text: 'The critic failed to notice that the first speaker gave no reason at all for thinking that anything should be done about dogs.'
     feedback: 'A reason was given: loose dogs scare people.'
   - id: d
     text: 'The critic was too charitable.'
@@ -254,7 +254,8 @@ options:
     text: 'Charity never applies to arguments with false conclusions.'
     feedback: 'It applies to all of them, and we haven''t shown that the conclusion is false.'
   - id: b
-    text: 'It is fine, because we should always pick the weakest reading and attack that.'
+    text: |-
+      It is fine, because we should always pick the weakest reading and attack that, since a weak reading is the easiest to refute and saves time for both sides in the dispute.
     feedback: 'That is the reverse of charity.'
   - id: c
     text: 'Unstated premises should never be written down.'
@@ -352,7 +353,7 @@ prompt: |-
   A columnist writes, "All teenagers are glued to their phones, so a phone ban in class would help them." Which treatment is both charitable and accurate?
 options:
   - id: a
-    text: 'Point to one teenager without a phone and reject the conclusion.'
+    text: 'Point to one teenager without a phone and reject the conclusion, because one counterexample refutes any argument that uses the word "all" anywhere.'
     feedback: 'It refutes the wording, not the argument that matters, and refuting a premise doesn''t refute the conclusion.'
   - id: b
     text: 'Ignore the premise, since exaggeration isn''t argument.'
@@ -382,7 +383,7 @@ options:
     text: 'The report should have been longer.'
     feedback: 'Irrelevant to the step.'
   - id: c
-    text: 'The report''s figures are wrong.'
+    text: 'The report''s figures are wrong because it was written too fast.'
     feedback: 'That isn''t a bridge between 1 and 2, and the argument doesn''t claim it.'
   - id: d
     text: 'We shouldn''t rely on careless reports.'

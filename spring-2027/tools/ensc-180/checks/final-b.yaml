@@ -1,0 +1,20 @@
+samples: []
+questions:
+  fb-trace-2d: prompt
+  fb-text: prompt
+  fb-parsons-count: |-
+    assemble
+    assert(up_crossings([-1 1 2 -1 0 3])==2); t=0:1e-3:1-1e-3; assert(up_crossings(-cos(2*pi*7*t))==7)
+  fb-system: 'disp(([1 1 0;0 1 1;1 0 1]\[14;17;11])(2))'
+  fb-cond-meaning: 'assert(40*.1==4&&90000*.1==9000)'
+  fb-lsq: 'disp([1;4;9]\[2.2;7.8;18.3])'
+  fb-trap-error: '= (4*4.7280-4.7360)/3'
+  fb-bisect: = ceil(log2(1/0.001))
+  fb-stability: '= 0.08*1000'
+  fb-order: assert(abs(log2(1.6e-3/1e-4)-4)<1e-9)
+  fb-delay: '= 8/800*1000'
+  fb-design-rec: '= 1/0.5*800'
+  fb-threshold-area: prompt
+  fb-robot: '= 0.2/0.4*2*180/pi'
+  fb-code-gain: '= 1-.98^7-7*.02*.98^6'
+  fb-db: '= 20*log10(25)-6'

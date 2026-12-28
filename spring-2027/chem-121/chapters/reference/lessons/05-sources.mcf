@@ -1,0 +1,58 @@
+---
+id: sources
+title: "Sources and further reading"
+estimated_duration: PT10M
+---
+
+:::mcf-activity
+type: notes
+id: sources-notes
+title: "Sources and further reading"
+:::
+
+# Sources and further reading
+
+All explanations, examples, problems and figures in this course were written for it. The laboratory data are synthetic. The sources below were used to fix the scope and to look up numerical data, or are good places to read on. No text or problems were taken from them.
+
+## Scope of CHEM 121
+
+- [SFU Academic Calendar, Spring 2027: CHEM 121](https://www.sfu.ca/students/calendar/2027/spring/courses/chem/121.html). Units, description, prerequisites and designations. This is the only source that we call *confirmed*.
+- [Archived SFU outline, CHEM 121, Summer 2010](https://atom.archives.sfu.ca/uploads/r/simon-fraser-university-archives/6/8/1/681581d1325bc1d2c027282aa67fe54860aedb8b7260827e877d30a0091d3c0d/580f8982-62f5-4786-8f0d-ab7f6e9e8808-Chemistry_121_2010_Summer_D100.pdf) (PDF, SFU Archives). Order of topics and list of labs at that time. It is old. Use the current outline of your own section for everything that counts.
+
+## Data
+
+- [CIAAW: abridged standard atomic weights](https://ciaaw.org/abridged-atomic-weights.htm)
+- [NIST: CODATA values of the fundamental constants](https://pml.nist.gov/cuu/Constants)
+- [NIST: ground levels and ionization energies of the neutral atoms](https://www.nist.gov/pml/data/ion_energy)
+- [OpenStax Chemistry 2e, Appendix G](https://openstax.org/books/chemistry-2e/pages/g-standard-thermodynamic-properties-for-selected-substances): formation enthalpies
+- [OpenStax Chemistry 2e, Appendix E](https://openstax.org/books/chemistry-2e/pages/e-water-properties): properties of water
+- [OpenStax Chemistry 2e, section 7.5](https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds): bond energies
+
+## Open textbooks
+
+[OpenStax, *Chemistry 2e*](https://openstax.org/books/chemistry-2e/pages/1-introduction) is free, complete and at the right level. If our explanation of a topic does not work for you, read a second one there:
+
+| Our chapter | Chapters in *Chemistry 2e* |
+|---|---|
+| Laboratory I | 1 |
+| Stoichiometry and reactions | 2, 3, 4 |
+| Gases | 9 |
+| Reaction energetics | 5 |
+| Electronic structure, periodic trends | 6 |
+| Ionic and covalent bonding, shape | 7 |
+| Orbital theories of bonding | 8 |
+| Liquids, solids | 10 |
+| Solutions | 11 |
+
+[LibreTexts Chemistry](https://chem.libretexts.org/Bookshelves/General_Chemistry) collects further open textbooks, with several versions of most topics.
+
+## Laboratory safety
+
+- [WorkSafeBC: WHMIS](https://www.worksafebc.com/en/health-safety/hazards-exposures/whmis/whmis-2015): labels, safety data sheets and training as they apply in British Columbia
+- The laboratory manual and the safety instructions of your own course come before any general source, including this one.
+
+## How to use another textbook with this course
+
+Check three conventions before you compare numbers: the sign of the **lattice energy** (we take it as positive, for separating the ions), the sign of the **electron affinity** (we give the energy change, negative when energy is released), and the **standard pressure** (we use 1 bar, older books 1 atm). Most apparent contradictions between books come from one of these three.
+
+:::mcf-end

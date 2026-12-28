@@ -1,0 +1,3 @@
+hydrogen-atom :: 2.180\times10^{-18}\ \text{J} =?= 13.606\ \text{eV} [2.18e-18 / 13.606]
+orbitals-quantum-numbers :: 3.32\times10^{-10}\ \text{m} =?= 332\ \text{pm} [3.32e-10 / 332]
+refresher :: 1\ \text{m}^3 =?= (100\ \text{cm})^3 [1 / 1e+06]

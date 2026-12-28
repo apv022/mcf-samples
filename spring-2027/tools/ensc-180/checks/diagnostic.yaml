@@ -1,8 +1,8 @@
 samples: []
 questions:
-  'trace-loop': 't=0; for i=1:5, if mod(i,2)==1, t=t+i; end, end, disp(t)'
+  trace-loop: 't=0; for i=1:5, if mod(i,2)==1, t=t+i; end, end, disp(t)'
   swap: 'a=3;b=8;a=b;b=a;assert(isequal([a b],[8 8]))'
-  'function-eval': 'f=@(x)2*x+1; g=@(x)f(x)*f(x); disp(g(3))'
+  function-eval: 'f=@(x)2*x+1; g=@(x)f(x)*f(x); disp(g(3))'
   radians: '= 150*pi/180'
   sinusoid-period: '= 2*pi/(40*pi)'
   log-solve: '= -0.2*log(3/12)'

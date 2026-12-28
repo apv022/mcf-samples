@@ -418,31 +418,24 @@ explanation: 'Text in single quotes is an array of characters, and `==` compares
 
 ```mcf-question
 id: boundary-tests
-type: multiple_select
-prompt: 'A function returns 0 for $x<10$ and $x-10$ for $x\ge10$, up to a limit: 40 for $x>50$. Which test values together check every branch and both boundaries? Select the smallest sufficient set from this list.'
+type: multiple_choice
+prompt: 'A shipping function returns 0 for $x<10$, $x+5$ for $10\le x\le50$ and 40 for $x>50$. Which set of test values checks every branch *and* both boundaries?'
 options:
 - id: a
-  text: '`x = 60`'
-  feedback: Inside the last range.
+  text: '`x = 5, 30, 60`'
+  feedback: 'Every branch runs, but a `<` in place of `<=` would go unnoticed.'
 - id: b
-  text: '`x = 5.1`'
-  feedback: 'Adds nothing to `x = 5`.'
+  text: '`x = 1, 5, 9, 60, 70`'
+  feedback: 'Many values, but neither a boundary nor the middle branch.'
 - id: c
-  text: '`x = 5`'
-  feedback: Inside the first range.
+  text: '`x = 5, 10, 50, 60`'
+  feedback: 'Correct: one value in each outer range, and both boundaries, which belong to the middle range.'
 - id: d
-  text: '`x = 10`'
-  feedback: Exactly at the first boundary.
-- id: e
-  text: '`x = 50`'
-  feedback: Exactly at the second boundary.
-- id: f
-  text: '`x = 70`'
-  feedback: 'Adds nothing to `x = 60`.'
-answer: [a, c, d, e]
-scoring: partial
+  text: '`x = 10, 20, 30, 50`'
+  feedback: Only the middle branch is ever used.
+answer: c
 hint: 'One value per outer range, plus each boundary. The boundaries can also serve as points of the middle range.'
-explanation: '5 checks the first branch and 60 the last. 10 and 50 belong to the middle range and sit on its boundaries, so they check both the middle formula and the `<` against `<=` choices.'
+explanation: '5 must give 0 and 60 must give 40. At 10 the right value is 15 (with `<=` in the first condition it would be 0), and at 50 it is 55 (with `<` in the second one it would be 40). So the four values test all three formulas and both comparisons.'
 ```
 
 :::mcf-end

@@ -128,7 +128,7 @@ options:
     text: '"The city''s structural engineers inspected the overpass and found that it needs repairs before winter."'
     feedback: 'Right: relevant expertise, direct inspection, no obvious axe to grind.'
   - id: c
-    text: '"Everyone on my street says that the overpass is about to collapse."'
+    text: '"Everyone on my street says that the overpass is about to collapse and that the city has been hiding it for years."'
     feedback: 'Many voices, but no one placed to know.'
   - id: d
     text: '"A famous architect who hasn''t seen the overpass says that it looks fine to him."'
@@ -210,7 +210,7 @@ type: multiple_choice
 prompt: '"Economists agree that a carbon price would cut emissions. So we ought to have one." What is the most accurate comment?'
 options:
   - id: a
-    text: 'The conclusion follows, because the experts agree.'
+    text: 'The conclusion follows, because the experts agree, and nobody has shown that a group of experts has ever been wrong about this.'
     feedback: 'They agree about an effect, not about what should be done.'
   - id: b
     text: 'The appeal fails, because economists aren''t politicians.'
@@ -250,7 +250,7 @@ options:
     text: 'Lean toward the consensus, but note that the dissent exists and that new evidence could shift the field.'
     feedback: 'Right.'
   - id: c
-    text: 'Accept the dissenter, since great discoveries begin with dissent.'
+    text: 'Accept the dissenter, since great discoveries begin with dissent, and most of the great ones were at first rejected by nearly everybody.'
     feedback: 'Some do. Most dissent goes nowhere, and you can''t tell which this is.'
   - id: d
     text: 'Conclude that the question is 50-50, since experts disagree.'
@@ -277,7 +277,7 @@ type: multiple_choice
 prompt: 'Which finding would give the **most** additional support to a claim already reported by one reliable newspaper?'
 options:
   - id: a
-    text: 'Twenty websites repeat it and link to the first newspaper.'
+    text: 'Twenty websites repeat it and link to the first newspaper, and several of them have millions of readers.'
     feedback: 'One source, twenty copies.'
   - id: b
     text: 'A social media poll finds that 80% believe it.'

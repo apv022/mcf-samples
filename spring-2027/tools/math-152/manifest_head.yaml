@@ -12,7 +12,7 @@ keywords: [integration, applications of integration, improper integrals, numeric
 level:
   label: undergraduate
   identifier: first-year
-estimated_duration: PT130H
+estimated_duration: PT80H
 prerequisites:
   - statement: "First-term differential calculus: limits, derivatives and the differentiation rules, linear approximation, and curve sketching."
   - statement: "Algebra and trigonometry: factoring, rational expressions, exponent and logarithm laws, exact values and identities for sine, cosine and tangent."

@@ -1,0 +1,83 @@
+---
+id: ions-notation
+title: "Ions, solubility, notation and units"
+estimated_duration: PT20M
+---
+
+:::mcf-activity
+type: notes
+id: ions-notation-notes
+title: "Ions, solubility, notation and units"
+:::
+
+# Ions, solubility, notation and units
+
+## Common ions
+
+| Charge | Ions |
+|---|---|
+| 1+ | $\text{H}^+$, $\text{Li}^+$, $\text{Na}^+$, $\text{K}^+$, $\text{Rb}^+$, $\text{Cs}^+$, $\text{Ag}^+$, $\text{Cu}^+$ copper(I), $\text{NH}_4^+$ ammonium |
+| 2+ | $\text{Mg}^{2+}$, $\text{Ca}^{2+}$, $\text{Sr}^{2+}$, $\text{Ba}^{2+}$, $\text{Mn}^{2+}$, $\text{Fe}^{2+}$ iron(II), $\text{Co}^{2+}$, $\text{Ni}^{2+}$, $\text{Cu}^{2+}$ copper(II), $\text{Zn}^{2+}$, $\text{Cd}^{2+}$, $\text{Sn}^{2+}$ tin(II), $\text{Pb}^{2+}$ lead(II), $\text{Hg}_2^{2+}$ mercury(I), $\text{Hg}^{2+}$ mercury(II) |
+| 3+ | $\text{Al}^{3+}$, $\text{Cr}^{3+}$, $\text{Fe}^{3+}$ iron(III) |
+| 1− | $\text{F}^-$, $\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$, $\text{H}^-$ hydride, $\text{OH}^-$ hydroxide, $\text{CN}^-$ cyanide, $\text{SCN}^-$ thiocyanate, $\text{NO}_3^-$ nitrate, $\text{NO}_2^-$ nitrite, $\text{MnO}_4^-$ permanganate, $\text{HCO}_3^-$ hydrogencarbonate, $\text{HSO}_4^-$ hydrogensulfate, $\text{H}_2\text{PO}_4^-$ dihydrogenphosphate, $\text{CH}_3\text{COO}^-$ acetate, $\text{O}_2^-$ superoxide |
+| 2− | $\text{O}^{2-}$ oxide, $\text{O}_2^{2-}$ peroxide, $\text{S}^{2-}$ sulfide, $\text{SO}_4^{2-}$ sulfate, $\text{SO}_3^{2-}$ sulfite, $\text{S}_2\text{O}_3^{2-}$ thiosulfate, $\text{CO}_3^{2-}$ carbonate, $\text{C}_2\text{O}_4^{2-}$ oxalate, $\text{CrO}_4^{2-}$ chromate, $\text{Cr}_2\text{O}_7^{2-}$ dichromate, $\text{HPO}_4^{2-}$ hydrogenphosphate |
+| 3− | $\text{N}^{3-}$ nitride, $\text{P}^{3-}$ phosphide, $\text{PO}_4^{3-}$ phosphate |
+
+**The chlorine-oxygen family** shows the naming system: $\text{ClO}^-$ hypochlorite, $\text{ClO}_2^-$ chlorite, $\text{ClO}_3^-$ chlorate, $\text{ClO}_4^-$ perchlorate. The acids are hypochlorous, chlorous, chloric and perchloric acid.
+
+**Strong acids:** HCl, HBr, HI, $\text{HNO}_3$, $\text{HClO}_4$, $\text{H}_2\text{SO}_4$ (first H). **Strong bases:** hydroxides of group 1 and of Ca, Sr, Ba. Treat other acids as weak unless you are told otherwise.
+
+## Solubility in water at 25 °C
+
+An earlier rule beats a later one.
+
+| Rule | Ions | Result | Exceptions |
+|---|---|---|---|
+| 1 | group 1 cations, $\text{NH}_4^+$ | soluble | none that matter here |
+| 2 | nitrate, acetate, perchlorate | soluble | none that matter here |
+| 3 | chloride, bromide, iodide | soluble | $\text{Ag}^+$, $\text{Pb}^{2+}$, $\text{Hg}_2^{2+}$ |
+| 4 | sulfate | soluble | $\text{Ba}^{2+}$, $\text{Sr}^{2+}$, $\text{Pb}^{2+}$. $\text{Ca}^{2+}$ slightly |
+| 5 | hydroxide | insoluble | rule 1, $\text{Ba}^{2+}$, $\text{Sr}^{2+}$. $\text{Ca}^{2+}$ slightly |
+| 6 | carbonate, phosphate, sulfide | insoluble | rule 1 |
+
+## Symbols
+
+| Symbol | Meaning | Usual unit |
+|---|---|---|
+| $n$ | amount of substance. *Also* principal quantum number, order in Bragg's law | mol, – |
+| $M$, $m$ | molar mass, mass. ($m$ is *also* molality) | g/mol, g (mol/kg) |
+| $c$ | concentration. *Also* specific heat capacity and the speed of light | mol/L, J g⁻¹ K⁻¹, m/s |
+| $\nu$ | stoichiometric coefficient. *Also* frequency | –, Hz |
+| $\xi$ | extent of reaction | mol |
+| $x$ | mole fraction | – |
+| $q$, $w$, $U$, $H$ | heat, work, internal energy, enthalpy | J, kJ |
+| ° | standard state (1 bar) | |
+| $\Phi$ | work function | eV |
+| $\ell$, $m_\ell$, $m_s$ | angular, magnetic and spin quantum numbers | – |
+| $\chi$ | electronegativity | – |
+| $\mu$ | dipole moment | D |
+| $\Pi$ | osmotic pressure | bar |
+| (s), (l), (g), (aq) | solid, liquid, gas, dissolved in water | |
+
+Letters have several meanings. The *unit* tells you which one is intended.
+
+## Units
+
+| Quantity | Equalities |
+|---|---|
+| Volume | 1 L = 1 dm³ = $10^{-3}$ m³, 1 mL = 1 cm³ |
+| Pressure | 1 bar = 100 kPa = $10^5$ Pa, 1 atm = 101.325 kPa = 760 Torr |
+| Energy | 1 J = 1 Pa m³ = 1 kPa L, 1 L bar = 100 J, 1 cal = 4.184 J, 1 eV = $1.602\times10^{-19}$ J, or 96.49 kJ/mol |
+| Length | 1 nm = $10^{-9}$ m = $10^3$ pm, 1 Å = 100 pm = $10^{-8}$ cm |
+| Temperature | $T/\text{K} = t/{}^\circ\text{C}+273.15$. Differences are equal in K and °C |
+
+Prefixes: G $10^9$, M $10^6$, k $10^3$, d $10^{-1}$, c $10^{-2}$, m $10^{-3}$, µ $10^{-6}$, n $10^{-9}$, p $10^{-12}$, f $10^{-15}$.
+
+## Significant figures in four lines
+
+1. Zeros in front never count. Zeros at the end count if there is a decimal point.
+2. Multiplying and dividing: as many *figures* as the weakest factor.
+3. Adding and subtracting: as many *decimal places* as the weakest term.
+4. Logarithm: as many decimal places as the number has significant figures. Round only at the end.
+
+:::mcf-end

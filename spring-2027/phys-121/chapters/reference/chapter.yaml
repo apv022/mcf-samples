@@ -1,0 +1,8 @@
+id: reference
+title: 'Reference'
+description: 'Formula sheet, notation and units, a method decision guide, and sources.'
+lessons:
+  - lessons/01-formula-sheet.mcf
+  - lessons/02-constants-units-signs.mcf
+  - lessons/03-choosing-a-method.mcf
+  - lessons/04-sources.mcf

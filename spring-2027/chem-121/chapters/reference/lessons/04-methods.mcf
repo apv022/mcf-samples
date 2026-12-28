@@ -1,0 +1,257 @@
+---
+id: method-guide
+title: "Which method do I use?"
+estimated_duration: PT25M
+---
+
+:::mcf-activity
+type: notes
+id: method-guide-notes
+title: "Which method do I use?"
+:::
+
+# Which method do I use?
+
+Look for the *signal* in the question. Then apply the method, and make the check before you go on.
+
+## Amounts and reactions
+
+| The question gives or asks... | Method | Check |
+|---|---|---|
+| masses of *two* reactants | limiting reactant with $n/\nu$ | mass of products ≤ mass of reactants used |
+| masses of CO₂ and H₂O from burning | C from CO₂, H from 2 × H₂O, O by difference in *grams* | ratios close to whole numbers |
+| percentages by mass | assume 100 g → moles → smallest ratio | $M$ is a multiple of the empirical mass |
+| two solutions are mixed | list ions, solubility rules, limiting ion, *total* volume | the charges in the final solution add up to zero |
+| a titration | $n = cV$ of the titrant → equation → analyte → undo dilutions | does the size make sense for this kind of sample? |
+| "excess acid ... titrated with" | back titration: used = added − left | used is less than added |
+| two components, two totals (mass and chloride, mass and gas) | two equations, two unknowns | the result lies between the two pure cases |
+| changes of oxidation number, $\text{H}^+$ in the equation | half-reactions | atoms *and* charge balance |
+
+## Gases
+
+| Signal | Method | Check |
+|---|---|---|
+| one state, three of $P, V, n, T$ | $PV = nRT$ | 1 mol is about 25 L at room conditions |
+| two states of the same sample | ratio form | heat or squeeze: right direction? |
+| "collected over water" | subtract the vapour pressure first | correction 2 to 4% at room temperature |
+| gas mixture or reaction in a rigid vessel | count moles after the reaction, leftovers included | pressure follows total moles |
+| density or molar mass | $M = mRT/(PV) = \rho RT/P$ | between 2 and about 350 g/mol |
+| speed or time to escape | $\sqrt{3RT/M}$, Graham | light = fast = short time |
+
+## Energy
+
+| Signal | Method | Check |
+|---|---|---|
+| hot object in cold liquid | $m_1c_1\Delta T_1+m_2c_2\Delta T_2 = 0$ | final $T$ between the two |
+| ice, steam, "melts", "boils" | steps: slopes with $mc\Delta T$, plateaus with $n\Delta H$ | is there enough heat to finish the phase change? |
+| reaction in a foam cup | $q_\text{rxn} = -(mc+C_\text{cal})\Delta T$, divide by $\xi$ | it got warmer: negative $\Delta H$ |
+| bomb, constant volume | $\Delta U$ first, then $\Delta n_\text{gas}RT$ | the correction is a few kJ/mol |
+| several equations with $\Delta H$ | Hess: reverse, multiply, add | everything that is not in the target cancels |
+| table of $\Delta_fH^\circ$ | products − reactants, coefficients, states | combustion is negative |
+| only bond energies | broken − formed | an estimate, usually within some tens of kJ |
+
+## Atoms
+
+| Signal | Method |
+|---|---|
+| wavelength, frequency, photon | $E = hc/\lambda$. Use eV and nm with 1239.8 |
+| electrons leaving a metal | $E_k = h\nu-\Phi$. Below the threshold nothing leaves |
+| line or level in H, He⁺, Li²⁺ | $E_n = -13.606Z^2/n^2$ eV. *Never* for atoms with several electrons |
+| which quantum numbers | $\ell<n$, $\lvert m_\ell\rvert\le\ell$ |
+| configuration of an ion | write the atom first. Remove the highest $n$ first: 4s before 3d |
+| compare sizes or ionization energies | first $n$, then $Z_\text{eff}$, then the exceptions (new subshell, paired p electron) |
+| compare ions | same number of electrons? More protons = smaller |
+
+## Structure: always in this order
+
+1. Count valence electrons, with the charge.
+2. Skeleton, outer octets, rest on the centre, multiple bonds if the centre lacks an octet.
+3. Formal charges, and resonance if several structures are equivalent.
+4. Steric number → electron geometry → shape.
+5. Polar? Do the bond dipoles cancel?
+6. Hybridization from the steric number: 2 sp, 3 sp², 4 sp³.
+7. Now physical properties: which forces act between the particles?
+
+Use the **MO model** instead when the question mentions magnetism, an odd number of electrons, an ion of a diatomic molecule, or a band gap.
+
+## Liquids, solids, solutions
+
+| Signal | Method | Check |
+|---|---|---|
+| rank boiling points | ions → hydrogen bonds → size and shape → polarity at similar size | is the smallest nonpolar one at the bottom? |
+| vapour pressure at two temperatures | Clausius-Clapeyron | warmer = higher |
+| density and cell edge | $\rho = Z_\text{cell}M/(N_Aa^3)$ | between 0.5 and 23 g/cm³ |
+| atomic radius | where do the atoms touch: edge, face or space diagonal? | 100 to 250 pm for metals |
+| freezing point, boiling point, osmotic pressure | count particles: $i$ | more particles, larger effect |
+
+## Laboratory questions: "What happens to the result if...?"
+
+1. Write the formula with which the result is calculated.
+2. Decide which *recorded* number is wrong, and in which direction.
+3. Is it in the numerator or the denominator? Follow it to the end.
+4. Say whether repeating the experiment would show the error. A systematic error does not show up in the scatter.
+
+## If nothing fits
+
+Write down what is given *with units*, and the unit of the answer. Very often the units alone show the next step. If they do not, draw the situation: particles in a box, a flask with everything in it, a temperature axis.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: method-guide-practice
+title: "Choose the method"
+evaluation: automatic
+:::
+
+```mcf-question
+id: g1
+type: matching
+prompt: |-
+  Do not calculate. Match each problem with the first step of its solution.
+premises:
+  - id: p1
+    text: |-
+      5.0 g of zinc and 5.0 g of sulfur are heated together. What mass of ZnS forms?
+  - id: p2
+    text: |-
+      Hydrogen is collected over water at 22 °C. How many moles are there?
+  - id: p3
+    text: |-
+      10 g of ice is put into 200 g of warm water. What is the final temperature?
+  - id: p4
+    text: |-
+      Is $\text{N}_2^+$ paramagnetic?
+  - id: p5
+    text: |-
+      A solution freezes at −0.93 °C. What is the molar mass of the solute?
+responses:
+  - id: r1
+    text: |-
+      Calculate a molality
+  - id: r2
+    text: |-
+      Subtract a vapour pressure
+  - id: r3
+    text: |-
+      Compare $n/\nu$ of the reactants
+  - id: r4
+    text: |-
+      Test whether all of it melts
+  - id: r5
+    text: |-
+      Fill molecular orbitals
+answer:
+  p1: r3
+  p2: r2
+  p3: r4
+  p4: r5
+  p5: r1
+scoring: partial
+reuse_responses: false
+hint: |-
+  Look for the signal word in each.
+explanation: |-
+  Two given masses signal a limiting reactant. "Over water" signals a mixture of gases. Ice in water needs a check of the heat balance first. Magnetism of a diatomic ion needs MOs. A freezing point gives $m = \Delta T_f/K_f$, and from it the moles.
+```
+
+```mcf-question
+id: g2
+type: multiple_choice
+prompt: |-
+  For which species does $E_n = -13.606Z^2/n^2$ eV *not* give the ionization energy?
+options:
+  - id: a
+    text: |-
+      $\text{Li}^{2+}$
+    feedback: |-
+      One electron, $Z = 3$: 122.5 eV.
+  - id: b
+    text: |-
+      $\text{Li}^+$
+    feedback: |-
+      Two electrons repel each other. The formula knows nothing about that.
+  - id: c
+    text: |-
+      $\text{He}^+$
+    feedback: |-
+      One electron, $Z = 2$: 54.4 eV.
+  - id: d
+    text: |-
+      H
+    feedback: |-
+      One electron, $Z = 1$.
+answer: b
+hint: |-
+  How many electrons does each have?
+explanation: |-
+  The formula holds for one electron only. $\text{Li}^+$ has two. The formula would give 122.5 eV, the measured value is 75.6 eV.
+```
+
+```mcf-question
+id: g3
+type: multiple_choice
+prompt: |-
+  25.00 mL of a base is titrated. A student calculates its concentration with $c_1V_1 = c_2V_2$. When is the result right?
+options:
+  - id: a
+    text: |-
+      Only if both volumes are given in litres
+    feedback: |-
+      The unit cancels.
+  - id: b
+    text: |-
+      Only if acid and base react in the ratio 1 : 1
+    feedback: |-
+      Then the moles are equal, as in a dilution.
+  - id: c
+    text: |-
+      Never
+    feedback: |-
+      For HCl with NaOH it happens to work.
+  - id: d
+    text: |-
+      Always, since moles are conserved
+    feedback: |-
+      Moles of one substance are conserved in a *dilution*. In a reaction the coefficients count.
+answer: b
+hint: |-
+  Compare HCl + NaOH with $\text{H}_2\text{SO}_4$ + 2 NaOH.
+explanation: |-
+  In general $c_aV_a/\nu_a = c_bV_b/\nu_b$. With equal coefficients the formula looks like the dilution formula. Going through moles is always safe.
+```
+
+```mcf-question
+id: g4
+type: multiple_choice
+prompt: |-
+  You calculate the density of copper from its cell edge, $a = 361.5$ pm, and obtain $8.93\times10^{-30}$. What is the most likely slip?
+options:
+  - id: a
+    text: |-
+      Avogadro's number was forgotten
+    feedback: |-
+      Then the result would be far too *large*, by a factor of $6\times10^{23}$.
+  - id: b
+    text: |-
+      The edge was left in picometres, so the result is in g/pm³
+    feedback: |-
+      1 cm = $10^{10}$ pm, so 1 cm³ = $10^{30}$ pm³. The digits are right, the unit is not g/cm³.
+  - id: c
+    text: |-
+      Nothing. Crystals have a very low density, because atoms are mostly empty
+    feedback: |-
+      Metals have densities of 0.5 to 23 g/cm³.
+  - id: d
+    text: |-
+      One atom was counted instead of four
+    feedback: |-
+      That changes the result only by a factor of 4.
+answer: b
+hint: |-
+  By which power of ten does the result differ from 8.93 g/cm³?
+explanation: |-
+  $\rho = 4(63.546)/[(6.022\times10^{23})(361.5)^3] = 8.93\times10^{-30}$ g/pm³. Multiply by $(10^{10})^3 = 10^{30}$ pm³/cm³: 8.93 g/cm³. Converting $a$ to cm at the start avoids the problem.
+```
+
+:::mcf-end

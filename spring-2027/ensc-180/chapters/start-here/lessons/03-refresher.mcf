@@ -1,6 +1,6 @@
 ---
 id: refresher
-'title': Prerequisite refresher
+title: Prerequisite refresher
 description: 'The programming, algebra, calculus and matrix facts used later, each with a small example.'
 estimated_duration: PT60M
 completion:
@@ -13,9 +13,9 @@ completion:
 ---
 
 :::mcf-activity
-'type': 'notes'
+type: notes
 id: refresher-notes
-'title': 'The facts you will use'
+title: The facts you will use
 :::
 
 # Prerequisite refresher
@@ -86,18 +86,18 @@ Your linear algebra course explains when such a system has exactly one solution 
 :::mcf-end
 
 :::mcf-activity
-'type': practice
+type: practice
 id: refresher-practice
-'title': Refresher practice
+title: Refresher practice
 evaluation: automatic
 :::
 
 ```mcf-question
-id: 'trace-while'
-'type': 'numeric'
+id: trace-while
+type: numeric
 prompt: 'Trace: start with `n = 40` and `count = 0`. While `n > 3`, replace `n` by `n/2` and add 1 to `count`. What is the final `count`?'
 answer: 4
-'tolerance':
+tolerance:
   absolute: 0
 hint: 'List the values of `n`: 40, 20, ...'
 explanation: '`n` goes 40 → 20 → 10 → 5 → 2.5, and 2.5 is not greater than 3, so the loop stops after **4** passes.'
@@ -105,21 +105,21 @@ explanation: '`n` goes 40 → 20 → 10 → 5 → 2.5, and 2.5 is not greater th
 
 ```mcf-question
 id: demorgan
-'type': multiple_choice
+type: multiple_choice
 prompt: 'Which condition is equivalent to "not (T > 20 and T < 80)"?'
-'options':
+options:
 - id: a
-  'text': '`T <= 20 or T >= 80`'
-  'feedback': 'Correct: negate each part and swap *and* for *or*.'
+  text: '`T <= 20 or T >= 80`'
+  feedback: 'Correct: negate each part and swap *and* for *or*.'
 - id: b
-  'text': '`T <= 20 and T >= 80`'
-  'feedback': 'No number satisfies both. The connective must change to *or*.'
+  text: '`T <= 20 and T >= 80`'
+  feedback: 'No number satisfies both. The connective must change to *or*.'
 - id: c
-  'text': '`T < 20 or T > 80`'
-  'feedback': 'Close, but at T = 20 the original is true and this is false.'
+  text: '`T < 20 or T > 80`'
+  feedback: 'Close, but at T = 20 the original is true and this is false.'
 - id: d
-  'text': '`T > 80 and T < 20`'
-  'feedback': 'This is never true.'
+  text: '`T > 80 and T < 20`'
+  feedback: This is never true.
 answer: a
 hint: 'De Morgan: not (p and q) = (not p) or (not q). The negation of > is ≤.'
 explanation: 'Negating each comparison gives `T <= 20` and `T >= 80`, joined by *or*. Test the boundary T = 20: the original is not (false and true) = true, and the answer also gives true.'
@@ -127,11 +127,11 @@ explanation: 'Negating each comparison gives `T <= 20` and `T >= 80`, joined by 
 
 ```mcf-question
 id: decibel
-'type': 'numeric'
+type: numeric
 prompt: 'An amplifier multiplies signal *power* by 50. What is its gain in decibels? Give 3 significant figures.'
 answer: 17.0
 unit: dB
-'tolerance':
+tolerance:
   absolute: 0.05
 hint: '$10\log_{10}(50)$.'
 explanation: '$10\log_{10}50 = 10\cdot1.699 = 17.0$ dB. Quick check: 50 = 100/2, so 20 dB − 3 dB = 17 dB.'
@@ -139,22 +139,22 @@ explanation: '$10\log_{10}50 = 10\cdot1.699 = 17.0$ dB. Quick check: 50 = 100/2,
 
 ```mcf-question
 id: matvec
-'type': 'numeric'
+type: numeric
 prompt: 'Let $A=\begin{bmatrix}2&-1\\0&3\end{bmatrix}$ and $\mathbf{x}=\begin{bmatrix}4\\5\end{bmatrix}$. What is the first entry of $A\mathbf{x}$?'
 answer: 3
-'tolerance':
+tolerance:
   absolute: 0
-hint: 'First row times the column.'
+hint: First row times the column.
 explanation: '$2\cdot4+(-1)\cdot5=3$. The second entry is $3\cdot5=15$.'
 ```
 
 ```mcf-question
-id: 'time-constant'
-'type': 'numeric'
+id: time-constant
+type: numeric
 prompt: 'A temperature difference decays as $\Delta T=60e^{-t/15}$ °C with $t$ in minutes. What is $\Delta T$ at $t=30$ min? Give 3 significant figures.'
 answer: 8.12
 unit: °C
-'tolerance':
+tolerance:
   relative: 0.005
 hint: '30 min is two time constants.'
 explanation: '$60e^{-2}=60\cdot0.1353=8.12$ °C. Each time constant multiplies the difference by about 0.37.'
@@ -163,30 +163,30 @@ explanation: '$60e^{-2}=60\cdot0.1353=8.12$ °C. Each time constant multiplies t
 :::mcf-end
 
 :::mcf-activity
-'type': assessment
+type: assessment
 id: refresher-check
-'title': Refresher check
+title: Refresher check
 passing_score: 0.7
 :::
 
 ```mcf-question
 id: composite
-'type': 'numeric'
+type: numeric
 prompt: 'With $f(x)=3x-2$ and $g(x)=x^2$, what is $f(g(4))$?'
 answer: 46
-'tolerance':
+tolerance:
   absolute: 0
 hint: Inner function first.
 explanation: '$g(4)=16$ and $f(16)=48-2=46$.'
 ```
 
 ```mcf-question
-id: 'freq'
-'type': 'numeric'
+id: freq
+type: numeric
 prompt: 'What is the frequency of $7\cos(500t)$, with $t$ in seconds? Give 3 significant figures.'
 answer: 79.6
 unit: Hz
-'tolerance':
+tolerance:
   relative: 0.003
 hint: '$500$ is $\omega=2\pi f$, not $f$.'
 explanation: '$f=\frac{500}{2\pi}=79.6$ Hz. Answering 500 Hz confuses rad/s with cycles per second.'
@@ -194,21 +194,21 @@ explanation: '$f=\frac{500}{2\pi}=79.6$ Hz. Answering 500 Hz confuses rad/s with
 
 ```mcf-question
 id: product-size
-'type': multiple_choice
+type: multiple_choice
 prompt: '$A$ is $2\times3$, $\mathbf{x}$ is $3\times1$. Which product is defined, and what size is it?'
-'options':
+options:
 - id: a
-  'text': '$A\mathbf{x}$, which is $2\times1$'
-  'feedback': Correct.
+  text: '$A\mathbf{x}$, which is $2\times1$'
+  feedback: Correct.
 - id: b
-  'text': Both products are defined
-  'feedback': 'Only one ordering has matching inner sizes.'
+  text: Both products are defined
+  feedback: Only one ordering has matching inner sizes.
 - id: c
-  'text': '$A\mathbf{x}$, which is $3\times1$'
-  'feedback': 'The result has as many rows as $A$, which is 2.'
+  text: '$A\mathbf{x}$, which is $3\times1$'
+  feedback: 'The result has as many rows as $A$, which is 2.'
 - id: d
-  'text': '$\mathbf{x}A$, which is $3\times3$'
-  'feedback': '$(3\times1)(2\times3)$: inner sizes 1 and 2 don''t match.'
+  text: '$\mathbf{x}A$, which is $3\times3$'
+  feedback: '$(3\times1)(2\times3)$: inner sizes 1 and 2 don''t match.'
 answer: a
 hint: Write the sizes next to each other.
 explanation: '$(2\times3)(3\times1)=2\times1$. The reverse, $(3\times1)(2\times3)$, has inner sizes 1 and 2, so it is undefined.'
@@ -216,10 +216,10 @@ explanation: '$(2\times3)(3\times1)=2\times1$. The reverse, $(3\times1)(2\times3
 
 ```mcf-question
 id: slope
-'type': 'numeric'
+type: numeric
 prompt: 'The slope of $y=e^{2x}$ at $x=0$ is what number?'
 answer: 2
-'tolerance':
+tolerance:
   absolute: 0.001
 hint: Chain rule.
 explanation: '$y''=2e^{2x}$, and at $x=0$ this is 2.'

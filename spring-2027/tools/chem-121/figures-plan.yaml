@@ -1,0 +1,132 @@
+# Places in CHEM 121 where an interactive figure would teach more than a drawing. The static figure (if named) stays as fallback.
+course: spring-2027-chem-121
+figures:
+  - id: uncertainty-budget
+    lesson: lab-uncertainty
+    after_heading: "Propagating uncertainties"
+    kind: calculator with bar chart
+    learner_changes: ["mass m (0.05 to 1.00 g)", "u(m) (0.0001 to 0.01 g)", "volume V (1 to 50 mL)", "u(V) (0.01 to 0.10 mL)"]
+    formulas: ["c = m/(M V), M = 204.22 g/mol", "u_c/c = sqrt((u_m/m)^2 + (u_V/V)^2)", "bar heights: (u_m/m)^2 and (u_V/V)^2 as shares of the sum"]
+    defaults: {m: 0.51, um: 0.0003, V: 24.0, uV: 0.03}
+    notice: "The larger relative uncertainty dominates completely. Halving the smaller one changes nothing visible."
+    question: "With m = 0.100 g, u(m) = 0.001 g, V = 24.0 mL, u(V) = 0.03 mL: which instrument would you improve, and to what value must its uncertainty fall before the two shares are equal?"
+    answer: "The balance. Equal shares at u(m)/m = 0.03/24.0 = 0.00125, so u(m) = 0.000125 g."
+  - id: beer-calibration
+    lesson: lab-beer
+    after_heading: "The calibration line"
+    static_figure: calibration-line
+    kind: plot with draggable points
+    learner_changes: ["any of six standards up or down", "absorbance of the unknown (0 to 1.2)", "stray light 0 to 5 %"]
+    formulas: ["A = eps b c, eps b = 5.12 L/mol, c = 0 to 0.20 mol/L", "with stray light s: A_obs = -log10((10^-A + s)/(1 + s))", "least squares m, b0; residuals below the plot"]
+    notice: "One bad point tilts the line and leaves a pattern in the residuals. Stray light bends the line at high A while R^2 stays above 0.99."
+    question: "Set stray light to 3 %. Which way is a concentration wrong if A = 1.0 is read from the straight line fitted to the low standards?"
+    answer: "Too low, because the observed absorbance is smaller than eps b c."
+  - id: limiting-reactant-slider
+    lesson: limiting-yield
+    after_heading: "What a balanced equation says"
+    static_figure: limiting-particles
+    kind: particle boxes and bar chart
+    learner_changes: ["molecules of N2 (0 to 10)", "molecules of H2 (0 to 30)", "percent yield (0 to 100)"]
+    formulas: ["xi = min(n(N2)/1, n(H2)/3)", "NH3 = 2 xi, left N2 = n - xi, left H2 = n - 3 xi"]
+    notice: "Adding more of the excess reactant changes only the leftover, never the product."
+    question: "With 6 N2, how many H2 are needed so that nothing is left over, and how many NH3 form?"
+    answer: "18 H2 and 12 NH3."
+  - id: ideal-gas-piston
+    lesson: ideal-gas
+    after_heading: "Changing conditions"
+    kind: piston simulation with P, V, n, T gauges
+    learner_changes: ["choose the locked quantity", "T 100 to 600 K", "V 1 to 50 L", "n 0.1 to 3 mol"]
+    formulas: ["P V = n R T, R = 0.083145 L bar/(mol K)"]
+    notice: "Doubling T in kelvins doubles P at fixed V. Doubling the Celsius reading does not."
+    question: "At fixed V, warm from 20 to 40 degrees C. By what percentage does P rise?"
+    answer: "293.15 to 313.15 K: 6.8 %."
+  - id: maxwell-boltzmann-explorer
+    lesson: kinetic-theory
+    after_heading: "Speeds"
+    static_figure: maxwell-boltzmann
+    kind: plot with two curves
+    learner_changes: ["T of each curve 100 to 1500 K", "molar mass of each curve 2 to 200 g/mol", "threshold speed v0 0 to 3000 m/s"]
+    formulas: ["f(v) = 4 pi (M/(2 pi R T))^1.5 v^2 exp(-M v^2/(2 R T))", "v_rms = sqrt(3RT/M)", "shaded fraction above v0 by numerical integration"]
+    notice: "The area stays 1. A modest rise in T multiplies the fraction in the far tail."
+    question: "Find a temperature at which N2 has the same curve as He at 300 K."
+    answer: "300 x 28.014/4.0026 = 2100 K (extend the range or compare CH4 with He: 1202 K)."
+  - id: calorimeter-extrapolation-fit
+    lesson: calorimetry
+    after_heading: "Correcting for slow heat loss"
+    static_figure: calorimeter-extrapolation
+    kind: simulated experiment with fit window
+    learner_changes: ["heat released 0 to 5 kJ", "loss constant k 0 to 0.05 per min", "first and last point used in the fit"]
+    formulas: ["T rises with time constant 0.5 min to T0 + q/C, C = 430 J/K", "dT/dt = -k (T - T0) from the cup", "line fitted to chosen points, extended to the time of mixing"]
+    notice: "The maximum reading is always below the extrapolated value, and more so for a poor cup."
+    question: "With k = 0.03 per min, how large is the error in percent if the maximum is used instead of the extrapolation?"
+    answer: "Read from the figure: a few percent, always toward a smaller heat."
+  - id: hydrogen-transitions
+    lesson: hydrogen-atom
+    after_heading: "Ionization"
+    static_figure: hydrogen-levels
+    kind: level diagram linked to a spectrum strip
+    learner_changes: ["initial and final level 1 to 8 and infinity (drag the arrow)", "Z = 1, 2, 3"]
+    formulas: ["E_n = -13.606 Z^2/n^2 eV", "lambda = 1239.84/|dE| nm"]
+    notice: "Series crowd toward a limit. With Z = 2 every line between even levels falls on a hydrogen line."
+    question: "Which He+ transition has the same wavelength as the red hydrogen line 3 -> 2?"
+    answer: "6 -> 4, 656 nm."
+  - id: radial-distribution-explorer
+    lesson: orbitals-quantum-numbers
+    after_heading: "How far from the nucleus?"
+    static_figure: radial-distribution
+    kind: plot with orbital selector and linked dot-density slice
+    learner_changes: ["n = 1 to 4, l = 0 to n-1", "Z_eff 1 to 6", "radius r0: shows the probability inside r0"]
+    formulas: ["P(r) = r^2 R_nl(r)^2 with hydrogen-like R_nl", "1s: P = 4 Z^3 r^2 exp(-2 Z r) in units of a0"]
+    notice: "Radial nodes = n - l - 1. The inner peaks of s orbitals show penetration."
+    question: "What is the probability of finding a 1s electron of hydrogen inside one Bohr radius?"
+    answer: "1 - 5 exp(-2) = 0.323."
+  - id: vsepr-3d
+    lesson: vsepr
+    after_heading: "Lone pairs press harder"
+    static_figure: vsepr-shapes
+    kind: rotatable 3D model
+    learner_changes: ["number of bonded atoms 2 to 6", "number of lone pairs 0 to 3", "show or hide lone pairs"]
+    formulas: ["positions of 2 to 6 points of largest distance on a sphere", "lone pairs equatorial at SN 5, trans at SN 6"]
+    notice: "The electron geometry does not change when lone pairs are hidden. Only the name of the shape does."
+    question: "Build the shape of BrF3 and of ICl4-. How many 90 degree angles between bonds does each have (ideal)?"
+    answer: "BrF3: 2. ICl4-: 4."
+  - id: dipole-vector-sum
+    lesson: molecular-polarity
+    after_heading: "A quick test"
+    static_figure: polarity
+    kind: draggable vectors
+    learner_changes: ["bond angle 60 to 180 degrees", "bond dipole of each of two bonds 0 to 3 D"]
+    formulas: ["mu^2 = m1^2 + m2^2 + 2 m1 m2 cos(angle)"]
+    notice: "Equal dipoles cancel only at 180 degrees. Unequal ones never do."
+    question: "Two bond dipoles of 1.51 D at 104.5 degrees: what is the resultant?"
+    answer: "1.85 D."
+  - id: mo-filling
+    lesson: mo-diatomics
+    after_heading: "Period 2"
+    static_figure: mo-n2
+    kind: level diagram filled by the learner
+    learner_changes: ["valence electrons 1 to 16", "level order (with or without s-p mixing)"]
+    formulas: ["bond order = (bonding - antibonding)/2", "unpaired electrons by Hund's rule"]
+    notice: "Bond order rises to 3 at 10 electrons and falls again. Only the order with mixing makes B2 paramagnetic."
+    question: "For how many valence electrons is a period 2 diatomic paramagnetic with two unpaired electrons (correct level orders)?"
+    answer: "6 (B2) and 12 (O2)."
+  - id: phase-diagram-path
+    lesson: phase-changes
+    after_heading: "Phase diagrams"
+    static_figure: phase-water
+    kind: phase diagram with a draggable state point, linked heating curve
+    learner_changes: ["substance water or CO2", "P (log scale)", "T", "heating rate"]
+    formulas: ["liquid-gas line: Clausius-Clapeyron from the normal boiling point (water: 40.7 kJ/mol)", "triple points 273.16 K, 0.611 kPa and 216.6 K, 5.2 bar", "critical points 647 K, 221 bar and 304 K, 73.8 bar"]
+    notice: "Moving at constant P crosses one line for CO2 at 1 bar and two for water. A path around the critical point crosses none."
+    question: "At what temperature does water boil at 50 kPa according to the model?"
+    answer: "About 354.1 K (81 degrees C)."
+  - id: unit-cell-3d
+    lesson: solids-unit-cells
+    after_heading: "Unit cells"
+    static_figure: unit-cells
+    kind: rotatable 3D cell with cutting planes
+    learner_changes: ["sc, bcc, fcc, NaCl, CsCl", "radius scale up to contact", "show the parts of atoms outside the cell"]
+    formulas: ["a = 2r, 4r/sqrt(3), 4r/sqrt(2)", "packing fraction = Z (4/3) pi r^3/a^3", "density = Z M/(N_A a^3)"]
+    notice: "Along which direction the balls touch, and why corners count one eighth."
+    question: "Which fraction of the fcc cube is empty?"
+    answer: "26 %."

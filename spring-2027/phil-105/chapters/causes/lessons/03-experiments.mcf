@@ -198,7 +198,7 @@ options:
     text: 'The drug helps 3% of patients.'
     feedback: 'A p-value isn''t an effect size.'
   - id: d
-    text: 'There is a 97% probability that the result will be repeated.'
+    text: 'There is a 97% probability that the result will be repeated if another group of patients is given it.'
     feedback: 'It doesn''t say anything like this.'
 answer: a
 hint: 'The p-value *assumes* something. What?'
@@ -222,7 +222,7 @@ options:
     text: 'Measure the plants more precisely.'
     feedback: 'The measurement isn''t the trouble.'
   - id: d
-    text: 'Use 100 plants in each room.'
+    text: 'Use 100 plants in each room, so that chance has less of an effect on the average growth of each group.'
     feedback: 'The rooms would still differ in light. Size doesn''t cure bias.'
 answer: b
 hint: 'What differs between the groups besides the music?'
@@ -276,7 +276,7 @@ options:
     text: 'The effect is very probably real and too small to matter to most people.'
     feedback: 'Right.'
   - id: c
-    text: 'The study was too small.'
+    text: 'The study was too small to show whether anything had really happened.'
     feedback: 'It was enormous, which is why it could detect 0.1 kg.'
   - id: d
     text: 'The effect is large, since the p-value is tiny.'
@@ -293,7 +293,7 @@ type: multiple_choice
 prompt: 'Patients in a trial choose whether they want surgery or physiotherapy. After a year, the surgery group is doing better. What is the main weakness?'
 options:
   - id: a
-    text: 'Surgery can''t be compared with physiotherapy.'
+    text: 'Surgery can''t be compared with physiotherapy, because one is an operation and the other takes months.'
     feedback: 'It can, and it often is.'
   - id: b
     text: 'The groups may have differed from the start, since patients chose for themselves.'
@@ -340,7 +340,7 @@ options:
     text: 'About 5, and every printed study will say that the treatment works.'
     feedback: 'Right.'
   - id: b
-    text: 'About 95, and every one will be printed.'
+    text: 'About 95, and every one will be printed in time, since journals print what they''re sent.'
     feedback: 'This reverses the 5% and the 95%.'
   - id: c
     text: 'None, since the treatment is useless.'

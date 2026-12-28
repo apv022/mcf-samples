@@ -184,7 +184,7 @@ options:
     text: 'The overlap of athletes and chemists is shaded: invalid.'
     feedback: 'Particular premises never shade.'
   - id: b
-    text: 'The first X falls in the centre and the second on a line: valid.'
+    text: 'The first X falls in the centre and the second on a line: valid, which is enough for the conclusion.'
     feedback: 'Nothing forces the first X into the centre.'
   - id: c
     text: 'Both X''s fall in the central region: valid.'
@@ -210,7 +210,7 @@ options:
     text: 'Valid, so it is safe to eat.'
     feedback: 'Validity isn''t enough. Some deadly mushrooms are said to taste mild.'
   - id: c
-    text: 'Invalid: the middle term is undistributed.'
+    text: 'Invalid: the middle term is undistributed, because "bitter" isn''t linked to "poisonous" in either premise.'
     feedback: 'The shared term is "bitter", and one premise puts this mushroom outside it.'
   - id: d
     text: 'Invalid, because the conclusion is dangerous.'
@@ -289,7 +289,7 @@ options:
     text: 'Finalists who trained daily but aren''t on the red team are still possible: invalid.'
     feedback: 'Right.'
   - id: c
-    text: 'An X falls on a line: invalid.'
+    text: 'An X falls on a line: invalid, because one of the premises says only that some trained daily.'
     feedback: 'No particular premise, no X.'
   - id: d
     text: 'All finalists outside the red team are ruled out: valid.'
@@ -373,7 +373,7 @@ options:
     text: 'The X falls on a line'
     feedback: 'The fault comes before any diagram can be drawn.'
   - id: d
-    text: 'An undistributed middle'
+    text: 'An undistributed middle: neither premise says anything about every member of the middle term'
     feedback: 'There''s no genuine middle term at all.'
 answer: b
 hint: 'What kind of bat is made of wood?'

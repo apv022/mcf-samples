@@ -102,7 +102,7 @@ id: p1
 type: numeric
 prompt: 'The field just outside a charged metal surface is $6.00\times10^4$ N/C. What is the surface charge density there, in $\mathrm{C/m^2}$?'
 answer: 5.31e-7
-unit: 'C/m^2'
+unit: 'C/m²'
 tolerance:
   relative: 0.02
 hint: '$E=\sigma/\varepsilon_0$ for a conductor.'

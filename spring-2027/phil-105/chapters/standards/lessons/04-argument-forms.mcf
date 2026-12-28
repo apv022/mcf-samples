@@ -148,7 +148,7 @@ options:
     text: 'Yes: modus tollens.'
     feedback: 'Modus tollens would need "it did *not* die by noon".'
   - id: b
-    text: 'No: it denies the antecedent.'
+    text: 'No: it denies the antecedent; the battery was in fact charged.'
     feedback: 'The second premise is about the consequent.'
   - id: c
     text: 'Yes: modus ponens.'

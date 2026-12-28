@@ -1,0 +1,107 @@
+---
+id: ref-formulas
+title: "Formula sheet"
+estimated_duration: PT20M
+---
+
+:::mcf-activity
+type: notes
+id: formulas
+title: "Formulas by topic"
+:::
+
+Past offerings allowed no formula sheet in exams, so treat this as a list to learn, not to look up. Cover the right-hand column and test yourself.
+
+## Vectors, lines, planes
+
+| What | Formula |
+|---|---|
+| Length, distance | $\lVert\mathbf u\rVert=\sqrt{\mathbf u\cdot\mathbf u}$, $\ \lVert\mathbf u-\mathbf v\rVert$ |
+| Angle | $\cos\theta=\dfrac{\mathbf u\cdot\mathbf v}{\lVert\mathbf u\rVert\lVert\mathbf v\rVert}$ |
+| Projection onto $\mathbf a$ | $\operatorname{proj}_{\mathbf a}\mathbf u=\dfrac{\mathbf u\cdot\mathbf a}{\mathbf a\cdot\mathbf a}\,\mathbf a$ |
+| Line | $\mathbf x=\mathbf p+t\mathbf d$ |
+| Plane | $\mathbf x=\mathbf p+s\mathbf u+t\mathbf v$, or $\mathbf n\cdot(\mathbf x-\mathbf p)=0$ with $\mathbf n=\mathbf u\times\mathbf v$ |
+| Cross product | $(u_2v_3-u_3v_2,\ u_3v_1-u_1v_3,\ u_1v_2-u_2v_1)$ |
+| Distance from $\mathbf q$ to $ax+by+cz=d$ | $\dfrac{\lvert aq_1+bq_2+cq_3-d\rvert}{\sqrt{a^2+b^2+c^2}}$ |
+| Triangle with edges $\mathbf u,\mathbf v$ in space | area $\frac12\lVert\mathbf u\times\mathbf v\rVert$ |
+
+## Matrices and inverses
+
+| What | Formula |
+|---|---|
+| Entry of a product | $(AB)_{ij}=\text{row }i\text{ of }A\cdot\text{column }j\text{ of }B$ |
+| Reversal rules | $(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}$, $\ (AB)^{-1}=B^{-1}A^{-1}$ |
+| $2\times2$ inverse | $\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ |
+| Inverse by reduction | $[A\mid I]\to[I\mid A^{-1}]$ |
+| $LU$ | $\ell_{ij}$ = multiplier in $R_i\to R_i-\ell_{ij}R_j$; solve $L\mathbf y=\mathbf b$, then $U\mathbf x=\mathbf y$ |
+
+## Determinants
+
+| What | Formula |
+|---|---|
+| Cofactor expansion, row $i$ | $\det A=\sum_j a_{ij}(-1)^{i+j}\det A_{ij}$ |
+| Triangular | product of the diagonal |
+| Row operations | swap: $\times(-1)$; scale a row by $k$: $\times k$; add a multiple: no change |
+| Rules | $\det(AB)=\det A\det B$, $\ \det A^{\mathsf T}=\det A$, $\ \det A^{-1}=\frac1{\det A}$, $\ \det(kA)=k^n\det A$ |
+| Cramer | $x_i=\dfrac{\det A_i(\mathbf b)}{\det A}$ |
+| Inverse by cofactors | $(A^{-1})_{ij}=\dfrac{C_{ji}}{\det A}$ (note the order) |
+| Area and volume | $\lvert\det A\rvert$ multiplies every area ($n=2$) or volume ($n=3$) |
+
+## Spaces and coordinates
+
+| What | Formula |
+|---|---|
+| Rank theorem | $\operatorname{rank}A+\dim\operatorname{Nul}A=n$ (number of columns) |
+| Four subspaces | dimensions $r$ (row and column space), $n-r$ (null space), $m-r$ (null space of $A^{\mathsf T}$) |
+| Coordinates | $\mathbf x=P_{\mathcal B}[\mathbf x]_{\mathcal B}$ with the basis vectors as columns of $P_{\mathcal B}$ |
+| Change of basis | $[\mathbf x]_{\mathcal C}=\left[[\mathbf b_1]_{\mathcal C}\ \cdots\ [\mathbf b_n]_{\mathcal C}\right][\mathbf x]_{\mathcal B}$ |
+
+## Linear transformations
+
+| What | Matrix |
+|---|---|
+| Any linear $T$ | $[T(\mathbf e_1)\ \cdots\ T(\mathbf e_n)]$ |
+| Rotation by $\theta$ (counterclockwise) | $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$ |
+| Projection onto the line along $\mathbf a$ | $\dfrac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}$ |
+| Reflection in that line ($n=2$) | $2\,\dfrac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}-I$ |
+| Projection onto, reflection in the plane $\mathbf n\cdot\mathbf x=0$ | $I-\dfrac{\mathbf n\mathbf n^{\mathsf T}}{\mathbf n^{\mathsf T}\mathbf n}$, $\ I-2\,\dfrac{\mathbf n\mathbf n^{\mathsf T}}{\mathbf n^{\mathsf T}\mathbf n}$ |
+| First $T$, then $S$ | $[S][T]$ |
+| In a basis $\mathcal B$ | $[T]_{\mathcal B}=P^{-1}AP$ |
+
+## Complex numbers and eigenvalues
+
+| What | Formula |
+|---|---|
+| Modulus, division | $\lvert a+bi\rvert=\sqrt{a^2+b^2}$, $\ \dfrac zw=\dfrac{z\bar w}{\lvert w\rvert^2}$ |
+| Polar form | $re^{i\theta}=r(\cos\theta+i\sin\theta)$, $\ (re^{i\theta})^n=r^ne^{in\theta}$ |
+| Characteristic equation | $\det(A-\lambda I)=0$; for $2\times2$: $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$ |
+| Sum and product | $\sum\lambda_i=\operatorname{tr}A$, $\ \prod\lambda_i=\det A$ (count multiplicity, complex ones too) |
+| Diagonalization | $A=PDP^{-1}$, $\ A^k=PD^kP^{-1}$ |
+| Discrete system | $\mathbf x_k=c_1\lambda_1^k\mathbf v_1+\dots+c_n\lambda_n^k\mathbf v_n$ |
+| Steady state | $(P-I)\mathbf q=\mathbf0$, entries of $\mathbf q$ add to 1 |
+| System $\mathbf x'=A\mathbf x$ | $\mathbf x(t)=c_1e^{\lambda_1t}\mathbf v_1+\dots+c_ne^{\lambda_nt}\mathbf v_n$ |
+| Rotation-scaling | $\begin{bmatrix}a&-b\\b&a\end{bmatrix}$: factor $\sqrt{a^2+b^2}$, angle of $a+bi$, eigenvalues $a\pm bi$ |
+
+## Orthogonality and least squares
+
+| What | Formula |
+|---|---|
+| Projection, **orthogonal** basis of $W$ | $\operatorname{proj}_W\mathbf y=\sum_i\dfrac{\mathbf y\cdot\mathbf u_i}{\mathbf u_i\cdot\mathbf u_i}\mathbf u_i$ |
+| Projection matrix | $QQ^{\mathsf T}$ (orthonormal columns), or $A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ (independent columns) |
+| Gram-Schmidt | $\mathbf v_k=\mathbf a_k-\sum_{i<k}\dfrac{\mathbf a_k\cdot\mathbf v_i}{\mathbf v_i\cdot\mathbf v_i}\mathbf v_i$ |
+| $QR$ | $R=Q^{\mathsf T}A$, upper triangular |
+| Normal equations | $A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b$ |
+| Line $y=b+mt$ | $\begin{bmatrix}n&\sum t\\\sum t&\sum t^2\end{bmatrix}\begin{bmatrix}b\\m\end{bmatrix}=\begin{bmatrix}\sum y\\\sum ty\end{bmatrix}$ |
+
+## Symmetric matrices and SVD
+
+| What | Formula |
+|---|---|
+| Spectral theorem | $A=QDQ^{\mathsf T}=\sum\lambda_i\mathbf q_i\mathbf q_i^{\mathsf T}$ |
+| Quadratic form | $\mathbf x^{\mathsf T}A\mathbf x$, with half of each cross coefficient in each off-diagonal place |
+| Range on the unit sphere | from $\lambda_{\min}$ to $\lambda_{\max}$ |
+| Ellipse $\mathbf x^{\mathsf T}A\mathbf x=c$ | semi-axes $\sqrt{c/\lambda_i}$ along $\mathbf q_i$ |
+| Singular values | $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$, $\ A\mathbf v_i=\sigma_i\mathbf u_i$, $\ A=U\Sigma V^{\mathsf T}$ |
+| Best rank $k$ | $A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}$, storage $k(m+n+1)$ |
+
+:::mcf-end

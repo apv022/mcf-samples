@@ -1,0 +1,202 @@
+---
+id: final-style-b
+title: "Final-style test B"
+description: "A second full test, 18 new problems on the whole course."
+estimated_duration: PT3H
+completion:
+  all:
+    - activity: finb-test
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: finb-notes
+title: "A second attempt, not a second reading"
+:::
+
+Do this test at least two days after Final A, and after you have reworked every problem you missed there. Allow **2 hours and 30 minutes** again.
+
+If your score doesn't rise, look at the *kind* of mistake. Missed setups call for more word problems from the mixed bank. Wrong choice of test calls for the *Which test?* lesson. Slips in algebra call for slower writing, not for more reading.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: finb-test
+title: "Final B"
+passing_score: 0.6
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\ln(1+x^2)\,dx$, to 3 decimal places.'
+answer: 0.264
+tolerance: {absolute: 0.001}
+explanation: 'By parts with $dv=dx$: $x\ln(1+x^2)-\int\frac{2x^2}{1+x^2}dx=x\ln(1+x^2)-2x+2\arctan x$. From 0 to 1: $\ln2-2+\frac\pi2\approx0.264$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^{\pi/6}\cos^2(3x)\,dx$, to 4 decimal places.'
+answer: 0.2618
+tolerance: {absolute: 0.0005}
+explanation: '$\cos^23x=\frac{1+\cos6x}2$. The integral is $\frac\pi{12}+\frac{\sin\pi}{12}=\frac\pi{12}\approx0.2618$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{dx}{\sqrt{x^2+2x+2}}$, to 3 decimal places.'
+answer: 0.562
+tolerance: {absolute: 0.002}
+explanation: '$(x+1)^2+1$, so $x+1=\tan\theta$: $\ln\left(x+1+\sqrt{(x+1)^2+1}\right)\Big|_0^1=\ln\frac{2+\sqrt5}{1+\sqrt2}=1.4436-0.8814=0.562$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Water flows into a tank at a net rate of $6-2\sqrt t$ litres per minute, $t\ge0$ in minutes. At $t=0$ the tank holds 40 L. What is the largest volume it ever holds, in litres?'
+answer: 58
+unit: L
+tolerance: {absolute: 0.1}
+explanation: 'The rate is positive until $t=9$ and negative afterwards, so the maximum is at $t=9$: $40+\int_0^9(6-2\sqrt t)dt=40+54-\frac43(27)=58$ L.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'Find the area enclosed by $x=y^2-2y$ and $x=y$.'
+answer: 4.5
+tolerance: {absolute: 0.01}
+explanation: 'They meet where $y^2=3y$, at $y=0$ and $y=3$. Horizontal slices, right minus left: $\int_0^3\left(y-(y^2-2y)\right)dy=\int_0^3(3y-y^2)dy=13.5-9=4.5$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'The base of a solid is the region under $y=e^{-x}$ for $0\le x\le\ln4$. Cross-sections perpendicular to the $x$-axis are equilateral triangles with one side in the base. Find the volume to 3 decimal places.'
+answer: 0.203
+tolerance: {absolute: 0.001}
+explanation: 'An equilateral triangle of side $s$ has area $\frac{\sqrt3}4s^2$. $V=\frac{\sqrt3}4\int_0^{\ln4}e^{-2x}dx=\frac{\sqrt3}4\cdot\frac12\left(1-\frac1{16}\right)=0.4330\cdot0.46875=0.203$.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'On $[0,1]$ you know that $|f^{(4)}(x)|\le48$. What is the smallest $n$ for which the error bound guarantees that Simpson''s rule $S_n$ has an error of at most $10^{-4}$?'
+answer: 8
+tolerance: {absolute: 0}
+explanation: '$\frac{48\cdot1^5}{180n^4}\le10^{-4}$ needs $n^4\ge2667$, so $n\ge7.19$. Simpson''s rule needs an even $n$: 8.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\infty xe^{-3x}\,dx$, to 4 decimal places.'
+answer: 0.1111
+tolerance: {absolute: 0.0003}
+explanation: 'By parts on $[0,t]$: $-\frac t3e^{-3t}-\frac19e^{-3t}+\frac19\to\frac19$, because $te^{-3t}\to0$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'Find $\bar x$ for the region between $y=x$ and $y=x^3$, $0\le x\le1$, to 3 decimal places.'
+answer: 0.533
+tolerance: {absolute: 0.002}
+explanation: 'Area: $\frac12-\frac14=\frac14$. Moment: $\int_0^1x(x-x^3)dx=\frac13-\frac15=\frac2{15}$. $\bar x=\frac{2/15}{1/4}=\frac8{15}\approx0.533$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'Find the length of the spiral $r=e^{\theta/2}$ for $0\le\theta\le\pi$, to 2 decimal places.'
+answer: 8.52
+tolerance: {absolute: 0.02}
+explanation: '$\sqrt{r^2+r''^2}=e^{\theta/2}\sqrt{1+\frac14}$. $L=\frac{\sqrt5}2\cdot2\left(e^{\pi/2}-1\right)=\sqrt5(3.8105)\approx8.52$.'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'A bacteria culture grows at a rate proportional to its size. After 2 h there are 3000 cells and after 5 h 12 000. How many were there at the start? Round to the nearest 10.'
+answer: 1190
+tolerance: {absolute: 5}
+explanation: 'It grows by a factor of 4 in 3 h, so $P(t)=P(0)\,4^{t/3}$. $P(0)=3000\cdot4^{-2/3}=1190.6$.'
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: 'For $y''=y^2(y-2)$, what happens to the solution with $y(0)=1$ as $t\to\infty$?'
+options:
+  - {id: a, text: 'It tends to 2.', feedback: 'For $0<y<2$, $y''<0$, so the solution moves away from 2.'}
+  - {id: b, text: 'It tends to 0.', feedback: 'Correct.'}
+  - {id: c, text: 'It tends to $-\infty$.', feedback: 'It can''t cross the equilibrium $y=0$.'}
+  - {id: d, text: 'It stays at 1.', feedback: 'At $y=1$, $y''=-1\ne0$.'}
+answer: b
+explanation: 'The equilibria are 0 and 2. Between them $y''<0$, so the solution decreases, stays above 0, and must level off at an equilibrium: 0.'
+```
+
+```mcf-question
+id: q13
+type: numeric
+prompt: 'The sequence $a_1=1$, $a_{n+1}=\sqrt{3a_n+4}$ is increasing and bounded above by 5. Find its limit.'
+answer: 4
+tolerance: {absolute: 0.01}
+explanation: 'It converges by the monotone convergence theorem. $L^2=3L+4$ gives $L=4$ or $L=-1$, and all terms are positive. So $L=4$.'
+```
+
+```mcf-question
+id: q14
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty\bigl(\arctan(n+1)-\arctan n\bigr)$, to 3 decimal places.'
+answer: 0.785
+tolerance: {absolute: 0.002}
+explanation: 'Telescoping: $s_N=\arctan(N+1)-\arctan1\to\frac\pi2-\frac\pi4=\frac\pi4\approx0.785$.'
+```
+
+```mcf-question
+id: q15
+type: multiple_choice
+prompt: 'Which argument about $\displaystyle\sum_{n=1}^\infty\frac1{n+\sqrt n}$ is correct?'
+options:
+  - {id: a, text: 'It converges, because $\frac1{n+\sqrt n}<\frac1n$.', feedback: 'Being smaller than a *divergent* series proves nothing.'}
+  - {id: b, text: 'It diverges, because $\frac1{n+\sqrt n}<\frac1n$ and $\sum\frac1n$ diverges.', feedback: 'The conclusion is true, but the inequality points the useless way.'}
+  - {id: c, text: 'It diverges, because $\frac1{n+\sqrt n}\ge\frac1{2n}$ and $\sum\frac1{2n}$ diverges.', feedback: 'Correct.'}
+  - {id: d, text: 'It converges, because its terms tend to 0.', feedback: 'Necessary, not sufficient.'}
+answer: c
+explanation: '$\sqrt n\le n$, so $n+\sqrt n\le2n$. The terms are at least half of the harmonic ones.'
+```
+
+```mcf-question
+id: q16
+type: numeric
+prompt: 'You approximate $\displaystyle\sum_{n=1}^\infty\frac1{n^2+1}$ by its first 10 terms. What upper bound for the error does the integral test give, to 4 decimal places?'
+answer: 0.0997
+tolerance: {absolute: 0.0005}
+explanation: '$R_{10}\le\int_{10}^\infty\frac{dx}{x^2+1}=\frac\pi2-\arctan10=\arctan0.1\approx0.0997$.'
+```
+
+```mcf-question
+id: q17
+type: numeric
+prompt: 'Find the radius of convergence of $\displaystyle\sum_{n=1}^\infty\frac{n!}{1\cdot3\cdot5\cdots(2n-1)}x^n$.'
+answer: 2
+tolerance: {absolute: 0.01}
+explanation: 'Going from $n$ to $n+1$ multiplies the coefficient by $\frac{n+1}{2n+1}\to\frac12$. So the ratio tends to $\frac{|x|}2$, and $R=2$.'
+```
+
+```mcf-question
+id: q18
+type: numeric
+prompt: 'Find $\displaystyle\lim_{x\to0}\frac{xe^x-\ln(1+x)}{x^2}$.'
+answer: 1.5
+tolerance: {absolute: 0.005}
+explanation: '$xe^x=x+x^2+\dots$ and $\ln(1+x)=x-\frac{x^2}2+\dots$ The difference is $\frac32x^2+\dots$, so the limit is $\frac32$.'
+```
+
+:::mcf-end

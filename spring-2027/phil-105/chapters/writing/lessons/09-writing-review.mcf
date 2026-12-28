@@ -1,0 +1,318 @@
+---
+id: writing-review
+title: 'Chapter review: writing an analysis'
+description: 'Fourteen mixed problems on reading faithfully, choosing what to criticize, wording a verdict, building an argument and answering objections.'
+estimated_duration: PT60M
+---
+
+:::mcf-activity
+type: practice
+id: writing-review-set
+title: 'Mixed problems'
+evaluation: automatic
+:::
+
+```mcf-question
+id: r1
+type: multiple_choice
+prompt: |-
+  Text: "Few of the houses on this street would survive a strong earthquake. That's hardly the owners' fault, since the building code of the day asked for nothing better." Which report is accurate?
+options:
+  - id: a
+    text: 'The writer says that no house on the street would survive an earthquake.'
+    feedback: '"Few" isn''t "none", and "strong" has been dropped.'
+  - id: b
+    text: 'The writer blames the authors of the old building code for putting lives at risk and says that they should pay for the repairs.'
+    feedback: 'The text says what the code asked for. It doesn''t blame anyone.'
+  - id: c
+    text: 'The writer argues that the houses should be rebuilt.'
+    feedback: 'No recommendation is made.'
+  - id: d
+    text: 'The writer says that most houses on the street would not survive a strong earthquake, and that the owners aren''t mainly to blame.'
+    feedback: 'Right: both strength and scope are kept.'
+answer: d
+hint: 'Check *few*, *strong* and *hardly*.'
+explanation: |-
+  "Few would survive" means that most wouldn't. "Hardly the owners' fault" clears the owners, at least for the most part. Blame for the code's authors and a call to rebuild may be natural next thoughts, but they aren't in the text.
+```
+
+```mcf-question
+id: r2
+type: multiple_select
+prompt: |-
+  Text: "It's sometimes said that zoos save species from extinction. A handful have. But most zoo animals belong to species that aren't in danger, and it is the crowds, not conservation, that decide which animals are kept." Which of these does the **author** claim? Choose all that apply.
+options:
+  - id: a
+    text: 'Some zoos have saved species from extinction.'
+  - id: b
+    text: 'Zoos in general save species from extinction.'
+  - id: c
+    text: 'Most animals in zoos belong to species that aren''t threatened.'
+  - id: d
+    text: 'Visitors don''t care about conservation.'
+  - id: e
+    text: 'All zoos should be closed.'
+answer: [a, c]
+scoring: partial
+hint: 'Which claims are the author''s own, and which are reported or merely suggested?'
+explanation: |-
+  "A handful have" is the author's own concession, and the next sentence is a claim. The general claim is reported ("it's sometimes said") and then cut down. Closing zoos isn't mentioned. The last claim is about what decides which animals are kept, and doesn't say what visitors care about.
+```
+
+```mcf-question
+id: r3
+type: multiple_choice
+prompt: |-
+  You find that an author's figure for the number of homeless people in a town was three times too high. The author used it to argue for a new shelter. Which statement is justified by this finding alone?
+options:
+  - id: a
+    text: 'The town doesn''t need a new shelter.'
+    feedback: 'A third of the number may still be more than the present shelter can take.'
+  - id: b
+    text: 'The argument is still sound, because the author meant well and the town does have some homeless people.'
+    feedback: 'Soundness needs true premises, whatever the intentions.'
+  - id: c
+    text: 'The argument relied on a false figure, so the need would have to be shown again with the right one.'
+    feedback: 'Right.'
+  - id: d
+    text: 'The author exaggerated on purpose.'
+    feedback: 'It may have been an honest mistake.'
+answer: c
+hint: 'What happens to a conclusion when one of its supports is removed?'
+explanation: |-
+  A false premise takes away this support and leaves the conclusion open. The right figure may be enough to support the shelter, or it may not. That must be worked out by comparing it with the places available.
+```
+
+```mcf-question
+id: r4
+type: ordering
+prompt: 'Put these sentences into the order of a good **opening** and **restatement** for an analysis.'
+items:
+  - id: a
+    text: 'It also takes for granted, without saying so, that fewer late arrivals would be worth the noise.'
+  - id: b
+    text: 'I''ll argue that the main reason, a drop in lateness at another school, tells us little about this one.'
+  - id: c
+    text: 'The argument is that lateness fell by half when a nearby school brought in a bell, and that the same would happen here.'
+  - id: d
+    text: 'The weakest link is the comparison between the two schools.'
+  - id: e
+    text: 'In "Bring back the bell", the author argues that the school should ring a bell between classes again.'
+answer: [e, b, c, a, d]
+scoring: partial
+hint: 'Who and what, then the verdict, then the argument, then the turn to assessment.'
+explanation: |-
+  The reader learns the conclusion and the verdict first, and then the argument with its unstated premise. The last sentence opens the assessment by saying which step will be examined.
+```
+
+```mcf-question
+id: r5
+type: multiple_choice
+prompt: |-
+  "Crime fell by 12% in the year after the new street lamps were put in. The lamps have paid for themselves." Which is the best single point to develop in a short analysis?
+options:
+  - id: a
+    text: 'Some people don''t like bright lamps outside their windows, and there have been complaints in other cities about lights that shine into bedrooms.'
+    feedback: 'It''s about something else.'
+  - id: b
+    text: '"Paid for themselves" is a cliché.'
+    feedback: 'This is a remark on style. (Whether the savings match the cost is a real second point.)'
+  - id: c
+    text: 'We aren''t told whether crime was falling elsewhere in the city as well, so the lamps may not be the cause of the drop.'
+    feedback: 'Right: the whole argument depends on the lamps having caused the drop.'
+  - id: d
+    text: 'The figure might be 11.8%, rounded.'
+    feedback: 'It would make no difference.'
+answer: c
+hint: 'On which claim does the most hang?'
+explanation: |-
+  If crime fell by about 12% everywhere, the lamps get no credit and there is nothing to have "paid". Comparing similar streets without new lamps would test it. A second paragraph could ask what the saving was and what the lamps cost.
+```
+
+```mcf-question
+id: r6
+type: matching
+prompt: 'Match each sentence from a student paper to the comment that it most needs.'
+premises:
+  - id: p1
+    text: '"The author proves her point, but her evidence is weak."'
+  - id: p2
+    text: '"This is clearly a false dilemma."'
+  - id: p3
+    text: '"Many experts have shown this."'
+  - id: p4
+    text: '"Therefore the author''s conclusion is false." (After showing that one premise lacks support.)'
+responses:
+  - id: r1
+    text: 'The verb claims more than you mean'
+  - id: r2
+    text: 'Name the option that was left out'
+  - id: r3
+    text: 'Say who, and where'
+  - id: r4
+    text: 'The verdict goes beyond the criticism'
+answer:
+  p1: r1
+  p2: r2
+  p3: r3
+  p4: r4
+scoring: partial
+reuse_responses: false
+hint: 'What would an instructor write in the margin?'
+explanation: |-
+  "Proves" means success. A false dilemma is shown by producing a third option. Unnamed experts are a proof surrogate. A premise without support leaves the conclusion unsupported, and that isn't the same as false.
+```
+
+```mcf-question
+id: r7
+type: multiple_choice
+prompt: 'Thesis: "Employers shouldn''t read applicants'' social media." Which premise provides the **evaluative** link that the thesis needs?'
+options:
+  - id: a
+    text: 'Applicants can make their accounts private if they don''t want employers to look.'
+    feedback: 'A fact, and more useful to the other side.'
+  - id: b
+    text: 'Posts are often years old.'
+    feedback: 'A fact, and it helps to support "nothing to do with the job".'
+  - id: c
+    text: 'It''s unfair to judge applicants by things that have nothing to do with the job.'
+    feedback: 'Right.'
+  - id: d
+    text: 'Most employers admit that they look at applicants'' social media.'
+    feedback: 'A fact about what is done.'
+answer: c
+hint: 'Which one says that something is fair, unfair, good or owed?'
+explanation: |-
+  To reach "shouldn't", we need a claim about what is unfair or wrong. The factual premises then say that social media posts are, for the most part, things that have nothing to do with the job. That is where a critic would push: isn't a public threat of violence relevant?
+```
+
+```mcf-question
+id: r8
+type: numeric
+prompt: |-
+  A trial of reminder texts at a clinic cut missed appointments from 15% to 9%. The clinic books 2500 appointments a month. If the effect holds, how many fewer appointments would be missed each month?
+answer: 150
+unit: 'appointments'
+tolerance:
+  absolute: 0.5
+hint: 'Points first, and then the number of appointments.'
+explanation: |-
+  $15-9=6$ percentage points, and $0.06\times2500 = 150$. In a paper you'd add whether the trial compared similar patients at the same time of year, and you'd say "about 150, if the effect holds".
+```
+
+```mcf-question
+id: r9
+type: multiple_choice
+prompt: |-
+  Thesis: "The town should allow backyard hens." Objection: "Hens attract rats, and rats are a health risk." The writer replies, "Several towns that allow hens have looked into this, and found no more rats in the streets with hens than in those without." What kind of reply is this?
+options:
+  - id: a
+    text: 'Disarm: it grants the premise and calls it irrelevant.'
+    feedback: 'It doesn''t grant that hens attract rats.'
+  - id: b
+    text: 'Deny: it offers evidence against the objection''s premise.'
+    feedback: 'Right.'
+  - id: c
+    text: 'Concede and narrow: it limits the proposal.'
+    feedback: 'The thesis stays the same.'
+  - id: d
+    text: 'Outweigh: it says that eggs are worth the rats.'
+    feedback: 'No comparison of costs and benefits is made.'
+answer: b
+hint: 'Does the reply accept that hens attract rats?'
+explanation: |-
+  The objection's factual premise is met with contrary evidence, so this is a denial. To be convincing it should name the towns or the reports, so that readers can check.
+```
+
+```mcf-question
+id: r10
+type: true_false
+prompt: 'True or false: if you can''t answer an objection to your thesis, the best thing to do is to leave the objection out of the paper.'
+answer: false
+hint: 'What are your other options?'
+explanation: |-
+  False. You can narrow the thesis, say openly that the objection remains and explain why you still find the thesis more reasonable, or change your mind. Leaving it out hides relevant evidence from your readers, and a good critic will find it.
+```
+
+```mcf-question
+id: r11
+type: multiple_choice
+prompt: |-
+  Two writers disagree. X: "The mural should stay, because the building's owner has a right to decide what is on it." Y: "The mural should go, because it frightens small children on their way to school." Which description of the disagreement is most accurate?
+options:
+  - id: a
+    text: 'They could agree on the facts and still differ about whether the owner''s right outweighs the children''s distress.'
+    feedback: 'Right.'
+  - id: b
+    text: 'One of them must be reasoning invalidly, because two valid arguments can''t have opposite conclusions.'
+    feedback: 'Each has a relevant reason, with an unstated premise about its weight.'
+  - id: c
+    text: 'It is only about the meaning of the word "mural".'
+    feedback: 'Both know what is meant.'
+  - id: d
+    text: 'It is purely factual: either the mural frightens children or it doesn''t.'
+    feedback: 'X could admit that it does and still say that it should stay.'
+answer: a
+hint: 'Suppose that both accept that some children are frightened, and that the owner likes the mural. Is the matter settled?'
+explanation: |-
+  X appeals to a right, and Y to consequences for children. There may also be a factual question (how many children are frightened, and how badly?), and the answer could make a difference to both. But the main issue is how to weigh the one against the other.
+```
+
+```mcf-question
+id: r12
+type: multiple_select
+prompt: |-
+  A paper has the thesis, "Homework in grade one does more harm than good." Which changes would **calibrate** the following sentence properly, if the only evidence is one survey of parents? *"Homework destroys family life."* Choose all that apply.
+options:
+  - id: a
+    text: '"Homework has no effect on family life."'
+  - id: b
+    text: '"Homework may put a strain on some families, to judge by one survey of parents."'
+  - id: c
+    text: '"Homework undeniably destroys family life."'
+  - id: d
+    text: '"In one survey, many parents said that homework caused arguments at home."'
+  - id: e
+    text: '"It is a well-known fact that homework destroys family life."'
+answer: [b, d]
+scoring: partial
+hint: 'What can a survey of parents show?'
+explanation: |-
+  A survey tells us what parents report. It supports "many said" and, with care, "may put a strain on some". "Undeniably" and "well-known fact" add emphasis without evidence, and "no effect" goes against the only evidence there is.
+```
+
+```mcf-question
+id: r13
+type: multiple_choice
+prompt: 'Someone criticizes an argument from analogy by saying, "The two cases aren''t exactly the same." What would make this a good criticism?'
+options:
+  - id: a
+    text: 'Listing as many differences as possible between the two cases, whatever they are about'
+    feedback: 'Irrelevant differences don''t count, however many there are.'
+  - id: b
+    text: 'Stating that arguments from analogy are always weak'
+    feedback: 'Many are strong.'
+  - id: c
+    text: 'Naming a difference that bears on the feature being inferred, and saying how it does so'
+    feedback: 'Right.'
+  - id: d
+    text: 'Pointing out that no two things are exactly the same'
+    feedback: 'True of every analogy, including the good ones.'
+answer: c
+hint: 'Any two cases differ. Which differences matter?'
+explanation: |-
+  An argument from analogy says that likenesses in some respects make a further likeness probable. To weaken it, show that a difference matters for *that* further feature. This is the same demand as before: be specific to the case.
+```
+
+```mcf-question
+id: r14
+type: open_response
+prompt: |-
+  Write one paragraph (about 80 to 120 words) criticizing this argument in the pattern *claim, need, gap, consequence*: "Our swimming pool has been open for 30 years without a drowning. So we don't need a second lifeguard."
+minimum_words: 60
+hint: 'What does the record show, and under what conditions? Has anything changed, or come close?'
+explanation: |-
+  One good version: *The argument claims that a second lifeguard isn't needed, because nobody has drowned at the pool in 30 years. To support this, the record would have to show that one lifeguard is enough for the risks that the pool faces now. But a drowning is rare even at badly guarded pools, so its absence tells us less than it seems to. We aren't told how often swimmers had to be rescued, how many of those were close calls, or whether the pool is busier than it used to be. The record is reassuring, and it does count against any claim that the pool is very dangerous. It doesn't show that a second lifeguard would make no difference.* Check yours: is the claim stated fairly, is the gap specific to pools, and does the last sentence avoid saying that a second lifeguard *is* needed?
+```
+
+:::mcf-end

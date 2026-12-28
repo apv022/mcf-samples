@@ -1,0 +1,143 @@
+---
+id: fallacy-guide
+title: 'Fallacy guide: and when it isn''t one'
+description: 'Each named fallacy with its fault, its respectable twin and the question that tells them apart.'
+estimated_duration: PT30M
+---
+
+:::mcf-activity
+type: notes
+id: fallacy-guide-notes
+title: 'The guide'
+:::
+
+# How to use this guide
+
+Come here with an argument in standard form, and not with a name that you're hoping to pin on it. For each pattern there's a question. If the answer is good, then it isn't a fallacy, whatever its outline.
+
+In written work, say what the third column says *about the case in front of you*. The name is optional.
+
+## Reasons that may not bear on the conclusion
+
+| Pattern | What goes wrong | It's fine when | Ask |
+|---|---|---|---|
+| **Ad hominem** (abusive, circumstantial) | A fact about the person is used to reject an argument that can be judged without it | We're asked to rely on the person's word, skill or conduct | Does anything rest on "trust me"? |
+| **Tu quoque** | "You do it too" is offered as a reply to a reason | The question is whether the person applies a rule consistently | Is the claim at issue, or the claimant's consistency? |
+| **Genetic fallacy** | A claim is judged by where it came from | The origin bears on how likely it is to be true, as with a known forger | Would a different origin change the evidence? |
+| **Straw man** | A weaker or more extreme view is refuted | The view stated really is held, by somebody named | Would they say, "Yes, that's my view"? |
+| **Red herring** | The subject is changed | The new subject bears on the old one after all | How does this affect the question? |
+| **Appeal to popularity** | Many believe or do it, so it's true or right | It's a matter of convention, or the crowd is well placed to know | How would they know? |
+| **Appeal to tradition / novelty** | It's old, or new, so it's good | Long use has tested it, and we can say how | What has the age shown? |
+| **Appeal to nature** | It's natural, so it's good or safe | "Natural" stands for a more exact property that matters | What does "natural" add? |
+| **Appeal to emotion** | Feeling takes the place of a reason | The feeling answers to facts that matter to the decision | What fact is the feeling about? |
+| **Appeal to force** | A threat takes the place of a reason | It is a fair warning about consequences, and the question is what to do | Is it a reason to *believe*, or only to act? |
+| **Appeal to authority** | The source isn't expert in this, is misquoted, or is at odds with most experts | A real expert speaks within a field that broadly agrees | Could they know, and do others agree? |
+| **Appeal to ignorance** | Not shown false, so true (or the reverse) | A good search would very probably have found it, or a rule says who must prove it | How hard has anyone looked? |
+
+## Reasons that bear on it and take too much for granted
+
+| Pattern | What goes wrong | It's fine when | Ask |
+|---|---|---|---|
+| **Begging the question** | A premise is acceptable only to those who already accept the conclusion | The aim is to show what follows, and not to convince a doubter | Could a doubter accept this premise? |
+| **False dilemma** | A live option is left out | The options are all there are | What is a third option? |
+| **Slippery slope** | The links in a chain are only asserted | There's evidence for each link | How likely is each step, given the one before? |
+| **Hasty generalization** | Too few cases, or untypical ones | The cases are alike in what matters, or the conclusion is modest | How many, and chosen how? |
+| **False cause** (*post hoc*) | Coming after, or together, is the only evidence of cause | There's a comparison, a mechanism, and rivals have been ruled out | What would have happened otherwise? |
+| **Composition / division** | A property is moved from parts to whole, or from whole to parts | *This* property carries over | Does it add up, average out, or stay the same? |
+| **Equivocation** | A word changes meaning on the way | The word has one meaning throughout | Does it hold if I write out the meaning each time? |
+| **Weak analogy** | The likenesses don't bear on the feature inferred, or a difference does | They do, and there is no such difference | What is the *relevant* difference? |
+| **Special pleading** | An exception is claimed without a relevant difference | There is one | Why does the rule not apply here? |
+| **Moving the goalposts** | The standard is raised each time it is met | New information shows that the old standard was too low | Was the test fixed in advance? |
+| **No true Scotsman** | A counterexample is defined away | The definition was in use before, and there's a reason for it | Would they have said this beforehand? |
+| **Perfect solution** | An improvement is rejected because it isn't complete | Only a complete solution is of any use | Is it better than what we have now? |
+
+## Faults of form
+
+*Affirming the consequent*, *denying the antecedent* and *affirming a disjunct* are on the logic sheet. For syllogisms, the usual fault is a middle term that never links the other two, as in "all S are M, all P are M, so all S are P".
+
+## The two mistakes about fallacies
+
+1. **The fallacy fallacy**: "the argument is fallacious, so its conclusion is false."
+2. **The label habit**: naming a pattern and stopping there.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: fallacy-guide-practice
+title: 'Fallacy, or its twin?'
+evaluation: automatic
+:::
+
+```mcf-question
+id: g1
+type: multiple_choice
+prompt: '"This restaurant has been open for 60 years in a street where most close within five. They must be doing something right." How should this be judged?'
+options:
+  - id: a
+    text: 'It''s reasonable: surviving for so long where others fail is evidence of something. The age isn''t being treated as good in itself.'
+    feedback: 'Right.'
+  - id: b
+    text: 'It proves that the food is good.'
+    feedback: '"Something right" might be the location, the prices or the rent.'
+  - id: c
+    text: |-
+      It's a hasty generalization from one restaurant, since we'd have to look at many other restaurants that have been open for 60 years before we could say anything.
+    feedback: 'The conclusion is only about this restaurant.'
+  - id: d
+    text: 'It''s an appeal to tradition, and so a fallacy.'
+    feedback: 'Ask the question in the guide: what has the age shown?'
+answer: a
+hint: 'What has the age shown?'
+explanation: |-
+  Long survival under competition tests a restaurant in a way that mere age wouldn't test a belief. The conclusion is modest and vague ("something"), and at that strength it's well supported.
+```
+
+```mcf-question
+id: g2
+type: multiple_choice
+prompt: |-
+  "All you people who oppose the dam have the same solution: do nothing and let the town flood." A member of the opposition had just proposed raising the river banks. What is the main fault?
+options:
+  - id: a
+    text: 'It attributes to the opponents a view that they''ve just shown they don''t hold.'
+    feedback: 'Right: a straw man.'
+  - id: b
+    text: 'It is a composition fallacy.'
+    feedback: 'Nothing is inferred from parts to a whole.'
+  - id: c
+    text: 'It appeals to authority.'
+    feedback: 'No authority is mentioned.'
+  - id: d
+    text: 'It''s circular, since it assumes from the start that the dam is the only way to stop a flood.'
+    feedback: 'The conclusion isn''t assumed. The opponents are misdescribed.'
+answer: a
+hint: 'Would the opponents say, "Yes, that''s our view"?'
+explanation: |-
+  The proposal about the river banks refutes "do nothing". The remark also leaves out an option (the banks), so "a false dilemma between the dam and a flood" is a fair second description. What matters is saying what was left out.
+```
+
+```mcf-question
+id: g3
+type: multiple_choice
+prompt: 'A mayor who has preached about saving water is found to have filled a private pool during the drought. Which conclusion is **well supported** by this?'
+options:
+  - id: a
+    text: 'Nobody else saves water either.'
+    feedback: 'A generalization from one case.'
+  - id: b
+    text: 'The mayor doesn''t live by the rule that the mayor recommends to others.'
+    feedback: 'Right: it is about the mayor''s consistency, and that is what the fact shows.'
+  - id: c
+    text: 'There''s no need to save water.'
+    feedback: 'That''s the tu quoque fallacy. The drought doesn''t care who fills a pool.'
+  - id: d
+    text: 'The mayor''s figures on the drought are false, or the pool would never have been filled.'
+    feedback: 'Nothing about the pool bears on the figures.'
+answer: b
+hint: 'Which claim is about the claimant, and which are about the claim?'
+explanation: |-
+  Hypocrisy is a fair subject when the question is about character or trust. It isn't a reply to the reasons for saving water, which are as good as they were before.
+```
+
+:::mcf-end

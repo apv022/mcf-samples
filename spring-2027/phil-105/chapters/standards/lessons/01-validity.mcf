@@ -169,7 +169,7 @@ options:
     text: 'Mei passed the final and passed the course.'
     feedback: 'The conclusion is true here.'
   - id: c
-    text: 'Some student passed the final but failed the course.'
+    text: 'Some student passed the final but failed the course, although the records office says that everybody who passed the final has passed.'
     feedback: 'That makes the first premise false.'
   - id: d
     text: 'Mei failed both.'

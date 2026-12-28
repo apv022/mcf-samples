@@ -1,0 +1,227 @@
+---
+id: midterm-b
+title: "Midterm-style test 2: spaces, transformations, eigenvalues"
+description: "Fifteen quick questions and two written ones on vector spaces, linear transformations and the first half of eigenvalues."
+estimated_duration: PT80M
+completion:
+  all:
+    - {activity: test, requirement: passed, minimum_score: 0.7}
+---
+
+:::mcf-activity
+type: notes
+id: rules
+title: "Before you start"
+:::
+
+# Test 2
+
+**Range:** subspaces, independence, basis, dimension, rank, coordinates, abstract spaces; linear transformations and their matrices; eigenvalues, eigenvectors and diagonalization. Row reduction is assumed.
+
+Same rules as Test 1: paper, no notes, no calculator, about 50 minutes plus 20 for the written part.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: test
+title: "Test"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: q1
+type: multiple_select
+prompt: 'Which of these sets are subspaces of $\mathbb R^3$?'
+options:
+  - {id: a, text: 'all $(x,y,z)$ with $x+y=z$'}
+  - {id: b, text: 'all $(x,y,z)$ with $xyz=0$', feedback: '$(1,1,0)$ and $(0,0,1)$ are in it, but their sum isn''t.'}
+  - {id: c, text: 'all $(s,t,s-2t)$ with $s,t$ real'}
+  - {id: d, text: 'all $(s,1,t)$ with $s,t$ real', feedback: 'It doesn''t contain the zero vector.'}
+  - {id: e, text: 'all $(x,y,z)$ with $x\ge0$', feedback: 'It isn''t closed under multiplication by $-1$.'}
+answer: [a, c]
+scoring: partial
+explanation: '(a) is a null space and (c) is a span: $s(1,0,1)+t(0,1,-2)$. The others fail as described in the feedback.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'For which $k$ are $(1,2,0)$, $(2,5,k)$, $(1,0,3)$ linearly **dependent**?'
+answer: -1.5
+tolerance: 0.01
+explanation: '$\begin{vmatrix}1&2&0\\2&5&k\\1&0&3\end{vmatrix}=1(15-0)-2(6-k)=3+2k$. This is $0$ when $k=-\frac32=-1.5$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'What is the dimension of the null space of $A=\begin{bmatrix}1&2&0&1&3\\2&4&1&3&8\\3&6&1&4&11\end{bmatrix}$?'
+answer: 3
+tolerance: 0.005
+explanation: '$R_2-2R_1=(0,0,1,1,2)$ and $R_3-3R_1=(0,0,1,1,2)$, so the rank is 2. With 5 columns the nullity is $5-2=3$.'
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: 'For the same matrix $A=\begin{bmatrix}1&2&0&1&3\\2&4&1&3&8\\3&6&1&4&11\end{bmatrix}$, which set is a basis of the column space?'
+options:
+  - {id: a, text: '$(1,2,3)$ and $(2,4,6)$', feedback: 'These are multiples of each other. Column 2 isn''t a pivot column.'}
+  - {id: b, text: '$(1,0,0)$ and $(0,1,0)$', feedback: 'These are the pivot columns of the reduced form. Use the columns of $A$ itself: $(1,0,0)$ isn''t in the column space.'}
+  - {id: c, text: '$(1,2,0,1,3)$ and $(0,0,1,1,2)$', feedback: 'These are a basis of the **row** space. Columns of $A$ live in $\mathbb R^3$.'}
+  - {id: d, text: '$(1,2,3)$ and $(0,1,1)$', feedback: 'Right.'}
+answer: d
+explanation: 'The pivots are in columns 1 and 3, so take columns 1 and 3 of the **original** matrix. Every column has third entry = first + second, which $(1,0,0)$ breaks.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: '$\mathcal B=\{\mathbf b_1,\mathbf b_2\}$ and $\mathcal C=\{\mathbf c_1,\mathbf c_2\}$ are bases of a plane with $\mathbf b_1=2\mathbf c_1+\mathbf c_2$ and $\mathbf b_2=-\mathbf c_1+3\mathbf c_2$. If $[\mathbf x]_{\mathcal B}=(4,2)$, what is the first entry of $[\mathbf x]_{\mathcal C}$?'
+answer: 6
+tolerance: 0.005
+explanation: '$\mathbf x=4\mathbf b_1+2\mathbf b_2=(8-2)\mathbf c_1+(4+6)\mathbf c_2$, so $[\mathbf x]_{\mathcal C}=(6,10)$. As a matrix: $\begin{bmatrix}2&-1\\1&3\end{bmatrix}\begin{bmatrix}4\\2\end{bmatrix}$, with the $\mathcal C$-coordinates of the $\mathbf b_i$ as columns.'
+```
+
+```mcf-question
+id: q6
+type: true_false
+prompt: 'If $\dim V=4$, then every set of 5 vectors in $V$ spans $V$.'
+answer: false
+explanation: 'False. Five vectors in $V$ must be **dependent**, but they need not span: they could all be multiples of one vector.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'In $P_2$, write $4+3t+5t^2=a(1+t)+b(1+t^2)+c(t+t^2)$. What is $b$?'
+answer: 3
+tolerance: 0.005
+explanation: 'Compare coefficients: $a+b=4$, $a+c=3$, $b+c=5$. Adding all three gives $a+b+c=6$, so $b=6-3=3$, and $a=1$, $c=2$.'
+```
+
+```mcf-question
+id: q8
+type: multiple_choice
+prompt: 'What is the matrix of "project onto the $x$-axis, **then** rotate by 30° counterclockwise"?'
+options:
+  - {id: a, text: '$\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\0&0\end{bmatrix}$', feedback: 'This rotates first and then projects.'}
+  - {id: b, text: '$\begin{bmatrix}\frac{\sqrt3}2&0\\\frac12&0\end{bmatrix}$', feedback: 'Right.'}
+  - {id: c, text: '$\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{bmatrix}$', feedback: 'This is the rotation alone.'}
+  - {id: d, text: '$\begin{bmatrix}\frac{\sqrt3}2&0\\-\frac12&0\end{bmatrix}$', feedback: 'This turns clockwise.'}
+answer: b
+explanation: 'The first map stands on the right: $\begin{bmatrix}\frac{\sqrt3}2&-\frac12\\\frac12&\frac{\sqrt3}2\end{bmatrix}\begin{bmatrix}1&0\\0&0\end{bmatrix}$. Check with columns: $\mathbf e_2$ is projected to $\mathbf0$, and $\mathbf e_1$ stays and is then turned to $(\cos30°,\sin30°)$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: '$T:\mathbb R^2\to\mathbb R^2$ is linear with $T(1,2)=(4,1)$ and $T(3,5)=(1,1)$. Find the $(1,2)$ entry of its standard matrix.'
+answer: 11
+tolerance: 0.005
+explanation: 'The second column is $T(0,1)$. Solve $a(1,2)+b(3,5)=(0,1)$: $a=-3b$ and $-6b+5b=1$, so $b=-1$, $a=3$. Then $T(0,1)=3(4,1)-(1,1)=(11,2)$.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'Find the largest eigenvalue of $\begin{bmatrix}4&1&0\\2&3&0\\5&7&-1\end{bmatrix}$.'
+answer: 5
+tolerance: 0.005
+explanation: 'Expand $\det(A-\lambda I)$ along the last column: $(-1-\lambda)\left[(4-\lambda)(3-\lambda)-2\right]=(-1-\lambda)(\lambda-5)(\lambda-2)$. The eigenvalues are $5,2,-1$. Their sum $6$ equals the trace ✓.'
+```
+
+```mcf-question
+id: q11
+type: multiple_choice
+prompt: 'Which is a basis of the eigenspace of $\begin{bmatrix}3&1&-1\\1&3&-1\\1&1&1\end{bmatrix}$ for $\lambda=2$?'
+options:
+  - {id: a, text: '$(1,1,1)$', feedback: 'This is an eigenvector for $\lambda=3$.'}
+  - {id: b, text: '$(1,1,-1)$', feedback: 'This is the row of $A-2I$, a normal to the eigenspace.'}
+  - {id: c, text: '$(1,0,1),\ (0,1,1)$', feedback: 'Right.'}
+  - {id: d, text: '$(1,-1,0)$', feedback: 'It is in the eigenspace, but the eigenspace has dimension 2.'}
+answer: c
+explanation: '$A-2I$ has three equal rows $(1,1,-1)$. So the eigenspace is the plane $x_1+x_2-x_3=0$, which is spanned by $(1,0,1)$ and $(0,1,1)$.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: '$A$ is $2\times2$ with $A(1,2)=2(1,2)$ and $A(1,1)=-(1,1)$. Find the **second** entry of $A^5(3,4)$.'
+answer: 62
+tolerance: 0.05
+explanation: '$(3,4)=(1,2)+2(1,1)$. So $A^5(3,4)=2^5(1,2)+2(-1)^5(1,1)=(32,64)-(2,2)=(30,62)$.'
+```
+
+```mcf-question
+id: q13
+type: multiple_select
+prompt: 'Which matrices are diagonalizable over the real numbers?'
+options:
+  - {id: a, text: '$\begin{bmatrix}1&5\\0&1\end{bmatrix}$', feedback: 'The only eigenvalue is 1, with a one-dimensional eigenspace.'}
+  - {id: b, text: '$\begin{bmatrix}1&5\\0&2\end{bmatrix}$'}
+  - {id: c, text: '$\begin{bmatrix}0&2\\-2&0\end{bmatrix}$', feedback: 'The eigenvalues are $\pm2i$, not real.'}
+  - {id: d, text: '$\begin{bmatrix}3&0&0\\0&3&1\\0&0&4\end{bmatrix}$'}
+answer: [b, d]
+scoring: partial
+explanation: '(b) has two different eigenvalues. (d) has $3,3,4$, and $A-3I$ has rank 1, so the eigenspace for 3 has dimension 2, which is enough.'
+```
+
+```mcf-question
+id: q14
+type: true_false
+prompt: 'If $A$ and $B$ are similar, then $\operatorname{rank}A=\operatorname{rank}B$.'
+answer: true
+explanation: 'True. $B=P^{-1}AP$, and multiplying by an invertible matrix on either side doesn''t change the rank. In other words, $A$ and $B$ describe the same transformation, which has one range.'
+```
+
+```mcf-question
+id: q15
+type: ordering
+prompt: 'Order the proof: if $\{\mathbf u,\mathbf v,\mathbf w\}$ is independent, then so is $\{\mathbf u,\ \mathbf u+\mathbf v,\ \mathbf u+\mathbf v+\mathbf w\}$.'
+items:
+  - {id: conc, text: 'From the last equation backwards, $c=0$, then $b=0$, then $a=0$.'}
+  - {id: regroup, text: 'Regroup: $(a+b+c)\mathbf u+(b+c)\mathbf v+c\,\mathbf w=\mathbf0$.'}
+  - {id: start, text: 'Suppose $a\mathbf u+b(\mathbf u+\mathbf v)+c(\mathbf u+\mathbf v+\mathbf w)=\mathbf0$.'}
+  - {id: use, text: 'Since $\mathbf u,\mathbf v,\mathbf w$ are independent, $a+b+c=0$, $b+c=0$ and $c=0$.'}
+answer: [start, regroup, use, conc]
+scoring: partial
+explanation: 'Every independence proof has this shape: assume a zero combination of the **new** vectors, rewrite it in the old ones, use what you know, and conclude that the coefficients are zero.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: written
+title: "Written part"
+evaluation: ungraded
+:::
+
+```mcf-question
+id: w1
+type: open_response
+prompt: 'Let $\mathbf a=(1,2,2)$ and let $T:\mathbb R^3\to\mathbb R^3$ be $T(\mathbf x)=\mathbf a\times\mathbf x$. (a) Find the standard matrix of $T$. (b) Describe the kernel and the range geometrically and give a basis of each. (c) Is 0 an eigenvalue? Does $T$ have any other **real** eigenvalue? Explain without computing a characteristic polynomial.'
+explanation: |-
+  (a) $\mathbf a\times\mathbf e_1=(0,2,-2)$, $\mathbf a\times\mathbf e_2=(-2,0,1)$, $\mathbf a\times\mathbf e_3=(2,-1,0)$, so
+  $$[T]=\begin{bmatrix}0&-2&2\\2&0&-1\\-2&1&0\end{bmatrix}.$$
+
+  (b) $\mathbf a\times\mathbf x=\mathbf0$ exactly when $\mathbf x$ is parallel to $\mathbf a$. So the kernel is the line spanned by $(1,2,2)$. By the rank theorem the range has dimension 2. Every output is perpendicular to $\mathbf a$, so the range is the plane $x+2y+2z=0$, with basis $(0,2,-2),(-2,0,1)$ (two independent columns).
+
+  (c) Yes, 0 is an eigenvalue, with eigenvector $\mathbf a$. If $\mathbf a\times\mathbf x=\lambda\mathbf x$, the left side is perpendicular to $\mathbf x$. Take the dot product with $\mathbf x$: $0=\lambda\lVert\mathbf x\rVert^2$, so $\lambda=0$. There is no other real eigenvalue.
+```
+
+```mcf-question
+id: w2
+type: open_response
+prompt: 'Let $U$ and $W$ be subspaces of $\mathbb R^n$. (a) Prove that $U\cap W$, the set of vectors in both, is a subspace. (b) Show by an example in $\mathbb R^2$ that the union $U\cup W$ need not be one.'
+explanation: |-
+  (a) $\mathbf0$ is in $U$ and in $W$, so it is in $U\cap W$. Let $\mathbf x,\mathbf y$ be in $U\cap W$ and $c$ a scalar. Then $\mathbf x+\mathbf y$ and $c\mathbf x$ are in $U$, because $U$ is a subspace, and in $W$ for the same reason. So they are in $U\cap W$. ∎
+
+  (b) Let $U$ be the $x$-axis and $W$ the $y$-axis. Then $(1,0)$ and $(0,1)$ are in the union but $(1,1)$ isn't.
+
+  **What earns the marks:** all three conditions checked for *general* vectors in (a), and explicit vectors in (b).
+```
+
+:::mcf-end

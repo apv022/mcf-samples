@@ -1,0 +1,209 @@
+---
+id: final-style-a
+title: "Final-style test A"
+description: "18 new problems on the whole course."
+estimated_duration: PT3H
+completion:
+  all:
+    - activity: fina-test
+      requirement: attempted
+---
+
+:::mcf-activity
+type: notes
+id: fina-notes
+title: "How to use this test"
+:::
+
+It covers the whole course, with more weight on series, because nothing before this tested them under time pressure. Allow **2 hours and 30 minutes**.
+
+Go through it in two passes. In the first, do everything whose method you see at once. In the second, take the rest. Before you calculate, write the name of the method or test in the margin. If you can't name one within a minute, move on.
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: fina-test
+title: "Final A"
+passing_score: 0.6
+:::
+
+```mcf-question
+id: q1
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^1\frac{x}{1+x^4}\,dx$, to 3 decimal places.'
+answer: 0.393
+tolerance: {absolute: 0.001}
+explanation: '$u=x^2$ gives $\frac12\int_0^1\frac{du}{1+u^2}=\frac12\cdot\frac\pi4=\frac\pi8\approx0.393$.'
+```
+
+```mcf-question
+id: q2
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_0^\pi x\sin\frac x2\,dx$.'
+answer: 4
+tolerance: {absolute: 0.01}
+explanation: 'By parts: $-2x\cos\frac x2+2\int\cos\frac x2dx=-2x\cos\frac x2+4\sin\frac x2$. From 0 to $\pi$: $0+4-0=4$.'
+```
+
+```mcf-question
+id: q3
+type: numeric
+prompt: 'Evaluate $\displaystyle\int_1^2\frac{x^2+2}{x(x^2+1)}\,dx$, to 3 decimal places.'
+answer: 0.928
+tolerance: {absolute: 0.002}
+explanation: '$\frac{x^2+2}{x(x^2+1)}=\frac2x-\frac x{x^2+1}$. The integral is $2\ln2-\frac12\ln\frac52=1.3863-0.4581=0.928$.'
+```
+
+```mcf-question
+id: q4
+type: numeric
+prompt: 'Let $F(x)=\displaystyle\int_x^{2x}\frac{dt}{1+t^3}$. Find $F''(1)$, to 3 decimal places.'
+answer: -0.278
+tolerance: {absolute: 0.001}
+explanation: '$F''(x)=\frac2{1+8x^3}-\frac1{1+x^3}$. At 1: $\frac29-\frac12=-\frac5{18}\approx-0.278$.'
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'The region between $y=3x-x^2$ and the $x$-axis is rotated about the line $x=-1$. Find the volume to 1 decimal place.'
+answer: 70.7
+tolerance: {absolute: 0.1}
+explanation: 'Shells with radius $x+1$: $V=2\pi\int_0^3(x+1)(3x-x^2)dx=2\pi\int_0^3(3x+2x^2-x^3)dx=2\pi\left(13.5+18-20.25\right)=22.5\pi\approx70.7$.'
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: 'A gas expands in a cylinder. Its pressure is $p=\frac{300}V$ kPa when its volume is $V$ litres. How much work, in joules, does it do while it expands from 2 L to 5 L? (1 kPa·L = 1 J.) Round to the nearest whole number.'
+answer: 275
+unit: J
+tolerance: {absolute: 1}
+explanation: 'Force times distance for a small move of the piston is pressure times the change of volume: $W=\int_2^5\frac{300}V\,dV=300\ln2.5\approx275$ J.'
+```
+
+```mcf-question
+id: q7
+type: numeric
+prompt: 'The integral $\displaystyle\int_0^1\frac{dx}{x^p(1+x)}$ converges exactly when $p$ is less than which number?'
+answer: 1
+tolerance: {absolute: 0.005}
+explanation: 'The only bad point is 0, and there $1+x\approx1$, so the integrand behaves like $\frac1{x^p}$ (limit comparison, $L=1$). $\int_0^1x^{-p}dx$ converges for $p<1$.'
+```
+
+```mcf-question
+id: q8
+type: numeric
+prompt: 'Find the length of the curve $x=e^t-t$, $y=4e^{t/2}$ for $0\le t\le2$, to 2 decimal places.'
+answer: 8.39
+tolerance: {absolute: 0.02}
+explanation: '$x''=e^t-1$, $y''=2e^{t/2}$, and $x''^2+y''^2=e^{2t}-2e^t+1+4e^t=(e^t+1)^2$. $L=\int_0^2(e^t+1)dt=e^2-1+2\approx8.39$.'
+```
+
+```mcf-question
+id: q9
+type: numeric
+prompt: 'A tank holds 800 L of water with 40 kg of salt. Pure water flows in at 16 L/min, and the stirred mixture flows out at the same rate. After how many minutes are 10 kg of salt left? Give 1 decimal place.'
+answer: 69.3
+unit: min
+tolerance: {absolute: 0.3}
+explanation: '$S''=-\frac{16}{800}S=-0.02S$, so $S=40e^{-0.02t}$. $\frac14=e^{-0.02t}$ gives $t=50\ln4\approx69.3$ min.'
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'Solve $y''=\dfrac{1+y^2}{x^2}$, $y(1)=0$, and give $y(2)$ to 3 decimal places.'
+answer: 0.546
+tolerance: {absolute: 0.002}
+explanation: '$\arctan y=-\frac1x+C$ with $C=1$, so $y=\tan\left(1-\frac1x\right)$ and $y(2)=\tan\frac12\approx0.546$ (radians!).'
+```
+
+```mcf-question
+id: q11
+type: numeric
+prompt: 'Find $\displaystyle\lim_{n\to\infty}n^2\left(1-\cos\frac3n\right)$.'
+answer: 4.5
+tolerance: {absolute: 0.01}
+explanation: '$1-\cos x=\frac{x^2}2-\dots$ with $x=\frac3n$: $n^2\cdot\frac9{2n^2}=\frac92$, and the next term contributes $-\frac{81}{24n^2}\to0$.'
+```
+
+```mcf-question
+id: q12
+type: numeric
+prompt: 'Find $\displaystyle\sum_{n=1}^\infty\frac{3^n-2^n}{5^n}$, to 4 decimal places.'
+answer: 0.8333
+tolerance: {absolute: 0.001}
+explanation: '$\dfrac{3/5}{2/5}-\dfrac{2/5}{3/5}=\dfrac32-\dfrac23=\dfrac56\approx0.8333$.'
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: 'Classify $\displaystyle\sum_{n=1}^\infty(-1)^n\frac n{\sqrt{n^3+1}}$.'
+options:
+  - {id: a, text: 'Absolutely convergent', feedback: 'The absolute values behave like $\frac n{n^{3/2}}=\frac1{\sqrt n}$.'}
+  - {id: b, text: 'Conditionally convergent', feedback: 'Correct.'}
+  - {id: c, text: 'Divergent, because $\sum\frac1{\sqrt n}$ diverges', feedback: 'That excludes absolute convergence only.'}
+  - {id: d, text: 'Divergent, because the terms do not tend to 0', feedback: '$\frac n{\sqrt{n^3+1}}\approx\frac1{\sqrt n}\to0$.'}
+answer: b
+explanation: 'Limit comparison with $\frac1{\sqrt n}$: not absolutely convergent. For $f(x)=\frac x{\sqrt{x^3+1}}$ the derivative has the sign of $1-\frac{x^3}2$, so the sizes decrease for $n\ge2$, and they tend to 0. The alternating series test gives convergence.'
+```
+
+```mcf-question
+id: q14
+type: multiple_select
+prompt: 'Which series converge?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{2^nn!}{n^n}$'}
+  - {id: b, text: '$\displaystyle\sum\frac{(\ln n)^2}n$'}
+  - {id: c, text: '$\displaystyle\sum\frac{\sin^2n}{n\sqrt n}$'}
+  - {id: d, text: '$\displaystyle\sum_{n=2}^\infty\frac{\sqrt n+2}{n^2-1}$'}
+  - {id: e, text: '$\displaystyle\sum_{n=2}^\infty\frac1{n^{0.9}\ln n}$'}
+answer: [a, c, d]
+scoring: partial
+explanation: '(a) The ratio tends to $\frac2e<1$. (b) Above $\frac1n$ for $n\ge3$. (c) Below $\frac1{n^{3/2}}$. (d) Like $\frac1{n^{3/2}}$. (e) $\ln n<n^{0.1}$ for large $n$, so the terms are above $\frac1n$: diverges.'
+```
+
+```mcf-question
+id: q15
+type: multiple_choice
+prompt: 'Find the interval of convergence of $\displaystyle\sum_{n=0}^\infty\frac{(x+2)^n}{4^n\sqrt{n+1}}$.'
+options:
+  - {id: a, text: '$(-6,2)$', feedback: 'Test the endpoints. At one of them the series alternates.'}
+  - {id: b, text: '$[-6,2)$', feedback: 'Correct.'}
+  - {id: c, text: '$[-6,2]$', feedback: 'At $x=2$ you get $\sum\frac1{\sqrt{n+1}}$.'}
+  - {id: d, text: '$[-2,6)$', feedback: 'The centre is $-2$.'}
+answer: b
+explanation: '$\frac{|x+2|}4<1$ gives $-6<x<2$. $x=2$: $\sum\frac1{\sqrt{n+1}}$ diverges ($p=\frac12$). $x=-6$: $\sum\frac{(-1)^n}{\sqrt{n+1}}$ converges.'
+```
+
+```mcf-question
+id: q16
+type: numeric
+prompt: 'Let $f(x)=x^2\ln(1+x^2)$. Find $f^{(6)}(0)$.'
+answer: -360
+tolerance: {absolute: 0.5}
+explanation: '$x^2\left(x^2-\frac{x^4}2+\dots\right)=x^4-\frac{x^6}2+\dots$ So $a_6=-\frac12$ and $f^{(6)}(0)=720\cdot\left(-\frac12\right)=-360$.'
+```
+
+```mcf-question
+id: q17
+type: numeric
+prompt: 'Use a power series to find $\displaystyle\int_0^{0.5}\frac{e^{-x^2}-1}x\,dx$ to 4 decimal places.'
+answer: -0.1176
+tolerance: {absolute: 0.0002}
+explanation: '$\frac{e^{-x^2}-1}x=-x+\frac{x^3}2-\frac{x^5}6+\dots$ Integrated from 0 to 0.5: $-\frac{x^2}2+\frac{x^4}8-\frac{x^6}{36}+\dots=-0.125+0.0078125-0.000434+0.00002=-0.1176$.'
+```
+
+```mcf-question
+id: q18
+type: numeric
+prompt: 'You approximate $e^{x/2}$ on $[0,1]$ by its Maclaurin polynomial $T_3$. What error bound does Taylor''s inequality give with the smallest $M$ that works on the whole interval? Answer in units of $10^{-3}$, to 2 decimal places.'
+answer: 4.29
+tolerance: {absolute: 0.03}
+explanation: '$f^{(4)}(x)=\frac1{16}e^{x/2}$, largest at $x=1$: $M=\frac{e^{1/2}}{16}=0.10305$. $|R_3|\le\frac{0.10305}{4!}\cdot1^4=0.00429$.'
+```
+
+:::mcf-end

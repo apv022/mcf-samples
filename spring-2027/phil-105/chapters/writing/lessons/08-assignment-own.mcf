@@ -1,0 +1,246 @@
+---
+id: assignment-own
+title: 'Assignment 4: Argue for a view'
+description: 'Defend a thesis of your own in 600 to 900 words, meet the best objection to it, and compare your paper with a model.'
+estimated_duration: PT180M
+learning_outcomes:
+  - id: defend-thesis
+    statement: 'Defend a specific thesis with suitable evidence and an honest reply to its best objection.'
+rubrics:
+  - id: own-rubric
+    title: "Defending a thesis (26 points)"
+    criteria:
+      - id: thesis
+        description: "Thesis"
+        levels:
+          - {id: full, description: "Specific, open to reasonable disagreement, stated at the start, and the same at the end as at the beginning (or openly revised).", points: 4}
+          - {id: partial, description: "Present but vague, too broad for the space, or stated only at the end.", points: 2}
+          - {id: none, description: "No claim that anybody could dispute.", points: 0}
+      - id: argument
+        description: "Reasons and their connection to the thesis"
+        levels:
+          - {id: full, description: "The reasons, if accepted, would strongly support the thesis; the evaluative premise is stated; the weight is on the most important reason.", points: 7}
+          - {id: good, description: "Good reasons with one gap, such as an evaluative premise left unstated.", points: 5}
+          - {id: weak, description: "Several reasons are listed and their bearing on the thesis isn't explained.", points: 2}
+          - {id: none, description: "Assertion or description in place of reasons.", points: 0}
+      - id: evidence
+        description: "Support for the premises"
+        levels:
+          - {id: full, description: "Doubtful premises get evidence, a comparison or a well-chosen case; sources are named; the strength of each claim fits its support.", points: 5}
+          - {id: partial, description: "Some doubtful premises are left without support, or claims are stronger than the evidence.", points: 3}
+          - {id: none, description: "Central factual claims are simply asserted, or evidence is invented.", points: 0}
+      - id: objection
+        description: "Objection and reply"
+        levels:
+          - {id: full, description: "A strong objection with its reason, aimed at a particular premise or step, and a reply that meets it or changes the thesis.", points: 6}
+          - {id: good, description: "A fair objection with a reply that meets only part of it.", points: 4}
+          - {id: weak, description: "A weak or caricatured objection, or a reply that repeats the thesis.", points: 1}
+          - {id: none, description: "No objection.", points: 0}
+      - id: writing
+        description: "Organization and clarity"
+        levels:
+          - {id: full, description: "The first sentences of the paragraphs summarize the argument; terms are defined where it matters; the prose is plain and exact.", points: 4}
+          - {id: partial, description: "Generally clear, with some paragraphs that do several jobs or none.", points: 2}
+          - {id: none, description: "Hard to follow.", points: 0}
+completion:
+  all:
+    - activity: assignment-own-brief
+      requirement: viewed
+    - activity: assignment-own-task
+      requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: assignment-own-brief
+title: 'Choosing and planning'
+:::
+
+# Choose a question
+
+Pick **one**. Each has reasonable answers on more than one side, and none needs specialist knowledge.
+
+1. **Should every member of a student project group get the same mark?**
+2. **Should city buses be free on weekends?**
+3. **Is it wrong to read a postcard, addressed to a housemate, that is lying face up on the kitchen table?**
+4. **Should a local newspaper remove a true report of a minor offence from its website after ten years, if the person asks?**
+
+Questions 1, 2 and 4 are about what should be done, and 3 is about right and wrong. All of them need an evaluative premise.
+
+# Plan before you draft
+
+Fill in this sheet. It should take you half an hour, and it will save you more than that.
+
+| Step | Your notes |
+|---|---|
+| Thesis, in one sentence | |
+| The argument in standard form (3 to 6 lines) | |
+| Which premise is evaluative? | |
+| Which premise would a critic doubt first? | |
+| What evidence, comparison or case will support it? | |
+| The best objection, and the line it attacks | |
+| Your reply, and its type | |
+| Has your thesis changed? | |
+
+**On evidence.** You may use published sources. Name them and make sure that they say what you say they do. If you have no data, then argue from cases and principles and **say which facts you're assuming**: "If most weekend buses run half empty, as I'll assume, ...". Never make up a figure or a study.
+
+**On planning for question 3.** It looks small, and that's an advantage. What makes reading something wrong: the envelope, the sender's expectations, the harm, or the housemate's wishes? Vary the case (a postcard, an open letter, a phone lighting up with a message) and see where your judgement changes. Those variations are your evidence.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: assignment-own-warmup
+title: 'Test a plan before you draft'
+evaluation: automatic
+:::
+
+```mcf-question
+id: w1
+type: multiple_choice
+prompt: 'Which thesis on question 2 is ready to be argued for?'
+options:
+  - id: a
+    text: |-
+      "The city should make buses free on Sundays for a one-year trial, because Sunday buses run mostly empty and many people without cars can't easily get to work or family then."
+    feedback: 'Right: who, what, how long and why.'
+  - id: b
+    text: '"There are good arguments for and against free buses."'
+    feedback: 'True, and it takes no position.'
+  - id: c
+    text: |-
+      "All transport should be free for everyone, always, since moving about is a basic need, and nobody should have to pay for what they need, wherever they live and however they choose to travel."
+    feedback: 'Far too broad for 900 words.'
+  - id: d
+    text: '"Public transport is important for cities."'
+    feedback: 'It doesn''t answer the question.'
+answer: a
+hint: 'Specific, open to disagreement, possible to support.'
+explanation: |-
+  The first limits the proposal and gives its grounds. A critic could attack the cost, the figures on ridership, or whether the people who benefit are the ones who need it. That means there's something to discuss.
+```
+
+```mcf-question
+id: w2
+type: multiple_choice
+prompt: |-
+  A plan for question 4 reads: "1. The report is true. 2. Newspapers should publish the truth. 3. So, it shouldn't be removed." Which objection goes to the heart of it?
+options:
+  - id: a
+    text: 'Newspapers sometimes make mistakes, and a reader has no way to tell from the website which of the old reports were checked with care.'
+    feedback: 'The question says that the report is true.'
+  - id: b
+    text: 'Nobody reads local newspapers.'
+    feedback: 'Beside the point, and exaggerated.'
+  - id: c
+    text: 'Publishing something once when it''s news is different from making it the first thing anyone finds about a person ten years later.'
+    feedback: 'Right: it grants both premises and attacks the step to 3.'
+  - id: d
+    text: 'Ten years isn''t very long.'
+    feedback: 'It could go into an argument for keeping the report, but it doesn''t test this plan.'
+answer: c
+hint: 'Accept 1 and 2. Must you accept 3?'
+explanation: |-
+  "Should publish the truth" supports having printed the report. Whether it should *stay easy to find for ever* is a further question, and 2 doesn't answer it. The plan needs a premise about lasting access, for example the value of a complete public record, and that is where the interesting argument begins.
+```
+
+```mcf-question
+id: w3
+type: multiple_choice
+prompt: |-
+  You're arguing on question 3 that reading the postcard is **not** wrong, "because anything that's left in the open may be read". Which case tests this principle best?
+options:
+  - id: a
+    text: 'A housemate''s diary, left open on the same table.'
+    feedback: 'Right: it''s in the open too, and most people think that reading it is wrong.'
+  - id: b
+    text: 'A postcard that is in an envelope.'
+    feedback: 'It isn''t in the open, so the principle doesn''t cover it.'
+  - id: c
+    text: 'A poster on a wall.'
+    feedback: 'The principle''s verdict looks right here.'
+  - id: d
+    text: 'A postcard addressed to you and delivered to your housemate by mistake.'
+    feedback: 'Nobody doubts that you may read it.'
+answer: a
+hint: 'Find a case that the principle covers and where its verdict looks mistaken.'
+explanation: |-
+  The diary is left in the open, so the principle allows reading it, and that seems wrong. The principle must be refined. Perhaps what matters is what the *owner* can reasonably expect, together with the fact that whoever sends a postcard knows that anybody can read it. That would separate the postcard from the diary.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: assignment-own-task
+title: 'Write your paper'
+evaluation: manual
+submission:
+  modes: [text, file]
+rubric: own-rubric
+:::
+
+In **600 to 900 words**, defend a thesis on one of the four questions.
+
+Your paper should:
+
+- state its thesis in the first paragraph;
+- give one or two reasons, developed properly, with the evaluative premise stated;
+- support the premises that a reasonable reader would doubt, and say openly what you're assuming;
+- state the strongest objection that you can find, with its reason, in at least a few sentences;
+- reply honestly, and change your thesis if the objection calls for it;
+- close by saying what you've established and what you haven't.
+
+Cite any source you use. Work that is handed in for a real course must follow that course's own rules on sources and on the use of software.
+
+Leave the draft for a day if you can. Then mark it with the rubric, revise it, and only then read the model.
+
+:::mcf-end
+
+:::mcf-activity
+type: notes
+id: assignment-own-model
+title: 'Model answer with comments'
+:::
+
+# Model answer with comments (question 1)
+
+> **One mark for all?**
+>
+> In many courses a project group hands in one report and all its members receive the same mark. I'll argue that a shared mark is the right starting point, but that members should be able to have it adjusted, within a limit, when there is clear evidence that the work was very unevenly shared. **[1]**
+>
+> Start with why the mark should be shared at all. A group project isn't four small projects stapled together. When it's done well, one person's question changes another person's design, and nobody could say afterwards whose idea the final version was. If each member were marked only on "their" part, then the sensible strategy would be to divide the work at the first meeting and never talk again. A shared mark gives everybody a reason to care about the whole. As learning to work in this way is usually the point of setting a group project, that is a strong reason in its favour. **[2]**
+>
+> But a mark also tells people something. It goes on a transcript, and others rely on it as a sign of what the student can do. It should therefore bear some relation to what that student did. **[3]** Suppose that one member of a group of four never answers a message, writes nothing, and receives the same 85 as the other three. The mark says something false about her. It is also unfair to the others, who either did her share or lost marks for its absence. I take it that when people are rewarded for a common task, those who chose to do nothing have no claim to an equal reward. **[4]**
+>
+> These two considerations pull in different directions, and a rule that adjusts marks within a limit respects both. For example, each member might briefly describe, at the middle and at the end of the project, who did what. If the descriptions agree that somebody did very little, the instructor talks to the group and may lower that person's mark by up to a set amount. For most groups nothing would change, and the reason to care about the whole would remain. **[5]**
+>
+> The strongest objection is that this will poison the groups it's meant to help. Once members know that they'll be reporting on each other, they may keep records, claim credit and avoid admitting that they need help. Quiet students, or those whose English is weaker, may be described as having done little because their work was less visible. An unfair adjustment might be worse than an unfair equal mark, because it looks like a judgement on the person. **[6]**
+>
+> I think that this is partly right. It shows that the adjustment shouldn't rest on ratings alone, and that it shouldn't be used for small differences. That is why I've asked for clear evidence of *very* uneven work, and why the instructor should speak to the student concerned before changing anything. A report at the halfway point helps too, since a quiet member who is being overlooked can say so while there's still time to put it right. **[7]** These safeguards don't remove the risk. Some suspicion will remain. But a group in which one person does nothing, and everybody knows that nothing will be done about it, isn't a trusting group either. **[8]**
+>
+> I've assumed that very uneven work happens often enough to need a rule. If a department found that it hardly ever does, the simpler rule of equal marks would be better, because the safeguards would cost more than they're worth. What I hope to have shown is that equal marks are a good default and a poor absolute rule. **[9]**
+
+## Comments
+
+1. The thesis has two parts and a limit. Someone could reject either part.
+2. The first reason, supported by an argument about **incentives** and not by a statistic. The last sentence links it to the purpose of the task, which is an evaluative claim about what the project is for.
+3. The second reason's principle is stated: marks should bear some relation to what the student did.
+4. A case, and then the principle that it illustrates. "Chose to do nothing" matters. It leaves room for a member who was ill, and a sharper paper would say so.
+5. A concrete proposal. Without it, a reader couldn't judge whether "within a limit" is workable.
+6. The objection has a mechanism, a group of people who would be harmed, and a sting: *it could be worse than the problem*. A supporter of equal marks would sign this paragraph.
+7. *Concede* (partly right), then show how the thesis has been limited to take account of it.
+8. *Outweigh.* The writer admits what remains and compares it with the alternative as it really is, and not with an ideal group.
+9. It names the factual assumption on which the paper rests, and says what would change the conclusion.
+
+## Where it could be attacked
+
+No paper is beyond criticism. A good critic might say:
+
+- There is no evidence that shared marks do make people care about the whole. They may simply make it easier to coast.
+- "Bear some relation to what the student did" is vague. An equal mark bears *some* relation.
+- The proposal costs the instructor time, and the paper never mentions this.
+
+Write a similar list for your own paper. If one of the items worries you more than the objection that you discussed, swap them.
+
+:::mcf-end

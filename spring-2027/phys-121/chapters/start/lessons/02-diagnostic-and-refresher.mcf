@@ -65,7 +65,7 @@ id: d4
 type: numeric
 prompt: 'A square plate has area $0.32\ \mathrm{cm^2}$. What is this in $\mathrm{m^2}$?'
 answer: 3.2e-5
-unit: 'm^2'
+unit: 'm²'
 tolerance:
   relative: 0.02
 hint: '$1\ \mathrm{cm^2}$ is a square 0.01 m on a side.'
@@ -139,7 +139,6 @@ id: d9
 type: numeric
 prompt: 'Solve the pair $x+y=10$ and $2x-3y=5$. Give $x$.'
 answer: 7.0
-unit: 'A'
 tolerance:
   relative: 0.02
 hint: 'Multiply the first equation by 3 and add.'

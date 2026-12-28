@@ -1,0 +1,399 @@
+---
+id: mixed-bank
+title: Mixed problem bank
+description: 'Twenty-six exam-level problems in random order, so that choosing the method is part of the task.'
+estimated_duration: PT180M
+learning_outcomes:
+- id: numerical-error
+  statement: 'Explain and estimate floating-point, truncation and conditioning errors in a computed result.'
+- id: solve-systems
+  statement: Set up and solve linear systems from engineering models and judge the quality of the solution.
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: numerical-calculus
+  statement: 'Differentiate, integrate, find roots and solve ordinary differential equations numerically with known accuracy.'
+- id: signals-images
+  statement: 'Implement and analyze sampling, filtering, spectra and image operations as array algorithms.'
+- id: robotics-models
+  statement: 'Compute positions, orientations, inverse kinematics and motion of simple robots with matrices and simulation.'
+- id: communications-models
+  statement: 'Simulate a digital link: modulation, noise, detection, bit error rate and simple error-control codes.'
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+completion:
+  all:
+  - activity: mixed-bank-notes
+    requirement: viewed
+---
+
+:::mcf-activity
+type: notes
+id: mixed-bank-notes
+title: How to use the bank
+:::
+
+# Mixed problem bank
+
+The problems are not sorted by chapter. Do five at a time, on different days, and write down the method before you calculate. If you can't name the method within two minutes, read the hint. If the hint isn't enough, note the chapter as one to review and look at the solution.
+
+If you can run code, go one step further on every numeric problem: write the two or three lines that confirm the answer, and vary one input to see whether the result changes in the direction that you expect.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: mixed-bank-practice
+title: Mixed problems
+evaluation: automatic
+:::
+
+```mcf-question
+id: bk-heat
+type: numeric
+prompt: 'A plate of 0.02 m thickness conducts heat; the temperature profile (in °C, $x$ in m) is $T=80-1500x+20\,000x^2$. A program stores $T$ at 21 equally spaced points and uses `polyfit(x,T,2)`. Which value does `polyval(polyder(p), 0.02)` return (°C/m)?'
+answer: -700
+unit: °C/m
+tolerance:
+  absolute: 0.5
+hint: Three coefficients describe exact data exactly; then differentiate.
+explanation: '$T''=-1500+40\,000x$, and at 0.02 m $-1500+800=-700$ °C/m.'
+```
+
+```mcf-question
+id: bk-eps
+type: numeric
+prompt: 'What is the largest whole number $n$ for which all whole numbers from 0 to $n$ can be stored exactly in a double (53-bit mantissa)? Give the power of two: $n=2^k$. What is $k$?'
+answer: 53
+tolerance:
+  absolute: 0
+hint: Above this number the spacing of doubles is 2.
+explanation: '$2^{53}\approx9.0\times10^{15}$. `2^53 + 1 == 2^53` is true in MATLAB.'
+```
+
+```mcf-question
+id: bk-pivot
+type: numeric
+prompt: '`A = [1 2 1; 4 1 0; 2 5 3]`. Elimination with partial pivoting first exchanges row 1 with which row?'
+answer: 2
+tolerance:
+  absolute: 0
+hint: Look for the largest absolute value in the first column.
+explanation: 'The first column is 1, 4, 2. Row 2 has the largest value, so all multipliers have an absolute value of at most 1, and rounding errors don''t grow.'
+```
+
+```mcf-question
+id: bk-vander
+type: numeric
+prompt: 'The parabola $y=c_0+c_1x+c_2x^2$ passes through $(-1,6)$, $(1,2)$ and $(2,9)$. What is $c_2$?'
+answer: 3
+tolerance:
+  absolute: 0.001
+hint: 'Subtract the equations for $x=-1$ and $x=1$ to get $c_1$.'
+explanation: '$6-2=-2c_1$, so $c_1=-2$. Then $c_0+c_2=4$ and $c_0+4c_2=13$, so $3c_2=9$ and $c_2=3$ ($c_0=1$).'
+```
+
+```mcf-question
+id: bk-interp-fit
+type: multiple_choice
+prompt: For which task is interpolation better than a least-squares fit?
+options:
+- id: a
+  text: Predicting beyond the last measured point
+  feedback: 'Neither is safe, and interpolation doesn''t even claim to do it.'
+- id: b
+  text: Finding the spring constant from ten hand measurements
+  feedback: 'Noisy data and a known model: fit.'
+- id: c
+  text: Reading intermediate values from a printed table of exact steam properties
+  feedback: 'Correct: exact values, no simple formula.'
+- id: d
+  text: Finding a trend in monthly failure counts
+  feedback: Interpolation would reproduce every chance variation.
+answer: c
+hint: Are the data exact?
+explanation: 'Interpolation passes through every point, so it makes sense only if every point deserves it.'
+```
+
+```mcf-question
+id: bk-trap-cum
+type: numeric
+prompt: 'A battery is charged with 0, 2, 3, 3, 1 A at 0, 1, 2, 3, 4 h. What is the third element of `cumtrapz(t, I)`, in Ah?'
+answer: 3.5
+unit: Ah
+tolerance:
+  absolute: 0.001
+hint: '`cumtrapz` starts with 0; the third element is the charge after 2 h.'
+explanation: '$0+\frac{0+2}2+\frac{2+3}2=1+2.5=3.5$ Ah.'
+```
+
+```mcf-question
+id: bk-secant
+type: numeric
+prompt: 'The secant method uses the last two points: $x_2=x_1-f(x_1)\dfrac{x_1-x_0}{f(x_1)-f(x_0)}$. For $f(x)=x^2-5$, $x_0=2$, $x_1=3$, what is $x_2$?'
+answer: 2.2
+tolerance:
+  absolute: 0.0005
+hint: '$f(2)=-1$, $f(3)=4$.'
+explanation: '$3-4\cdot\frac{1}{5}=2.2$. The root is 2.236. The method needs no derivative; that is its advantage over Newton''s.'
+```
+
+```mcf-question
+id: bk-steady
+type: numeric
+prompt: '$\dot h=0.6-0.3\sqrt h$ describes the level in a tank (m, min). Which constant level does a correct simulation approach?'
+answer: 4
+unit: m
+tolerance:
+  absolute: 0.001
+hint: In the steady state the derivative is zero.
+explanation: '$\sqrt h=2$, so $h=4$ m. Compute the steady state *before* you run a simulation: it is the cheapest check of all.'
+```
+
+```mcf-question
+id: bk-rk-mid
+type: numeric
+prompt: 'The midpoint method uses the slope in the middle: $y_{n+1}=y_n+h\,f\!\left(t_n+\frac h2,\ y_n+\frac h2f(t_n,y_n)\right)$. Do one step for $y''=-2y$, $y(0)=1$, $h=0.2$.'
+answer: 0.68
+tolerance:
+  absolute: 0.0005
+hint: First the half step with the slope −2.
+explanation: 'Half step: $1+0.1\cdot(-2)=0.8$. Slope there: −1.6. $y_1=1+0.2\cdot(-1.6)=0.68$. Exact: $e^{-0.4}=0.6703$. Euler would give 0.60.'
+```
+
+```mcf-question
+id: bk-quant
+type: numeric
+prompt: 'A 12-bit converter covers −5 to +5 V. The rounding error is spread uniformly over one step $q$, so its RMS is $\frac q{\sqrt{12}}$. What is it in millivolts? Give 3 significant figures.'
+answer: 0.705
+unit: mV
+tolerance:
+  relative: 0.005
+hint: '$q=\frac{10}{2^{12}}$ V.'
+explanation: '$q=2.441$ mV and $\frac{2.441}{3.464}=0.705$ mV.'
+```
+
+```mcf-question
+id: bk-conv-hand
+type: short_answer
+prompt: 'What does `disp(conv([1 2 1], [1 -1]))` show? Separate the numbers with single spaces.'
+answer: '1 1 -1 -1'
+normalization:
+  trim: true
+  case_sensitive: false
+  collapse_whitespace: true
+hint: 'Shift and add: `[1 2 1 0]` and `-[0 1 2 1]`.'
+explanation: '$1,\ 2-1,\ 1-2,\ -1$, that is 1 1 −1 −1. As polynomials: $(x+1)^2(x-1)=x^3+x^2-x-1$.'
+```
+
+```mcf-question
+id: bk-notch
+type: numeric
+prompt: 'A moving average over $M$ samples removes every frequency that completes whole periods in the window. A signal sampled at 1200 Hz contains 60 Hz hum *and* its harmonic at 180 Hz. What is the smallest $M$ that removes both?'
+answer: 20
+tolerance:
+  absolute: 0
+hint: One period of 60 Hz.
+explanation: '$\frac{1200}{60}=20$ samples. In 20 samples the 180 Hz tone completes exactly 3 periods, so it disappears, too.'
+```
+
+```mcf-question
+id: bk-parseval
+type: numeric
+prompt: 'A signal over whole periods is $x(t)=1+2\cos(2\pi\cdot10t)+2\cos(2\pi\cdot35t)$. What is its mean power (the mean of $x^2$)?'
+answer: 5
+tolerance:
+  absolute: 0.001
+hint: 'Powers of different frequencies add: DC squared, plus $\frac{A^2}2$ each.'
+explanation: '$1+\frac42+\frac42=5$. So the RMS value is $\sqrt5=2.24$.'
+```
+
+```mcf-question
+id: bk-contrast
+type: numeric
+prompt: 'The pixels of a dark image lie between 25 and 105. The stretch $J=255\frac{I-25}{105-25}$ is applied. Which original value becomes 102?'
+answer: 57
+tolerance:
+  absolute: 0.01
+hint: Solve backwards.
+explanation: '$I=25+80\cdot\frac{102}{255}=25+32=57$.'
+```
+
+```mcf-question
+id: bk-edge-width
+type: numeric
+prompt: 'A row of an image is `[10 10 10 90 90 90]`. It is blurred with `[1 1 1]/3` (same length). How many pixels, not counting the two at the ends, then have a value strictly between 10 and 90?'
+answer: 2
+tolerance:
+  absolute: 0
+hint: Which windows contain both values?
+explanation: 'Positions 2 to 5 have the windows (10,10,10), (10,10,90), (10,90,90), (90,90,90): two mixed ones, with 36.7 and 63.3. The sharp edge has become a ramp.'
+```
+
+```mcf-question
+id: bk-tform-inv
+type: numeric
+prompt: 'A robot''s pose is $(3, 1)$ m with the heading 90°. What is the $x$ coordinate (ahead) in the robot''s frame of a point at $(1, 5)$ m in the room?'
+answer: 4
+unit: m
+tolerance:
+  absolute: 0.0005
+hint: '$\mathbf p_R=R^T(\mathbf p-\mathbf t)$.'
+explanation: 'Difference: $(-2,4)$. The robot looks along $+y$, so 4 m is ahead and the 2 m toward $-x$ are to its left: $(4,2)$.'
+```
+
+```mcf-question
+id: bk-jacobian-torque
+type: numeric
+prompt: 'The hand of an arm pushes with the force $\mathbf F=(0,\ -20)$ N on a table. The joint torques are $\boldsymbol\tau=J^T\mathbf F$ with $J=\begin{bmatrix}-0.3&-0.1\\0.6&0.4\end{bmatrix}$ m. What is $\tau_1$ in N·m?'
+answer: -12
+unit: N·m
+tolerance:
+  absolute: 0.001
+hint: 'First column of $J$ times the force.'
+explanation: '$\tau_1=-0.3\cdot0+0.6\cdot(-20)=-12$ N·m. As a check: force times horizontal lever arm of the shoulder, 0.6 m.'
+```
+
+```mcf-question
+id: bk-turn-time
+type: numeric
+prompt: 'A robot turns toward its goal with $\omega=1.5\,e$ (rad/s, $e$ in rad). The initial error is 60°. After how many seconds is it 3°? (Continuous time.) Give 3 significant figures.'
+answer: 2
+unit: s
+tolerance:
+  relative: 0.005
+hint: '$e(t)=e_0\,e^{-kt}$.'
+explanation: '$t=\frac{\ln20}{1.5}=\frac{2.996}{1.5}=2.00$ s.'
+```
+
+```mcf-question
+id: bk-qpsk-image
+type: numeric
+prompt: 'A drone sends a 320×240 colour image (24 bits per pixel) twice per second with QPSK and a code of rate $\frac34$. Which symbol rate does it need, in millions of symbols per second? Give 3 significant figures.'
+answer: 2.46
+tolerance:
+  relative: 0.004
+hint: 'Bits per second, divided by the code rate, divided by the bits per symbol.'
+explanation: '$320\cdot240\cdot24\cdot2=3.6864\times10^6$ bit/s of data; divided by 0.75 is $4.9152\times10^6$ sent bits, and 2 bits per symbol give $2.46\times10^6$ symbols/s.'
+```
+
+```mcf-question
+id: bk-xor
+type: numeric
+prompt: 'In a simple code the three words $a$, $b$ and $a\oplus b$ (bitwise modulo 2) are sent, so that any one of them may get lost. `a = 1011` is lost; `b = 0110` and the sum `1101` arrive. How many ones does the recovered `a` have?'
+answer: 3
+tolerance:
+  absolute: 0
+hint: '$a=(a\oplus b)\oplus b$.'
+explanation: '$1101\oplus0110=1011$: three ones. Storage systems with several disks use exactly this idea.'
+```
+
+```mcf-question
+id: bk-verify
+type: multiple_select
+prompt: 'Which checks test the *solution program* for a truss (matrix `A`, loads `b`) without a measurement? Select all that apply.'
+options:
+- id: a
+  text: The sum of all support reactions equals the total load
+- id: b
+  text: A truss with three bars that you have solved by hand
+- id: c
+  text: Doubling all loads doubles all forces
+- id: d
+  text: 'The residual `norm(A*x - b)` relative to `norm(b)`'
+- id: e
+  text: Running the program twice and comparing
+  feedback: A deterministic program repeats its mistakes exactly.
+answer: [a, b, c, d]
+scoring: partial
+hint: Which of them could fail if the program were wrong?
+explanation: 'Residual: solver. Reactions: model against an unused law. Doubling: linearity. Hand case: everything together. Each finds different mistakes, so do several.'
+```
+
+```mcf-question
+id: bk-mc-area
+type: numeric
+prompt: 'A dart program throws 40 000 random points into a rectangle of 3 m × 2 m; 26 000 land inside a curved shape. What is the estimated area of the shape, in m²?'
+answer: 3.9
+unit: m²
+tolerance:
+  absolute: 0.005
+hint: Fraction times the area of the rectangle.
+explanation: '$\frac{26\,000}{40\,000}\cdot6=0.65\cdot6=3.90$ m². Standard error: $6\sqrt{\frac{0.65\cdot0.35}{40\,000}}=0.014$ m².'
+```
+
+```mcf-question
+id: bk-min-samples
+type: numeric
+prompt: 'The probability of a rare fault is to be shown to be below 0.001 with 95% confidence by a series of trials *without a single fault*. Use the "rule of three" ($p<\frac3N$). How many trials are needed?'
+answer: 3000
+tolerance:
+  absolute: 0
+hint: '$\frac3N=0.001$.'
+explanation: '$N=3000$. The rule comes from $(1-p)^N=0.05$, so $Np\approx-\ln0.05=3.0$.'
+```
+
+```mcf-question
+id: bk-unknown-code
+type: ordering
+prompt: You inherit a program of 300 lines without comments that gives wrong results since last week. Order the steps.
+items:
+- id: a
+  text: 'Reproduce the wrong result with a small, fixed input'
+- id: b
+  text: Repeat until a single line is left
+- id: c
+  text: Save a copy of the present state
+- id: d
+  text: Keep the input as a permanent test
+- id: e
+  text: Correct this line and run the fixed input again
+- id: f
+  text: Halve the program with a breakpoint or a printed value and see in which half the value goes wrong
+answer: [c, a, f, b, e, d]
+scoring: partial
+hint: First make the fault repeatable.
+explanation: 'Halving finds the line in about $\log_2300\approx8$ steps. Changing things at random before the fault can be repeated usually adds a second one.'
+```
+
+````mcf-question
+id: bk-vectorize
+type: multiple_choice
+prompt: |-
+  Which single line replaces this loop?
+
+  ```matlab
+  s = 0;
+  for k = 1:numel(x)
+      if x(k) > 0
+          s = s + x(k)^2;
+      end
+  end
+  ```
+options:
+- id: a
+  text: '`s = sum(x)^2*(x > 0);`'
+  feedback: 'The square of a sum isn''t the sum of squares, and the result is an array.'
+- id: b
+  text: '`s = sum(x.^2 > 0);`'
+  feedback: This counts all elements that are not zero.
+- id: c
+  text: '`s = sum(x > 0).^2;`'
+  feedback: 'This squares the *number* of positive elements.'
+- id: d
+  text: '`s = sum(x(x > 0).^2);`'
+  feedback: Correct.
+answer: d
+hint: 'Select, square, add.'
+explanation: 'For `x = [1 -2 3]` the loop gives $1+9=10$. The four lines give 10, 4, 3 and an array.'
+````
+
+```mcf-question
+id: bk-explain
+type: essay
+prompt: 'Explain in four to six sentences, to a classmate who has not taken this course, why making the step size of a numerical derivative smaller and smaller eventually makes the result *worse*. Give the order of magnitude of the best step for a forward difference in double precision.'
+evaluation: manual
+hint: 'Two errors, one shrinks and one grows.'
+explanation: 'A complete answer says: (1) the formula itself is only approximate, and this truncation error shrinks in proportion to $h$; (2) the two function values are rounded to about 16 digits, and because they become almost equal, their difference has few correct digits left (cancellation); (3) this rounding error is divided by $h$, so it grows like $\frac{10^{-16}}h$; (4) the total is smallest where both are about equal, $h\approx\sqrt{10^{-16}}=10^{-8}$ for a function and argument of size 1, which leaves about 8 correct digits. A sketch of the V-shaped curve on log-log axes is a good addition.'
+```
+
+:::mcf-end

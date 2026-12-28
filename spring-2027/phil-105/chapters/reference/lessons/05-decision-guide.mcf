@@ -1,0 +1,136 @@
+---
+id: decision-guide
+title: 'Which method do I use?'
+description: 'A guide from the kind of question in front of you to the method that answers it, with the first step and the usual trap.'
+estimated_duration: PT30M
+---
+
+:::mcf-activity
+type: notes
+id: decision-guide-notes
+title: 'From question to method'
+:::
+
+# Which method do I use?
+
+## Start here
+
+1. **Is a claim being supported?** If not, it isn't an argument. It may be an explanation, a report, a description or a conditional.
+2. **What exactly is the conclusion**, and how strong is it?
+3. **Does the arguer mean the premises to guarantee it, or to make it probable?** Guarantee: test for validity. Probable: go by the type of evidence in the second table.
+4. **Are the premises true**, or well enough supported?
+5. **What does the argument support**, if not all of what it claims?
+
+## For arguments that claim to guarantee
+
+| It looks like this | Use | First step | Usual trap |
+|---|---|---|---|
+| One conditional and one further premise | The named forms | Rewrite "only if" and "unless" as "if ... then" | Reading "only if" as "if" |
+| Several claims joined by and, or, not, if | Truth table or short method | Assume the conclusion false | Forgetting that "or" is inclusive |
+| All, no, some, with three terms | Three-circle Venn diagram | Find S, P and M from the conclusion | Drawing the conclusion |
+| A general claim or a definition | A counterexample | Look for one case that it gets wrong | Offering a case that it doesn't cover |
+| None of these, and you suspect that it's invalid | A story or a parallel argument with true premises and a false conclusion | Suppose that the premises are true | A story in which a premise is false |
+
+## For arguments that claim to make probable
+
+| Evidence offered | Use | First question | Usual trap |
+|---|---|---|---|
+| Some cases of a kind | Sampling | How were they chosen? | Starting with the size |
+| A percentage, a graph or an average | Statistics checklist | Of what? Compared with what? | Percent for percentage points |
+| Someone's word | Sources checklist | Could they know, and would they say? | Treating interest as refutation |
+| Another case like this one | Analogy | Do the likenesses bear on the feature inferred? | Counting differences that don't matter |
+| Two things going together | Rival explanations | What else could produce the pattern? | "Correlation isn't causation", and nothing more |
+| A table of cases with and without an effect | Mill's methods | Which column matches the effect? | Forgetting factors that aren't in the table |
+| A test result or a sign of something | Base rates, Bayes' rule | How common is it to begin with? | Giving $P(E\mid H)$ for $P(H\mid E)$ |
+| A story that would account for the facts | Best explanation | What are the rivals? | Taking the first story that fits |
+
+## For questions about what to do
+
+| Question | Use | Usual trap |
+|---|---|---|
+| Which option is best, given the odds? | Expected value, then the worst case | Leaving out an outcome |
+| Should I pay to find out more? | Would any result change my choice? | Collecting information that can't matter |
+| Should I go on with this? | Costs and benefits from now on | Sunk costs |
+| Is it right, fair or permitted? | State the principle, and test it on other cases | Going from "is" to "ought" without an evaluative premise |
+
+## In an exam
+
+- **"Is this argument valid?"** Say yes or no. If no, give the bad row, the counterexample or the parallel argument. Don't discuss whether the premises are true.
+- **"Is it sound?"** Validity first, and then the premises.
+- **"Evaluate this argument."** Conclusion, main reason, the step on which most depends, what's missing *in this case*, and what it does support.
+- **"What fallacy is this?"** Give the name and then the explanation. If you think that it isn't one, say so and why.
+- **A question with numbers.** Write down what is given, and of what each percentage is a percentage. Then choose the formula.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: decision-guide-practice
+title: 'Choose the method'
+evaluation: automatic
+:::
+
+```mcf-question
+id: d1
+type: matching
+prompt: 'Which method fits each question best?'
+premises:
+  - id: p1
+    text: '"Everyone with a key was at the party. Some of the suspects weren''t at the party. So some of the suspects have no key." Does this follow?'
+  - id: p2
+    text: '"A drug-sniffing dog reacted to my bag. How likely is it that there are drugs in it?"'
+  - id: p3
+    text: '"Towns with more storks have more babies. So storks bring babies?"'
+  - id: p4
+    text: '"He''ll come if she comes, and she''ll come unless it snows. It isn''t snowing. Will he come?"'
+  - id: p5
+    text: '"Should I buy the refundable ticket?"'
+responses:
+  - id: r1
+    text: 'Base rate and Bayes'' rule'
+  - id: r2
+    text: 'Truth table or named forms'
+  - id: r3
+    text: 'Expected value, then the worst case'
+  - id: r4
+    text: 'Rival explanations of a correlation'
+  - id: r5
+    text: 'Three-circle Venn diagram'
+answer:
+  p1: r5
+  p2: r1
+  p3: r4
+  p4: r2
+  p5: r3
+scoring: partial
+reuse_responses: false
+hint: 'Quantified terms, test result, going together, connectives, choice with odds.'
+explanation: |-
+  "Everyone", "some" and "no" with three terms call for a Venn diagram. (This one is valid.) The dog is a test, so ask how common drugs in bags are, and how often it reacts to innocent ones. The size of the town is a common cause of storks and babies. The fourth is two conditionals and a fact: $S\to H$, $\neg N\to S$, $\neg N$, so $H$. The ticket is a choice between options with uncertain outcomes.
+```
+
+```mcf-question
+id: d2
+type: multiple_choice
+prompt: 'A question reads, "All great novels are long. *Dune* is long. So *Dune* is a great novel. Is this argument valid?" Which answer would earn full marks?'
+options:
+  - id: a
+    text: |-
+      No, because some great novels are short, and some of the greatest are very short indeed. So the first premise is false, and with a false premise an argument can't be valid.
+    feedback: 'It attacks a premise, and the question is about validity.'
+  - id: b
+    text: 'No, because *Dune* isn''t a great novel.'
+    feedback: 'It disputes the conclusion, which isn''t what was asked.'
+  - id: c
+    text: 'No, because it commits a fallacy.'
+    feedback: 'Which one, and how does this show that it''s invalid?'
+  - id: d
+    text: 'No. Parallel: all whales are animals; a hen is an animal; so a hen is a whale. The premises are true and the conclusion is false.'
+    feedback: 'Right: the verdict, and proof of it.'
+answer: d
+hint: 'What does "valid" ask about, and how do you show that something isn''t?'
+explanation: |-
+  Validity is about the form. To show that the form is invalid, produce one instance with true premises and a false conclusion. The truth of these particular premises and of this conclusion doesn't matter.
+```
+
+:::mcf-end

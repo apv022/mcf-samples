@@ -82,7 +82,7 @@ id: r6
 type: numeric
 prompt: 'A Hall sensor 0.200 mm thick carries 50.0 mA in a 0.500 T field and shows 15.0 mV. What is its carrier density, in $\mathrm{m^{-3}}$?'
 answer: 5.21e+22
-unit: 'm^-3'
+unit: 'm⁻³'
 tolerance:
   relative: 0.02
 hint: '$n=IB/(V_Het)$.'

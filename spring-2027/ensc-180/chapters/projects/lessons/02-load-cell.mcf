@@ -1,0 +1,292 @@
+---
+id: project-load-cell
+title: 'Project 1: calibrate a load cell'
+description: 'Turn 27 noisy bridge readings into a calibration function with a stated accuracy, and decide whether it meets a requirement.'
+estimated_duration: PT240M
+learning_outcomes:
+- id: fit-models
+  statement: 'Choose, fit and criticize interpolants, least-squares models and random simulations.'
+- id: visualize-data
+  statement: 'Read, clean, summarize and plot engineering data so that the plot supports a stated conclusion.'
+- id: report-results
+  statement: Report a computational study so that another engineer can reproduce and check it.
+- id: verify-debug
+  statement: 'Verify code with test cases, assertions, limiting cases and residuals, and locate faults systematically.'
+rubrics:
+- id: load-cell-rubric
+  title: Load cell calibration
+  criteria:
+  - id: data-handling
+    description: Reading and cleaning the data.
+    levels:
+    - id: full
+      description: 'File read by script, failed reading found, excluded in code and reported with its position; size and range of both columns shown.'
+      points: 3
+    - id: some
+      description: 'Failed reading removed but not reported, or removed by hand.'
+      points: 1
+    - id: none
+      description: Failed reading used in the fit.
+      points: 0
+  - id: models
+    description: Fitting and comparing models.
+    levels:
+    - id: full
+      description: 'Line and quadratic fitted with the output voltage as input, residuals plotted for both, choice justified by the residual pattern and by the check data.'
+      points: 5
+    - id: most
+      description: Both fitted and compared by one number only.
+      points: 3
+    - id: some
+      description: One model fitted without a look at the residuals.
+      points: 1
+    - id: none
+      description: No working fit.
+      points: 0
+  - id: function
+    description: The function read_mass.
+    levels:
+    - id: full
+      description: 'Passes all listed tests for scalars and arrays, returns NaN outside the calibrated range, has a help comment with units.'
+      points: 4
+    - id: some
+      description: 'Works for typical values, but fails at the limits or for arrays.'
+      points: 2
+    - id: none
+      description: Does not run.
+      points: 0
+  - id: conclusion
+    description: Answer to the requirement and report.
+    levels:
+    - id: full
+      description: 'Clear yes or no with the number from the independent check, a sensible uncertainty, range of validity stated, figure captions that state findings.'
+      points: 4
+    - id: some
+      description: 'Conclusion given but based on the fitted data only, or without a number.'
+      points: 2
+    - id: none
+      description: No conclusion.
+      points: 0
+completion:
+  all:
+  - activity: project-load-cell-notes
+    requirement: viewed
+  - activity: project-load-cell-assignment
+    requirement: submitted
+---
+
+:::mcf-activity
+type: notes
+id: project-load-cell-notes
+title: The task and its background
+:::
+
+# Project 1: calibrate a load cell
+
+A parcel station weighs packages with a **load cell**: a metal bar with strain gauges in a bridge circuit. Weight bends the bar a little, and the bridge gives a voltage of a few millivolts. The voltage must be converted into kilograms. Your customer requires: **"Errors of no more than 0.10 kg between 0 and 20 kg."** Does this sensor, with a suitable calibration, meet the requirement?
+
+## The data
+
+Both files are part of the course (`assets/data`), made up for this project:
+
+- [load_cell.csv](asset:load-cell): 27 readings. Known masses of 0, 2.5, ..., 20 kg, three readings each; columns `mass_kg,output_mV`. The logger writes −1 when a reading failed.
+- [load_cell_check.csv](asset:load-cell-check): 8 readings with other masses, taken afterwards. **Don't use them for fitting.** They stand for the packages of tomorrow.
+
+If you can't download the files, type the table. Rows are the three readings of each mass.
+
+| Mass (kg) | Output (mV) |
+|---|---|
+| 0 | 0.147, 0.133, 0.129 |
+| 2.5 | 1.406, 1.387, 1.390 |
+| 5 | 2.669, 2.688, 2.646 |
+| 7.5 | 3.952, 3.968, 3.932 |
+| 10 | 5.251, −1, 5.255 |
+| 12.5 | 6.538, 6.540, 6.542 |
+| 15 | 7.910, 7.871, 7.871 |
+| 17.5 | 9.205, 9.219, 9.228 |
+| 20 | 10.589, 10.558, 10.596 |
+
+Check readings, mass → output: 1.2 → 0.767, 3.7 → 2.000, 6.4 → 3.390, 9.1 → 4.776, 11.8 → 6.192, 13.3 → 6.981, 16.6 → 8.744, 18.9 → 9.977.
+
+## Background you need
+
+**Which way round?** In use, you know the voltage and want the mass. So fit the mass as a function of the voltage: `polyfit(v, m, n)`.
+
+**Repeatability.** Three readings of the same mass differ because of noise. The pooled standard deviation over $g$ groups with $N$ readings in all is
+$$s_p=\sqrt{\frac{\sum_{\text{all}}(v-\bar v_{\text{group}})^2}{N-g}} .$$
+Multiplied by the slope (kg per mV) it is the best accuracy that *any* calibration curve can reach for a single reading. A model whose residuals are much larger than this has the wrong shape. One whose residuals are about the same size can't be improved by more terms.
+
+Here is the pooled standard deviation for a tiny example with a known answer: groups (1, 3) and (10, 14). The deviations are ±1 and ±2, so $s_p=\sqrt{\frac{1+1+4+4}{4-2}}=\sqrt5$.
+
+```matlab
+g = [1 1 2 2];  v = [1 3 10 14];
+ss = 0;
+for k = unique(g)
+    w = v(g == k);
+    ss = ss + sum((w - mean(w)).^2);
+end
+sp = sqrt(ss/(numel(v) - numel(unique(g))));
+fprintf('sp = %.4f, sqrt(5) = %.4f\n', sp, sqrt(5))
+```
+```text
+sp = 2.2361, sqrt(5) = 2.2361
+```
+
+**Independent check.** The RMSE of the fitted points always falls when you add terms. Only points that the fit hasn't seen tell you how well it predicts.
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: project-load-cell-assignment
+title: 'Assignment: calibration script, function and report'
+submission:
+  modes:
+  - text
+  - file
+  maximum_files: 8
+rubric: load-cell-rubric
+evaluation: manual
+estimated_duration: PT210M
+:::
+
+**Part A. Look at the data.** Read the file, print the size and the smallest and largest value of each column, find the failed reading, and exclude it in code. Plot output against mass as points.
+
+**Part B. Two calibrations.** Fit the mass as a polynomial of degree 1 and of degree 2 in the output voltage. For each, compute the RMSE and the largest absolute residual in kilograms. Plot both sets of residuals against mass in one figure with a line at zero.
+
+**Part C. Repeatability.** Compute the pooled standard deviation in millivolts, convert it to kilograms, and compare it with both RMSEs. What does the comparison say about the shape of each model? Then fit degree 5 as well: is it better in any way that matters?
+
+**Part D. Independent check.** Apply the calibrations to the check readings. Report the RMSE and the largest error.
+
+**Part E. The function.** Write `m = read_mass(v)` with the coefficients of your chosen model as named constants. Outside the calibrated range of output voltages it must return `NaN`, because an extrapolated weight is a guess. It must work for arrays without a loop.
+
+| Call | Expected |
+|---|---|
+| `read_mass(3.0)` | 5.66 (±0.03) |
+| `read_mass([3.0; 8.5])` | a 2×1 column, `[5.66; 16.16]` (±0.03) |
+| `read_mass(12)` | `NaN` |
+| `read_mass(-1)` | `NaN` |
+| `isempty(read_mass([]))` | 1 |
+
+**Part F. Report** (one to two pages): does the sensor meet the requirement? Give the answer first. Include one figure of residuals with a caption that states the finding, and one table that compares the models.
+
+Starter code:
+
+```matlab
+% calibrate_load_cell.m   m in kg, v in mV
+D = dlmread('load_cell.csv', ',', 1, 0);
+m = D(:,1);  v = D(:,2);
+bad = ...;                          % logical: failed readings
+fprintf('%d of %d readings excluded (row %s)\n', sum(bad), numel(v), num2str(find(bad)'))
+m = m(~bad);  v = v(~bad);
+
+p1 = polyfit(v, m, 1);
+r1 = m - polyval(p1, v);            % residuals in kg
+% ... the quadratic, the plot, repeatability, the check
+```
+
+**If you get stuck.** The function needs only three lines: evaluate `polyval`, build a logical array for "outside the range", and set those elements to `NaN`. If your residuals are thousands of kilograms, the failed reading is still in the data, or `polyfit` got its inputs in the wrong order.
+
+**What a strong solution notices.** The residuals of the line are not random: they form an arch, and at most masses all three readings lie on the same side of zero. That is systematic error, not noise. The largest error of the line in the check data is above the requirement, and that of the quadratic is well below it. Degree 5 lowers the RMSE of the fitted points slightly (0.0258 against 0.0265 kg) and makes the check points slightly worse. And one trap in Part E: because of noise, an empty scale can read a little below the smallest calibrated output. Allow a small margin, such as three pooled standard deviations, and say so in the help comment.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: project-load-cell-practice
+title: Compare your results
+evaluation: automatic
+:::
+
+```mcf-question
+id: lc-row
+type: numeric
+prompt: 'Which data row of `load_cell.csv` (not counting the header) holds the failed reading?'
+answer: 14
+tolerance:
+  absolute: 0
+hint: '`find(v == -1)`'
+explanation: 'Row 14, one of the three readings at 10 kg. With it, `min(v)` is −1, which you see as soon as you print the range.'
+```
+
+```mcf-question
+id: lc-line-max
+type: numeric
+prompt: 'What is the largest absolute residual of the *linear* calibration (mass as a function of output) over the 26 fitted readings, in kg? Give 3 significant figures.'
+answer: 0.161
+unit: kg
+tolerance:
+  relative: 0.01
+hint: '`max(abs(m - polyval(p1, v)))`'
+explanation: '`p1 = [1.9161 -0.1423]` and the largest residual is 0.161 kg, at one end of the range. The RMSE is 0.084 kg, almost three times the repeatability (Part C).'
+```
+
+```mcf-question
+id: lc-quad-rmse
+type: numeric
+prompt: 'What is the RMSE of the *quadratic* calibration over the fitted readings, in kg? Give 2 significant figures.'
+answer: 0.027
+unit: kg
+tolerance:
+  relative: 0.03
+hint: '`sqrt(mean(r2.^2))`'
+explanation: '0.0265 kg, about 0.027. The coefficients are $-0.00807,\ 2.002,\ -0.278$.'
+```
+
+```mcf-question
+id: lc-repeat
+type: numeric
+prompt: 'What is the pooled standard deviation of the outputs within the groups of equal mass, in mV? Give 3 significant figures.'
+answer: 0.0154
+unit: mV
+tolerance:
+  relative: 0.01
+hint: '26 readings, 9 groups.'
+explanation: '0.0154 mV. Times about 1.95 kg/mV this is 0.030 kg. The quadratic reaches it (0.027 kg); the line (0.084 kg) doesn''t.'
+```
+
+```mcf-question
+id: lc-decision
+type: multiple_choice
+prompt: What do the check readings say about the requirement of 0.10 kg?
+options:
+- id: a
+  text: 'Neither meets it, because of the noise'
+  feedback: The noise is only about 0.03 kg.
+- id: b
+  text: 'Both meet it, because both have an RMSE below 0.10 kg'
+  feedback: An RMSE is a typical error; the requirement limits the largest one.
+- id: c
+  text: 'The quadratic calibration meets it (largest error about 0.05 kg); the linear one doesn''t (about 0.13 kg)'
+  feedback: Correct.
+- id: d
+  text: 'The linear one is better, because it has fewer coefficients'
+  feedback: Simplicity counts only when the simpler model is accurate enough.
+answer: c
+hint: 'Compare the largest errors, not the RMSEs.'
+explanation: 'Line: RMSE 0.073 kg, largest 0.127 kg. Quadratic: RMSE 0.021 kg, largest 0.053 kg. Eight check readings are not many, so a careful report adds that the margin is about a factor of two.'
+```
+
+```mcf-question
+id: lc-extrapolate
+type: multiple_choice
+prompt: 'Why must `read_mass(12)` give `NaN` and not a number?'
+options:
+- id: a
+  text: The noise is larger there
+  feedback: 'Possible, but unknown; and that is the point.'
+- id: b
+  text: '12 mV lies outside the calibrated range, and nobody has checked how the sensor behaves there'
+  feedback: Correct. The bar may even be overloaded.
+- id: c
+  text: The square of 12 is too large for a double
+  feedback: Far from it.
+- id: d
+  text: '`polyval` can''t evaluate at 12'
+  feedback: It returns a number without complaint. That is the danger.
+answer: b
+hint: What evidence supports the model at 12 mV?
+explanation: The largest calibrated output is about 10.6 mV. A polynomial is a description of the measured range and nothing more.
+```
+
+:::mcf-end

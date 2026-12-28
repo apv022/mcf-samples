@@ -1,0 +1,204 @@
+---
+id: project-pagerank
+title: "Project: ranking pages with an eigenvector"
+description: "Build a link-based ranking for a small web, explain why it exists, and test how easily it can be manipulated."
+estimated_duration: PT4H
+learning_outcomes:
+  - {id: chain, statement: "Model a random surfer as a Markov chain and find its steady state by hand and by the power method."}
+  - {id: argue, statement: "Explain in words and with a proof why the ranking exists, is unique, and can be computed quickly."}
+completion:
+  all:
+    - {activity: checkpoints, requirement: attempted}
+    - {activity: memo, requirement: submitted}
+rubrics:
+  - id: rank-rubric
+    title: "Ranking memo"
+    criteria:
+      - id: model
+        description: "The matrix is built correctly and explained."
+        levels:
+          - {id: full, description: "Link matrix, dangling page and damping each explained in words and symbols; columns shown to add to 1.", points: 4}
+          - {id: most, description: "Correct matrix, one ingredient unexplained.", points: 3}
+          - {id: some, description: "Matrix has an error, such as rows and columns exchanged.", points: 1}
+          - {id: none, description: "No usable model.", points: 0}
+      - id: compute
+        description: "The ranking is computed in two ways that agree."
+        levels:
+          - {id: full, description: "Power method and eigenvector (or linear system) agree; the speed of convergence is measured and compared with the second eigenvalue.", points: 4}
+          - {id: some, description: "One method, correct result.", points: 2}
+          - {id: none, description: "Incorrect or missing.", points: 0}
+      - id: proof
+        description: "The proof is complete."
+        levels:
+          - {id: full, description: "Every step is justified, and the place where damping is needed is named.", points: 4}
+          - {id: most, description: "Right idea with one gap.", points: 3}
+          - {id: some, description: "Statement restated or shown for one example only.", points: 1}
+          - {id: none, description: "Missing.", points: 0}
+      - id: attack
+        description: "The experiment is reported honestly."
+        levels:
+          - {id: full, description: "A clear change to the web, before and after values, an explanation of the size of the effect, and a sensible conclusion.", points: 3}
+          - {id: some, description: "Numbers without an explanation.", points: 2}
+          - {id: none, description: "No experiment.", points: 0}
+---
+
+:::mcf-activity
+type: notes
+id: brief
+title: "The model"
+:::
+
+# Which page deserves to be first?
+
+Counting links to a page is a poor measure of importance, because anyone can make a thousand empty pages that link to theirs. A better rule: **a page is important if important pages link to it.** That sounds circular. It is, and the circle is an eigenvector equation.
+
+This idea started the PageRank method behind early web search. The same mathematics ranks sports teams, papers and airports.
+
+## A small web
+
+![Six pages. Page 1 links to 2 and 3. Page 2 links to 3. Page 3 links to 1. Page 4 links to 1, 3 and 5. Page 5 links to 4 and 6. Page 6 has no outgoing links](asset:six-page-web)
+
+A random surfer sits on a page and clicks one of its links, each with equal chance. Let $x_i$ be the probability of being on page $i$. One click takes $\mathbf x$ to $L\mathbf x$, where column $j$ of $L$ says where you go **from** page $j$:
+
+$$
+L=\begin{bmatrix}
+0&0&1&\frac13&0&\ast\\
+\frac12&0&0&0&0&\ast\\
+\frac12&1&0&\frac13&0&\ast\\
+0&0&0&0&\frac12&\ast\\
+0&0&0&\frac13&0&\ast\\
+0&0&0&0&\frac12&\ast
+\end{bmatrix}.
+$$
+
+**Dangling pages.** Page 6 has no links, so its column would be zero and probability would leak away. The usual repair: from a dangling page the surfer jumps to a page chosen at random. So every $\ast$ is $\frac16$, and $L$ is stochastic.
+
+**Damping.** A stochastic matrix need not have a *unique* steady state (two separate islands of pages have one each), and pages that lead only outwards can end up with rank 0. So at each step, with probability $d=0.85$ the surfer follows a link, and with probability $0.15$ jumps to a random page out of all $n$:
+
+$$
+G=d\,L+\frac{1-d}{n}\,E,\qquad E=\text{the }n\times n\text{ matrix of ones}.
+$$
+
+Every entry of $G$ is positive, so $G$ is a regular stochastic matrix. From the lesson on Markov chains it has exactly one steady-state vector $\mathbf q$ with $G\mathbf q=\mathbf q$, and that vector is the ranking.
+
+## Computing it without building $G$
+
+For a real web $n$ is in the billions and $G$ has no zeros, so nobody stores it. But $E\mathbf x$ is the vector of ones when the entries of $\mathbf x$ add to 1. So one step is
+
+$$
+\mathbf x_{k+1}=d\,L\mathbf x_k+\frac{1-d}{n}\mathbf 1,
+$$
+
+and $L$ is almost all zeros. That is the power method with dominant eigenvalue 1. You can also read it as a linear system: $(I-dL)\mathbf q=\frac{1-d}{n}\mathbf 1$.
+
+```python
+import numpy as np
+links = {1: [2, 3], 2: [3], 3: [1], 4: [1, 3, 5], 5: [4, 6], 6: []}
+n, d = 6, 0.85
+L = np.zeros((n, n))
+for j, out in links.items():
+    if out:
+        for i in out: L[i-1, j-1] = 1 / len(out)
+    else:
+        L[:, j-1] = 1 / n                      # dangling page
+x = np.full(n, 1 / n)
+for k in range(100):
+    new = d * L @ x + (1 - d) / n
+    change = abs(new - x).sum()
+    x = new
+    if change < 1e-10: break
+print(k + 1, x.round(4))
+print(np.sort(abs(np.linalg.eigvals(d * L + (1 - d) / n)))[::-1].round(3))
+```
+
+## How fast does it settle?
+
+Write $\mathbf x_0=\mathbf q+\mathbf e_0$. The error $\mathbf e_0$ has entries that add to 0, so $E\mathbf e_0=\mathbf 0$ and $G\mathbf e_0=d\,L\mathbf e_0$. Measured by the sum of absolute values, multiplying by a stochastic matrix never makes a vector larger, so the error shrinks **at least** by the factor $d$ at every step. With $d=0.85$ about 14 steps gain one decimal digit, whatever the size of the web. For this small web it is much faster.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: checkpoints
+title: "Checkpoints"
+evaluation: automatic
+:::
+
+```mcf-question
+id: k1
+type: numeric
+prompt: 'What is the $(2,1)$ entry of $G$ (from page 1 to page 2) with $d=0.85$?'
+answer: 0.45
+tolerance: 0.002
+hint: 'A followed link or a random jump.'
+explanation: '$0.85\cdot\frac12+\frac{0.15}{6}=0.425+0.025=0.45$.'
+```
+
+```mcf-question
+id: k2
+type: numeric
+prompt: 'Start with $\mathbf x_0=\left(\frac16,\dots,\frac16\right)$ and do **one** step by hand. What is the new value for page 3, to 3 decimal places?'
+answer: 0.308
+tolerance: 0.001
+hint: 'Add row 3 of $L$: $\frac12+1+\frac13+\frac16$.'
+explanation: 'Row 3 of $L$ adds to $2$, so $(L\mathbf x_0)_3=\frac26$. Then $0.85\cdot\frac13+0.025=0.3083$.'
+```
+
+```mcf-question
+id: k3
+type: multiple_choice
+prompt: 'Run the method to convergence. What is the order of the top three pages?'
+options:
+  - {id: a, text: '1, 3, 2', feedback: 'Close: pages 1 and 3 are nearly tied, at $0.3347$ and $0.3381$. Look at the fourth decimal.'}
+  - {id: b, text: '3, 1, 2', feedback: 'Right.'}
+  - {id: c, text: '3, 2, 1', feedback: 'Page 1 receives **all** the rank of page 3, so it can''t be far behind it.'}
+  - {id: d, text: '4, 1, 3', feedback: 'Page 4 has the most links **out**. Links out give rank away.'}
+answer: b
+hint: 'If you get page 4 near the top, your matrix is probably transposed.'
+explanation: '$\mathbf q\approx(0.335,\,0.175,\,0.338,\,0.053,\,0.047,\,0.053)$. Page 1 has only two links to it, but one is the only link of the top page.'
+```
+
+```mcf-question
+id: k4
+type: true_false
+prompt: 'Pages 4 and 6 have **exactly** equal rank in this web.'
+answer: true
+hint: 'Compare rows 4 and 6 of $L$.'
+explanation: 'True. Rows 4 and 6 of $L$ are equal (half of page 5, a sixth of page 6), so $q_4$ and $q_6$ are both $0.85\left(\frac12q_5+\frac16q_6\right)+0.025$.'
+```
+
+```mcf-question
+id: k5
+type: numeric
+prompt: 'Using only the guaranteed factor $0.85$ per step, how many steps are enough to make the error 1000 times smaller?'
+answer: 43
+tolerance: 0.5
+hint: '$0.85^k\le10^{-3}$. Take logarithms and round up.'
+explanation: '$k\ge\dfrac{\ln1000}{-\ln0.85}=\dfrac{6.908}{0.1625}=42.5$, so 43 steps. Your program needs fewer here, because the second eigenvalue of this $G$ has modulus $0.60$, not $0.85$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assignment
+id: memo
+title: "Write the memo"
+evaluation: manual
+submission:
+  modes: [text, file]
+  maximum_files: 4
+  accepted_media_types: [text/plain, text/markdown, text/x-python, application/pdf, image/png, image/jpeg]
+rubric: rank-rubric
+:::
+
+Write a memo of two to three pages, plus your code, for a manager who will ask "why should I believe this ranking?"
+
+1. **Explain the model** in words, then in symbols. Show that the columns of $G$ add to 1.
+2. **Compute** the ranking with the power method and once more by solving $(I-dL)\mathbf q=\frac{1-d}{n}\mathbf 1$. Plot the change per step on a logarithmic scale. Estimate the slope and compare it with the second-largest eigenvalue modulus.
+3. **Prove** two things. (a) Every stochastic matrix has eigenvalue 1. (Look at $P^{\mathsf T}\mathbf 1$ and use that $P$ and $P^{\mathsf T}$ have the same eigenvalues.) (b) If $\mathbf q$ and $\mathbf r$ are both probability vectors with $G\mathbf q=\mathbf q$ and $G\mathbf r=\mathbf r$, then $\mathbf q=\mathbf r$. Use the shrinking argument from the notes. Say where $d<1$ was needed.
+4. **Attack it.** Page 5 wants a better rank. Test at least two changes, for example: page 6 adds a link to page 5; page 5 removes its links; page 5 creates new pages 7 and 8 that link only to it. For each, give the rank of page 5 before and after. Which is the most effective, and why? (With more pages, the average rank $1/n$ falls. Compare ranks with that average.)
+5. **Try** $d=0.5$ and $d=0.99$. Describe what the damping does to the ranking and to the number of steps. What happens to pages 4, 5 and 6 as $d\to1$?
+
+**Check yourself.** Page 5 has rank $0.047$ at first. If page 6 links to page 5 it gets $0.103$. With $d=1$ the steady state is $(0.4,\,0.2,\,0.4,\,0,\,0,\,0)$, since nothing in the group of pages 1, 2, 3 ever leads back out.
+
+:::mcf-end

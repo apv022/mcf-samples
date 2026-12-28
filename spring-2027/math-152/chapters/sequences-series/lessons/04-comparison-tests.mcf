@@ -1,0 +1,260 @@
+---
+id: series-comparison
+title: "Comparison and limit comparison"
+description: "Settle a complicated positive series by measuring it against a p-series or a geometric series."
+estimated_duration: PT60M
+learning_outcomes:
+  - id: series-direct-comparison
+    statement: "Prove convergence or divergence with an inequality in the useful direction, and bound a tail with it."
+  - id: series-limit-comparison
+    statement: "Choose a comparison series from dominant terms and carry out a limit comparison."
+completion:
+  all:
+    - activity: comp-notes
+      requirement: viewed
+    - activity: comp-check
+      requirement: passed
+      minimum_score: 0.7
+---
+
+:::mcf-activity
+type: notes
+id: comp-notes
+title: "Measure it against something you know"
+:::
+
+## Which terms matter?
+
+$\displaystyle\sum\frac{2n^2+n}{\sqrt{n^7+5}}$ has no friendly integral. But for $n=1000$ the $+n$ and the $+5$ are invisible: the term is practically $\frac{2n^2}{n^{7/2}}=\frac2{n^{3/2}}$. So the series ought to behave like a p-series with $p=\frac32$ and converge. The comparison tests turn that guess into a proof.
+
+**In this lesson all terms are positive** (at least from some point on). Positive terms make the partial sums increase, so there are only two possibilities: they are bounded and converge, or they go to infinity.
+
+## Direct comparison
+
+> Let $0\le a_n\le b_n$ for all large $n$.
+> - If $\sum b_n$ converges, then $\sum a_n$ converges.
+> - If $\sum a_n$ diverges, then $\sum b_n$ diverges.
+
+*Why:* the partial sums of the smaller series stay below those of the larger one. A ceiling for the larger is a ceiling for the smaller, and if the smaller has no ceiling neither does the larger.
+
+As with integrals, the other two combinations are worthless. "Smaller than a divergent series" and "larger than a convergent series" prove nothing.
+
+Inequalities that come up all the time:
+
+- making a denominator bigger makes the fraction smaller: $\frac1{n^2+5}<\frac1{n^2}$,
+- $-1\le\sin n,\cos n\le1$,
+- $1\le\ln n\le n$ for $n\ge3$, and more sharply: $\ln n<n^{q}$ for any $q>0$ once $n$ is large.
+
+## Worked example 1: three direct comparisons
+
+**(a)** $\displaystyle\sum\frac1{2^n+n}$. Since $2^n+n>2^n$, the terms are less than $\left(\frac12\right)^n$, a convergent geometric series. **Converges.**
+
+**(b)** $\displaystyle\sum\frac{3+\cos n}n$. Here $3+\cos n\ge2$, so the terms are at least $\frac2n$, and $\sum\frac2n$ diverges. **Diverges.**
+
+**(c)** $\displaystyle\sum\frac{\ln n}{n^2}$. It is *larger* than $\frac1{n^2}$, which is useless. Trade some power for the logarithm: for large $n$, $\ln n<\sqrt n$, so $\frac{\ln n}{n^2}<\frac{\sqrt n}{n^2}=\frac1{n^{3/2}}$. **Converges.** The trick is to give away part of the surplus: $p=2$ had room to spare.
+
+## Limit comparison
+
+What about $\sum\frac1{n^2-5n+7}$? For $n\ge2$ the terms are larger than $\frac1{n^2}$, the useless direction, although the $-5n+7$ obviously shouldn't matter.
+
+> **Limit comparison test.** Let $a_n,b_n>0$ and $\displaystyle L=\lim_{n\to\infty}\frac{a_n}{b_n}$.
+> If $0<L<\infty$, then $\sum a_n$ and $\sum b_n$ both converge or both diverge.
+
+*Why:* for large $n$ the ratio lies between $\frac L2$ and $2L$, so $\frac L2b_n<a_n<2Lb_n$. Now use direct comparison, which doesn't care about constant factors.
+
+There are two one-way extras. If $L=0$ and $\sum b_n$ converges, then $\sum a_n$ converges. If $L=\infty$ and $\sum b_n$ diverges, then $\sum a_n$ diverges.
+
+**Recipe.** Keep the dominant term of the numerator and of the denominator. That is your $b_n$. Compute $L$. Name the verdict for $\sum b_n$, and why. Conclude.
+
+## Worked example 2: prove the opening guess
+
+With $b_n=\frac1{n^{3/2}}$,
+$$\frac{a_n}{b_n}=\frac{n^{3/2}(2n^2+n)}{\sqrt{n^7+5}}=\frac{2n^{7/2}+n^{5/2}}{n^{7/2}\sqrt{1+5/n^7}}=\frac{2+1/n}{\sqrt{1+5/n^7}}\to2 .$$
+$0<2<\infty$, and $\sum n^{-3/2}$ is a convergent p-series. So the series converges.
+
+## Worked example 3: small angles
+
+**Problem.** Do $\displaystyle\sum\sin\frac1n$ and $\displaystyle\sum\sin^2\frac1n$ converge?
+
+**Think.** For small $x$, $\sin x\approx x$, so the terms look like $\frac1n$ and $\frac1{n^2}$.
+
+**Prove.** All terms are positive, since $0<\frac1n\le1<\pi$. With $x=\frac1n\to0$: $\frac{\sin(1/n)}{1/n}\to1$, and squaring, $\frac{\sin^2(1/n)}{1/n^2}\to1$. The first series diverges with the harmonic series, and the second converges with $\sum\frac1{n^2}$.
+
+In the power series chapter you will get more of these replacements: $1-\cos x\approx\frac{x^2}2$, $e^x-1\approx x$, $\ln(1+x)\approx x$.
+
+## Comparison also bounds errors
+
+If $0\le a_n\le b_n$, then the tail of $\sum a_n$ is at most the tail of $\sum b_n$, which you may be able to sum or bound.
+
+**Example.** For $\sum\frac1{n^3+4}$, the error after 10 terms is less than $\sum_{n>10}\frac1{n^3}\le\int_{10}^\infty\frac{dx}{x^3}=0.005$.
+
+## Common mistakes
+
+- **Comparing the wrong way round.** Say the sentence: "smaller than a convergent one" or "larger than a divergent one". If you can't say one of these, start over.
+- **Dropping terms in an equation.** Write $\approx$ while you guess and a limit or an inequality when you prove. An exam answer that says only "it's basically $\frac1n$" earns little.
+- **Forgetting to say why $\sum b_n$ converges.**
+- **Reading $\frac1{n^{1+1/n}}$ as a p-series with $p>1$.** The exponent has to be a constant. Compare with $\frac1n$: the ratio is $n^{-1/n}\to1$, so it diverges.
+
+## Recap
+
+- Below convergent ⇒ converges. Above divergent ⇒ diverges.
+- $\lim\frac{a_n}{b_n}$ finite and positive ⇒ same fate.
+- $b_n$ = dominant term on top over dominant term at the bottom.
+- Logarithms lose to every positive power.
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: comp-practice
+title: "Practice"
+:::
+
+```mcf-question
+id: p1
+type: matching
+prompt: 'Match each series to the best comparison series.'
+premises:
+  - {id: m1, text: '$\displaystyle\sum\frac{n+4}{n^3-n+1}$'}
+  - {id: m2, text: '$\displaystyle\sum\frac{\sqrt n}{n+10}$'}
+  - {id: m3, text: '$\displaystyle\sum\frac{2^n+n}{3^n}$'}
+  - {id: m4, text: '$\displaystyle\sum\frac{n^2}{\sqrt{n^6+1}}$'}
+responses:
+  - {id: r1, text: '$\displaystyle\sum\frac1n$'}
+  - {id: r2, text: '$\displaystyle\sum\frac1{n^2}$'}
+  - {id: r3, text: '$\displaystyle\sum\frac1{\sqrt n}$'}
+  - {id: r4, text: '$\displaystyle\sum\left(\frac23\right)^n$'}
+answer: {m1: r2, m2: r3, m3: r4, m4: r1}
+scoring: partial
+hint: 'Keep only the fastest-growing term on top and at the bottom.'
+explanation: 'm1: $\frac n{n^3}$. m2: $\frac{n^{1/2}}n$. m3: $\frac{2^n}{3^n}$. m4: $\frac{n^2}{n^3}$. So m1 and m3 converge, and m2 and m4 diverge.'
+```
+
+```mcf-question
+id: p2
+type: multiple_select
+prompt: 'Which series converge?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{5+\sin n}{n^{1.1}}$'}
+  - {id: b, text: '$\displaystyle\sum\frac{n-1}{n^2+3}$'}
+  - {id: c, text: '$\displaystyle\sum\frac1{\sqrt{n^3+n}}$'}
+  - {id: d, text: '$\displaystyle\sum\frac{\ln n}{\sqrt n}$'}
+  - {id: e, text: '$\displaystyle\sum\frac{n^5}{2^n}$'}
+answer: [a, c, e]
+scoring: partial
+hint: 'For (e), write $2^n=(\sqrt2)^n(\sqrt2)^n$.'
+explanation: '(a) At most $\frac6{n^{1.1}}$. (b) Like $\frac1n$, diverges. (c) At most $\frac1{n^{3/2}}$. (d) At least $\frac1{\sqrt n}$ for $n\ge3$, diverges. (e) $\frac{n^5}{(\sqrt2)^n}\to0$, so for large $n$ the terms are below $\left(\frac1{\sqrt2}\right)^n$.'
+```
+
+```mcf-question
+id: p3
+type: multiple_choice
+prompt: 'Which is a correct proof about $\displaystyle\sum_{n=2}^\infty\frac1{n^2-1}$?'
+options:
+  - {id: a, text: '$\frac1{n^2-1}>\frac1{n^2}$ and $\sum\frac1{n^2}$ converges, so it converges.', feedback: 'The conclusion is true, but being *larger* than a convergent series proves nothing.'}
+  - {id: b, text: '$\frac{1/(n^2-1)}{1/n^2}\to1$ and $\sum\frac1{n^2}$ converges, so it converges.', feedback: 'Correct.'}
+  - {id: c, text: '$\frac1{n^2-1}\to0$, so it converges.', feedback: 'So do the terms of the harmonic series.'}
+  - {id: d, text: '$\frac1{n^2-1}<\frac1n$ and $\sum\frac1n$ diverges, so it diverges.', feedback: 'Being smaller than a divergent series proves nothing.'}
+answer: b
+hint: 'Check the logic, not only the conclusion.'
+explanation: 'The limit comparison with $\frac1{n^2}$ gives $L=1$. (A direct comparison also works with $\frac1{n^2-1}\le\frac2{n^2}$ for $n\ge2$. And it telescopes.)'
+```
+
+```mcf-question
+id: p4
+type: numeric
+prompt: 'You compare $a_n=\dfrac{5n+1}{\sqrt{4n^6+n}}$ with $b_n=\dfrac1{n^2}$. Find $L=\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n}$.'
+answer: 2.5
+tolerance: {absolute: 0.005}
+hint: '$\sqrt{4n^6+n}=2n^3\sqrt{1+\frac1{4n^5}}$.'
+explanation: '$\dfrac{n^2(5n+1)}{2n^3\sqrt{1+1/(4n^5)}}\to\dfrac52$. Finite and positive, and $\sum\frac1{n^2}$ converges, so $\sum a_n$ converges.'
+```
+
+```mcf-question
+id: p5
+type: multiple_choice
+prompt: 'What happens to $\displaystyle\sum_{n=1}^\infty\left(1-\cos\frac1n\right)$?'
+options:
+  - {id: a, text: 'It diverges, like $\sum1$.', feedback: 'As $n\to\infty$, $\cos\frac1n\to1$, so the terms tend to 0.'}
+  - {id: b, text: 'It diverges, like $\sum\frac1n$.', feedback: 'Near 0, $1-\cos x$ is quadratic in $x$, not linear.'}
+  - {id: c, text: 'It converges, like $\sum\frac1{2n^2}$.', feedback: 'Correct.'}
+  - {id: d, text: 'It converges, like $\sum\frac1{n^3}$.', feedback: 'Compute $\lim_{x\to0}\frac{1-\cos x}{x^2}$.'}
+answer: c
+hint: 'Find $\lim_{x\to0}\frac{1-\cos x}{x^2}$ with L''Hôpital''s rule.'
+explanation: '$\lim_{x\to0}\frac{1-\cos x}{x^2}=\lim\frac{\sin x}{2x}=\frac12$. So the terms compare with $\frac1{n^2}$, $L=\frac12$, and the series converges.'
+```
+
+```mcf-question
+id: p6
+type: numeric
+prompt: 'You add the terms $n=1$ to $4$ of $\displaystyle\sum\frac1{5^n+n}$. Bound the error by comparing the tail with a geometric series. Give the bound to 4 decimal places.'
+answer: 0.0004
+tolerance: {absolute: 0.00003}
+hint: 'The tail starts at $n=5$. What is $\sum_{n\ge5}5^{-n}$?'
+explanation: '$\displaystyle\sum_{n=5}^\infty\frac1{5^n}=\frac{5^{-5}}{1-\frac15}=\frac{0.00032}{0.8}=0.0004$.'
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: assessment
+id: comp-check
+title: "Check"
+passing_score: 0.7
+:::
+
+```mcf-question
+id: c1
+type: numeric
+prompt: 'The series $\displaystyle\sum\frac{\sqrt n}{n^p+1}$ converges exactly when $p$ is greater than which number?'
+answer: 1.5
+tolerance: {absolute: 0.005}
+explanation: 'For $p>0$ the terms behave like $n^{\frac12-p}=\frac1{n^{p-1/2}}$. This converges when $p-\frac12>1$, so $p>\frac32$.'
+```
+
+```mcf-question
+id: c2
+type: multiple_choice
+prompt: 'What is true of $\displaystyle\sum\frac1{n^{1+1/n}}$?'
+options:
+  - {id: a, text: 'It converges, because $1+\frac1n>1$.', feedback: 'The p-series rule needs a fixed exponent. This one slides down to 1.'}
+  - {id: b, text: 'It diverges by limit comparison with $\sum\frac1n$.', feedback: 'Correct.'}
+  - {id: c, text: 'It converges by limit comparison with $\sum\frac1{n^2}$.', feedback: 'The ratio with $\frac1{n^2}$ is $n^{1-1/n}\to\infty$, and that direction gives nothing for a convergent $b_n$.'}
+  - {id: d, text: 'It diverges by the divergence test.', feedback: 'The terms tend to 0.'}
+answer: b
+explanation: '$\dfrac{n^{-1-1/n}}{n^{-1}}=n^{-1/n}=\dfrac1{\sqrt[n]n}\to1$. So it shares the fate of the harmonic series.'
+```
+
+```mcf-question
+id: c3
+type: multiple_select
+prompt: 'Which series diverge?'
+options:
+  - {id: a, text: '$\displaystyle\sum\frac{2n+1}{n^2\ln n}$ (from $n=2$)'}
+  - {id: b, text: '$\displaystyle\sum\frac{e^{1/n}}{n}$'}
+  - {id: c, text: '$\displaystyle\sum\frac{\arctan n}{n^2+1}$'}
+  - {id: d, text: '$\displaystyle\sum\frac{n+3^n}{n+2^n}$'}
+  - {id: e, text: '$\displaystyle\sum\frac{\ln n}{n^{1.5}}$'}
+answer: [a, b, d]
+scoring: partial
+explanation: '(a) Larger than $\frac2{n\ln n}$, whose integral diverges. (b) Larger than $\frac1n$. (c) Below $\frac{\pi/2}{n^2}$, converges. (d) The terms tend to infinity. (e) For large $n$, $\ln n<n^{0.25}$, so the terms are below $\frac1{n^{1.25}}$: converges.'
+```
+
+```mcf-question
+id: c4
+type: numeric
+prompt: 'You compare $\displaystyle\sum\frac{\tan(3/n)}{\sqrt n}$ (from $n=2$) with $\displaystyle\sum\frac1{n^{3/2}}$. What is $L$?'
+answer: 3
+tolerance: {absolute: 0.005}
+explanation: '$\dfrac{\tan(3/n)\,n^{3/2}}{n^{1/2}}=n\tan\frac3n=3\cdot\dfrac{\tan(3/n)}{3/n}\to3$. Since $p=\frac32>1$, the series converges.'
+```
+
+```mcf-question
+id: c5
+type: true_false
+prompt: 'If $a_n,b_n>0$, $\sum b_n$ diverges and $\dfrac{a_n}{b_n}\to0$, then $\sum a_n$ converges.'
+answer: false
+explanation: 'Take $a_n=\frac1n$ and $b_n=\frac1{\sqrt n}$. The ratio tends to 0, $\sum b_n$ diverges, and so does $\sum a_n$. A limit of 0 helps only if $\sum b_n$ *converges*.'
+```
+
+:::mcf-end

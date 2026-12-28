@@ -158,6 +158,57 @@ def _():
     f = Fig((-.6, 9.6), (-.12, 1.6), 480, 310); P = lambda A: (lambda t: 1/(1+A*exp(-t)))
     f.axes((), ((1, 'M'), (.5, 'M/2')), 't', 'P').seg(0, 1, 9.3, 1, GREY, 1.6, '8 5').fn(P(30), 0, 9.2, BLUE, 3).fn(P(-.33), 0, 9.2, ORANGE, 3)
     t = log(30); return f.seg(0, .5, t, .5, GREY, 1.3, '4 4').dot(t, .5, GREEN).text(t, .5, 'fastest growth', GREEN, 17, anchor='start', dx=12, dy=8).text(2.2, 1.3, 'starts above M', ORANGE, 16, anchor='start').text(5.4, .22, 'starts small', BLUE, 16, dx=-120, dy=8)
+@figure('seq-monotone', 'An increasing bounded sequence', 'Dots of an increasing sequence approach a dashed line at height L from below.')
+def _():
+    f = Fig((-.6, 13), (-.12, 1.28), 480, 300); g = lambda n: 1-.85*.72**(n-1)
+    f.rect(6.5, .86, 12.6, 1, LGREEN, 'none', 0).axes(((1, '1'), (4, '4'), (6.5, 'N'), (12, '12')), ((1, 'L'),), 'n', 'aₙ').seg(0, 1, 12.6, 1, ORANGE, 2, '8 5')
+    for i in range(1, 13): f.dot(i, g(i), BLUE)
+    return f.text(6.4, 1.1, 'ceiling: no term gets above it', ORANGE, 17).text(9.5, .7, 'all terms after N', GREEN, 17).text(9.5, .59, 'are in this band', GREEN, 17)
+
+@figure('geometric-square', 'One half plus one quarter plus one eighth', 'A unit square divided into rectangles of area 1/2, 1/4, 1/8, 1/16, 1/32 and so on.')
+def _():
+    f = Fig((0, 1), (0, 1), 340, 340, pad=(10, 10, 10, 10), equal=True); x0, y0, w, h = 0., 0., 1., 1.; cols = [LBLUE, LORANGE, LGREEN, LGREY]
+    for k in range(9):
+        if k % 2 == 0: a = (x0, y0, x0+w/2, y0+h); x0 += w/2; w /= 2
+        else: a = (x0, y0+h/2, x0+w, y0+h); h /= 2
+        f.rect(*a, cols[k % 4], INK, 1.8)
+        if k < 6: f.text((a[0]+a[2])/2, (a[1]+a[3])/2, f'1/{2**(k+1)}', size=(30, 26, 22, 19, 15, 13)[k], dy=7)
+    return f
+
+@figure('integral-test', 'Rectangles under and over a decreasing curve', 'Two panels of a decreasing curve with unit-width rectangles: under the curve with heights a2, a3, a4 and over the curve with heights a1, a2, a3.')
+def _():
+    f = Fig((0, 10.6), (-.35, 2.6), 520, 300, pad=(8, 8, 26, 8)); g = lambda v: 2/v**.8
+    for off, right in ((.2, True), (5.7, False)):
+        for i in range(1, 4):
+            h = g(i+1) if right else g(i)
+            f.rect(off+i, 0, off+i+1, h, LBLUE if right else LORANGE).text(off+i+.5, .25, 'a'+'₁₂₃₄'[i if right else i-1], size=19)
+        f.fn(lambda v: g(v-off), off+.82, off+4.7, INK, 2.8).arrow(off+.2, 0, off+4.8, 0, INK, 1.5).arrow(off+.4, -.05, off+.4, 2.5, INK, 1.5)
+        for i in range(1, 5): f.text(off+i, 0, str(i), size=15, dy=19)
+        f.text(off+2.9, 2.3, 'sum below area' if right else 'sum above area', BLUE if right else ORANGE, 18)
+    return f.text(3.75, 1.2, 'y = f(x)', INK, 16, italic=True).text(9.3, 1.2, 'y = f(x)', INK, 16, italic=True)
+
+@figure('alternating-band', 'Partial sums of an alternating series', 'Partial sums of 1 - 1/2 + 1/3 - ... jump above and below the limit with shrinking jumps.')
+def _():
+    f = Fig((-.4, 8.6), (.36, 1.12), 480, 310); S = log(2); s = 0; pts = []
+    for i in range(1, 9): s += (-1)**(i+1)/i; pts.append((i, s))
+    f.axes(tuple(range(1, 9)), ((S, 'S'),), 'n', 'sₙ', y0=.42).seg(0, S, 8.4, S, GREEN, 2, '8 5').path(pts, GREY, 1.6)
+    for i, v in pts: f.dot(i, v, ORANGE if i % 2 else BLUE, 5)
+    f.text(1, 1, 's₁', ORANGE, 18, dx=18, dy=4).text(2, .5, 's₂', BLUE, 18, dx=20, dy=4).text(3, .8333, 's₃', ORANGE, 18, dx=6, dy=-12).text(4, .5833, 's₄', BLUE, 18, dx=2, dy=24)
+    return f.text(5.8, .95, 'odd sums come down', ORANGE, 17).text(6.5, .5, 'even sums go up', BLUE, 17)
+
+@figure('convergence-interval', 'Interval of convergence', 'A number line centred at c. Between c minus R and c plus R the series converges absolutely, outside it diverges, and the two endpoints carry question marks.')
+def _():
+    f = Fig((0, 10), (0, 3), 500, 170, pad=(8, 8, 6, 6)); f.seg(.2, 1.4, 9.8, 1.4, ORANGE, 5).seg(2.6, 1.4, 7.4, 1.4, GREEN, 7).dot(5, 1.4, INK, 5)
+    for v, t in ((2.6, 'c − R'), (7.4, 'c + R')): f.dot(v, 1.4, INK, 7, hollow=True).text(v, .55, t, size=19, dy=5).text(v, 2.0, 'test it', INK, 17, dy=4)
+    return f.text(5, .55, 'c', size=20, dy=5, italic=True).text(5, 2.0, 'converges', GREEN, 19, dy=4).text(1.1, 2.0, 'diverges', ORANGE, 18, dy=4).text(8.95, 2.0, 'diverges', ORANGE, 18, dy=4)
+
+@figure('taylor-sine', 'Taylor polynomials of the sine', 'The sine curve with its Taylor polynomials of degree 1, 3, 5 and 7 at 0. Each follows the sine further out before it leaves.')
+def _():
+    f = Fig((-.4, 7.4), (-2.3, 2.6), 500, 340); P = lambda m: (lambda v: sum((-1)**k*v**(2*k+1)/math.factorial(2*k+1) for k in range(m)))
+    f.axes(((pi, 'π'), (2*pi, '2π')), (-1, 1)).fn(sin, 0, 7.1, INK, 3.4)
+    for m, c in ((1, GREY), (2, ORANGE), (3, GREEN), (4, BLUE)): f.fn(P(m), 0, 7.1, c, 2.2, n=400)
+    return f.text(2.05, 2.3, 'T₁', GREY, 18).text(3.35, -1.95, 'T₃', ORANGE, 18, dx=8).text(4.35, 2.0, 'T₅', GREEN, 18).text(4.6, -2.0, 'T₇', BLUE, 18).text(6.6, .75, 'sin x', INK, 18, italic=True)
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for i, d in DRAW.items(): d().save(f'{OUT}/{i}.svg', META[i][0])

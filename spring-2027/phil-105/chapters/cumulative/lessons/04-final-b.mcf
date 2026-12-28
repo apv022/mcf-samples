@@ -1,0 +1,497 @@
+---
+id: final-b
+title: 'Final-style test B'
+description: 'A second test over the whole course: twenty-one new questions and a written one.'
+estimated_duration: PT150M
+---
+
+:::mcf-activity
+type: assessment
+id: final-b-test
+title: 'Test B: 100 minutes'
+evaluation: automatic
+passing_score: 0.7
+:::
+
+The same scope and rules as test A. Leave some days between the two, and spend them on what test A showed you.
+
+```mcf-question
+id: q1
+type: multiple_choice
+prompt: 'The bridge has been closed since noon, and everyone at the roadblock knows it. In which reply is the speaker giving an **argument**?'
+options:
+  - id: a
+    text: '"If the railing has been hit, they have to close it, and they''ll have to keep it closed until somebody has had a look at it and signed the form."'
+    feedback: 'A conditional, with neither part asserted.'
+  - id: b
+    text: '"It''s closed, and the detour goes by the mill."'
+    feedback: 'Two pieces of information, with neither supporting the other.'
+  - id: c
+    text: '"They won''t reopen it today. The inspectors have only just arrived, and an inspection takes six hours."'
+    feedback: 'Right: whether it will reopen today is open, and reasons are given.'
+  - id: d
+    text: '"It''s closed because a truck hit the railing."'
+    feedback: 'That explains a fact which everybody accepts.'
+answer: c
+hint: 'In which reply is a claim in doubt being supported?'
+explanation: |-
+  Nobody at the roadblock doubts that the bridge is closed, so reasons for *that* would be explanations. When it will reopen isn't known, and the first speaker supports a prediction about it.
+```
+
+```mcf-question
+id: q2
+type: multiple_choice
+prompt: |-
+  "Teresa is allergic to nuts. So she shouldn't eat the granola." Which pair of unstated premises makes this a good argument, and no stronger than it need be?
+options:
+  - id: a
+    text: 'Teresa doesn''t like granola; people should eat what they like.'
+    feedback: 'A different argument.'
+  - id: b
+    text: 'All granola contains nuts; nobody should ever take a risk.'
+    feedback: 'Both are too strong, and both are false.'
+  - id: c
+    text: 'The granola contains nuts, or may well do; people shouldn''t eat what is likely to make them ill.'
+    feedback: 'Right: a fact about the granola, and a modest evaluative link.'
+  - id: d
+    text: 'Nuts are unhealthy; granola is unhealthy, and people with an allergy should take more care over their health than others do.'
+    feedback: 'Neither is about Teresa''s allergy.'
+answer: c
+hint: 'You need something about the granola, and something that leads to "shouldn''t".'
+explanation: |-
+  The stated premise is about Teresa. One missing piece links the allergy to this food, and the other links likely harm to what she should do. The modest versions are easy to accept, and the first is easy to check on the label.
+```
+
+```mcf-question
+id: q3
+type: multiple_select
+prompt: 'An argument is valid, and one of its premises is false. What follows? Choose all that apply.'
+options:
+  - id: a
+    text: 'Correcting the false premise would make the argument invalid.'
+  - id: b
+    text: 'The argument is unsound.'
+  - id: c
+    text: 'Its conclusion is false.'
+  - id: d
+    text: 'Its conclusion might still be true.'
+  - id: e
+    text: 'There''s a possible case in which its premises are all true and its conclusion is false.'
+answer: [b, d]
+scoring: partial
+hint: 'Keep the form and the facts apart.'
+explanation: |-
+  Soundness needs validity and true premises, so the argument is unsound. A false premise takes away the support and leaves the truth of the conclusion open. The fourth option describes an *invalid* argument. Whether a corrected version is valid depends on what the correction is.
+```
+
+```mcf-question
+id: q4
+type: multiple_choice
+prompt: '"The motor stops whenever the guard is lifted. The motor hasn''t stopped. So the guard hasn''t been lifted." Which assessment is right?'
+options:
+  - id: a
+    text: 'Valid: it affirms the consequent.'
+    feedback: 'That form is invalid, and it isn''t the form here.'
+  - id: b
+    text: 'Invalid: the motor may stop for other reasons, such as a power cut or a worn belt, so we can''t tell anything about the guard.'
+    feedback: 'It may, but the argument goes from the motor *not* stopping.'
+  - id: c
+    text: 'Invalid: it denies the antecedent.'
+    feedback: 'The antecedent is "the guard is lifted". It is the consequent that''s denied.'
+  - id: d
+    text: 'Valid: "whenever the guard is lifted" introduces a sufficient condition, and this is modus tollens.'
+    feedback: 'Right.'
+answer: d
+hint: 'Write "whenever G, S" as an if-then claim.'
+explanation: |-
+  $G\to S$, $\neg S$, so $\neg G$. If the guard had been lifted, the motor would have stopped, and it hasn't. If the safety switch is broken, then the first premise is false, and that would be a problem with soundness.
+```
+
+```mcf-question
+id: q5
+type: numeric
+prompt: 'How many of these four claims follow validly from $P\to Q$ and $\neg Q\lor R$? (a) $P\to R$; (b) $\neg R\to\neg P$; (c) $R\to P$; (d) $Q\to R$.'
+answer: 3
+unit: 'claims'
+tolerance:
+  absolute: 0.01
+hint: 'Rewrite $\neg Q\lor R$ as a conditional.'
+explanation: |-
+  $\neg Q\lor R$ is equivalent to $Q\to R$, so (d) follows. With $P\to Q$ it gives $P\to R$, which is (a), and (b) is the contrapositive of (a). (c) is the converse of (a), and fails when $R$ is true and $P$ is false. So three follow.
+```
+
+```mcf-question
+id: q6
+type: numeric
+prompt: |-
+  On a three-circle Venn diagram there are seven regions inside the circles. How many of them are shaded when both "All S are M" and "No M are P" have been drawn?
+answer: 4
+unit: 'regions'
+tolerance:
+  absolute: 0.01
+hint: 'How many regions does each premise shade? Do they overlap?'
+explanation: |-
+  "All S are M" shades the parts of S outside M: S only, and S with P only. "No M are P" shades the overlap of M and P: all three, and P with M only. These are four different regions. What is left shows that no S are P, so the conclusion "No S are P" follows.
+```
+
+```mcf-question
+id: q7
+type: multiple_choice
+prompt: |-
+  A newspaper prints: "Only 12% of tenants said that they were 'very satisfied' with their landlord." The same survey found that 61% were "satisfied". What is the most accurate comment?
+options:
+  - id: a
+    text: 'The figure is true but framed: 73% were satisfied or very satisfied, and leaving that out gives the wrong impression.'
+    feedback: 'Right.'
+  - id: b
+    text: 'Surveys of tenants are worthless.'
+    feedback: 'Nothing here supports that.'
+  - id: c
+    text: 'The newspaper has printed a false number.'
+    feedback: '12% is what the survey found.'
+  - id: d
+    text: 'The figure shows that landlords are doing a bad job, since a landlord who does a good job should have tenants who are very satisfied with it.'
+    feedback: 'That''s just the impression that the framing invites.'
+answer: a
+hint: 'Add the two groups together.'
+explanation: |-
+  $12\%+61\% = 73\%$. "Only" and the choice of the top category make the result look bad. Someone on the landlords' side could print "73% satisfied" and leave out how few were *very* satisfied. A fair report gives the whole breakdown.
+```
+
+```mcf-question
+id: q8
+type: multiple_choice
+prompt: 'Three websites report that a town''s old mill will be torn down. Which finding makes this count as **one** source and not three?'
+options:
+  - id: a
+    text: 'All three give the same date for the demolition.'
+    feedback: 'Independent sources reporting the truth would agree as well.'
+  - id: b
+    text: 'All three cite the same anonymous post.'
+    feedback: 'Right: they stand or fall together.'
+  - id: c
+    text: 'One of the three got a small detail wrong.'
+    feedback: 'It bears on that site''s accuracy, and not on whether they''re independent.'
+  - id: d
+    text: 'The three sites have different owners.'
+    feedback: 'If anything, this suggests independence.'
+answer: b
+hint: 'Where did each of them get it?'
+explanation: |-
+  Agreement is impressive when each source would have found out separately. If all rest on one post, then its reliability is all that we have, and that can't be judged. A call to the owner or the council's list of permits would be independent evidence.
+```
+
+```mcf-question
+id: q9
+type: multiple_select
+prompt: 'Which of these arguments are fallacious **as stated**? Choose all that apply.'
+options:
+  - id: a
+    text: '"If you let your son choose his own bedtime, he''ll choose his own school next, and he''ll end up in jail."'
+  - id: b
+    text: '"Our supplier has missed five of its last six delivery dates, so let''s have a second supplier ready."'
+  - id: c
+    text: '"Nobody has proved that the letter is a forgery, so it''s authentic."'
+  - id: d
+    text: '"The only two keys are yours and mine. I didn''t open the safe, and it hasn''t been forced. So you or somebody with your key opened it."'
+  - id: e
+    text: '"The new menu has been criticized by people who work for a rival restaurant. So the new menu is excellent."'
+answer: [a, c, e]
+scoring: partial
+hint: 'Which have a respectable twin, and is the missing piece there?'
+explanation: |-
+  Critics with an interest may be biased, but that doesn't make the menu excellent. The links from bedtime to jail are only asserted. Failure to prove forgery leaves the question open. The safe argument lists the options and rules out the others. The supplier's record is relevant, and the conclusion is modest.
+```
+
+```mcf-question
+id: q10
+type: numeric
+prompt: 'One class of 30 students averaged 72 on a test, and another class of 20 students averaged 62. What is the average of all 50 students?'
+answer: 68
+unit: 'marks'
+tolerance:
+  absolute: 0.05
+hint: 'The larger class counts for more.'
+explanation: |-
+  $\dfrac{30\times72+20\times62}{50} = \dfrac{2160+1240}{50} = \dfrac{3400}{50} = 68$. Averaging the two averages would give 67, which would be right only for classes of the same size.
+```
+
+```mcf-question
+id: q11
+type: multiple_choice
+prompt: |-
+  In a village of 100 households, 99 earn between \$40 000 and \$60 000 a year. Then a household earning \$20 million moves out. What happens to the average income of the village?
+options:
+  - id: a
+    text: 'The median falls sharply and the mean hardly changes.'
+    feedback: 'It''s the mean that takes account of the size of an extreme value.'
+  - id: b
+    text: 'The mean and the median both fall sharply.'
+    feedback: 'The household in the middle is still an ordinary one.'
+  - id: c
+    text: 'Neither changes much.'
+    feedback: '\$20 million shared among 100 households adds \$200 000 to the mean.'
+  - id: d
+    text: 'The mean falls sharply and the median hardly changes.'
+    feedback: 'Right.'
+answer: d
+hint: 'Which average uses the *size* of the largest value?'
+explanation: |-
+  The one large income raised the mean by $20\,000\,000/100 = 200\,000$ dollars. Without it, the mean is back between 40 000 and 60 000. The median is the middle household, and it was an ordinary one before and after. "Average income in the village collapses" would be true of the mean, and very misleading.
+```
+
+```mcf-question
+id: q12
+type: multiple_choice
+prompt: |-
+  A random sample of 400 voters finds 53% in favour of a new library. A headline says, "Majority backs library." Using $1/\sqrt n$, what is the best comment?
+options:
+  - id: a
+    text: 'The poll is useless, since 400 is too few to tell us anything about a whole city, however carefully the 400 were chosen and questioned.'
+    feedback: 'It narrows support to about ten points, which is useful.'
+  - id: b
+    text: 'The headline is right, since 53% is more than half.'
+    feedback: 'More than half of the *sample*. The headline is about the voters.'
+  - id: c
+    text: 'The headline is wrong, since the majority must be against.'
+    feedback: '53% is still more likely to come from a majority in favour than from a minority.'
+  - id: d
+    text: 'The margin is about 5 points, so support could plausibly be anywhere from 48% to 58%, and a majority isn''t established.'
+    feedback: 'Right.'
+answer: d
+hint: '$1/\sqrt{400}$ is what?'
+explanation: |-
+  $1/\sqrt{400} = 1/20 = 5$ points, so the interval runs from 48% to 58%. The best estimate is still 53%, and a majority in favour is likelier than not. "Library slightly ahead in poll" would be a fair headline.
+```
+
+```mcf-question
+id: q13
+type: multiple_choice
+prompt: |-
+  Children who own many books do better at school. A foundation concludes that sending ten books to every home would raise school results. What is the most important rival explanation of the pattern?
+options:
+  - id: a
+    text: 'Books are expensive.'
+    feedback: 'It might explain who owns them, but this alone doesn''t account for better results.'
+  - id: b
+    text: 'Parents who read and who value education buy more books, **and** help their children in other ways.'
+    feedback: 'Right: a common cause. Then books alone might change little.'
+  - id: c
+    text: 'Children who own many books have less room for toys.'
+    feedback: 'It doesn''t explain the results.'
+  - id: d
+    text: 'Some children with few books do well, and some children with many books do badly, so there''s no link that needs explaining.'
+    feedback: 'The claim is about a tendency.'
+answer: b
+hint: 'What could lead both to more books and to better results?'
+explanation: |-
+  If the parents are the common cause, then sending books changes the sign and not what it's a sign of. Reverse cause is possible as well (good readers ask for books). To find out, send books to homes chosen by lot, and compare results a few years later.
+```
+
+```mcf-question
+id: q14
+type: multiple_choice
+prompt: |-
+  Two loaves were made from the same dough on the same day.
+
+  | Loaf | Same flour | Same yeast | Proved in the fridge overnight | Sour taste? |
+  |---|---|---|---|---|
+  | 1 | yes | yes | yes | yes |
+  | 2 | yes | yes | no | no |
+
+  Which of Mill's methods applies, and what does it suggest?
+options:
+  - id: a
+    text: 'Concomitant variation: more time gives more taste.'
+    feedback: 'This would need several lengths of time, and here there are only two cases.'
+  - id: b
+    text: 'The method of agreement: the flour caused it.'
+    feedback: 'The loaf without the taste had the same flour.'
+  - id: c
+    text: 'The method of difference: the night in the fridge caused the sour taste.'
+    feedback: 'Right: the cases are alike except for that.'
+  - id: d
+    text: 'The method of residues: the yeast caused it, once the flour has been subtracted.'
+    feedback: 'Nothing has been subtracted, and both loaves had the same yeast.'
+answer: c
+hint: 'In how many respects do the two loaves differ?'
+explanation: |-
+  One case has the effect and the other lacks it, and the only listed difference is the cold proof. The conclusion depends on there being no *unlisted* difference: loaf 1 also had more time, so it might be time and not cold. A third loaf left overnight at room temperature would separate the two.
+```
+
+```mcf-question
+id: q15
+type: multiple_choice
+prompt: |-
+  A trial of a sleep app reports, "Users slept 4 minutes longer on average than the control group ($p<0.001$, 40 000 participants)." What is the best summary?
+options:
+  - id: a
+    text: 'The result is probably due to chance, since 4 minutes is so little, and nobody would notice it.'
+    feedback: 'With 40 000 participants, chance is a poor explanation.'
+  - id: b
+    text: 'A difference this big would be very unlikely if the app had no effect, but the effect is small.'
+    feedback: 'Right: significance and importance are different things.'
+  - id: c
+    text: 'There''s less than a 0.1% chance that the app doesn''t work.'
+    feedback: 'The usual misreading of a p-value.'
+  - id: d
+    text: 'The app has a big effect, since $p$ is very small.'
+    feedback: 'A small $p$ can come from a huge sample with a tiny effect.'
+answer: b
+hint: 'What does a p-value measure? What doesn''t it measure?'
+explanation: |-
+  With 40 000 people even a small average difference stands out from chance. Whether four minutes is worth a subscription is another question, and it's answered by looking at the size of the effect.
+```
+
+```mcf-question
+id: q16
+type: numeric
+prompt: |-
+  A shed has three independent smoke detectors. Each has a 70% chance of detecting a small fire. What is the probability that **at least one** of them detects it? Give a decimal rounded to two places.
+answer: 0.97
+tolerance:
+  absolute: 0.006
+hint: 'Work out the chance that all of them miss it.'
+explanation: |-
+  Each misses with probability 0.3, and $0.3^3 = 0.027$. So at least one detects it with probability $1-0.027 = 0.973\approx0.97$. If all three run off one battery, they aren't independent, and the figure is too high.
+```
+
+```mcf-question
+id: q17
+type: numeric
+prompt: |-
+  A table shows 200 patients.
+
+  | | Took the drug | Didn't take it |
+  |---|---|---|
+  | Got better | 48 | 60 |
+  | Didn't get better | 32 | 60 |
+
+  What is $P(\text{got better}\mid\text{took the drug})$? Give a decimal.
+answer: 0.6
+tolerance:
+  absolute: 0.005
+hint: 'Which column is the "given"?'
+explanation: |-
+  Of the $48+32 = 80$ who took it, 48 got better, and $48/80 = 0.6$. Of those who didn't, $60/120 = 0.5$ got better. Note that *more* people without the drug got better (60 against 48), but only because there were more of them. And $P(\text{took the drug}\mid\text{got better}) = 48/108\approx0.44$ is a different quantity.
+```
+
+```mcf-question
+id: q18
+type: numeric
+prompt: |-
+  A gardener starts with a 20% probability that her soil is short of iron. She notices yellow leaves, which are 4 times as likely with an iron shortage as without. A home test then comes out positive, which is 3 times as likely with a shortage as without. Treat the two as independent, given the state of the soil. What is the probability of a shortage now? Give a decimal.
+answer: 0.75
+tolerance:
+  absolute: 0.005
+hint: 'Multiply the prior odds by both likelihood ratios.'
+explanation: |-
+  Prior odds $0.2/0.8 = 1/4$. Then $\frac14\times4\times3 = 3$, so the probability is $3/(3+1) = 0.75$. Neither piece of evidence is conclusive, and together they take her from "probably not" to "probably".
+```
+
+```mcf-question
+id: q19
+type: multiple_choice
+prompt: |-
+  A theatre has spent \$80 000 on a show. Finishing it would cost another \$30 000, and it's now expected to bring in \$20 000. The director says, "We can't throw away \$80 000." What is the best reply?
+options:
+  - id: a
+    text: 'The \$80 000 is gone either way. From here on, finishing costs \$10 000 more than it brings in, so stop unless there''s some other benefit.'
+    feedback: 'Right.'
+  - id: b
+    text: 'The show should never have been started.'
+    feedback: 'Perhaps so. It doesn''t help with the choice that has to be made now.'
+  - id: c
+    text: 'Finish it, because then only \$90 000 is lost, and not \$110 000.'
+    feedback: 'Stopping now loses \$80 000, which is less than \$90 000.'
+  - id: d
+    text: |-
+      Finish it, since the more has been spent, the closer it is to success, and a show that is nearly ready has a far better chance of paying back what was put into it.
+    feedback: 'Past spending doesn''t raise the expected income.'
+answer: a
+hint: 'Compare the two futures.'
+explanation: |-
+  Finish: $-30\,000+20\,000 = -10\,000$ from now on. Stop: 0 from now on. The money already spent is the same in both and drops out. That's what "ignore sunk costs" means. Reputation or a promise to the actors could be reasons to finish, and they should be stated as such.
+```
+
+```mcf-question
+id: q20
+type: multiple_choice
+prompt: |-
+  Farah can pay \$50 for a forecast before she decides whether to pick her fruit early. Whatever the forecast says, she'd pick early, because her truck is only available this week. What is the forecast worth to her?
+options:
+  - id: a
+    text: 'Nothing for this decision, since it couldn''t change what she does.'
+    feedback: 'Right.'
+  - id: b
+    text: 'A great deal, since more information is always better.'
+    feedback: 'Information helps a decision only if some result would change it.'
+  - id: c
+    text: '\$50, since that''s its price.'
+    feedback: 'The price is what it costs, and not what it is worth to her.'
+  - id: d
+    text: 'It depends on how accurate the forecast is: the more accurate, the more it''s worth.'
+    feedback: 'Even a perfect forecast would leave her choice as it is.'
+answer: a
+hint: 'Which action follows from each possible forecast?'
+explanation: |-
+  Information is worth paying for when at least one possible result would lead you to choose differently. Here every result leads to the same action. If she could hire another truck next week, the answer might change.
+```
+
+```mcf-question
+id: q21
+type: multiple_choice
+prompt: |-
+  Someone holds the principle, "It's wrong to treat people differently on the basis of something they can't change." Which case shows best that it needs refining?
+options:
+  - id: a
+    text: 'A shop gives a discount to everybody who comes before noon.'
+    feedback: 'Anyone can come before noon.'
+  - id: b
+    text: 'A film that casts a ten-year-old as a ten-year-old turns down a man of fifty.'
+    feedback: 'Right: he can''t change his age, and refusing him doesn''t seem wrong.'
+  - id: c
+    text: 'A landlord refuses tenants because of where they were born.'
+    feedback: 'The principle says that this is wrong, and most people agree.'
+  - id: d
+    text: 'A teacher marks down a student for handing in work late without a reason.'
+    feedback: 'The student could have changed that, so the principle doesn''t apply.'
+answer: b
+hint: 'The case must be covered by the principle, and its verdict must seem mistaken.'
+explanation: |-
+  Age can't be changed, and the film treats him differently because of it, so the principle condemns the casting. That seems wrong, because age matters to the role. A refined version: "...on the basis of something that they can't change *and that isn't relevant to the purpose*." The landlord case still comes out as wrong.
+```
+
+:::mcf-end
+
+:::mcf-activity
+type: practice
+id: final-b-written
+title: 'Written question (40 minutes)'
+:::
+
+```mcf-question
+id: w1
+type: essay
+prompt: |-
+  Choose **one** of these claims and argue for it **or** against it in 300 to 450 words. State your thesis at once, give one developed reason with its evaluative premise, put the best objection and reply to it.
+
+  1. Restaurants should have to say on the menu which dishes were made elsewhere and only reheated on the spot.
+  2. It's sometimes right to break a promise in order to do a greater good for a stranger.
+minimum_words: 220
+hint: 'One reason, developed, beats three that are only mentioned. For the second claim, make up a case and vary it.'
+explanation: |-
+  **A model answer (claim 1, for).** *Restaurants should have to say on the menu which dishes were made elsewhere and only reheated on the spot.*
+
+  *My reason is about what customers are led to believe. When people order in a restaurant, and especially when the menu says "our famous lasagne", most take it that the dish was cooked there. That's part of what they're paying for. If it came from a factory, then they've paid for something that they didn't get, and only the restaurant knew. I take it that a seller shouldn't profit from a false belief that it has encouraged and could easily correct. A small mark beside the dish would correct it at almost no cost. I'm assuming that most customers do have this belief. If a survey showed that they expect factory food and don't care, my reason would disappear.*
+
+  *The strongest objection is that there is no clear line. Nearly every kitchen buys something ready-made: bread, stock, ice cream, frozen peas. If all of it has to be marked, menus will be covered in marks that tell nobody anything. If only some of it has to be, inspectors and cooks will argue for ever about what counts as "made elsewhere".*
+
+  *The objection is right that the rule needs a definition. But a vague edge doesn't make a rule useless, as speed limits show: nobody thinks that there's a natural line at 50, and we draw one because we need one. The rule could apply only where the main part of a dish arrives fully cooked. Bread and peas would then be left out, and the lasagne would be in. Some hard cases will remain, and small restaurants may need advice on them. I think that this is a price worth paying, since the plain cases, where a customer is most misled, are also the most common. So my claim, more exactly, is that a dish should be marked when its main part arrives fully cooked.*
+
+  **Why it scores well.** The thesis is specific, and is made more exact at the end. The evaluative premise is stated ("a seller shouldn't profit..."). The factual assumption is admitted, and nothing is made up. The objection has a reason, and a supporter would sign it. The reply gives ground, answers with a parallel case, and says what cost remains. (One claim, that the plain cases are the most common, still needs support. A critic should press there.) An answer on the other side, or on claim 2, can score just as well.
+
+  **Marking (20).** Thesis 3; reason with evaluative premise 6; support and calibration 3; objection 3; reply 3; clarity 2.
+```
+
+:::mcf-end
