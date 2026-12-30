@@ -1,0 +1,36 @@
+lesson: integral-test
+insert:
+  - activity: inttest-notes
+    after: "For $0<p\\le1$ this is the integral test. For $p\\le0$ the terms don't tend to 0. Together with geometric series, p-series are the yardsticks for everything that follows. Don't confuse them: in $n^{-p}$ the variable is in the base, in $r^n$ it is in the exponent."
+    block: figure
+    content:
+      id: partial-sums
+      title: "Terms that vanish, sums that don't settle"
+      caption: 'Set $p=1$. The terms go to 0; do the sums level off? Find a $p$ for which they do before $N=10^4$. Then let the signs alternate.'
+      description: >-
+        Partial sums of the series with terms 1 over n to the power p, up to N = 10 000 terms, on a logarithmic axis. The band shows the bounds from
+        the integral test. For p above 1 the sums level off; for p = 1 they climb by about 2.3 for every factor of 10; for
+        smaller p they climb ever faster, although the terms still go to zero. With alternating signs the sums settle for every p shown.
+      parameters:
+        - {id: p, label: "Power $p$", value: 0.7, minimum: 0.5, maximum: 3, step: 0.1}
+        - {id: d, label: '$\log_{10}N$ (2 means $N=100$ terms)', value: 1, minimum: 0, maximum: 4, step: 0.1}
+        - {id: alt, type: boolean, label: "Alternating signs $+-+-\\cdots$", value: false}
+      definitions:
+        - {id: s, arguments: [m], expression: "sum(n, 1, m, if(alt and mod(n, 2) == 0, -1, 1)*n^(-p))"}
+        - {id: I, arguments: [u], expression: "if(abs(p - 1) < 0.001, ln(u), (u^(1 - p) - 1)/(1 - p))"}
+        - {id: N, expression: "round(10^d)", label: "Terms added $N$"}
+        - {id: aN, expression: "N^(-p)", label: "Size of the last term"}
+        - {id: sN, expression: "s(N)", label: "Partial sum $s_N$"}
+      views:
+        - type: plot
+          x: {label: N, minimum: 0.9, maximum: 12000, scale: log, ticks: [{value: 1, label: "1"}, {value: 10, label: "10"}, {value: 100, label: "10^2"}, {value: 1000, label: "10^3"}, {value: 10000, label: "10^4"}]}
+          y: {label: "s_N", minimum: 0, maximum: 12, ticks: 2}
+          marks:
+            - {type: area, expression: "I(x + 1)", to: "1 + I(x)", domain: [1, 10000], when: "not alt", series: 3, label: "between the integral bounds"}
+            - {type: point, repeat: {index: j, from: 0, to: "floor(10*d + 0.001)"}, x: "round(10^(j/10))", y: "s(round(10^(j/10)))", series: 1, label: "partial sums"}
+            - {type: point, x: N, y: sN, series: 2, label: "s_N now"}
+      observations: [N, aN, sN]
+      fallback:
+        table:
+          columns: ["series", "$s_{10}$", "$s_{100}$", "$s_{1000}$", "$s_{10\\,000}$"]
+          rows: [['$\sum n^{-0.5}$', 5.02, 18.59, 61.80, 198.54], ['$\sum n^{-1}$', 2.93, 5.19, 7.49, 9.79], ['$\sum n^{-1.5}$', 1.995, 2.413, 2.549, 2.592], ['$\sum n^{-2}$', 1.550, 1.635, 1.644, 1.645], ['$\sum(-1)^{n-1}n^{-1}$', 0.646, 0.688, 0.693, 0.693]]

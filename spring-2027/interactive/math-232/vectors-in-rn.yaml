@@ -1,0 +1,55 @@
+lesson: vectors-in-rn
+insert:
+  - activity: notes
+    after: 'If $\mathbf u$ and $\mathbf v$ in the plane are not parallel, they create a slanted grid that covers the whole plane, so every point can be reached. If they are parallel, every combination lies on a single line.'
+    block: figure
+    content:
+      id: span-explorer
+      title: "Can you reach the target?"
+      caption: 'First choose weights so that $c_1\mathbf u+c_2\mathbf v$ hits the target $(5,4)$. Then drag the tip of $\mathbf v$ and find a position from which no weights can do it.'
+      description: >-
+        The vector u = (2, 1), a second vector v that you can drag, and the slanted grid they make. An arrow path goes c1
+        steps along u and c2 steps along v. Changing a weight slides the end of the path along one family of grid lines.
+        When v lines up with u the grid collapses to a single line and the target (5, 4) is out of reach.
+      parameters:
+        - {id: a, label: 'Weight $c_1$ of $\mathbf u$', value: 1, minimum: -3, maximum: 3, step: 0.25}
+        - {id: b, label: 'Weight $c_2$ of $\mathbf v$', value: 1.5, minimum: -3, maximum: 3, step: 0.25}
+        - {id: vx, label: '$\mathbf v$, first component', value: -1, minimum: -3, maximum: 3, step: 0.5}
+        - {id: vy, label: '$\mathbf v$, second component', value: 1, minimum: -3, maximum: 3, step: 0.5}
+      definitions:
+        - {id: wx, expression: "2*a + b*vx", label: '$c_1\mathbf u+c_2\mathbf v$, first component'}
+        - {id: wy, expression: "a + b*vy", label: '$c_1\mathbf u+c_2\mathbf v$, second component'}
+        - {id: miss, expression: "hypot(wx - 5, wy - 4)", label: "Distance to the target"}
+        - {id: det, expression: "2*vy - vx"}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: "x_1", minimum: -6, maximum: 7, ticks: 2, grid: false}
+          y: {label: "x_2", minimum: -5, maximum: 7, ticks: 2, grid: false}
+          marks:
+            - {type: segment, repeat: {index: i, from: -8, to: 8}, from: ["i*vx - 20", "i*vy - 10"], to: ["i*vx + 20", "i*vy + 10"], emphasis: muted}
+            - {type: segment, repeat: {index: i, from: -8, to: 8}, from: ["2*i - 20*vx", "i - 20*vy"], to: ["2*i + 20*vx", "i + 20*vy"], emphasis: muted, line: dotted}
+            - {type: arrow, from: [0, 0], to: ["2*a", a], series: 1}
+            - {type: arrow, from: ["2*a", a], to: [wx, wy], series: 2}
+            - {type: arrow, from: [0, 0], to: [2, 1], series: 1, emphasis: strong, label: u}
+            - {type: arrow, from: [0, 0], to: [vx, vy], series: 2, emphasis: strong, label: v}
+            - {type: point, x: vx, y: vy, drag: [x, y], series: 2}
+            - {type: point, x: 5, y: 4, series: 4, label: target}
+            - {type: point, x: wx, y: wy, series: 3, label: "c_1u + c_2v"}
+      observations: [wx, wy, miss]
+      fallback:
+        image: assets/images/combination-grid.svg
+        text: 'With $\mathbf u=(2,1)$ and $\mathbf v=(-1,1)$ the target is $(5,4)=3\mathbf u+1\mathbf v$. With $\mathbf v=(-2,-1)$ every combination is a multiple of $(2,1)$, and $(5,4)$ is not one.'
+questions:
+  - activity: practice
+    after_question: p3
+    content:
+      id: x1
+      type: manipulative
+      figure: span-explorer
+      prompt: 'In the figure of the notes, drag $\mathbf v$ to a **nonzero** vector for which the target $(5,4)$ is *not* in the span of $\mathbf u=(2,1)$ and $\mathbf v$.'
+      checks:
+        - {expression: "abs(vx) + abs(vy) > 0.1", feedback: 'Choose a nonzero $\mathbf v$.'}
+        - {expression: "abs(det) < 0.01", feedback: 'The grid still covers the plane. For which directions of $\mathbf v$ does it collapse?'}
+      answer: {vx: 2, vy: 1}
+      explanation: 'The span is smaller than the plane only when $\mathbf v$ is a multiple of $\mathbf u=(2,1)$, for example $(-2,-1)$ or $(1,0.5)$. Then all combinations lie on the line through $(2,1)$, and $(5,4)$ is not on it.'

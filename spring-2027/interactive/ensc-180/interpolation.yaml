@@ -1,0 +1,72 @@
+lesson: interpolation
+insert:
+  - activity: interpolation-notes
+    replace_image: assets/images/runge.svg
+    block: figure
+    content:
+      id: runge-explorer
+      title: "Does more data help?"
+      caption: "Raise the number of points from 5 to 13 and watch the ends of the interval. Then do the same with straight pieces."
+      description: >-
+        The bell-shaped function 1 over 1 plus 25 x squared, equally spaced points on it, and either the single polynomial through all of them or straight pieces between them.
+        With more points the polynomial gets better in the middle and much worse near the ends, where it swings up to about 1.9 with 11 points and 3.7 with 13. The straight pieces
+        never swing; from 7 points on they stay within 0.07 of the function. A movable marker measures the error at any place.
+      parameters:
+        - {id: n, label: "Number of points", value: 5, minimum: 3, maximum: 13, step: 2}
+        - {id: way, type: choice, label: "Curve through the points", value: 1, choices: [{value: 1, label: one polynomial}, {value: 2, label: straight pieces}]}
+        - {id: q, label: "Measure the error at $x$ =", value: 0.7, minimum: -1, maximum: 1, step: 0.02}
+      definitions:
+        - {id: f, arguments: [x], expression: "1/(1 + 25*x^2)"}
+        - {id: node, arguments: [i], expression: "-1 + 2*i/(n - 1)"}
+        - {id: poly, arguments: [x], expression: "sum(i, 0, n - 1, f(node(i))*product(j, 0, n - 1, if(j == i, 1, (x - node(j))/(node(i) - node(j)))))"}
+        - {id: k, arguments: [x], expression: "clamp(floor((x + 1)*(n - 1)/2), 0, n - 2)"}
+        - {id: lin, arguments: [x], expression: "f(node(k(x))) + (x - node(k(x)))*(n - 1)/2*(f(node(k(x) + 1)) - f(node(k(x))))"}
+        - {id: c, arguments: [x], expression: "if(way == 1, poly(x), lin(x))"}
+        - {id: err, expression: "abs(c(q) - f(q))", label: "Error there"}
+        - {id: deg, expression: "n - 1", label: "Degree of the polynomial"}
+      views:
+        - type: plot
+          x: {label: x, minimum: -1, maximum: 1, ticks: 0.5}
+          y: {label: y, minimum: -1, maximum: 4, ticks: 1}
+          marks:
+            - {type: function, expression: "f(x)", series: 2, line: dashed, label: function}
+            - {type: function, expression: "c(x)", emphasis: strong, label: through the points}
+            - {type: point, repeat: {index: i, from: 0, to: "n - 1"}, x: "node(i)", y: "f(node(i))"}
+            - {type: segment, from: ["q", "f(q)"], to: ["q", "c(q)"], series: 3, emphasis: strong}
+            - {type: point, x: "q", y: "c(q)", drag: [x], series: 3}
+      observations: [deg, err]
+      fallback:
+        table:
+          columns: ["Points", "largest error, polynomial", "largest error, straight pieces"]
+          rows: [[5, 0.44, 0.180], [7, 0.62, 0.062], [9, 1.05, 0.064], [11, 1.92, 0.067], [13, 3.66, 0.065]]
+questions:
+  - activity: interpolation-practice
+    after_question: in-nan
+    content:
+      id: xin-worst
+      type: manipulative
+      figure: runge-explorer
+      prompt: "In the figure *Does more data help?*, use the single polynomial through **11** points and find a place where it is wrong by more than 1.8."
+      checks:
+        - {expression: "n == 11 and way == 1", feedback: "Set 11 points and *one polynomial*."}
+        - {expression: "err > 1.8", feedback: "Not in the middle. Look between the last two points at either end."}
+      answer: {n: 11, q: 0.94}
+      explanation: "The worst places are near $x=\\pm0.94$, between the last two points: the error is 1.9 where the function itself is only 0.04."
+  - activity: interpolation-practice
+    after_question: in-nan
+    content:
+      id: xin-formula
+      type: expression
+      prompt: "A table gives `p` at $x=a$ and `q` at $x=b$. Write the linearly interpolated value at $x$, using `p`, `q`, `a`, `b` and `x`."
+      answer: "p + (x - a)/(b - a)*(q - p)"
+      variables:
+        - {id: x, minimum: 1, maximum: 2}
+        - {id: a, minimum: -1, maximum: 1}
+        - {id: b, minimum: 2, maximum: 4}
+        - {id: p, minimum: 1, maximum: 9}
+        - {id: q, minimum: 1, maximum: 9}
+      feedback_cases:
+        - {answer: "q + (x - a)/(b - a)*(q - p)", feedback: "At $x=a$ this gives `q`. Start from the value that belongs to $a$."}
+        - {answer: "p + (x - a)*(q - p)", feedback: "Divide by the width of the interval, so that the fraction runs from 0 to 1."}
+      hint: "Check your formula at $x=a$ and at $x=b$."
+      explanation: "Value plus fraction times difference: $p+\\dfrac{x-a}{b-a}(q-p)$."

@@ -1,0 +1,58 @@
+lesson: sampling-sound
+insert:
+  - activity: sampling-sound-notes
+    replace_image: assets/images/aliasing.svg
+    block: figure
+    content:
+      id: alias-explorer
+      title: "The wave that isn't there"
+      caption: "Sample at 10 Hz and raise $f$ slowly from 3 Hz to 13 Hz. When do the dots stop following the true wave, and when are they back where they started?"
+      description: >-
+        One second of a sine wave, the dots where it is sampled, and the slowest sine wave through the same dots, drawn dashed. Up to half the sampling rate both waves
+        are the same. Above it the dashed wave appears to get slower while the true one gets faster. Raising f by exactly the sampling rate leaves every dot where it was. The
+        second graph shows the apparent frequency against the true one, a zigzag between zero and half the sampling rate.
+      parameters:
+        - {id: f, label: "Signal frequency $f$", unit: Hz, value: 3, minimum: 0.5, maximum: 24, step: 0.5}
+        - {id: Fs, label: "Sampling rate $F_s$", unit: Hz, value: 10, minimum: 5, maximum: 40, step: 1}
+        - {id: hide, type: boolean, label: "Show the true wave", value: true}
+      definitions:
+        - {id: d, arguments: [u], expression: "u - Fs*floor(u/Fs + 0.5)"}
+        - {id: alias, expression: "abs(d(f))", label: "Apparent frequency", unit: Hz}
+        - {id: ny, expression: "Fs/2", label: "Nyquist frequency $F_s/2$", unit: Hz}
+        - {id: per, expression: "Fs/f", label: "Samples per period"}
+      views:
+        - type: plot
+          x: {label: t, unit: s, minimum: 0, maximum: 1, ticks: 0.2}
+          y: {label: x, minimum: -1.2, maximum: 1.2, ticks: 1}
+          marks:
+            - {type: function, expression: "sin(2*pi*f*x)", emphasis: muted, label: true wave, when: "hide"}
+            - {type: function, expression: "sin(2*pi*d(f)*x)", line: dashed, series: 2, label: wave you hear}
+            - {type: point, repeat: {index: n, from: 0, to: "Fs"}, x: "n/Fs", y: "sin(2*pi*f*n/Fs)", series: 3, emphasis: strong}
+        - type: plot
+          title: "Apparent against true frequency"
+          x: {label: true f, unit: Hz, minimum: 0, maximum: 24, ticks: 4}
+          y: {label: apparent f, unit: Hz, minimum: 0, maximum: 24, ticks: 4}
+          marks:
+            - {type: function, expression: "x", line: dotted, emphasis: muted}
+            - {type: function, expression: "abs(d(x))", series: 2}
+            - {type: line, y: "ny", line: dashed, emphasis: muted}
+            - {type: point, x: "f", y: "alias", drag: [x], series: 3}
+      observations: [ny, per, alias]
+      fallback:
+        table:
+          columns: ["$f$ / Hz", "apparent at $F_s=10$ Hz"]
+          rows: [[3, 3], [5, 5], [7, 3], [9, 1], [10, 0], [13, 3], [17, 3]]
+questions:
+  - activity: sampling-sound-practice
+    after_question: sa-bits
+    content:
+      id: xsa-twin
+      type: manipulative
+      figure: alias-explorer
+      prompt: "In the figure *The wave that isn't there*, set $F_s=12$ Hz. Find a signal **above** 12 Hz whose samples look like a 4 Hz wave."
+      checks:
+        - {expression: "abs(Fs - 12) < 0.01", feedback: "Set the sampling rate to 12 Hz."}
+        - {expression: "f > 12", feedback: "8 Hz has the same alias, but look for one above the sampling rate."}
+        - {expression: "abs(alias - 4) < 0.01", feedback: "Its distance from a multiple of 12 Hz must be 4 Hz."}
+      answer: {Fs: 12, f: 16}
+      explanation: "$12+4=16$ Hz and $24-4=20$ Hz (and so on: $12k\\pm4$). No filter after sampling can tell them from 4 Hz."

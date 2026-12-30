@@ -1,0 +1,41 @@
+lesson: parametric-slopes
+insert:
+  - activity: param-notes
+    after: '**Check.** The picture is symmetric about the $x$-axis, as $x(-t)=x(t)$ and $y(-t)=-y(t)$ require ✓.'
+    block: figure
+    content:
+      id: loop-trace
+      title: "Trace the loop"
+      caption: 'Move $t$ and find the two moments at which the point is at the crossing. Then lower $c$ to 0: the loop shrinks to a sharp corner. What are $x''$ and $y''$ there?'
+      description: >-
+        The curve x = t squared minus 2, y = t cubed minus c t, drawn up to the current time t, with the velocity arrow at the
+        moving point. The arrow is always tangent to the curve. It is vertical at t = 0 and horizontal where y' is zero.
+        With c = 4 this is the curve of Example 1. A smaller c gives a smaller loop, and at c = 0 the point stops for a
+        moment in a cusp.
+      parameters:
+        - {id: s, label: "Time $t$", value: -2.5, minimum: -2.5, maximum: 2.5, step: 0.05}
+        - {id: c, label: 'Coefficient $c$ in $y=t^3-ct$', value: 4, minimum: 0, maximum: 5, step: 0.5}
+      definitions:
+        - {id: X, arguments: [u], expression: "u^2 - 2"}
+        - {id: Y, arguments: [u], expression: "u^3 - c*u"}
+        - {id: dx, expression: "2*s", label: "$x'(t)$"}
+        - {id: dy, expression: "3*s^2 - c", label: "$y'(t)$"}
+        - {id: m, expression: "dy/dx", label: "Slope $y'/x'$"}
+        - {id: speed, expression: "hypot(dx, dy)", label: "Speed"}
+        - {id: px, expression: "X(s)", label: "$x$"}
+        - {id: py, expression: "Y(s)", label: "$y$"}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: x, minimum: -4, maximum: 6, ticks: 2}
+          y: {label: y, minimum: -6, maximum: 6, ticks: 2}
+          marks:
+            - {type: parametric, variable: u, x: "X(u)", y: "Y(u)", domain: [-3, 3], emphasis: muted, line: dotted, label: "whole curve"}
+            - {type: parametric, variable: u, x: "X(u)", y: "Y(u)", domain: [-2.5, s], emphasis: strong, label: "traced since t = -2.5"}
+            - {type: arrow, from: [px, py], to: ["px + dx/3", "py + dy/3"], series: 2, emphasis: strong, label: "velocity ÷ 3"}
+            - {type: point, x: px, y: py, series: 2}
+      observations: [px, py, dx, dy, m, speed]
+      fallback:
+        table:
+          columns: ["$t$", "$(x,y)$", "$x'$", "$y'$", "slope"]
+          rows: [[-2, "$(2,0)$", -4, 8, -2], [-1.155, "$(-0.67,3.08)$", -2.31, 0, 0], [0, "$(-2,0)$", 0, -4, "vertical"], [1.155, "$(-0.67,-3.08)$", 2.31, 0, 0], [2, "$(2,0)$", 4, 8, 2]]

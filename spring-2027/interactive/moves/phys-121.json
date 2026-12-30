@@ -1,0 +1,12 @@
+{
+  "lens-bench": [{"d": 16}, {"d": 8}, {"s": 1, "d": 30}],
+  "mirror-bench": [{"d": 20}, {"d": 7.5}, {"s": 1, "d": 30}],
+  "double-slit": [{"y": 2.5}, {"d": 0.1, "w": 500, "y": 10}],
+  "two-charges": [{"q2": 1, "x": 5, "y": 0}, {"q2": 4, "x": -10, "y": 10}],
+  "gauss-radius": [{"r": 7.9}, {"shell": true, "r": 4}],
+  "potential-map": [{"x": 0}, {"q2": 1, "x": 15, "y": 5}],
+  "rc-run": [{"time": 0.4}, {"a": false, "time": 0.25, "R": 4}],
+  "loop-crossing": [{"s": 0.4}, {"s": 0.6}, {"s": 0.1, "B": -0.6}],
+  "rlc-resonance": [{"f": 82}, {"f": 120, "R": 10}, {"f": 30}],
+  "plane-wave": [{"time": 0.12}, {"s": 1, "lambda": 6}]
+}

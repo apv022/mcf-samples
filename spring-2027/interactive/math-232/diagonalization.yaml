@@ -1,0 +1,14 @@
+lesson: diagonalization
+questions:
+  - activity: practice
+    after_question: p5
+    content:
+      id: x1
+      type: matrix
+      prompt: 'Find the matrix $A$ that has eigenvalue 5 with eigenvector $(2,1)$ and eigenvalue 2 with eigenvector $(1,1)$.'
+      answer: [[8, -6], [3, -1]]
+      feedback_cases:
+        - {answer: [[-1, 6], [-3, 8]], feedback: 'The eigenvalues are swapped. The order of the columns of $P$ must match the order in $D$.'}
+        - {answer: [[8, 3], [-6, -1]], feedback: 'That is $P^{-1}DP$. The right order is $A=PDP^{-1}$.'}
+      hint: '$A=PDP^{-1}$ with $P=\begin{bmatrix}2&1\\1&1\end{bmatrix}$ and $D=\begin{bmatrix}5&0\\0&2\end{bmatrix}$.'
+      explanation: '$\begin{bmatrix}2&1\\1&1\end{bmatrix}\begin{bmatrix}5&0\\0&2\end{bmatrix}\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=\begin{bmatrix}10&2\\5&2\end{bmatrix}\begin{bmatrix}1&-1\\-1&2\end{bmatrix}=\begin{bmatrix}8&-6\\3&-1\end{bmatrix}$. Check: trace $7=5+2$, determinant $10=5\cdot2$, and $A(1,1)=(2,2)$ ✓.'

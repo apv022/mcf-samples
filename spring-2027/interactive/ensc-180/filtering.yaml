@@ -1,0 +1,51 @@
+lesson: filtering
+insert:
+  - activity: filtering-notes
+    replace_image: assets/images/moving-average.svg
+    block: figure
+    content:
+      id: average-explorer
+      title: "Less noise, more blur"
+      caption: "The dots are the measured samples. Raise $M$ until the flat parts look quiet. What has happened to the edge at sample 50? Then use the centred average: which of the two costs remains?"
+      description: >-
+        A step from 0 to 1 at sample 50, buried in noise, and its moving average. A longer average makes the flat parts smoother, by the square root of its length, but the step turns into a ramp
+        as wide as the average. The causal average also arrives late, by half its length. The centred average has no delay, but it uses samples from the future and has the same ramp.
+      parameters:
+        - {id: M, label: "Length $M$", value: 3, minimum: 1, maximum: 41, step: 2}
+        - {id: sigma, label: 'Noise $\sigma$', value: 0.4, minimum: 0, maximum: 1, step: 0.05}
+        - {id: way, type: choice, label: "Average", value: 0, choices: [{value: 0, label: causal}, {value: 1, label: centred}]}
+      datasets:
+        - {id: noise, columns: [z], rows: [[0.36], [-0.81], [-1.12], [0.80], [-0.77], [-0.53], [0.40], [2.01], [-1.51], [0.50], [1.80], [-1.22], [0.72], [0.34], [0.99], [-1.28], [-1.18], [-0.99], [2.59], [-0.70], [-0.68], [-1.13], [0.04], [0.78], [1.36], [-1.20], [1.97], [2.03], [-0.24], [0.80], [0.09], [0.53], [0.38], [0.75], [0.18], [1.45], [-1.05], [1.28], [0.99], [-0.10], [-0.77], [-1.45], [-1.28], [-0.11], [-0.63], [0.29], [0.47], [-1.66], [-1.22], [-2.00], [-1.65], [1.19], [0.93], [-0.44], [-0.48], [-0.55], [-0.64], [0.94], [1.81], [-0.54], [-0.94], [-0.46], [-0.22], [1.30], [-0.19], [-1.19], [-0.36], [0.07], [2.46], [1.34], [-0.52], [1.20], [1.18], [0.69], [-0.01], [1.20], [-1.17], [0.30], [1.00], [-0.06], [-1.00], [0.75], [1.00], [-0.20], [-1.58], [0.30], [-1.04], [-0.48], [-1.50], [0.18], [-0.48], [0.85], [-1.08], [0.27], [-0.09], [0.60], [0.49], [-1.06], [0.51], [0.54], [-0.55], [1.69], [-0.05], [1.53], [-0.51], [1.76], [0.65], [0.02], [-0.58], [-1.11], [-1.67], [-1.24], [-0.79], [1.01], [-0.51], [0.64], [0.18], [1.45], [-0.52], [1.19], [-1.53], [-1.21], [-0.30], [0.19], [-0.08], [-1.02], [-0.02], [0.66], [-0.49], [-0.26], [-1.05], [0.79], [-0.10], [1.05], [-0.77], [0.61], [-0.70], [-1.80], [0.33], [-0.59], [0.24]]}
+      definitions:
+        - {id: x, arguments: [n], expression: "if(n < 50, 0, 1) + sigma*cell(noise, z, n + 21)"}
+        - {id: shift, expression: "way*(M - 1)/2"}
+        - {id: y, arguments: [n], expression: "sum(k, 0, M - 1, x(n - k + shift))/M"}
+        - {id: out, expression: "sigma/sqrt(M)", label: "Noise after the filter"}
+        - {id: delay, expression: "(1 - way)*(M - 1)/2", label: "Delay", unit: samples}
+      views:
+        - type: plot
+          x: {label: sample n, minimum: 20, maximum: 100, ticks: 20}
+          y: {label: signal, minimum: -1.5, maximum: 2.5, ticks: 1}
+          marks:
+            - {type: point, repeat: {index: n, from: 20, to: 100}, x: "n", y: "x(n)", emphasis: muted}
+            - {type: function, expression: "if(x < 49.5, 0, 1)", variable: x, line: dashed, series: 2, label: true signal}
+            - {type: function, variable: u, expression: "y(floor(u)) + (u - floor(u))*(y(min(floor(u) + 1, 100)) - y(floor(u)))", series: 3, emphasis: strong, label: moving average}
+      observations: [out, delay]
+      fallback:
+        table:
+          columns: ["$M$", "noise left from $\\sigma=0.4$", "delay (causal)"]
+          rows: [[1, 0.4, 0], [5, 0.179, 2], [25, 0.08, 12], [41, 0.0625, 20]]
+questions:
+  - activity: filtering-practice
+    after_question: fi-delay
+    content:
+      id: xfi-choose
+      type: manipulative
+      figure: average-explorer
+      prompt: "In the figure *Less noise, more blur*, the noise is $\\sigma=0.5$ and at most 0.1 of it may remain. Choose the **shortest** causal average that does it."
+      checks:
+        - {expression: "abs(sigma - 0.5) < 0.001 and way == 0", feedback: "Set $\\sigma$ to 0.5 and the average to causal."}
+        - {expression: "out <= 0.1 + 1e-9", feedback: "Still too noisy. $\\sigma/\\sqrt M$ must fall to 0.1."}
+        - {expression: "M <= 25.5", feedback: "Quiet enough, but a shorter average would do and would blur less."}
+      answer: {sigma: 0.5, M: 25}
+      explanation: "$\\sqrt M=0.5/0.1=5$, so $M=25$. The price: a delay of 12 samples and an edge 25 samples wide."

@@ -1,0 +1,94 @@
+lesson: noise-ber
+insert:
+  - activity: noise-ber-notes
+    replace_image: assets/images/ber-tails.svg
+    block: figure
+    content:
+      id: tails-explorer
+      title: "Two bells and a threshold"
+      caption: "Raise $E_b/N_0$ from 0 dB in steps of 2 dB. The bells only get a little narrower each time. By what factor does the error rate fall? Then shift the threshold away from 0: can that ever help?"
+      description: >-
+        The distributions of the received value for a sent minus one and a sent plus one, with the decision threshold between them. The shaded tails are the bit errors. More signal energy for the
+        same noise makes both bells narrower. The error rate, shown in the second graph on a logarithmic axis, falls from 8 percent at 0 decibels to about 4 in a million at 10.
+        Moving the threshold off zero makes one tail smaller and the other one larger, and the total always grows.
+      parameters:
+        - {id: dB, label: '$E_b/N_0$', unit: dB, value: 0, minimum: -2, maximum: 10, step: 0.1}
+        - {id: th, label: "Threshold", value: 0, minimum: -0.8, maximum: 0.8, step: 0.05}
+      definitions:
+        - {id: sig, arguments: [u], expression: "1/sqrt(2*10^(u/10))"}
+        - {id: s, expression: "sig(dB)", label: 'Noise $\sigma$'}
+        - {id: bell, arguments: [x, c], expression: "exp(-((x - c)/s)^2/2)/(s*sqrt(2*pi))"}
+        - {id: Q, arguments: [a], expression: "0.02/3*sum(i, 0, 400, if(i == 0 or i == 400, 1, if(mod(i, 2) == 1, 4, 2))*exp(-(a + 0.02*i)^2/2))/sqrt(2*pi)"}
+        - {id: Pe, expression: "(Q((1 - th)/s) + Q((1 + th)/s))/2", label: "Bit error rate"}
+        - {id: bits, expression: "1/Pe", label: "One error in about", unit: bits}
+      views:
+        - type: plot
+          x: {label: received value, minimum: -3, maximum: 3, ticks: 1}
+          y: {label: density, minimum: 0, maximum: 1.9, ticks: 0.5}
+          marks:
+            - {type: area, expression: "bell(x, 1)", domain: [-3, "th"], series: 1}
+            - {type: area, expression: "bell(x, -1)", domain: ["th", 3], series: 2}
+            - {type: function, expression: "bell(x, -1)", series: 2, line: dashed, label: "sent −1"}
+            - {type: function, expression: "bell(x, 1)", series: 1, label: "sent +1"}
+            - {type: line, x: "th", series: 3, emphasis: strong}
+        - type: plot
+          title: "Bit error rate (theory)"
+          x: {label: "E_b/N_0", unit: dB, minimum: -2, maximum: 10, ticks: 2}
+          y: {label: BER, minimum: 0.000001, maximum: 1, scale: log, ticks: [{value: 1e-6, label: "10^{−6}"}, {value: 1e-4, label: "10^{−4}"}, {value: 0.01, label: "10^{−2}"}, {value: 1, label: "1"}]}
+          marks:
+            - {type: point, repeat: {index: k, from: -2, to: 10}, x: "k", y: "Q(1/sig(k))", emphasis: muted}
+            - {type: segment, repeat: {index: k, from: -1, to: 10}, from: ["k - 1", "Q(1/sig(k - 1))"], to: ["k", "Q(1/sig(k))"], emphasis: muted}
+            - {type: point, x: "dB", y: "Pe", series: 3, emphasis: strong}
+      observations: [s, Pe, bits]
+      fallback:
+        table:
+          columns: ["dB", '$\sigma$', "bit error rate"]
+          rows: [[0, 0.707, 0.0786], [4, 0.446, 0.0125], [8, 0.282, 0.00019], [10, 0.224, 0.0000039]]
+questions:
+  - activity: noise-ber-practice
+    after_question: nb-sim-order
+    content:
+      id: xnb-target
+      type: manipulative
+      figure: tails-explorer
+      prompt: "In the figure *Two bells and a threshold*, find the smallest $E_b/N_0$ (to 0.1 dB) at which at most one bit in 1000 is wrong."
+      checks:
+        - {expression: "Pe <= 0.001", feedback: "Still too many errors. Is the threshold at 0?"}
+        - {expression: "dB < 6.85", feedback: "It works, but you spend more energy than necessary."}
+      answer: {dB: 6.8}
+      explanation: "$Q(3.09)=10^{-3}$ needs $\\sqrt{2E_b/N_0}=3.09$, so $E_b/N_0=4.77$, which is 6.8 dB. With the threshold off centre you would need more."
+  - activity: noise-ber-practice
+    after_question: nb-sim-order
+    content:
+      id: xex-bpsk-link
+      type: code
+      language: matlab
+      prompt: '**A link in five lines.** Simulate BPSK with `N` random bits at `dB` decibels of $E_b/N_0$ and return the bit error rate. The starter has two faults in the noise. Compare with the theory, $\frac12\operatorname{erfc}\sqrt{E_b/N_0}$.'
+      starter: |
+        function ber = bpsk_ber(dB, N)
+        EbN0 = 10^(dB/20);
+        sigma = 1/sqrt(2*EbN0);
+        b = randi([0 1], 1, N);
+        r = 2*b - 1 + sigma*rand(1, N);
+        ber = mean((r > 0) ~= b);
+        end
+      solution: |
+        function ber = bpsk_ber(dB, N)
+        EbN0 = 10^(dB/10);
+        sigma = 1/sqrt(2*EbN0);
+        b = randi([0 1], 1, N);
+        r = 2*b - 1 + sigma*randn(1, N);
+        ber = mean((r > 0) ~= b);
+        end
+      tests:
+      - description: '0 dB: theory 0.0786'
+        input: rng(1); disp(abs(bpsk_ber(0, 2e5) - 0.0786) < 0.004)
+        expected: '1'
+      - description: '5 dB: theory 0.00595'
+        input: rng(2); disp(abs(bpsk_ber(5, 4e5) - 0.00595) < 0.0008)
+        expected: '1'
+      - description: Almost no noise
+        input: disp(bpsk_ber(30, 1000))
+        expected: '0'
+      evaluation: completion
+      hint: 'Energies: 10, not 20. And which random generator makes a bell curve around 0?'

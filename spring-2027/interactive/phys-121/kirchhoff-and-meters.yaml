@@ -1,0 +1,40 @@
+lesson: kirchhoff-and-meters
+insert:
+  - activity: kirchhoff-and-meters-notes
+    after: 'one equation instead of three.'
+    block: steps
+    content:
+      id: two-loop-again
+      title: "Try it step by step: the same layout, other numbers"
+      introduction: 'Take the circuit of Example 1, but with a 12.0 V battery and $3.0\ \Omega$ in the left branch, a 9.0 V battery and $6.0\ \Omega$ in the right branch, and $2.0\ \Omega$ in the middle. $I_1$ and $I_2$ flow into the upper node N, $I_3$ flows down the middle. Find all three currents.'
+      steps:
+        - id: junction
+          title: "Junction rule"
+          content: 'At node N what flows in flows out: $I_1+I_2=I_3$.'
+        - id: loops
+          title: "Two loops"
+          hint: "Walk along the assumed currents: a battery from minus to plus counts positive, a resistor negative."
+          content: 'Left loop: $12.0-3.0I_1-2.0I_3=0$. Right loop: $9.0-6.0I_2-2.0I_3=0$.'
+          check:
+            id: x-augmented
+            type: matrix
+            prompt: 'Write the three equations as rows of a table of coefficients, with positive coefficients of $I_1$ in rows 1 and 2, and of $I_2$ in row 3: junction rule, left loop, right loop.'
+            answer: [[1, 1, -1, 0], [3, 0, 2, 12], [0, 6, 2, 9]]
+            column_labels: ["$I_1$", "$I_2$", "$I_3$", "right side"]
+            row_labels: ["junction", "left loop", "right loop"]
+            scoring: partial
+            explanation: 'Move the resistor terms to the other side: $3.0I_1+2.0I_3=12.0$ and $6.0I_2+2.0I_3=9.0$. A zero means that this current does not pass through that loop.'
+        - id: solve
+          title: "Solve"
+          content: |-
+            From the loops $I_1=4.0-\frac23I_3$ and $I_2=1.5-\frac13I_3$. Put both into the junction rule:
+            $$
+            5.5-I_3=I_3\quad\Rightarrow\quad I_3=2.75\ \mathrm A,\quad I_1=2.17\ \mathrm A,\quad I_2=0.583\ \mathrm A.
+            $$
+        - id: verify
+          title: "Check with the node method and with power"
+          content: |-
+            The potential of N is $(2.0)(2.75)=5.50$ V. The node equation agrees: $\frac{12.0-5.50}{3.0}+\frac{9.0-5.50}{6.0}=2.17+0.583=2.75$ A ✓.
+
+            Supplied: $(12.0)(2.167)+(9.0)(0.583)=31.25$ W. Used: $3.0(2.167)^2+6.0(0.583)^2+2.0(2.75)^2=14.08+2.04+15.13=31.25$ W ✓.
+      conclusion: 'Here all three currents are positive, so both batteries deliver energy. In Example 1 the weaker battery was being charged. The signs come out of the algebra; you never have to guess them.'

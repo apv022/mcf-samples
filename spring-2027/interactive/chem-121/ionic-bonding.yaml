@@ -1,0 +1,66 @@
+lesson: ionic-bonding
+insert:
+  - activity: ionic-bonding-notes
+    after: "The second ionization of sodium takes a core electron and costs 4562 kJ/mol. Even the larger lattice energy of a 2+ ion (about 2500) cannot pay for that. For magnesium, both electrons are valence electrons ($738+1451$), and the lattice of $\\text{MgCl}_2$ repays them. So the \"octet rule\" for ions is an energy balance: cations lose valence electrons because core electrons are too expensive."
+    block: figure
+    content:
+      id: lattice-pays
+      title: "Can the crystal pay the bill?"
+      caption: "Raise the lattice energy until the total for NaCl matches the measured −411 kJ/mol. Then try NaCl₂: how large would its lattice energy have to be just to break even?"
+      description: >-
+        A staircase of energies from the elements to an ionic solid. The steps vaporise the metal, split chlorine, remove one or two electrons, give them to chlorine, and
+        finally build the crystal. Only the last two steps go down, and the slider sets the depth of the last one. For NaCl 787 and for MgCl₂ 2522 kilojoules per mole bring the total to the measured
+        enthalpy of formation. NaCl₂ would need more than 4700 just to reach zero, because its second electron costs 4562; a lattice of this type offers about 2500.
+      parameters:
+        - {id: s, type: choice, label: "Compound", value: 1, choices: [{value: 1, label: "NaCl"}, {value: 2, label: "MgCl₂"}, {value: 3, label: "NaCl₂"}]}
+        - {id: U, label: "Lattice energy", unit: kJ/mol, value: 300, minimum: 0, maximum: 5000, step: 10}
+      definitions:
+        - {id: h1, expression: "if(s == 2, 147.1, 107.5)"}
+        - {id: h2, expression: "h1 + if(s == 1, 121.3, 242.6)"}
+        - {id: h3, expression: "h2 + if(s == 2, 737.7, 495.8)"}
+        - {id: h4, expression: "h3 + if(s == 1, 0, if(s == 2, 1450.7, 4562))"}
+        - {id: h5, expression: "h4 - if(s == 1, 348.6, 697.2)", label: "Bill before the crystal forms", unit: kJ/mol}
+        - {id: total, expression: "h5 - U", label: "Total: from elements to solid", unit: kJ/mol}
+        - {id: h, arguments: [i], expression: "if(i == 0, 0, if(i == 1, h1, if(i == 2, h2, if(i == 3, h3, if(i == 4, h4, if(i == 5, h5, total))))))"}
+      views:
+        - type: plot
+          title: "1 vaporise the metal, 2 split chlorine, 3 first electron off, 4 second electron off, 5 electrons to Cl, 6 build the crystal"
+          x: {label: step, minimum: 0, maximum: 6.2, grid: false, ticks: [{value: 0.5, label: "1"}, {value: 1.5, label: "2"}, {value: 2.5, label: "3"}, {value: 3.5, label: "4"}, {value: 4.5, label: "5"}, {value: 5.5, label: "6"}]}
+          y: {label: energy, unit: kJ/mol, minimum: -1000, maximum: 5600, ticks: 1000}
+          marks:
+            - {type: line, y: 0, line: dashed, emphasis: muted}
+            - type: segment
+              repeat: {index: i, from: 1, to: 6}
+              from: ["i - 1", "h(i - 1)"]
+              to: ["i", "h(i - 1)"]
+            - type: arrow
+              repeat: {index: i, from: 1, to: 4}
+              from: ["i - 0.5", "h(i - 1)"]
+              to: ["i - 0.5", "h(i)"]
+              when: "h(i) > h(i - 1)"
+              series: 2
+              emphasis: strong
+            - {type: arrow, from: [4.5, "h4"], to: [4.5, "h5"], series: 3, emphasis: strong}
+            - {type: arrow, from: [5.5, "h5"], to: [5.5, "total"], series: 3, emphasis: strong, when: "U > 0"}
+            - {type: line, y: -411.2, line: dotted, series: 4, when: "s == 1"}
+            - {type: text, at: [0.1, -740], text: "measured: −411", align: start, series: 4, when: "s == 1"}
+            - {type: line, y: -641.3, line: dotted, series: 4, when: "s == 2"}
+            - {type: text, at: [0.1, -390], text: "measured: −641", align: start, series: 4, when: "s == 2"}
+      observations: [h5, total]
+      fallback:
+        table:
+          columns: ["Compound", "bill before the crystal", "lattice energy", "total (kJ/mol)"]
+          rows: [["NaCl", 376.0, 787.2, -411.2], ["MgCl₂", 1880.9, 2522, -641.3], ["NaCl₂", 4710.7, "about 2500", "about +2200"]]
+questions:
+  - activity: ionic-bonding-practice
+    after_question: a5
+    content:
+      id: xa-close-cycle
+      type: manipulative
+      figure: lattice-pays
+      prompt: "In the figure *Can the crystal pay the bill?*, close the cycle for $\\text{MgCl}_2$: find the lattice energy that gives the measured $\\Delta_fH^\\circ = -641$ kJ/mol (within 5 kJ/mol)."
+      checks:
+        - {expression: "s == 2", feedback: "Choose MgCl₂."}
+        - {expression: "abs(total + 641.3) <= 5", feedback: "The crystal must pay the bill *and* the 641 kJ/mol that the reaction gives off."}
+      answer: {s: 2, U: 2520}
+      explanation: "$1880.9+641.3 = 2522$ kJ/mol, as in worked example 2."

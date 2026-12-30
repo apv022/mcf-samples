@@ -1,0 +1,46 @@
+lesson: loops
+questions:
+  - activity: loops-practice
+    after_question: while-order
+    content:
+      id: xex-longest-run
+      type: code
+      language: matlab
+      prompt: '**Longest run above a limit.** A cooling system is in danger if the temperature stays above a limit for many samples *in a row*. Return the length of the longest unbroken run of samples with `T(k) > lim`.'
+      starter: |
+        function best = longest_run(T, lim)
+        best = 0; run = 0;
+        for k = 1:numel(T)
+            if T(k) > lim
+                run = run + 1;
+            end
+            best = max(best, run);
+        end
+        end
+      solution: |
+        function best = longest_run(T, lim)
+        best = 0; run = 0;
+        for k = 1:numel(T)
+            if T(k) > lim
+                run = run + 1;
+            else
+                run = 0;             % the run is broken
+            end
+            best = max(best, run);
+        end
+        end
+      tests:
+      - description: Runs of 1, 3 and 2
+        input: disp(longest_run([9 5 9 9 9 1 9 9], 8))
+        expected: '3'
+      - description: Equal to the limit doesn't count
+        input: disp(longest_run([8 8 8], 8))
+        expected: '0'
+      - description: Empty input
+        input: disp(longest_run([], 8))
+        expected: '0'
+      - description: Run at the end
+        input: disp(longest_run([1 9 1 9 9], 8))
+        expected: '2'
+      evaluation: completion
+      hint: The starter counts all samples above the limit. What must happen when a sample is not above it?

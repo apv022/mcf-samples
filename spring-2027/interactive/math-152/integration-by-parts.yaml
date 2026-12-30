@@ -1,0 +1,18 @@
+lesson: integration-by-parts
+questions:
+  - activity: parts-practice
+    after_question: p1
+    content:
+      id: x1
+      type: expression
+      prompt: 'Find $\displaystyle\int x^2\ln x\,dx$ for $x>0$. Type a formula; you may leave out $+C$.'
+      variables: [{id: x, minimum: 0.2, maximum: 5}]
+      equivalence: constant
+      answer: "x^3*ln(x)/3 - x^3/9"
+      feedback_cases:
+        - {answer: "x^3*ln(x)/3 + x^3/9", feedback: 'Check the sign: the formula *subtracts* $\int v\,du$.'}
+        - {answer: "x^3*ln(x)/3 - x^3/3", feedback: 'The remaining integral is $\int\frac{x^2}3\,dx$, so there is a second factor $\frac13$.'}
+        - {answer: "x^3/3*(x*ln(x) - x)", feedback: 'The integral of a product is not the product of the integrals.'}
+        - {answer: "2*x*ln(x) + x", feedback: 'That is the derivative of $x^2\ln x$. The question asks for an antiderivative.'}
+      hint: 'You cannot integrate $\ln x$ at sight, but you can differentiate it: $u=\ln x$, $dv=x^2dx$.'
+      explanation: 'With $u=\ln x$ and $v=\frac{x^3}3$: $\frac{x^3}3\ln x-\int\frac{x^3}3\cdot\frac1x\,dx=\frac{x^3}3\ln x-\frac{x^3}9+C$.'

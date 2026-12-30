@@ -1,0 +1,51 @@
+lesson: electromagnetic-waves
+insert:
+  - activity: electromagnetic-waves-notes
+    after: '**Reading a formula.** $\cos(kx-\omega t)$ moves toward $+x$. $\cos(kx+\omega t)$ moves toward $-x$. To stay on a crest as $t$ grows, the phase has to stay constant.'
+    block: figure
+    content:
+      id: plane-wave
+      title: "A wave on its way"
+      caption: 'Play it slowly and follow one crest. Then reverse the direction of travel: which way does $\vec B$ point now where $\vec E$ points along $+y$? Check with $\vec E\times\vec B$.'
+      description: >-
+        A plane wave along the x axis, with arrows for the electric field along y and the magnetic field along z, drawn as cB so that both have the same
+        height. The two peak at the same places and move together at the speed of light. When the wave runs toward
+        minus x, the magnetic field is flipped relative to the electric field, so that E cross B still points forward.
+      parameters:
+        - id: s
+          type: choice
+          label: "Direction of travel"
+          value: 1
+          choices: [{value: 1, label: "$+x$"}, {value: -1, label: "$-x$"}]
+        - {id: lambda, label: 'Wavelength $\lambda$', unit: m, value: 3, minimum: 1.5, maximum: 6, step: 0.5}
+        - {id: E0, label: "Amplitude $E_0$", unit: V/m, value: 60, minimum: 10, maximum: 60, step: 10}
+      definitions:
+        - {id: freq, expression: "300/lambda", label: "Frequency $f=c/\\lambda$", unit: MHz}
+        - {id: B0, expression: "E0/0.3", label: "Magnetic amplitude $B_0=E_0/c$", unit: nT}
+        - {id: W, arguments: [x], expression: "E0*cos(2*pi*(x/lambda - s*cycles))"}
+      model:
+        time: {end: 20, step: 0.1, unit: ns}
+        state:
+          - {id: cycles, initial: 0, rate: "0.3/lambda", label: "Periods passed"}
+      views:
+        - type: space
+          x: {label: x, unit: m, minimum: 0, maximum: 6}
+          y: {label: "E_y", unit: V/m, minimum: -60, maximum: 60}
+          z: {label: "cB_z", minimum: -60, maximum: 60}
+          camera: {azimuth: -55, elevation: 25}
+          marks:
+            - {type: arrow, from: [0, 0, 0], to: [6, 0, 0], emphasis: muted}
+            - {type: arrow, repeat: {index: i, from: 0, to: 20}, from: ["0.3*i", 0, 0], to: ["0.3*i", "W(0.3*i)", 0], series: 1}
+            - {type: arrow, repeat: {index: i, from: 0, to: 20}, from: ["0.3*i", 0, 0], to: ["0.3*i", 0, "s*W(0.3*i)"], series: 2}
+            - {type: curve, variable: x, x: x, y: "W(x)", z: "0", domain: [0, 6], series: 1, emphasis: strong, label: "E"}
+            - {type: curve, variable: x, x: x, y: "0", z: "s*W(x)", domain: [0, 6], series: 2, emphasis: strong, label: "cB"}
+        - type: plot
+          title: "The same moment as a graph"
+          x: {label: x, unit: m, minimum: 0, maximum: 6, ticks: 1}
+          y: {label: field, unit: V/m, minimum: -65, maximum: 65, ticks: 20}
+          marks:
+            - {type: function, expression: "W(x)", series: 1, emphasis: strong, label: "E_y"}
+            - {type: function, expression: "s*W(x)", series: 2, line: dashed, emphasis: strong, label: "cB_z"}
+      observations: [freq, B0]
+      fallback:
+        image: assets/images/em-wave.svg

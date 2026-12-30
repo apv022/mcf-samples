@@ -1,0 +1,56 @@
+lesson: solution-sets
+insert:
+  - activity: notes
+    after: 'The second view gives a fact to memorize: **$A\mathbf x=\mathbf b$ is consistent exactly when $\mathbf b$ is a linear combination of the columns of $A$.**'
+    block: figure
+    content:
+      id: three-planes
+      title: "Three planes: a point, a line, or nothing"
+      caption: 'Move the slice up and down: at which height do the three lines meet in one point? Now set $k=3$ and move it again. Then change $h$ until the planes share a whole line.'
+      description: >-
+        Three planes, x + y + z = 2, y + 2z = 1 and x + 2y + kz = h, cut by a horizontal slice at height z. In the slice each
+        plane is a line, and the three lines enclose a triangle. For k other than 3 the triangle shrinks to a point at one
+        height: that point is the only solution. At k = 3 the triangle has the same size at every height, so the planes
+        form a tube and never meet, except at h = 3, where it is a point at every height and the planes share a line. The second view
+        shows the triangles of all heights in space.
+      parameters:
+        - {id: z, label: "Height $z$ of the slice", value: 0, minimum: -2, maximum: 2, step: 0.1}
+        - {id: k, label: "Coefficient $k$", value: 5, minimum: 1, maximum: 5, step: 0.5}
+        - {id: h, label: "Right-hand side $h$", value: 5, minimum: 1, maximum: 5, step: 0.5}
+      definitions:
+        - {id: x12, arguments: [z], expression: "1 + z"}
+        - {id: y12, arguments: [z], expression: "1 - 2*z"}
+        - {id: x23, arguments: [z], expression: "h - 2 + (4 - k)*z"}
+        - {id: x13, arguments: [z], expression: "4 - h + (k - 2)*z"}
+        - {id: y13, arguments: [z], expression: "h - 2 - (k - 1)*z"}
+        - {id: size, expression: "abs(h - 3 - (k - 3)*z)", label: "Width of the triangle in this slice"}
+      views:
+        - type: plot
+          title: "The slice at height $z$"
+          aspect: equal
+          x: {label: x, minimum: -6, maximum: 8, ticks: 2}
+          y: {label: y, minimum: -6, maximum: 6, ticks: 2}
+          marks:
+            - {type: polygon, points: [["x12(z)", "y12(z)"], ["x23(z)", "y12(z)"], ["x13(z)", "y13(z)"]], fill: true, series: 4}
+            - {type: line, through: [0, "2 - z"], slope: -1, series: 1, emphasis: strong, label: "plane 1"}
+            - {type: line, y: "1 - 2*z", series: 2, emphasis: strong, label: "plane 2"}
+            - {type: line, through: [0, "(h - k*z)/2"], slope: -0.5, series: 3, emphasis: strong, label: "plane 3"}
+            - {type: point, x: "x12(z)", y: "y12(z)", when: "size < 0.01", series: 4, label: "all three meet"}
+        - type: space
+          title: "The slices in space"
+          x: {label: x, minimum: -8, maximum: 10}
+          y: {label: y, minimum: -8, maximum: 10}
+          z: {label: z, minimum: -2, maximum: 2}
+          camera: {azimuth: -35, elevation: 15}
+          marks:
+            - {type: polygon, repeat: {index: i, from: -8, to: 8}, points: [["x12(i/4)", "y12(i/4)", "i/4"], ["x23(i/4)", "y12(i/4)", "i/4"], ["x13(i/4)", "y13(i/4)", "i/4"]], emphasis: muted}
+            - {type: segment, from: ["x12(-2)", "y12(-2)", -2], to: ["x12(2)", "y12(2)", 2], series: 1}
+            - {type: segment, from: ["x23(-2)", "y12(-2)", -2], to: ["x23(2)", "y12(2)", 2], series: 2}
+            - {type: segment, from: ["x13(-2)", "y13(-2)", -2], to: ["x13(2)", "y13(2)", 2], series: 3}
+            - {type: polygon, points: [["x12(z)", "y12(z)", z], ["x23(z)", "y12(z)", z], ["x13(z)", "y13(z)", z]], fill: true, series: 4, emphasis: strong}
+      observations: [size]
+      fallback:
+        table:
+          columns: ["$k$", "$h$", "solutions of the system"]
+          rows: [[1, 5, "one point, $(0,3,-1)$"], [5, 5, "one point, $(2,-1,1)$"], [3, 5, "none"], [3, 3, "the line $(1,1,0)+s(1,-2,1)$"]]
+        text: 'The first two equations add up to $x+2y+3z=3$. That is why $k=3$ is special.'

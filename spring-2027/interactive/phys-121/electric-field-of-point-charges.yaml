@@ -1,0 +1,63 @@
+lesson: electric-field-of-point-charges
+insert:
+  - activity: electric-field-of-point-charges-notes
+    after: '**Meaning.** A dipole''s field falls off as $1/r^3$, faster than a single charge''s $1/r^2$, because from far away the two charges nearly cancel. Neutral molecules like water are dipoles, which is why forces between them are short-ranged.'
+    block: figure
+    content:
+      id: two-charges
+      title: "Add the two fields at any point"
+      caption: 'Drag the test point. The two thin arrows are the fields of the single charges, the thick one is their sum. Then set $q_2=+1$ nC and look for the place where the sum vanishes.'
+      description: >-
+        Two charges 30 cm apart, the direction of their total field at many points, and a test point that you can drag. At
+        the test point the two separate fields and their vector sum are drawn. Between unlike charges both fields point the same way
+        and add up. Between like charges they oppose each other and cancel at one point, nearer to the smaller charge.
+        For unlike charges of different size the zero lies outside, beyond the smaller one.
+      parameters:
+        - {id: q1, label: "Charge $q_1$ at $x=-15$ cm", unit: nC, value: 4, minimum: -6, maximum: 6, step: 1}
+        - {id: q2, label: "Charge $q_2$ at $x=+15$ cm", unit: nC, value: -4, minimum: -6, maximum: 6, step: 1}
+        - {id: x, label: "Test point, $x$", unit: cm, value: 0, minimum: -40, maximum: 40, step: 1}
+        - {id: y, label: "Test point, $y$", unit: cm, value: 15, minimum: -30, maximum: 30, step: 1}
+      definitions:
+        - {id: k1, arguments: [u, v], expression: "89900*q1/hypot(u + 15, v)^3"}
+        - {id: k2, arguments: [u, v], expression: "89900*q2/hypot(u - 15, v)^3"}
+        - {id: ax, expression: "k1(x, y)*(x + 15)"}
+        - {id: ay, expression: "k1(x, y)*y"}
+        - {id: bx, expression: "k2(x, y)*(x - 15)"}
+        - {id: by, expression: "k2(x, y)*y"}
+        - {id: Ea, expression: "hypot(ax, ay)", label: "$E_1$ of charge 1", unit: N/C}
+        - {id: Eb, expression: "hypot(bx, by)", label: "$E_2$ of charge 2", unit: N/C}
+        - {id: E, expression: "hypot(ax + bx, ay + by)", label: "Size of the sum $E$", unit: N/C}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: x, unit: cm, minimum: -40, maximum: 40, ticks: 10}
+          y: {label: y, unit: cm, minimum: -30, maximum: 30, ticks: 10}
+          marks:
+            - {type: vector_field, x: "k1(x, y)*(x + 15) + k2(x, y)*(x - 15)", y: "(k1(x, y) + k2(x, y))*y", columns: 16, rows: 12, length: uniform, emphasis: muted}
+            - {type: circle, center: [-15, 0], radius: 2.5, fill: true, series: 1, emphasis: strong}
+            - {type: circle, center: [15, 0], radius: 2.5, fill: true, series: 2, emphasis: strong}
+            - {type: text, at: [-15, -6], text: "q_1", series: 1}
+            - {type: text, at: [15, -6], text: "q_2", series: 2}
+            - {type: arrow, from: [x, y], to: ["x + ax/60", "y + ay/60"], series: 1}
+            - {type: arrow, from: [x, y], to: ["x + bx/60", "y + by/60"], series: 2}
+            - {type: arrow, from: [x, y], to: ["x + (ax + bx)/60", "y + (ay + by)/60"], series: 3, emphasis: strong, label: E}
+            - {type: point, x: x, y: y, drag: [x, y], series: 3}
+      observations: [Ea, Eb, E]
+      fallback:
+        image: assets/images/field-lines-dipole.svg
+        table:
+          columns: ["$q_1$, $q_2$ (nC)", "test point $(x,y)$ (cm)", "$E_1$ (N/C)", "$E_2$ (N/C)", "sum (N/C)"]
+          rows: [["$4,\\ -4$", "$(0,15)$", 799, 799, 1130], ["$4,\\ -4$", "$(0,0)$", 1598, 1598, 3196], ["$4,\\ 4$", "$(0,0)$", 1598, 1598, 0], ["$4,\\ 1$", "$(5,0)$", 899, 899, 0]]
+questions:
+  - activity: electric-field-of-point-charges-practice
+    after_question: p5
+    content:
+      id: x1
+      type: manipulative
+      figure: two-charges
+      prompt: 'In the figure of the notes, set $q_1=+4$ nC and $q_2=+1$ nC. Drag the test point to the place where the total field is zero.'
+      checks:
+        - {expression: "q1 == 4 and q2 == 1", feedback: "Set the charges to $+4$ nC and $+1$ nC."}
+        - {expression: "E < 20", feedback: "The two thin arrows must be opposite and equally long. Stay on the line through the charges, nearer to the smaller one."}
+      answer: {q1: 4, q2: 1, x: 5, y: 0}
+      explanation: 'On the line between them: $\frac4{r_1^2}=\frac1{r_2^2}$ gives $r_1=2r_2$, and $r_1+r_2=30$ cm. So the point is 20 cm from $q_1$ and 10 cm from $q_2$, at $x=5$ cm.'

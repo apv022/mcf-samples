@@ -1,0 +1,12 @@
+{
+  "span-explorer": [{"a": 3, "b": 1}, {"vx": -2, "vy": -1}],
+  "projection-shadow": [{"ax": -2, "ay": 1.5}, {"ax": 4, "ay": 4}],
+  "three-planes": [{"z": 1}, {"k": 3, "z": -1}, {"k": 3, "h": 3}],
+  "transformation-playground": [{"kind": 1, "w": 60}, {"kind": 2, "w": 60}, {"kind": 3, "w": 45}],
+  "determinant-parallelogram": [{"x": 4, "y": -4}, {"x": 4, "y": 4}],
+  "eigen-hunt": [{"w": 45}, {"k": 1, "w": 100}, {"k": 3, "w": 120}],
+  "markov-mixer": [{"time": 1}, {"p": 0.8, "q": 0.9, "time": 1}],
+  "phase-plane": [{"D": 2.5}, {"D": -1}, {"T": 0, "D": 4}],
+  "least-squares-drag": [{"c": 0.6, "m": 1}, {"y5": 8, "show": true, "c": 0.6, "m": 1}],
+  "quadratic-form-axes": [{"b": 5}, {"b": 6.5}, {"a": 2, "b": -1}]
+}

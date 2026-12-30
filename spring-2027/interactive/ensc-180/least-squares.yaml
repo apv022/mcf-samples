@@ -1,0 +1,95 @@
+lesson: least-squares
+insert:
+  - activity: least-squares-notes
+    replace_image: assets/images/residuals.svg
+    block: figure
+    content:
+      id: drag-line
+      title: "Make the squares small"
+      caption: "Turn and shift the line until $S$ is as small as you can get it. Then pull the last point up to 13.8 mm and look at the best line."
+      description: >-
+        Five measured extensions of a spring against the force, a line with adjustable slope and intercept, and vertical bars for the residuals. Below, one column for each squared residual; their sum is S.
+        The best line for the measured values has slope 0.975 and intercept 0.100, with S equal to 0.115. Because residuals are squared, one large miss dominates the sum, and
+        moving a single end point changes the best slope a lot.
+      parameters:
+        - {id: m, label: "Slope $m$", unit: mm/N, value: 0.25, minimum: 0, maximum: 2, step: 0.025}
+        - {id: b, label: "Intercept $b$", unit: mm, value: 4, minimum: -3, maximum: 5, step: 0.05}
+        - {id: last, label: "Last measured value", unit: mm, value: 7.8, minimum: 2, maximum: 13.8, step: 0.2}
+        - {id: best, type: boolean, label: "Show the best line", value: false}
+      datasets:
+        - {id: d, columns: [F, x], rows: [[0, 0.1], [2, 2.1], [4, 3.8], [6, 6.2], [8, 7.8]]}
+      definitions:
+        - {id: y, arguments: [i], expression: "if(i == 5, last, cell(d, x, i))"}
+        - {id: r, arguments: [i], expression: "y(i) - m*cell(d, F, i) - b"}
+        - {id: S, expression: "sum(i, 1, 5, r(i)^2)", label: "$S$, sum of squares", unit: mm²}
+        - {id: mb, expression: "sum(i, 1, 5, (cell(d, F, i) - 4)*y(i))/40"}
+        - {id: bb, expression: "sum(i, 1, 5, y(i))/5 - 4*mb"}
+        - {id: Smin, expression: "sum(i, 1, 5, (y(i) - mb*cell(d, F, i) - bb)^2)", label: "Smallest possible $S$", unit: mm²}
+      views:
+        - type: plot
+          x: {label: force, unit: "N", minimum: -0.5, maximum: 8.5, ticks: 2}
+          y: {label: extension, unit: mm, minimum: -2, maximum: 15, ticks: 5}
+          marks:
+            - {type: function, expression: "mb*x + bb", line: dashed, series: 4, when: "best", label: best line has slope, value: "mb", unit: mm/N}
+            - {type: function, expression: "m*x + b", emphasis: strong, label: your line}
+            - {type: segment, repeat: {index: i, from: 1, to: 5}, from: ["cell(d, F, i)", "y(i)"], to: ["cell(d, F, i)", "m*cell(d, F, i) + b"], series: 2, emphasis: strong}
+            - {type: point, repeat: {index: i, from: 1, to: 4}, x: "cell(d, F, i)", y: "y(i)", series: 2}
+            - {type: point, x: 8, y: "last", drag: [y], series: 3}
+        - type: plot
+          title: "Squared residuals"
+          x: {label: force, unit: "N", minimum: -0.9, maximum: 8.9, ticks: 2, grid: false}
+          y: {label: "r^2", unit: "mm²", minimum: 0, maximum: 36, ticks: 12}
+          marks:
+            - {type: rectangle, repeat: {index: i, from: 1, to: 5}, from: ["cell(d, F, i) - 0.5", 0], to: ["cell(d, F, i) + 0.5", "r(i)^2"], fill: true, series: 2}
+      observations: [S, Smin]
+      fallback:
+        table:
+          columns: ["Last value / mm", "best slope", "best intercept", "$S$"]
+          rows: [[7.8, 0.975, 0.10, 0.115], [13.8, 1.575, -1.10, 13.32]]
+questions:
+  - activity: least-squares-practice
+    after_question: ls-r2
+    content:
+      id: xls-by-hand
+      type: manipulative
+      figure: drag-line
+      prompt: "In the figure *Make the squares small*, fit the original data (last value 7.8 mm) by hand: get $S$ below 0.15 mm²."
+      checks:
+        - {expression: "abs(last - 7.8) < 0.01", feedback: "Put the last point back to 7.8 mm."}
+        - {expression: "S < 0.15", feedback: "The best line passes through the centre of the data, (4 N, 4 mm). Change slope and intercept together so that it does."}
+      answer: {m: 0.975, b: 0.1}
+      hint: "The spring extends by about 1 mm for each newton."
+      explanation: "The minimum is $m=0.975$ mm/N, $b=0.100$ mm with $S=0.115$. Notice how flat $S$ is near its minimum: small changes of the line hardly matter, which is why the slope has an uncertainty."
+  - activity: least-squares-practice
+    after_question: ls-r2
+    content:
+      id: xex-power-fit
+      type: code
+      language: matlab
+      prompt: '**Fit a power law.** Fit $y=Cx^p$ to positive data by least squares on the logarithms. Return `C`, `p` and the RMSE in the units of `y`.'
+      starter: |
+        function [C, p, rmse] = power_fit(x, y)
+        q = polyfit(log(x), log(y), 1);
+        p = q(1);
+        C = q(2);
+        rmse = sqrt(mean((log(y) - polyval(q, log(x))).^2));
+        end
+      solution: |
+        function [C, p, rmse] = power_fit(x, y)
+        q = polyfit(log(x), log(y), 1);
+        p = q(1);
+        C = exp(q(2));
+        rmse = sqrt(mean((y - C*x.^p).^2));
+        end
+      tests:
+      - description: Exact data are recovered
+        input: x = 1:5; [C,p,e] = power_fit(x, 3*x.^2); fprintf('%.4f %.4f %d\n', C, p, e < 1e-9)
+        expected: 3.0000 2.0000 1
+      - description: Falling power law
+        input: x = [1 2 4 8]; [C,p] = power_fit(x, 10./x); fprintf('%.4f %.4f\n', C, p)
+        expected: 10.0000 -1.0000
+      - description: Slightly noisy data
+        input: '[C,p,e] = power_fit([1 2 3 4], [2.1 7.8 18.4 31.5]); fprintf(''%.3f %.3f %.3f\n'', C, p, e)'
+        expected: 2.073 1.964 0.275
+      evaluation: completion
+      hint: Create data with known C and p and see which outputs are wrong.

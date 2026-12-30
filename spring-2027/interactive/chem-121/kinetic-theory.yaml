@@ -1,0 +1,72 @@
+lesson: kinetic-theory
+insert:
+  - activity: kinetic-theory-notes
+    replace_image: assets/images/maxwell-boltzmann.svg
+    block: figure
+    content:
+      id: speed-explorer
+      title: "How many molecules are fast?"
+      caption: "Double the temperature of nitrogen. By what factor does the *typical* speed grow, and by what factor the shaded share above 1000 m/s?"
+      description: >-
+        The distribution of molecular speeds of one gas, with the share of molecules above a chosen speed shaded. The dashed curve is nitrogen at 300 K.
+        A higher temperature or a lighter gas moves the peak to the right and lowers it, while the total area stays the same.
+        The share in the far tail grows much faster than the typical speed: for nitrogen above 1000 metres per second from 1 percent at 300 K to 13 percent at 600 K.
+      parameters:
+        - id: M
+          type: choice
+          label: "Gas"
+          value: 28.014
+          choices: [{value: 4.0026, label: "He"}, {value: 16.043, label: 'CH₄'}, {value: 28.014, label: "N₂"}, {value: 44.009, label: "CO₂"}]
+        - {id: T, label: "Temperature $T$", unit: K, value: 300, minimum: 200, maximum: 1200, step: 10}
+        - {id: v0, label: "Count molecules faster than", unit: m/s, value: 1000, minimum: 0, maximum: 3000, step: 50}
+      definitions:
+        - {id: vp, expression: "sqrt(2*8.314*T/(M/1000))", label: "Most probable speed", unit: m/s}
+        - {id: vrms, expression: "sqrt(3*8.314*T/(M/1000))", label: '$v_\text{rms}$', unit: m/s}
+        - {id: f, arguments: [v, w], expression: "4/sqrt(pi)*(v/w)^2*exp(-(v/w)^2)/w"}
+        - {id: d, expression: "8*vp/400"}
+        - {id: share, expression: "100*d/3*sum(i, 0, 400, if(i == 0 or i == 400, 1, if(mod(i, 2) == 1, 4, 2))*f(v0 + i*d, vp))", label: "Share faster than that", unit: "%"}
+        - {id: Ek, expression: "1.5*8.314*T/1000", label: "Average kinetic energy", unit: kJ/mol}
+      views:
+        - type: plot
+          x: {label: speed, unit: m/s, minimum: 0, maximum: 3500, ticks: 500}
+          y: {label: "% of molecules per 10 m/s", minimum: 0, maximum: 3.2, ticks: 1}
+          marks:
+            - {type: area, expression: "1000*f(x, vp)", domain: ["v0", 3500], series: 3}
+            - {type: function, expression: "1000*f(x, 421.98)", line: dashed, emphasis: muted, label: "N_2 at 300 K"}
+            - {type: function, expression: "1000*f(x, vp)", emphasis: strong, label: "chosen gas"}
+            - {type: line, x: "v0", line: dotted, series: 3}
+      observations: [vp, vrms, share, Ek]
+      fallback:
+        table:
+          columns: ["Gas", "$T$ / K", '$v_\text{rms}$ / m s⁻¹', "faster than 1000 m/s"]
+          rows: [["N₂", 300, 517, "1.0%"], ["N₂", 600, 731, "13%"], ["N₂", 900, 895, "29%"], ["He", 300, 1367, "66%"]]
+questions:
+  - activity: kinetic-theory-practice
+    after_question: k6
+    content:
+      id: xk-match
+      type: manipulative
+      figure: speed-explorer
+      prompt: "In the figure *How many molecules are fast?*, heat **methane** until its $v_\\text{rms}$ is that of CO₂ at 820 K (682 m/s, within 5 m/s)."
+      checks:
+        - {expression: "abs(M - 16.043) < 0.01", feedback: "Choose CH₄ first."}
+        - {expression: "abs(vrms - 682) <= 5", feedback: "Speeds agree when $T/M$ agrees. Is methane lighter or heavier than CO₂?"}
+      answer: {M: 16.043, T: 300}
+      hint: "$v_\\text{rms}$ depends only on the ratio $T/M$."
+      explanation: "$T = 820\\times16.04/44.01 = 299$ K. The two curves are then identical, but the kinetic energies are not: the CO₂ molecules have $820/300 = 2.7$ times as much."
+  - activity: kinetic-theory-practice
+    after_question: k6
+    content:
+      id: xk-time-ratio
+      type: expression
+      prompt: "A gas of molar mass `M` needs the time `t` to effuse. Give a formula for the time that the same amount of a gas of molar mass `K` needs under the same conditions."
+      answer: "t*sqrt(K/M)"
+      variables:
+        - {id: t, minimum: 10, maximum: 100}
+        - {id: M, minimum: 2, maximum: 100}
+        - {id: K, minimum: 2, maximum: 100}
+      feedback_cases:
+        - {answer: "t*sqrt(M/K)", feedback: "That is the ratio of the *rates*. A heavier gas needs more time."}
+        - {answer: "t*K/M", feedback: "Speed goes with the square root of the mass."}
+      hint: "Test your formula: should a heavier gas need more or less time?"
+      explanation: "Rate $\\propto1/\\sqrt M$, so time $\\propto\\sqrt M$: $t\\sqrt{K/M}$. A gas four times as heavy takes twice as long."

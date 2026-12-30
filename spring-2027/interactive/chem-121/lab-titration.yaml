@@ -1,0 +1,122 @@
+lesson: lab-titration
+insert:
+  - activity: lab-titration-notes
+    after: "The **equivalence point** is where the amounts match by stoichiometry. The **end point** is where the indicator changes. A good indicator makes the two almost equal. The difference is a systematic error."
+    block: figure
+    content:
+      id: titration-curve
+      title: "One drop too many"
+      caption: "Add NaOH until the phenolphthalein turns. How far does the pH move with the *next* drop (0.05 mL)? Then try methyl orange with the weak acid."
+      description: >-
+        pH of 25.00 mL of a 0.0900 mol/L acid against the volume of 0.1026 mol/L NaOH added, with the range in which the chosen indicator changes shaded. pH is a scale for H plus ions: low is acidic,
+        7 neutral, high basic, and one step means a factor of 10. The curve is flat at first, jumps by several steps within a few drops near the equivalence point, and is flat again.
+        Phenolphthalein changes inside this jump for both acids. Methyl orange changes inside the jump of the strong acid, but millilitres too early for the weak one.
+      parameters:
+        - {id: V, label: "NaOH added", unit: mL, value: 10, minimum: 0, maximum: 35, step: 0.05}
+        - {id: w, type: choice, label: "Acid in the flask", value: 1, choices: [{value: 1, label: "weak: acetic"}, {value: 0, label: "strong: HCl"}]}
+        - {id: ind, type: choice, label: "Indicator", value: 1, choices: [{value: 1, label: phenolphthalein}, {value: 0, label: methyl orange}]}
+      definitions:
+        - {id: K, expression: "10^-4.756"}
+        - {id: ca, arguments: [v], expression: "25*0.09/(25 + v)"}
+        - {id: cb, arguments: [v], expression: "0.1026*v/(25 + v)"}
+        - {id: hp, arguments: [d], expression: "if(d > 0, (d + sqrt(d^2 + 4e-14))/2, 2e-14/(sqrt(d^2 + 4e-14) - d))"}
+        - {id: hw, arguments: [a, b], expression: "2*K*(a - b)/((K + b) + sqrt((K + b)^2 + 4*K*(a - b)))"}
+        - {id: ow, arguments: [a, b], expression: "(sqrt((a - b + 1e-14/K)^2 + 4*b*1e-14/K) - (a - b + 1e-14/K))/2"}
+        - {id: pw, arguments: [a, b], expression: "if(b < a and hw(a, b) > 1e-7, -log10(hw(a, b)), 14 + log10(ow(a, b)))"}
+        - {id: pH, arguments: [v], expression: "if(w == 1, pw(ca(v), cb(v)), -log10(hp(ca(v) - cb(v))))"}
+        - {id: now, expression: "pH(V)", label: "pH"}
+        - {id: next, expression: "pH(V + 0.05) - now", label: "Change of pH with one more drop"}
+        - {id: left, expression: "max(0, 25*0.09 - 0.1026*V)", label: "Acid not yet neutralised", unit: mmol}
+        - {id: lo, expression: "if(ind == 1, 8.2, 3.1)"}
+        - {id: hi, expression: "if(ind == 1, 10, 4.4)"}
+      views:
+        - type: plot
+          x: {label: NaOH added, unit: mL, minimum: 0, maximum: 35, ticks: 5}
+          y: {label: pH, minimum: 0, maximum: 14, ticks: 2}
+          marks:
+            - {type: rectangle, from: [0, "lo"], to: [35, "hi"], fill: true, series: 2, emphasis: muted}
+            - {type: function, expression: "pH(x)", emphasis: strong}
+            - {type: point, x: "V", y: "now", drag: [x], series: 3}
+            - {type: text, at: [0.6, 9.1], text: indicator changes here, align: start, when: "ind == 1"}
+            - {type: text, at: [34.4, 3.75], text: indicator changes here, align: end, when: "ind == 0"}
+            - {type: text, at: [0.6, 12.6], text: "flask: colourless", align: start, series: 3, when: "ind == 1 and now < 8.2"}
+            - {type: text, at: [0.6, 12.6], text: "flask: faint pink", align: start, series: 3, when: "ind == 1 and now >= 8.2 and now <= 10"}
+            - {type: text, at: [0.6, 12.6], text: "flask: deep pink", align: start, series: 3, when: "ind == 1 and now > 10"}
+            - {type: text, at: [0.6, 12.6], text: "flask: red", align: start, series: 3, when: "ind == 0 and now < 3.1"}
+            - {type: text, at: [0.6, 12.6], text: "flask: orange", align: start, series: 3, when: "ind == 0 and now >= 3.1 and now <= 4.4"}
+            - {type: text, at: [0.6, 12.6], text: "flask: yellow", align: start, series: 3, when: "ind == 0 and now > 4.4"}
+      observations: [now, next, left]
+      fallback:
+        text: "Acetic acid, 25.00 mL of 0.0900 mol/L, titrated with 0.1026 mol/L NaOH. Equivalence point: 21.93 mL. Phenolphthalein turns pink between pH 8.2 and 10."
+        table:
+          columns: ["NaOH / mL", "pH"]
+          rows: [[0, 2.90], [10, 4.68], [21.8, 6.98], [21.9, 7.62], [21.95, 9.65], [22.1, 10.57], [30, 12.18]]
+  - activity: lab-titration-notes
+    after: "**Check.** The acid is concentrated enough to be dangerous, which is why it was diluted by staff behind a hood before anyone titrated it. Forgetting the factor ½ would give 6.60, forgetting the dilution 0.0660."
+    block: steps
+    content:
+      id: back-titration
+      title: "Worked example 3: a back titration, step by step"
+      introduction: >-
+        Limestone reacts too slowly for a direct titration. So 0.4120 g of it is given 50.00 mL of 0.2000 mol/L HCl, more than enough, and warmed until the fizzing stops:
+        $\text{CaCO}_3+2\text{HCl}\rightarrow\text{CaCl}_2+\text{H}_2\text{O}+\text{CO}_2$. The HCl that is *left over* needs 25.80 mL of 0.1000 mol/L NaOH. What is the percentage of
+        $\text{CaCO}_3$ ($M = 100.09$ g/mol) in the limestone?
+      steps:
+        - id: plan
+          title: "Plan"
+          content: >-
+            The NaOH counts only the HCl that the limestone did *not* use. So work backwards: HCl added minus HCl left over gives HCl used, and that leads to $\text{CaCO}_3$.
+        - id: added
+          title: "HCl added"
+          content: "$n = 0.2000\\times50.00 = 10.00$ mmol."
+        - id: used
+          title: "HCl used by the limestone"
+          hint: "First find the HCl left over: one mole of NaOH neutralises one mole of HCl."
+          content: "Left over: $0.1000\\times25.80 = 2.580$ mmol. Used: $10.00-2.580 = 7.42$ mmol."
+          check:
+            id: xs-used
+            type: numeric
+            prompt: "How many mmol of HCl reacted with the **limestone**?"
+            answer: 7.42
+            unit: mmol
+            tolerance: {relative: 0.005}
+            feedback_cases:
+              - {answer: 2.58, tolerance: {relative: 0.005}, feedback: "That is the HCl left over, the part that NaOH had to neutralise."}
+            explanation: "$10.00-2.580 = 7.42$ mmol."
+        - id: carbonate
+          title: "Calcium carbonate"
+          content: "Two HCl for each $\\text{CaCO}_3$: $7.42/2 = 3.710$ mmol, and $3.710\\times100.09 = 371.3$ mg."
+        - id: percent
+          title: "Percentage and check"
+          content: "$371.3/412.0 = 90.1\\%$. It must lie below 100%, and it does. Forgetting the ratio 1 : 2 would give 180%, a clear alarm."
+      conclusion: "Which way does an error go here? If you overshoot with NaOH, you find *too much* HCl left over, so *too little* $\\text{CaCO}_3$: the opposite direction from a direct titration."
+questions:
+  - activity: lab-titration-practice
+    after_question: steps
+    content:
+      id: xt-endpoint
+      type: manipulative
+      figure: titration-curve
+      prompt: "In the figure *One drop too many*, titrate the **weak** acid with **phenolphthalein** and stop at the faint pink."
+      checks:
+        - {expression: "w == 1 and ind == 1", feedback: "Use acetic acid and phenolphthalein."}
+        - {expression: "now >= 8.2 and now <= 10", feedback: "Colourless: keep adding. Deep pink: you have overshot. Near the end go drop by drop, with the + button."}
+      answer: {V: 21.95}
+      hint: "The equivalence point is at $25.00\\times0.0900/0.1026$ mL."
+      explanation: "$2.250\\ \\text{mmol}/0.1026 = 21.93$ mL. At 21.90 mL the flask is still colourless, at 21.95 mL it is pink. One drop decides, so the end point is as good as your last drop."
+  - activity: lab-titration-practice
+    after_question: steps
+    content:
+      id: xt-chain
+      type: expression
+      prompt: "`V` mL of NaOH of concentration `c` neutralise an aliquot of `A` mL of sulfuric acid, $\\text{H}_2\\text{SO}_4$. Give a formula for the concentration of the acid in the aliquot."
+      answer: "c*V/(2*A)"
+      variables:
+        - {id: c, minimum: 0.05, maximum: 0.2}
+        - {id: V, minimum: 10, maximum: 40}
+        - {id: A, minimum: 5, maximum: 50}
+      feedback_cases:
+        - {answer: "c*V/A", feedback: "That would be right for a 1 : 1 reaction. How many OH⁻ does one $\\text{H}_2\\text{SO}_4$ need?"}
+        - {answer: "2*c*V/A", feedback: "Two NaOH for one acid: is there more or less acid than NaOH?"}
+      hint: "Moles of NaOH, then moles of acid, then divide by the aliquot."
+      explanation: "$n(\\text{acid}) = \\tfrac12cV$, so $c(\\text{acid}) = \\dfrac{cV}{2A}$."

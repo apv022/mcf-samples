@@ -1,0 +1,15 @@
+lesson: inverse-matrices
+questions:
+  - activity: practice
+    after_question: p2
+    content:
+      id: x1
+      type: matrix
+      prompt: 'Find the inverse of $A=\begin{bmatrix}1&0&2\\2&1&3\\0&1&-2\end{bmatrix}$.'
+      answer: [[5, -2, 2], [-4, 2, -1], [-2, 1, -1]]
+      scoring: partial
+      feedback_cases:
+        - {answer: [[5, -4, -2], [-2, 2, 1], [2, -1, -1]], feedback: 'That is the transpose of the inverse. If you used cofactors, turn rows into columns at the end.'}
+        - {answer: [[-5, 2, -2], [4, -2, 1], [2, -1, 1]], feedback: 'All signs are reversed. If you used the adjugate, remember to divide by $\det A=-1$.'}
+      hint: 'Row reduce $[A\mid I]$. Start with $R_2-2R_1$, then $R_3-R_2$.'
+      explanation: '$R_2-2R_1$ gives $(0,1,-1\mid-2,1,0)$ and $R_3-R_2$ gives $(0,0,-1\mid2,-1,1)$. Multiply the last row by $-1$, then clear upward with $R_2+R_3$ and $R_1-2R_3$. Check one entry of $AA^{-1}$: row 1 times column 1 is $5+0-4=1$ ✓.'

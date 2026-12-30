@@ -1,0 +1,95 @@
+lesson: ideal-gas
+insert:
+  - activity: ideal-gas-notes
+    after: "Cancel whatever stays constant. $P$ and $V$ may have any units here, as long as both sides match. $T$ may not: 20 °C to 40 °C is a change of only 7% in kelvins, not a doubling."
+    block: figure
+    content:
+      id: gas-piston
+      title: "A gas behind a piston"
+      caption: "Warm the gas from 20 °C to 40 °C and read the pressure. Then, still at 10 L, find the temperature that really doubles it."
+      description: >-
+        A gas in a cylinder with a movable piston, and beside it a graph of pressure against volume. The dashed curve belongs to the start state,
+        0.5 mol at 20 degrees Celsius. Moving the piston slides the point along its own curve: half the volume, twice the pressure. Heating or
+        adding gas lifts the whole curve. Doubling the Celsius reading from 20 to 40 raises the pressure by only 7 percent.
+      parameters:
+        - {id: theta, label: "Temperature", unit: "°C", value: 20, minimum: -100, maximum: 400, step: 1}
+        - {id: V, label: "Volume $V$", unit: L, value: 10, minimum: 4, maximum: 24, step: 0.5}
+        - {id: n, label: "Amount $n$", unit: mol, value: 0.5, minimum: 0.1, maximum: 1, step: 0.05}
+      definitions:
+        - {id: T, expression: "theta + 273.15", label: "Temperature", unit: K}
+        - {id: P, expression: "n*8.314*T/V", label: "Pressure $P$", unit: kPa}
+        - {id: ratio, expression: "P/(0.5*8.314*293.15/10)", label: "$P$ compared with the start"}
+      views:
+        - type: diagram
+          title: "Cylinder, dots for the gas"
+          extent: {x: [-1, 27], y: [-0.5, 7.5]}
+          marks:
+            - {type: polyline, points: [[25, 6.5], [0, 6.5], [0, 0.5], [25, 0.5]], emphasis: strong}
+            - {type: rectangle, from: ["V", 0.5], to: ["V + 0.7", 6.5], fill: true, series: 3}
+            - {type: segment, from: ["V + 0.7", 3.5], to: [27, 3.5], series: 3}
+            - type: circle
+              repeat: {index: i, from: 1, to: "round(40*n)"}
+              center: ["0.5 + (V - 1)*mod(i*0.7548777, 1)", "0.9 + 5.2*mod(i*0.5698403, 1)"]
+              radius: 0.17
+              fill: true
+        - type: plot
+          x: {label: V, unit: L, minimum: 0, maximum: 25, ticks: 5}
+          y: {label: P, unit: kPa, minimum: 0, maximum: 500, ticks: 100}
+          marks:
+            - {type: function, expression: "0.5*8.314*293.15/x", domain: [1, 25], line: dashed, emphasis: muted, label: "start: 0.5 mol, 20 °C"}
+            - {type: function, expression: "n*8.314*T/x", domain: [1, 25], label: "this n and T"}
+            - {type: segment, from: ["V", 0], to: ["V", "P"], line: dotted, series: 3}
+            - {type: point, x: "V", y: "P", drag: [x], series: 3}
+      observations: [T, P, ratio]
+      fallback:
+        text: "Pressure of 0.500 mol in 10.0 L:"
+        table:
+          columns: ["°C", "K", "$P$ / kPa"]
+          rows: [[20, 293.15, 121.9], [40, 313.15, 130.2], [160, 433.15, 180.1], [313.15, 586.3, 243.7]]
+questions:
+  - activity: ideal-gas-practice
+    after_question: g6
+    content:
+      id: xg-double
+      type: manipulative
+      figure: gas-piston
+      prompt: "In the figure *A gas behind a piston*, double the starting pressure by heating alone: leave $V$ at 10 L and $n$ at 0.5 mol, and stay within 1% of twice the pressure."
+      checks:
+        - {expression: "abs(V - 10) < 0.01 and abs(n - 0.5) < 0.001", feedback: "Volume and amount must stay at 10 L and 0.5 mol."}
+        - {expression: "abs(ratio - 2) <= 0.02", feedback: "Which *kelvin* temperature is twice 293 K? Convert it back to °C."}
+      answer: {theta: 313}
+      hint: "At fixed $V$ and $n$, $P\\propto T$ with $T$ in kelvins."
+      explanation: "$2\\times293.15 = 586.3$ K, which is 313 °C. Setting 40 °C raises the pressure by only $313.15/293.15 = 1.068$, or 7%."
+  - activity: ideal-gas-practice
+    after_question: g6
+    content:
+      id: xg-boyle
+      type: observation
+      figure: gas-piston
+      prompt: "Test Boyle's law in the figure. Keep temperature and amount fixed and record at least four different volumes. What do you notice in the last column?"
+      columns:
+        - {id: vol, label: "$V$", unit: L, expression: "V"}
+        - {id: pres, label: "$P$", unit: kPa, expression: "P"}
+        - {id: prod, label: "$PV$", unit: J, expression: "P*V"}
+      minimum_rows: 4
+      hint: "1 kPa × 1 L = 1 J."
+      explanation: "$PV$ is the same in every row: it equals $nRT$. With 0.5 mol at 20 °C that is $0.5(8.314)(293.15) = 1219$ J."
+  - activity: ideal-gas-practice
+    after_question: g6
+    content:
+      id: xg-molar-mass
+      type: expression
+      prompt: "A flask of volume `V` holds a mass `m` of an unknown gas at pressure `P` and temperature `T`. Give a formula for its molar mass, using `m`, `R`, `T`, `P` and `V`."
+      answer: "m*R*T/(P*V)"
+      variables:
+        - {id: m, minimum: 0.5, maximum: 5}
+        - {id: R, minimum: 5, maximum: 9}
+        - {id: T, minimum: 200, maximum: 500}
+        - {id: P, minimum: 50, maximum: 200}
+        - {id: V, minimum: 0.2, maximum: 3}
+      feedback_cases:
+        - {answer: "P*V/(m*R*T)", feedback: "That is the reciprocal: its unit is mol/g."}
+        - {answer: "P*V/(R*T)", feedback: "That is the amount in moles. How do you get g/mol from grams and moles?"}
+        - {answer: "m*R*T/P*V", feedback: "Without parentheses this multiplies by `V`. Write `/(P*V)`."}
+      hint: "First $n = PV/RT$, then $M = m/n$."
+      explanation: "$M = \\dfrac mn = \\dfrac{m}{PV/RT} = \\dfrac{mRT}{PV}$."

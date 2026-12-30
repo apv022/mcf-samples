@@ -1,0 +1,70 @@
+lesson: volumes-slicing
+insert:
+  - activity: slicing-notes
+    after: '**Check.** The region has area $\frac16$ and its points travel in circles of radius between 1 and 2, so circumference between $2\pi$ and $4\pi$. The volume must be between $1.05$ and $2.09$ ✓. This "area times distance travelled" check works for any solid of revolution.'
+    block: figure
+    content:
+      id: washer-solid
+      title: "One slice sweeps out a washer"
+      caption: 'Turn the region all the way round and slide the slice. Then move the axis from $y=-1$ up to $y=0$ and watch the hole and the volume.'
+      description: >-
+        The region between y = x and y = x squared, for x from 0 to 1, swings about a horizontal line y = k and builds a
+        ring-shaped solid. One slice is marked; as it turns it sweeps out a washer. Lowering the axis adds the same
+        amount to both radii, and the volume still grows, because every point travels a longer way round.
+      parameters:
+        - {id: turn, label: "Turned through", unit: "°", value: 90, minimum: 0, maximum: 360, step: 15}
+        - {id: s, label: "Slice at $x$", value: 0.5, minimum: 0, maximum: 1, step: 0.05}
+        - {id: k, label: "Axis $y=k$", value: -1, minimum: -1, maximum: 0, step: 0.1}
+      definitions:
+        - {id: q, expression: "turn*pi/180"}
+        - {id: R, expression: "s - k", label: "Outer radius $R$"}
+        - {id: r, expression: "s^2 - k", label: "Inner radius $r$"}
+        - {id: W, expression: "pi*(R^2 - r^2)", label: "Area of the full washer"}
+        - {id: V, expression: "pi*(2/15 - k/3)", label: "Volume of the full solid"}
+      views:
+        - type: space
+          x: {label: x, minimum: 0, maximum: 1}
+          y: {label: z, minimum: -2, maximum: 2}
+          z: {label: y, minimum: -3, maximum: 1}
+          camera: {azimuth: -55, elevation: 15}
+          marks:
+            - {type: curve, variable: u, repeat: {index: i, from: 0, to: 8}, x: u, y: "(u^2 - k)*sin(i*q/8)", z: "k + (u^2 - k)*cos(i*q/8)", domain: [0, 1], series: 2, emphasis: muted, line: dotted}
+            - {type: curve, variable: u, repeat: {index: i, from: 0, to: 8}, x: u, y: "(u - k)*sin(i*q/8)", z: "k + (u - k)*cos(i*q/8)", domain: [0, 1], series: 1, emphasis: muted}
+            - {type: curve, variable: u, repeat: {index: i, from: 0, to: 4}, x: "i/4", y: "(i/4 - k)*sin(u)", z: "k + (i/4 - k)*cos(u)", domain: [0, q], series: 1, emphasis: muted}
+            - {type: segment, from: [0, 0, k], to: [1, 0, k], line: dashed, series: 4, emphasis: strong}
+            - {type: segment, repeat: {index: i, from: 0, to: 30}, from: [s, "r*sin(i*q/30)", "k + r*cos(i*q/30)"], to: [s, "R*sin(i*q/30)", "k + R*cos(i*q/30)"], series: 3}
+            - {type: curve, variable: u, x: s, y: "R*sin(u)", z: "k + R*cos(u)", domain: [0, q], series: 3, emphasis: strong, label: "washer of the slice"}
+            - {type: curve, variable: u, x: s, y: "r*sin(u)", z: "k + r*cos(u)", domain: [0, q], series: 3, emphasis: strong}
+            - {type: curve, variable: u, x: u, y: "0", z: u, domain: [0, 1], series: 1, emphasis: strong, label: "y = x"}
+            - {type: curve, variable: u, x: u, y: "0", z: "u^2", domain: [0, 1], series: 2, emphasis: strong, label: "y = x^2"}
+        - type: diagram
+          title: "The washer seen along the axis"
+          extent: {x: [-2.4, 2.4], y: [-3.2, 1.2]}
+          marks:
+            - {type: segment, repeat: {index: i, from: 0, to: 60}, from: ["r*sin(i*q/60)", "k + r*cos(i*q/60)"], to: ["R*sin(i*q/60)", "k + R*cos(i*q/60)"], series: 3, emphasis: muted}
+            - {type: arc, center: [0, k], radius: R, start: "pi/2 - q", end: "pi/2", series: 3, emphasis: strong}
+            - {type: arc, center: [0, k], radius: r, start: "pi/2 - q", end: "pi/2", series: 3, emphasis: strong}
+            - {type: segment, from: [0, "s^2"], to: [0, s], series: 1, emphasis: strong, label: "slice"}
+            - {type: line, y: 0, line: dotted, emphasis: muted, label: "y = 0"}
+            - {type: point, x: 0, y: k, series: 4, label: "axis"}
+      observations: [R, r, W, V]
+      fallback:
+        image: assets/images/washer.svg
+        table:
+          columns: ["axis", "$R$ at $x=0.5$", "$r$ at $x=0.5$", "volume"]
+          rows: [["$y=0$", 0.5, 0.25, 0.419], ["$y=-0.4$", 0.9, 0.65, 0.838], ["$y=-1$", 1.5, 1.25, 1.466]]
+questions:
+  - activity: slicing-practice
+    after_question: p2
+    content:
+      id: x1
+      type: expression
+      prompt: 'The region between $y=x$ and $y=x^2$ ($0\le x\le1$) is rotated about the line $y=k$ with $k\le0$. Write the volume as a formula in $k$.'
+      variables: [{id: k, minimum: -3, maximum: 0}]
+      answer: "pi*(2/15 - k/3)"
+      feedback_cases:
+        - {answer: "pi*(2/15 + k/3)", feedback: 'Check the sign of $k$: the radii are $x-k$ and $x^2-k$, and lowering the axis must make the solid larger.'}
+        - {answer: "2/15 - k/3", feedback: 'The factor $\pi$ from the area of the washer is missing.'}
+        - {answer: "2*pi/15", feedback: 'That is the volume for $k=0$. For other axes both radii change.'}
+      hint: '$R=x-k$ and $r=x^2-k$. Expand $R^2-r^2$; the $k^2$ cancels.'
+      explanation: '$V=\pi\int_0^1\left[(x-k)^2-(x^2-k)^2\right]dx=\pi\int_0^1\left(x^2-x^4-2kx+2kx^2\right)dx=\pi\left(\frac2{15}-\frac k3\right)$. For $k=-1$ this is $\frac{7\pi}{15}$, as in Example 3.'

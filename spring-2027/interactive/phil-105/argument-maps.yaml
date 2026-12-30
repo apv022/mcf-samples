@@ -1,0 +1,75 @@
+lesson: argument-maps
+insert:
+  - activity: argument-maps-notes
+    after: "- **Linked premises stand or fall together**, so attack the least believable of them."
+    block: figure
+    content:
+      id: knock-out-map
+      title: "Knock out a reason"
+      caption: "Predict first, then switch: what happens to 3 and to 5 if claim 1 turns out false? Which *two* claims would you have to refute to leave 5 with nothing?"
+      description: >-
+        The night bus argument as a map. Claims 1, night buses are often full, and 2, full buses leave riders behind, support 3, riders are left behind at night. Claims 3 and 4, taxis cost too much, support 5, the city should
+        add night buses. Switching a claim off marks it as refuted and removes the arrows that depend on it. If 1 and 2 are linked, losing either of them
+        leaves 3 unsupported, yet 5 still stands on 4. If they are drawn as independent, 3 survives the loss of one. An unsupported claim is not shown to be false.
+      parameters:
+        - {id: c1, type: boolean, label: "Claim 1 holds", value: true}
+        - {id: c2, type: boolean, label: "Claim 2 holds", value: true}
+        - {id: c4, type: boolean, label: "Claim 4 holds", value: true}
+        - {id: linked, type: boolean, label: "Draw 1 and 2 as linked", value: true}
+      definitions:
+        - {id: s3, expression: "if(linked, c1 and c2, c1 or c2)"}
+        - {id: lines, expression: "if(s3, 1, 0) + if(c4, 1, 0)", label: "Arrows that still reach 5"}
+      views:
+        - type: diagram
+          extent: {x: [0, 100], y: [0, 92]}
+          marks:
+            - {type: rectangle, from: [1, 72], to: [47, 90], when: "c1"}
+            - {type: rectangle, from: [1, 72], to: [47, 90], line: dotted, emphasis: muted, when: "not c1"}
+            - {type: text, at: [24, 83.5], text: "1 Night buses"}
+            - {type: text, at: [24, 76.5], text: are often full}
+            - {type: rectangle, from: [53, 72], to: [99, 90], when: "c2"}
+            - {type: rectangle, from: [53, 72], to: [99, 90], line: dotted, emphasis: muted, when: "not c2"}
+            - {type: text, at: [76, 83.5], text: "2 Full buses"}
+            - {type: text, at: [76, 76.5], text: leave riders behind}
+            - {type: polyline, points: [[24, 72], [24, 67], [76, 67], [76, 72]], when: "linked and s3"}
+            - {type: arrow, from: [36, 67], to: [36, 55], when: "linked and s3", emphasis: strong}
+            - {type: arrow, from: [24, 72], to: [24, 55], when: "not linked and c1", emphasis: strong}
+            - {type: arrow, from: [70, 72], to: [40, 55], when: "not linked and c2", emphasis: strong}
+            - {type: rectangle, from: [1, 36], to: [47, 55], series: 2, when: "s3"}
+            - {type: rectangle, from: [1, 36], to: [47, 55], series: 2, line: dashed, emphasis: muted, when: "not s3"}
+            - {type: text, at: [24, 48.5], text: "3 Riders are left"}
+            - {type: text, at: [24, 41], text: behind at night}
+            - {type: rectangle, from: [53, 36], to: [99, 55], when: "c4"}
+            - {type: rectangle, from: [53, 36], to: [99, 55], line: dotted, emphasis: muted, when: "not c4"}
+            - {type: text, at: [76, 48.5], text: "4 Taxis cost"}
+            - {type: text, at: [76, 41], text: too much}
+            - {type: arrow, from: [24, 36], to: [38, 20], when: "s3", emphasis: strong}
+            - {type: arrow, from: [76, 36], to: [62, 20], when: "c4", emphasis: strong}
+            - {type: rectangle, from: [18, 1], to: [82, 20], series: 3, emphasis: strong, when: "lines > 0"}
+            - {type: rectangle, from: [18, 1], to: [82, 20], series: 3, line: dashed, emphasis: muted, when: "lines == 0"}
+            - {type: text, at: [50, 13.5], text: "5 The city should"}
+            - {type: text, at: [50, 6], text: add night buses}
+            - {type: text, at: [24, 62], text: "1 refuted", series: 2, when: "not c1"}
+            - {type: text, at: [76, 62], text: "2 refuted", series: 2, when: "not c2"}
+            - {type: text, at: [22, 28], text: "3 unsupported", series: 2, when: "not s3"}
+            - {type: text, at: [78, 28], text: "4 refuted", series: 2, when: "not c4"}
+      observations: [lines]
+      fallback:
+        image: assets/images/map-full.svg
+        table:
+          columns: ["Refuted", "3", "arrows into 5"]
+          rows: [["1 or 2 (linked)", "unsupported", 1], ["4", "supported", 1], ["1 and 4", "unsupported", 0]]
+questions:
+  - activity: argument-maps-practice
+    after_question: p6
+    content:
+      id: xp-defeat
+      type: manipulative
+      figure: knock-out-map
+      prompt: "In the figure *Knock out a reason*, keep 1 and 2 linked and take away **all** the support for 5 by refuting as few claims as possible."
+      checks:
+        - {expression: "linked", feedback: "Draw 1 and 2 as linked again."}
+        - {expression: "lines == 0", feedback: "One line of support still reaches 5. The two lines are independent, so each needs its own reply."}
+        - {expression: "if(c1, 1, 0) + if(c2, 1, 0) + if(c4, 1, 0) >= 1", feedback: "It works with fewer. Linked premises fall together."}
+      answer: {c1: false, c4: false}
+      explanation: "Refute 4 and *one* of 1 and 2. Refuting only one line and stopping there is the common essay mistake. Even now 5 is only unsupported by this argument; it hasn't been shown false."

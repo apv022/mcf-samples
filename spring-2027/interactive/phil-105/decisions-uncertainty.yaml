@@ -1,0 +1,57 @@
+lesson: decisions-uncertainty
+insert:
+  - activity: decisions-uncertainty-notes
+    after: "**Check.** At $r=0.44$: $0.56\\times2000-0.44\\times500 = 1120-220 = 900$. Good. The forecast of 40% is very close to the break-even point, so the decision is *sensitive*. A better forecast is worth having, and if a loss of \\$500 would sink the club, that is a good reason to go indoors all the same."
+    block: figure
+    content:
+      id: break-even
+      title: "Where the choice tips over"
+      caption: "Raise the loss in the rain from \\$500 to \\$1500. How far does the break-even point move, and what should the club do at a 40% chance of rain?"
+      description: >-
+        Expected profit of the outdoor and the indoor event against the chance of rain. Outdoors is a falling line from the profit on a dry day to the loss on a wet one; indoors is level. They cross at the break-even
+        chance of rain: left of it outdoors is better on average, right of it indoors. A bigger loss tilts the line and moves the crossing to the left. The
+        vertical gap at your forecast says how much is at stake in the choice.
+      parameters:
+        - {id: r, label: "Chance of rain", unit: "%", value: 40, minimum: 0, maximum: 100, step: 1}
+        - {id: dry, label: "Outdoors, dry", unit: "$", value: 2000, minimum: 0, maximum: 3000, step: 100}
+        - {id: wet, label: "Outdoors, rain", unit: "$", value: -500, minimum: -2000, maximum: 1000, step: 100}
+        - {id: ind, label: "Indoors", unit: "$", value: 900, minimum: 0, maximum: 2000, step: 50}
+      definitions:
+        - {id: out, expression: "(1 - r/100)*dry + r/100*wet", label: "Expected profit outdoors", unit: "$"}
+        - {id: gain, expression: "out - ind", label: "Outdoors minus indoors", unit: "$"}
+        - {id: star, expression: "if(dry > ind and wet < ind, 100*(dry - ind)/(dry - wet), 0/0)", label: "Break-even chance of rain", unit: "%"}
+      views:
+        - type: plot
+          x: {label: chance of rain, unit: "%", minimum: 0, maximum: 100, ticks: 20}
+          y: {label: expected profit, unit: "$", minimum: -2000, maximum: 3000, ticks: 1000}
+          marks:
+            - {type: line, y: 0, emphasis: muted}
+            - {type: function, expression: "dry + (wet - dry)*x/100", emphasis: strong, label: outdoors}
+            - {type: function, expression: "ind", series: 2, line: dashed, emphasis: strong, label: indoors}
+            - {type: segment, from: ["r", "ind"], to: ["r", "out"], series: 3}
+            - {type: point, x: "r", y: "out", drag: [x], series: 3}
+            - {type: segment, from: ["star", -2000], to: ["star", "ind"], line: dotted, series: 4}
+            - {type: text, at: ["star", -1750], text: " break-even", align: start, series: 4, when: "star < 65"}
+            - {type: text, at: ["star", -1750], text: "break-even ", align: end, series: 4, when: "star >= 65"}
+      observations: [out, gain, star]
+      fallback:
+        table:
+          columns: ["Loss in the rain", "outdoors at 40% rain", "break-even chance of rain"]
+          rows: [["$500", "$1000", "44%"], ["$1500", "$600", "31%"]]
+questions:
+  - activity: decisions-uncertainty-practice
+    after_question: p5
+    content:
+      id: xp-break-even
+      type: expression
+      prompt: "Outdoors brings `a` dollars if it stays dry and `b` if it rains; indoors brings `c` either way, with $b<c<a$. Write a formula for the chance of rain at which both are equally good."
+      answer: "(a - c)/(a - b)"
+      variables:
+        - {id: a, minimum: 1500, maximum: 3000}
+        - {id: b, minimum: -1000, maximum: 200}
+        - {id: c, minimum: 400, maximum: 1400}
+      feedback_cases:
+        - {answer: "(c - b)/(a - b)", feedback: "That is the chance of a *dry* day at break-even."}
+        - {answer: "(a - c)/(a + b)", feedback: "Check the sign of `b`: the equation is $a-(a-b)r=c$."}
+      hint: "Set $(1-r)a+rb$ equal to $c$ and solve for $r$. Test with 2000, −500 and 900: 0.44."
+      explanation: "$a-(a-b)r=c$, so $r=\\dfrac{a-c}{a-b}$. It is what you give up by going indoors on a dry day, divided by the whole spread outdoors."

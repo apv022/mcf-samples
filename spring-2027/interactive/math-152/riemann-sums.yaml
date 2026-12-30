@@ -1,0 +1,65 @@
+lesson: riemann-sums
+insert:
+  - activity: riemann-notes
+    replace_image: assets/images/riemann-sums.svg
+    block: figure
+    content:
+      id: riemann-explorer
+      title: "How many strips until the error is small?"
+      caption: "Use $x^2$ on $[0,3]$ with right endpoints. Raise $n$ until the error is below 0.5, then switch to midpoints at the same $n$."
+      description: >-
+        Rectangles under a curve, with a readout of their total area, the exact area and the error. More strips make
+        the staircase follow the curve and the error shrink. Moving the sample point from the left end to the right
+        end of each strip turns an underestimate into an overestimate for a rising curve; the middle is far better.
+      parameters:
+        - id: f
+          type: choice
+          label: "Curve"
+          value: 2
+          choices: [{value: 1, label: '$\sqrt x$ on $[0,4]$'}, {value: 2, label: '$x^2$ on $[0,3]$'}, {value: 3, label: '$12/x$ on $[1,4]$'}]
+        - id: s
+          type: choice
+          label: "Sample point of each strip"
+          value: 1
+          choices: [{value: 0, label: left}, {value: 0.5, label: middle}, {value: 1, label: right}]
+        - {id: n, label: "Strips $n$", value: 4, minimum: 1, maximum: 60, step: 1}
+      definitions:
+        - {id: g, arguments: [x], expression: "if(f == 1, sqrt(x), if(f == 2, x^2, 12/x))"}
+        - {id: a, expression: "if(f == 3, 1, 0)"}
+        - {id: b, expression: "if(f == 2, 3, 4)"}
+        - {id: dx, expression: "(b - a)/n", label: '$\Delta x$'}
+        - {id: S, expression: "sum(i, 1, n, g(a + (i - 1 + s)*dx))*dx", label: "Riemann sum"}
+        - {id: A, expression: "if(f == 1, 16/3, if(f == 2, 9, 12*ln(4)))", label: "Exact area"}
+        - {id: err, expression: "S - A", label: "Error (sum minus area)"}
+      views:
+        - type: plot
+          x: {label: x, minimum: 0, maximum: 4.2, ticks: 1}
+          y: {label: y, minimum: 0, maximum: 12.5}
+          marks:
+            - type: rectangle
+              repeat: {index: i, from: 1, to: n}
+              from: ["a + (i - 1)*dx", 0]
+              to: ["a + i*dx", "g(a + (i - 1 + s)*dx)"]
+              fill: true
+              series: 2
+            - {type: function, expression: "g(x)", domain: [a, b], emphasis: strong, label: "y = f(x)"}
+      observations: [dx, S, A, err]
+      fallback:
+        table:
+          columns: ["$n$", "$R_n$ for $x^2$ on $[0,3]$", "error"]
+          rows: [[4, 12.656, 3.656], [10, 10.395, 1.395], [28, 9.488, 0.488], [60, 9.226, 0.226]]
+questions:
+  - activity: riemann-practice
+    after_question: p7
+    content:
+      id: x1
+      type: manipulative
+      figure: riemann-explorer
+      prompt: 'Use the figure in the notes with $x^2$ on $[0,3]$ and right endpoints. Find the **smallest** number of strips for which the sum is within 0.5 of the exact area 9.'
+      checks:
+        - {expression: "f == 2 and s == 1", feedback: 'Choose the curve $x^2$ and right endpoints.'}
+        - {expression: "abs(err) < 0.5", feedback: "The error is still 0.5 or more. Use more strips."}
+        - {expression: "n <= 28", feedback: "Fewer strips are enough. Go down until the error passes 0.5."}
+      answer: {n: 28}
+      hint: 'Halving the width roughly halves the error.'
+      explanation: '$R_n-9=\frac{13.5}n+\frac{4.5}{n^2}$. This is 0.506 at $n=27$ and 0.488 at $n=28$. The midpoint sum gets that close with only 3 strips: $M_3=8.75$.'

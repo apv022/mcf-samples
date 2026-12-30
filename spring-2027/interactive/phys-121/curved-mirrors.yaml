@@ -1,0 +1,65 @@
+lesson: curved-mirrors
+insert:
+  - activity: curved-mirrors-notes
+    after: '**Check.** The object is beyond $C$ (30 cm), and the image lies between $F$ (15 cm) and $C$, which matches the ray diagram.'
+    block: figure
+    content:
+      id: mirror-bench
+      title: "One mirror, three kinds of image"
+      caption: 'Start beyond $C$ and move the object in. Write down what the image is like beyond $C$, between $C$ and $F$, and inside $F$. Does the convex mirror ever give anything but a small upright image?'
+      description: >-
+        A ray diagram for a curved mirror at x = 0, with a 5 cm tall object in front of it on the left. Three rays from the tip reflect. Where
+        they cross in front of the mirror there is a real image. When they spread out, dashed extensions behind the mirror lead back to a virtual
+        image. For a concave mirror the image turns from small and real to large and real to large and virtual as the
+        object comes closer. For a convex mirror it is always virtual, upright and smaller.
+      parameters:
+        - id: s
+          type: choice
+          label: "Mirror"
+          value: 1
+          choices: [{value: 1, label: "concave"}, {value: -1, label: "convex"}]
+        - {id: g, label: 'Focal length $\lvert f\rvert$', unit: cm, value: 15, minimum: 5, maximum: 25, step: 1}
+        - {id: d, label: "Object distance $d_o$", unit: cm, value: 45, minimum: 4, maximum: 60, step: 0.5}
+      definitions:
+        - {id: f, expression: "s*g"}
+        - {id: di, expression: "f*d/(d - f)", label: "Image distance $d_i$", unit: cm}
+        - {id: m, expression: "f/(f - d)", label: "Magnification $m$"}
+        - {id: hi, expression: "5*m", label: "Image height", unit: cm}
+      views:
+        - type: plot
+          x: {label: x, unit: cm, minimum: -65, maximum: 45, ticks: 15}
+          y: {label: height, unit: cm, minimum: -16, maximum: 16, ticks: 5}
+          marks:
+            - {type: line, y: 0, emphasis: muted}
+            - {type: parametric, variable: u, x: "-s*0.012*u^2", y: u, domain: [-14, 14], series: 4, emphasis: strong, label: mirror}
+            - {type: point, x: "-f", y: 0, series: 4, label: F}
+            - {type: point, x: "-2*f", y: 0, series: 4, label: C}
+            - {type: polyline, points: [["-d", 5], [0, 5], [-100, "5 - 500/f"]], series: 1}
+            - {type: polyline, points: [["-d", 5], [0, 0], [-100, "-500/d"]], series: 2}
+            - {type: polyline, points: [["-d", 5], [0, hi], [-100, hi]], series: 3}
+            - {type: segment, from: [0, 5], to: ["-di", hi], when: "di < 0", series: 1, line: dashed}
+            - {type: segment, from: [0, 0], to: ["-di", hi], when: "di < 0", series: 2, line: dashed}
+            - {type: segment, from: [0, hi], to: ["-di", hi], when: "di < 0", series: 3, line: dashed}
+            - {type: arrow, from: ["-d", 0], to: ["-d", 5], series: 5, emphasis: strong, label: object}
+            - {type: arrow, from: ["-di", 0], to: ["-di", hi], when: "di > 0", series: 6, emphasis: strong, label: "real image"}
+            - {type: arrow, from: ["-di", 0], to: ["-di", hi], when: "di < 0", series: 6, emphasis: strong, line: dashed, label: "virtual image"}
+      observations: [di, m, hi]
+      fallback:
+        image: assets/images/concave-mirror-rays.svg
+        table:
+          columns: ["$f$ (cm)", "$d_o$ (cm)", "$d_i$ (cm)", "$m$"]
+          rows: [[15, 45, 22.5, -0.5], [15, 30, 30, -1], [15, 20, 60, -3], [15, 10, -30, 3], [-15, 45, -11.25, 0.25]]
+questions:
+  - activity: curved-mirrors-practice
+    after_question: p5
+    content:
+      id: x1
+      type: manipulative
+      figure: mirror-bench
+      prompt: 'On the mirror bench of the notes, use the concave mirror with $f=15$ cm as a make-up mirror: place the face so that its image is **upright** and **twice** as large.'
+      checks:
+        - {expression: "s == 1 and g == 15", feedback: "Use the concave mirror with a focal length of 15 cm."}
+        - {expression: "m > 0", feedback: "The image is upside down. Go closer than the focal point."}
+        - {expression: "abs(m) > 1.95 and abs(m) < 2.05", feedback: "The image is not twice as large. Watch the magnification."}
+      answer: {d: 7.5}
+      explanation: '$m=+2$ means $d_i=-2d_o$. Then $\frac1{d_o}-\frac1{2d_o}=\frac1{2d_o}=\frac1{15}$, so $d_o=7.5$ cm, half the focal length. (At 22.5 cm the image is also twice as large, but inverted.)'

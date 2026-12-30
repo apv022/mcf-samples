@@ -1,0 +1,55 @@
+lesson: modelling-rates
+insert:
+  - activity: derates-notes
+    after: "**Check.** The solution is concave up, so tangent lines lie below it and Euler's estimate should be too low ✓. Halving $h$ roughly halves the error."
+    block: figure
+    content:
+      id: euler-field
+      title: "Euler's steps through the direction field"
+      caption: 'Halve $h$ again and again and compare the errors at $x=1$. Then try $h=2.5$: the solution is calm, but the steps are not.'
+      description: >-
+        The direction field of y' = x - y, the exact solution through the starting point, and Euler's broken line. Each
+        step leaves along the arrow at its starting point. Halving the step about halves the error at x = 1. With a step
+        above 2 the broken line jumps from one side of the solution to the other, further each time.
+      parameters:
+        - id: h
+          type: choice
+          label: "Step $h$"
+          value: 0.5
+          choices: [{value: 2.5, label: "2.5"}, {value: 1, label: "1"}, {value: 0.5, label: "1/2"}, {value: 0.25, label: "1/4"}, {value: 0.125, label: "1/8"}, {value: 0.0625, label: "1/16"}]
+        - {id: y0, label: "Starting value $y(0)$", value: 1, minimum: -2, maximum: 3, step: 0.5}
+      definitions:
+        - {id: exact, arguments: [u], expression: "u - 1 + (y0 + 1)*exp(-u)"}
+        - {id: E, arguments: [n], expression: "n*h - 1 + (y0 + 1)*(1 - h)^n"}
+        - {id: e1, expression: "if(h <= 1, E(1/h), 1/0)", label: "Euler's $y(1)$"}
+        - {id: s1, expression: "exact(1)", label: "Exact $y(1)$"}
+        - {id: err, expression: "abs(e1 - s1)", label: "Error at $x=1$"}
+      views:
+        - type: plot
+          x: {label: x, minimum: 0, maximum: 5, ticks: 1}
+          y: {label: y, minimum: -3, maximum: 5, ticks: 1}
+          marks:
+            - {type: vector_field, x: "1", y: "x - y", columns: 12, rows: 11, length: uniform, emphasis: muted}
+            - {type: function, expression: "exact(x)", series: 1, emphasis: strong, label: "exact solution"}
+            - {type: segment, repeat: {index: n, from: 1, to: "floor(5/h)"}, from: ["(n - 1)*h", "E(n - 1)"], to: ["n*h", "E(n)"], series: 2, emphasis: strong}
+            - {type: point, repeat: {index: n, from: 0, to: "floor(5/h)"}, when: "h > 0.1", x: "n*h", y: "E(n)", series: 2, label: "Euler's steps"}
+            - {type: point, x: 0, y: y0, drag: [y], series: 3}
+      observations: [e1, s1, err]
+      fallback:
+        table:
+          columns: ["$h$", "Euler's $y(1)$ for $y(0)=1$", "error"]
+          rows: [[1, 0, 0.736], [0.5, 0.5, 0.236], [0.25, 0.633, 0.103], [0.125, 0.687, 0.049], [0.0625, 0.712, 0.024]]
+questions:
+  - activity: derates-practice
+    after_question: p5
+    content:
+      id: x1
+      type: expression
+      prompt: "For $y'=x-y$, $y(0)=1$, take **two** Euler steps of size $h$. Write the result $y_2$ as a formula in $h$."
+      variables: [{id: h, minimum: 0, maximum: 1.5}]
+      answer: "1 - 2*h + 2*h^2"
+      feedback_cases:
+        - {answer: "1 - h", feedback: 'That is $y_1$. Take one more step, starting at $x_1=h$, $y_1=1-h$.'}
+        - {answer: "1 - 2*h + h^2", feedback: 'In the second step the slope is $x_1-y_1$ with $x_1=h$, not with $x=0$.'}
+      hint: '$y_1=1+h(0-1)$. The slope for the second step is $x_1-y_1$ with $x_1=h$.'
+      explanation: '$y_1=1-h$. Then $y_2=y_1+h(x_1-y_1)=1-h+h\bigl(h-(1-h)\bigr)=1-2h+2h^2$. With $h=0.25$ this is $0.625$, as in the table of the example.'

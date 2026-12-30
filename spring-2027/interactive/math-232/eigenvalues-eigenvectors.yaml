@@ -1,0 +1,55 @@
+lesson: eigenvalues-eigenvectors
+insert:
+  - activity: notes
+    after: '**To check** a proposed eigenvector, just multiply. For $A=\begin{bmatrix}4&1\\2&3\end{bmatrix}$: $A(1,1)=(5,5)$, so $(1,1)$ is an eigenvector with $\lambda=5$. $A(1,0)=(4,2)$ isn''t a multiple of $(1,0)$, so $(1,0)$ isn''t one.'
+    block: figure
+    content:
+      id: eigen-hunt
+      title: "Hunt for the directions that only stretch"
+      caption: 'Turn $\mathbf x$ all the way round and note each angle at which $A\mathbf x$ lies on the same line. Do this for all four matrices. How many lines does each one have?'
+      description: >-
+        A unit vector x that you turn, and its image Ax. For most angles the two point in different directions. Where
+        they lie on one line, x is an eigenvector and the stretch factor is the eigenvalue. The first two matrices have two
+        such lines, the shear has one, and the rotation by 90 degrees has none.
+      parameters:
+        - id: k
+          type: choice
+          label: "Matrix $A$"
+          value: 1
+          choices:
+            - {value: 1, label: '$\begin{bmatrix}2&1\\1&2\end{bmatrix}$'}
+            - {value: 2, label: '$\begin{bmatrix}1&2\\0&3\end{bmatrix}$'}
+            - {value: 3, label: '$\begin{bmatrix}1&1\\0&1\end{bmatrix}$'}
+            - {value: 4, label: '$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$'}
+        - {id: w, label: 'Direction of $\mathbf x$', unit: "°", value: 10, minimum: 0, maximum: 360, step: 5}
+      definitions:
+        - {id: x, expression: "cos(w*pi/180)"}
+        - {id: y, expression: "sin(w*pi/180)"}
+        - {id: X, expression: "if(k == 1, 2*x + y, if(k == 2, x + 2*y, if(k == 3, x + y, -y)))"}
+        - {id: Y, expression: "if(k == 1, x + 2*y, if(k == 2, 3*y, if(k == 3, y, x)))"}
+        - {id: cross, expression: "x*Y - y*X"}
+        - {id: hit, expression: "abs(cross) < 0.0001"}
+        - {id: angle, expression: "atan2(cross, x*X + y*Y)*180/pi", label: 'Angle from $\mathbf x$ to $A\mathbf x$', unit: "°"}
+        - {id: length, expression: "hypot(X, Y)", label: 'Length of $A\mathbf x$'}
+        - {id: lambda, expression: "if(hit, x*X + y*Y, 1/0)", label: 'Eigenvalue $\lambda$, if $\mathbf x$ is an eigenvector'}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: "x_1", minimum: -4, maximum: 4, ticks: 1}
+          y: {label: "x_2", minimum: -4, maximum: 4, ticks: 1}
+          marks:
+            - {type: circle, center: [0, 0], radius: 1, emphasis: muted}
+            - {type: segment, from: ["-6*x", "-6*y"], to: ["6*x", "6*y"], line: dotted, emphasis: muted}
+            - {type: segment, from: ["-6*x", "-6*y"], to: ["6*x", "6*y"], series: 3, emphasis: strong, when: hit, label: "eigenvector line"}
+            - {type: arrow, from: [0, 0], to: [X, Y], series: 2, emphasis: strong, label: Ax}
+            - {type: arrow, from: [0, 0], to: [x, y], series: 1, emphasis: strong, label: x}
+      observations: [angle, length, lambda]
+      fallback:
+        image: assets/images/eigen-directions.svg
+        table:
+          columns: ["matrix", "eigenvector lines"]
+          rows:
+            - ['$\begin{bmatrix}2&1\\1&2\end{bmatrix}$', '45° with $\lambda=3$ and 135° with $\lambda=1$']
+            - ['$\begin{bmatrix}1&2\\0&3\end{bmatrix}$', '0° with $\lambda=1$ and 45° with $\lambda=3$']
+            - ['$\begin{bmatrix}1&1\\0&1\end{bmatrix}$', '0° with $\lambda=1$, no other']
+            - ['$\begin{bmatrix}0&-1\\1&0\end{bmatrix}$', 'none']

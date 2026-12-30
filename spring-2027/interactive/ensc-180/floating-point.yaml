@@ -1,0 +1,96 @@
+lesson: floating-point
+insert:
+  - activity: floating-point-notes
+    replace_image: assets/images/float-spacing.svg
+    block: figure
+    content:
+      id: float-ruler
+      title: "The ruler of a tiny floating-point format"
+      caption: "Move $x$ from 0.5 to 8. Where does the gap between stored numbers double, and where is the *relative* error largest?"
+      description: >-
+        A number line with every value that a toy format with a few fraction bits can store, a movable number x and the stored number it is rounded to. Below it the relative rounding
+        error for every x is a row of saw teeth. The gaps are equal between powers of two and double at 1, 2 and 4, so the teeth are highest just above each power of two and
+        never exceed the dashed bound. One more fraction bit halves the gaps and the bound.
+      parameters:
+        - {id: x, label: "Number $x$", value: 1.3, minimum: 0.5, maximum: 8, step: 0.01}
+        - {id: m, label: "Fraction bits", value: 3, minimum: 2, maximum: 6, step: 1}
+      definitions:
+        - {id: gapat, arguments: [u], expression: "2^(floor(log2(u)) - m)"}
+        - {id: st, arguments: [u], expression: "gapat(u)*round(u/gapat(u))"}
+        - {id: num, arguments: [i], expression: "2^(floor(i/2^m) - 1)*(1 + mod(i, 2^m)/2^m)"}
+        - {id: tooth, arguments: [i], expression: "100*(num(i + 1) - num(i))/(num(i + 1) + num(i))"}
+        - {id: stored, expression: "st(x)", label: "Stored instead"}
+        - {id: gap, expression: "gapat(x)", label: "Gap between neighbours here"}
+        - {id: rel, expression: "100*abs(stored - x)/x", label: "Relative error", unit: "%"}
+        - {id: bound, expression: "100*2^(-(m + 1))", label: "Bound for any x", unit: "%"}
+      views:
+        - type: plot
+          title: "All stored numbers from 0.5 to 8"
+          x: {minimum: 0, maximum: 8.2, ticks: 1, grid: false}
+          y: {minimum: 0, maximum: 2, grid: false, ticks: [{value: -1, label: " "}]}
+          marks:
+            - type: segment
+              repeat: {index: i, from: 0, to: "4*2^m"}
+              from: ["num(i)", 0]
+              to: ["num(i)", 0.7]
+            - {type: segment, from: ["stored", 0], to: ["stored", 1], series: 2, emphasis: strong}
+            - {type: arrow, from: ["x", 1.4], to: ["stored", 1], series: 3, emphasis: strong}
+            - {type: point, x: "x", y: 1.4, drag: [x], series: 3}
+        - type: plot
+          title: "Relative rounding error"
+          x: {label: x, minimum: 0, maximum: 8.2, ticks: 1}
+          y: {label: error, unit: "%", minimum: 0, maximum: 14, ticks: 2}
+          marks:
+            - {type: segment, repeat: {index: i, from: 0, to: "4*2^m - 1"}, from: ["num(i)", 0], to: ["(num(i) + num(i + 1))/2", "tooth(i)"]}
+            - {type: segment, repeat: {index: i, from: 0, to: "4*2^m - 1"}, from: ["(num(i) + num(i + 1))/2", "tooth(i)"], to: ["num(i + 1)", 0]}
+            - {type: line, y: "bound", line: dashed, series: 2}
+            - {type: point, x: "x", y: "rel", series: 3}
+      observations: [stored, gap, rel, bound]
+      fallback:
+        table:
+          columns: ["$x$", "stored (3 fraction bits)", "gap", "relative error"]
+          rows: [[1.3, 1.25, 0.125, "3.8%"], [2.6, 2.5, 0.25, "3.8%"], [5.2, 5, 0.5, "3.8%"], [5.3, 5.5, 0.5, "3.8%"]]
+questions:
+  - activity: floating-point-practice
+    after_question: fp-bigsmall
+    content:
+      id: xfp-worst
+      type: manipulative
+      figure: float-ruler
+      prompt: "In the figure *The ruler of a tiny floating-point format*, keep 3 fraction bits and find a number whose relative rounding error is above 5.5%."
+      checks:
+        - {expression: "m == 3", feedback: "Set the fraction bits back to 3."}
+        - {expression: "rel > 5.5", feedback: "The absolute error is at most half a gap. In which part of an interval between powers of two is this largest *compared with* $x$?"}
+      answer: {x: 1.06}
+      hint: "Halfway between two stored numbers, just above a power of two."
+      explanation: "1.06, 2.12 or 4.24 work: just above a power of two the gap has just doubled while $x$ is still small. The limit is $2^{-4} = 6.25\\%$; for doubles it is $2^{-53}\\approx1.1\\times10^{-16}$."
+  - activity: floating-point-practice
+    after_question: fp-bigsmall
+    content:
+      id: xex-quadratic
+      type: code
+      language: matlab
+      prompt: '**Roots without cancellation.** Return both real roots of $x^2+bx+c=0$ in a row, the one with the larger absolute value first, for $b\ne0$ and a positive discriminant. The small root must be accurate even for `b = -1e9`, `c = 1`.'
+      starter: |
+        function r = safe_roots(b, c)
+        d = sqrt(b^2 - 4*c);
+        r = [(-b + d)/2, (-b - d)/2];
+        end
+      solution: |
+        function r = safe_roots(b, c)
+        d = sqrt(b^2 - 4*c);
+        q = -(b + sign(b)*d)/2;      % both terms have the same sign: no cancellation
+        r = [q, c/q];                % the product of the roots is c
+        end
+      tests:
+      - description: Easy case
+        input: disp(safe_roots(-3, 2))
+        expected: 2 1
+      - description: The trap
+        input: r = safe_roots(-1e9, 1); fprintf('%.6e\n', r(2))
+        expected: '1.000000e-09'
+      - description: Positive b
+        input: disp(safe_roots(5, 6))
+        expected: -3 -2
+      evaluation: completion
+      hint: Compute the large root with the sign that adds, then use $x_1x_2=c$.

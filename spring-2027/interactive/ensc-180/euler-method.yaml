@@ -1,0 +1,141 @@
+lesson: euler-method
+insert:
+  - activity: euler-method-notes
+    after: "The weights 1, 2, 2, 1 are Simpson's rule in disguise. Four times the work per step buys an error proportional to $h^4$. For $y'=-0.5y$ and one step of $h=0.5$, RK4 gives the factor 0.778809 against the exact $e^{-0.25}=0.778801$. Euler gives 0.75."
+    block: figure
+    content:
+      id: step-explorer
+      title: "When does a step become too large?"
+      caption: "Keep $\\lambda=4$ and raise $h$ slowly from 0.1. Watch for the moment when the solution first overshoots zero, and for the one when it starts to grow. Then switch to RK4."
+      description: >-
+        The decaying solution of y prime equals minus lambda y as a dashed curve, and the points that a numerical method produces with step h. With small steps Euler's points lie slightly below the curve.
+        For h between 1 over lambda and 2 over lambda they zigzag around zero but die out; beyond 2 over lambda the zigzag grows without limit. RK4 lies on the curve at the same step
+        sizes, and it too explodes when lambda times h exceeds about 2.8.
+      parameters:
+        - {id: h, label: "Step $h$", unit: s, value: 0.1, minimum: 0.02, maximum: 0.8, step: 0.02}
+        - {id: lambda, label: 'Rate $\lambda$', unit: 1/s, value: 4, minimum: 1, maximum: 10, step: 0.5}
+        - {id: way, type: choice, label: "Method", value: 1, choices: [{value: 1, label: Euler}, {value: 2, label: Heun}, {value: 4, label: RK4}]}
+      definitions:
+        - {id: z, expression: "lambda*h", label: '$\lambda h$'}
+        - {id: g, expression: "if(way == 1, 1 - z, if(way == 2, 1 - z + z^2/2, 1 - z + z^2/2 - z^3/6 + z^4/24))", label: "Factor per step"}
+        - {id: exactf, expression: "exp(-z)", label: "Exact factor per step"}
+        - {id: N, expression: "floor(3/h + 1e-9)"}
+      views:
+        - type: plot
+          x: {label: t, unit: s, minimum: 0, maximum: 3, ticks: 0.5}
+          y: {label: y, minimum: -2, maximum: 2, ticks: 1}
+          marks:
+            - {type: function, expression: "exp(-lambda*x)", line: dashed, series: 2, label: exact}
+            - {type: segment, repeat: {index: k, from: 1, to: "N"}, from: ["(k - 1)*h", "g^(k - 1)"], to: ["k*h", "g^k"], label: computed}
+            - {type: point, repeat: {index: k, from: 0, to: "N"}, x: "k*h", y: "g^k"}
+      observations: [z, g, exactf]
+      fallback:
+        text: "Factor per step for $y'=-4y$; the solution grows when its size is above 1:"
+        table:
+          columns: ["$h$", "Euler", "RK4", "exact"]
+          rows: [[0.1, 0.6, 0.6704, 0.6703], [0.3, -0.2, 0.3184, 0.3012], [0.5, -1, 0.3333, 0.1353], [0.6, -1.4, 0.5584, 0.0907]]
+  - activity: euler-method-notes
+    after: "Note `xnew`: both updates must use the *old* values. If you overwrite `x` first and then compute `a` from it, you get a different method. (By luck that one, called semi-implicit Euler, behaves much better for oscillations.)"
+    block: steps
+    content:
+      id: rk4-by-hand
+      title: "Worked example 3: one RK4 step by hand"
+      introduction: "Take one step of $h=0.2$ with RK4 for $\\dfrac{dy}{dt}=t+y$, $y(0)=1$. The exact solution is $y=2e^t-t-1$."
+      steps:
+        - id: k1
+          title: "Slope at the start"
+          content: "$k_1=f(0,\\,1)=0+1=1$."
+        - id: k2
+          title: "First slope in the middle"
+          content: "Go half a step with $k_1$: $y=1+0.1\\cdot1=1.1$ at $t=0.1$. So $k_2=0.1+1.1=1.2$."
+        - id: k3
+          title: "Second slope in the middle"
+          hint: "The same place $t=0.1$, but reach it with the better slope $k_2$ from the *starting* value 1."
+          content: "Go half a step again, now with $k_2$: $y=1+0.1\\cdot1.2=1.12$. So $k_3=0.1+1.12=1.22$."
+          check:
+            id: xs-k3
+            type: numeric
+            prompt: "What is $k_3$?"
+            answer: 1.22
+            tolerance: 0.0005
+            feedback_cases:
+              - {answer: 1.32, tolerance: 0.0005, feedback: "You started from $1.1$. Every trial step starts from $y_0=1$."}
+              - {answer: 1.34, tolerance: 0.0005, feedback: "That is a full step $h$. The middle slopes use $h/2$."}
+            explanation: "$k_3=f(0.1,\\ 1+0.1\\cdot1.2)=0.1+1.12=1.22$."
+        - id: k4
+          title: "Slope at the end"
+          content: "A full step with $k_3$: $y=1+0.2\\cdot1.22=1.244$ at $t=0.2$. So $k_4=0.2+1.244=1.444$."
+        - id: mean
+          title: "Weighted mean"
+          content: "$y_1=1+\\dfrac{0.2}{6}(1+2\\cdot1.2+2\\cdot1.22+1.444)=1+\\dfrac{0.2}{6}\\cdot7.284=1.242800$."
+      conclusion: "*Check.* Exact: $2e^{0.2}-1.2=1.242806$. The error is $6\\times10^{-6}$. Euler's single step gives $1+0.2\\cdot1=1.2$, wrong by 0.043, about 7000 times as much for a quarter of the work."
+questions:
+  - activity: euler-method-practice
+    after_question: eu-code-order
+    content:
+      id: xeu-zigzag
+      type: manipulative
+      figure: step-explorer
+      prompt: "In the figure *When does a step become too large?*, use Euler with $\\lambda=8$ and choose a step for which the solution changes sign at every step **and still dies out**."
+      checks:
+        - {expression: "way == 1 and abs(lambda - 8) < 0.01", feedback: "Set the method to Euler and $\\lambda$ to 8."}
+        - {expression: "g < -0.05", feedback: "No zigzag yet. The factor $1-\\lambda h$ must be negative."}
+        - {expression: "abs(g) < 0.95", feedback: "It doesn't die out. The size of the factor must be below 1."}
+      answer: {lambda: 8, h: 0.18}
+      explanation: "$-1<1-8h<0$ means $0.125<h<0.25$."
+  - activity: euler-method-practice
+    after_question: eu-code-order
+    content:
+      id: xeu-closed
+      type: expression
+      prompt: "Euler's method with step `h` is applied to $y'=-k\\,y$ with $y(0)=1$. Give a formula for the value after `n` steps."
+      answer: "(1 - k*h)^n"
+      variables:
+        - {id: k, minimum: 0.2, maximum: 2}
+        - {id: h, minimum: 0.05, maximum: 0.4}
+        - {id: n, minimum: 1, maximum: 12, integer: true}
+      feedback_cases:
+        - {answer: "exp(-k*h*n)", feedback: "That is the exact solution. Euler multiplies by a slightly different factor in each step."}
+        - {answer: "1 - n*k*h", feedback: "This subtracts the same amount every time. The slope changes with $y$."}
+      hint: "By what factor does one step multiply $y$?"
+      explanation: "$y_{j+1}=y_j-hk\\,y_j=(1-kh)y_j$, so $y_n=(1-kh)^n$. As $h\\to0$ with $t=nh$ fixed, this tends to $e^{-kt}$."
+  - activity: euler-method-practice
+    after_question: eu-code-order
+    content:
+      id: xex-euler-system
+      type: code
+      language: matlab
+      prompt: '**Euler''s method for any system.** Write `[t, Y] = euler_sys(f, t0, t1, y0, n)`. `f(t,y)` returns a column, `y0` is a column of any length. `t` is a column with `n+1` times, and row `k` of `Y` holds the state at `t(k)`.'
+      starter: |
+        function [t, Y] = euler_sys(f, t0, t1, y0, n)
+        h = (t1 - t0)/n;
+        t = t0 + (0:n)'*h;
+        Y = zeros(n+1, numel(y0));
+        Y(1,:) = y0';
+        % the loop is missing
+        end
+      solution: |
+        function [t, Y] = euler_sys(f, t0, t1, y0, n)
+        h = (t1 - t0)/n;
+        t = t0 + (0:n)'*h;
+        Y = zeros(n+1, numel(y0));
+        Y(1,:) = y0';
+        for k = 1:n
+            Y(k+1,:) = Y(k,:) + h*f(t(k), Y(k,:)')';
+        end
+        end
+      tests:
+      - description: Growth by 10 steps of 10%
+        input: '[t,Y] = euler_sys(@(t,y) y, 0, 1, 1, 10); fprintf(''%.5f\n'', Y(end))'
+        expected: '2.59374'
+      - description: Constant acceleration, two states
+        input: '[t,Y] = euler_sys(@(t,y) [y(2); 2], 0, 2, [0; 1], 2); disp(Y)'
+        expected: |-
+          0 1
+          1 3
+          4 5
+      - description: Sizes
+        input: '[t,Y] = euler_sys(@(t,y) -y, 0, 1, [1;2;3], 5); disp([size(t) size(Y)])'
+        expected: 6 1 6 3
+      evaluation: completion
+      hint: Rows are stored, but `f` wants a column and returns one. So transpose twice.

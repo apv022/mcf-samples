@@ -1,0 +1,65 @@
+lesson: oscillations-and-ac
+insert:
+  - activity: oscillations-and-ac-notes
+    after: '**Check.** $VI\cos\varphi=(120)(1.884)(0.628)=142$ W. The supply frequency is below resonance, where the capacitor dominates, so a negative phase is right. The voltages: $V_R=75.4$, $V_L=107$, $V_C=200$ V rms. The capacitor has more than the source gives! No contradiction: $V_L$ and $V_C$ are opposite in phase at every instant.'
+    block: figure
+    content:
+      id: rlc-resonance
+      title: "Tune the circuit"
+      caption: 'Start at 60 Hz as in Example 2 and raise the frequency. What shape does the triangle have when the current peaks? Then lower $R$: does the peak move?'
+      description: >-
+        The impedance triangle of a series circuit with L = 0.150 H on 120 V rms, and the current against frequency. Below resonance the capacitor
+        dominates and the triangle points down, above resonance the inductor dominates and it points up. At resonance the vertical side
+        vanishes, the impedance is just R and the current peaks. A smaller R makes the peak higher and narrower without moving it. A larger
+        C moves it to a lower frequency.
+      parameters:
+        - {id: f, label: "Frequency $f$", unit: Hz, value: 60, minimum: 20, maximum: 200, step: 1}
+        - {id: R, label: "Resistance $R$", unit: Ω, value: 40, minimum: 10, maximum: 100, step: 5}
+        - {id: C, label: "Capacitance $C$", unit: µF, value: 25, minimum: 10, maximum: 60, step: 1}
+      definitions:
+        - {id: XL, expression: "2*pi*f*0.15", label: "$X_L$", unit: Ω}
+        - {id: XC, expression: "1000000/(2*pi*f*C)", label: "$X_C$", unit: Ω}
+        - {id: X, expression: "XL - XC"}
+        - {id: Z, expression: "hypot(R, X)", label: "Impedance $Z$", unit: Ω}
+        - {id: J, arguments: [u], expression: "120/hypot(R, 2*pi*u*0.15 - 1000000/(2*pi*u*C))"}
+        - {id: I, expression: "J(f)", label: "Current $I$ (rms)", unit: A}
+        - {id: phi, expression: "atan2(X, R)*180/pi", label: 'Phase angle $\varphi$', unit: "°"}
+        - {id: P, expression: "I^2*R", label: "Average power", unit: W}
+      views:
+        - type: plot
+          title: "Impedance triangle (ohms)"
+          aspect: equal
+          x: {label: "along the current", unit: Ω, minimum: -20, maximum: 220, ticks: 50}
+          y: {label: "X_L up, X_C down", unit: Ω, minimum: -120, maximum: 120, ticks: 50}
+          marks:
+            - {type: arrow, from: [0, 0], to: [0, XL], series: 1, label: "X_L"}
+            - {type: arrow, from: [0, 0], to: [0, "-XC"], series: 2, label: "X_C"}
+            - {type: arrow, from: [0, 0], to: [R, 0], series: 3, emphasis: strong, label: R}
+            - {type: segment, from: [R, 0], to: [R, X], series: 5, line: dashed, label: "X_L - X_C"}
+            - {type: arrow, from: [0, 0], to: [R, X], series: 4, emphasis: strong, label: Z}
+        - type: plot
+          title: "Current against frequency"
+          x: {label: f, unit: Hz, minimum: 20, maximum: 200, ticks: 20}
+          y: {label: I, unit: A, minimum: 0, maximum: 12.5, ticks: 2}
+          marks:
+            - {type: function, variable: u, expression: "J(u)", series: 4, emphasis: strong}
+            - {type: point, x: f, y: I, drag: [x], series: 4}
+      observations: [XL, XC, Z, I, phi, P]
+      fallback:
+        image: assets/images/resonance-curve.svg
+        table:
+          columns: ["$f$ (Hz)", '$X_L$ (Ω)', '$X_C$ (Ω)', '$Z$ (Ω)', "$I$ (A)", '$\varphi$']
+          rows: [[40, 37.7, 159.2, 127.9, 0.94, "−71.8°"], [60, 56.5, 106.1, 63.7, 1.88, "−51.1°"], [82, 77.3, 77.6, 40.0, 3.00, "−0.5°"], [120, 113.1, 53.1, 72.1, 1.66, "56.3°"]]
+questions:
+  - activity: oscillations-and-ac-practice
+    after_question: p7
+    content:
+      id: x1
+      type: manipulative
+      figure: rlc-resonance
+      prompt: 'In the figure of the notes, leave the frequency at **60 Hz** and make the circuit resonate by choosing another capacitor.'
+      checks:
+        - {expression: "abs(f - 60) < 0.5", feedback: "Leave the frequency at 60 Hz."}
+        - {expression: "abs(X) < 1.5", feedback: "At resonance $X_C$ equals $X_L$. A larger capacitor has a smaller reactance."}
+      answer: {C: 47}
+      explanation: '$X_L=2\pi(60)(0.150)=56.5\ \Omega$, so $C=\frac1{2\pi(60)(56.5)}=4.69\times10^{-5}$ F $\approx47\ \mathrm{\mu F}$. This is how power companies correct the phase of motors.'

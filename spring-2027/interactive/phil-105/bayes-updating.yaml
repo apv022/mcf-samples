@@ -1,0 +1,36 @@
+lesson: bayes-updating
+insert:
+  - activity: bayes-updating-notes
+    after: "**Check.** The chance fell from 30% to 15% to 7%. One quiet night is weak evidence, because mice leave no tracks 40% of the time. A run of quiet nights adds up. \"Absence of evidence\" is now a number."
+    block: steps
+    content:
+      id: second-test
+      title: "Worked example 3: is a second test worth it?"
+      introduction: >-
+        Back to the cracked parts: 2% of them are cracked, and the detector sounds for 90% of the cracked and for 5% of the fine ones. A part has set off the alarm. It is tested again with a *different* method that has
+        the same two rates and makes its mistakes independently. The second alarm sounds too. How likely is a crack now?
+      steps:
+        - id: prior
+          title: "Prior odds"
+          content: "2% against 98%: the odds are $2:98$, or $1:49$."
+        - id: ratio
+          title: "What one alarm is worth"
+          content: "$LR = 0.90/0.05 = 18$. This belongs to the detector and doesn't depend on how common cracks are."
+        - id: first
+          title: "After the first alarm"
+          hint: "Multiply the odds by the likelihood ratio. Then turn the odds into a probability."
+          content: "$\\tfrac1{49}\\times18 = \\tfrac{18}{49}\\approx0.367$, a probability of $18/67\\approx0.27$. It is the number that the tree gave, 18 of 67 alarms."
+          check:
+            id: xs-first
+            type: numeric
+            prompt: "What are the **odds** of a crack after the first alarm, as a decimal?"
+            answer: 0.367
+            tolerance: {absolute: 0.005}
+            feedback_cases:
+              - {answer: 0.27, tolerance: {absolute: 0.005}, feedback: "That is the probability. The next step needs the odds."}
+              - {answer: 0.36, tolerance: {absolute: 0.0015}, feedback: "You multiplied the *probability* 0.02 by 18. Convert it to odds first: 1 to 49."}
+            explanation: "$18/49 = 0.367$."
+        - id: second
+          title: "After the second alarm"
+          content: "The old posterior is the new prior: $\\tfrac{18}{49}\\times18 = \\tfrac{324}{49}\\approx6.61$. Probability: $324/373\\approx0.87$."
+      conclusion: "One alarm: 27%. Two independent ones: 87%. **The word independent does all the work.** If you run the *same* detector over the same part and it was fooled by a scratch, it will be fooled again, and the second alarm is worth almost nothing."

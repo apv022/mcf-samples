@@ -1,0 +1,17 @@
+lesson: redox-basics
+questions:
+  - activity: redox-basics-practice
+    after_question: o6
+    content:
+      id: xo-balance
+      type: matrix
+      prompt: "Zinc can reduce nitrate all the way to ammonium. Balance the equation in acid with the smallest whole numbers, $\\text{Zn}+\\text{NO}_3^-+\\text{H}^+\\rightarrow\\text{Zn}^{2+}+\\text{NH}_4^++\\text{H}_2\\text{O}$, and enter all six coefficients (write 1 where there is one)."
+      answer: [[4], [1], [10], [4], [1], [3]]
+      tolerance: 0
+      scoring: partial
+      row_labels: ["$\\text{Zn}$", "$\\text{NO}_3^-$", "$\\text{H}^+$", "$\\text{Zn}^{2+}$", "$\\text{NH}_4^+$", "$\\text{H}_2\\text{O}$"]
+      feedback_cases:
+        - {answer: [[8], [2], [20], [8], [2], [6]], feedback: "Balanced, but not with the smallest whole numbers."}
+        - {answer: [[1], [1], [10], [1], [1], [3]], feedback: "The atoms balance, the charges don't. N goes from +5 to −3: how many electrons is that, and how many does one Zn give?"}
+      hint: "N goes from +5 to −3. Then balance O with water, H with $\\text{H}^+$."
+      explanation: "N gains 8 electrons, each Zn loses 2: four Zn. $\\text{NO}_3^-+10\\text{H}^++8e^-\\rightarrow\\text{NH}_4^++3\\text{H}_2\\text{O}$. Charge: left $-1+10 = +9$, right $8+1 = +9$."

@@ -1,0 +1,56 @@
+lesson: improper-infinite
+insert:
+  - activity: impinf-notes
+    after: "Memorize this. It controls comparison tests here and the $p$-series later."
+    block: figure
+    content:
+      id: tail
+      title: "Does the area level off?"
+      caption: 'Push the right end $t$ out to $10^8$ for $p=2$, for $p=1$ and for $p=1.1$. Which of the three has levelled off?'
+      description: >-
+        The first graph shows y = 1/x^p from 1 to 10 with the area up to t shaded. The second shows how the area from 1
+        to t grows when t runs to one hundred million, on a logarithmic axis. For p above 1 it approaches the dashed
+        line at 1/(p-1), very slowly when p is close to 1. For p = 1 it rises by the same amount for every factor of 10,
+        and for p below 1 it rises faster and faster.
+      parameters:
+        - {id: p, label: "Power $p$", value: 2, minimum: 0.5, maximum: 3, step: 0.05}
+        - {id: d, label: '$\log_{10}t$ (0.3 means $t\approx2$; 8 means $t=10^8$)', value: 0.3, minimum: 0, maximum: 8, step: 0.1}
+      definitions:
+        - {id: A, arguments: [u], expression: "if(abs(p - 1) < 0.001, ln(u), (1 - u^(1 - p))/(p - 1))"}
+        - {id: T, expression: "10^d", label: "Right end $t$"}
+        - {id: area, expression: "A(T)", label: 'Area from 1 to $t$'}
+        - {id: limit, expression: "if(p > 1.001, 1/(p - 1), 1/0)", label: 'Limit $\frac1{p-1}$'}
+      views:
+        - type: plot
+          title: 'The curve $y=1/x^p$ near the start'
+          x: {label: x, minimum: 0, maximum: 10, ticks: 2}
+          y: {label: y, minimum: 0, maximum: 1.2, ticks: 0.5}
+          marks:
+            - {type: area, expression: "x^(-p)", domain: [1, "min(T, 10)"], series: 2, label: "area from 1 to t"}
+            - {type: function, expression: "x^(-p)", domain: [0.7, 10], emphasis: strong, label: "1/x^p"}
+        - type: plot
+          title: 'The area as $t$ grows'
+          x: {label: t, minimum: 1, maximum: 100000000, scale: log, ticks: [{value: 1, label: "1"}, {value: 100, label: "10^2"}, {value: 10000, label: "10^4"}, {value: 1000000, label: "10^6"}, {value: 100000000, label: "10^8"}]}
+          y: {label: area, minimum: 0, maximum: 20, ticks: 5}
+          marks:
+            - {type: function, expression: "A(x)", series: 2, label: "area from 1 to t"}
+            - {type: line, y: limit, line: dashed, series: 3, label: "limit 1/(p-1)"}
+            - {type: point, x: T, y: area, series: 2}
+      observations: [T, area, limit]
+      fallback:
+        table:
+          columns: ["$p$", "$t=10$", "$t=100$", "$t=10^4$", "$t=10^8$", "limit"]
+          rows: [[0.5, 4.32, 18, 198, 19998, "none"], [1, 2.30, 4.61, 9.21, 18.42, "none"], [1.1, 2.06, 3.69, 6.02, 8.42, 10], [1.5, 1.37, 1.80, 1.98, 2.00, 2], [2, 0.90, 0.99, 1.00, 1.00, 1]]
+questions:
+  - activity: impinf-practice
+    after_question: p2
+    content:
+      id: x1
+      type: manipulative
+      figure: tail
+      prompt: 'In the figure of the notes, choose $p$ so that the **whole** endless region under $y=1/x^p$, $x\ge1$, has area exactly 5.'
+      checks:
+        - {expression: "p > 1.001", feedback: 'For $p\le1$ the area has no limit at all.'}
+        - {expression: "abs(limit - 5) < 0.01", feedback: 'The limit is $\frac1{p-1}$. A larger area needs a slower decay.'}
+      answer: {p: 1.2}
+      explanation: '$\frac1{p-1}=5$ gives $p=1.2$. The approach is slow: at $t=10^8$ the area is still only $4.87$.'

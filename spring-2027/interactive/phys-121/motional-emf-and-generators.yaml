@@ -1,0 +1,72 @@
+lesson: motional-emf-and-generators
+insert:
+  - activity: motional-emf-and-generators-notes
+    after: '**Check.** Lower resistance gives a slower fall. A superconducting loop wouldn''t fall out at all.'
+    block: figure
+    content:
+      id: loop-crossing
+      title: "A loop crosses a field"
+      caption: 'The arrows on the wire show the induced current. Move the loop all the way through. In which positions does a current flow, and in which none, although the loop is in the field and moving? Then reverse the velocity or the field.'
+      description: >-
+        A square wire loop, 0.20 m wide, slides at constant speed through a region 0.50 m wide with a uniform field, positive out of the page. Below are
+        graphs of the flux and of the emf against the position of the loop. The emf, and with it the current, exists only while the loop enters or
+        leaves, when the flux changes. It has opposite directions at the two edges. When the loop is completely inside, the flux is
+        largest and nothing flows. The magnetic force always points against the motion.
+      parameters:
+        - {id: s, label: "Position of the right side of the loop", unit: m, value: 0.1, minimum: -0.1, maximum: 0.8, step: 0.02}
+        - {id: v, label: "Velocity $v$ (positive: to the right)", unit: m/s, value: 2, minimum: -4, maximum: 4, step: 0.5}
+        - {id: B, label: "Field $B$ (positive: out of the page)", unit: T, value: 0.6, minimum: -1, maximum: 1, step: 0.1}
+      definitions:
+        - {id: w, arguments: [p], expression: "max(0, min(p, 0.5) - max(p - 0.2, 0))"}
+        - {id: edge, arguments: [p], expression: "if(p > 0 and p < 0.2, 1, if(p > 0.5 and p < 0.7, -1, 0))"}
+        - {id: flux, expression: "B*0.2*w(s)*1000", label: 'Flux $\Phi$ (out positive)', unit: mWb}
+        - {id: emf, expression: "-B*0.2*v*edge(s)", label: 'Emf (counter-clockwise positive)', unit: V}
+        - {id: I, expression: "emf/0.1", label: 'Current for $R=0.10\ \Omega$', unit: A}
+        - {id: F, expression: "B*0.2*I*edge(s)", label: "Magnetic force (to the right positive)", unit: N}
+      views:
+        - type: diagram
+          title: "Loop and field"
+          extent: {x: [-0.35, 0.85], y: [-0.25, 0.3]}
+          marks:
+            - {type: rectangle, from: [0, -0.2], to: [0.5, 0.2], series: 4, emphasis: muted}
+            - {type: text, repeat: {index: i, from: 0, to: 19}, when: "B > 0.01", at: ["0.05 + 0.1*mod(i, 5)", "-0.15 + 0.1*floor(i/5)"], text: "•"}
+            - {type: text, repeat: {index: i, from: 0, to: 19}, when: "B < -0.01", at: ["0.05 + 0.1*mod(i, 5)", "-0.15 + 0.1*floor(i/5)"], text: "×"}
+            - {type: text, at: [0.25, 0.25], text: "B out of the page", when: "B > 0.01"}
+            - {type: text, at: [0.25, 0.25], text: "B into the page", when: "B < -0.01"}
+            - {type: rectangle, from: ["s - 0.2", -0.1], to: [s, 0.1], series: 1, emphasis: strong}
+            - {type: arrow, from: ["s - 0.1 + 0.05*sign(I)", 0.1], to: ["s - 0.1 - 0.06*sign(I)", 0.1], when: "abs(I) > 0.001", series: 2, emphasis: strong}
+            - {type: arrow, from: ["s - 0.1 - 0.05*sign(I)", -0.1], to: ["s - 0.1 + 0.06*sign(I)", -0.1], when: "abs(I) > 0.001", series: 2, emphasis: strong}
+            - {type: arrow, from: ["s - 0.1", 0], to: ["s - 0.1 + v/20", 0], when: "abs(v) > 0.1", series: 3, emphasis: strong, label: v}
+        - type: plot
+          title: "Flux through the loop"
+          x: {label: "position", unit: m, minimum: -0.1, maximum: 0.8, ticks: 0.2}
+          y: {label: "Φ", unit: mWb, minimum: -45, maximum: 45, ticks: 20}
+          marks:
+            - {type: function, variable: p, expression: "B*200*w(p)", series: 1, emphasis: strong}
+            - {type: point, x: s, y: flux, series: 1}
+        - type: plot
+          title: "Emf around the loop"
+          x: {label: "position", unit: m, minimum: -0.1, maximum: 0.8, ticks: 0.2}
+          y: {label: "emf", unit: V, minimum: -0.9, maximum: 0.9, ticks: 0.4}
+          marks:
+            - {type: function, variable: p, expression: "-B*0.2*v*edge(p)", series: 2, emphasis: strong}
+            - {type: point, x: s, y: emf, series: 2}
+      observations: [flux, emf, I, F]
+      fallback:
+        table:
+          columns: ["loop ($v$ to the right, $B$ out)", "flux", "current", "force"]
+          rows: [["before the field", "0", "none", "none"], ["entering", "grows", "clockwise", "to the left"], ["completely inside", "constant", "none", "none"], ["leaving", "falls", "counter-clockwise", "to the left"]]
+        text: 'With $B=0.60$ T, a side of 0.20 m and $v=2.0$ m/s the emf is $B\ell v=0.24$ V while entering or leaving.'
+questions:
+  - activity: motional-emf-and-generators-practice
+    after_question: p3
+    content:
+      id: x1
+      type: manipulative
+      figure: loop-crossing
+      prompt: 'In the figure of the notes, keep the field pointing **out of the page** and the loop moving to the **right**. Move the loop to a place where the induced current flows **counter-clockwise**.'
+      checks:
+        - {expression: "B > 0.05 and v > 0.4", feedback: "Keep the field out of the page and the velocity to the right."}
+        - {expression: "I > 0.01", feedback: "A counter-clockwise current makes a field out of the page inside the loop. When does nature want to add flux in that direction?"}
+      answer: {s: 0.6}
+      explanation: 'The outward flux must be decreasing, so the loop has to be leaving: the right side is outside the field and the left side still inside (right side between 0.50 m and 0.70 m). The induced field then points outward, to replace what is lost.'

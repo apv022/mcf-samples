@@ -1,0 +1,51 @@
+lesson: sampling
+insert:
+  - activity: sampling-notes
+    after: "\"95% confidence\" means that a method like this gives an interval containing the true value about 95 times in 100. The margin covers *luck only*. It says nothing about bias."
+    block: figure
+    content:
+      id: forty-polls
+      title: "Forty polls on the same question"
+      caption: "Make the polls larger and watch them gather. Then make yes-people easier to reach (1.5 times) and enlarge the polls again: where do they gather now?"
+      description: >-
+        The results of forty simulated polls as dots, one row for each, with a line at the true percentage and a shaded band of one margin of error around the value where the polls centre. Larger samples pull the dots
+        together: four times the size halves the spread. If one kind of person is easier to reach, the dots gather around a wrong value, and a larger sample only makes them gather
+        more tightly there.
+      parameters:
+        - {id: p, label: "True share of yes", unit: "%", value: 50, minimum: 35, maximum: 65, step: 1}
+        - {id: n, type: choice, label: "People asked in each poll", value: 100, choices: [{value: 100, label: "100"}, {value: 400, label: "400"}, {value: 1000, label: "1000"}, {value: 1600, label: "1600"}, {value: 2500, label: "2500"}, {value: 10000, label: "10 000"}]}
+        - {id: w, label: "Yes-people are reached this many times as easily", value: 1, minimum: 0.5, maximum: 2, step: 0.1}
+      datasets:
+        - {id: luck, columns: [k, z], rows: [[1, -0.94], [2, 1.85], [3, -0.30], [4, 1.05], [5, 1.25], [6, 0.69], [7, 0.47], [8, -0.04], [9, 0.44], [10, -0.04], [11, -0.49], [12, -0.91], [13, 0.82], [14, -2.29], [15, 0.05], [16, 2.55], [17, -1.44], [18, -1.78], [19, -1.32], [20, -1.54], [21, 0.72], [22, 0.65], [23, -0.74], [24, 1.20], [25, -0.58], [26, 0.65], [27, 0.42], [28, -0.75], [29, -0.59], [30, 0.15], [31, -0.71], [32, 1.03], [33, 0.59], [34, -0.01], [35, 0.72], [36, 0.15], [37, -0.14], [38, -0.54], [39, -1.03], [40, 0.75]]}
+      definitions:
+        - {id: c, expression: "p*w/(p*w + 100 - p)*100", label: "Polls centre on", unit: "%"}
+        - {id: sd, expression: "sqrt(c*(100 - c)/n)"}
+        - {id: margin, expression: "100/sqrt(n)", label: "Margin of error, $1/\\sqrt n$", unit: points}
+        - {id: near, expression: "sum(i, 1, 40, if(abs(c + sd*cell(luck, z, i) - p) <= margin, 1, 0))", label: "Polls within one margin of the truth, of 40"}
+      views:
+        - type: plot
+          x: {label: result of the poll, unit: "%", minimum: 20, maximum: 80, ticks: 10}
+          y: {minimum: 0, maximum: 41, grid: false, ticks: [{value: -1, label: " "}]}
+          marks:
+            - {type: rectangle, from: ["c - margin", 0], to: ["c + margin", 41], fill: true, series: 2, emphasis: muted}
+            - {type: line, x: "p", series: 3, label: truth}
+            - {type: data, dataset: luck, x: "c + sd*z", y: "k", series: 1}
+      observations: [margin, c, near]
+      fallback:
+        table:
+          columns: ["People asked", "margin", "centre, fair sample", "centre, yes-people 1.5 times as easy to reach"]
+          rows: [[100, "±10", "50%", "60%"], [400, "±5", "50%", "60%"], [2500, "±2", "50%", "60%"], [10000, "±1", "50%", "60%"]]
+questions:
+  - activity: sampling-practice
+    after_question: p6
+    content:
+      id: xp-bias
+      type: manipulative
+      figure: forty-polls
+      prompt: "Recreate the *Literary Digest* in the figure *Forty polls*: at a true share of 50%, set up polls with a margin of only ±1 point of which **none** comes within that margin of the truth."
+      checks:
+        - {expression: "abs(p - 50) < 0.1", feedback: "Keep the true share at 50%."}
+        - {expression: "margin < 1.01", feedback: "$1/\\sqrt n = 1\\%$: how many people is that?"}
+        - {expression: "near < 0.5", feedback: "With a fair sample most large polls hit the truth. What else can go wrong?"}
+      answer: {n: 10000, w: 1.5}
+      explanation: "10 000 people and a method that reaches one side more easily. The margin of error is tiny, and every poll is wrong by about the same amount in the same direction. Size cures bad luck, not bias."

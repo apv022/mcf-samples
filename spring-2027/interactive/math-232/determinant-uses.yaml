@@ -1,0 +1,55 @@
+lesson: determinant-uses
+insert:
+  - activity: notes
+    after: "**The sign** records orientation. If $\\det A<0$, the map includes a flip, like a mirror."
+    block: figure
+    content:
+      id: determinant-parallelogram
+      title: "Signed area"
+      caption: 'Drag $\mathbf a_2$ along the dotted line: does the area change? Then carry it across the line of $\mathbf a_1$ and watch the sign and the small F.'
+      description: >-
+        The parallelogram with sides a1 = (p, 1) and a2, with its determinant as signed area, and a small letter F that the matrix carries
+        along. Sliding a2 parallel to a1 keeps the area. When a2 crosses the line of a1 the area
+        passes through zero, the determinant turns negative and the F becomes a mirror image.
+      parameters:
+        - {id: p, label: 'First component of $\mathbf a_1=(p,1)$', value: 3, minimum: -4, maximum: 4, step: 0.5}
+        - {id: x, label: '$\mathbf a_2$, first component', value: 1, minimum: -5, maximum: 5, step: 0.5}
+        - {id: y, label: '$\mathbf a_2$, second component', value: 3, minimum: -5, maximum: 5, step: 0.5}
+      definitions:
+        - {id: det, expression: "p*y - x", label: '$\det[\mathbf a_1\ \mathbf a_2]$'}
+        - {id: area, expression: "abs(det)", label: "Area"}
+        - {id: X, arguments: [r, s], expression: "p*r + x*s"}
+        - {id: Y, arguments: [r, s], expression: "r + y*s"}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: "x_1", minimum: -6, maximum: 7, ticks: 2}
+          y: {label: "x_2", minimum: -6, maximum: 6, ticks: 2}
+          marks:
+            - {type: segment, from: ["x - 20*p", "y - 20"], to: ["x + 20*p", "y + 20"], line: dotted, emphasis: muted}
+            - {type: polygon, points: [[0, 0], [p, 1], ["p + x", "1 + y"], [x, y]], fill: true, series: 1}
+            - {type: polyline, points: [["X(0.4, 0.25)", "Y(0.4, 0.25)"], ["X(0.4, 0.75)", "Y(0.4, 0.75)"], ["X(0.65, 0.75)", "Y(0.65, 0.75)"]], series: 4, emphasis: strong}
+            - {type: segment, from: ["X(0.4, 0.5)", "Y(0.4, 0.5)"], to: ["X(0.58, 0.5)", "Y(0.58, 0.5)"], series: 4, emphasis: strong}
+            - {type: arrow, from: [0, 0], to: [p, 1], series: 2, emphasis: strong, label: "a_1"}
+            - {type: arrow, from: [0, 0], to: [x, y], series: 3, emphasis: strong, label: "a_2"}
+            - {type: point, x: x, y: y, drag: [x, y], series: 3}
+      observations: [det, area]
+      fallback:
+        image: assets/images/determinant-area.svg
+        table:
+          columns: ['$\mathbf a_1$', '$\mathbf a_2$', '$\det$', 'what changed']
+          rows: [["$(3,1)$", "$(1,3)$", 8, "start"], ["$(3,1)$", "$(4,4)$", 8, '$\mathbf a_2+\mathbf a_1$: a slide'], ["$(3,1)$", "$(3,1)$", 0, "flat"], ["$(3,1)$", "$(3,-2)$", -9, "flipped"]]
+questions:
+  - activity: practice
+    after_question: p2
+    content:
+      id: x1
+      type: manipulative
+      figure: determinant-parallelogram
+      prompt: 'In the figure of the notes, keep $\mathbf a_1=(3,1)$ and drag only $\mathbf a_2$ so that the area is **twice** as large as at the start and the letter F is **mirrored**.'
+      checks:
+        - {expression: "abs(p - 3) < 0.01", feedback: 'Leave $\mathbf a_1$ at $(3,1)$.'}
+        - {expression: "det < 0", feedback: 'For a mirrored F the determinant must be negative: take $\mathbf a_2$ across the line of $\mathbf a_1$.'}
+        - {expression: "abs(area - 16) < 0.01", feedback: 'The starting area is 8.'}
+      answer: {x: 4, y: -4}
+      explanation: 'You need $\det=3y-x=-16$. Every point of that line works, for example $\mathbf a_2=(4,-4)$ or $(1,-5)$. They differ by multiples of $\mathbf a_1$: slides that keep the area.'

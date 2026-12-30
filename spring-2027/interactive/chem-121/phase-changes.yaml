@@ -1,0 +1,129 @@
+lesson: phase-changes
+insert:
+  - activity: phase-changes-notes
+    replace_image: assets/images/heating-curve.svg
+    block: figure
+    content:
+      id: heating-curve
+      title: "From ice to steam, joule by joule"
+      caption: "Add heat slowly and watch the thermometer. Which of the five stages takes the most heat?"
+      description: >-
+        Temperature of a sample of water against the heat added at 1 atm, starting from ice, and below it the grams of ice, liquid and steam. The temperature rises
+        on three slopes and stands still on two plateaus, at 0 and at 100 degrees, while one phase turns into the other. The second plateau is almost seven
+        times as long as the first. More mass stretches the whole curve sideways; a lower starting temperature lengthens only the first slope.
+      parameters:
+        - {id: q, label: "Heat added $q$", unit: kJ, value: 0, minimum: 0, maximum: 80, step: 0.1}
+        - {id: m, label: "Mass $m$", unit: g, value: 18, minimum: 10, maximum: 25, step: 1}
+        - {id: T0, label: "Start temperature", unit: "°C", value: -20, minimum: -60, maximum: -5, step: 5}
+      definitions:
+        - {id: mol, expression: "m/18.015", label: "Amount", unit: mol}
+        - {id: q1, expression: "m*2.09*(0 - T0)/1000"}
+        - {id: q2, expression: "q1 + mol*6.01"}
+        - {id: q3, expression: "q2 + m*4.184*100/1000"}
+        - {id: q4, expression: "q3 + mol*40.7"}
+        - {id: T, arguments: [h], expression: "if(h < q1, T0 + h*1000/(m*2.09), if(h <= q2, 0, if(h < q3, (h - q2)*1000/(m*4.184), if(h <= q4, 100, 100 + (h - q4)*1000/(m*1.86)))))"}
+        - {id: melted, expression: "clamp((q - q1)/(q2 - q1), 0, 1)"}
+        - {id: boiled, expression: "clamp((q - q3)/(q4 - q3), 0, 1)"}
+        - {id: Tnow, expression: "T(q)", label: "Temperature", unit: "°C"}
+        - {id: ice, expression: "m*(1 - melted)", label: "Ice", unit: g}
+        - {id: liquid, expression: "m*(melted - boiled)", label: "Liquid", unit: g}
+        - {id: steam, expression: "m*boiled", label: "Steam", unit: g}
+      views:
+        - type: plot
+          x: {label: heat added, unit: kJ, minimum: 0, maximum: 80, ticks: 20}
+          y: {label: temperature, unit: "°C", minimum: -60, maximum: 160, ticks: 20}
+          marks:
+            - {type: function, expression: "T(x)", emphasis: muted}
+            - {type: function, expression: "T(x)", domain: [0, "q"], emphasis: strong}
+            - {type: point, x: "q", y: "Tnow", drag: [x], series: 3}
+        - type: diagram
+          title: "What is in the flask"
+          extent: {x: [-0.5, 25.5], y: [-1.6, 2.6]}
+          marks:
+            - {type: rectangle, from: [0, 0], to: ["ice", 2], fill: true, series: 1, when: "ice > 0"}
+            - {type: rectangle, from: ["ice", 0], to: ["ice + liquid", 2], fill: true, series: 2, when: "liquid > 0"}
+            - {type: rectangle, from: ["ice + liquid", 0], to: ["m", 2], fill: true, series: 4, when: "steam > 0"}
+            - {type: text, at: ["ice/2", -0.9], text: ice, when: "ice > 2"}
+            - {type: text, at: ["ice + liquid/2", -0.9], text: liquid, when: "liquid > 3"}
+            - {type: text, at: ["ice + liquid + steam/2", -0.9], text: steam, when: "steam > 3"}
+      observations: [Tnow, ice, liquid, steam]
+      fallback:
+        table:
+          columns: ["Stage, 18.0 g from −20 °C", "heat / kJ"]
+          rows: [["warm the ice", 0.75], ["melt it", 6.0], ["warm the water", 7.5], ["vaporise it", 40.7]]
+  - activity: phase-changes-notes
+    after: "For CO₂ the triple-point pressure is 5.2 bar. At 1 atm no liquid exists at any temperature: dry ice sublimes."
+    block: figure
+    content:
+      id: phase-explorer
+      title: "Walk through a phase diagram"
+      caption: "Stay at 1 bar and warm water from 200 K to 500 K. How many lines do you cross? Do the same with CO₂. Then get from liquid to gas without crossing any line."
+      description: >-
+        Phase diagram of water or carbon dioxide, drawn to scale with a logarithmic pressure axis, and a point that you can move. The point's phase is named in the diagram.
+        At 1 bar the path crosses two lines for water, melting and boiling, and one for carbon dioxide, sublimation. On this scale the melting lines look vertical,
+        because even hundreds of bar move a melting point by only a few kelvins. The liquid-gas line ends at the critical point, and a path around that end crosses no line.
+      parameters:
+        - {id: s, type: choice, label: "Substance", value: 1, choices: [{value: 1, label: water}, {value: 2, label: "CO₂"}]}
+        - {id: T, label: "Temperature $T$", unit: K, value: 200, minimum: 150, maximum: 700, step: 2}
+        - {id: p, label: '$\log_{10}$ of the pressure in bar', value: 0, minimum: -3, maximum: 2.8, step: 0.1}
+      definitions:
+        - {id: P, expression: "10^p", label: "Pressure", unit: bar}
+        - {id: celsius, expression: "T - 273.15", label: "Temperature", unit: "°C"}
+        - {id: Tt, expression: "if(s == 1, 273.16, 216.6)", label: "Triple point", unit: K}
+        - {id: pt, expression: "if(s == 1, log10(0.00611), log10(5.18))"}
+        - {id: Tc, expression: "if(s == 1, 647.1, 304.1)", label: "Critical point", unit: K}
+        - {id: pc, expression: "if(s == 1, log10(220.6), log10(73.8))"}
+        - {id: lg, arguments: [x], expression: "if(s == 1, 14.229785 - 2645.3534/x - 2.7741610*log10(x), 5.4723695 - 897.64953/x - 0.26278105*log10(x))"}
+        - {id: sg, arguments: [x], expression: "if(s == 1, pt - 51000/(8.314*ln(10))*(1/x - 1/Tt), pt - 26060/(8.314*ln(10))*(1/x - 1/Tt))"}
+        - {id: Tm, arguments: [y], expression: "if(s == 1, Tt - 10^y/135, Tt + 10^y/48)"}
+        - {id: solid, expression: "if(p > pt, T < Tm(p), T < Tt and p > sg(T))"}
+        - {id: super, expression: "T >= Tc and p >= pc"}
+        - {id: liquid, expression: "not solid and p > pt and T < Tc and p > lg(T)"}
+      views:
+        - type: plot
+          x: {label: temperature, unit: K, minimum: 150, maximum: 700, ticks: 100}
+          y: {label: pressure (log scale), minimum: -3, maximum: 2.8, ticks: [{value: -3, label: "1 mbar"}, {value: -2, label: "10 mbar"}, {value: -1, label: "0.1 bar"}, {value: 0, label: "1 bar"}, {value: 1, label: "10 bar"}, {value: 2, label: "100 bar"}]}
+          marks:
+            - {type: line, y: 0, line: dotted, emphasis: muted}
+            - {type: function, expression: "sg(x)", domain: [150, "Tt"], emphasis: strong}
+            - {type: function, expression: "lg(x)", domain: ["Tt", "Tc"], emphasis: strong}
+            - {type: parametric, variable: y, x: "Tm(y)", y: "y", domain: ["pt", 2.8], emphasis: strong}
+            - {type: point, x: "Tt", y: "pt", series: 2, label: triple point}
+            - {type: point, x: "Tc", y: "pc", series: 4, label: critical point}
+            - {type: point, x: "T", y: "p", drag: [x, y], series: 3, emphasis: strong}
+            - {type: text, at: [560, -2.3], text: "now: solid", when: "solid", series: 3}
+            - {type: text, at: [560, -2.3], text: "now: liquid", when: "liquid", series: 3}
+            - {type: text, at: [560, -2.3], text: "now: gas", when: "not solid and not liquid and not super", series: 3}
+            - {type: text, at: [560, -2.3], text: "now: supercritical", when: "super", series: 3}
+      observations: [celsius, P, Tt, Tc]
+      fallback:
+        table:
+          columns: ["Point", "water", "CO₂"]
+          rows: [["triple point", "273.16 K, 0.0061 bar", "216.6 K, 5.2 bar"], ["at 1 atm", "melts 273 K, boils 373 K", "sublimes 194.7 K"], ["critical point", "647 K, 221 bar", "304 K, 73.8 bar"]]
+questions:
+  - activity: phase-changes-practice
+    after_question: a6
+    content:
+      id: xa-half
+      type: manipulative
+      figure: heating-curve
+      prompt: "In the figure *From ice to steam*, take 25 g of ice at −10 °C and add heat until **half** of the water has become steam (within 0.1 g). Work out the heat before you touch the slider."
+      checks:
+        - {expression: "abs(m - 25) < 0.1 and abs(T0 + 10) < 0.1", feedback: "Set the mass to 25 g and the start to −10 °C first."}
+        - {expression: "abs(steam - 12.5) <= 0.1", feedback: "Add the three stages before boiling, then *half* of the vaporisation heat."}
+      answer: {m: 25, T0: -10, q: 47.6}
+      hint: "The four stages are in worked example 1: 0.52, 8.34, 10.46 and 56.48 kJ."
+      explanation: "$0.52+8.34+10.46+\\tfrac12(56.48) = 47.6$ kJ."
+  - activity: phase-changes-practice
+    after_question: a6
+    content:
+      id: xa-liquid-co2
+      type: manipulative
+      figure: phase-explorer
+      prompt: "In the figure *Walk through a phase diagram*, make **liquid** CO₂ at the lowest pressure that the figure allows."
+      checks:
+        - {expression: "s == 2 and liquid", feedback: "Choose CO₂ and find the region called liquid. It does not reach down to 1 bar."}
+        - {expression: "s == 2 and p < 0.85", feedback: "You can go lower. Where is the lowest corner of the liquid region?"}
+      answer: {s: 2, T: 218, p: 0.8}
+      hint: "The lowest pressure of a liquid is that of the triple point."
+      explanation: "The liquid region begins at the triple point, 216.6 K and 5.2 bar. No warming or cooling at 1 bar can produce liquid CO₂."

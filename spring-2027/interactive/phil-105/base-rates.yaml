@@ -1,0 +1,77 @@
+lesson: base-rates
+insert:
+  - activity: base-rates-notes
+    after: "Writing the problem in whole numbers of things, or **natural frequencies**, makes it easy to see \"out of how many\". It isn't an approximation. It's the same arithmetic."
+    block: figure
+    content:
+      id: thousand-parts
+      title: "A thousand parts, one mark each"
+      caption: "What helps more: raising the sensitivity from 90% to 100%, or cutting the false alarms from 5% to 1%? Guess, then try both. Afterwards, make cracks more common."
+      description: >-
+        One thousand parts as dots, the cracked ones first. Solid marks have set off the alarm: cracked ones correctly, fine ones falsely. Small open and tiny dots stayed silent. The bar below keeps only the alarms and shows
+        what share of them is real. With 2 percent cracked parts 18 alarms are real and 49 false. Better sensitivity hardly changes the share; fewer false alarms or
+        a higher base rate change it a lot.
+      parameters:
+        - {id: b, label: "Cracked parts per 1000", value: 20, minimum: 1, maximum: 500, step: 1}
+        - {id: s, label: "Sensitivity", unit: "%", value: 90, minimum: 50, maximum: 100, step: 1}
+        - {id: f, label: "False positive rate", unit: "%", value: 5, minimum: 0, maximum: 30, step: 0.5}
+      definitions:
+        - {id: tp, expression: "round(b*s/100)", label: "Real alarms"}
+        - {id: fp, expression: "round((1000 - b)*f/100)", label: "False alarms"}
+        - {id: ppv, expression: "100*b*s/(b*s + (1000 - b)*f)", label: "Alarms that are real", unit: "%"}
+        - {id: q, expression: "1000 - b - fp"}
+        - {id: cx, arguments: [i], expression: "floor(i/25) + 0.5"}
+        - {id: cy, arguments: [i], expression: "24.5 - mod(i, 25)"}
+      views:
+        - type: diagram
+          extent: {x: [0, 40], y: [0, 25]}
+          marks:
+            - {type: point, repeat: {index: i, from: 0, to: "tp - 1"}, x: "cx(i)", y: "cy(i)", series: 3}
+            - {type: circle, repeat: {index: i, from: "tp", to: "b - 1"}, center: ["cx(i)", "cy(i)"], radius: 0.2, series: 3}
+            - {type: point, repeat: {index: i, from: "b", to: "b + fp - 1"}, x: "cx(i)", y: "cy(i)", series: 2}
+            - {type: circle, repeat: {index: i, from: "b + fp", to: "min(999, b + fp + 499)"}, center: ["cx(i)", "cy(i)"], radius: 0.1, emphasis: muted}
+            - {type: circle, repeat: {index: i, from: "b + fp + 500", to: 999}, center: ["cx(i)", "cy(i)"], radius: 0.1, emphasis: muted}
+        - type: diagram
+          title: "Only the alarms"
+          extent: {x: [0, 100], y: [-9, 12]}
+          marks:
+            - {type: rectangle, from: [0, 0], to: ["ppv", 10], fill: true, series: 3}
+            - {type: rectangle, from: ["ppv", 0], to: [100, 10], fill: true, series: 2, when: "ppv < 99.9"}
+            - {type: text, at: [0, -5], text: "cracked", align: start, series: 3}
+            - {type: text, at: [100, -5], text: "fine: false alarm", align: end, series: 2}
+      observations: [tp, fp, ppv]
+      fallback:
+        image: assets/images/tree-frequency.svg
+        table:
+          columns: ["Cracked per 1000", "sensitivity", "false positive rate", "alarms that are real"]
+          rows: [[20, "90%", "5%", "27%"], [20, "100%", "5%", "29%"], [20, "90%", "1%", "65%"], [200, "90%", "5%", "82%"]]
+questions:
+  - activity: base-rates-practice
+    after_question: p5
+    content:
+      id: xp-half
+      type: manipulative
+      figure: thousand-parts
+      prompt: "In the figure *A thousand parts*, keep sensitivity at 90% and the false positive rate at 5%. How common must cracks be for an alarm to be right **half** the time (49% to 51%)?"
+      checks:
+        - {expression: "abs(s - 90) < 0.1 and abs(f - 5) < 0.1", feedback: "Put the detector back to 90% and 5%."}
+        - {expression: "abs(ppv - 50) <= 1", feedback: "Real and false alarms must be equally many. Compare the first two readouts."}
+      answer: {b: 53}
+      explanation: "$0.90\\,b = 0.05\\,(1000-b)$ gives $b = 50/0.95 = 52.6$ in 1000, about 5%: the base rate must be about as large as the false positive rate."
+  - activity: base-rates-practice
+    after_question: p5
+    content:
+      id: xp-formula
+      type: expression
+      prompt: "The base rate is `b`, the sensitivity `s` and the false positive rate `f`, all as numbers between 0 and 1. Write a formula for the probability of the condition given a positive result."
+      answer: "b*s/(b*s + (1 - b)*f)"
+      variables:
+        - {id: b, minimum: 0.01, maximum: 0.9}
+        - {id: s, minimum: 0.5, maximum: 1}
+        - {id: f, minimum: 0.01, maximum: 0.4}
+      feedback_cases:
+        - {answer: "s", feedback: "That is the chance of a positive *given the condition*: the inverse fallacy."}
+        - {answer: "b*s", feedback: "That is the share of true positives among **everyone**. Divide by all the positives."}
+        - {answer: "s/(s + f)", feedback: "The base rate is missing. This is right only when half of all cases have the condition."}
+      hint: "True positives divided by all positives. Test it with 0.02, 0.9 and 0.05: 0.27."
+      explanation: "True positives $bs$, false positives $(1-b)f$, so $\\dfrac{bs}{bs+(1-b)f}$."

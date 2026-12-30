@@ -1,0 +1,65 @@
+lesson: applying-gauss
+insert:
+  - activity: applying-gauss-notes
+    after: '**Check.** At $r=R$ both give $kQ/R^2$. At the centre $E=0$ by symmetry. The charge farther out than $r$ contributes nothing: in a uniform spherical shell the pushes from all sides cancel everywhere inside. For numbers: $Q=5.00$ nC, $R=4.00$ cm gives $E=2.81\times10^4$ N/C at the surface and half that at 2.00 cm.'
+    block: figure
+    content:
+      id: gauss-radius
+      title: "Blow up the Gaussian sphere"
+      caption: 'Let $r$ grow from the centre. While the surface is inside the ball, two things grow: the enclosed charge and the area. Which one wins? Then put all the charge on the surface and repeat.'
+      description: >-
+        A cross-section of a charged ball with a dashed Gaussian sphere of adjustable radius r, beside the graph of the field against r.
+        The charge inside the sphere is highlighted. For a uniform ball the enclosed charge grows as r cubed and the area as r squared, so the
+        field rises in proportion to r. Outside, the charge stays the same and the field falls as 1 over r squared. With all charge on
+        the surface the field inside is zero, while outside nothing changes.
+      parameters:
+        - {id: r, label: "Radius $r$ of the Gaussian sphere", unit: cm, value: 2, minimum: 0.1, maximum: 15, step: 0.1}
+        - {id: R, label: "Radius $R$ of the ball", unit: cm, value: 5, minimum: 3, maximum: 8, step: 0.5}
+        - {id: shell, type: boolean, label: "All charge on the surface", value: false}
+      definitions:
+        - {id: part, arguments: [u], expression: "if(u >= R, 1, if(shell, 0, (u/R)^3))"}
+        - {id: q, expression: "6*part(r)", label: "Enclosed charge (of 6 nC)", unit: nC}
+        - {id: area, expression: "4*pi*r^2", label: 'Area $4\pi r^2$', unit: cm²}
+        - {id: F, arguments: [u], expression: "539.4*part(u)/u^2"}
+        - {id: E, expression: "F(r)", label: "Field $E$ at $r$", unit: kN/C}
+      views:
+        - type: diagram
+          title: "Cross-section"
+          extent: {x: [-15, 15], y: [-10, 10]}
+          marks:
+            - {type: circle, center: [0, 0], radius: R, series: 1, emphasis: strong}
+            - {type: point, repeat: {index: i, from: 1, to: 70}, when: "not shell and R*sqrt((i - 0.5)/70) >= r", x: "0.96*R*sqrt((i - 0.5)/70)*cos(2.39996*i)", y: "0.96*R*sqrt((i - 0.5)/70)*sin(2.39996*i)", emphasis: muted}
+            - {type: point, repeat: {index: i, from: 1, to: 70}, when: "not shell and R*sqrt((i - 0.5)/70) < r", x: "0.96*R*sqrt((i - 0.5)/70)*cos(2.39996*i)", y: "0.96*R*sqrt((i - 0.5)/70)*sin(2.39996*i)", series: 2, emphasis: strong}
+            - {type: point, repeat: {index: i, from: 1, to: 24}, when: "shell and R > r", x: "R*cos(i*pi/12)", y: "R*sin(i*pi/12)", emphasis: muted}
+            - {type: point, repeat: {index: i, from: 1, to: 24}, when: "shell and R <= r", x: "R*cos(i*pi/12)", y: "R*sin(i*pi/12)", series: 2, emphasis: strong}
+            - {type: circle, center: [0, 0], radius: r, line: dashed, series: 3, emphasis: strong, label: "Gaussian sphere"}
+            - {type: arrow, repeat: {index: i, from: 1, to: 8}, when: "E > 0", from: ["r*cos(i*pi/4)", "r*sin(i*pi/4)"], to: ["(r + E/5)*cos(i*pi/4)", "(r + E/5)*sin(i*pi/4)"], series: 4}
+        - type: plot
+          title: "Field against distance"
+          x: {label: r, unit: cm, minimum: 0, maximum: 15, ticks: 5}
+          y: {label: E, unit: kN/C, minimum: 0, maximum: 60, ticks: 20}
+          marks:
+            - {type: function, variable: u, expression: "if(u < R, F(u), 1/0)", series: 4, emphasis: strong}
+            - {type: function, variable: u, expression: "if(u >= R, F(u), 1/0)", series: 4, emphasis: strong}
+            - {type: line, x: R, line: dotted, series: 1, label: R}
+            - {type: point, x: r, y: E, series: 3, drag: [x]}
+      observations: [q, area, E]
+      fallback:
+        image: assets/images/ball-field-graph.svg
+        table:
+          columns: ["$r$ (cm), for $R=5$ cm", "enclosed (nC)", "$E$ of the ball (kN/C)", "$E$ if on the surface (kN/C)"]
+          rows: [[1, 0.048, 4.32, 0], [2, 0.384, 8.63, 0], [4, 3.07, 17.3, 0], [5, 6, 21.6, 21.6], [10, 6, 5.39, 5.39]]
+questions:
+  - activity: applying-gauss-practice
+    after_question: p2
+    content:
+      id: x1
+      type: manipulative
+      figure: gauss-radius
+      prompt: 'In the figure of the notes ($R=5.0$ cm, uniform ball), note the field at $r=2.0$ cm. Find the distance **outside** the ball where the field is just as strong.'
+      checks:
+        - {expression: "abs(R - 5) < 0.01 and not shell", feedback: "Keep the uniform ball with $R=5.0$ cm."}
+        - {expression: "r > R", feedback: "Go outside the ball."}
+        - {expression: "abs(E - 8.63) < 0.15", feedback: "The field at 2.0 cm is 8.6 kN/C. Outside it falls as $1/r^2$."}
+      answer: {r: 7.9}
+      explanation: '$\frac{kQ}{R^3}(2.0\ \mathrm{cm})=\frac{kQ}{r^2}$ gives $r=\sqrt{\frac{(5.0\ \mathrm{cm})^3}{2.0\ \mathrm{cm}}}=7.9$ cm.'

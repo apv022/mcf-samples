@@ -1,0 +1,32 @@
+lesson: mobile-robots
+questions:
+  - activity: mobile-robots-practice
+    after_question: mo-gain
+    content:
+      id: xex-goal-angle
+      type: code
+      language: matlab
+      prompt: '**Turn the short way.** Return the angle in degrees by which a robot at `[x y theta]` (theta in degrees) must turn to face the goal `[xg yg]`: positive to the left, in the range −180 (included) to 180 (excluded).'
+      starter: |
+        function e = turn_angle(pose, goal)
+        d = goal - pose(1:2);
+        e = atand(d(2)/d(1)) - pose(3);
+        end
+      solution: |
+        function e = turn_angle(pose, goal)
+        d = goal - pose(1:2);
+        e = atan2(d(2), d(1))*180/pi - pose(3);
+        e = mod(e + 180, 360) - 180;
+        end
+      tests:
+      - description: Goal behind and to the left
+        input: fprintf('%.1f\n', turn_angle([0 0 0], [-1 1]))
+        expected: '135.0'
+      - description: Across the 180 degree line
+        input: fprintf('%.1f\n', turn_angle([0 0 170], [-cosd(10) -sind(10)]))
+        expected: '20.0'
+      - description: Straight up
+        input: fprintf('%.1f\n', turn_angle([2 1 45], [2 5]))
+        expected: '45.0'
+      evaluation: completion
+      hint: 'Two repairs: the right quadrant, and the wrapping.'

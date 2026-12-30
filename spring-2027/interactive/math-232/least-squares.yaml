@@ -1,0 +1,57 @@
+lesson: least-squares
+insert:
+  - activity: notes
+    after: 'The entries have a pattern worth knowing: $A^{\mathsf T}A=\begin{bmatrix}n&\sum t_i\\\sum t_i&\sum t_i^2\end{bmatrix}$, $A^{\mathsf T}\mathbf b=\begin{bmatrix}\sum y_i\\\sum t_iy_i\end{bmatrix}$. If you shift $t$ so that $\sum t_i=0$, the matrix becomes diagonal.'
+    block: figure
+    content:
+      id: least-squares-drag
+      title: "Make the squares small"
+      caption: 'Fit the line by hand: make the total area of the squares as small as you can. Then show the least squares line. How far does it swing when you lift the last point?'
+      description: >-
+        Five data points, a trial line that you set by intercept and slope, and a square drawn on each vertical error. The sum of
+        squares is the total area of the squares. A switch shows the least squares line. Lifting the last
+        point pulls that line up at its end: its slope is one fifth of the height of the last point.
+      parameters:
+        - {id: c, label: "Intercept $c$", value: 2.6, minimum: -1, maximum: 4, step: 0.1}
+        - {id: m, label: "Slope $m$", value: 0, minimum: -1, maximum: 2, step: 0.1}
+        - {id: y5, label: "Height of the last point", value: 5, minimum: 0, maximum: 8, step: 0.5}
+        - {id: show, type: boolean, label: "Show the least squares line", value: false}
+      definitions:
+        - {id: y, arguments: [i], expression: "if(i == 0, 1, if(i == 1, 1, if(i == 2, 3, if(i == 3, 3, y5))))"}
+        - {id: r, arguments: [i], expression: "y(i) - c - m*i"}
+        - {id: SSE, expression: "sum(i, 0, 4, r(i)^2)", label: "Sum of squares of your line"}
+        - {id: total, expression: "round(sum(i, 0, 4, r(i))*1e9)/1e9", label: "Sum of the errors"}
+        - {id: mm, expression: "y5/5", label: "Slope of the least squares line"}
+        - {id: cc, expression: "(8 - y5)/5"}
+        - {id: best, expression: "sum(i, 0, 4, (y(i) - cc - mm*i)^2)"}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: t, minimum: -1, maximum: 8, ticks: 1}
+          y: {label: y, minimum: -1, maximum: 8.5, ticks: 1}
+          marks:
+            - {type: rectangle, repeat: {index: i, from: 0, to: 4}, from: [i, "y(i)"], to: ["i + abs(r(i))", "c + m*i"], fill: true, series: 2}
+            - {type: function, expression: "cc + mm*x", when: show, series: 3, line: dashed, label: "least squares, sum", value: best}
+            - {type: function, expression: "c + m*x", series: 1, emphasis: strong, label: "your line"}
+            - {type: point, repeat: {index: i, from: 0, to: 3}, x: i, y: "y(i)", series: 4}
+            - {type: point, x: 4, y: y5, drag: [y], series: 4}
+      observations: [SSE, total]
+      fallback:
+        image: assets/images/least-squares-line.svg
+        table:
+          columns: ["line", "sum of squares"]
+          rows: [["$y=2.6$", 11.2], ["$y=0.5+t$", 1.25], ["$y=0.6+t$", 1.2], ["$y=0.7+0.9t$", 1.35]]
+questions:
+  - activity: practice
+    after_question: p1
+    content:
+      id: x1
+      type: manipulative
+      figure: least-squares-drag
+      prompt: 'In the figure of the notes, lift the last point to height **8**. Then set $c$ and $m$ to the least squares line of the new data.'
+      checks:
+        - {expression: "abs(y5 - 8) < 0.01", feedback: "Move the last point to height 8."}
+        - {expression: "abs(total) < 0.001", feedback: "For the least squares line the errors add to 0."}
+        - {expression: "SSE <= best + 0.001", feedback: "The sum of squares can still be made smaller. Try both sliders, or use the normal equations."}
+      answer: {y5: 8, c: 0, m: 1.6}
+      explanation: 'Now $\sum y_i=16$ and $\sum t_iy_i=48$, so $5c+10m=16$ and $10c+30m=48$. This gives $m=1.6$ and $c=0$. One point at the end of the range moved the slope from 1 to 1.6.'

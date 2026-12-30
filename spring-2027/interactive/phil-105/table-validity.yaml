@@ -1,0 +1,87 @@
+lesson: table-validity
+insert:
+  - activity: table-validity-notes
+    after: "Rows where a premise is false are of no interest. Only the rows with **all** premises true can make trouble."
+    block: figure
+    content:
+      id: table-builder
+      title: "Hunt for the bad row"
+      caption: "Look for a bad row yourself, *then* switch on the marks. Next, change one thing at a time: which second premise turns this into a valid argument?"
+      description: >-
+        A truth table for an argument with two premises that you can choose, four rows for the four cases of P and Q. When the marks are on, rows in which both premises are true are
+        framed, and a row where the conclusion is false as well is called bad. The verdict is written below: one bad row makes the argument invalid, none makes
+        it valid. At the start it is affirming the consequent, whose bad row is P false, Q true.
+      parameters:
+        - {id: a, type: choice, label: "Premise 1", value: 1, choices: [{value: 1, label: '$P\to Q$'}, {value: 2, label: '$P\lor Q$'}, {value: 3, label: '$\neg(P\land Q)$'}]}
+        - {id: b, type: choice, label: "Premise 2", value: 3, choices: [{value: 1, label: "$P$"}, {value: 2, label: '$\neg P$'}, {value: 3, label: "$Q$"}, {value: 4, label: '$\neg Q$'}]}
+        - {id: c, type: choice, label: "Conclusion", value: 1, choices: [{value: 1, label: "$P$"}, {value: 2, label: '$\neg P$'}, {value: 3, label: "$Q$"}, {value: 4, label: '$\neg Q$'}]}
+        - {id: mark, type: boolean, label: "Mark the rows", value: false}
+      definitions:
+        - {id: P, arguments: [r], expression: "if(r <= 2, 1, 0)"}
+        - {id: Q, arguments: [r], expression: "mod(r, 2)"}
+        - {id: lit, arguments: [k, r], expression: "if(k == 1, P(r), if(k == 2, 1 - P(r), if(k == 3, Q(r), 1 - Q(r))))"}
+        - {id: one, arguments: [r], expression: "if(a == 1, max(1 - P(r), Q(r)), if(a == 2, max(P(r), Q(r)), 1 - P(r)*Q(r)))"}
+        - {id: both, arguments: [r], expression: "one(r)*lit(b, r)"}
+        - {id: bad, expression: "sum(r, 1, 4, both(r)*(1 - lit(c, r)))"}
+        - {id: v, arguments: [k, r], expression: "if(k == 0, P(r), if(k == 1, Q(r), if(k == 2, one(r), if(k == 3, lit(b, r), lit(c, r)))))"}
+        - {id: hx, arguments: [k], expression: "6 + 14*k + if(k >= 2, 4*(k - 1), 0)"}
+      views:
+        - type: diagram
+          extent: {x: [0, 100], y: [-2, 62]}
+          marks:
+            - {type: rectangle, repeat: {index: r, from: 1, to: 4}, from: [0.5, "49 - 10*r"], to: [84, "58 - 10*r"], series: 2, fill: true, when: "mark and both(r) == 1"}
+            - {type: text, at: [6, 57], text: P}
+            - {type: text, at: [20, 57], text: Q}
+            - {type: text, at: [38, 57], text: "P→Q", when: "a == 1"}
+            - {type: text, at: [38, 57], text: "P∨Q", when: "a == 2"}
+            - {type: text, at: [38, 57], text: "¬(P∧Q)", when: "a == 3"}
+            - {type: text, at: [56, 57], text: P, when: "b == 1"}
+            - {type: text, at: [56, 57], text: "¬P", when: "b == 2"}
+            - {type: text, at: [56, 57], text: Q, when: "b == 3"}
+            - {type: text, at: [56, 57], text: "¬Q", when: "b == 4"}
+            - {type: text, at: [74, 57], text: "so P", when: "c == 1"}
+            - {type: text, at: [74, 57], text: "so ¬P", when: "c == 2"}
+            - {type: text, at: [74, 57], text: "so Q", when: "c == 3"}
+            - {type: text, at: [74, 57], text: "so ¬Q", when: "c == 4"}
+            - {type: segment, from: [0, 53], to: [84, 53]}
+            - {type: segment, from: [28, 8], to: [28, 61]}
+            - {type: segment, from: [65, 8], to: [65, 61], line: dashed}
+            - {type: text, repeat: {index: i, from: 0, to: 19}, at: ["hx(mod(i, 5))", "43.5 - 10*floor(i/5)"], text: T, emphasis: strong, when: "v(mod(i, 5), floor(i/5) + 1) == 1"}
+            - {type: text, repeat: {index: i, from: 0, to: 19}, at: ["hx(mod(i, 5))", "43.5 - 10*floor(i/5)"], text: F, emphasis: muted, when: "v(mod(i, 5), floor(i/5) + 1) == 0"}
+            - {type: text, repeat: {index: r, from: 1, to: 4}, at: [92.5, "53.5 - 10*r"], text: bad, series: 2, emphasis: strong, when: "mark and both(r)*(1 - lit(c, r)) == 1"}
+            - {type: text, at: [42, 2], text: "bad row: invalid", series: 2, emphasis: strong, when: "mark and bad > 0"}
+            - {type: text, at: [42, 2], text: "no bad row: valid", series: 3, emphasis: strong, when: "mark and bad == 0"}
+      fallback:
+        table:
+          columns: ["$P$", "$Q$", "$P\\to Q$", "$Q$", "so $P$", "row"]
+          rows: [["T", "T", "T", "T", "T", "–"], ["T", "F", "F", "F", "T", "–"], ["F", "T", "T", "T", "F", "bad"], ["F", "F", "T", "F", "F", "–"]]
+questions:
+  - activity: table-validity-practice
+    after_question: p6
+    content:
+      id: xp-build-valid
+      type: manipulative
+      figure: table-builder
+      prompt: "In the figure *Hunt for the bad row*, build a **valid** argument with the premise $P\\lor Q$ and the conclusion $Q$. The second premise must not be the conclusion itself."
+      checks:
+        - {expression: "a == 2 and c == 3", feedback: "Set premise 1 to $P\\lor Q$ and the conclusion to $Q$."}
+        - {expression: "b != 3", feedback: "Valid, but it begs the question: the conclusion is one of the premises."}
+        - {expression: "bad == 0", feedback: "There is a bad row. Which case with $Q$ false must the second premise rule out?"}
+      answer: {a: 2, b: 2, c: 3}
+      explanation: "With $\\neg P$ it is disjunctive syllogism: *P or Q, not P, so Q*. The only case with $Q$ false and $P\\lor Q$ true has $P$ true, and $\\neg P$ rules it out."
+  - activity: table-validity-practice
+    after_question: p6
+    content:
+      id: xp-column
+      type: matrix
+      prompt: "Fill in the column for $(P\\to Q)\\land(Q\\to P)$. Write 1 for true and 0 for false."
+      answer: [[1], [0], [0], [1]]
+      tolerance: 0
+      scoring: partial
+      row_labels: ["$P$ T, $Q$ T", "$P$ T, $Q$ F", "$P$ F, $Q$ T", "$P$ F, $Q$ F"]
+      column_labels: ["column"]
+      feedback_cases:
+        - {answer: [[1], [0], [1], [1]], feedback: "That is $P\\to Q$ alone. The second half is false in row 3."}
+        - {answer: [[1], [0], [0], [0]], feedback: "Check the last row: a conditional with a false first part is true."}
+      hint: "Make a column for each conditional first."
+      explanation: "$P\\to Q$: 1, 0, 1, 1. $Q\\to P$: 1, 1, 0, 1. Both true: 1, 0, 0, 1. It is *P if and only if Q*: true exactly when the two agree."

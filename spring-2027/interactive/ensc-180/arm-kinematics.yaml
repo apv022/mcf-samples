@@ -1,0 +1,60 @@
+lesson: arm-kinematics
+insert:
+  - activity: arm-kinematics-notes
+    after: "- At the limits of reach, both coincide."
+    block: figure
+    content:
+      id: arm-target
+      title: "Two ways to touch a point"
+      caption: "Drag the target towards the outer circle. What happens to the two elbow positions, and to the determinant of the Jacobian (explained further down)?"
+      description: >-
+        A two-link arm with lengths L1 and L2 that reaches for a movable target. The chosen elbow position is drawn solid, the other solution dashed, and two circles bound the region that the hand can reach.
+        Inside the ring there are two solutions, mirror images about the line to the target. At the outer circle both merge into a straight arm and the determinant goes to zero.
+        Beyond it, or inside the inner circle, there is no solution.
+      parameters:
+        - {id: tx, label: "Target $x$", unit: m, value: 0.2, minimum: -0.8, maximum: 0.8, step: 0.01}
+        - {id: ty, label: "Target $y$", unit: m, value: 0.5, minimum: -0.8, maximum: 0.8, step: 0.01}
+        - {id: L2, label: 'Forearm $L_2$ (with $L_1=0.4$ m)', unit: m, value: 0.3, minimum: 0.1, maximum: 0.4, step: 0.05}
+        - {id: elbow, type: choice, label: "Elbow", value: 1, choices: [{value: 1, label: "+1"}, {value: -1, label: "−1"}]}
+      definitions:
+        - {id: r, expression: "hypot(tx, ty)", label: "Distance of the target", unit: m}
+        - {id: c2, expression: "(r^2 - 0.16 - L2^2)/(0.8*L2)"}
+        - {id: ok, expression: "r <= 0.4 + L2 + 1e-9 and r >= 0.4 - L2 - 1e-9"}
+        - {id: a2, expression: "if(ok, acos(clamp(c2, -1, 1)), 0/0)"}
+        - {id: q1, arguments: [w], expression: "atan2(ty, tx) - atan2(L2*sin(w*a2), 0.4 + L2*cos(a2))"}
+        - {id: deg, arguments: [u], expression: "(u - 2*pi*floor((u + pi)/(2*pi)))*180/pi"}
+        - {id: t1, expression: "deg(q1(elbow))", label: '$\theta_1$', unit: "°"}
+        - {id: t2, expression: "elbow*a2*180/pi", label: '$\theta_2$', unit: "°"}
+        - {id: det, expression: "0.4*L2*sin(elbow*a2)", label: '$\det J$', unit: m²}
+      views:
+        - type: diagram
+          extent: {x: [-0.85, 0.85], y: [-0.85, 0.85]}
+          marks:
+            - {type: circle, center: [0, 0], radius: "0.4 + L2", line: dotted, emphasis: muted}
+            - {type: circle, center: [0, 0], radius: "0.4 - L2", line: dotted, emphasis: muted}
+            - {type: segment, from: [-0.85, 0], to: [0.85, 0], emphasis: muted}
+            - {type: polyline, points: [[0, 0], ["0.4*cos(q1(-elbow))", "0.4*sin(q1(-elbow))"], ["tx", "ty"]], line: dashed, series: 2}
+            - {type: polyline, points: [[0, 0], ["0.4*cos(q1(elbow))", "0.4*sin(q1(elbow))"], ["tx", "ty"]], emphasis: strong}
+            - {type: point, x: "0.4*cos(q1(elbow))", y: "0.4*sin(q1(elbow))"}
+            - {type: point, x: 0, y: 0, emphasis: strong}
+            - {type: point, x: "tx", y: "ty", drag: [x, y], series: 3}
+            - {type: text, at: [0, -0.78], text: out of reach, series: 3, when: "not ok"}
+      observations: [r, t1, t2, det]
+      fallback:
+        image: assets/images/arm.svg
+        table:
+          columns: ["Target / m", "elbow +1: $\\theta_1,\\theta_2$", "elbow −1: $\\theta_1,\\theta_2$"]
+          rows: [["(0.2, 0.5)", "34.9°, 80.4°", "101.5°, −80.4°"], ["(0.7, 0)", "0°, 0°", "0°, 0°"], ["(0.05, 0)", "no solution", "no solution"]]
+questions:
+  - activity: arm-kinematics-practice
+    after_question: ar-ik-code
+    content:
+      id: xar-right-angle
+      type: manipulative
+      figure: arm-target
+      prompt: "In the figure *Two ways to touch a point*, keep $L_2=0.3$ m and put the target where the elbow makes a **right angle** ($\\theta_2=90°$ within 1°). Compute the distance first."
+      checks:
+        - {expression: "abs(L2 - 0.3) < 0.001", feedback: "Set the forearm to 0.3 m."}
+        - {expression: "abs(abs(t2) - 90) <= 1", feedback: "At a right angle Pythagoras gives the distance of the target from the shoulder."}
+      answer: {tx: 0.3, ty: 0.4}
+      explanation: "$r=\\sqrt{0.4^2+0.3^2}=0.5$ m, in any direction: (0.3, 0.4), (0.5, 0) and so on. There $\\lvert\\det J\\rvert=0.12$ m² is at its largest, so the hand is easiest to steer."

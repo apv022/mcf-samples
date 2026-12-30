@@ -1,0 +1,75 @@
+lesson: linear-ode-systems
+insert:
+  - activity: notes
+    after: "Straight-line paths follow the real eigenvectors. As $t\\to\\infty$ other paths line up with the eigenvector of the *largest* eigenvalue, because that exponential dominates."
+    block: figure
+    content:
+      id: phase-plane
+      title: "From trace and determinant to the picture"
+      caption: 'Drag the point in the map of trace and determinant and watch the path change. Cross the parabola, then the axis $T=0$. What changes each time?'
+      description: >-
+        The first graph is a map: trace T across, determinant D up, with the parabola T squared = 4D. The second shows the paths of
+        x' = Ax for A with rows (0, 1) and (-D, T), one path from a start that you can drag, and the eigenvector lines if the eigenvalues are real.
+        Below D = 0 the origin is a saddle. Between the axis D = 0 and the parabola it is a node, above the parabola a
+        spiral. Paths run in for negative T and out for positive T; on T = 0 above D = 0 they are closed loops.
+      parameters:
+        - {id: T, label: "Trace $T$", value: -1, minimum: -3, maximum: 3, step: 0.1}
+        - {id: D, label: "Determinant $D$", value: 0.2, minimum: -3, maximum: 5, step: 0.1}
+        - {id: a, label: "Start $x_1(0)$", value: 2, minimum: -4, maximum: 4, step: 0.5}
+        - {id: b, label: "Start $x_2(0)$", value: 2, minimum: -4, maximum: 4, step: 0.5}
+      definitions:
+        - {id: disc, expression: "T^2 - 4*D"}
+        - {id: re1, expression: "if(disc >= 0, (T + sqrt(disc))/2, T/2)", label: 'Real part of $\lambda_1$'}
+        - {id: re2, expression: "if(disc >= 0, (T - sqrt(disc))/2, T/2)", label: 'Real part of $\lambda_2$'}
+        - {id: im, expression: "if(disc < 0, sqrt(-disc)/2, 0)", label: 'Imaginary part ($\pm$)'}
+      model:
+        time: {end: 15, step: 0.05, cursor: 15}
+        state:
+          - {id: x, initial: a, rate: "y", label: "$x_1$"}
+          - {id: y, initial: b, rate: "-D*x + T*y", label: "$x_2$"}
+        stop: "hypot(x, y) > 12"
+      views:
+        - type: plot
+          title: "Which kind of origin?"
+          x: {label: T, minimum: -3, maximum: 3, ticks: 1}
+          y: {label: D, minimum: -3, maximum: 5, ticks: 1}
+          marks:
+            - {type: area, expression: "u^2/4", to: "0", variable: u, domain: [-3, 3], series: 2, emphasis: muted}
+            - {type: function, expression: "u^2/4", variable: u, series: 2}
+            - {type: text, at: [0, -1.6], text: "saddle"}
+            - {type: text, at: [-1.8, 3.6], text: "spiral in"}
+            - {type: text, at: [1.8, 3.6], text: "spiral out"}
+            - {type: text, at: [-2.4, 0.5], text: "sink"}
+            - {type: text, at: [2.4, 0.5], text: "source"}
+            - {type: point, x: T, y: D, drag: [x, y], series: 1}
+        - type: plot
+          title: "Paths in the plane"
+          aspect: equal
+          x: {label: "x_1", minimum: -5, maximum: 5, ticks: 2}
+          y: {label: "x_2", minimum: -5, maximum: 5, ticks: 2}
+          marks:
+            - {type: vector_field, x: "y", y: "-D*x + T*y", columns: 13, rows: 13, length: uniform, emphasis: muted}
+            - {type: segment, from: [-10, "-10*re1"], to: [10, "10*re1"], when: "disc >= 0", series: 3, line: dashed}
+            - {type: segment, from: [-10, "-10*re2"], to: [10, "10*re2"], when: "disc >= 0", series: 3, line: dashed}
+            - {type: trajectory, x: x, y: y, series: 2, emphasis: strong}
+            - {type: point, x: a, y: b, drag: [x, y], series: 2, label: start}
+      observations: [re1, re2, im]
+      fallback:
+        image: assets/images/phase-portraits.svg
+        table:
+          columns: ["$T$", "$D$", "eigenvalues", "origin"]
+          rows: [[0, -1, '$\pm1$', "saddle"], [-3, 2, "$-1,\\ -2$", "sink"], [-1, 2.5, '$-0.5\pm1.5i$', "spiral sink"], [0, 4, '$\pm2i$', "centre"]]
+questions:
+  - activity: practice
+    after_question: p2
+    content:
+      id: x1
+      type: manipulative
+      figure: phase-plane
+      prompt: 'In the figure of the notes, set trace and determinant so that every path is a closed loop with eigenvalues $\pm2i$.'
+      checks:
+        - {expression: "abs(re1) < 0.001 and disc < 0", feedback: 'The paths close only when the real part of the eigenvalues is 0. What does that say about the trace?'}
+        - {expression: "abs(im - 2) < 0.001", feedback: 'The product of the eigenvalues is the determinant.'}
+      scoring: partial
+      answer: {T: 0, D: 4}
+      explanation: 'The trace is the sum, $2i-2i=0$, and the determinant is the product, $(2i)(-2i)=4$. Each loop then takes the time $\frac{2\pi}2=\pi$.'

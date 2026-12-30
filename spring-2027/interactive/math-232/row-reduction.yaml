@@ -1,0 +1,21 @@
+lesson: row-reduction
+questions:
+  - activity: practice
+    after_question: p4
+    content:
+      id: x1
+      type: matrix
+      prompt: |-
+        Find the **reduced** row echelon form of
+
+        $$
+        \left[\begin{array}{rrrr|r}1&-2&1&7&8\\2&-4&-1&2&7\\1&-2&2&11&11\end{array}\right].
+        $$
+      answer: [[1, -2, 0, 3, 5], [0, 0, 1, 4, 3], [0, 0, 0, 0, 0]]
+      tolerance: {absolute: 0.000001}
+      column_labels: ["$x_1$", "$x_2$", "$x_3$", "$x_4$", "right side"]
+      feedback_cases:
+        - {answer: [[1, -2, 1, 7, 8], [0, 0, 1, 4, 3], [0, 0, 0, 0, 0]], feedback: 'That is an echelon form, but not the reduced one. Clear the entry above the second pivot too.'}
+        - {answer: [[1, -2, 1, 7, 8], [0, 0, -3, -12, -9], [0, 0, 0, 0, 0]], feedback: 'A good echelon form. Now make the second pivot 1 and clear the entry above it.'}
+      hint: '$R_2-2R_1$ and $R_3-R_1$ leave column 2 without a pivot. Go on in column 3.'
+      explanation: '$R_2-2R_1=(0,0,-3,-12\mid-9)$ and $R_3-R_1=(0,0,1,4\mid3)$. These are multiples of each other, so one row becomes zero. With the pivot row $(0,0,1,4\mid3)$, $R_1-R_2=(1,-2,0,3\mid5)$. The free variables are $x_2$ and $x_4$.'

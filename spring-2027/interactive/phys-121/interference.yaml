@@ -1,0 +1,73 @@
+lesson: interference
+insert:
+  - activity: interference-notes
+    after: 'Look at the formula: *smaller* slit separation gives *wider* fringes. This inverse relation between the size of the thing and the size of the pattern runs through the whole chapter.'
+    block: figure
+    content:
+      id: double-slit
+      title: "From path difference to fringes"
+      caption: 'Move the point $P$ from one bright fringe to the next. What does the path difference do? Then change $d$, $\lambda$ and $L$, one at a time: which of them make the fringes wider?'
+      description: >-
+        The first graph shows the intensity on a screen behind two narrow slits, with a point P that you can move. The second shows the
+        two waves that arrive at P during two periods, and their sum. Where the path difference is a whole number of wavelengths the
+        waves are in step and P is bright; at half a wavelength they cancel. A larger slit distance squeezes the fringes
+        together; a longer wavelength or a more distant screen spreads them.
+      parameters:
+        - {id: y, label: "Position of $P$ on the screen", unit: mm, value: 1, minimum: -20, maximum: 20, step: 0.1}
+        - {id: d, label: "Slit distance $d$", unit: mm, value: 0.25, minimum: 0.05, maximum: 0.5, step: 0.01}
+        - {id: w, label: 'Wavelength $\lambda$', unit: nm, value: 635, minimum: 400, maximum: 700, step: 5}
+        - {id: L, label: "Distance to the screen $L$", unit: m, value: 2, minimum: 0.5, maximum: 4, step: 0.1}
+      definitions:
+        - {id: spacing, expression: "w*L/d/1000", label: 'Fringe spacing $\lambda L/d$', unit: mm}
+        - {id: path, expression: "d*y/L", label: 'Path difference $\Delta r$', unit: µm}
+        - {id: n, expression: "y/spacing", label: 'Path difference in wavelengths'}
+        - {id: I, arguments: [u], expression: "cos(pi*u/spacing)^2"}
+        - {id: Ip, expression: "I(y)", label: "Intensity at $P$ (share of the maximum)"}
+      views:
+        - type: plot
+          title: "Intensity on the screen"
+          x: {label: y, unit: mm, minimum: -20, maximum: 20, ticks: 5}
+          y: {label: "I / I_{max}", minimum: 0, maximum: 1.15, ticks: 0.5}
+          marks:
+            - {type: area, variable: u, expression: "I(u)", series: 1}
+            - {type: function, variable: u, expression: "I(u)", series: 1}
+            - {type: point, x: y, y: "I(y)", drag: [x], series: 2, label: P}
+        - type: plot
+          title: "The two waves at $P$"
+          x: {label: "time in periods", minimum: 0, maximum: 2, ticks: 0.5}
+          y: {label: "field", minimum: -2.2, maximum: 2.2, ticks: 1}
+          marks:
+            - {type: function, variable: u, expression: "cos(2*pi*u)", series: 3, label: "from slit 1"}
+            - {type: function, variable: u, expression: "cos(2*pi*(u - n))", series: 4, line: dashed, label: "from slit 2"}
+            - {type: function, variable: u, expression: "cos(2*pi*u) + cos(2*pi*(u - n))", series: 2, emphasis: strong, label: sum}
+      observations: [spacing, path, n, Ip]
+      fallback:
+        image: assets/images/double-slit-intensity.svg
+        table:
+          columns: ["$d$ (mm)", '$\lambda$ (nm)', "$L$ (m)", "fringe spacing (mm)"]
+          rows: [[0.25, 635, 2, 5.08], [0.5, 635, 2, 2.54], [0.25, 450, 2, 3.60], [0.25, 635, 4, 10.16]]
+questions:
+  - activity: interference-practice
+    after_question: p3
+    content:
+      id: x1
+      type: manipulative
+      figure: double-slit
+      prompt: 'In the figure of the notes, set $\lambda=500$ nm and $L=2.0$ m. Then choose the slit distance that puts the fringes **5.0 mm** apart.'
+      checks:
+        - {expression: "abs(w - 500) < 1 and abs(L - 2) < 0.01", feedback: 'Set $\lambda=500$ nm and $L=2.0$ m.'}
+        - {expression: "abs(spacing - 5) < 0.05", feedback: 'A larger $d$ makes the spacing smaller.'}
+      answer: {w: 500, L: 2, d: 0.2}
+      explanation: '$d=\frac{\lambda L}{\Delta y}=\frac{(500\times10^{-9})(2.0)}{5.0\times10^{-3}}=2.0\times10^{-4}$ m $=0.20$ mm.'
+  - activity: interference-practice
+    after_question: p5
+    content:
+      id: x2
+      type: observation
+      figure: double-slit
+      prompt: 'Measure how the pattern depends on the slits. Keep $\lambda$ and $L$ fixed, set four different slit distances in the figure of the notes, and record a row for each. Then look at the products $d\cdot\Delta y$ in your table: what do you notice?'
+      minimum_rows: 4
+      columns:
+        - {id: slit, label: "$d$", unit: mm, expression: "d"}
+        - {id: fringe, label: '$\Delta y$', unit: mm, expression: "spacing"}
+      explanation: 'The product $d\cdot\Delta y$ is the same in every row. It equals $\lambda L$, for example $635\ \mathrm{nm}\times2.0\ \mathrm m=1.27\ \mathrm{mm^2}$. So the spacing is inversely proportional to $d$, and one row is enough to find the wavelength.'

@@ -1,0 +1,64 @@
+lesson: taylor-error
+insert:
+  - activity: terr-notes
+    after: "There are always three quantities: **degree, range, accuracy**. If you fix two, you can solve for the third."
+    block: figure
+    content:
+      id: taylor-range
+      title: "Degree, range, accuracy"
+      caption: 'For $\sin x$, raise the degree and watch the good range widen. Then try $\ln(1+x)$ at $x=1.2$: does a higher degree still help?'
+      description: >-
+        The first graph shows a function and its Maclaurin polynomial of degree n. The second shows the size of the error
+        on a logarithmic scale, with a line at 0.001. For sin x and e^x a higher degree widens the range where the
+        error is below the line, as far as you like. For ln(1+x) and 1/(1+x^2) the range never passes x = 1; beyond it, a higher degree
+        makes the error larger.
+      parameters:
+        - id: k
+          type: choice
+          label: "Function"
+          value: 1
+          choices: [{value: 1, label: '$\sin x$'}, {value: 2, label: "$e^x$"}, {value: 3, label: '$\ln(1+x)$'}, {value: 4, label: '$\frac1{1+x^2}$'}]
+        - {id: n, label: "Degree $n$", value: 1, minimum: 0, maximum: 15, step: 1}
+        - {id: a, label: "Place $x$", value: 1, minimum: -3, maximum: 3, step: 0.05}
+      definitions:
+        - {id: f, arguments: [x], expression: "if(k == 1, sin(x), if(k == 2, exp(x), if(k == 3, ln(1 + x), 1/(1 + x^2))))"}
+        - {id: c, arguments: [j], expression: "if(k == 2, 1/product(i, 1, j, i), if(k == 3, if(j == 0, 0, (-1)^(j + 1)/j), if(k == 1, if(mod(j, 2) == 0, 0, (-1)^((j - 1)/2)/product(i, 1, j, i)), if(mod(j, 2) == 1, 0, (-1)^(j/2)))))"}
+        - {id: T, arguments: [x], expression: "sum(j, 0, n, c(j)*x^j)"}
+        - {id: fa, expression: "f(a)", label: "$f(x)$"}
+        - {id: Ta, expression: "T(a)", label: "$T_n(x)$"}
+        - {id: err, expression: "abs(fa - Ta)", label: "Error"}
+      views:
+        - type: plot
+          x: {label: x, minimum: -3, maximum: 3, ticks: 1}
+          y: {label: y, minimum: -3, maximum: 3, ticks: 1}
+          marks:
+            - {type: function, expression: "f(x)", label: "f(x)", emphasis: strong}
+            - {type: function, expression: "T(x)", label: "T_n(x)", series: 2, line: dashed, emphasis: strong}
+            - {type: segment, from: [a, fa], to: [a, Ta], series: 3, emphasis: strong}
+        - type: plot
+          title: 'Size of the error'
+          x: {label: x, minimum: -3, maximum: 3, ticks: 1}
+          y: {label: error, minimum: 0.000001, maximum: 100, scale: log, ticks: [{value: 0.000001, label: "10^{-6}"}, {value: 0.001, label: "10^{-3}"}, {value: 1, label: "1"}, {value: 100, label: "100"}]}
+          marks:
+            - {type: function, expression: "abs(f(x) - T(x))", series: 2, label: "|f(x) - T_n(x)|"}
+            - {type: line, y: 0.001, line: dashed, series: 4, label: "0.001"}
+            - {type: point, x: a, y: err, series: 3}
+      observations: [fa, Ta, err]
+      fallback:
+        table:
+          columns: ["degree", '$\sin x$ at $x=3$', '$\ln(1+x)$ at $x=0.5$', '$\ln(1+x)$ at $x=1.5$']
+          rows: [[1, 2.9, 0.095, 0.58], [5, 0.38, 0.0018, 0.84], [9, 0.0042, 0.000067, 2.4], [15, 0.00000035, 0.00000065, 17]]
+questions:
+  - activity: terr-practice
+    after_question: p4
+    content:
+      id: x1
+      type: manipulative
+      figure: taylor-range
+      prompt: 'In the figure of the notes, find the **smallest** degree for which the Maclaurin polynomial of $\sin x$ at $x=3$ has an error below 0.01.'
+      checks:
+        - {expression: "k == 1 and abs(a - 3) < 0.01", feedback: 'Choose $\sin x$ and move the place to $x=3$.'}
+        - {expression: "err < 0.01", feedback: 'The error is still too large. Raise the degree.'}
+        - {expression: "n <= 9", feedback: 'A smaller degree is enough. The sine series has no even powers, so an even degree adds nothing.'}
+      answer: {a: 3, n: 9}
+      explanation: 'The error is 0.050 for degree 7 (and 8) and 0.0042 for degree 9. The first omitted term gives the same verdict without the figure: $\frac{3^9}{9!}=0.054$ is too large, $\frac{3^{11}}{11!}=0.0044$ is small enough.'

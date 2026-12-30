@@ -1,0 +1,66 @@
+lesson: potential-and-field
+insert:
+  - activity: potential-and-field-notes
+    after: '**A conductor in equilibrium is one big equipotential**, because $\vec E=0$ inside and is perpendicular at the surface. If two conductors are joined by a wire, charge flows until they''re at the same *potential*, not until they have the same charge.'
+    block: figure
+    content:
+      id: potential-map
+      title: "Read the field from the contour map"
+      caption: 'Follow one contour line with the point: $V$ stays put, the arrow turns. Then find a point where $V=0$. Is the field zero there too?'
+      description: >-
+        A contour map of the potential of two charges 20 cm apart, with a point that you can drag and the field arrow there. The arrow is always
+        perpendicular to the contour line and points toward lower potential. It is long where the lines are crowded. The second
+        graph is a cut through the map at the height of the point: the horizontal field is minus its slope. For opposite equal
+        charges the potential is zero on the whole middle line, but the field there is not.
+      parameters:
+        - {id: q1, label: "Charge $q_1$ at $x=-10$ cm", unit: nC, value: 2, minimum: -4, maximum: 4, step: 1}
+        - {id: q2, label: "Charge $q_2$ at $x=+10$ cm", unit: nC, value: -2, minimum: -4, maximum: 4, step: 1}
+        - {id: x, label: "Point, $x$", unit: cm, value: -4, minimum: -30, maximum: 30, step: 1}
+        - {id: y, label: "Point, $y$", unit: cm, value: 8, minimum: -20, maximum: 20, step: 1}
+      definitions:
+        - {id: U, arguments: [u, v], expression: "899*(q1/hypot(u + 10, v) + q2/hypot(u - 10, v))"}
+        - {id: V, expression: "U(x, y)", label: "Potential $V$", unit: V}
+        - {id: ex, expression: "89900*(q1*(x + 10)/hypot(x + 10, y)^3 + q2*(x - 10)/hypot(x - 10, y)^3)", label: '$E_x$', unit: V/m}
+        - {id: ey, expression: "89900*y*(q1/hypot(x + 10, y)^3 + q2/hypot(x - 10, y)^3)", label: '$E_y$', unit: V/m}
+        - {id: E, expression: "hypot(ex, ey)", label: "Field size $E$", unit: V/m}
+      views:
+        - type: plot
+          title: "Contour map of $V$ (volts)"
+          aspect: equal
+          x: {label: x, unit: cm, minimum: -30, maximum: 30, ticks: 10}
+          y: {label: y, unit: cm, minimum: -20, maximum: 20, ticks: 10, grid: false}
+          marks:
+            - {type: contour, expression: "U(x, y)", levels: [-400, -200, -150, -100, -50, 0, 50, 100, 150, 200, 400], emphasis: muted}
+            - {type: circle, center: [-10, 0], radius: 1.2, fill: true, series: 1, emphasis: strong}
+            - {type: circle, center: [10, 0], radius: 1.2, fill: true, series: 2, emphasis: strong}
+            - {type: arrow, from: [x, y], to: ["x + ex/200", "y + ey/200"], series: 3, emphasis: strong, label: E}
+            - {type: point, x: x, y: y, drag: [x, y], series: 3}
+        - type: plot
+          title: "Cut through the map at the height of the point"
+          x: {label: x, unit: cm, minimum: -30, maximum: 30, ticks: 10}
+          y: {label: V, unit: V, minimum: -400, maximum: 400, ticks: 200}
+          marks:
+            - {type: function, variable: u, expression: "U(u, y)", series: 4, emphasis: strong}
+            - {type: segment, from: ["x - 6", "V + 6*ex/100"], to: ["x + 6", "V - 6*ex/100"], series: 3, label: "slope -E_x"}
+            - {type: point, x: x, y: V, series: 3}
+      observations: [V, ex, ey, E]
+      fallback:
+        image: assets/images/equipotentials.svg
+        table:
+          columns: ["point (cm), $q=\\pm2$ nC", "$V$ (V)", "$E_x$ (V/m)", "$E_y$ (V/m)"]
+          rows: [["$(0,0)$", 0, 3596, 0], ["$(0,8)$", 0, 1712, 0], ["$(-4,8)$", 68.3, 1679, 1095]]
+        text: 'On the middle line $V=0$, but the field is not zero: it depends on how fast $V$ changes, not on its value.'
+questions:
+  - activity: potential-and-field-practice
+    after_question: p2
+    content:
+      id: x1
+      type: expression
+      prompt: 'Along the $x$ axis the potential has the shape of a hill, $V(x)=80\,e^{-(x-2)^2}$ (V, with $x$ in m). Write $E_x$ in V/m as a formula in $x$.'
+      variables: [{id: x, minimum: 0, maximum: 4}]
+      answer: "160*(x - 2)*exp(-(x - 2)^2)"
+      feedback_cases:
+        - {answer: "-160*(x - 2)*exp(-(x - 2)^2)", feedback: 'That is $\frac{dV}{dx}$. The field points *downhill*: $E_x=-\frac{dV}{dx}$.'}
+        - {answer: "-80*exp(-(x - 2)^2)", feedback: 'The chain rule is missing: the exponent $-(x-2)^2$ has the derivative $-2(x-2)$.'}
+      hint: '$E_x=-\frac{dV}{dx}$. Type the exponential as `exp(...)` or `e^(...)`.'
+      explanation: '$\frac{dV}{dx}=80\,e^{-(x-2)^2}\cdot\bigl(-2(x-2)\bigr)$, so $E_x=160(x-2)\,e^{-(x-2)^2}$. It is zero at the top of the hill, where $V$ is largest, and points away from the top on both sides.'

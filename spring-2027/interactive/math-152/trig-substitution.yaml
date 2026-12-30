@@ -1,0 +1,44 @@
+lesson: trig-substitution
+insert:
+  - activity: trigsub-notes
+    after: "**Check.** The integrand falls from $1$ to $2^{-3/2}\\approx0.354$ on an interval of length 1, so $0.707$ is possible ✓. Note that the method works for powers of the root too, not just for a single square root."
+    block: steps
+    content:
+      id: secant-over-tangent
+      title: "Try it step by step: an indefinite integral with $\\sqrt{x^2+4}$"
+      introduction: 'Find $\displaystyle\int\frac{dx}{x^2\sqrt{x^2+4}}$ for $x>0$. Decide what you would do before you open each step.'
+      steps:
+        - id: choose
+          title: "Choose the substitution"
+          content: 'The root has the form $\sqrt{a^2+x^2}$ with $a=2$, so use $x=2\tan\theta$. An ordinary substitution $u=x^2+4$ fails, because there is no spare factor $x$.'
+        - id: translate
+          title: "Translate every part"
+          content: |-
+            $dx=2\sec^2\theta\,d\theta$, $\quad x^2=4\tan^2\theta$, $\quad\sqrt{x^2+4}=2\sec\theta$. So
+            $$\int\frac{dx}{x^2\sqrt{x^2+4}}=\int\frac{2\sec^2\theta}{4\tan^2\theta\cdot2\sec\theta}\,d\theta=\frac14\int\frac{\sec\theta}{\tan^2\theta}\,d\theta .$$
+        - id: simplify
+          title: "Simplify and integrate"
+          hint: "Write secant and tangent with sine and cosine."
+          content: |-
+            $\dfrac{\sec\theta}{\tan^2\theta}=\dfrac1{\cos\theta}\cdot\dfrac{\cos^2\theta}{\sin^2\theta}=\dfrac{\cos\theta}{\sin^2\theta}$. With $u=\sin\theta$ this is $\int u^{-2}\,du$:
+            $$\frac14\int\frac{\cos\theta}{\sin^2\theta}\,d\theta=-\frac1{4\sin\theta}+C .$$
+          check:
+            id: x-triangle
+            type: expression
+            prompt: 'Now you need $\sin\theta$ in terms of $x$. Draw the right triangle with $\tan\theta=\frac x2$ and give $\sin\theta$.'
+            variables: [{id: x, minimum: 0.2, maximum: 8}]
+            answer: "x/sqrt(x^2 + 4)"
+            feedback_cases:
+              - {answer: "2/sqrt(x^2 + 4)", feedback: 'That is $\cos\theta$: the side of length 2 is next to $\theta$.'}
+              - {answer: "sqrt(x^2 + 4)/x", feedback: 'That is $\frac1{\sin\theta}$. Sine is opposite over hypotenuse.'}
+            explanation: 'The side opposite $\theta$ is $x$, the side next to it is 2 and the hypotenuse is $\sqrt{x^2+4}$. So $\sin\theta=\frac x{\sqrt{x^2+4}}$.'
+        - id: back
+          title: "Go back to $x$"
+          content: |-
+            $$\int\frac{dx}{x^2\sqrt{x^2+4}}=-\frac{\sqrt{x^2+4}}{4x}+C .$$
+        - id: verify
+          title: "Check by differentiating"
+          content: |-
+            By the quotient rule
+            $$\frac{d}{dx}\left[-\frac{\sqrt{x^2+4}}{4x}\right]=-\frac14\cdot\frac{\frac{x}{\sqrt{x^2+4}}\cdot x-\sqrt{x^2+4}}{x^2}=-\frac14\cdot\frac{x^2-(x^2+4)}{x^2\sqrt{x^2+4}}=\frac1{x^2\sqrt{x^2+4}}\ ✓$$
+      conclusion: 'The pattern: substitute, simplify to sines and cosines, integrate, and let the triangle translate back. The angle never appears in the answer.'

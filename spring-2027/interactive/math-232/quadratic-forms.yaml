@@ -1,0 +1,62 @@
+lesson: quadratic-forms
+insert:
+  - activity: notes
+    after: "In multivariable calculus the same test, applied to the matrix of second derivatives, tells a minimum (positive definite) from a saddle point (indefinite)."
+    block: figure
+    content:
+      id: quadratic-form-axes
+      title: "From bowl to trough to saddle"
+      caption: 'Start from Example 1 and raise $b$. The curve $Q=21$ stretches, breaks open at one value of $b$, and becomes a hyperbola. What happens to the surface and to $\lambda_2$ at that moment?'
+      description: >-
+        Level curves and surface of Q = a x1 squared + 2b x1 x2 + d x2 squared, with the two principal axes, which are always
+        perpendicular. While ad - b squared is positive (and a too) the surface is a bowl and the level curves are ellipses. As it
+        falls to zero the bowl becomes a trough with parallel lines as level curves, and beyond that a saddle with hyperbolas.
+      parameters:
+        - {id: a, label: "$a$", value: 5, minimum: -5, maximum: 8, step: 0.5}
+        - {id: b, label: "$b$ (half the coefficient of $x_1x_2$)", value: 2, minimum: -7, maximum: 7, step: 0.5}
+        - {id: d, label: "$d$", value: 5, minimum: -5, maximum: 8, step: 0.5}
+      definitions:
+        - {id: Q, arguments: [x, y], expression: "a*x^2 + 2*b*x*y + d*y^2"}
+        - {id: h, expression: "hypot((a - d)/2, b)"}
+        - {id: l1, expression: "(a + d)/2 + h", label: '$\lambda_1$'}
+        - {id: l2, expression: "(a + d)/2 - h", label: '$\lambda_2$'}
+        - {id: det, expression: "a*d - b^2", label: "$ad-b^2$"}
+        - {id: q, expression: "atan2(2*b, a - d)/2"}
+      views:
+        - type: plot
+          title: 'Level curves'
+          aspect: equal
+          x: {label: "x_1", minimum: -4, maximum: 4, ticks: 1}
+          y: {label: "x_2", minimum: -4, maximum: 4, ticks: 1}
+          marks:
+            - {type: contour, expression: "Q(x, y)", levels: [-60, -21, -6, 6, 60], emphasis: muted}
+            - {type: segment, from: ["-6*cos(q)", "-6*sin(q)"], to: ["6*cos(q)", "6*sin(q)"], series: 2, line: dashed, label: "λ_1 axis"}
+            - {type: segment, from: ["6*sin(q)", "-6*cos(q)"], to: ["-6*sin(q)", "6*cos(q)"], series: 3, line: dotted, label: "λ_2 axis"}
+            - {type: contour, expression: "Q(x, y)", levels: [21], emphasis: strong, label: "Q = 21"}
+        - type: space
+          title: "The surface"
+          x: {label: "x_1", minimum: -3, maximum: 3}
+          y: {label: "x_2", minimum: -3, maximum: 3}
+          z: {label: Q, minimum: -60, maximum: 90}
+          camera: {azimuth: -65, elevation: 30}
+          marks:
+            - {type: surface, expression: "if(abs(Q(x, y) - 15) <= 75, Q(x, y), 1/0)"}
+      observations: [l1, l2, det]
+      fallback:
+        image: assets/images/principal-axes.svg
+        table:
+          columns: ["$a,\\ b,\\ d$", '$\lambda_1,\ \lambda_2$', '$Q=21$ is']
+          rows: [["$5,\\ 2,\\ 5$", "$7,\\ 3$", "an ellipse"], ["$5,\\ 4.5,\\ 5$", "$9.5,\\ 0.5$", "a long ellipse"], ["$5,\\ 5,\\ 5$", "$10,\\ 0$", "two parallel lines"], ["$5,\\ 6,\\ 5$", "$11,\\ -1$", "a hyperbola"]]
+questions:
+  - activity: practice
+    after_question: p1
+    content:
+      id: x1
+      type: matrix
+      prompt: 'Write the symmetric matrix $A$ of the form $Q(\mathbf x)=x_1^2+5x_2^2-x_3^2+4x_1x_2-6x_1x_3+2x_2x_3$.'
+      answer: [[1, 2, -3], [2, 5, 1], [-3, 1, -1]]
+      scoring: partial
+      feedback_cases:
+        - {answer: [[1, 4, -6], [4, 5, 2], [-6, 2, -1]], feedback: 'Each cross term appears twice in $\mathbf x^{\mathsf T}A\mathbf x$, so its coefficient is split into two halves.'}
+        - {answer: [[1, 4, -6], [0, 5, 2], [0, 0, -1]], feedback: 'That matrix gives the right form, but it is not symmetric. Share each cross term between the two mirror positions.'}
+      explanation: 'Squares go on the diagonal: $1,5,-1$. Half of each cross coefficient goes to both mirror positions: $a_{12}=2$, $a_{13}=-3$, $a_{23}=1$.'

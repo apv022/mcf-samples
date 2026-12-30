@@ -1,0 +1,61 @@
+lesson: discrete-dynamics
+insert:
+  - activity: notes
+    after: '**Speed.** The eigenvalues add to the trace, 1.5, so the other one is $0.5$. The distance from the steady state halves every step. Starting from everyone on the bus, $(0,1)\to(0.3,0.7)\to(0.45,0.55)\to(0.525,0.475)$: the bike share is $0.6$ minus $0.6,0.3,0.15,0.075$.'
+    block: figure
+    content:
+      id: markov-mixer
+      title: "Does the start matter?"
+      caption: 'Play the days, then change the starting share: where does it end? Now try $p=q=1$, then $p=q=0$, and look at the second eigenvalue.'
+      description: >-
+        The share of people who bike, day by day, for a chain in which a fraction p of the bikers switches to the bus and a fraction q of
+        the bus riders switches to the bike. The dashed line is the steady state. Any start leads there. The distance is multiplied by
+        1 - p - q each day, so the share swings from side to side when p + q is above 1. At p = q = 1
+        it alternates for ever, and at p = q = 0 nothing moves.
+      parameters:
+        - {id: p, label: "Bike to bus, $p$", value: 0.2, minimum: 0, maximum: 1, step: 0.05}
+        - {id: q, label: "Bus to bike, $q$", value: 0.3, minimum: 0, maximum: 1, step: 0.05}
+        - {id: s, label: "Share of bikers at the start", value: 0, minimum: 0, maximum: 1, step: 0.05}
+      definitions:
+        - {id: steady, expression: "q/(p + q)", label: 'Steady state $\frac q{p+q}$'}
+        - {id: lambda, expression: "1 - p - q", label: "Second eigenvalue"}
+      model:
+        time: {end: 20, step: 1, cursor: 3, unit: days, label: "Day $k$"}
+        state:
+          - {id: b, initial: s, next: "(1 - p)*b + q*(1 - b)", label: "Share of bikers"}
+      views:
+        - type: plot
+          x: {label: k, unit: days, minimum: 0, maximum: 20, ticks: 5}
+          y: {label: "share of bikers", minimum: 0, maximum: 1, ticks: 0.2}
+          marks:
+            - {type: line, y: steady, line: dashed, series: 3, label: "steady state"}
+            - {type: trajectory, x: t, y: b, series: 1}
+            - {type: point, repeat: {index: i, from: 0, to: t}, x: i, y: "if(p + q == 0, s, steady + (s - steady)*lambda^i)", series: 1, label: "share"}
+        - type: diagram
+          title: "The crowd today"
+          extent: {x: [0, 10], y: [0, 1.6]}
+          marks:
+            - {type: rectangle, from: [0, 0.6], to: ["10*b", 1.4], fill: true, series: 1}
+            - {type: rectangle, from: ["10*b", 0.6], to: [10, 1.4], fill: true, series: 2}
+            - {type: text, at: [0, 0.2], text: bike, align: start, series: 1}
+            - {type: text, at: [10, 0.2], text: bus, align: end, series: 2}
+      observations: [b, steady, lambda]
+      fallback:
+        table:
+          columns: ["day", "bike share, start 0", "bike share, start 1"]
+          rows: [[0, 0, 1], [1, 0.3, 0.8], [2, 0.45, 0.7], [3, 0.525, 0.65], [5, 0.581, 0.6125], [10, 0.599, 0.600]]
+        text: 'These are the shares for $p=0.2$ and $q=0.3$. Both columns approach the steady state $0.6$.'
+questions:
+  - activity: practice
+    after_question: p2
+    content:
+      id: x1
+      type: manipulative
+      figure: markov-mixer
+      prompt: 'In the figure of the notes, choose $p$ and $q$ so that the chain reaches a steady state of **75% bikers** in a single day, whatever the start.'
+      checks:
+        - {expression: "abs(steady - 0.75) < 0.001", feedback: 'The steady share is $\frac q{p+q}$. It is 0.75 when $q$ is three times $p$.'}
+        - {expression: "abs(lambda) < 0.001", feedback: 'The distance to the steady state is multiplied by $1-p-q$ each day. It must vanish after one day.'}
+      scoring: partial
+      answer: {p: 0.25, q: 0.75}
+      explanation: '$\frac q{p+q}=0.75$ and $1-p-q=0$ give $q=0.75$, $p=0.25$. Then both columns of $P$ equal $(0.75,0.25)$: where you were yesterday tells nothing about today.'

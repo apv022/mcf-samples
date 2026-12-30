@@ -1,0 +1,101 @@
+lesson: integration
+insert:
+  - activity: integration-notes
+    after: "The weights are 1, 4, 2, 4, ..., 2, 4, 1. The error is proportional to $h^4$: halve $h$ and it falls by a factor of 16. The rule is exact for polynomials up to degree 3."
+    block: figure
+    content:
+      id: strip-explorer
+      title: "How fast does the error fall?"
+      caption: "Double the number of strips and read the error each time. Find the factor for both rules. Then try $\\sqrt x$, whose slope is infinite at 0."
+      description: >-
+        A curve with strips under it, closed by straight tops for the trapezoidal rule or by parabolas for Simpson's rule, and a graph with logarithmic axes of the error against the number of strips.
+        For the sine the trapezoidal errors lie on a line that falls by a factor of 4 for each doubling, Simpson's on one that falls by 16. The cubic is exact
+        for Simpson, so its points are missing. For the square root the points leave the drawn lines and fall by a factor of only about 2.8 with both rules.
+      parameters:
+        - {id: n, label: "Strips $n$", value: 4, minimum: 2, maximum: 64, step: 2}
+        - {id: rule, type: choice, label: "Rule", value: 1, choices: [{value: 1, label: trapezoidal}, {value: 2, label: Simpson}]}
+        - {id: c, type: choice, label: "Curve", value: 1, choices: [{value: 1, label: '$\sin x$ on $[0,\pi]$'}, {value: 2, label: '$\sqrt x$ on $[0,4]$'}, {value: 3, label: '$x^3/4$ on $[0,2]$'}]}
+      definitions:
+        - {id: f, arguments: [x], expression: "if(c == 1, sin(x), if(c == 2, sqrt(x), x^3/4))"}
+        - {id: end, expression: "if(c == 1, pi, if(c == 2, 4, 2))"}
+        - {id: exact, expression: "if(c == 1, 2, if(c == 2, 16/3, 1))", label: "Exact area"}
+        - {id: h, expression: "end/n", label: "Width $h$"}
+        - {id: w, arguments: [i, k, s], expression: "if(i == 0 or i == k, 1, if(s == 1, 2, if(mod(i, 2) == 1, 4, 2)))"}
+        - {id: area, arguments: [k, s], expression: "end/k/if(s == 1, 2, 3)*sum(i, 0, k, w(i, k, s)*f(end*i/k))"}
+        - {id: now, expression: "area(n, rule)", label: "Computed area"}
+        - {id: err, expression: "abs(now - exact)", label: "Error"}
+        - {id: e1, expression: "abs(area(64, 1) - exact)"}
+        - {id: e2, expression: "abs(area(64, 2) - exact)"}
+        - {id: j, arguments: [x], expression: "2*h*clamp(floor(x/(2*h)), 0, n/2 - 1)"}
+        - {id: a0, arguments: [x], expression: "(x - j(x))/h"}
+        - {id: par, arguments: [x], expression: "f(j(x))*(a0(x) - 1)*(a0(x) - 2)/2 + f(j(x) + h)*a0(x)*(2 - a0(x)) + f(j(x) + 2*h)*a0(x)*(a0(x) - 1)/2"}
+        - {id: i0, arguments: [x], expression: "h*clamp(floor(x/h), 0, n - 1)"}
+        - {id: top, arguments: [x], expression: "if(rule == 1, f(i0(x)) + (x - i0(x))/h*(f(i0(x) + h) - f(i0(x))), par(x))"}
+      views:
+        - type: plot
+          x: {label: x, minimum: 0, maximum: 4.1, ticks: 1}
+          y: {label: y, minimum: 0, maximum: 2.2, ticks: 0.5}
+          marks:
+            - {type: area, expression: "top(x)", domain: [0, "end"], series: 2}
+            - {type: segment, repeat: {index: i, from: 0, to: "n"}, from: ["i*h", 0], to: ["i*h", "f(i*h)"], series: 2}
+            - {type: function, expression: "top(x)", domain: [0, "end"], series: 2, label: tops of the strips}
+            - {type: function, expression: "f(x)", domain: [0, "end"], emphasis: strong, label: curve}
+        - type: plot
+          title: "Error against the number of strips"
+          x: {label: n, minimum: 1.8, maximum: 72, scale: log, ticks: [{value: 2, label: "2"}, {value: 4, label: "4"}, {value: 8, label: "8"}, {value: 16, label: "16"}, {value: 32, label: "32"}, {value: 64, label: "64"}]}
+          y: {label: error, minimum: 1e-8, maximum: 1, scale: log, ticks: [{value: 1e-8, label: "10^{−8}"}, {value: 1e-6, label: "10^{−6}"}, {value: 1e-4, label: "10^{−4}"}, {value: 0.01, label: "10^{−2}"}, {value: 1, label: "1"}]}
+          marks:
+            - {type: function, expression: "e1*(64/x)^2", domain: [2, 64], series: 1, line: dotted, label: "trapezoidal; line: order 2"}
+            - {type: function, expression: "e2*(64/x)^4", domain: [2, 64], series: 4, line: dashed, label: "Simpson; line: order 4", when: "c != 3"}
+            - {type: point, repeat: {index: k, from: 1, to: 6}, x: "2^k", y: "abs(area(2^k, 1) - exact)", series: 1}
+            - {type: point, repeat: {index: k, from: 1, to: 6}, x: "2^k", y: "abs(area(2^k, 2) - exact)", series: 4, when: "c != 3"}
+            - {type: point, x: "n", y: "err", series: 3, emphasis: strong, when: "err > 1e-9"}
+      observations: [h, now, exact, err]
+      fallback:
+        image: assets/images/trapezoid.svg
+        table:
+          columns: ["$n$", "trapezoidal error for $\\sin x$", "Simpson error"]
+          rows: [[4, 0.1039, 0.00456], [8, 0.0258, 0.000269], [16, 0.00643, 0.0000166], [32, 0.00161, 0.00000103]]
+questions:
+  - activity: integration-practice
+    after_question: ni-order
+    content:
+      id: xni-record
+      type: observation
+      figure: strip-explorer
+      prompt: "Test the two orders with $\\sin x$ in the figure *How fast does the error fall?* Record the error of the trapezoidal rule for $n$ = 4, 8 and 16, then of Simpson's rule for the same three. (In the column *Rule*, 1 is trapezoidal and 2 is Simpson.) By what factor does each error fall when $n$ doubles?"
+      columns:
+        - {id: n, label: "$n$", expression: "n"}
+        - {id: r, label: "Rule", expression: "rule"}
+        - {id: e, label: "Error", expression: "err"}
+      minimum_rows: 6
+      explanation: "Trapezoidal: 0.104, 0.0258, 0.00643, a factor of 4 each time (order 2). Simpson: 0.00456, 0.000269, 0.0000166, a factor of 16 to 17 (order 4)."
+  - activity: integration-practice
+    after_question: ni-order
+    content:
+      id: xex-simpson-table
+      type: code
+      language: matlab
+      prompt: '**Order of a method from three results.** Three results `A1`, `A2`, `A3` were computed with the steps $h$, $h/2$ and $h/4$. Return the observed order $p=\log_2\frac{A_1-A_2}{A_2-A_3}$ and the improved value $A_3+\frac{A_3-A_2}{2^p-1}$.'
+      starter: |
+        function [p, A] = observed_order(A1, A2, A3)
+        p = (A1 - A2)/(A2 - A3);
+        A = A3;
+        end
+      solution: |
+        function [p, A] = observed_order(A1, A2, A3)
+        p = log2((A1 - A2)/(A2 - A3));
+        A = A3 + (A3 - A2)/(2^p - 1);
+        end
+      tests:
+      - description: Exact second order
+        input: g = @(h) 5 + 3*h^2; [p,A] = observed_order(g(1), g(0.5), g(0.25)); fprintf('%.4f %.4f\n', p, A)
+        expected: 2.0000 5.0000
+      - description: Trapezoidal rule for sin from 0 to pi
+        input: T = @(n) trapz(linspace(0,pi,n+1), sin(linspace(0,pi,n+1))); [p,A] = observed_order(T(16), T(32), T(64)); fprintf('%.2f %.5f\n', p, A)
+        expected: 2.00 2.00000
+      - description: First order
+        input: g = @(h) 1 - 0.2*h; p = observed_order(g(1), g(0.5), g(0.25)); fprintf('%.4f\n', p)
+        expected: '1.0000'
+      evaluation: completion
+      hint: 'Test it with invented results $A(h)=5+3h^2$: the order must be 2 and the improved value 5.'

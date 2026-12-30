@@ -1,0 +1,47 @@
+lesson: spectral-theorem
+insert:
+  - activity: notes
+    after: "**Check** that $(-1,-1,2)$ is still an eigenvector: $A(-1,-1,2)=(-1,-1,2)$ ✓. Gram-Schmidt stays inside the eigenspace, so it can't spoil this."
+    block: steps
+    content:
+      id: diagonalize-seven
+      title: "Try it step by step: a repeated eigenvalue"
+      introduction: |-
+        Orthogonally diagonalize
+        $$
+        A=\begin{bmatrix}3&-2&4\\-2&6&2\\4&2&3\end{bmatrix},
+        $$
+        given that 7 is an eigenvalue. Decide what you would do before you open each step.
+      steps:
+        - id: eigenspace
+          title: "Find the eigenspace for 7"
+          content: |-
+            $$
+            A-7I=\begin{bmatrix}-4&-2&4\\-2&-1&2\\4&2&-4\end{bmatrix}.
+            $$
+            All rows are multiples of $(2,1,-2)$. The rank is 1, so the eigenspace is the plane $2x_1+x_2-2x_3=0$, and 7 is a double eigenvalue.
+        - id: other
+          title: "Get the third eigenvalue and eigenvector for free"
+          hint: "Use the trace, and what the spectral theorem says about different eigenspaces."
+          content: 'The trace is $12$, so the third eigenvalue is $12-7-7=-2$. Its eigenvector is perpendicular to the plane, so it is the normal $(2,1,-2)$. Check: $A(2,1,-2)=(-4,-2,4)=-2(2,1,-2)$ ✓.'
+        - id: basis
+          title: "Choose a basis of the plane"
+          content: '$\mathbf a_1=(1,0,1)$ and $\mathbf a_2=(-1,2,0)$ both satisfy $2x_1+x_2-2x_3=0$. But $\mathbf a_1\cdot\mathbf a_2=-1$, so they are not orthogonal.'
+          check:
+            id: x-gram-schmidt
+            type: matrix
+            prompt: 'Do the Gram-Schmidt step: find $\mathbf v_2=\mathbf a_2-\operatorname{proj}_{\mathbf a_1}\mathbf a_2$ (not scaled).'
+            answer: [["-1/2"], [2], ["1/2"]]
+            feedback_cases:
+              - {answer: [["-3/2"], [2], ["-1/2"]], feedback: 'Check the sign: $\mathbf a_2\cdot\mathbf a_1=-1$ is negative, so subtracting the projection *adds* $\frac12\mathbf a_1$.'}
+              - {answer: [[-1], [4], [1]], feedback: 'The right direction, scaled by 2. That is fine for the next step; the question asked for the unscaled vector.'}
+            explanation: '$\mathbf v_2=(-1,2,0)-\frac{-1}2(1,0,1)=\left(-\frac12,2,\frac12\right)$. For the next step $(-1,4,1)$ is easier.'
+        - id: normalize
+          title: "Normalize and assemble"
+          content: |-
+            The lengths of $(1,0,1)$, $(-1,4,1)$ and $(2,1,-2)$ are $\sqrt2$, $\sqrt{18}=3\sqrt2$ and $3$.
+            $$
+            Q=\begin{bmatrix}\frac1{\sqrt2}&-\frac1{3\sqrt2}&\frac23\\0&\frac4{3\sqrt2}&\frac13\\\frac1{\sqrt2}&\frac1{3\sqrt2}&-\frac23\end{bmatrix},\qquad
+            D=\begin{bmatrix}7&0&0\\0&7&0\\0&0&-2\end{bmatrix}.
+            $$
+      conclusion: 'Your $Q$ may look different and still be right: any orthonormal basis of the plane will do. What is fixed is the plane, the third direction (up to its sign), and the order in which $Q$ and $D$ agree.'

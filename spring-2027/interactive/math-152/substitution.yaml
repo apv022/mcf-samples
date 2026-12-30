@@ -1,0 +1,18 @@
+lesson: substitution
+questions:
+  - activity: substitution-practice
+    after_question: p3
+    content:
+      id: x1
+      type: expression
+      prompt: 'Find $\displaystyle\int x\cos(3x^2)\,dx$. Type a formula; you may leave out $+C$.'
+      variables: [{id: x, minimum: -2, maximum: 2}]
+      equivalence: constant
+      answer: "sin(3*x^2)/6"
+      feedback_cases:
+        - {answer: "sin(3*x^2)", feedback: 'Differentiate your answer: the chain rule gives an extra factor $6x$, and you only want $x$.'}
+        - {answer: "sin(3*x^2)/3", feedback: "The derivative of $3x^2$ is $6x$, not $3x$."}
+        - {answer: "-sin(3*x^2)/6", feedback: 'The derivative of $\sin u$ is $+\cos u$, so no minus sign appears.'}
+        - {answer: "6*sin(3*x^2)", feedback: '$x\,dx=\frac16du$: divide by 6.'}
+      hint: 'Take $u=3x^2$, so $du=6x\,dx$.'
+      explanation: '$\int x\cos(3x^2)\,dx=\frac16\int\cos u\,du=\frac16\sin(3x^2)+C$. Differentiating gives $\frac16\cos(3x^2)\cdot6x=x\cos(3x^2)$ ✓.'

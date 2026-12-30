@@ -1,0 +1,64 @@
+lesson: lewis-structures
+insert:
+  - activity: lewis-structures-notes
+    replace_image: assets/images/bond-energy-curve.svg
+    block: figure
+    content:
+      id: bond-well
+      title: "Pull two atoms apart"
+      caption: "Drag the second atom to the bottom of the valley and read distance and depth. Then compare H₂ with N₂ and Cl₂: does a longer bond have to be a weaker one?"
+      description: >-
+        Energy of two atoms against the distance between their nuclei, with a picture of the two atoms and arrows for the direction of the force. Far apart the energy is
+        zero. At the bond length it has its minimum, whose depth is the bond energy. Closer than that the energy rises steeply and the atoms repel each other; farther away it rises
+        gently and they attract. H₂ has the shortest bond, N₂ by far the deepest valley and Cl₂ a long and shallow one.
+      parameters:
+        - {id: b, type: choice, label: "Molecule", value: 1, choices: [{value: 1, label: "H₂"}, {value: 2, label: "N₂"}, {value: 3, label: "Cl₂"}]}
+        - {id: r, label: "Distance of the nuclei", unit: pm, value: 300, minimum: 50, maximum: 400, step: 1}
+      definitions:
+        - {id: D, expression: "if(b == 1, 436, if(b == 2, 946, 243))", label: "Bond energy", unit: kJ/mol}
+        - {id: re, expression: "if(b == 1, 74, if(b == 2, 110, 199))"}
+        - {id: k, expression: "if(b == 1, 0.0194, if(b == 2, 0.0269, 0.0200))"}
+        - {id: E, arguments: [x], expression: "D*((1 - exp(-k*(x - re)))^2 - 1)"}
+        - {id: now, expression: "E(r)", label: "Energy $E$", unit: kJ/mol}
+        - {id: need, expression: "-now", label: "Still needed to separate the atoms", unit: kJ/mol}
+        - {id: pull, expression: "2*D*k*(1 - exp(-k*(r - re)))*exp(-k*(r - re))"}
+        - {id: size, expression: "if(b == 1, 37, if(b == 2, 55, 99))"}
+        - {id: arr, expression: "clamp(8*pull, -45, 45)"}
+      views:
+        - type: diagram
+          extent: {x: [-110, 510], y: [-105, 105]}
+          marks:
+            - {type: circle, center: [0, 0], radius: "size", fill: true, series: 1}
+            - {type: circle, center: ["r", 0], radius: "size", fill: true, series: 2}
+            - {type: point, x: 0, y: 0}
+            - {type: point, x: "r", y: 0, drag: [x], series: 3}
+            - {type: arrow, from: ["r", 0], to: ["r - arr", 0], series: 3, emphasis: strong, when: "abs(arr) > 4"}
+            - {type: text, at: [430, 80], text: "attract", series: 3, when: "arr > 4"}
+            - {type: text, at: [430, 80], text: "repel", series: 3, when: "arr < -4"}
+        - type: plot
+          x: {label: distance, unit: pm, minimum: 0, maximum: 400, ticks: 100}
+          y: {label: energy, unit: kJ/mol, minimum: -1000, maximum: 400, ticks: 200}
+          marks:
+            - {type: line, y: 0, line: dashed, emphasis: muted}
+            - {type: function, expression: "E(x)", emphasis: strong}
+            - {type: segment, from: ["r", 0], to: ["r", "now"], line: dotted, series: 3}
+            - {type: point, x: "r", y: "now", drag: [x], series: 3}
+      observations: [now, need]
+      fallback:
+        table:
+          columns: ["Molecule", "bond length / pm", "bond energy / kJ mol⁻¹"]
+          rows: [["H₂", 74, 436], ["N₂", 110, 946], ["Cl₂", 199, 243]]
+questions:
+  - activity: lewis-structures-practice
+    after_question: a6
+    content:
+      id: xa-stretch
+      type: manipulative
+      figure: bond-well
+      prompt: "In the figure *Pull two atoms apart*, choose N₂ and stretch the bond beyond its length until exactly **half** of the bond energy has been spent (within 15 kJ/mol)."
+      checks:
+        - {expression: "b == 2 and r > 110", feedback: "Choose N₂ and make the distance *larger* than the bond length of 110 pm."}
+        - {expression: "abs(need - 473) <= 15", feedback: "Half of 946 kJ/mol must still be needed."}
+      answer: {b: 2, r: 156}
+      hint: "At the bottom 946 kJ/mol are needed. How many when half is spent?"
+      explanation: "Near 156 pm, a stretch of only 46 pm, 473 kJ/mol are still needed. Most of the bond energy is spent in the first few dozen picometres: a bond is a short-range affair."

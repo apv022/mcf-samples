@@ -1,0 +1,56 @@
+lesson: standard-matrix
+insert:
+  - activity: notes
+    after: "Determinants tell them apart: rotation $+1$, reflection $-1$, projection $0$, shear $1$, scaling $ab$."
+    block: figure
+    content:
+      id: transformation-playground
+      title: "Watch the two basis arrows"
+      caption: 'Choose a map and change its angle. Where do $\mathbf e_1$ and $\mathbf e_2$ land? Compare with the columns below. Which map turns the F into its mirror image?'
+      description: >-
+        The letter F before (dotted) and after a linear map, with the images of the two basis vectors. The readouts are the four entries
+        of the matrix; its columns are the tips of the two arrows. A rotation keeps the shape, a reflection turns
+        it over, a projection flattens it onto a line, and a shear slides each point sideways in proportion to its height.
+      parameters:
+        - id: kind
+          type: choice
+          label: "Map"
+          value: 1
+          choices: [{value: 1, label: "rotation"}, {value: 2, label: "projection onto a line"}, {value: 3, label: "reflection in a line"}, {value: 4, label: "shear"}]
+        - {id: w, label: 'Angle $\theta$ (for a shear, $k=\theta/45°$)', unit: "°", value: 30, minimum: -180, maximum: 180, step: 5}
+      definitions:
+        - {id: q, expression: "w*pi/180"}
+        - {id: a, expression: "if(kind == 1, cos(q), if(kind == 2, cos(q)^2, if(kind == 3, cos(2*q), 1)))", label: 'Row 1, column 1'}
+        - {id: b, expression: "if(kind == 1, -sin(q), if(kind == 2, cos(q)*sin(q), if(kind == 3, sin(2*q), w/45)))", label: 'Row 1, column 2'}
+        - {id: c, expression: "if(kind == 1, sin(q), if(kind == 2, cos(q)*sin(q), if(kind == 3, sin(2*q), 0)))", label: 'Row 2, column 1'}
+        - {id: d, expression: "if(kind == 1, cos(q), if(kind == 2, sin(q)^2, if(kind == 3, -cos(2*q), 1)))", label: 'Row 2, column 2'}
+        - {id: det, expression: "round((a*d - b*c)*1e9)/1e9", label: "Determinant"}
+        - {id: X, arguments: [x, y], expression: "a*x + b*y"}
+        - {id: Y, arguments: [x, y], expression: "c*x + d*y"}
+      views:
+        - type: plot
+          aspect: equal
+          x: {label: "x_1", minimum: -4, maximum: 4, ticks: 1}
+          y: {label: "x_2", minimum: -4, maximum: 4, ticks: 1}
+          marks:
+            - {type: segment, from: ["-6*cos(q)", "-6*sin(q)"], to: ["6*cos(q)", "6*sin(q)"], when: "kind == 2 or kind == 3", series: 4, line: dashed, label: "the line"}
+            - {type: polygon, points: [[1, 1], [1.5, 1], [1.5, 1.8], [2.2, 1.8], [2.2, 2.2], [1.5, 2.2], [1.5, 2.6], [2.5, 2.6], [2.5, 3], [1, 3]], line: dotted, emphasis: muted}
+            - {type: polygon, points: [["X(1, 1)", "Y(1, 1)"], ["X(1.5, 1)", "Y(1.5, 1)"], ["X(1.5, 1.8)", "Y(1.5, 1.8)"], ["X(2.2, 1.8)", "Y(2.2, 1.8)"], ["X(2.2, 2.2)", "Y(2.2, 2.2)"], ["X(1.5, 2.2)", "Y(1.5, 2.2)"], ["X(1.5, 2.6)", "Y(1.5, 2.6)"], ["X(2.5, 2.6)", "Y(2.5, 2.6)"], ["X(2.5, 3)", "Y(2.5, 3)"], ["X(1, 3)", "Y(1, 3)"]], fill: true, series: 1}
+            - {type: arrow, from: [0, 0], to: [a, c], series: 2, emphasis: strong, label: "Ae_1"}
+            - {type: arrow, from: [0, 0], to: [b, d], series: 3, emphasis: strong, label: "Ae_2"}
+      observations: [a, b, c, d, det]
+      fallback:
+        image: assets/images/transformation-gallery.svg
+questions:
+  - activity: practice
+    after_question: p4
+    content:
+      id: x1
+      type: matrix
+      prompt: 'Find the standard matrix of the map that **first** rotates by 90° counterclockwise and **then** reflects in the $x_1$-axis.'
+      answer: [[0, -1], [-1, 0]]
+      feedback_cases:
+        - {answer: [[0, 1], [1, 0]], feedback: 'That is the other order: first reflect, then rotate. Follow $\mathbf e_1$ through the two steps as they are asked.'}
+        - {answer: [[0, -1], [1, 0]], feedback: 'That is the rotation alone. Now reflect both columns.'}
+      hint: 'Follow $\mathbf e_1$ and then $\mathbf e_2$. Where each one ends is a column.'
+      explanation: '$\mathbf e_1\to(0,1)\to(0,-1)$ and $\mathbf e_2\to(-1,0)\to(-1,0)$. So the matrix is $\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$, which is the reflection in the line $x_2=-x_1$. Its determinant is $-1$, as it must be after one flip.'

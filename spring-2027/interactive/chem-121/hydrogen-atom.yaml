@@ -1,0 +1,92 @@
+lesson: hydrogen-atom
+insert:
+  - activity: hydrogen-atom-notes
+    after: "The ionization energy is the energy from the current level to $n = \\infty$: $R_HZ^2/n^2$. From the ground state of hydrogen it is 13.6 eV, or 1312 kJ/mol."
+    block: figure
+    content:
+      id: level-jumper
+      title: "One jump, one line"
+      caption: "Find the red line of hydrogen near 656 nm. Then keep the lower level and raise the upper one: where do the lines pile up?"
+      description: >-
+        Energy levels of an atom with one electron, an arrow for a jump between two of them, and the spectral line that belongs to the jump on a wavelength axis with the
+        visible range shaded. Thin lines show the rest of the same series; they crowd towards a limit as the upper level rises. Small gaps between levels mean
+        long wavelengths. With the nucleus of helium all energies are four times as large, and every jump between even levels falls on a hydrogen line.
+      parameters:
+        - {id: Z, type: choice, label: "Atom", value: 1, choices: [{value: 1, label: "H"}, {value: 2, label: "He⁺"}]}
+        - {id: hi, label: "Jump from $n$ =", value: 2, minimum: 1, maximum: 8, step: 1}
+        - {id: lo, label: "to $n$ =", value: 1, minimum: 1, maximum: 8, step: 1}
+      definitions:
+        - {id: E, arguments: [k], expression: "-13.606*Z^2/k^2"}
+        - {id: dE, expression: "E(lo) - E(hi)", label: "$\\Delta E$ of the atom", unit: eV}
+        - {id: lam, expression: "1239.84/abs(dE)", label: "Wavelength of the photon", unit: nm}
+        - {id: low, expression: "min(lo, hi)"}
+      views:
+        - type: plot
+          title: "Energy levels"
+          x: {minimum: 0, maximum: 10, ticks: [{value: -1, label: " "}]}
+          y: {label: E, unit: eV, minimum: -15, maximum: 2, ticks: 5}
+          marks:
+            - {type: line, y: 0, line: dashed, emphasis: muted}
+            - {type: text, at: [8.6, 1], text: "free electron", emphasis: muted}
+            - type: segment
+              repeat: {index: k, from: 1, to: 8}
+              from: [1.2, "E(k)"]
+              to: [8, "E(k)"]
+              when: "E(k) > -15"
+            - {type: text, at: [8.9, "E(1)"], text: "n = 1", when: "Z == 1"}
+            - {type: text, at: [8.9, "E(2)"], text: "n = 2"}
+            - {type: text, at: [8.9, "E(3)"], text: "n = 3", when: "Z == 2"}
+            - {type: text, at: [8.9, "E(3) - 0.3"], text: "n = 3", when: "Z == 1"}
+            - {type: text, at: [8.9, "E(4)"], text: "n = 4", when: "Z == 2"}
+            - {type: text, at: [4.6, -11.3], text: "n = 1 lies far lower, at −54.4 eV", when: "Z == 2"}
+            - {type: arrow, from: [4.6, "E(hi)"], to: [4.6, "E(lo)"], series: 3, emphasis: strong, when: "hi != lo"}
+        - type: plot
+          title: "Spectrum"
+          x: {label: wavelength, minimum: 20, maximum: 20000, scale: log, ticks: [{value: 100, label: "100 nm"}, {value: 1000, label: "1 µm"}, {value: 10000, label: "10 µm"}]}
+          y: {minimum: 0, maximum: 1.3, grid: false, ticks: [{value: -1, label: " "}]}
+          marks:
+            - {type: rectangle, from: [380, 0], to: [750, 1], fill: true, series: 2, emphasis: muted}
+            - {type: text, at: [534, 1.12], text: visible}
+            - {type: text, at: [90, 1.12], text: ultraviolet}
+            - {type: text, at: [4000, 1.12], text: infrared}
+            - type: segment
+              repeat: {index: k, from: "low + 1", to: 12}
+              from: ["1239.84/abs(E(k) - E(low))", 0]
+              to: ["1239.84/abs(E(k) - E(low))", 0.45]
+              emphasis: muted
+            - {type: segment, from: ["lam", 0], to: ["lam", 1], series: 3, emphasis: strong}
+      observations: [dE, lam]
+      fallback:
+        table:
+          columns: ["Jump", "H: photon / eV", "H: λ / nm", "He⁺: λ / nm"]
+          rows: [["2 → 1", 10.20, 121.5, 30.4], ["3 → 2", 1.890, 656.1, 164.0], ["4 → 2", 2.551, 486.0, 121.5], ["5 → 2", 2.857, 433.9, 108.5], ["6 → 4", 0.472, 2624, 656.1]]
+questions:
+  - activity: hydrogen-atom-practice
+    after_question: a6
+    content:
+      id: xa-helium
+      type: manipulative
+      figure: level-jumper
+      prompt: "In the figure *One jump, one line*, make **He⁺** emit the red line at 656 nm that everybody knows from hydrogen."
+      checks:
+        - {expression: "Z == 2", feedback: "Switch the atom to He⁺."}
+        - {expression: "hi > lo and abs(lam - 656.1) < 1", feedback: "Hydrogen makes this line with $3\\rightarrow2$. Which levels of He⁺ have the same energies as these two?"}
+      answer: {Z: 2, hi: 6, lo: 4}
+      hint: "$-4R_H/n^2 = -R_H/(n/2)^2$."
+      explanation: "$6\\rightarrow4$: the levels $n = 6$ and $n = 4$ of He⁺ lie at $-13.606\\times4/36 = -1.51$ eV and $-3.40$ eV, exactly where hydrogen has $n = 3$ and $n = 2$."
+  - activity: hydrogen-atom-practice
+    after_question: a6
+    content:
+      id: xa-ionize
+      type: expression
+      prompt: "Write the energy in eV needed to ionize a one-electron ion with nuclear charge `Z` from level `n`. Use the number 13.606."
+      answer: "13.606*Z^2/n^2"
+      variables:
+        - {id: Z, minimum: 1, maximum: 5, integer: true}
+        - {id: n, minimum: 1, maximum: 8, integer: true}
+      tolerance: {relative: 0.002}
+      feedback_cases:
+        - {answer: "-13.606*Z^2/n^2", feedback: "That is the energy of the level. The energy that you must supply is positive."}
+        - {answer: "13.606*Z/n^2", feedback: "The charge enters squared."}
+      hint: "The electron must be lifted from $E_n$ to zero."
+      explanation: "$0-E_n = 13.606\\,Z^2/n^2$ eV."

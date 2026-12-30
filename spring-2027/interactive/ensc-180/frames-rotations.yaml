@@ -1,0 +1,17 @@
+lesson: frames-rotations
+questions:
+  - activity: frames-rotations-practice
+    after_question: fr-valid
+    content:
+      id: xfr-pose
+      type: matrix
+      prompt: "A robot stands at (3, 1) and faces 90° (along the room's $y$ axis). Write the 3×3 homogeneous matrix that turns coordinates in the robot's frame into room coordinates."
+      answer: [[0, -1, 3], [1, 0, 1], [0, 0, 1]]
+      tolerance: 0.001
+      scoring: partial
+      feedback_cases:
+        - {answer: [[0, 1, 3], [-1, 0, 1], [0, 0, 1]], feedback: "This turns by −90°. The first column is the robot's forward direction, seen from the room."}
+        - {answer: [[0, -1, 0], [1, 0, 0], [3, 1, 1]], feedback: "The position belongs in the last *column*."}
+        - {answer: [[1, 0, 3], [0, 1, 1], [0, 0, 1]], feedback: "Right position, but the rotation is missing."}
+      hint: "Columns: where the robot's $x$ axis points, where its $y$ axis points, where it stands."
+      explanation: "$\\cos90°=0$ and $\\sin90°=1$ give the rotation part. *Check:* a point 2 m straight ahead, $(2,0,1)^T$, goes to $(3,3,1)^T$: two metres further along $y$. Right."

@@ -1,0 +1,76 @@
+lesson: rc-circuits
+insert:
+  - activity: rc-circuits-notes
+    after: '**Check.** 75% should take between $\tau$ (63%) and $2\tau$ (86%), that is 11 to 22 s. Good.'
+    block: figure
+    content:
+      id: rc-run
+      title: "Charge it, discharge it"
+      caption: 'Press play. Then double $R$: which of these change, the starting current, the final voltage, the time? Throw the switch to b and compare the direction of the current.'
+      description: >-
+        A 12.0 V battery, a resistor and a capacitor with a two-way switch, with running graphs of the capacitor voltage and the current. With the switch at a the voltage
+        climbs toward 12 V and the current dies away. With the switch at b a full capacitor discharges and the current runs
+        the other way. A larger resistance lowers the starting current and slows everything down but does not change the final voltage. The
+        dashed line continues the starting slope and reaches the final value after one time constant.
+      parameters:
+        - {id: R, label: "Resistance $R$", unit: MΩ, value: 2.2, minimum: 0.5, maximum: 6, step: 0.1}
+        - {id: C, label: "Capacitance $C$", unit: µF, value: 5, minimum: 1, maximum: 10, step: 0.5}
+        - {id: a, type: boolean, label: "Switch at a (battery); off: at b (bare wire)", value: true}
+      definitions:
+        - {id: tau, expression: "R*C", label: 'Time constant $\tau=RC$', unit: s}
+        - {id: goal, expression: "if(a, 12, 0)"}
+        - {id: start, expression: "12 - goal"}
+        - {id: I0, expression: "12/R", label: "Size of the starting current", unit: µA}
+        - {id: v, expression: "q/C", label: "Capacitor voltage $V_C$", unit: V}
+        - {id: i, expression: "(goal - v)/R", label: "Current $I$", unit: µA}
+      model:
+        time: {end: 60, step: 0.1, unit: s, cursor: 0}
+        state:
+          - {id: q, initial: "C*start", rate: "(goal - q/C)/R", label: "Charge $Q$", unit: µC}
+      views:
+        - type: circuit
+          title: "The circuit now"
+          components:
+            - {type: battery, from: [0, 2], to: [0, 0], label: "12.0 V"}
+            - {type: switch, from: [0, 0], to: [1, 0], closed: "a", label: a}
+            - {type: switch, from: [1, 0], to: [1, 2], closed: "not a", label: b}
+            - {type: resistor, from: [1, 0], to: [3, 0], label: R, value: R, unit: MΩ}
+            - {type: capacitor, from: [3, 0], to: [3, 2], label: "V_C", value: v, unit: V}
+            - {type: wire, from: [3, 2], to: [1, 2]}
+            - {type: wire, from: [1, 2], to: [0, 2]}
+        - type: plot
+          title: "Voltage across the capacitor"
+          x: {label: t, unit: s, minimum: 0, maximum: 60, ticks: 10}
+          y: {label: "V_C", unit: V, minimum: 0, maximum: 13, ticks: 3}
+          marks:
+            - {type: segment, from: [0, start], to: [tau, goal], line: dashed, series: 3}
+            - {type: line, x: tau, line: dotted, series: 3, label: "t = RC"}
+            - {type: trajectory, x: t, y: v, series: 1, emphasis: strong}
+            - {type: point, x: t, y: v, series: 1}
+        - type: plot
+          title: "Current"
+          x: {label: t, unit: s, minimum: 0, maximum: 60, ticks: 10}
+          y: {label: I, unit: µA, minimum: -12, maximum: 12, ticks: 4}
+          marks:
+            - {type: trajectory, x: t, y: i, series: 2, emphasis: strong}
+            - {type: point, x: t, y: i, series: 2}
+      observations: [tau, I0, v, i]
+      fallback:
+        image: assets/images/rc-curves.svg
+        table:
+          columns: ['time (s), for $\tau=11$ s', "$V_C$ charging (V)", "$V_C$ discharging (V)", "size of the current (µA)"]
+          rows: [[0, 0, 12, 5.45], [11, 7.59, 4.41, 2.01], [22, 10.38, 1.62, 0.74], [33, 11.40, 0.60, 0.27], [55, 11.92, 0.08, 0.04]]
+questions:
+  - activity: rc-circuits-practice
+    after_question: p4
+    content:
+      id: x1
+      type: manipulative
+      figure: rc-run
+      prompt: 'In the figure of the notes (12.0 V battery), choose $R$ and $C$ so that charging **starts** with a current of 3.0 µA and has a time constant of 20 s.'
+      checks:
+        - {expression: "abs(I0 - 3) < 0.02", feedback: 'Just after the switch closes the capacitor is empty, and $R$ alone sets the current.'}
+        - {expression: "abs(tau - 20) < 0.1", feedback: 'Once $R$ is right, adjust $C$ to get $RC=20$ s.'}
+      scoring: partial
+      answer: {R: 4, C: 5}
+      explanation: '$R=\frac{12.0\ \mathrm V}{3.0\ \mathrm{\mu A}}=4.0\ \mathrm{M\Omega}$ and $C=\frac{20\ \mathrm s}{4.0\ \mathrm{M\Omega}}=5.0\ \mathrm{\mu F}$.'

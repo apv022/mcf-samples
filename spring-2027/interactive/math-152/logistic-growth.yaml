@@ -1,0 +1,69 @@
+lesson: logistic-growth
+insert:
+  - activity: logistic-notes
+    after: 'If a constant number $H$ is removed per year, $P''=kP\left(1-\frac PM\right)-H$. The parabola is lowered by $H$. As long as $H<\frac{kM}4$ there are two equilibria, and the larger one is stable. If $H>\frac{kM}4$, $P''<0$ for every $P$, and the population collapses whatever its size. So $\frac{kM}4$ is the **maximum sustainable harvest**. For the deer it is 100 per year. Harvesting exactly at the limit is dangerous, because one bad year pushes the population below $\frac M2$ and it never recovers.'
+    block: figure
+    content:
+      id: harvest
+      title: "How much can you take?"
+      caption: 'Raise the harvest $H$ in small steps and see where the herd ends after 40 years. Move the time back to see its growth rate on the way. Then set $H=75$ and look for the smallest starting herd that survives.'
+      description: >-
+        For the deer (k = 0.5 per year, M = 800) the first graph shows the growth rate P' against the population P, a
+        parabola lowered by the harvest H. Its two zeros are the equilibria. The second graph shows the herd over 40
+        years. Raising H moves the equilibria towards each other; at H = 100 they meet at 400, and above that every
+        herd dies out. Below the lower equilibrium a herd dies out even at a smaller harvest.
+      parameters:
+        - {id: H, label: "Harvest $H$", unit: "per year", value: 0, minimum: 0, maximum: 120, step: 1}
+        - {id: P0, label: "Starting herd $P_0$", unit: deer, value: 400, minimum: 0, maximum: 1000, step: 10}
+      definitions:
+        - {id: g, arguments: [u], expression: "0.5*u*(1 - u/800) - H"}
+        - {id: gap, expression: "sqrt(160000 - 1600*H)"}
+        - {id: low, expression: "400 - gap", label: "Lower equilibrium", unit: deer}
+        - {id: high, expression: "400 + gap", label: "Upper equilibrium", unit: deer}
+      model:
+        time: {end: 40, step: 0.1, unit: years, cursor: 40}
+        state:
+          - {id: P, initial: P0, rate: "g(P)", label: "Herd $P$", unit: deer}
+        stop: "P <= 0"
+      views:
+        - type: plot
+          title: "Growth rate against population"
+          x: {label: P, unit: deer, minimum: 0, maximum: 1000, ticks: 200}
+          y: {label: "P'", unit: "per year", minimum: -150, maximum: 120, ticks: 50}
+          marks:
+            - {type: function, expression: "g(x)", emphasis: strong}
+            - {type: line, y: 0, emphasis: muted}
+            - {type: point, x: low, y: 0, series: 3, label: "lower equilibrium (unstable)"}
+            - {type: point, x: high, y: 0, series: 4, label: "upper equilibrium (stable)"}
+            - {type: arrow, from: ["max(P, 0)", 0], to: ["max(P, 0)", "g(P)"], when: "P > 0", series: 2, emphasis: strong, label: "herd now"}
+        - type: plot
+          title: "The herd over time"
+          x: {label: t, unit: years, minimum: 0, maximum: 40, ticks: 10}
+          y: {label: P, unit: deer, minimum: 0, maximum: 1000, ticks: 200}
+          marks:
+            - {type: line, y: low, line: dotted, series: 3}
+            - {type: line, y: high, line: dashed, series: 4}
+            - {type: trajectory, x: t, y: P, series: 2, emphasis: strong, label: "herd"}
+            - {type: point, x: t, y: "max(P, 0)", series: 2}
+      observations:
+        - {expression: "max(P, 0)", label: "Herd $P$", unit: deer}
+        - low
+        - high
+      fallback:
+        table:
+          columns: ["$H$ (per year)", "equilibria (deer)", "herd of 400 after 40 years"]
+          rows: [[0, "0 and 800", 800], [36, "80 and 720", 720], [75, "200 and 600", 600], [100, "400 only", 400], [120, "none", "died out"]]
+questions:
+  - activity: logistic-practice
+    after_question: p6
+    content:
+      id: x1
+      type: manipulative
+      figure: harvest
+      prompt: 'In the figure of the notes, choose a harvest that lets a herd of 400 settle at **720** deer.'
+      checks:
+        - {expression: "abs(P0 - 400) < 1", feedback: 'Keep the starting herd at 400.'}
+        - {expression: "abs(P - 720) < 3", feedback: 'The herd settles at the upper equilibrium. More harvest lowers it.'}
+      answer: {H: 36}
+      hint: 'At an equilibrium the harvest equals the natural growth $0.5P\left(1-\frac P{800}\right)$.'
+      explanation: 'The natural growth at 720 deer is $0.5\cdot720\cdot\left(1-0.9\right)=36$ per year. Taking just that keeps the herd at 720. The starting herd is above the lower equilibrium, 80, so it gets there.'

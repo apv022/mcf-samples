@@ -1,0 +1,52 @@
+lesson: interpreting-statistics
+insert:
+  - activity: interpreting-statistics-notes
+    after: "X does better with easy cases *and* better with hard ones, yet far worse overall. There's no trick in the arithmetic. X takes mostly hard cases. The overall rate mixes *how good the clinic is* with *which patients it gets*. When groups differ in their make-up, compare like with like. This reversal is known as **Simpson's paradox**."
+    block: figure
+    content:
+      id: clinic-mixer
+      title: "Same clinics, different patients"
+      caption: "At the start both clinics treat the same mix. Change only *who comes to which clinic* until the better clinic looks worse."
+      description: >-
+        Share of patients cured against the share of hard cases, one falling line for each of two clinics. Clinic X is 10 points better at every mix, so its line lies above that of Y. A point on each line
+        marks the clinic's own mix. With equal mixes X looks better, as it is. Sending more hard cases to X slides its point down its line, and as soon as the difference in the mix
+        exceeds about 17 points X looks worse overall although nothing about its work has changed.
+      parameters:
+        - {id: hx, label: "Hard cases at clinic X", unit: "%", value: 50, minimum: 0, maximum: 100, step: 5}
+        - {id: hy, label: "Hard cases at clinic Y", unit: "%", value: 50, minimum: 0, maximum: 100, step: 5}
+      definitions:
+        - {id: X, arguments: [h], expression: "90 - 0.6*h"}
+        - {id: Y, arguments: [h], expression: "80 - 0.6*h"}
+        - {id: ax, expression: "X(hx)", label: "X: all cases cured (easy 90%, hard 30%)", unit: "%"}
+        - {id: ay, expression: "Y(hy)", label: "Y: all cases cured (easy 80%, hard 20%)", unit: "%"}
+      views:
+        - type: plot
+          x: {label: share of hard cases, unit: "%", minimum: 0, maximum: 100, ticks: 20}
+          y: {label: cured overall, unit: "%", minimum: 0, maximum: 100, ticks: 20}
+          marks:
+            - {type: function, expression: "X(x)", variable: x, label: clinic X}
+            - {type: function, expression: "Y(x)", variable: x, series: 2, line: dashed, label: clinic Y}
+            - {type: segment, from: [0, "ax"], to: ["hx", "ax"], line: dotted}
+            - {type: segment, from: [0, "ay"], to: ["hy", "ay"], line: dotted, series: 2}
+            - {type: point, x: "hx", y: "ax", drag: [x], series: 1}
+            - {type: point, x: "hy", y: "ay", drag: [x], series: 2}
+      observations: [ax, ay]
+      fallback:
+        table:
+          columns: ["Hard cases at X", "at Y", "X overall", "Y overall"]
+          rows: [["50%", "50%", "60%", "50%"], ["90%", "10%", "36%", "74%"], ["30%", "10%", "72%", "74%"]]
+questions:
+  - activity: interpreting-statistics-practice
+    after_question: p6
+    content:
+      id: xp-reversal
+      type: manipulative
+      figure: clinic-mixer
+      prompt: "In the figure *Same clinics, different patients*, let Y treat 10% hard cases. Find the **smallest** share of hard cases at X for which X looks worse overall."
+      checks:
+        - {expression: "abs(hy - 10) < 0.1", feedback: "Set clinic Y to 10%."}
+        - {expression: "ax < ay", feedback: "X still looks better. Send it more hard cases."}
+        - {expression: "hx < 32", feedback: "The paradox is there already, but a smaller share is enough."}
+      answer: {hx: 30, hy: 10}
+      hint: "Y cures 74% overall. When does X fall below that?"
+      explanation: "$90-0.6h<74$ needs $h>26.7\\%$; the first setting above it is 30%: 72% against 74%. A 20-point difference in the patients hides a clinic that is better at everything."

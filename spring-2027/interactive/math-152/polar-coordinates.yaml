@@ -1,0 +1,63 @@
+lesson: polar-coordinates
+insert:
+  - activity: polar-notes
+    after: "To sketch, plot $r$ against $\\theta$ as an ordinary graph first and read off where $r$ grows, shrinks and vanishes."
+    block: figure
+    content:
+      id: polar-sweep
+      title: 'Sweep $r=a+b\cos\theta$'
+      caption: 'Sweep $\theta$ from 0° to 360° and watch what happens where the graph of $r$ dips below zero. Then find the ratio $b/a$ at which the inner loop appears.'
+      description: >-
+        One graph shows r against the angle. The other shows the polar curve drawn so far, with the ray at the current
+        angle and the point at distance r. Where r is negative the point lies on the opposite side of the origin, on
+        the dashed backward extension of the ray. The thin shaded sector covers the last 5 degrees. For b smaller than a there is no loop, for b equal to a the curve is a cardioid, and for b
+        larger than a an inner loop appears.
+      parameters:
+        - {id: w, label: 'Angle $\theta$', unit: "°", value: 60, minimum: 0, maximum: 360, step: 5}
+        - {id: a, label: "$a$", value: 1, minimum: 0, maximum: 2, step: 0.25}
+        - {id: b, label: "$b$", value: 1.5, minimum: 0, maximum: 2, step: 0.25}
+      definitions:
+        - {id: q, expression: "w*pi/180"}
+        - {id: f, arguments: [u], expression: "a + b*cos(u)"}
+        - {id: r, expression: "f(q)", label: '$r$ at this angle'}
+        - {id: swept, expression: "((a^2 + b^2/2)*q + 2*a*b*sin(q) + b^2/4*sin(2*q))/2", label: 'Swept area $\int_0^\theta\frac12r^2\,d\theta$'}
+      views:
+        - type: plot
+          title: '$r$ against $\theta$'
+          x: {label: "θ", unit: "°", minimum: 0, maximum: 360, ticks: 90}
+          y: {label: r, minimum: -2, maximum: 4, ticks: 2}
+          marks:
+            - {type: area, variable: v, expression: "f(v*pi/180)", domain: [0, w], series: 2}
+            - {type: function, variable: v, expression: "f(v*pi/180)", emphasis: strong}
+            - {type: point, x: w, y: r, series: 3, drag: [x]}
+        - type: plot
+          title: "The polar curve"
+          aspect: equal
+          x: {label: x, minimum: -2.5, maximum: 4.5, ticks: 1}
+          y: {label: y, minimum: -3, maximum: 3, ticks: 1}
+          marks:
+            - {type: polygon, points: [[0, 0], ["f(q)*cos(q)", "f(q)*sin(q)"], ["f(max(q - pi/36, 0))*cos(max(q - pi/36, 0))", "f(max(q - pi/36, 0))*sin(max(q - pi/36, 0))"]], fill: true, series: 2}
+            - {type: parametric, variable: u, x: "f(u)*cos(u)", y: "f(u)*sin(u)", domain: [0, "2*pi"], emphasis: muted, line: dotted}
+            - {type: parametric, variable: u, x: "f(u)*cos(u)", y: "f(u)*sin(u)", domain: [0, q], emphasis: strong, label: "curve so far"}
+            - {type: segment, from: [0, 0], to: ["2.8*cos(q)", "2.8*sin(q)"], series: 4, label: "ray at θ"}
+            - {type: segment, from: [0, 0], to: ["-2.8*cos(q)", "-2.8*sin(q)"], series: 4, line: dashed, when: "r < 0", label: "opposite side: r < 0"}
+            - {type: point, x: "r*cos(q)", y: "r*sin(q)", series: 3}
+      observations: [r, swept]
+      fallback:
+        table:
+          columns: ["$a$, $b$", "shape", '$\int_0^{2\pi}\frac12r^2\,d\theta$']
+          rows: [["$2,\\ 1$", "no loop", 14.137], ["$1,\\ 1$", "cardioid", 4.712], ["$1,\\ 2$", "inner loop, which this integral counts twice", 9.425]]
+        text: 'For $r=1+2\cos\theta$, $r$ is negative between 120° and 240°. Those angles draw the inner loop, on the right of the origin.'
+questions:
+  - activity: polar-practice
+    after_question: p3
+    content:
+      id: x1
+      type: manipulative
+      figure: polar-sweep
+      prompt: 'In the figure of the notes, choose $a$ and $b$ so that the curve crosses the positive $x$-axis at $x=3$ and its inner loop reaches $x=1$.'
+      checks:
+        - {expression: "abs(a + b - 3) < 0.01", feedback: 'Look at $\theta=0$, where $r=a+b$.'}
+        - {expression: "abs(b - a - 1) < 0.01", feedback: 'Look at $\theta=180°$, where $r=a-b$. A negative $r$ puts the point on the positive $x$-axis.'}
+      answer: {a: 1, b: 2}
+      explanation: 'At $\theta=0$ the point is at $x=a+b=3$. At $\theta=\pi$ it is at $x=(a-b)\cos\pi=b-a=1$. So $a=1$ and $b=2$.'

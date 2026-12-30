@@ -1,0 +1,75 @@
+lesson: thin-lenses
+insert:
+  - activity: thin-lenses-notes
+    after: '![Diverging lens. The parallel ray bends away as if from the near focal point, and the virtual image is upright, smaller and between the lens and the near focal point.](asset:diverging-lens-rays)'
+    block: figure
+    content:
+      id: lens-bench
+      title: "Walk the object toward the lens"
+      caption: 'Bring the object in from 60 cm. Where does the image grow, where does it run off to infinity, and what happens once the object is inside $F$? Then try the diverging lens.'
+      description: >-
+        A ray diagram for a thin lens with an object 4 cm tall. Three rays leave its tip; dashed extensions show where rays seem to
+        come from when the image is virtual. As the object nears the focal point of a converging lens, the real inverted image
+        moves away and grows. Inside the focal point the image is virtual, upright and enlarged. A diverging lens always gives a
+        smaller upright virtual image. The second graph shows the magnification for every object distance.
+      parameters:
+        - id: s
+          type: choice
+          label: "Lens"
+          value: 1
+          choices: [{value: 1, label: "converging"}, {value: -1, label: "diverging"}]
+        - {id: g, label: 'Focal length $\lvert f\rvert$', unit: cm, value: 12, minimum: 5, maximum: 20, step: 1}
+        - {id: d, label: "Object distance $d_o$", unit: cm, value: 40, minimum: 4, maximum: 60, step: 0.5}
+      definitions:
+        - {id: f, expression: "s*g"}
+        - {id: M, arguments: [u], expression: "f/(f - u)"}
+        - {id: di, expression: "f*d/(d - f)", label: "Image distance $d_i$", unit: cm}
+        - {id: m, expression: "M(d)", label: "Magnification $m$"}
+        - {id: hi, expression: "4*m", label: "Image height", unit: cm}
+      views:
+        - type: plot
+          title: "Ray diagram"
+          x: {label: x, unit: cm, minimum: -60, maximum: 60, ticks: 20}
+          y: {label: height, unit: cm, minimum: -14, maximum: 14, ticks: 4}
+          marks:
+            - {type: line, y: 0, emphasis: muted}
+            - {type: segment, from: [0, -10], to: [0, 10], series: 4, emphasis: strong, label: lens}
+            - {type: point, x: g, y: 0, series: 4, label: F}
+            - {type: point, x: "-g", y: 0, series: 4, label: F}
+            - {type: polyline, points: [["-d", 4], [0, 4], [100, "4 - 400/f"]], series: 1}
+            - {type: segment, from: ["-d", 4], to: [100, "-400/d"], series: 2}
+            - {type: polyline, points: [["-d", 4], [0, hi], [100, hi]], series: 3}
+            - {type: segment, from: [0, 4], to: [di, hi], when: "di < 0", series: 1, line: dashed}
+            - {type: segment, from: ["-d", 4], to: [di, hi], when: "di < 0", series: 2, line: dashed}
+            - {type: segment, from: [0, hi], to: [di, hi], when: "di < 0", series: 3, line: dashed}
+            - {type: arrow, from: ["-d", 0], to: ["-d", 4], series: 5, emphasis: strong, label: object}
+            - {type: arrow, from: [di, 0], to: [di, hi], when: "di > 0", series: 6, emphasis: strong, label: "real image"}
+            - {type: arrow, from: [di, 0], to: [di, hi], when: "di < 0", series: 6, emphasis: strong, line: dashed, label: "virtual image"}
+        - type: plot
+          title: "Magnification against object distance"
+          x: {label: "d_o", unit: cm, minimum: 0, maximum: 60, ticks: 10}
+          y: {label: m, minimum: -5, maximum: 5, ticks: 1}
+          marks:
+            - {type: function, expression: "M(x)", series: 6}
+            - {type: line, x: f, line: dotted, series: 4, label: "d_o = f"}
+            - {type: point, x: d, y: m, series: 6}
+      observations: [di, m, hi]
+      fallback:
+        image: assets/images/converging-lens-real.svg
+        table:
+          columns: ["$f$ (cm)", "$d_o$ (cm)", "$d_i$ (cm)", "$m$", "image"]
+          rows: [[12, 60, 15, -0.25, "real, inverted, smaller"], [12, 24, 24, -1, "real, inverted, same size"], [12, 16, 48, -3, "real, inverted, larger"], [12, 8, -24, 3, "virtual, upright, larger"], [-12, 24, -8, 0.333, "virtual, upright, smaller"]]
+questions:
+  - activity: thin-lenses-practice
+    after_question: p2
+    content:
+      id: x1
+      type: manipulative
+      figure: lens-bench
+      prompt: 'On the lens bench of the notes, use the converging lens with $f=12$ cm. Place the object so that its **real** image is three times as large as the object.'
+      checks:
+        - {expression: "s == 1 and g == 12", feedback: "Use the converging lens with a focal length of 12 cm."}
+        - {expression: "di > 0", feedback: "This image is virtual. For a real image the object must be outside $F$."}
+        - {expression: "abs(abs(m) - 3) < 0.05", feedback: "Compare $d_i$ with $d_o$: it has to be three times as large."}
+      answer: {d: 16}
+      explanation: '$d_i=3d_o$, so $\frac1{d_o}+\frac1{3d_o}=\frac4{3d_o}=\frac1{12}$ and $d_o=16$ cm, $d_i=48$ cm. (At $d_o=8$ cm the image is also three times as large, but virtual and upright.)'

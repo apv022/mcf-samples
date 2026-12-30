@@ -1,0 +1,59 @@
+lesson: fundamental-theorem
+insert:
+  - activity: ftc-notes
+    after: 'So $A(x+h)-A(x)\approx f(x)\,h$, and dividing by $h$ suggests $A''(x)=f(x)$: **the rate at which area accumulates is the current height.**'
+    block: figure
+    content:
+      id: accumulation
+      title: "The height of $f$ is the slope of $A$"
+      caption: 'Drag the point along the axis. Stop where $A$ is largest and look at $f$ there. Then change the starting point $a$: which graph moves, and does any slope change?'
+      description: >-
+        Two graphs over the same axis from 0 to 8. The first shows f(t) = 3 cos(pi t/4) with the signed area from a to
+        x shaded. The second shows the accumulated area A(x) with its tangent at x. Where f is positive A rises, where
+        f crosses zero A has a peak or a valley, and where f is negative A falls. Changing a moves the graph of A up or
+        down and leaves its shape alone.
+      parameters:
+        - {id: x, label: "Right edge $x$", value: 1, minimum: 0, maximum: 8, step: 0.1}
+        - {id: a, label: "Starting point $a$", value: 0, minimum: 0, maximum: 4, step: 1}
+      definitions:
+        - {id: f, arguments: [u], expression: "3*cos(pi*u/4)"}
+        - {id: F, arguments: [u], expression: "12/pi*sin(pi*u/4)"}
+        - {id: height, expression: "f(x)", label: "Height $f(x)$"}
+        - {id: area, expression: "F(x) - F(a)", label: "Area so far $A(x)$"}
+      views:
+        - type: plot
+          title: "The function $f$ and the area from $a$ to $x$"
+          x: {label: t, minimum: 0, maximum: 8, ticks: 2}
+          y: {minimum: -4, maximum: 4, ticks: 2}
+          marks:
+            - {type: area, variable: u, expression: "f(u)", domain: ["min(a, x)", "max(a, x)"], series: 2, label: "area from a to x"}
+            - {type: function, variable: u, expression: "f(u)", label: "f(t)", emphasis: strong}
+            - {type: segment, from: [x, 0], to: [x, "f(x)"], series: 3, emphasis: strong, label: "height f(x)"}
+            - {type: point, x: x, y: 0, drag: [x], series: 3}
+        - type: plot
+          title: "The accumulated area $A$ and its tangent"
+          x: {label: x, minimum: 0, maximum: 8, ticks: 2}
+          y: {minimum: -9, maximum: 9, ticks: 3}
+          marks:
+            - {type: function, variable: u, expression: "F(u) - F(a)", label: "A(x)", series: 2, emphasis: strong}
+            - {type: segment, from: ["x - 1", "area - f(x)"], to: ["x + 1", "area + f(x)"], series: 3, label: "tangent, slope f(x)", emphasis: strong}
+            - {type: point, x: x, y: area, series: 3}
+      observations: [height, area]
+      fallback:
+        table:
+          columns: ["$x$", "height $f(x)$", "area $A(x)$ from $a=0$"]
+          rows: [[0, 3, 0], [1, 2.121, 2.701], [2, 0, 3.820], [3, -2.121, 2.701], [4, -3, 0], [6, 0, -3.820], [8, 3, 0]]
+        text: 'Here $f(t)=3\cos\frac{\pi t}4$ and $A(x)=\frac{12}\pi\sin\frac{\pi x}4$. $A$ peaks at $x=2$, where $f$ changes from $+$ to $-$, and is lowest at $x=6$.'
+questions:
+  - activity: ftc-practice
+    after_question: p5
+    content:
+      id: x1
+      type: manipulative
+      figure: accumulation
+      prompt: 'In the figure of the notes, start from $a=2$. Drag $x$ to the **right** of 2 until the area collected since $a$ is as negative as it ever gets.'
+      checks:
+        - {expression: "a == 2", feedback: 'Set the starting point to $a=2$ first.'}
+        - {expression: "abs(x - 6) < 0.05", feedback: 'Keep going while $f$ is negative: each strip still takes area away. Stop when that ends.'}
+      answer: {a: 2, x: 6}
+      explanation: '$A$ falls as long as $f<0$, so its lowest point is where $f$ changes from $-$ to $+$: at $x=6$. There $A(6)=\int_2^63\cos\frac{\pi t}4\,dt=-\frac{24}\pi\approx-7.64$. The starting point changes the value of $A$, not the place of the minimum.'
