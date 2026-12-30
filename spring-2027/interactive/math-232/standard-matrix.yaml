@@ -20,10 +20,10 @@ insert:
         - {id: w, label: 'Angle $\theta$ (for a shear, $k=\theta/45°$)', unit: "°", value: 30, minimum: -180, maximum: 180, step: 5}
       definitions:
         - {id: q, expression: "w*pi/180"}
-        - {id: a, expression: "if(kind == 1, cos(q), if(kind == 2, cos(q)^2, if(kind == 3, cos(2*q), 1)))", label: 'Row 1, column 1'}
-        - {id: b, expression: "if(kind == 1, -sin(q), if(kind == 2, cos(q)*sin(q), if(kind == 3, sin(2*q), w/45)))", label: 'Row 1, column 2'}
-        - {id: c, expression: "if(kind == 1, sin(q), if(kind == 2, cos(q)*sin(q), if(kind == 3, sin(2*q), 0)))", label: 'Row 2, column 1'}
-        - {id: d, expression: "if(kind == 1, cos(q), if(kind == 2, sin(q)^2, if(kind == 3, -cos(2*q), 1)))", label: 'Row 2, column 2'}
+        - {id: a, expression: "round(if(kind == 1, cos(q), if(kind == 2, cos(q)^2, if(kind == 3, cos(2*q), 1)))*1e9)/1e9", label: 'Row 1, column 1'}
+        - {id: b, expression: "round(if(kind == 1, -sin(q), if(kind == 2, cos(q)*sin(q), if(kind == 3, sin(2*q), w/45)))*1e9)/1e9", label: 'Row 1, column 2'}
+        - {id: c, expression: "round(if(kind == 1, sin(q), if(kind == 2, cos(q)*sin(q), if(kind == 3, sin(2*q), 0)))*1e9)/1e9", label: 'Row 2, column 1'}
+        - {id: d, expression: "round(if(kind == 1, cos(q), if(kind == 2, sin(q)^2, if(kind == 3, -cos(2*q), 1)))*1e9)/1e9", label: 'Row 2, column 2'}
         - {id: det, expression: "round((a*d - b*c)*1e9)/1e9", label: "Determinant"}
         - {id: X, arguments: [x, y], expression: "a*x + b*y"}
         - {id: Y, arguments: [x, y], expression: "c*x + d*y"}

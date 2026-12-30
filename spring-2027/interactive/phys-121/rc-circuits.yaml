@@ -13,7 +13,7 @@ insert:
         the other way. A larger resistance lowers the starting current and slows everything down but does not change the final voltage. The
         dashed line continues the starting slope and reaches the final value after one time constant.
       parameters:
-        - {id: R, label: "Resistance $R$", unit: MΩ, value: 2.2, minimum: 0.5, maximum: 6, step: 0.1}
+        - {id: R, label: "Resistance $R$", unit: MΩ, value: 2.2, minimum: 1, maximum: 6, step: 0.1}
         - {id: C, label: "Capacitance $C$", unit: µF, value: 5, minimum: 1, maximum: 10, step: 0.5}
         - {id: a, type: boolean, label: "Switch at a (battery); off: at b (bare wire)", value: true}
       definitions:
@@ -22,7 +22,7 @@ insert:
         - {id: start, expression: "12 - goal"}
         - {id: I0, expression: "12/R", label: "Size of the starting current", unit: µA}
         - {id: v, expression: "q/C", label: "Capacitor voltage $V_C$", unit: V}
-        - {id: i, expression: "(goal - v)/R", label: "Current $I$", unit: µA}
+        - {id: i, expression: "round((goal - v)/R*1e6)/1e6", label: "Current $I$", unit: µA}
       model:
         time: {end: 60, step: 0.1, unit: s, cursor: 0}
         state:

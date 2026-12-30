@@ -19,7 +19,7 @@ insert:
       definitions:
         - {id: w, arguments: [p], expression: "max(0, min(p, 0.5) - max(p - 0.2, 0))"}
         - {id: edge, arguments: [p], expression: "if(p > 0 and p < 0.2, 1, if(p > 0.5 and p < 0.7, -1, 0))"}
-        - {id: flux, expression: "B*0.2*w(s)*1000", label: 'Flux $\Phi$ (out positive)', unit: mWb}
+        - {id: flux, expression: "round(B*0.2*w(s)*1e9)/1e6", label: 'Flux $\Phi$ (out positive)', unit: mWb}
         - {id: emf, expression: "-B*0.2*v*edge(s)", label: 'Emf (counter-clockwise positive)', unit: V}
         - {id: I, expression: "emf/0.1", label: 'Current for $R=0.10\ \Omega$', unit: A}
         - {id: F, expression: "B*0.2*I*edge(s)", label: "Magnetic force (to the right positive)", unit: N}

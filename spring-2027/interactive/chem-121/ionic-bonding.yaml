@@ -6,7 +6,7 @@ insert:
     content:
       id: lattice-pays
       title: "Can the crystal pay the bill?"
-      caption: "Raise the lattice energy until the total for NaCl matches the measured −411 kJ/mol. Then try NaCl₂: how large would its lattice energy have to be just to break even?"
+      caption: "Raise the lattice energy until the arrow for NaCl ends at the measured −411 kJ/mol. Then try NaCl₂: how large would its lattice energy have to be just to break even?"
       description: >-
         A staircase of energies from the elements to an ionic solid. The steps vaporise the metal, split chlorine, remove one or two electrons, give them to chlorine, and
         finally build the crystal. Only the last two steps go down, and the slider sets the depth of the last one. For NaCl 787 and for MgCl₂ 2522 kilojoules per mole bring the total to the measured

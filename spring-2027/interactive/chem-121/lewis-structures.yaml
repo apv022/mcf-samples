@@ -20,7 +20,7 @@ insert:
         - {id: k, expression: "if(b == 1, 0.0194, if(b == 2, 0.0269, 0.0200))"}
         - {id: E, arguments: [x], expression: "D*((1 - exp(-k*(x - re)))^2 - 1)"}
         - {id: now, expression: "E(r)", label: "Energy $E$", unit: kJ/mol}
-        - {id: need, expression: "-now", label: "Still needed to separate the atoms", unit: kJ/mol}
+        - {id: need, expression: "max(0, -now)", label: "Still needed to separate the atoms", unit: kJ/mol}
         - {id: pull, expression: "2*D*k*(1 - exp(-k*(r - re)))*exp(-k*(r - re))"}
         - {id: size, expression: "if(b == 1, 37, if(b == 2, 55, 99))"}
         - {id: arr, expression: "clamp(8*pull, -45, 45)"}

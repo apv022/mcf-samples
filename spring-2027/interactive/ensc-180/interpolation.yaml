@@ -9,7 +9,7 @@ insert:
       caption: "Raise the number of points from 5 to 13 and watch the ends of the interval. Then do the same with straight pieces."
       description: >-
         The bell-shaped function 1 over 1 plus 25 x squared, equally spaced points on it, and either the single polynomial through all of them or straight pieces between them.
-        With more points the polynomial gets better in the middle and much worse near the ends, where it swings up to about 1.9 with 11 points and 3.7 with 13. The straight pieces
+        With more points the polynomial gets better in the middle and much worse near the ends, where it swings up to about 2.0 with 11 points and down to about -3.6 with 13. The straight pieces
         never swing; from 7 points on they stay within 0.07 of the function. A movable marker measures the error at any place.
       parameters:
         - {id: n, label: "Number of points", value: 5, minimum: 3, maximum: 13, step: 2}
@@ -22,12 +22,12 @@ insert:
         - {id: k, arguments: [x], expression: "clamp(floor((x + 1)*(n - 1)/2), 0, n - 2)"}
         - {id: lin, arguments: [x], expression: "f(node(k(x))) + (x - node(k(x)))*(n - 1)/2*(f(node(k(x) + 1)) - f(node(k(x))))"}
         - {id: c, arguments: [x], expression: "if(way == 1, poly(x), lin(x))"}
-        - {id: err, expression: "abs(c(q) - f(q))", label: "Error there"}
+        - {id: err, expression: "round(abs(c(q) - f(q))*1e9)/1e9", label: "Error there"}
         - {id: deg, expression: "n - 1", label: "Degree of the polynomial"}
       views:
         - type: plot
           x: {label: x, minimum: -1, maximum: 1, ticks: 0.5}
-          y: {label: y, minimum: -1, maximum: 4, ticks: 1}
+          y: {label: y, minimum: -4, maximum: 2.5, ticks: 1}
           marks:
             - {type: function, expression: "f(x)", series: 2, line: dashed, label: function}
             - {type: function, expression: "c(x)", emphasis: strong, label: through the points}

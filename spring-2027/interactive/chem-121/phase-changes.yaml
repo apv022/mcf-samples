@@ -11,6 +11,7 @@ insert:
         Temperature of a sample of water against the heat added at 1 atm, starting from ice, and below it the grams of ice, liquid and steam. The temperature rises
         on three slopes and stands still on two plateaus, at 0 and at 100 degrees, while one phase turns into the other. The second plateau is almost seven
         times as long as the first. More mass stretches the whole curve sideways; a lower starting temperature lengthens only the first slope.
+        Once everything is steam, more heat warms the steam quickly beyond the top of the graph.
       parameters:
         - {id: q, label: "Heat added $q$", unit: kJ, value: 0, minimum: 0, maximum: 80, step: 0.1}
         - {id: m, label: "Mass $m$", unit: g, value: 18, minimum: 10, maximum: 25, step: 1}
@@ -36,6 +37,7 @@ insert:
             - {type: function, expression: "T(x)", emphasis: muted}
             - {type: function, expression: "T(x)", domain: [0, "q"], emphasis: strong}
             - {type: point, x: "q", y: "Tnow", drag: [x], series: 3}
+            - {type: text, at: [78, 150], text: "hotter than this graph shows", align: end, series: 3, when: "Tnow > 160"}
         - type: diagram
           title: "What is in the flask"
           extent: {x: [-0.5, 25.5], y: [-1.6, 2.6]}
@@ -57,14 +59,14 @@ insert:
     content:
       id: phase-explorer
       title: "Walk through a phase diagram"
-      caption: "Stay at 1 bar and warm water from 200 K to 500 K. How many lines do you cross? Do the same with CO₂. Then get from liquid to gas without crossing any line."
+      caption: "Stay at 1 bar and warm water from 160 K to 500 K. How many lines do you cross? Do the same with CO₂. Then get from liquid to gas without crossing any line."
       description: >-
         Phase diagram of water or carbon dioxide, drawn to scale with a logarithmic pressure axis, and a point that you can move. The point's phase is named in the diagram.
         At 1 bar the path crosses two lines for water, melting and boiling, and one for carbon dioxide, sublimation. On this scale the melting lines look vertical,
         because even hundreds of bar move a melting point by only a few kelvins. The liquid-gas line ends at the critical point, and a path around that end crosses no line.
       parameters:
         - {id: s, type: choice, label: "Substance", value: 1, choices: [{value: 1, label: water}, {value: 2, label: "CO₂"}]}
-        - {id: T, label: "Temperature $T$", unit: K, value: 200, minimum: 150, maximum: 700, step: 2}
+        - {id: T, label: "Temperature $T$", unit: K, value: 160, minimum: 150, maximum: 700, step: 2}
         - {id: p, label: '$\log_{10}$ of the pressure in bar', value: 0, minimum: -3, maximum: 2.8, step: 0.1}
       definitions:
         - {id: P, expression: "10^p", label: "Pressure", unit: bar}
@@ -123,7 +125,7 @@ questions:
       prompt: "In the figure *Walk through a phase diagram*, make **liquid** CO₂ at the lowest pressure that the figure allows."
       checks:
         - {expression: "s == 2 and liquid", feedback: "Choose CO₂ and find the region called liquid. It does not reach down to 1 bar."}
-        - {expression: "s == 2 and p < 0.85", feedback: "You can go lower. Where is the lowest corner of the liquid region?"}
+        - {expression: "p < 0.85", feedback: "You can go lower. Where is the lowest corner of the liquid region?"}
       answer: {s: 2, T: 218, p: 0.8}
       hint: "The lowest pressure of a liquid is that of the triple point."
       explanation: "The liquid region begins at the triple point, 216.6 K and 5.2 bar. No warming or cooling at 1 bar can produce liquid CO₂."

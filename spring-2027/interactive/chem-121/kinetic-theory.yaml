@@ -39,7 +39,7 @@ insert:
       fallback:
         table:
           columns: ["Gas", "$T$ / K", '$v_\text{rms}$ / m s⁻¹', "faster than 1000 m/s"]
-          rows: [["N₂", 300, 517, "1.0%"], ["N₂", 600, 731, "13%"], ["N₂", 900, 895, "29%"], ["He", 300, 1367, "66%"]]
+          rows: [["N₂", 300, 517, "1.1%"], ["N₂", 600, 731, "13%"], ["N₂", 900, 895, "29%"], ["He", 300, 1367, "66%"]]
 questions:
   - activity: kinetic-theory-practice
     after_question: k6

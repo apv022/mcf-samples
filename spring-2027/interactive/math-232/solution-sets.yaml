@@ -10,7 +10,7 @@ insert:
       description: >-
         Three planes, x + y + z = 2, y + 2z = 1 and x + 2y + kz = h, cut by a horizontal slice at height z. In the slice each
         plane is a line, and the three lines enclose a triangle. For k other than 3 the triangle shrinks to a point at one
-        height: that point is the only solution. At k = 3 the triangle has the same size at every height, so the planes
+        height, sometimes beyond the range of the slider: that point is the only solution. At k = 3 the triangle has the same size at every height, so the planes
         form a tube and never meet, except at h = 3, where it is a point at every height and the planes share a line. The second view
         shows the triangles of all heights in space.
       parameters:

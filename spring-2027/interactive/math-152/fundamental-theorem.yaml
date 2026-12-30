@@ -18,8 +18,8 @@ insert:
       definitions:
         - {id: f, arguments: [u], expression: "3*cos(pi*u/4)"}
         - {id: F, arguments: [u], expression: "12/pi*sin(pi*u/4)"}
-        - {id: height, expression: "f(x)", label: "Height $f(x)$"}
-        - {id: area, expression: "F(x) - F(a)", label: "Area so far $A(x)$"}
+        - {id: height, expression: "round(f(x)*1e9)/1e9", label: "Height $f(x)$"}
+        - {id: area, expression: "round((F(x) - F(a))*1e9)/1e9", label: "Area so far $A(x)$"}
       views:
         - type: plot
           title: "The function $f$ and the area from $a$ to $x$"

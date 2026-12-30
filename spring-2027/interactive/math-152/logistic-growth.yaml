@@ -11,7 +11,7 @@ insert:
         For the deer (k = 0.5 per year, M = 800) the first graph shows the growth rate P' against the population P, a
         parabola lowered by the harvest H. Its two zeros are the equilibria. The second graph shows the herd over 40
         years. Raising H moves the equilibria towards each other; at H = 100 they meet at 400, and above that every
-        herd dies out. Below the lower equilibrium a herd dies out even at a smaller harvest.
+        herd dies out in the end, only slowly just above 100. Below the lower equilibrium a herd dies out even at a smaller harvest.
       parameters:
         - {id: H, label: "Harvest $H$", unit: "per year", value: 0, minimum: 0, maximum: 120, step: 1}
         - {id: P0, label: "Starting herd $P_0$", unit: deer, value: 400, minimum: 0, maximum: 1000, step: 10}
@@ -63,7 +63,7 @@ questions:
       prompt: 'In the figure of the notes, choose a harvest that lets a herd of 400 settle at **720** deer.'
       checks:
         - {expression: "abs(P0 - 400) < 1", feedback: 'Keep the starting herd at 400.'}
-        - {expression: "abs(P - 720) < 3", feedback: 'The herd settles at the upper equilibrium. More harvest lowers it.'}
+        - {expression: "abs(P - 720) < 1", feedback: 'The herd settles at the upper equilibrium. More harvest lowers it.'}
       answer: {H: 36}
       hint: 'At an equilibrium the harvest equals the natural growth $0.5P\left(1-\frac P{800}\right)$.'
       explanation: 'The natural growth at 720 deer is $0.5\cdot720\cdot\left(1-0.9\right)=36$ per year. Taking just that keeps the herd at 720. The starting herd is above the lower equilibrium, 80, so it gets there.'

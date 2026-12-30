@@ -30,7 +30,7 @@ insert:
           title: "Impedance triangle (ohms)"
           aspect: equal
           x: {label: "along the current", unit: Ω, minimum: -20, maximum: 220, ticks: 50}
-          y: {label: "X_L up, X_C down", unit: Ω, minimum: -120, maximum: 120, ticks: 50}
+          y: {label: "X_L up, X_C down", unit: Ω, minimum: -160, maximum: 160, ticks: 50}
           marks:
             - {type: arrow, from: [0, 0], to: [0, XL], series: 1, label: "X_L"}
             - {type: arrow, from: [0, 0], to: [0, "-XC"], series: 2, label: "X_C"}
@@ -62,4 +62,4 @@ questions:
         - {expression: "abs(f - 60) < 0.5", feedback: "Leave the frequency at 60 Hz."}
         - {expression: "abs(X) < 1.5", feedback: "At resonance $X_C$ equals $X_L$. A larger capacitor has a smaller reactance."}
       answer: {C: 47}
-      explanation: '$X_L=2\pi(60)(0.150)=56.5\ \Omega$, so $C=\frac1{2\pi(60)(56.5)}=4.69\times10^{-5}$ F $\approx47\ \mathrm{\mu F}$. This is how power companies correct the phase of motors.'
+      explanation: '$X_L=2\pi(60)(0.150)=56.5\ \Omega$, so $C=\frac1{2\pi(60)(56.5)}=4.69\times10^{-5}$ F $\approx47\ \mathrm{\mu F}$. Capacitors also cancel the reactance of motors in the supply network, though there they are connected in parallel.'

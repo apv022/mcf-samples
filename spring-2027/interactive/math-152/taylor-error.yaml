@@ -6,12 +6,12 @@ insert:
     content:
       id: taylor-range
       title: "Degree, range, accuracy"
-      caption: 'For $\sin x$, raise the degree and watch the good range widen. Then try $\ln(1+x)$ at $x=1.2$: does a higher degree still help?'
+      caption: 'For $\sin x$, raise the degree and watch the good range widen. Then try $\ln(1+x)$ at $x=1.5$: does a higher degree still help?'
       description: >-
         The first graph shows a function and its Maclaurin polynomial of degree n. The second shows the size of the error
         on a logarithmic scale, with a line at 0.001. For sin x and e^x a higher degree widens the range where the
-        error is below the line, as far as you like. For ln(1+x) and 1/(1+x^2) the range never passes x = 1; beyond it, a higher degree
-        makes the error larger.
+        error is below the line, as far as you like. For ln(1+x) and 1/(1+x^2) the range never passes x = 1; beyond it, the error
+        in the end grows as the degree rises.
       parameters:
         - id: k
           type: choice

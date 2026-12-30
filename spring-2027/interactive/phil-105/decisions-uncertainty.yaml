@@ -13,17 +13,17 @@ insert:
         vertical gap at your forecast says how much is at stake in the choice.
       parameters:
         - {id: r, label: "Chance of rain", unit: "%", value: 40, minimum: 0, maximum: 100, step: 1}
-        - {id: dry, label: "Outdoors, dry", unit: "$", value: 2000, minimum: 0, maximum: 3000, step: 100}
-        - {id: wet, label: "Outdoors, rain", unit: "$", value: -500, minimum: -2000, maximum: 1000, step: 100}
-        - {id: ind, label: "Indoors", unit: "$", value: 900, minimum: 0, maximum: 2000, step: 50}
+        - {id: dry, label: "Outdoors, dry", unit: dollars, value: 2000, minimum: 0, maximum: 3000, step: 100}
+        - {id: wet, label: "Outdoors, rain", unit: dollars, value: -500, minimum: -2000, maximum: 1000, step: 100}
+        - {id: ind, label: "Indoors", unit: dollars, value: 900, minimum: 0, maximum: 2000, step: 50}
       definitions:
-        - {id: out, expression: "(1 - r/100)*dry + r/100*wet", label: "Expected profit outdoors", unit: "$"}
-        - {id: gain, expression: "out - ind", label: "Outdoors minus indoors", unit: "$"}
+        - {id: out, expression: "round((100 - r)*dry + r*wet)/100", label: "Expected profit outdoors", unit: dollars}
+        - {id: gain, expression: "out - ind", label: "Outdoors minus indoors", unit: dollars}
         - {id: star, expression: "if(dry > ind and wet < ind, 100*(dry - ind)/(dry - wet), 0/0)", label: "Break-even chance of rain", unit: "%"}
       views:
         - type: plot
           x: {label: chance of rain, unit: "%", minimum: 0, maximum: 100, ticks: 20}
-          y: {label: expected profit, unit: "$", minimum: -2000, maximum: 3000, ticks: 1000}
+          y: {label: expected profit, unit: dollars, minimum: -2000, maximum: 3000, ticks: 1000}
           marks:
             - {type: line, y: 0, emphasis: muted}
             - {type: function, expression: "dry + (wet - dry)*x/100", emphasis: strong, label: outdoors}

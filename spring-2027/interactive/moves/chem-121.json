@@ -1,0 +1,12 @@
+{
+  "level-jumper": [{"hi": 3, "lo": 2}, {"Z": 1, "hi": 6, "lo": 4}],
+  "gas-piston": [{"theta": 313}, {"theta": 400, "V": 24, "n": 1}],
+  "lattice-pays": [{"s": 1, "U": 2520}, {"s": 2, "U": 2500}],
+  "speed-explorer": [{"T": 600}, {"M": 0, "T": 1200, "v0": 2500}],
+  "titration-curve": [{"V": 21.95}, {"V": 9, "ind": 1}],
+  "bond-well": [{"b": 1, "r": 156}, {"b": 2, "r": 170}],
+  "radial-explorer": [{"a": 1, "b": 2, "r0": 1}, {"a": 3, "b": 5, "r0": 15}],
+  "heating-curve": [{"q": 30}, {"q": 80, "m": 10}],
+  "phase-explorer": [{"T": 500}, {"s": 1, "T": 218, "p": 0.8}],
+  "shape-builder": [{"b": 3, "l": 2}, {"b": 4, "l": 2, "show": false}]
+}

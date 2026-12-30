@@ -6,7 +6,7 @@ insert:
     content:
       id: table-builder
       title: "Hunt for the bad row"
-      caption: "Look for a bad row yourself, *then* switch on the marks. Next, change one thing at a time: which second premise turns this into a valid argument?"
+      caption: "Look for a bad row yourself, *then* switch on the marks. Next, make the conclusion $Q$: which second premise, other than $Q$ itself, makes the argument valid?"
       description: >-
         A truth table for an argument with two premises that you can choose, four rows for the four cases of P and Q. When the marks are on, rows in which both premises are true are
         framed, and a row where the conclusion is false as well is called bad. The verdict is written below: one bad row makes the argument invalid, none makes

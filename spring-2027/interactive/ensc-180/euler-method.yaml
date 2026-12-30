@@ -9,8 +9,8 @@ insert:
       caption: "Keep $\\lambda=4$ and raise $h$ slowly from 0.1. Watch for the moment when the solution first overshoots zero, and for the one when it starts to grow. Then switch to RK4."
       description: >-
         The decaying solution of y prime equals minus lambda y as a dashed curve, and the points that a numerical method produces with step h. With small steps Euler's points lie slightly below the curve.
-        For h between 1 over lambda and 2 over lambda they zigzag around zero but die out; beyond 2 over lambda the zigzag grows without limit. RK4 lies on the curve at the same step
-        sizes, and it too explodes when lambda times h exceeds about 2.8.
+        For h between 1 over lambda and 2 over lambda they zigzag around zero but die out; beyond 2 over lambda the zigzag grows without limit. RK4 stays far closer to the curve at the same step
+        sizes, but it too explodes when lambda times h exceeds about 2.8.
       parameters:
         - {id: h, label: "Step $h$", unit: s, value: 0.1, minimum: 0.02, maximum: 0.8, step: 0.02}
         - {id: lambda, label: 'Rate $\lambda$', unit: 1/s, value: 4, minimum: 1, maximum: 10, step: 0.5}
@@ -68,7 +68,7 @@ insert:
         - id: mean
           title: "Weighted mean"
           content: "$y_1=1+\\dfrac{0.2}{6}(1+2\\cdot1.2+2\\cdot1.22+1.444)=1+\\dfrac{0.2}{6}\\cdot7.284=1.242800$."
-      conclusion: "*Check.* Exact: $2e^{0.2}-1.2=1.242806$. The error is $6\\times10^{-6}$. Euler's single step gives $1+0.2\\cdot1=1.2$, wrong by 0.043, about 7000 times as much for a quarter of the work."
+      conclusion: "*Check.* Exact: $2e^{0.2}-1.2=1.242806$. The error is $6\\times10^{-6}$. Euler's single step gives $1+0.2\\cdot1=1.2$, wrong by 0.043, more than 7000 times as much for a quarter of the work."
 questions:
   - activity: euler-method-practice
     after_question: eu-code-order

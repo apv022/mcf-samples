@@ -18,7 +18,7 @@ insert:
         - {id: s, label: "Share of bikers at the start", value: 0, minimum: 0, maximum: 1, step: 0.05}
       definitions:
         - {id: steady, expression: "q/(p + q)", label: 'Steady state $\frac q{p+q}$'}
-        - {id: lambda, expression: "1 - p - q", label: "Second eigenvalue"}
+        - {id: lambda, expression: "round((1 - p - q)*1e9)/1e9", label: "Second eigenvalue"}
       model:
         time: {end: 20, step: 1, cursor: 3, unit: days, label: "Day $k$"}
         state:

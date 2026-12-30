@@ -29,7 +29,7 @@ insert:
         - {id: Y, expression: "if(k == 1, x + 2*y, if(k == 2, 3*y, if(k == 3, y, x)))"}
         - {id: cross, expression: "x*Y - y*X"}
         - {id: hit, expression: "abs(cross) < 0.0001"}
-        - {id: angle, expression: "atan2(cross, x*X + y*Y)*180/pi", label: 'Angle from $\mathbf x$ to $A\mathbf x$', unit: "°"}
+        - {id: angle, expression: "if(hit, 0, atan2(cross, x*X + y*Y)*180/pi)", label: 'Angle from $\mathbf x$ to $A\mathbf x$', unit: "°"}
         - {id: length, expression: "hypot(X, Y)", label: 'Length of $A\mathbf x$'}
         - {id: lambda, expression: "if(hit, x*X + y*Y, 1/0)", label: 'Eigenvalue $\lambda$, if $\mathbf x$ is an eigenvector'}
       views:

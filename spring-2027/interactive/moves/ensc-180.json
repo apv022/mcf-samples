@@ -1,0 +1,12 @@
+{
+  "arm-target": [{"tx": 0.6, "ty": 0.36}, {"tx": 0.7, "ty": 0.7}],
+  "v-curve": [{"p": -5, "way": 1}],
+  "step-explorer": [{"h": 0.4}, {"h": 0.6}, {"h": 0.5, "way": 2}],
+  "average-explorer": [{"M": 25}, {"M": 25, "way": 1}],
+  "float-ruler": [{"x": 4.24}, {"x": 7.9, "m": 6}],
+  "strip-explorer": [{"n": 6, "rule": 1}, {"n": 8, "c": 1}],
+  "runge-explorer": [{"n": 13, "q": 0.96}, {"n": 7, "way": 1}],
+  "drag-line": [{"m": 0.975, "b": 0.1}, {"last": 13.8, "best": true}],
+  "tails-explorer": [{"dB": 10}, {"dB": 5, "th": 0.35}],
+  "alias-explorer": [{"f": 9}, {"f": 24, "Fs": 40}]
+}

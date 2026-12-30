@@ -19,7 +19,7 @@ insert:
       definitions:
         - {id: q, expression: "w*pi/180"}
         - {id: f, arguments: [u], expression: "a + b*cos(u)"}
-        - {id: r, expression: "f(q)", label: '$r$ at this angle'}
+        - {id: r, expression: "round(f(q)*1e9)/1e9", label: '$r$ at this angle'}
         - {id: swept, expression: "((a^2 + b^2/2)*q + 2*a*b*sin(q) + b^2/4*sin(2*q))/2", label: 'Swept area $\int_0^\theta\frac12r^2\,d\theta$'}
       views:
         - type: plot

@@ -1,0 +1,8 @@
+{
+  "knock-out-map": [{"c1": false}, {"c1": false, "c4": false, "linked": false}],
+  "thousand-parts": [{"f": 1}, {"b": 500, "f": 30}],
+  "break-even": [{"wet": -1500}, {"dry": 500, "ind": 600}],
+  "clinic-mixer": [{"hx": 90, "hy": 10}],
+  "forty-polls": [{"n": 2}, {"n": 5, "w": 1.5}],
+  "table-builder": [{"mark": true}, {"a": 1, "b": 1, "c": 2, "mark": true}]
+}
